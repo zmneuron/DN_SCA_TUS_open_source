@@ -17,6 +17,7 @@ __pycache__/
 *.gz.parts/
 
 # Historical run data and large research inputs, indexed under data/.
+# archive-begin
 /dist/
 /runs/
 /results/
@@ -35,10 +36,17 @@ __pycache__/
 /legacy_runtime/paper_results/data/
 /legacy_runtime/paper_results/run_logs/
 /legacy_runtime/paper_results/logs/
+# archive-end
 
 # Local credentials and HTTP captures containing session cookies.
 .env
 .env.local
+.env.*
+!.env.example
+*.tmp
+*.part
+*.swp
+.DS_Store
 *.pem
 *.key
 /research/open_data_v25_sca1_cell_resolved/metadata/bioc_*_headers.txt

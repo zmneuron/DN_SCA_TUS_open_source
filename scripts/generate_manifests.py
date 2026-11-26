@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -83,16 +85,15 @@ def generate_source_snapshot() -> None:
 
 
 def generate_sha256sums() -> None:
-    excluded = {"SHA256SUMS"}
-    excluded_parts = {"dist", "build", ".git", "runs", "__pycache__", ".pytest_cache"}
-    paths = [
-        path for path in sorted(ROOT.rglob("*"))
-        if path.is_file()
-        and path.name not in excluded
-        and not any(part in excluded_parts or part.endswith(".egg-info") for part in path.parts)
-    ]
-    lines = [f"{sha256(path)}  {path.relative_to(ROOT).as_posix()}" for path in paths]
-    (ROOT / "SHA256SUMS").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    manifest = ROOT / "SHA256SUMS"
+    if (ROOT / ".git").exists():
+        listed = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT)
+        names = {os.fsdecode(item) for item in listed.split(b"\0") if item}
+    else:
+        # Offline bundles carry the source inventory from the checkout used to build them.
+        names = {line.split("  ", 1)[1] for line in manifest.read_text().splitlines()}
+    lines = [f"{sha256(ROOT / name)}  {name}" for name in sorted(names - {"SHA256SUMS"})]
+    manifest.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def main() -> int:

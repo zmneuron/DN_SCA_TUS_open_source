@@ -1,0 +1,19 @@
+[Unit]
+Description=Sync DN-SCA-TUS %i to its private GitHub repository
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+UMask=0077
+WorkingDirectory=/root/work/DN_SCA_TUS_open_source
+ExecStart=/usr/bin/python3 -I -B /usr/local/libexec/dnsca-github-sync.py %i
+Environment=HOME=/root PATH=/root/.local/bin:/usr/local/bin:/usr/bin:/bin
+StateDirectory=dnsca-github-sync
+TimeoutStartSec=infinity
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/root/work/DN_SCA_TUS_open_source
+PrivateTmp=true

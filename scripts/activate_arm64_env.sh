@@ -8,7 +8,7 @@ fi
 DNSCA_ENV_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DNSCA_RUNTIME_ROOT="${DNSCA_RUNTIME_ROOT:-$HOME/.cache/dn-sca-tus-arm64}"
 export DNSCA_PACKAGE_ROOT="$DNSCA_ENV_ROOT"
-export DNSCA_CEREBMODULE_PATH="$DNSCA_ENV_ROOT/.local/nest_module/cerebmodule.so"
+export DNSCA_CEREBMODULE_PATH="${DNSCA_CEREBMODULE_PATH:-$DNSCA_ENV_ROOT/assets/nest_module/cerebmodule.so}"
 export HDF5_USE_FILE_LOCKING=FALSE
 export PYNEST_QUIET=1
 export OPAL_PREFIX="$DNSCA_RUNTIME_ROOT"

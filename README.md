@@ -4,6 +4,18 @@
 
 > SWC-informed spatial/connectivity scaffold with NEST enhanced-EGLIF electrophysiology and single-cell-calibrated SONIC/NICE surrogate stimulation.
 
+## 项目导航
+
+本仓库用于内部协作。代码和核心输入随 Git 克隆提供，大型研究数据和历史仿真记录按原路径从私密附件恢复。
+
+| 查找内容 | 入口 |
+| --- | --- |
+| 从四个条件入口追踪到 BSB/NEST、H5 和指标 | [项目运行逻辑](docs/project-workflow.md) |
+| 核心资产、研究数据分组、按需恢复 | [数据索引与下载](data/README.md) |
+| 按模型、种子和实际状态查找历史运行 | [历史运行索引](data/run-index.tsv) |
+| 最近的模型修订和研究验收 | [阶段索引](research/modeling_revision_status.json) · [正常生理 G2](research/normal_physiology_v2/README.md) |
+| 服务器自动推送周期、日志和恢复 | [服务器同步说明](docs/server-sync.md) |
+
 ## 当前状态
 
 - 四状态主线：Normal、SCA-like、Healthy+TUS、SCA+TUS calibrated overlay。
@@ -11,6 +23,7 @@
 - DN27–DN30：DN direct TUS proxy，仅用于假说生成。
 - DN31–DN59：真实机制准入链；无真实输入时必须 blocked，真实机制 accepted 数为 0。
 - 本目录是内部 `v1.0.0-rc1`；由于项目许可证、Purkinje 形态和部分第三方代码许可未解决，尚不可作为公开 release。
+- 2026-10-11 的研究索引记录 G1 工程检查通过，G2 正常生理验证仍待独立留出数据，疾病亚型尚待选择。
 - 2026-07-11 内部 RC 已通过独立 Conda 解包、38 项测试、四状态真实 `n=1` clean-room、分析和 strict validation；Docker 权威环境与公开许可门仍未完成。
 
 ## 十分钟上手
@@ -62,7 +75,7 @@ dnsca extension run dn59 \
 
 ## 目录边界
 
-- `src/`：公开 API 与 CLI。
+- `src/`：模型 API 与 CLI。
 - `legacy_runtime/`：保持已验证仿真行为的私有后端，不作为推荐编程接口。
 - `assets/`：由 hash 清单锁定的 scaffold、形态、标定和小型参考证据。
 - `models/`：版本化模型配置和证据等级。

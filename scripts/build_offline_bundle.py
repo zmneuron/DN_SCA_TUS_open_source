@@ -46,14 +46,12 @@ def main() -> int:
     dist.mkdir(exist_ok=True)
     suffix = "-internal-rc" if args.internal_rc else ""
     archive_base = dist / f"{NAME}{suffix}.tar"
-    excluded = {".git", "runs", "build", "__pycache__", ".pytest_cache"}
+    source_manifest = ROOT / "SHA256SUMS"
+    members = [ROOT / line.split("  ", 1)[1] for line in source_manifest.read_text().splitlines()]
+    members.append(source_manifest)
+    members.extend(path for path in (dist / "environment").glob("*") if path.is_file())
     with tarfile.open(archive_base, "w") as archive:
-        for path in sorted(ROOT.rglob("*")):
-            relative = path.relative_to(ROOT)
-            if any(part in excluded or part.endswith(".egg-info") for part in relative.parts):
-                continue
-            if relative.parts[:1] == ("dist",) and relative.parts[:2] != ("dist", "environment"):
-                continue
+        for path in sorted(members):
             archive.add(path, arcname=Path(NAME) / path.relative_to(ROOT), recursive=False)
     zstd = shutil.which("zstd")
     if zstd:

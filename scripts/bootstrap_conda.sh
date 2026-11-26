@@ -19,5 +19,6 @@ if [[ ! -e "$PTHREAD_LINKER_SCRIPT" ]]; then
 fi
 conda run -n "$ENV_NAME" python -m pip install --no-deps -e "$ROOT"
 conda run -n "$ENV_NAME" env -u PYTHONPATH -u LD_LIBRARY_PATH \
-  DNSCA_PACKAGE_ROOT="$ROOT" python "$ROOT/scripts/build_nest_module.py"
-conda run -n "$ENV_NAME" env DNSCA_PACKAGE_ROOT="$ROOT" HDF5_USE_FILE_LOCKING=FALSE dnsca doctor
+  DNSCA_PACKAGE_ROOT="$ROOT" python "$ROOT/scripts/build_nest_module.py" --output-dir "$ROOT/.local/nest_module"
+conda run -n "$ENV_NAME" env DNSCA_PACKAGE_ROOT="$ROOT" HDF5_USE_FILE_LOCKING=FALSE \
+  DNSCA_CEREBMODULE_PATH="$ROOT/.local/nest_module/cerebmodule.so" dnsca doctor

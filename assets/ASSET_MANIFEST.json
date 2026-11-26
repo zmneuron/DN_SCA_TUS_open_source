@@ -1,406 +1,609 @@
 {
-  "asset_count": 57,
+  "schema_version": 1,
+  "generated_at_utc": "2026-11-26T13:56:57Z",
+  "asset_count": 86,
   "assets": [
     {
       "path": "assets/README.md",
-      "redistribution_status": "internal_release_candidate",
-      "role": "README.md",
       "sha256": "48b123c2a789a38fccebcefec283e9f2f7ec4b7ce3f635d5084d83d90006fd2b",
-      "size_bytes": 275
+      "size_bytes": 275,
+      "role": "README.md",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/acoustic/README.md",
-      "redistribution_status": "internal_release_candidate",
-      "role": "acoustic",
       "sha256": "4475ca7cb355ae9b6a9522aab3b41ffe4ad4006d426925cc4383c96b3b0bed7d",
-      "size_bytes": 485
+      "size_bytes": 793,
+      "role": "acoustic",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/acoustic/dn_target_field_3d_hypothesis.h5",
-      "redistribution_status": "internal_release_candidate",
-      "role": "acoustic",
       "sha256": "22e5dbde7c09b7733aee0eee25569aab6ac0a7d48f7d6013fed7d26457a9eae1",
-      "size_bytes": 49852
+      "size_bytes": 49852,
+      "role": "acoustic",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/acoustic/dn_target_field_3d_hypothesis.runtime_report.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "acoustic",
       "sha256": "13b9daf2050e2cc8fc88034f55875d9731ddec817bc2836e11f4e2ee7c8929f3",
-      "size_bytes": 3517
+      "size_bytes": 3517,
+      "role": "acoustic",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/acoustic/mechanistic/synthetic_mechanistic_field_fixture.json",
+      "sha256": "8009920b1545ccbf7b5086abe24ae48e214fb5b2fa89eaf53c22214604a1bd56",
+      "size_bytes": 2548,
+      "role": "acoustic",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/acoustic/open_rodent_imaging_candidates.csv",
-      "redistribution_status": "internal_release_candidate",
-      "role": "acoustic",
       "sha256": "62d3a7ff6ee125201c830b8b0f36073dcf646abb7f5a978b288e314679888fba",
-      "size_bytes": 1223
+      "size_bytes": 1223,
+      "role": "acoustic",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/acoustic/real_field_status.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "acoustic",
       "sha256": "ede76a682d89851626f862af645b454d372f0ec64dafdca00681944656948c85",
-      "size_bytes": 1087
+      "size_bytes": 1854,
+      "role": "acoustic",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/dn_tus/dn_excitatory_glutamatergic_response_surface.csv",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "9786db8bd4d539dbf119cec254062887c1f013878d01fe7f95681a744b24819f",
-      "size_bytes": 663
+      "size_bytes": 663,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/dn_tus/dn_excitatory_glutamatergic_response_surface_manifest.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "c26514d76a8dd4678a822240ed26c061ae3ded5642b15b12e1e8ece4e24286d4",
-      "size_bytes": 2289
+      "size_bytes": 2289,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/dn_tus/dn_inhibitory_local_response_surface.csv",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "9786db8bd4d539dbf119cec254062887c1f013878d01fe7f95681a744b24819f",
-      "size_bytes": 663
+      "size_bytes": 663,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/dn_tus/dn_inhibitory_local_response_surface_manifest.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "215cb9806c40e8a295020cda73dfcb73ab37f1cfec2aa872d217949538901307",
-      "size_bytes": 2305
+      "size_bytes": 2305,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/dn_tus/dn_inhibitory_nucleo_olivary_response_surface.csv",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "9786db8bd4d539dbf119cec254062887c1f013878d01fe7f95681a744b24819f",
-      "size_bytes": 663
+      "size_bytes": 663,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/dn_tus/dn_inhibitory_nucleo_olivary_response_surface_manifest.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "e360f7bcbc9569540122213914038234d47bfea27438bb366f5bae56b6cdf99e",
-      "size_bytes": 2307
+      "size_bytes": 2307,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/dn_tus/hypothesis/dn_excitatory_glutamatergic_enhancement_adapter.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "b8ed1e2005f989f8b70541676e4f809df1ef27f017bba27800608196ddd74000",
-      "size_bytes": 910
+      "size_bytes": 910,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/dn_tus/hypothesis/dn_excitatory_glutamatergic_enhancement_response_surface.csv",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "4504e320be099c5dcee42b492895c3a1df4deed44a9d127a795c188b8227e184",
-      "size_bytes": 1011
+      "size_bytes": 1011,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/dn_tus/hypothesis/dn_excitatory_glutamatergic_enhancement_response_surface_manifest.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "823b7137d50018af47688f229d324b001208a2d4ce9eb1f6f70d73e78a8aed91",
-      "size_bytes": 1079
+      "size_bytes": 1079,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/dn_tus/hypothesis/dn_excitatory_glutamatergic_suppression_adapter.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "ee6b1216239fab77df647b15f1c531a68c45c54f8d0b09421e519c9c82b76721",
-      "size_bytes": 916
+      "size_bytes": 916,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/dn_tus/hypothesis/dn_excitatory_glutamatergic_suppression_response_surface.csv",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "78e9f9f54128b2a4d581f78d6a368236a0e3bef4eecea023df6092d8efe46f42",
-      "size_bytes": 1005
+      "size_bytes": 1005,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/dn_tus/hypothesis/dn_excitatory_glutamatergic_suppression_response_surface_manifest.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "43e1acb3e57bb8b44348e339f30e67fbad1bb3f34867bbf1910b9c0cdd941077",
-      "size_bytes": 1079
+      "size_bytes": 1079,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/dn_tus/hypothesis/dn_inhibitory_local_enhancement_adapter.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "3b7df7a255719d84282c8e831f2a9e7939d956f89fe0c4f1099548c88cbffa1b",
-      "size_bytes": 897
+      "size_bytes": 897,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/dn_tus/hypothesis/dn_inhibitory_local_enhancement_response_surface.csv",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "647f70dcf262ed3fc8176df68eb8cd0b0a991e70b2ab66016594d41f23640d14",
-      "size_bytes": 993
+      "size_bytes": 993,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/dn_tus/hypothesis/dn_inhibitory_local_enhancement_response_surface_manifest.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "bed93e57787ad9c48b8f717eb48a1f2876482f763a29802df4168fa6287ab281",
-      "size_bytes": 1071
+      "size_bytes": 1071,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/dn_tus/hypothesis/dn_inhibitory_local_suppression_adapter.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "f096d87ad917f8055a67ef2ceae7a5e2dfba3da8fb940a782be21ef549d03f1c",
-      "size_bytes": 900
+      "size_bytes": 900,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/dn_tus/hypothesis/dn_inhibitory_local_suppression_response_surface.csv",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "9dc08e1e3dd4de507fb5015988ed838028879630d9f8356d6562d452075dfff8",
-      "size_bytes": 984
+      "size_bytes": 984,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/dn_tus/hypothesis/dn_inhibitory_local_suppression_response_surface_manifest.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "ed8c04d2f7b2957fafe258f9513995444b2c523caa3ed1c306123e5f455f7cad",
-      "size_bytes": 1071
+      "size_bytes": 1071,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/dn_tus/hypothesis/dn_inhibitory_nucleo_olivary_enhancement_adapter.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "32d872bd534f1f30c3401605864674158003f49b2feb334b61f36e820d8938ca",
-      "size_bytes": 907
+      "size_bytes": 907,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/dn_tus/hypothesis/dn_inhibitory_nucleo_olivary_enhancement_response_surface.csv",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "eb0ff50d7a1f4985feb838739ddb04cd538c33b0399fc04b29f3c86ab22cf5e3",
-      "size_bytes": 1022
+      "size_bytes": 1022,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/dn_tus/hypothesis/dn_inhibitory_nucleo_olivary_enhancement_response_surface_manifest.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "f87067ce55880ad9f767a21e579b5a015a7bcbf7a4b41a9e80afdb3a017d31fc",
-      "size_bytes": 1080
+      "size_bytes": 1080,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/dn_tus/hypothesis/dn_inhibitory_nucleo_olivary_suppression_adapter.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "1c0b2440e19c9572e98a81caddbf6fd640e5d463cf29518ceddb1078610cb5ae",
-      "size_bytes": 907
+      "size_bytes": 907,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/dn_tus/hypothesis/dn_inhibitory_nucleo_olivary_suppression_response_surface.csv",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "7b2d620b15e0ff04352fcf6fdabf14371575f388683d023bb764191e6c9a8408",
-      "size_bytes": 1016
+      "size_bytes": 1016,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/dn_tus/hypothesis/dn_inhibitory_nucleo_olivary_suppression_response_surface_manifest.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "edb57091abf28712155f28d8e815f068faa8ea662a11fd4498973794ab8bdb74",
-      "size_bytes": 1080
+      "size_bytes": 1080,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/calibration/dn_tus/mechanistic/biphasic_ahp.json",
+      "sha256": "bb330fa9509b8285a713e4f376689a44c1fd61fe9f8d946c1183dbd09e0cbed0",
+      "size_bytes": 1355,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/calibration/dn_tus/mechanistic/dn_excitatory_glutamatergic_channels.json",
+      "sha256": "b57bf2f01517339c72e1b5c52c14fd2cbad386a6b68e08b0912fddd30292113b",
+      "size_bytes": 1654,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/calibration/dn_tus/mechanistic/dn_inhibitory_local_channels.json",
+      "sha256": "6d41c491335092a5df927102e54c97240df6ec6acd6a9845bfebc5380d314b20",
+      "size_bytes": 1660,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/calibration/dn_tus/mechanistic/dn_inhibitory_nucleo_olivary_channels.json",
+      "sha256": "7447bc604235273828440ed7503a1b4ea31a051ff446f446ef5ea3bd879d36a3",
+      "size_bytes": 1664,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/calibration/dn_tus/mechanistic/local_inhibitory_recruitment.json",
+      "sha256": "c62a79e88afd2c6eeece3cb83764436d9bf277f6681abd46006955b974a9a543",
+      "size_bytes": 1107,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/calibration/dn_tus/mechanistic/slow_tonic_gaba.json",
+      "sha256": "b525392b1bb92178e0b5442e1d34d381fad284ee73875932f4931065533ca739",
+      "size_bytes": 1166,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/calibration/dn_tus/mechanistic/ultrasound_auditory_drive.json",
+      "sha256": "7528de3ddac4660eac59670f987b7e4ad360a204c58d93c9580233f05d3d39db",
+      "size_bytes": 1004,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/calibration/dn_tus/mechanistic/ultrasound_sensory_drive.json",
+      "sha256": "939992d4edadc46110c328461405471616913522b746f42ae7ae3438871283e1",
+      "size_bytes": 1092,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/calibration/dn_tus/mechanistic/ultrasound_somatosensory_drive.json",
+      "sha256": "cfc30fabf526c7e1fbbd10f4f19472aa5b9879e5cfe06165d30114dab30233a2",
+      "size_bytes": 1022,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/calibration/dn_tus/mechanistic/ultrasound_vestibular_drive.json",
+      "sha256": "f390af7c0ced9d2da098e6ac8d5800fc98d9c392ea8b41721df698f436e66034",
+      "size_bytes": 1007,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/calibration/dn_tus/mechanistic_v3/dn_excitatory_glutamatergic_channels.json",
+      "sha256": "89ceffa6da7ca6315d5ef7134a3d2e23d0524dbecce208c58600caa3ebf58a8e",
+      "size_bytes": 8569,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/calibration/dn_tus/mechanistic_v3/dn_inhibitory_local_channels.json",
+      "sha256": "8bae59815ac373f0b0d8e9758a82ccdf755c569df4248443f8be7137dbcda6be",
+      "size_bytes": 8575,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/calibration/dn_tus/mechanistic_v3/dn_inhibitory_nucleo_olivary_channels.json",
+      "sha256": "a5f343f91c8e916d06d3832eb33ed0d30d9a369f9fd07ed35893b8bc874c7bde",
+      "size_bytes": 8579,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/calibration/dn_tus/open_data_hypothesis_v1/constraint_profile.json",
+      "sha256": "a6cdc35763278dfab2e40166a06db7d6bfa22abd8b25c1d97401480b456cb7db",
+      "size_bytes": 3020,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/equivalent_current_mapping.csv",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "2b0077aca688758c37a96d553e904f29384c2ce765f0de57c4243c767c17bf93",
-      "size_bytes": 213
+      "size_bytes": 213,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/pc_sonic_biophysical_lookup_v2.csv",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "46bb2d65788fddaeb34bdcc6ed357f50f5bbc9a069848c9a9b01e83a39525b7c",
-      "size_bytes": 5966
+      "size_bytes": 5966,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/pc_sonic_biophysical_lookup_v2_manifest.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "0c73729b149ac4ca9ee132f6f4bb10ecf2779903f5d5af52e6864e4983fc42cf",
-      "size_bytes": 1536
+      "size_bytes": 1536,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/purkinje_dentate_biophysics_sources.md",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "43ab3d169bd5547456196d6e4acefab6cf814d5d70e365a4eaace3a4ef199345",
-      "size_bytes": 7309
+      "size_bytes": 7309,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/sensitivity_sonic_results.csv",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "5846136894651c493301eb6012368d41d71221dc362b657f54b2fa758be192c8",
-      "size_bytes": 1675
+      "size_bytes": 1675,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/calibration/sonic_calibration_reference_dc030.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "calibration",
       "sha256": "2d22e4571667123be719f7f5a6c5d7c7d73b8b83a6d1fcb4ab1e984a12229f42",
-      "size_bytes": 4912
+      "size_bytes": 4912,
+      "role": "calibration",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/morphologies/PurkinjeCell.swc",
-      "redistribution_status": "blocked_pending_review",
-      "role": "morphologies",
       "sha256": "6bf574340fa577b58d485925f2caa2a9b5cc391f76c161d70e73c7f9daf4aaeb",
-      "size_bytes": 239977
+      "size_bytes": 239977,
+      "role": "morphologies",
+      "redistribution_status": "blocked_pending_review"
     },
     {
       "path": "assets/morphologies/dcn_I.swc",
-      "redistribution_status": "blocked_pending_review",
-      "role": "morphologies",
       "sha256": "4bc7aedd2ba9bad94396d229d94418f1501e71559d4fe0e8531f5a578545ddbd",
-      "size_bytes": 161457
+      "size_bytes": 161457,
+      "role": "morphologies",
+      "redistribution_status": "blocked_pending_review"
     },
     {
       "path": "assets/morphologies/dcn_p.swc",
-      "redistribution_status": "blocked_pending_review",
-      "role": "morphologies",
       "sha256": "50bd83ff63e2a59346707fc5f001e01961e41efe274ec2c83b30a610577889f4",
-      "size_bytes": 94869
+      "size_bytes": 94869,
+      "role": "morphologies",
+      "redistribution_status": "blocked_pending_review"
     },
     {
       "path": "assets/nest_module/BUILD_INFO.json",
-      "redistribution_status": "internal_release_candidate",
+      "sha256": "a6b2329ed697e8629aae388d2f9a72f967e3840ba9bbd0672675d7489c6f5999",
+      "size_bytes": 285,
       "role": "nest_module",
-      "sha256": "cce820be64c92ca2f77c28de1face0f4e1aa1b28ac97c51e294677353e92c94e",
-      "size_bytes": 285
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/nest_module/cerebmodule.so",
-      "redistribution_status": "internal_release_candidate",
-      "role": "nest_module",
       "sha256": "74a459e8e6d38d61d826177f985aa9d2725d23a8aa01098333a5ade3b9434e3d",
-      "size_bytes": 346720
+      "size_bytes": 435520,
+      "role": "nest_module",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/protocols/dn_tus/enhancement_protocol.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "protocols",
       "sha256": "f6402a5b4e81253ad32bbfaf5aa6bd51deb63735e7e39b999a7e1dbccf551f99",
-      "size_bytes": 1447
+      "size_bytes": 1447,
+      "role": "protocols",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/protocols/dn_tus/hypothesis/enhancement_protocol.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "protocols",
       "sha256": "5d3fd86951cf8a5a3468e2a51a4d4df7d67a2d7986118f9d9ed216d688fc9d0f",
-      "size_bytes": 2687
+      "size_bytes": 2687,
+      "role": "protocols",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/protocols/dn_tus/hypothesis/suppression_protocol.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "protocols",
       "sha256": "6637e317004915e7741a662ca8fa1f446304abc2e90c60dda422121b284cf39e",
-      "size_bytes": 2687
+      "size_bytes": 2687,
+      "role": "protocols",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/protocols/dn_tus/mechanistic/ablation_fast_off.json",
+      "sha256": "7f9a6c36b667871539064d68422e111a89ac5d0f840f5d5aae06648d0f683a09",
+      "size_bytes": 3260,
+      "role": "protocols",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/protocols/dn_tus/mechanistic/ablation_potassium_ahp_off.json",
+      "sha256": "9da497e6c46ca936f200f240c05a2d7d19a5cb15e0de8fce61ca0507e4de5162",
+      "size_bytes": 3464,
+      "role": "protocols",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/protocols/dn_tus/mechanistic/ablation_tonic_gaba_off.json",
+      "sha256": "e9e759191548929a379ce89e540a1e5d29a327fa012c5f7f6f598502b3acbd1f",
+      "size_bytes": 3419,
+      "role": "protocols",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/protocols/dn_tus/mechanistic/all_off_control.json",
+      "sha256": "361f773180f9e2e8af2fe70580b73731e960a0950e37f0b9f957389cad6455f2",
+      "size_bytes": 3167,
+      "role": "protocols",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/protocols/dn_tus/mechanistic/all_off_long_control.json",
+      "sha256": "16fb04aa9eb36e3815f7181387014448a0a30bdbab018a026ff0531a7d4f6880",
+      "size_bytes": 3341,
+      "role": "protocols",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/protocols/dn_tus/mechanistic/biphasic_enhancement_post_suppression.json",
+      "sha256": "bee1c758c1dc8b389bf120cddeaffbd89ad803025902ef39f6784d317ff06ce0",
+      "size_bytes": 3384,
+      "role": "protocols",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/protocols/dn_tus/mechanistic/enhancement_combined_control.json",
+      "sha256": "2d25a12fc8167b96b7691b680b65970457d6b41a4e21989f40b71d85c8a902b4",
+      "size_bytes": 3169,
+      "role": "protocols",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/protocols/dn_tus/mechanistic/enhancement_direct_gain.json",
+      "sha256": "aafff0825db68c6442d1e7ec6e815e7cd0df3aae2128653414db5ec0750c58d2",
+      "size_bytes": 3179,
+      "role": "protocols",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/protocols/dn_tus/mechanistic/sensory_only_control.json",
+      "sha256": "e283795df2cb09ee6e1216256653d853b031f49cc699a930db9827afaf103e5f",
+      "size_bytes": 3177,
+      "role": "protocols",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/protocols/dn_tus/mechanistic/suppression_local_inhibitory_recruitment.json",
+      "sha256": "742fb4cea36a152792d6536d972509b0c6be7d2d4f6267add7a135bbfa86a228",
+      "size_bytes": 3401,
+      "role": "protocols",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/protocols/dn_tus/mechanistic/suppression_slow_tonic_gaba.json",
+      "sha256": "5b296f6f00beb1bc1e228b9e7643c53a885d9fd244a92ff5eb67599647a1bc9d",
+      "size_bytes": 3340,
+      "role": "protocols",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/protocols/dn_tus/mechanistic_v3/biphasic_enhancement_then_post_suppression_v3.json",
+      "sha256": "1f78924b2c0ed796025814a961ca8f1fa99bfb68d6e8e1253796414d1c68bef3",
+      "size_bytes": 4471,
+      "role": "protocols",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/protocols/dn_tus/mechanistic_v3/enhancement_direct_fast_v3.json",
+      "sha256": "be7d7bd5e0745d552a7967fc11d8ffc5c3a9d99be07d16402ec04beb19f301ee",
+      "size_bytes": 4259,
+      "role": "protocols",
+      "redistribution_status": "internal_release_candidate"
+    },
+    {
+      "path": "assets/protocols/dn_tus/mechanistic_v3/suppression_local_or_tonic_v3.json",
+      "sha256": "79f660f416ea6c3d6400112b41c1ed6440443de6f771bc87cf21d5f759bfbbc1",
+      "size_bytes": 4432,
+      "role": "protocols",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/protocols/dn_tus/suppression_protocol.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "protocols",
       "sha256": "aef85ff9268159c26c92e8c44010e7dd6a39f16e458e6ddb24c1a15a7c63bb54",
-      "size_bytes": 1447
+      "size_bytes": 1447,
+      "role": "protocols",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/reference/dn25_smoke_gate_summary.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "reference",
       "sha256": "ba800c173207ae039dff2d9a6f2e2d0850bf718485c02022e418e9fc8f9a2259",
-      "size_bytes": 1883
+      "size_bytes": 1883,
+      "role": "reference",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/reference/dn26_n10_candidate_gate_summary.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "reference",
       "sha256": "f76133be07c5636f95191dcf7d08b1e84758676ba8e95cb085c1e19cd6fb361d",
-      "size_bytes": 6195
+      "size_bytes": 6195,
+      "role": "reference",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/reference/dn26_n6_gate_summary.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "reference",
       "sha256": "f9f305b7f6efe06ef3c88a132641f13fef57eab0c51e7135f75ad3d70016f262",
-      "size_bytes": 4076
+      "size_bytes": 4076,
+      "role": "reference",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/reference/dn30_full_gate_summary.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "reference",
       "sha256": "be939d57eaedc58022b4f67cde0c2a52966d0a3da8090e8a8632225de39206d2",
-      "size_bytes": 325297
+      "size_bytes": 325297,
+      "role": "reference",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/reference/dn31_mechanism_gate_summary.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "reference",
       "sha256": "91f9bc2da2a52ab27e4324b92f9425b3fd05d68304053bfb413fe805e326ce39",
-      "size_bytes": 15098
+      "size_bytes": 15098,
+      "role": "reference",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/reference/dn56_rerun_protocol_summary.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "reference",
       "sha256": "5ca7bedb3e9696082e53985fd8c6f7ec7c4a8b8220b62b7816f367525e2d3c80",
-      "size_bytes": 1900
+      "size_bytes": 1900,
+      "role": "reference",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/reference/dn57_trajectory_scorer_summary.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "reference",
       "sha256": "c0b4607ae6bfb592282f56d4e8e72712bfd41437213099bd68046da029b02ab4",
-      "size_bytes": 1538
+      "size_bytes": 1538,
+      "role": "reference",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/reference/dn58_trajectory_contract_summary.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "reference",
       "sha256": "6efb1e13bdf848603f162c6ed73396e3b5854d786db5d7be7d108c96e66fa85e",
-      "size_bytes": 1810
+      "size_bytes": 1810,
+      "role": "reference",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/reference/dn59_adapter_summary.json",
-      "redistribution_status": "internal_release_candidate",
-      "role": "reference",
       "sha256": "28483008f8030acf418b926d7b4783701625d7a754166f09a0dd8591c7169d25",
-      "size_bytes": 2461
+      "size_bytes": 2461,
+      "role": "reference",
+      "redistribution_status": "internal_release_candidate"
     },
     {
       "path": "assets/scaffolds/dentate_nucleus_20260107.hdf5",
-      "redistribution_status": "blocked_pending_review",
-      "role": "scaffolds",
       "sha256": "43efbcae525f4a5cd5181494116a161fc0f56eb5151d24774e0f4116035dd3c3",
-      "size_bytes": 50701526
+      "size_bytes": 50701526,
+      "role": "scaffolds",
+      "redistribution_status": "blocked_pending_review"
     },
     {
       "path": "assets/scaffolds/dentate_nucleus_20260108SCA.hdf5",
-      "redistribution_status": "blocked_pending_review",
-      "role": "scaffolds",
       "sha256": "4e6859e43755d7cc1fd4c6b272b76595d0009b8cf7a41d43171678d8181d07c5",
-      "size_bytes": 77049424
+      "size_bytes": 77049424,
+      "role": "scaffolds",
+      "redistribution_status": "blocked_pending_review"
     },
     {
       "path": "assets/scaffolds/dentate_nucleus_normal_v2.hdf5",
-      "redistribution_status": "blocked_pending_review",
-      "role": "scaffolds",
       "sha256": "a9278cba20d120111c9caa5badb98257f9e3b899da37d92482e6218a52f66b6d",
-      "size_bytes": 8059217
+      "size_bytes": 8059217,
+      "role": "scaffolds",
+      "redistribution_status": "blocked_pending_review"
     }
-  ],
-  "generated_at_utc": "2026-07-16T18:33:21Z",
-  "schema_version": 1
+  ]
 }
