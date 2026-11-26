@@ -46,13 +46,14 @@ def target(root, name):
     return out
 
 
-def save(source, out, row, replace):
+def save(source, out, row, replace, mode=0o600):
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=out.parent, prefix=".dnsca-", delete=False) as f:
         tmp = Path(f.name)
         try:
             if digest(source, f) != row["sha256"] or f.tell() != int(row["bytes"]):
                 raise ValueError("File verification failed: " + str(out))
+            os.fchmod(f.fileno(), mode & 0o777)
             f.flush()
             if replace:
                 os.replace(tmp, out)
@@ -89,7 +90,7 @@ def extract(tag, checks, pending, asset_dir, replace):
                         row, out = pending.pop(member.name)
                         if not member.isfile():
                             raise ValueError("Expected regular file: " + member.name)
-                        save(archive.extractfile(member), out, row, replace)
+                        save(archive.extractfile(member), out, row, replace, member.mode)
             # GNU tar places zero padding after the last member.
             while zstd.stdout.read(1024 * 1024):
                 pass

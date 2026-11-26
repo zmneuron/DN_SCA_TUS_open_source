@@ -23,7 +23,7 @@ git ls-remote origin refs/heads/main
 
 ## 在相同布局的服务器安装或更新服务
 
-GitHub CLI 使用有权写入该私密仓库的账户，Git 使用相应的 HTTPS 凭据助手。服务从系统安装目录运行，重启后由定时器重新启动。以下命令由服务器管理员在项目根目录执行。
+GitHub CLI 使用有权写入该私密仓库的账户，Git 使用相应的 HTTPS 凭据助手。服务从系统安装目录运行，重启后由定时器重新启动。服务器网络如需代理，可在 /etc/sysconfig/dnsca-github-sync 配置服务环境。以下命令由服务器管理员在项目根目录执行。
 
 ```bash
 install -D -m 0755 scripts/server_sync.py /usr/local/libexec/dnsca-github-sync.py

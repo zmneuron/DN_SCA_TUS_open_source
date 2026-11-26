@@ -10,6 +10,7 @@ UMask=0077
 WorkingDirectory=/root/work/DN_SCA_TUS_open_source
 ExecStart=/usr/bin/python3 -I -B /usr/local/libexec/dnsca-github-sync.py %i
 Environment=HOME=/root PATH=/root/.local/bin:/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=-/etc/sysconfig/dnsca-github-sync
 StateDirectory=dnsca-github-sync
 TimeoutStartSec=infinity
 NoNewPrivileges=true

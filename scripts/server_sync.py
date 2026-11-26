@@ -21,11 +21,15 @@ STATE = Path(os.environ.get("STATE_DIRECTORY", "/var/lib/dnsca-github-sync"))
 SCIENTIFIC = ["assets", "models", "legacy_runtime", "research", "runs", "results", "outputs", "dist"]
 TOKEN = re.compile(rb"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----|(?:gh[pousr]_|github_pat_)[A-Za-z0-9_]{28,}|(?im:^set-cookie:\s*\S|^authorization:\s*(?:basic|bearer) [^\s]{12,})")
 BASE = Path("data/archive-files.tsv")
-os.environ.update(GIT_TERMINAL_PROMPT="0", GH_PROMPT_DISABLED="1", GIT_LITERAL_PATHSPECS="1")
+os.environ.update(GIT_TERMINAL_PROMPT="0", GH_PROMPT_DISABLED="1", GIT_LITERAL_PATHSPECS="1",
+                  GIT_HTTP_LOW_SPEED_LIMIT="1024", GIT_HTTP_LOW_SPEED_TIME="60")
 
 
 def command(args, data=None, env=None):
-    return subprocess.run(args, input=data, stdout=subprocess.PIPE, check=True, env=env).stdout
+    timeout = 1200 if args[:3] == ["gh", "release", "upload"] else 600
+    if args[0] == "bash":  # Packing a local batch may outlast a network operation.
+        timeout = None
+    return subprocess.run(args, input=data, stdout=subprocess.PIPE, check=True, env=env, timeout=timeout).stdout
 
 
 def git(*args, data=None, env=None):
@@ -64,6 +68,8 @@ def atomic(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=path.parent, prefix=".dnsca-", delete=False) as f:
         f.write(data)
+        if not path.is_absolute():
+            os.fchmod(f.fileno(), path.stat().st_mode & 0o777 if path.exists() else 0o644)
     os.replace(f.name, path)
 
 
@@ -218,7 +224,8 @@ def archive_paths(base, live):
     rules = Path(".gitignore").read_text().split("# archive-begin\n")[1].split("# archive-end\n")[0].splitlines()
     if ignored:
         result = subprocess.run(["git", "check-ignore", "--no-index", "-v", "-z", "--stdin"],
-                                input=path_list(ignored), capture_output=True)
+                                input=path_list(ignored), capture_output=True,
+                                env=dict(os.environ, GIT_LITERAL_PATHSPECS="0"))
         if result.returncode not in (0, 1):
             raise RuntimeError("Cannot inspect ignored paths")
         fields = names(result.stdout)
@@ -241,7 +248,7 @@ def github_parts(release_id):
 
 
 def data_release(tag):
-    result = subprocess.run(["gh", "api", f"repos/{REPO}/releases/tags/{tag}"], capture_output=True)
+    result = subprocess.run(["gh", "api", f"repos/{REPO}/releases/tags/{tag}"], capture_output=True, timeout=60)
     if result.returncode == 0:
         return json.loads(result.stdout)
     if b"404" not in result.stderr:
