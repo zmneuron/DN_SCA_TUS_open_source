@@ -28,6 +28,8 @@
 
 ## 十分钟上手
 
+在这台 ARM64 服务器上，先在仓库根目录执行 `source scripts/activate_arm64_env.sh`。在新主机上先安装运行环境并选择匹配架构的 NEST 模块。[环境安装](REPRODUCIBILITY.md) · [端到端示例](docs/project-workflow.md)
+
 ```bash
 export DNSCA_PACKAGE_ROOT="$PWD"
 export PYTHONPATH="$PWD/src"
