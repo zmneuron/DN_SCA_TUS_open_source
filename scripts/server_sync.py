@@ -171,6 +171,7 @@ def check_source(changes, removed, head, stamps, committed):
                     staged.intersection(changes | {MANIFEST}) or
                     any(stamp(p) != initial for p, initial in stamps.items())):
                 return
+            verified_tip = head
             if tree != git("rev-parse", head + "^{tree}").decode().strip():
                 commit = git("commit-tree", tree, "-p", head, "-m", "Sync server project changes").decode().strip()
                 # Apply only the published paths to the real index. Other staged blobs stay staged.
@@ -180,8 +181,10 @@ def check_source(changes, removed, head, stamps, committed):
                     data=path_list(sorted(changes | {MANIFEST})), env=dict(env, GIT_INDEX_FILE=str(merged)))
                 git("update-ref", "-m", "DN-SCA-TUS server sync", "refs/heads/main", commit, head)
                 os.replace(merged, gd / "index")
+                verified_tip = commit
             if not Path(MANIFEST).exists() or Path(MANIFEST).read_bytes() != manifest:
                 atomic(Path(MANIFEST), manifest)
+            return verified_tip
         finally:
             lock.unlink(missing_ok=True)
 
@@ -211,9 +214,9 @@ def sync_code():
         return
     ensure_private()
     committed = set(names(git("diff", "--no-renames", "--name-only", "-z", remote, head))) if head != remote else set()
-    if changes or committed:
-        check_source(changes, removed, head, stamps, committed)
-    tip = git("rev-parse", "refs/heads/main").decode().strip()
+    tip = check_source(changes, removed, head, stamps, committed) if changes or committed else head
+    if tip is None:
+        return
     if tip != remote:
         git("push", "--porcelain", "origin", tip + ":refs/heads/main")
         observed = git("ls-remote", "--exit-code", "origin", "refs/heads/main").split()[0].decode()
