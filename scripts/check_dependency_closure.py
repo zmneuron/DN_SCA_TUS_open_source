@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
+import subprocess
 from pathlib import Path
 
 
@@ -21,7 +23,15 @@ def main() -> int:
     args = parser.parse_args()
     root = args.root.resolve()
     findings = []
-    for path in sorted(root.rglob("*")):
+    if (root / ".git").exists():
+        listed = subprocess.check_output(["git", "ls-files", "-co", "--exclude-standard", "-z"], cwd=root)
+        paths = (root / os.fsdecode(name) for name in listed.split(b"\0") if name)
+    elif (root / "SHA256SUMS").is_file():
+        # The offline bundle records the same source inventory as its Git checkout.
+        paths = (root / line.split("  ", 1)[1] for line in (root / "SHA256SUMS").read_text().splitlines())
+    else:
+        paths = root.rglob("*")
+    for path in sorted(paths):
         if not path.is_file() or path.suffix.lower() not in TEXT_SUFFIXES:
             continue
         if any(part in EXCLUDED_PARTS or part.endswith(".egg-info") for part in path.parts):
