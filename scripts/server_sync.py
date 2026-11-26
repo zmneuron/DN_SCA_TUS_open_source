@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import tempfile
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 REPO = "zmneuron/DN_SCA_TUS_open_source"
@@ -281,7 +282,10 @@ def upload_bundle(files, metadata):
         for part in sorted(Path(work).glob("data.tar.zst.part-*")):
             h = checksum(part)
             record = seen.get(part.name)
-            if record and record["state"] == "starter" and not record["size"]:
+            if record and record["state"] == "starter":
+                updated = datetime.fromisoformat(record["updated_at"].replace("Z", "+00:00"))
+                if record["size"] and (datetime.now(timezone.utc) - updated).total_seconds() < 1200:
+                    raise RuntimeError("Upload is still pending for " + part.name)
                 command(["gh", "api", "-X", "DELETE", f"repos/{REPO}/releases/assets/{record['id']}"])
                 record = None
             if not record:
