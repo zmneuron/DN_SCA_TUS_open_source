@@ -48,6 +48,12 @@ python -m dn_sca_tus validate --run-dir "$run_dir" --strict
 | data/input_scaffold.hdf5、data/*.h5、data/repeats/ | 本次使用的骨架、单次或多次仿真记录 |
 | logs/simulation.log、worker_result.json、metrics/、validation_report.json | 后端日志、返回状态、分析表与分层验证结果 |
 
+2026-11-26 的独立检出复核使用本机 ARM64 环境。四个主线条件各运行 1 次，均生成 H5 并通过分析与严格软件验证。22 项相关测试通过。各条件的种子、原始 H5 哈希、运行编号和分层验证结果可用下列命令恢复。[校验数据索引](../data/server-updates.json)
+
+```bash
+python3 scripts/restore_project_data.py --path outputs/repository-verification-20261126
+```
+
 ## 当前研究进度
 
 截至项目内最近一次阶段更新（2026-10-11），G1 工程检查已通过。G2 正常生理阶段记录了 64 个固定诊断条件，其中 62 项新运行、2 项复用。合格的独立留出目标为 0，G2 尚未通过，疾病亚型仍待选择。Normal V2 在注册表中的状态为 candidate。DN25–26 属于候选分支，DN27–30 属于 proxy，DN31–59 的真实机制准入仍为 blocked。[G1 报告](../research/modeling_revision_execution_v1/G1_engineering_report.json) · [G2 报告](../research/normal_physiology_v2/G2_normal_report.json) · [扩展分支](dn_tus_candidate_workflow.md)
