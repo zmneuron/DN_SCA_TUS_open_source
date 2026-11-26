@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "generated_date": "2026-07-30",
+  "dataset_id": "research-square-rs-8129088-v1-lcn-auditory-aggregate",
+  "source_doi": "10.21203/rs.3.rs-8129088/v1",
+  "source_status": "preprint",
+  "license": "CC-BY-4.0",
+  "evidence_status": "aggregate_network_evidence_raw_data_unavailable",
+  "data_availability": {
+    "public_raw_eeg": false,
+    "public_analysis_code": false,
+    "statement": "Data are available from the corresponding authors upon reasonable request.",
+    "biorxiv_doi": "10.1101/2025.11.15.688639",
+    "europe_pmc_has_data": "N",
+    "europe_pmc_has_supplement": "N",
+    "europe_pmc_has_pdf": "N"
+  },
+  "experimental_design": {
+    "species": "Rattus norvegicus",
+    "strain": "Sprague Dawley",
+    "sex": "male",
+    "age_weeks": [
+      8,
+      10
+    ],
+    "initial_animal_count": 8,
+    "analysis_animal_counts": {
+      "LCN": 6,
+      "sham": 6,
+      "AUD": 5
+    },
+    "design": "within-subject randomized post-baseline session order",
+    "conditions": [
+      "baseline",
+      "sham_uncoupled",
+      "LCN_tFUS",
+      "AUD_tFUS"
+    ],
+    "recordings": [
+      "contralateral_M1_EEG",
+      "ipsilateral_M1_EEG",
+      "contralateral_Au1_EEG"
+    ],
+    "direct_dn_recording": false,
+    "dn_subtype_identity": false,
+    "cochlear_blockade": false,
+    "somatosensory_matched_control": false,
+    "off_focus_control": "AUD target is a sensory-route comparator, not a geometrically dose-matched DN off-focus control"
+  },
+  "sonication": {
+    "carrier_frequency_hz": 350000.0,
+    "duty_cycle_fraction": 0.5,
+    "pulse_repetition_frequency_hz": 1000.0,
+    "pulse_duration_s": 0.0005,
+    "pulse_train_duration_s": 0.3,
+    "pulse_train_repetition_interval_s": 3.0,
+    "isppa_w_per_cm2": 2.54,
+    "transducer_aperture_m": 0.025,
+    "focal_length_m": 0.0235,
+    "lateral_fwhm_m": 0.005,
+    "axial_fwhm_m": 0.029,
+    "calibration_medium": "degassed deionized water",
+    "hydrophone_model": "ONDA HNR-0500",
+    "in_situ_skull_pressure_reported": false,
+    "temperature_reported": false,
+    "mechanical_index_reported": false
+  },
+  "aggregate_observations": {
+    "LCN_trial_count": 1228,
+    "sham_trial_count": 1119,
+    "LCN_p1_n1_uv": {
+      "contralateral_M1": {
+        "mean": 28.2,
+        "sem": 6.1
+      },
+      "ipsilateral_M1": {
+        "mean": 15.5,
+        "sem": 5.3
+      },
+      "auditory_cortex": {
+        "mean": 49.3,
+        "sem": 4.9
+      }
+    },
+    "LCN_vs_baseline_p_value": 0.03,
+    "LCN_contralateral_vs_ipsilateral_M1_p_value": 0.03,
+    "LCN_early_gamma_lateralization": true,
+    "AUD_motor_lateralization_detected": false,
+    "auditory_cortex_activation_during_LCN": true,
+    "auditory_cortex_activation_during_AUD": true
+  },
+  "mechanism_constraints": [
+    "Pure auditory-only explanations are insufficient for the reported LCN-specific M1 lateralization.",
+    "Pure direct-target-only explanations are insufficient for auditory cortex activation during both targets.",
+    "A convergent target-bias plus sensory-drive route is directionally compatible with the aggregate observations."
+  ],
+  "allowed_uses": [
+    "Qualitative competition between auditory-only, target-only and convergent network models.",
+    "Direction and time-window checks for LCN-to-DTC network engagement.",
+    "Design of a future same-animal DN-focus versus auditory-control matrix."
+  ],
+  "forbidden_uses": [
+    "Fit DN_E, DN_I_local or DN_I_NO ultrasound conductance amplitudes.",
+    "Claim direct DN cellular ultrasound activation.",
+    "Quantify the fraction of direct versus auditory contribution from aggregate figures.",
+    "Treat AUD targeting as a dose-matched somatosensory or DN off-focus control.",
+    "Promote a formal DN-TUS candidate."
+  ],
+  "source_hashes": {
+    "research/open_data_v6_lcn_convergent/raw/manuscript_assets/ManuscripttFUSERPSciRepe2.docx": "1feb08e0171863c9c19bc321feff03358b3a6f43167f11316d6abe086f027e49",
+    "research/open_data_v6_lcn_convergent/raw/manuscript_assets/FigureS1.pdf": "f77be77f447b8a6f9715b211ba4a8f97e51ede0e2395160debc4936a280b77c9",
+    "research/open_data_v6_lcn_convergent/raw/manuscript_assets/manuscript.pdf": "47484dc9f70e565d0c7e8fbfb5bb3316a34035ebf6347286f67d48f26f637ec8",
+    "research/open_data_v6_lcn_convergent/biorxiv/europepmc_core.json": "197e5b2f335117b6ab3c231b8e65cc6bebcd6c3ef17082d4e8e70f0e49a147a6"
+  },
+  "data_request_assets": [
+    "research/open_data_v6_lcn_convergent/data_request/README.md",
+    "research/open_data_v6_lcn_convergent/data_request/requested_data_manifest.template.json",
+    "research/open_data_v6_lcn_convergent/data_request/author_request_draft.md"
+  ]
+}

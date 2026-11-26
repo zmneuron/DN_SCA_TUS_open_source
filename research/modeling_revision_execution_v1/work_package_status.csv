@@ -1,0 +1,25 @@
+﻿task_id,stage,title,execution_status,evidence_or_gap
+S1-01,1,基线快照与历史运行影响清单,implemented_verified,G1_engineering_report.json
+S1-02,1,完整记录群体与固定时间窗,implemented_verified,G1_engineering_report.json
+S1-03,1,科学状态与真实事件窗口,implemented_verified,G1_engineering_report.json
+S1-04,1,消融组合与因果层级,implemented_verified,G1_engineering_report.json
+S1-05,1,反转电位与实际膜电流一致,implemented_verified,G1_engineering_report.json
+S1-06,1,统一声学暴露合同,implemented_verified,G1_engineering_report.json
+S1-07,1,显式候选能力与有效配置来源,implemented_verified,G1_engineering_report.json
+S1-08,1,集成验收与选择性重分析,implemented_verified,G1_engineering_report.json
+S2-01,2,细胞身份、参考域与能力目标,partially_implemented,11 source priors separated by reference domain; raw targets and held-out split unavailable
+S2-02,2,真实单细胞基准,partially_implemented,15 intrinsic and 4 rebound real NEST diagnostics; biological validation pending
+S2-03,2,实际突触波形与短时可塑性,partially_implemented,9 actual PC synapse diagnostics; MF/NO/local and train/recovery validation pending
+S2-04,2,PC-DN-IO 时序及连接特异性,partially_implemented,4 paired PC-DN probes with connection-off controls; full network specificity pending
+S2-05,2,真实输出驱动的分层校准,partially_implemented,Parameter-only objective disabled; bounded observed-response evaluator implemented; no fitting performed
+S2-06,2,零超声独立验证与候选冻结,not_completed,No independently validated normal candidate or convergence report
+S3-01,3,SCA 亚型与病程定型,not_started,Previous scientific gate and source-qualified data required
+S3-02,3,同父网络的疾病状态与独立病变分支,not_started,Previous scientific gate and source-qualified data required
+S3-03,3,疾病联合表型与零超声桥接,not_started,Previous scientific gate and source-qualified data required
+S4-01,4,真实匹配声场与温度时程,not_started,Previous scientific gate and source-qualified data required
+S4-02,4,机制选择与方向标签解耦,not_started,Previous scientific gate and source-qualified data required
+S4-03,4,四状态与混杂对照矩阵,not_started,Previous scientific gate and source-qualified data required
+S4-04,4,不确定性与直接归因报告,not_started,Previous scientific gate and source-qualified data required
+S5-01,5,主功能终点和动物数据合同,not_started,Previous scientific gate and source-qualified data required
+S5-02,5,动物分组留出与读出性能,not_started,Previous scientific gate and source-qualified data required
+S5-03,5,疾病治疗条件的独立功能检验,not_started,Previous scientific gate and source-qualified data required

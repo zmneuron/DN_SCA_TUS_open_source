@@ -1,0 +1,33 @@
+{
+  "audit_date_Asia_Taipei": "2026-10-11",
+  "tests_collected": 529,
+  "test_invocations": [
+    {
+      "command": "source scripts/activate_arm64_env.sh && timeout 300 python -m pytest -q --durations=12",
+      "exit_code": 124,
+      "passed_test_progress_markers": 462,
+      "limit_seconds": 300,
+      "interrupted_test": "tests/unit/test_sca1_metadata_correction.py::test_author_correction_resolves_primary_mapping_but_invalidates_table_counts"
+    },
+    {
+      "command": "source scripts/activate_arm64_env.sh && timeout 240 python -u - [pytest.main with 67 uncompleted collected node ids]",
+      "exit_code": 124,
+      "explicit_passed_node_ids": 46,
+      "limit_seconds": 240,
+      "interrupted_test": "tests/unit/test_whs_purkinje_spatial_proxy.py::test_whs_proxy_does_not_claim_purkinje_dn_or_formal_resolution"
+    }
+  ],
+  "total_distinct_test_passes_observed": 508,
+  "assertion_failures_observed": 0,
+  "uncompleted_tests": 21,
+  "full_suite_completed": false,
+  "pass_count_basis": "462 initial dot progress markers plus 46 distinct verbose PASSED node ids; no completed test was scheduled again in the second invocation.",
+  "uncompleted_scope": "WHS atlas registration reproducibility, CLI, coordinate projection and histology audits; see pytest_uncompleted_nodeids.txt. No assertion outcome is assigned to an interrupted test.",
+  "bounded_execution_note": "Both calls reached their explicit timeout. This is incomplete test execution, not a full-suite pass or an assertion failure.",
+  "audit_probes_completed": 10,
+  "probe_command": "source scripts/activate_arm64_env.sh && python research/modeling_audit_20261011/verify_modeling_findings.py --output research/modeling_audit_20261011/probe_results.json",
+  "protected_source_count": 23,
+  "protected_sources_unchanged": true,
+  "no_new_full_network_or_animal_experiment": true,
+  "new_defects_are_probe_findings_not_failures_of_existing_tests": true
+}

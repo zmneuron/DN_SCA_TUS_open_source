@@ -1,0 +1,10 @@
+protocol_id,expected_direction,carrier_freq_hz,pressure_peak_kpa,prf_hz,duty_cycle,pulse_width_ms,train_duration_ms,role,status
+enhancement_low_neighbor,enhancement,500000,75,500,0.10,0.20,250,pressure_neighbor,preregistered_starting_point
+enhancement_sentinel,enhancement,500000,100,500,0.10,0.20,250,primary_sentinel,preregistered_starting_point
+enhancement_high_neighbor,enhancement,500000,125,500,0.10,0.20,250,pressure_neighbor,preregistered_starting_point
+biphasic_low_neighbor,biphasic_enhancement_then_suppression,500000,225,1000,0.10,0.10,500,pressure_neighbor,preregistered_starting_point
+biphasic_sentinel,biphasic_enhancement_then_suppression,500000,300,1000,0.10,0.10,500,primary_sentinel,preregistered_starting_point
+biphasic_high_neighbor,biphasic_enhancement_then_suppression,500000,375,1000,0.10,0.10,500,pressure_neighbor_requires_safety_clearance,preregistered_starting_point
+suppression_low_neighbor,suppression,500000,225,1000,0.30,0.30,1500,pressure_neighbor,preregistered_starting_point
+suppression_sentinel,suppression,500000,300,1000,0.30,0.30,1500,primary_sentinel,preregistered_starting_point
+suppression_high_neighbor,suppression,500000,375,1000,0.30,0.30,1500,pressure_neighbor_requires_safety_clearance,preregistered_starting_point

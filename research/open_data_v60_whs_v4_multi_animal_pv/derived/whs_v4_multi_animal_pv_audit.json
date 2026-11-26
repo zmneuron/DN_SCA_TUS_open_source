@@ -1,0 +1,235 @@
+{
+  "schema_version": "dnsca.whs_v4_multi_animal_pv_audit.v1",
+  "status": "four_animal_whs_v4_pv_object_center_trends_available_without_purkinje_identity",
+  "contract": {
+    "contract_version": "v60.1",
+    "status": "frozen_before_multi_animal_v4_projection",
+    "frozen_date": "2026-08-02",
+    "purpose": "Project all available PV object centers from four rats through their section-specific nonlinear WHS v4 anchorings and report animal-level spatial trends without treating objects as independent biological replicates.",
+    "input_cohort": {
+      "animal_ids": [
+        "25203",
+        "25204",
+        "25205",
+        "25206"
+      ],
+      "animal_count": 4,
+      "sex": "female",
+      "strain": "Sprague-Dawley",
+      "object_identity": "parvalbumin-positive segmented object",
+      "purkinje_specific": false
+    },
+    "preconditions": {
+      "v59_cross_animal_mapping_gate_required": true,
+      "section_mapping_formula": "v4_section_number = 4 * legacy_section_number - 1",
+      "legacy_resize_factor": 0.15,
+      "legacy_image_dimension_rule": "floor(original anchoring width or height multiplied by 0.15)",
+      "missing_object_sections_are_allowed_if_no rows reference them": true
+    },
+    "pre_registered_technical_thresholds": {
+      "object_center_legacy_image_bounds_fraction_min_per_animal": 1.0,
+      "section_mapping_fraction_min_per_animal": 1.0,
+      "nonlinear_transform_success_fraction_min_per_animal": 0.999,
+      "inside_whs_v4_atlas_fraction_min_per_animal": 0.95,
+      "all_four_animals_required": true
+    },
+    "pre_registered_outputs": {
+      "primary_animal_level": [
+        "fraction of object centers in WHS v4 molecular cerebellar layer label 4",
+        "fraction of object centers in WHS v4 cerebellum unspecified label 5",
+        "fraction of object centers outside atlas or nonlinear triangulation",
+        "number of object-bearing sections"
+      ],
+      "secondary_descriptive": [
+        "animal-level median, minimum, maximum and coefficient of variation",
+        "leave-one-animal-out mean fractions",
+        "legacy WHS v2 to nonlinear WHS v4 label transition counts",
+        "all WHS v4 label counts per animal"
+      ],
+      "inferential_rule": "No object-level p-value or confidence interval may be interpreted as an animal-level biological inference; n=4 is reported descriptively."
+    },
+    "input_sha256": {
+      "Rat_25203_quantifier_IEB_Objects_All.csv": "7cd26dc27d378ccfb565f354e7829aa4728579c30a8921a294670884769405f8",
+      "Rat_25204_quantifier_IEB_Objects_All.csv": "e8ae3eaf03b1a6f9e2eb65641164aec735c3dcd345a7519a0c69baa70e31a754",
+      "Rat_25205_quantifier_IEB_Objects_All.csv": "42074ded751c7720ab6c5f34306a4e8ab46f7c371a4e02f4de95e7bfdeea9aad",
+      "Rat_25206_quantifier_IEB_Objects_All.csv": "fdde3afc9bf19ecacf9116e886a97edf5fd7b518115c55267e5550c55cb78b8a",
+      "PVRat_25203_anchoring.xml": "c5b10f8562306b71a84abe4d76142e5451293a6a7fc83dd8b04ec7c91a02b9dc",
+      "PVRat_25204_anchoring.xml": "5c410d85e8d05bdc6f48b2478bd8ba5747889dd22aa52e9fe0d055c545f6f3c3",
+      "25205_PVRat_attemptArthur_curIEB.xml": "a81474c9acc84f312429893c3d02ee8540bb64e9bdf28e33f75a43a262ce80e0",
+      "PVRat_25206_anchoring.xml": "9a46cbac5d640475aafe0f7f60b744f239bad9c56dc62ac5a3579735ac48539e",
+      "Rat25203_anchoring_parv.json": "98cfe69408b23b379bc73413bce5efb9f4d3def7e5ec36e8b2f3f860362e31c4",
+      "Rat25204_anchoring_parv.json": "6448fba64a9d8ab64bb7ba81a585630370fb97dc4567c6856f3c53a0719e020e",
+      "Rat25205_anchoring_parv.json": "6c31813225f0e50d57c5ed506528c226f795bdb5124b439e6ba6546d7d0d3a6f",
+      "Rat25206_anchoring_parv.json": "28e323795b96cb853e66fd1fdb54b6cde908603eb3491e6eb0b077092564b612",
+      "WHS_SD_rat_atlas_v4.01.nii.gz": "40d45344e9b5ef6b2c22ad9c834d69f34ed2a57b4e4300b6570813769c694cde",
+      "WHS_SD_rat_atlas_v4.01.label": "e30991cfce0ff03d1aba6bc10f2863fbe78087b7e380e7ecb508fcbd235839e7"
+    },
+    "allowed_claims": {
+      "multi_animal_whs_v4_pv_object_center_spatial_trend": true,
+      "cross_atlas_version_transition_audit": true
+    },
+    "prohibited_claims": {
+      "pv_objects_are_purkinje_cells": true,
+      "purkinje_soma_layer_mask_available": true,
+      "object_count_is_animal_replication": true,
+      "direct_dn_ultrasound_response": true,
+      "direct_dn_parameter_optimization_allowed": true,
+      "formal_candidate_promotion_allowed": true
+    }
+  },
+  "animal_summaries": {
+    "25203": {
+      "animal_id": "25203",
+      "object_count": 332266,
+      "object_bearing_section_count": 50,
+      "anchored_section_count": 52,
+      "empty_anchored_section_count": 2,
+      "legacy_bounds_fraction": 1.0,
+      "section_mapping_fraction": 1.0,
+      "nonlinear_transform_success_fraction": 1.0,
+      "inside_atlas_fraction": 0.9975080206822244,
+      "molecular_layer_label_4_count": 19560,
+      "molecular_layer_label_4_fraction_of_inside": 0.05901556248830852,
+      "cerebellum_unspecified_label_5_count": 19125,
+      "cerebellum_unspecified_label_5_fraction_of_inside": 0.05770309982560841,
+      "unassigned_or_out_of_bounds_count": 828,
+      "legacy_whs_v2_clear_label_count": 13759,
+      "legacy_whs_v2_clear_label_fraction": 0.041409593518446065
+    },
+    "25204": {
+      "animal_id": "25204",
+      "object_count": 411081,
+      "object_bearing_section_count": 50,
+      "anchored_section_count": 51,
+      "empty_anchored_section_count": 1,
+      "legacy_bounds_fraction": 1.0,
+      "section_mapping_fraction": 1.0,
+      "nonlinear_transform_success_fraction": 1.0,
+      "inside_atlas_fraction": 0.9958475336977384,
+      "molecular_layer_label_4_count": 25362,
+      "molecular_layer_label_4_fraction_of_inside": 0.06195312843512289,
+      "cerebellum_unspecified_label_5_count": 29255,
+      "cerebellum_unspecified_label_5_fraction_of_inside": 0.07146276998539233,
+      "unassigned_or_out_of_bounds_count": 1707,
+      "legacy_whs_v2_clear_label_count": 15741,
+      "legacy_whs_v2_clear_label_fraction": 0.03829172352893955
+    },
+    "25205": {
+      "animal_id": "25205",
+      "object_count": 637562,
+      "object_bearing_section_count": 54,
+      "anchored_section_count": 54,
+      "empty_anchored_section_count": 0,
+      "legacy_bounds_fraction": 1.0,
+      "section_mapping_fraction": 1.0,
+      "nonlinear_transform_success_fraction": 1.0,
+      "inside_atlas_fraction": 1.0,
+      "molecular_layer_label_4_count": 75288,
+      "molecular_layer_label_4_fraction_of_inside": 0.1180873389568387,
+      "cerebellum_unspecified_label_5_count": 88122,
+      "cerebellum_unspecified_label_5_fraction_of_inside": 0.1382171459403164,
+      "unassigned_or_out_of_bounds_count": 0,
+      "legacy_whs_v2_clear_label_count": 17166,
+      "legacy_whs_v2_clear_label_fraction": 0.026924440289728686
+    },
+    "25206": {
+      "animal_id": "25206",
+      "object_count": 473084,
+      "object_bearing_section_count": 53,
+      "anchored_section_count": 53,
+      "empty_anchored_section_count": 0,
+      "legacy_bounds_fraction": 1.0,
+      "section_mapping_fraction": 1.0,
+      "nonlinear_transform_success_fraction": 1.0,
+      "inside_atlas_fraction": 1.0,
+      "molecular_layer_label_4_count": 43088,
+      "molecular_layer_label_4_fraction_of_inside": 0.09107896272120808,
+      "cerebellum_unspecified_label_5_count": 52490,
+      "cerebellum_unspecified_label_5_fraction_of_inside": 0.1109528117628159,
+      "unassigned_or_out_of_bounds_count": 0,
+      "legacy_whs_v2_clear_label_count": 0,
+      "legacy_whs_v2_clear_label_fraction": 0.0
+    }
+  },
+  "animal_gate_results": {
+    "25203": {
+      "legacy_image_bounds": true,
+      "section_mapping": true,
+      "nonlinear_transform": true,
+      "inside_atlas": true
+    },
+    "25204": {
+      "legacy_image_bounds": true,
+      "section_mapping": true,
+      "nonlinear_transform": true,
+      "inside_atlas": true
+    },
+    "25205": {
+      "legacy_image_bounds": true,
+      "section_mapping": true,
+      "nonlinear_transform": true,
+      "inside_atlas": true
+    },
+    "25206": {
+      "legacy_image_bounds": true,
+      "section_mapping": true,
+      "nonlinear_transform": true,
+      "inside_atlas": true
+    }
+  },
+  "animal_level_descriptive_statistics": {
+    "molecular_layer_label_4_fraction": {
+      "mean": 0.08253374815036954,
+      "median": 0.07651604557816549,
+      "minimum": 0.05901556248830852,
+      "maximum": 0.1180873389568387,
+      "standard_deviation": 0.02777136100370483,
+      "coefficient_of_variation": 0.3364849122459306
+    },
+    "cerebellum_unspecified_label_5_fraction": {
+      "mean": 0.09458395687853327,
+      "median": 0.09120779087410412,
+      "minimum": 0.05770309982560841,
+      "maximum": 0.1382171459403164,
+      "standard_deviation": 0.036817484515873904,
+      "coefficient_of_variation": 0.38925718198865056
+    },
+    "animal_count": 4,
+    "inference_allowed": false,
+    "reason": "The animal is the biological unit and n=4 supports descriptive variability only; the approximately 1.85 million objects are not independent replicates."
+  },
+  "gates": {
+    "v59_mapping_precondition_passed": true,
+    "four_animal_projection_complete": true,
+    "animal_level_variability_available": true,
+    "multi_animal_whs_v4_pv_spatial_trend_available": true,
+    "purkinje_specific_identity_available": false,
+    "purkinje_soma_layer_mask_available": false,
+    "direct_DN_parameter_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  },
+  "blockers": [
+    "PV-positive segmented objects are not Purkinje-specific and include non-Purkinje populations.",
+    "The object masks originate from the legacy segmentation workflow rather than an independently repeated WHS v4 segmentation.",
+    "All four animals are adult female Sprague-Dawley rats, so sex and strain generalization are unavailable.",
+    "n=4 supports descriptive animal-level variability, not a definitive population estimate.",
+    "No subject-specific skull CT, acoustic field, direct DN recording or ultrasound perturbation is present."
+  ],
+  "interpretation": "All available PV object centers from four animals are now reprojected through their section-specific nonlinear WHS v4 anchorings. This replaces the v59 single-section technical trend with a four-animal descriptive spatial trend and quantifies cross-animal variation. It still cannot identify Purkinje somata, define a Purkinje layer, calibrate direct DN ultrasound mechanisms or open formal optimization gates.",
+  "source_assets": {
+    "research/open_data_v56_purkinje_spatial_assets/raw/WHS_SD_rat_atlas_v4.01.nii.gz": "40d45344e9b5ef6b2c22ad9c834d69f34ed2a57b4e4300b6570813769c694cde",
+    "research/open_data_v56_purkinje_spatial_assets/raw/WHS_SD_rat_atlas_v4.01.label": "e30991cfce0ff03d1aba6bc10f2863fbe78087b7e380e7ecb508fcbd235839e7",
+    "research/open_data_v57_whs_purkinje_histology/raw/Rat_25203_quantifier_IEB_Objects_All.csv": "7cd26dc27d378ccfb565f354e7829aa4728579c30a8921a294670884769405f8",
+    "research/open_data_v59_whs_v4_section_mapping/raw/PVRat_25203_anchoring.xml": "c5b10f8562306b71a84abe4d76142e5451293a6a7fc83dd8b04ec7c91a02b9dc",
+    "research/open_data_v57_whs_purkinje_histology/raw/Rat25203_anchoring_parv.json": "98cfe69408b23b379bc73413bce5efb9f4d3def7e5ec36e8b2f3f860362e31c4",
+    "research/open_data_v57_whs_purkinje_histology/raw/Rat_25204_quantifier_IEB_Objects_All.csv": "e8ae3eaf03b1a6f9e2eb65641164aec735c3dcd345a7519a0c69baa70e31a754",
+    "research/open_data_v59_whs_v4_section_mapping/raw/PVRat_25204_anchoring.xml": "5c410d85e8d05bdc6f48b2478bd8ba5747889dd22aa52e9fe0d055c545f6f3c3",
+    "research/open_data_v57_whs_purkinje_histology/raw/Rat25204_anchoring_parv.json": "6448fba64a9d8ab64bb7ba81a585630370fb97dc4567c6856f3c53a0719e020e",
+    "research/open_data_v57_whs_purkinje_histology/raw/Rat_25205_quantifier_IEB_Objects_All.csv": "42074ded751c7720ab6c5f34306a4e8ab46f7c371a4e02f4de95e7bfdeea9aad",
+    "research/open_data_v58_whs_v4_coordinate_pilot/raw/25205_PVRat_attemptArthur_curIEB.xml": "a81474c9acc84f312429893c3d02ee8540bb64e9bdf28e33f75a43a262ce80e0",
+    "research/open_data_v57_whs_purkinje_histology/raw/Rat25205_anchoring_parv.json": "6c31813225f0e50d57c5ed506528c226f795bdb5124b439e6ba6546d7d0d3a6f",
+    "research/open_data_v57_whs_purkinje_histology/raw/Rat_25206_quantifier_IEB_Objects_All.csv": "fdde3afc9bf19ecacf9116e886a97edf5fd7b518115c55267e5550c55cb78b8a",
+    "research/open_data_v59_whs_v4_section_mapping/raw/PVRat_25206_anchoring.xml": "9a46cbac5d640475aafe0f7f60b744f239bad9c56dc62ac5a3579735ac48539e",
+    "research/open_data_v57_whs_purkinje_histology/raw/Rat25206_anchoring_parv.json": "28e323795b96cb853e66fd1fdb54b6cde908603eb3491e6eb0b077092564b612"
+  }
+}

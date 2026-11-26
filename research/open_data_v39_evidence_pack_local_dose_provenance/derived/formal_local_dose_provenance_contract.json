@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "frozen_date": "2026-08-01",
+  "status": "frozen_before_readiness_integration",
+  "required_formal_components": [
+    "local pressure uncertainty",
+    "pressure evidence method and SHA-256",
+    "protocol-matched pressure evidence",
+    "pressure calibration error at most 10 percent",
+    "explicit reusable pressure calibration license",
+    "hydrophone identity and calibration date for measured pressure",
+    "formal acoustic field asset SHA-256 for modeled pressure",
+    "temperature evidence method and SHA-256",
+    "protocol-matched temperature evidence",
+    "explicit reusable temperature evidence license",
+    "mechanical index consistent with local pressure and carrier frequency"
+  ],
+  "compatibility_rule": "Legacy local-dose records remain readable in pilot mode but are screening-only and cannot enter formal DN54 or candidate promotion.",
+  "rejection_rule": "A provider string and numeric pressure, temperature and MI values alone must never establish formal local-dose provenance."
+}

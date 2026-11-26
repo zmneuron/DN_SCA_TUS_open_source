@@ -1,0 +1,854 @@
+{
+  "schema_version": 1,
+  "dataset_id": "dandi-000173-tfus-s1",
+  "metadata": {
+    "repository": "DANDI",
+    "identifier": "DANDI:000173",
+    "version": "0.220927.0404",
+    "doi": "10.48324/dandi.000173/0.220927.0404",
+    "title": "Neural Spiking Data in Primary Somatosensory Cortex before and after Transcranial Focused Ultrasound Stimulation in Rats",
+    "license": [
+      "spdx:CC0-1.0"
+    ],
+    "access": [
+      {
+        "status": "dandi:OpenAccess",
+        "schemaKey": "AccessRequirements"
+      }
+    ],
+    "description": "In this study, we investigate how transcranial focused ultrasound (tFUS) modulates neural interaction and response to peripheral electrical limb stimulation through intracranial multi-electrode recordings in the rat somatosensory cortex. Rats were anesthetized using isoflurane anesthesia at 2%. Recordings were taken while delivering peripheral electrical stimulation once every 5 seconds to analyze the neural response in the rat S1HL region, before and after ultrasound. We delivered ultrasound for 5 minutes in a pulsed pattern at 5 different stimulation repetition frequencies (10 Hz, 50 Hz, 75 Hz, 100 Hz, and 125 Hz) to induce frequency dependent plasticity in a manner similar to that found following tetanic electrical stimulation. The fundamental frequency of ultrasound used was 0.5 MHz, the pulse repetition frequency (PRF) was 3 kHz, and the total duty cycle was 36%. This dataset includes spike timing data from the recordings including time before and after ultrasound stimulation, for both true ultrasound conditions and sham ultrasound conditions in which ultrasound is directed off target. Details of the study are in the following publication: S. Ramachandran, X. Niu, K. Yu, B. He, \"Transcranial ultrasound neuromodulation induces neuronal correlation change in the rat somatosensory cortex\", 2022 J. Neural Eng. 19 056002 https://pubmed.ncbi.nlm.nih.gov/35947970/. Please cite this publication if you would use a portion of the data. ",
+    "asset_count": 118,
+    "storage_size": 240963992
+  },
+  "download_root": "/root/work/DN_SCA_TUS_open_source/research/open_data_v3/raw/dandi-000173-tfus-s1",
+  "file_count": 118,
+  "downloaded_size": 240963992,
+  "files": [
+    {
+      "path": "sub-BH243/sub-BH243.nwb",
+      "size": 1087856,
+      "sha256": "e376acd1ced3eec1d804ce97521c859996907bbbd229ad65abb2f4b5d7aa814e",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/4bf2f2ae-3d6e-4f7d-86a7-a8d39f5c3b71/download/"
+    },
+    {
+      "path": "sub-BH243/sub-BH243_ses-20211103_obj-1dppqzr.nwb",
+      "size": 1087856,
+      "sha256": "e376acd1ced3eec1d804ce97521c859996907bbbd229ad65abb2f4b5d7aa814e",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/90bb5930-ca86-45d9-937f-ead45be74aaa/download/"
+    },
+    {
+      "path": "sub-BH243/sub-BH243_ses-20211103_obj-1okdjl.nwb",
+      "size": 1040496,
+      "sha256": "ebfc0a747396bb001980892ed5dab34228e05e109583278fa0b1583f1794d3d5",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/e347788b-bb73-472c-8e70-f023e2af78c3/download/"
+    },
+    {
+      "path": "sub-BH243/sub-BH243_ses-20211103_obj-hmtn3m.nwb",
+      "size": 1040496,
+      "sha256": "ebfc0a747396bb001980892ed5dab34228e05e109583278fa0b1583f1794d3d5",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/e177d1f3-a258-4216-99db-8ed68695ffc2/download/"
+    },
+    {
+      "path": "sub-BH243/sub-BH243_ses-20211103_obj-zp74wq.nwb",
+      "size": 1087856,
+      "sha256": "e376acd1ced3eec1d804ce97521c859996907bbbd229ad65abb2f4b5d7aa814e",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/7982ec62-9730-4c60-88d7-5f77d7829f77/download/"
+    },
+    {
+      "path": "sub-BH245/sub-BH245_ses-20211103_obj-1epads6.nwb",
+      "size": 4021656,
+      "sha256": "7b4afa15aa14b026dc2c55645f935a2c0120ed47300b996d13fe6f84b69ce36c",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/dbfe38e0-b2eb-4ea8-b596-d0945c89f739/download/"
+    },
+    {
+      "path": "sub-BH245/sub-BH245_ses-20211103_obj-9xn76d.nwb",
+      "size": 3417280,
+      "sha256": "22d87db1057c7ac5c84ff45a2ba56883e4a005d790bbb5ba9779be66ced3b022",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/286d3385-77ff-4341-b690-65bf19af3c6a/download/"
+    },
+    {
+      "path": "sub-BH245/sub-BH245_ses-20211104_obj-7960l3.nwb",
+      "size": 4021656,
+      "sha256": "7b4afa15aa14b026dc2c55645f935a2c0120ed47300b996d13fe6f84b69ce36c",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/5b380285-f8bd-4064-810f-b882dfeef317/download/"
+    },
+    {
+      "path": "sub-BH245/sub-BH245_ses-20211104_obj-aa165m.nwb",
+      "size": 3417280,
+      "sha256": "22d87db1057c7ac5c84ff45a2ba56883e4a005d790bbb5ba9779be66ced3b022",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/0c74cf1d-c218-4344-9fca-d5517caf0854/download/"
+    },
+    {
+      "path": "sub-BH246/sub-BH246_ses-20211103_obj-3g55tj.nwb",
+      "size": 1818296,
+      "sha256": "8ada4d4e7c6e8d51b71fe35ae07c19dca2c5ea793816429f8cf71ff1601fac7d",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/860b5bb0-9002-4d9d-bafb-cc643c68ab3c/download/"
+    },
+    {
+      "path": "sub-BH246/sub-BH246_ses-20211103_obj-4u4gpn.nwb",
+      "size": 1582768,
+      "sha256": "252370eab0c7fc195fb6d3d8f3a779cb4b3f1057ab5ee10306acfe2f746c0880",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/3f590ccd-27c0-4d30-87d1-4f0432f1c962/download/"
+    },
+    {
+      "path": "sub-BH246/sub-BH246_ses-20211105_obj-1125ny5.nwb",
+      "size": 1818296,
+      "sha256": "8ada4d4e7c6e8d51b71fe35ae07c19dca2c5ea793816429f8cf71ff1601fac7d",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/f49525ca-2d79-4350-8459-b31cb567c724/download/"
+    },
+    {
+      "path": "sub-BH246/sub-BH246_ses-20211105_obj-118vu8x.nwb",
+      "size": 1582768,
+      "sha256": "252370eab0c7fc195fb6d3d8f3a779cb4b3f1057ab5ee10306acfe2f746c0880",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/05a53f3a-adf3-416e-afd0-e492dd0c38f5/download/"
+    },
+    {
+      "path": "sub-BH247/sub-BH247_ses-20211103_obj-17c0hsb.nwb",
+      "size": 6177240,
+      "sha256": "1b8457612b811e389c6dcb81e49433b7570b0835b4b66356cce38d3114eaa1ce",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/5cf84587-c4db-4ebf-8b88-55533c14d90c/download/"
+    },
+    {
+      "path": "sub-BH247/sub-BH247_ses-20211103_obj-1cwhslw.nwb",
+      "size": 8550848,
+      "sha256": "dc004e4706cb4624effe0b9510d032d672c61585aee6b1aca31360cb57bac2aa",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/d2ac60c4-0d13-4144-a3d6-a3bdb1127e03/download/"
+    },
+    {
+      "path": "sub-BH247/sub-BH247_ses-20211106_obj-oggyox.nwb",
+      "size": 8550848,
+      "sha256": "dc004e4706cb4624effe0b9510d032d672c61585aee6b1aca31360cb57bac2aa",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/58273a28-f82b-4e2d-95da-4aaacc227cab/download/"
+    },
+    {
+      "path": "sub-BH247/sub-BH247_ses-20211106_obj-pwk7u2.nwb",
+      "size": 6177240,
+      "sha256": "1b8457612b811e389c6dcb81e49433b7570b0835b4b66356cce38d3114eaa1ce",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/e9909f11-4585-4e95-8f3d-bcc9bbe4df1a/download/"
+    },
+    {
+      "path": "sub-BH248/sub-BH248_ses-20211103_obj-1koag1a.nwb",
+      "size": 3425520,
+      "sha256": "c035a2febcd1a6656c83e1ced070992250f62da1dd654c86ce5b95e98afddef6",
+      "status": "downloaded_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/039c571f-b2d7-4187-b953-3d63a3e2550c/download/"
+    },
+    {
+      "path": "sub-BH248/sub-BH248_ses-20211103_obj-xdta1j.nwb",
+      "size": 3293968,
+      "sha256": "885362e735256a988480cafa55cd42301092f9a66d395a280c3ac958297e2091",
+      "status": "downloaded_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/37f8673c-ea54-4f8a-bfc4-997438bb6db1/download/"
+    },
+    {
+      "path": "sub-BH248/sub-BH248_ses-20211107_obj-13j2ha0.nwb",
+      "size": 3293968,
+      "sha256": "885362e735256a988480cafa55cd42301092f9a66d395a280c3ac958297e2091",
+      "status": "downloaded_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/2ec78ae8-39a2-41ce-85ad-93a848987a64/download/"
+    },
+    {
+      "path": "sub-BH248/sub-BH248_ses-20211107_obj-1hklyrh.nwb",
+      "size": 3425520,
+      "sha256": "c035a2febcd1a6656c83e1ced070992250f62da1dd654c86ce5b95e98afddef6",
+      "status": "downloaded_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/198ad610-ccfb-448c-bcfc-1c17bccd187f/download/"
+    },
+    {
+      "path": "sub-BH249/sub-BH249_ses-20211103_obj-101glrx.nwb",
+      "size": 4897800,
+      "sha256": "9843727970f7ee2ebdae3923aef77feead48a097e78020dd639e6f411267b23c",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/3f7878e1-abd9-4835-a94c-9d28e9e8cab7/download/"
+    },
+    {
+      "path": "sub-BH249/sub-BH249_ses-20211103_obj-1a3enbi.nwb",
+      "size": 5495800,
+      "sha256": "89bd7e67a311cf61b595f5467f3edc49279a4893b39eac5ea70a08dcb3631247",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/dab99a78-64b4-4e3b-a0c1-210cd2ea9c45/download/"
+    },
+    {
+      "path": "sub-BH249/sub-BH249_ses-20211103_obj-b5y5m6.nwb",
+      "size": 3973776,
+      "sha256": "cac6a2eadfcc07b612ed976c7ebe97c3a9f006586fde1bf2f3d243e093ed78c9",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/a4655a55-6901-4e7f-844c-7d8e4873eb1b/download/"
+    },
+    {
+      "path": "sub-BH249/sub-BH249_ses-20211108_obj-1gyvr1i.nwb",
+      "size": 3973776,
+      "sha256": "cac6a2eadfcc07b612ed976c7ebe97c3a9f006586fde1bf2f3d243e093ed78c9",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/d540570b-1db8-43da-847a-f14b89fd5e70/download/"
+    },
+    {
+      "path": "sub-BH249/sub-BH249_ses-20211108_obj-1sbgoas.nwb",
+      "size": 5495800,
+      "sha256": "89bd7e67a311cf61b595f5467f3edc49279a4893b39eac5ea70a08dcb3631247",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/56e3d382-ab72-49e8-81ce-a7be762209c6/download/"
+    },
+    {
+      "path": "sub-BH249/sub-BH249_ses-20211108_obj-gvug5l.nwb",
+      "size": 4897800,
+      "sha256": "9843727970f7ee2ebdae3923aef77feead48a097e78020dd639e6f411267b23c",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/65641f30-614d-4ccd-9e5a-c1efb25ee153/download/"
+    },
+    {
+      "path": "sub-BH250/sub-BH250_ses-20211103_obj-1effznk.nwb",
+      "size": 2517688,
+      "sha256": "9d5adf756b500915917b8704e0ff3b958332f3076099661febbcffb332fbaf93",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/c6b9c8c2-4056-40ad-a82e-e16ecec5d192/download/"
+    },
+    {
+      "path": "sub-BH250/sub-BH250_ses-20211103_obj-1w64gxv.nwb",
+      "size": 3989240,
+      "sha256": "af3dc0205bc27695ebdd09d96b1c574da5bcb3814324c1a752e5e29dc8000d7c",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/c2083a84-c98e-4509-9005-08f239f293db/download/"
+    },
+    {
+      "path": "sub-BH250/sub-BH250_ses-20211103_obj-q4v2gq.nwb",
+      "size": 1560144,
+      "sha256": "c832eab8d3c2c23e3360d7f5171ea1f04fa60779bdbf3281bd32205098b2b049",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/9740b360-a9c6-4b9f-88e7-19f5bb1cb821/download/"
+    },
+    {
+      "path": "sub-BH250/sub-BH250_ses-20211109_obj-1kx99p5.nwb",
+      "size": 3989240,
+      "sha256": "af3dc0205bc27695ebdd09d96b1c574da5bcb3814324c1a752e5e29dc8000d7c",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/e5952559-2c74-42b4-93b3-923012292afe/download/"
+    },
+    {
+      "path": "sub-BH250/sub-BH250_ses-20211109_obj-1pgs3t2.nwb",
+      "size": 1560144,
+      "sha256": "c832eab8d3c2c23e3360d7f5171ea1f04fa60779bdbf3281bd32205098b2b049",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/f667af4d-0057-4319-a4f7-780f504de036/download/"
+    },
+    {
+      "path": "sub-BH250/sub-BH250_ses-20211109_obj-3wllbl.nwb",
+      "size": 2517688,
+      "sha256": "9d5adf756b500915917b8704e0ff3b958332f3076099661febbcffb332fbaf93",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/6fb78f61-478d-4673-bbfa-239f23b78f82/download/"
+    },
+    {
+      "path": "sub-BH251/sub-BH251_ses-20211103_obj-ejk4qb.nwb",
+      "size": 4110912,
+      "sha256": "e8848f401f2a8b5860ae20c789669e908e17dd5c791a4185c1c9f76d10362bff",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/2436fbf8-0d40-47c6-82ad-73611d53abd5/download/"
+    },
+    {
+      "path": "sub-BH251/sub-BH251_ses-20211103_obj-rdeya.nwb",
+      "size": 2578624,
+      "sha256": "e1e4ba20ba13cdbc9b1ed4c9c1a9d73c01ccfd1dde2ee5da044dd10f9dd2478c",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/e44a782c-c5ec-4e5d-a1b3-671e58f5c77d/download/"
+    },
+    {
+      "path": "sub-BH251/sub-BH251_ses-20211110_obj-1ylbnyz.nwb",
+      "size": 4110912,
+      "sha256": "e8848f401f2a8b5860ae20c789669e908e17dd5c791a4185c1c9f76d10362bff",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/427c9c63-cf12-4c94-9edc-0fda8520dd70/download/"
+    },
+    {
+      "path": "sub-BH251/sub-BH251_ses-20211110_obj-t53ap5.nwb",
+      "size": 2578624,
+      "sha256": "e1e4ba20ba13cdbc9b1ed4c9c1a9d73c01ccfd1dde2ee5da044dd10f9dd2478c",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/60075522-d612-4081-b358-62ea23bec6a5/download/"
+    },
+    {
+      "path": "sub-BH252/sub-BH252_ses-20211103_obj-1nyjp0o.nwb",
+      "size": 1119248,
+      "sha256": "2c7edad5caf39eb4985c2ab44d54404a674a3055fe9ddbdbf9d53222b79ce75b",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/65a67712-9bd0-49e8-bed4-c893fc9920cc/download/"
+    },
+    {
+      "path": "sub-BH252/sub-BH252_ses-20211103_obj-jf6sa7.nwb",
+      "size": 461992,
+      "sha256": "a3deb906cf555d4c8480dfc78ebe7eacdbf538360454f53a2cf4b7b2a375d521",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/2af19260-7152-4dd6-8d14-373be570ad7e/download/"
+    },
+    {
+      "path": "sub-BH252/sub-BH252_ses-20211111_obj-15cux55.nwb",
+      "size": 461992,
+      "sha256": "a3deb906cf555d4c8480dfc78ebe7eacdbf538360454f53a2cf4b7b2a375d521",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/4a3f2d85-83d3-4bef-8700-f20d89b18567/download/"
+    },
+    {
+      "path": "sub-BH252/sub-BH252_ses-20211111_obj-1s22i1h.nwb",
+      "size": 1119248,
+      "sha256": "2c7edad5caf39eb4985c2ab44d54404a674a3055fe9ddbdbf9d53222b79ce75b",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/e24c41ce-1f84-4a77-8547-0513dd9ed58f/download/"
+    },
+    {
+      "path": "sub-BH253/sub-BH253_ses-20211103_obj-12ld59y.nwb",
+      "size": 712240,
+      "sha256": "c3a4cd5d5c5af70e300ed85814322890e82f381ef345050e4c35a0cea9f1be69",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/e5d31cb9-456a-4b16-bfe8-61d14f82824a/download/"
+    },
+    {
+      "path": "sub-BH253/sub-BH253_ses-20211103_obj-sh4cyv.nwb",
+      "size": 736704,
+      "sha256": "bba1a1b4ba9ebe4b7c74c41d2956c03fbe5609222bc0b283e1b8029df9c38d30",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/fc5780e2-e095-4f67-ae8b-182aadc0c4aa/download/"
+    },
+    {
+      "path": "sub-BH253/sub-BH253_ses-20211112_obj-189wk6x.nwb",
+      "size": 712240,
+      "sha256": "c3a4cd5d5c5af70e300ed85814322890e82f381ef345050e4c35a0cea9f1be69",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/27433ef6-47fa-433e-ae8d-8b2895746a97/download/"
+    },
+    {
+      "path": "sub-BH253/sub-BH253_ses-20211112_obj-1u6m7hs.nwb",
+      "size": 736704,
+      "sha256": "bba1a1b4ba9ebe4b7c74c41d2956c03fbe5609222bc0b283e1b8029df9c38d30",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/6ca172bf-4b42-4fef-953d-d68312d02086/download/"
+    },
+    {
+      "path": "sub-BH254/sub-BH254_ses-20211103_obj-1pclmf0.nwb",
+      "size": 307152,
+      "sha256": "802e15cecfa7f0e609383844678cfe554e782001417d40cfd6d31e42170177af",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/d2f6df2c-d456-491c-abf2-da1d910a68cc/download/"
+    },
+    {
+      "path": "sub-BH254/sub-BH254_ses-20211103_obj-1yf9134.nwb",
+      "size": 372048,
+      "sha256": "a892748227abede0fef33cf7a0989efe342ed49580f51791d45be5639027c925",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/359a9b29-99ce-4d2c-84b9-6452b331c62d/download/"
+    },
+    {
+      "path": "sub-BH254/sub-BH254_ses-20211113_obj-15kmn5k.nwb",
+      "size": 372048,
+      "sha256": "a892748227abede0fef33cf7a0989efe342ed49580f51791d45be5639027c925",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/3934a148-a155-4bde-9d15-6f63cfe3c938/download/"
+    },
+    {
+      "path": "sub-BH254/sub-BH254_ses-20211113_obj-y1b5hu.nwb",
+      "size": 307152,
+      "sha256": "802e15cecfa7f0e609383844678cfe554e782001417d40cfd6d31e42170177af",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/6e0c32ee-fd1a-46aa-8769-6870d9b3b98b/download/"
+    },
+    {
+      "path": "sub-BH255/sub-BH255_ses-20211103_obj-7rijzx.nwb",
+      "size": 441216,
+      "sha256": "3e37636ccdddbb1001b91908f02365df8a22854660f5e756ab2f0ad7933e103a",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/fd6d7023-ebb3-432f-8f8e-727fb80ecfc0/download/"
+    },
+    {
+      "path": "sub-BH255/sub-BH255_ses-20211103_obj-r5hr8p.nwb",
+      "size": 677376,
+      "sha256": "c46bf749afb0c92fb58e3034103e494c524edb2063facc002320d9bce1fec24f",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/d3b21d66-da29-462d-a156-6ab29ba99a47/download/"
+    },
+    {
+      "path": "sub-BH255/sub-BH255_ses-20211114_obj-1juuyrn.nwb",
+      "size": 441216,
+      "sha256": "3e37636ccdddbb1001b91908f02365df8a22854660f5e756ab2f0ad7933e103a",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/020e3f5c-2a16-4a01-870e-fda6f2c9631d/download/"
+    },
+    {
+      "path": "sub-BH255/sub-BH255_ses-20211114_obj-pd5jdk.nwb",
+      "size": 677376,
+      "sha256": "c46bf749afb0c92fb58e3034103e494c524edb2063facc002320d9bce1fec24f",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/58697d24-8082-4b15-9049-71d692c3d39c/download/"
+    },
+    {
+      "path": "sub-BH256/sub-BH256_ses-20211103_obj-18gtju1.nwb",
+      "size": 831120,
+      "sha256": "d4eb298854adb544d2f8396926d139bf0ae09cdd9f0d083660634a9ea00c25bf",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/b08082d2-ccd1-468c-b4c7-7e9c07c2a0c3/download/"
+    },
+    {
+      "path": "sub-BH256/sub-BH256_ses-20211103_obj-1vwfnfi.nwb",
+      "size": 967856,
+      "sha256": "b429aec11b34621d96566dd2d85e11ea846186977b685d41e3a07368c1b109bc",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/d158dc67-d9ff-43f9-9624-04260e25cfac/download/"
+    },
+    {
+      "path": "sub-BH256/sub-BH256_ses-20211115_obj-57za9h.nwb",
+      "size": 967856,
+      "sha256": "b429aec11b34621d96566dd2d85e11ea846186977b685d41e3a07368c1b109bc",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/ed8d073a-a471-45e3-b5a3-f1d568cee074/download/"
+    },
+    {
+      "path": "sub-BH256/sub-BH256_ses-20211115_obj-ytkajt.nwb",
+      "size": 831120,
+      "sha256": "d4eb298854adb544d2f8396926d139bf0ae09cdd9f0d083660634a9ea00c25bf",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/164ea9ad-7047-49e7-b206-5478b9c9593c/download/"
+    },
+    {
+      "path": "sub-BH264/sub-BH264_ses-20211103_obj-1pdm8kt.nwb",
+      "size": 4139552,
+      "sha256": "3ecf87499b10b3a5530f4dc11cea2349ef97c2f232532d2431b35ebbb74fff2f",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/7c46cbcb-12e3-4b61-ac74-e6c6b94024aa/download/"
+    },
+    {
+      "path": "sub-BH264/sub-BH264_ses-20211103_obj-lbfu06.nwb",
+      "size": 3116232,
+      "sha256": "53c5c94b0238d9de023c973561fdb43d12e908bf762e084343f6801349a20f44",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/97f673ae-0801-42e4-856d-9cfdcb3be4fe/download/"
+    },
+    {
+      "path": "sub-BH264/sub-BH264_ses-20211116_obj-168kykx.nwb",
+      "size": 4139552,
+      "sha256": "3ecf87499b10b3a5530f4dc11cea2349ef97c2f232532d2431b35ebbb74fff2f",
+      "status": "downloaded_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/4fbaa1b3-a5ab-48fa-a9dd-835559dd05b6/download/"
+    },
+    {
+      "path": "sub-BH264/sub-BH264_ses-20211116_obj-qs1yaa.nwb",
+      "size": 3116232,
+      "sha256": "53c5c94b0238d9de023c973561fdb43d12e908bf762e084343f6801349a20f44",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/1298c86d-de12-43d7-be91-9cde4e7cfa02/download/"
+    },
+    {
+      "path": "sub-BH265/sub-BH265_ses-20211103.nwb",
+      "size": 1978400,
+      "sha256": "aec16f6bd72bcb72d4f4197e8bcb9f223bba0aaedc04ed2b70a3c0224c7fb02f",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/8797027f-3130-4d5d-af43-7f7b0980cb60/download/"
+    },
+    {
+      "path": "sub-BH265/sub-BH265_ses-20211117.nwb",
+      "size": 1978400,
+      "sha256": "aec16f6bd72bcb72d4f4197e8bcb9f223bba0aaedc04ed2b70a3c0224c7fb02f",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/76b1727b-703b-4a65-b109-07c1fae664ff/download/"
+    },
+    {
+      "path": "sub-BH266/sub-BH266_ses-20211103_obj-16u7lei.nwb",
+      "size": 1897480,
+      "sha256": "275bef0caca7f119bc0e3438e28e959bbca62645050a222f8069ee3590b6ed56",
+      "status": "downloaded_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/b9467ca5-1da3-445f-b68c-f04f5217a046/download/"
+    },
+    {
+      "path": "sub-BH266/sub-BH266_ses-20211103_obj-q5pmf2.nwb",
+      "size": 2022856,
+      "sha256": "cba6c1316c8ee143120742a872d7b05409fd4be0151b2ea3234283cd50f9ba69",
+      "status": "downloaded_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/4a7729fe-6eca-4329-8a99-be87326b32d3/download/"
+    },
+    {
+      "path": "sub-BH266/sub-BH266_ses-20211118_obj-rll9dh.nwb",
+      "size": 2022856,
+      "sha256": "cba6c1316c8ee143120742a872d7b05409fd4be0151b2ea3234283cd50f9ba69",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/1aa1386f-aa6c-4015-a576-5ec502fb40d9/download/"
+    },
+    {
+      "path": "sub-BH266/sub-BH266_ses-20211118_obj-s7211i.nwb",
+      "size": 1897480,
+      "sha256": "275bef0caca7f119bc0e3438e28e959bbca62645050a222f8069ee3590b6ed56",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/075cfb19-47f5-4b48-bd6d-185446f20166/download/"
+    },
+    {
+      "path": "sub-BH267/sub-BH267_ses-20211103_obj-4umqo9.nwb",
+      "size": 1338720,
+      "sha256": "705376f413a00e3685d2f29aa74c5a24734d8112dfee8aeabbe0c2040a8d3dba",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/25c26635-c49c-4bc7-84f3-0249e7fc1341/download/"
+    },
+    {
+      "path": "sub-BH267/sub-BH267_ses-20211103_obj-d7sy44.nwb",
+      "size": 1481408,
+      "sha256": "b46b0f4f6a19333c6393c19904909615fa9189bf40dba45d1c9ed3c4085e95e3",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/caa319b2-7a59-4460-875c-2de60fb7ad96/download/"
+    },
+    {
+      "path": "sub-BH267/sub-BH267_ses-20211119_obj-1aktol.nwb",
+      "size": 1338720,
+      "sha256": "705376f413a00e3685d2f29aa74c5a24734d8112dfee8aeabbe0c2040a8d3dba",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/aeb7dade-4fdc-42bd-9bfd-09c992feffcd/download/"
+    },
+    {
+      "path": "sub-BH267/sub-BH267_ses-20211119_obj-1muikb2.nwb",
+      "size": 1481408,
+      "sha256": "b46b0f4f6a19333c6393c19904909615fa9189bf40dba45d1c9ed3c4085e95e3",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/7fb3b165-f19f-4b60-9e04-4664cbb49c3d/download/"
+    },
+    {
+      "path": "sub-BH268/sub-BH268_ses-20211103_obj-1h44oed.nwb",
+      "size": 2820896,
+      "sha256": "1c8c0f68d7d17f4e681390173b9b4fe27859c8c617ebdef0b5ffdcb91c9909b6",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/658eb3cf-08c8-45cc-8404-8efff867d3e5/download/"
+    },
+    {
+      "path": "sub-BH268/sub-BH268_ses-20211103_obj-1qn1yor.nwb",
+      "size": 3558072,
+      "sha256": "3330f9f1e77c9f8670dfd868af5b5f1a00ca2c043fc3fcaba45f889eec7419d5",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/cb88bd10-0cb4-4de6-90b6-b6a30f356117/download/"
+    },
+    {
+      "path": "sub-BH268/sub-BH268_ses-20211120_obj-1yl58y1.nwb",
+      "size": 2820896,
+      "sha256": "1c8c0f68d7d17f4e681390173b9b4fe27859c8c617ebdef0b5ffdcb91c9909b6",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/27c4ec37-7ef3-423e-a9c3-7373a1008792/download/"
+    },
+    {
+      "path": "sub-BH268/sub-BH268_ses-20211120_obj-f1l61p.nwb",
+      "size": 3558072,
+      "sha256": "3330f9f1e77c9f8670dfd868af5b5f1a00ca2c043fc3fcaba45f889eec7419d5",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/29c88ff8-ec95-4fc8-a447-863e7ee1fde3/download/"
+    },
+    {
+      "path": "sub-BH269/sub-BH269_ses-20211103_obj-10j6son.nwb",
+      "size": 364664,
+      "sha256": "84dfd4589518ae399275d475ea89da390a5ebecd328343c8f3d2677d5b293bbd",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/880ca012-ad21-4fde-8d88-089f2cd594ec/download/"
+    },
+    {
+      "path": "sub-BH269/sub-BH269_ses-20211103_obj-acdzrg.nwb",
+      "size": 277680,
+      "sha256": "40d18d8f37669c31d9942cef01b11f1e7438526a8be4eab6423182b35dc6e36b",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/26cf5d5b-f992-43e5-8b03-11a32c4973a5/download/"
+    },
+    {
+      "path": "sub-BH269/sub-BH269_ses-20211121_obj-17a5r9o.nwb",
+      "size": 277680,
+      "sha256": "40d18d8f37669c31d9942cef01b11f1e7438526a8be4eab6423182b35dc6e36b",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/cebb65cf-e933-470d-87b4-6660eac86b3e/download/"
+    },
+    {
+      "path": "sub-BH269/sub-BH269_ses-20211121_obj-9d6j5m.nwb",
+      "size": 364664,
+      "sha256": "84dfd4589518ae399275d475ea89da390a5ebecd328343c8f3d2677d5b293bbd",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/4a3b13dc-d77d-4f22-8a13-4626e27037a6/download/"
+    },
+    {
+      "path": "sub-BH270/sub-BH270_ses-20211103_obj-15hqwc6.nwb",
+      "size": 4060736,
+      "sha256": "d199c9083ee6b5d7eb146682d3aa34d2aa9f5920b4b557a1c9b8297188280df7",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/01f7f047-6718-4d5a-a5aa-3756c3dea893/download/"
+    },
+    {
+      "path": "sub-BH270/sub-BH270_ses-20211103_obj-xx3hj.nwb",
+      "size": 1926224,
+      "sha256": "c18d990db7e36d16b9e01ad4057c0e30c0cd6f7af7647103d2de2d69ff5d58a1",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/8f09f391-a0d9-4b8e-81cf-c79e697d9bc2/download/"
+    },
+    {
+      "path": "sub-BH270/sub-BH270_ses-20211122_obj-1cxzxu0.nwb",
+      "size": 4060736,
+      "sha256": "d199c9083ee6b5d7eb146682d3aa34d2aa9f5920b4b557a1c9b8297188280df7",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/c591675e-0ef8-4cd5-9169-21d2fcac80ef/download/"
+    },
+    {
+      "path": "sub-BH270/sub-BH270_ses-20211122_obj-jmdge9.nwb",
+      "size": 1926224,
+      "sha256": "c18d990db7e36d16b9e01ad4057c0e30c0cd6f7af7647103d2de2d69ff5d58a1",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/0d093914-5d01-40bb-96e9-e2810daf178d/download/"
+    },
+    {
+      "path": "sub-BH271/sub-BH271_ses-20211103_obj-1q2jblx.nwb",
+      "size": 423616,
+      "sha256": "341f08f060a2c24b7f9f98e9138f02b0e203cf06b0b232d9b45c4808d6549256",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/7a4e2b73-694d-4dae-9acf-23331a79375b/download/"
+    },
+    {
+      "path": "sub-BH271/sub-BH271_ses-20211103_obj-1q3iiqd.nwb",
+      "size": 914544,
+      "sha256": "132623f8e75b0c3c4ccd0530e95b1452bbc4b2882377bae17bea61383da64c45",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/119ccd4a-3479-4cec-904b-5ec6d202bc38/download/"
+    },
+    {
+      "path": "sub-BH271/sub-BH271_ses-20211123_obj-1mhh6o3.nwb",
+      "size": 423616,
+      "sha256": "341f08f060a2c24b7f9f98e9138f02b0e203cf06b0b232d9b45c4808d6549256",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/cdad29df-df11-4d9c-bb9a-4019e1e1b541/download/"
+    },
+    {
+      "path": "sub-BH271/sub-BH271_ses-20211123_obj-1ndsono.nwb",
+      "size": 914544,
+      "sha256": "132623f8e75b0c3c4ccd0530e95b1452bbc4b2882377bae17bea61383da64c45",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/edee66e9-c0b6-42c7-8de4-31c02da73726/download/"
+    },
+    {
+      "path": "sub-BH272/sub-BH272_ses-20211103_obj-1vgxo3i.nwb",
+      "size": 1429184,
+      "sha256": "a9b8d88906e345c8e541a5244f5d376db90a437e6e47a98fe83efb1641ce9146",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/4f3288d5-7584-4259-be2d-44e605917c95/download/"
+    },
+    {
+      "path": "sub-BH272/sub-BH272_ses-20211103_obj-nedic4.nwb",
+      "size": 4363600,
+      "sha256": "d3a9b599595308d466c6a0986d315ebe8ba1cfc261202baf99711452db618e0b",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/cb03e097-460f-4133-8289-e5f75af39028/download/"
+    },
+    {
+      "path": "sub-BH272/sub-BH272_ses-20211124_obj-1ew6cj0.nwb",
+      "size": 1429184,
+      "sha256": "a9b8d88906e345c8e541a5244f5d376db90a437e6e47a98fe83efb1641ce9146",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/89164d23-fa32-4142-b5e5-dea58f97cf48/download/"
+    },
+    {
+      "path": "sub-BH272/sub-BH272_ses-20211124_obj-j524am.nwb",
+      "size": 4363600,
+      "sha256": "d3a9b599595308d466c6a0986d315ebe8ba1cfc261202baf99711452db618e0b",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/f79d8c1b-31da-4c5f-a1a4-8128b0482a6b/download/"
+    },
+    {
+      "path": "sub-BH274/sub-BH274_ses-20211103.nwb",
+      "size": 375984,
+      "sha256": "5fae69aa840dd49be6a5bfe0918c7a4ad0f0a311d376bef064d9ef55a532ae37",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/abb74818-d2ed-4560-9157-678c04603b07/download/"
+    },
+    {
+      "path": "sub-BH274/sub-BH274_ses-20211125_obj-1tn1cgg.nwb",
+      "size": 435000,
+      "sha256": "021541b1f6b12ae444d523bb4ac95f54b17556c595cff7643419ed8e0981b018",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/8cb2df43-fe64-4541-8db6-5bb3b7cd60d3/download/"
+    },
+    {
+      "path": "sub-BH274/sub-BH274_ses-20211125_obj-2odigd.nwb",
+      "size": 375984,
+      "sha256": "5fae69aa840dd49be6a5bfe0918c7a4ad0f0a311d376bef064d9ef55a532ae37",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/d5180699-3a56-482b-8087-e1dec25f6e4a/download/"
+    },
+    {
+      "path": "sub-BH275/sub-BH275_ses-20211103_obj-1bwgali.nwb",
+      "size": 528976,
+      "sha256": "911201003171de1be96be32320b2efaecb3008788185ac9e17fc33cec6f350ae",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/71b15396-094c-47f2-93b5-ef88a2b9942f/download/"
+    },
+    {
+      "path": "sub-BH275/sub-BH275_ses-20211103_obj-w9oxl5.nwb",
+      "size": 755440,
+      "sha256": "1b8d6c1d3d039f99fe5bc030395acb163a398aece443112b01a6cf5eb6093f3e",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/90d6eb96-b5e3-46a5-8854-fb68c41d1764/download/"
+    },
+    {
+      "path": "sub-BH275/sub-BH275_ses-20211126_obj-110ake8.nwb",
+      "size": 755440,
+      "sha256": "1b8d6c1d3d039f99fe5bc030395acb163a398aece443112b01a6cf5eb6093f3e",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/53e580fd-bcd4-4b4c-9f88-81e4cdbf85cb/download/"
+    },
+    {
+      "path": "sub-BH275/sub-BH275_ses-20211126_obj-18z3gyz.nwb",
+      "size": 528976,
+      "sha256": "911201003171de1be96be32320b2efaecb3008788185ac9e17fc33cec6f350ae",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/683d15ae-e82b-45fd-8a42-bad31c97f4a6/download/"
+    },
+    {
+      "path": "sub-BH277/sub-BH277_ses-20211103_obj-1f8hw19.nwb",
+      "size": 665504,
+      "sha256": "f642d8690402cd9803c0ae1dd268db4c02af6e1861448463ee1b60b61d1409e1",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/da8c7c76-c78e-4777-ad87-df071be7f50a/download/"
+    },
+    {
+      "path": "sub-BH277/sub-BH277_ses-20211103_obj-1xmumvq.nwb",
+      "size": 458088,
+      "sha256": "92e2db4f53c5fb00036e3b0516d8ef7fa1ea51eeb8226f5d87422a312794ec13",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/6fc5e6e7-1825-4fd5-a1ff-df2bca82c975/download/"
+    },
+    {
+      "path": "sub-BH277/sub-BH277_ses-20211127_obj-14eagwu.nwb",
+      "size": 458088,
+      "sha256": "92e2db4f53c5fb00036e3b0516d8ef7fa1ea51eeb8226f5d87422a312794ec13",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/65a6fafc-c8f8-4352-b981-de4ef370360c/download/"
+    },
+    {
+      "path": "sub-BH277/sub-BH277_ses-20211127_obj-1ujld7c.nwb",
+      "size": 665504,
+      "sha256": "f642d8690402cd9803c0ae1dd268db4c02af6e1861448463ee1b60b61d1409e1",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/449629f2-102e-4f25-ad93-6462f9cd2c32/download/"
+    },
+    {
+      "path": "sub-BH279/sub-BH279_ses-20211103.nwb",
+      "size": 181576,
+      "sha256": "a7a18ea314892d3cce550696e857ca0a16acfc71d0888b7e20a3546eee35ed69",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/748b0311-ec11-49ef-a9c2-e7b1afef72dc/download/"
+    },
+    {
+      "path": "sub-BH279/sub-BH279_ses-20211128.nwb",
+      "size": 181576,
+      "sha256": "a7a18ea314892d3cce550696e857ca0a16acfc71d0888b7e20a3546eee35ed69",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/2324544a-5413-4281-8f85-e559b476fbba/download/"
+    },
+    {
+      "path": "sub-BH280/sub-BH280_ses-20211103.nwb",
+      "size": 858136,
+      "sha256": "41f8725dff8239760855c3f5ac3a17fc4b58be72f0888adb6398c797b927829a",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/1fe1fe16-2527-48d4-9864-b226532c58e3/download/"
+    },
+    {
+      "path": "sub-BH280/sub-BH280_ses-20211129.nwb",
+      "size": 858136,
+      "sha256": "41f8725dff8239760855c3f5ac3a17fc4b58be72f0888adb6398c797b927829a",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/cc60e2d3-1ec3-4f3b-9746-4d7f85af5783/download/"
+    },
+    {
+      "path": "sub-BH281/sub-BH281_ses-20211021.nwb",
+      "size": 334152,
+      "sha256": "5f6aba13a8cea59d57f32fe97f5dec7685334c86633ae002499bd0335fab9a27",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/68c13ef4-cdda-4411-bf14-e07150386da5/download/"
+    },
+    {
+      "path": "sub-BH281/sub-BH281_ses-20211103.nwb",
+      "size": 710040,
+      "sha256": "b69e71f3694138d9faa8f97dd956c6f2998c271fedf8756a037897d024bc4a8d",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/25f8999c-ce6a-45ac-a57d-321c7c6a4b39/download/"
+    },
+    {
+      "path": "sub-BH281/sub-BH281_ses-20211130_obj-1yj2ahm.nwb",
+      "size": 334152,
+      "sha256": "5f6aba13a8cea59d57f32fe97f5dec7685334c86633ae002499bd0335fab9a27",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/6b9a8c2c-e73a-4a54-9cef-aeffd82b6645/download/"
+    },
+    {
+      "path": "sub-BH281/sub-BH281_ses-20211130_obj-br86zc.nwb",
+      "size": 710040,
+      "sha256": "b69e71f3694138d9faa8f97dd956c6f2998c271fedf8756a037897d024bc4a8d",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/e5533bdd-453d-4d20-bb0f-64d48ab67191/download/"
+    },
+    {
+      "path": "sub-BH297/sub-BH297_ses-20211103_obj-1iqkns0.nwb",
+      "size": 706672,
+      "sha256": "a9ed62060cac04374963f1e5a37e67b98d8c4835b163b5e20dc39f9505bdbb40",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/a097a11b-df02-41e7-80a1-04c288647c50/download/"
+    },
+    {
+      "path": "sub-BH297/sub-BH297_ses-20211103_obj-tff3i1.nwb",
+      "size": 1032904,
+      "sha256": "ff6eb12022a97639206777b9c4e454be5bf37d1e75236f3246b3ea7f96a2e10f",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/cc5ab589-90c8-4b8b-b9f6-16593f7f5360/download/"
+    },
+    {
+      "path": "sub-BH297/sub-BH297_ses-20211201_obj-q9fscf.nwb",
+      "size": 706672,
+      "sha256": "a9ed62060cac04374963f1e5a37e67b98d8c4835b163b5e20dc39f9505bdbb40",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/98d644a3-cd6a-47ea-8d21-054d86d273df/download/"
+    },
+    {
+      "path": "sub-BH297/sub-BH297_ses-20211201_obj-un59s9.nwb",
+      "size": 1032904,
+      "sha256": "ff6eb12022a97639206777b9c4e454be5bf37d1e75236f3246b3ea7f96a2e10f",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/6d549245-1cb3-4c31-a3f7-59e8a9ca602b/download/"
+    },
+    {
+      "path": "sub-BH301/sub-BH301_ses-20211103_obj-1i3mh4n.nwb",
+      "size": 3852560,
+      "sha256": "070764e3bcf2a0af7f6bd2df6f9b20761ec96f039bf5dda8136bac995b30812c",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/079ff8de-a353-430c-a9b5-f313243521a1/download/"
+    },
+    {
+      "path": "sub-BH301/sub-BH301_ses-20211103_obj-w7auul.nwb",
+      "size": 2979808,
+      "sha256": "249b474ff1ca94c42d677566c7545f051eeb8dbc44b72d40c50a38f7ba00e912",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/56d335f2-79bd-4d96-93b5-384e6fbf1362/download/"
+    },
+    {
+      "path": "sub-BH301/sub-BH301_ses-20211202_obj-1fd244v.nwb",
+      "size": 3852560,
+      "sha256": "070764e3bcf2a0af7f6bd2df6f9b20761ec96f039bf5dda8136bac995b30812c",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/67882091-73a1-4b8b-a961-47c86c7c1524/download/"
+    },
+    {
+      "path": "sub-BH301/sub-BH301_ses-20211202_obj-1uo44fx.nwb",
+      "size": 2979808,
+      "sha256": "249b474ff1ca94c42d677566c7545f051eeb8dbc44b72d40c50a38f7ba00e912",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/110d6e1d-0bb8-4093-b065-02d044734152/download/"
+    }
+  ]
+}

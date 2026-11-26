@@ -1,0 +1,321 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+
+   
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.11.0/umd/popper.min.js" integrity="sha384-b/U6ypiBEHpOf/4+1nzFpr53nxSS+GLCkfwBdFNTxtclqqenISfwAzpKaMNFNmj4" crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script>  
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-table/1.17.1/bootstrap-table.min.css" integrity="sha512-zfridm8+ad8KSyxzl1REhqDP5975y8Q0AYaF22bcVGOnaVxlekxODmCGu0TP+Kbk3JbiNK5ENTHs7pT+yf+rBA==" crossorigin="anonymous"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-table/1.17.1/bootstrap-table.min.js" integrity="sha512-KtafFo5oE7fpMVyO/gXFnwsAXeGwl8Kxyikp1SCtMc+mXrvzO7WP1Zs70gSNmkcrBd9PS3byB/HFKvAVKtTWdg==" crossorigin="anonymous"></script>
+    <script src='/static/csrf-support.js'></script>
+    <script>$(()=>{$("#cookiebannerbutton").click(()=>{$("#cookiebanner").hide();$.get("/cookieaccept");});});</script>
+
+
+  <style>.lb-col{text-align:center;background-color:#f6f8f8}.blue-col{background-color:#d2e0dd}.btn1{background-color:transparent;color:#000;border:transparent 0}.btn2{background-color:#c7d5d6;color:#000;border:#1b3638}.border{padding:10px}.navbar-for{align-items:right}.navbar-toggler{position:absolute;right:0}.dropdown-submenu{position:relative}.dropdown-submenu .dropdown-menu{top:0;left:100%;margin-top:-1px}.nav-item{padding-right:10px}.col-md-1{margin-left:25px}.rightaligned{text-align:start}.gentable{text-align:right;width:180px;border-bottom:1px solid #e9e9e9;padding-right:5px}.card{background-color:transparent;border:transparent}.icon-bar{color:#000;border-color:#000;background-color:#000}.bg-modeldb{background-color:#ffffef!important}h1{font-size:1.8rem}h2{font-size:1.5rem}.lightgray{background-color:#d3d3d3}</style>
+      <meta property="og:site_name" content="ModelDB"/>
+
+      <title>ModelDB: search: Steuber</title>
+                                 
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->        
+
+    
+    
+
+    
+<style>.search_result{padding-top:1em}</style>
+
+
+</head>
+<body>
+    <nav class="navbar navbar-expand-md navbar-light bg-light bg-modeldb" style="border-bottom: 1px solid black">
+        <a class="navbar-brand" href="/"><img class="d-inline-block align-top" src="/static/modeldb/modeldb-icon.svg" style="width:2.75em; position: absolute; left: 0.2em; top: 0em"/><span style="margin-left: 3em;">ModelDB</span></a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav mr-auto">
+            
+                <li class="nav-item">
+                    
+                        <a class="nav-link" href="/login?next=/search%3Fq%3DSteuber">Login</a>
+                    
+                </li>
+            
+
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    Browse
+                </a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink" style="padding:15px">
+                    <a class="dropdown-item" href="/ListByModelName">By Name</a>
+                    <a class="dropdown-item" href="/ListByAnyAuthor">By Author</a>
+                    <a class="dropdown-item" href="/implementers">By Implementer</a>
+                    <a class="dropdown-item" href="/FindBySimulator">By Simulator</a>
+                    <a class="dropdown-item" href="/FindByConcept">By Topic</a>
+                    <a class="dropdown-item" href="/FindByCurrent">By Current</a>
+                    <a class="dropdown-item" href="/FindByRegionList">By Cell Type</a>
+                    <a class="dropdown-item" href="/regions">By Species or Region</a>
+                    <a href="/search?modeltype=Connectionist+Network%3B+Realistic+Network%3B+" class="dropdown-item">Network models</a>
+                    <a href="/ModelList/52404" class="dropdown-item">Pathology models</a>
+                    <a href="#" class="dropdown-item disabled">Papers with models</a>
+                </div>
+            </li>
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" role="button" aria-expanded="False">Analysis</a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink" style="padding:15px">
+                    <a class="dropdown-item" href="/top-papers">Top references</a>
+                    <a class="dropdown-item" href="/trends">Trends</a>
+                </div>
+            </li>
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" role="button" aria-expanded="False">More</a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink" style="padding:15px">
+                    <a class="dropdown-item" href="/search">Advanced search</a>
+                    <a class="dropdown-item" href="/help">Help</a>
+                    <hr style="width:75%"/>
+                    <a class="dropdown-item" href="/api">API documentation</a>
+                    <a class="dropdown-item" href="/ptrm">Papers that reference ModelDB</a>
+                    <a class="dropdown-item" href="/publications">ModelDB + SenseLab publications</a>
+                    <!-- <a class="dropdown-item" href="https://neuron.yale.edu/neuron/static/mailinglistmanager.php?list=senselab">SenseLab mailing list</a> -->
+                    <a class="dropdown-item" href="/mdbresources">Related resources</a>
+                    <a class="dropdown-item" href="/eco">Computational Neuroscience ecosystem</a>
+                    <a class="dropdown-item" href="https://github.com/modeldbrepository">Models in a git repository</a>
+                </div>
+            </li>
+          </ul>
+          <form class="form-inline navbar-form" action="/search">
+            <input class="form-control" name="q" type="text" placeholder="Search">
+            <!--
+                <button class="btn btn-success-outline" type="submit"><i class="fa fa-search"></i></button>
+            -->
+          </form>
+        </div>
+      </nav>
+
+
+  
+    <div class="row maincontainer" style="margin-left: 0.5em; margin-right: 0.5em;">
+    <!-- Page Content -->
+    <div class="container" style="padding-top: 1em">
+        
+<center>
+    <h1>Search results</h1>
+</center>
+
+        
+<div class="row">
+    <div class="col-md-2">
+        <!-- Side Widget Well... e.g. put divs with class well here -->
+        
+    <div class="well">
+        <p>
+            <b>Searched for:</b><br>
+            Steuber
+        </p>
+
+        
+            
+            
+                <a href="#authors">Model authors</a><br><br>
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+                <a href="#models">Model titles</a><br><br>
+            
+            
+                <a href="#papers">Papers</a><br><br>
+            
+        
+    </div>
+
+    </div>
+    <div class="col-md-10">
+        
+<div class="row">
+        <div class="col-lg-12">
+
+    <h2 id="authors">Model Authors</h2>
+    
+        <div class="search_result">
+            <a href="/modelauthor/Steuber V">Steuber V</a>
+        </div>
+    
+    <br>
+
+
+
+
+
+
+
+
+
+
+
+
+    <h2 id="models">Model titles</h2>
+    
+        <div class="search_result">
+            <a href="/136175">Cerebellar Nucleus Neuron (Steuber, Schultheiss, Silver, De Schutter &amp; Jaeger, 2010)</a>
+        </div>
+    
+    <br>
+
+
+    <h2 id="papers">Papers</h2>
+    
+        <div class="search_result">
+            <a href="/citations/182479">Chen W et al. (2011).</a> Clustering predicts memory performance in networks of spiking and non-spiking neurons. <i><a href="https://doi.org/10.3389/fncom.2011.00014">Frontiers in computational neuroscience</a></i>. 5 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=21519373">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/188667">Crook SM et al. (2012).</a> Creating, documenting and sharing network models. <i><a href="https://doi.org/10.3109/0954898X.2012.722743">Network (Bristol, England)</a></i>. 23 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=22994683">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/84865">De Schutter E, Jaeger D, Steuber V. (2004).</a> Passive models of neurons in the deep cerebellar nuclei: the effect of reconstruction errors <i><a href="https://doi.org/10.1016/j.neucom.2004.01.095">Neurocomputing</a></i>. 58-60
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/139425">De Schutter E, Steuber V. (2009).</a> Patterns and pauses in Purkinje cell simple spike trains: experiments, modeling and theory. <i><a href="https://doi.org/10.1016/j.neuroscience.2009.02.040">Neuroscience</a></i>. 162 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=19249335">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/114886">De_schutter E, Steuber V. (2001).</a> Long-term depression and recognition of parallel fibre patterns in a multi-compartmental model of a cerebellar Purkinje cell. <i>Neurocomputing</i>. 2001
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/100952">Gleeson P, Steuber V, Silver RA. (2007).</a> neuroConstruct: a tool for modeling networks of neurons in 3D space. <i><a href="https://doi.org/10.1016/j.neuron.2007.03.025">Neuron</a></i>. 54 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=17442244">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/190153">Jaeger D et al. (2012).</a> The Open Source
+Brain Initiative: enabling collaborative modelling in computational neuroscience <i>Twenty First Annual Computational Neuroscience Meeting: CNS*2012</i>. 13(Suppl 1)
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/144522">Luthman J et al. (2011).</a> STD-dependent and independent encoding of input irregularity as spike rate in a computational model of a cerebellar nucleus neuron. <i><a href="https://doi.org/10.1007/s12311-011-0295-9">Cerebellum (London, England)</a></i>. 10 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=21761198">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/229605">Maex R, Steuber V. (2013).</a> An integrator circuit in cerebellar cortex. <i><a href="https://doi.org/10.1111/ejn.12272">The European journal of neuroscience</a></i>. 38 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=23731348">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/2017851">Metzner C, Steuber V. (2021).</a> The beta component of gamma-band auditory steady-state responses in patients with schizophrenia. <i><a href="https://doi.org/10.1038/s41598-021-99793-w">Scientific reports</a></i>. 11 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=34650135">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/2031340">Metzner C, Zurowski B, Steuber V. (2019).</a> The Role of Parvalbumin-positive Interneurons in Auditory Steady-State Response Deficits in Schizophrenia. <i><a href="https://doi.org/10.1038/s41598-019-53682-5">Scientific reports</a></i>. 9 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=31811155">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/149964">Ovsepian SV et al. (2013).</a> A defined heteromeric KV1 channel stabilizes the intrinsic pacemaking and regulates the output of deep cerebellar nuclear neurons to thalamic targets. <i><a href="https://doi.org/10.1113/jphysiol.2012.249706">The Journal of physiology</a></i>. 591 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=23318870">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/249417">Pinto TM, Schilstra MJ, Roque AC, Steuber V. (2019).</a> Binding of Filamentous Actin to CaMKII as a Potential Mechanism for the Regulation of Bidirectional Synaptic Plasticity by ßCaMKII in Cerebellar Purkinje Cells <i>PLOS Computational Biology, accepted</i>. 
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/128031">Rothman JS, Cathala L, Steuber V, Silver RA. (2009).</a> Synaptic depression enables neuronal gain control. <i><a href="https://doi.org/10.1038/nature07604">Nature</a></i>. 457 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=19145233">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/267045">Sinha A et al. (2021).</a> Growth Rules for the Repair of Asynchronous Irregular Neuronal Networks after Peripheral Lesions <i><a href="https://doi.org/10.1371/journal.pcbi.1008996">PLoS Computational Biology</a></i>. 
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/150020">Steuber V, Jaeger D. (2013).</a> Modeling the generation of output by the cerebellar nuclei. <i><a href="https://doi.org/10.1016/j.neunet.2012.11.006">Neural networks : the official journal of the International Neural Network Society</a></i>. 47 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=23200193">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/114734">Steuber V et al. (2007).</a> Cerebellar LTD and pattern recognition by Purkinje cells. <i><a href="https://doi.org/10.1016/j.neuron.2007.03.015">Neuron</a></i>. 54 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=17408582">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/136181">Steuber V, Schultheiss NW, Silver RA, De Schutter E, Jaeger D. (2011).</a> Determinants of synaptic integration and heterogeneity in rebound firing explored with data-driven models of deep cerebellar nucleus cells. <i><a href="https://doi.org/10.1007/s10827-010-0282-z">Journal of computational neuroscience</a></i>. 30 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=21052805">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/49624">Steuber V, Willshaw D. (2004).</a> A biophysical model of synaptic delay learning and temporal pattern recognition in a cerebellar Purkinje cell. <i><a href="https://doi.org/10.1023/B:JCNS.0000037678.26155.b5">Journal of computational neuroscience</a></i>. 17 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=15306737">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/76454">Steuber V, Willshaw D, Van Ooyen A. (2006).</a> Generation of time delays: simplified models of intracellular signalling in cerebellar Purkinje cells. <i><a href="https://doi.org/10.1080/09548980500520328">Network (Bristol, England)</a></i>. 17 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=16818396">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/49730">Willshaw DJ, Steuber V. (1997).</a> How a single Purkinje cell couldlearn the adaptive timing of the classically conditioned eye-blinkresponse <i>Proceedings of the 7th International Conference on Artifical Neural Networks ICANN 97</i>. 
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/49731">Willshaw DJ, Steuber V. (1999).</a> Adaptive leaky integrator models of cerebellar Purkinje cells can learn the clustering of temporal patterns <i><a href="https://doi.org/10.1016/S0925-2312(99)00021-1">Neurocomputing</a></i>. 26
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/225063">de Sousa G, Maex R, Adams R, Davey N, Steuber V. (2015).</a> Dendritic morphology predicts pattern recognition performance in multi-compartmental model neurons with and without active conductances. <i><a href="https://doi.org/10.1007/s10827-014-0537-1">Journal of computational neuroscience</a></i>. 38 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=25380637">PubMed</a>]
+        </div>
+    
+    <br>
+
+
+    </div>
+</div>
+
+    </div>
+
+    <!-- Footer -->
+<footer>
+    <hr/>
+    <div class="row">
+        <div class="col-lg-12">
+            <p>This database was founded as part of the SenseLab project which was supported by the Human Brain Project (NIDCD, NIMH, NIA, NICD, NINDS), by MURI (Multidisciplinary University Research Initiative), and by R01 DC 009977 from the National Institute for Deafness and other Communication Disorders.</p>
+            <div style="clear:both"></div>
+            <div><p><a href="/howtocite">How to cite and terms of use.</a> &middot; <a href="/privacy-policy">Privacy policy.</a> &middot; Questions? Contact the <a href="mailto:curator@modeldb.science">curator</a>. &middot; Find an issue or want to contribute? Visit our <a href="https://github.com/mcdougallab/modeldb">GitHub page</a>.</p></div>
+        </div>
+        <!-- /.col-lg-12 -->
+    </div>
+</footer>
+
+    </div>
+    
+        <div style="position:fixed; bottom:0px; background-color: black; color: white; padding:1em" id="cookiebanner">
+            <div class="row">
+                <div class="col-sm-8">
+                    This website requires cookies and limited processing of your personal data in order to function. By continuing to browse 
+                    or otherwise use this site, you are agreeing to this use. See our <a href="/privacy-policy" style="color:white;text-decoration: underline;">Privacy policy</a> and
+                    <a href="/howtocite" style="color:white;text-decoration: underline;">how to cite and terms of use.</a> 
+                </div>
+                <div class="col-sm-4 my-auto">
+                    <button id="cookiebannerbutton" type="button" class="btn btn-primary" style="width:100%">I agree; hide this banner</button>
+                </div>
+        </div>
+     
+</body>
+</html>

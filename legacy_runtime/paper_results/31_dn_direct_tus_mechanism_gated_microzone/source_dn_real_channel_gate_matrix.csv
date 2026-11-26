@@ -1,0 +1,8 @@
+gate,result,evidence,implication_for_dn_direct_tus
+T_type_Ca_equation_and_units,pass_equation_level,"PySONIC DCN_Proj/DCN_Int contain iCaT = gCaTbar*s^2*u*(Vm-ECa), with DN_E gCaTbar > DN_I gCaTbar.","Can model downstream rebound susceptibility, but not the upstream ultrasound transduction by itself."
+KCa_AHP_equation_and_direction,pass_equation_level,NESTML contains I_AHP = g_AHP*Ca/(Ca+Kd)*(E_K-Vm); current becomes more negative as Ca_real increases at Vm=-60 mV.,Can test Ca-dependent suppression/adaptation direction under an imposed Ca input.
+Ca_absolute_concentration,partial_dimensionless_internal_state,NESTML comments define Ca_real as dimensionless/arbitrary scale.,Do not report Ca_real as molar Ca concentration without new calibration.
+TRPC6_DN_pressure_to_current,fail_blocked,"TRPC6 literature anchor exists, but DN_E/DN_I conductance density and pressure-gating are absent locally.",TRPC6 cannot generate DN direct current in this branch.
+Piezo1_DN_pressure_to_current,fail_blocked,"Piezo1 literature anchor exists, but DN_E/DN_I conductance density, inactivation, and pressure/shear mapping are absent locally.",Piezo1 cannot generate DN direct current in this branch.
+local_DCN_PySONIC_recruitment,fail_blocked,Local sensitivity_sonic_results.csv has flat 10 Hz DCN_Proj/DCN_Int rows across scanned pressure/duty.,No pressure-dependent DN direct TUS gain can be fit from the current local table.
+full_real_channel_DN_direct_TUS_window,fail_blocked,Upstream mechanosensitive channel current and local DCN pressure response are not calibrated.,Branch 30 reports zero full real-channel accepted windows; branch 29 proxy windows remain exploratory only.

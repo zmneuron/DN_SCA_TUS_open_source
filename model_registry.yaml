@@ -1,0 +1,463 @@
+schema_version: 1
+model_family: DN-SCA-TUS
+population_sizes:
+  purkinje_cell: 360
+  dn_excitatory_glutamatergic: 225
+  dn_inhibitory_gabaergic:
+    normal_reference: 149
+    condition_specific: true
+  io: 112
+connection_units:
+  weight: NEST model-dependent synaptic weight
+  delay: ms
+  current: pA
+  pressure: kPa
+models:
+  mainline.normal:
+    title: Healthy dentate-nucleus reference
+    entrypoint: legacy:run_batch_tus.run_tus_simulation
+    evidence_level: validated
+    biological_object: Reduced PC-DN-IO network under healthy reference parameters
+    mathematical_abstraction: SWC-informed BSB scaffold with NEST enhanced-EGLIF point neurons
+    configuration: models/mainline/normal.yaml
+    scaffold: assets/scaffolds/dentate_nucleus_20260107.hdf5
+    parameters: models/mainline/frozen_parameters.json
+    condition_mode: normal
+    tus_enabled: false
+    output_filename: normal.h5
+    default_seed_base: 26040800
+    assets:
+      - assets/scaffolds/dentate_nucleus_20260107.hdf5
+      - models/mainline/normal.yaml
+      - models/mainline/frozen_parameters.json
+    outputs: [spikes, population firing summaries, run provenance]
+    prohibited_claims:
+      - Fully morphology-resolved multicompartment electrophysiology
+  mainline.normal_v2_candidate:
+    title: Healthy dentate-nucleus V2 candidate
+    entrypoint: legacy:run_batch_tus.run_tus_simulation
+    evidence_level: candidate
+    biological_object: Reduced normal PC-DN_E-DN_I_local-DN_I_NO-IO network
+    mathematical_abstraction: Three-class DN BSB scaffold with NEST enhanced-EGLIF point neurons and protocol-gated calibration
+    capabilities: [three_class_dn, physiology_protocols_required]
+    configuration: models/mainline/normal_v2.yaml
+    scaffold: assets/scaffolds/dentate_nucleus_normal_v2.hdf5
+    parameters: models/mainline/normal_v2_parameters.json
+    benchmarks: models/mainline/normal_v2_benchmarks.yaml
+    condition_mode: normal
+    tus_enabled: false
+    output_filename: normal_v2.h5
+    default_seed_base: 26050800
+    assets:
+      - assets/scaffolds/dentate_nucleus_normal_v2.hdf5
+      - models/mainline/normal_v2.yaml
+      - models/mainline/normal_v2_parameters.json
+      - models/mainline/normal_v2_benchmarks.yaml
+    outputs: [spikes, population distributions, intrinsic metrics, timing metrics, run provenance]
+    prohibited_claims:
+      - Canonical normal replacement before promotion gates pass
+      - Complete cerebellar-nuclei cell taxonomy
+      - Fully morphology-resolved multicompartment electrophysiology
+  research.normal_v2_dn_tus_hypothesis:
+    title: Deep-DN bidirectional TUS hypothesis model
+    entrypoint: legacy:run_batch_tus.run_tus_simulation
+    evidence_level: hypothesis_only
+    biological_object: Normal V2 PC-DN_E-DN_I_local-DN_I_NO-IO network exposed to a shared deep-DN acoustic field
+    mathematical_abstraction: Three independent evidence-bounded phenomenological DN ultrasound adapters on the frozen normal V2 network
+    capabilities: [three_class_dn, physiology_protocols_required]
+    configuration: models/mainline/normal_v2.yaml
+    scaffold: assets/scaffolds/dentate_nucleus_normal_v2.hdf5
+    parameters: models/mainline/normal_v2_parameters.json
+    benchmarks: models/mainline/normal_v2_benchmarks.yaml
+    condition_mode: normal
+    tus_enabled: false
+    dn_tus_protocols_enabled: true
+    dn_tus_hypothesis_allowed: true
+    output_filename: normal_v2_dn_tus_hypothesis.h5
+    default_seed_base: 26071600
+    assets:
+      - assets/scaffolds/dentate_nucleus_normal_v2.hdf5
+      - models/mainline/normal_v2.yaml
+      - models/mainline/normal_v2_parameters.json
+      - models/mainline/normal_v2_benchmarks.yaml
+    outputs: [spikes, pre-during-post metrics, DN and PC pressure audit, NO-IO metrics, EMG hypothesis readout, run provenance]
+    prohibited_claims:
+      - Direct subtype-resolved DN ultrasound validation
+      - Formal candidate or canonical replacement
+      - Clinical efficacy or safety
+      - Mechanistic interpretation of fitted I_stim as a membrane current
+  research.normal_v2_dn_tus_mechanistic:
+    title: Deep-DN conductance and sensory-pathway TUS research model
+    entrypoint: legacy:run_batch_tus.run_tus_simulation
+    evidence_level: hypothesis_only
+    biological_object: Normal V2 PC-DN_E-DN_I_local-DN_I_NO-IO network with competing direct, inhibitory, glial and sensory ultrasound mechanisms
+    mathematical_abstraction: Frozen normal V2 network with evidence-gated fast, potassium and tonic-GABA conductances plus an explicit sensory-drive proxy
+    capabilities: [three_class_dn, physiology_protocols_required]
+    configuration: models/mainline/normal_v2.yaml
+    scaffold: assets/scaffolds/dentate_nucleus_normal_v2.hdf5
+    parameters: models/mainline/normal_v2_parameters.json
+    benchmarks: models/mainline/normal_v2_benchmarks.yaml
+    condition_mode: normal
+    tus_enabled: false
+    dn_tus_protocols_enabled: true
+    dn_tus_mechanistic_allowed: true
+    dn_tus_hypothesis_allowed: false
+    dn_tus_spike_only_default: true
+    output_filename: normal_v2_dn_tus_mechanistic.h5
+    default_seed_base: 26071700
+    assets:
+      - assets/scaffolds/dentate_nucleus_normal_v2.hdf5
+      - models/mainline/normal_v2.yaml
+      - models/mainline/normal_v2_parameters.json
+      - models/mainline/normal_v2_benchmarks.yaml
+      - legacy_runtime/cerebellar_models/nest_models/eglif_cond_alpha_multisyn_ca_dn_tus.nestml
+      - research/dn_tus_real_evidence_20260717/audit_report.json
+    outputs: [spikes, mechanistic conductance traces, sensory-drive audit, pre-during-post metrics, mechanism ablations, run provenance]
+    prohibited_claims:
+      - Direct subtype-resolved DN ultrasound validation before Tier-A data
+      - Formal acoustic targeting while blocked_acoustic_targeting is active
+      - Mechanistic identification from cross-region priors alone
+      - Formal candidate or canonical replacement
+  research.normal_v2_dn_tus_mechanistic_v2:
+    title: Refined normal dentate-nucleus conductance and sensory-route TUS research model
+    entrypoint: legacy:run_batch_tus.run_tus_simulation
+    evidence_level: hypothesis_only
+    biological_object: Normal V2 PC-DN_E-DN_I_local-DN_I_NO-IO network with independent direct DN, auditory, vestibular and somatosensory routes
+    mathematical_abstraction: Frozen normal V2 enhanced-EGLIF network with independent DN conductances, multi-route sensory proxies and versioned evidence-bounded protocols
+    capabilities: [three_class_dn, physiology_protocols_required]
+    configuration: models/mainline/normal_v2.yaml
+    scaffold: assets/scaffolds/dentate_nucleus_normal_v2.hdf5
+    parameters: models/mainline/normal_v2_parameters.json
+    benchmarks: models/mainline/normal_v2_benchmarks.yaml
+    condition_mode: normal
+    tus_enabled: false
+    dn_tus_protocols_enabled: true
+    dn_tus_mechanistic_allowed: true
+    dn_tus_hypothesis_allowed: false
+    dn_tus_protocol_schema_version: 3
+    dn_tus_spike_only_default: true
+    output_filename: normal_v2_dn_tus_mechanistic_v2.h5
+    default_seed_base: 26071900
+    assets:
+      - assets/scaffolds/dentate_nucleus_normal_v2.hdf5
+      - models/mainline/normal_v2.yaml
+      - models/mainline/normal_v2_parameters.json
+      - models/mainline/normal_v2_benchmarks.yaml
+      - assets/protocols/dn_tus/mechanistic_v3/enhancement_direct_fast_v3.json
+      - assets/protocols/dn_tus/mechanistic_v3/suppression_local_or_tonic_v3.json
+      - assets/protocols/dn_tus/mechanistic_v3/biphasic_enhancement_then_post_suppression_v3.json
+      - assets/calibration/dn_tus/mechanistic/ultrasound_auditory_drive.json
+      - assets/calibration/dn_tus/mechanistic/ultrasound_vestibular_drive.json
+      - assets/calibration/dn_tus/mechanistic/ultrasound_somatosensory_drive.json
+      - legacy_runtime/cerebellar_models/nest_models/eglif_cond_alpha_multisyn_ca_dn_tus.nestml
+      - research/dn_tus_real_evidence_20260717/audit_report.json
+    outputs: [spikes, conductance traces, sensory route decomposition, pre-during-post metrics, uncertainty summaries, mechanism ablations, run provenance]
+    prohibited_claims:
+      - Direct subtype-resolved DN ultrasound validation before Tier-A data
+      - Formal acoustic targeting while blocked_acoustic_targeting is active
+      - Direct-DN causality when sensory-only reproduces the local effect
+      - Formal candidate or canonical replacement
+      - Clinical efficacy or safety
+      - Clinical efficacy or safety
+  research.open_data_dn_tus_hypothesis_v1:
+    title: Open-data-constrained DN bidirectional TUS mechanism hypothesis
+    entrypoint: legacy:run_batch_tus.run_tus_simulation
+    evidence_level: hypothesis_only
+    biological_object: Frozen normal V2 PC-DN_E-DN_I_local-DN_I_NO-IO network evaluated against cross-region open tFUS time courses and cerebellar-nuclei non-ultrasound priors
+    mathematical_abstraction: Mechanistic V2 direct, K/AHP, tonic-GABA and sensory-route competition with immutable open-data transfer restrictions
+    capabilities: [three_class_dn, physiology_protocols_required]
+    configuration: models/mainline/normal_v2.yaml
+    scaffold: assets/scaffolds/dentate_nucleus_normal_v2.hdf5
+    parameters: models/mainline/normal_v2_parameters.json
+    benchmarks: models/mainline/normal_v2_benchmarks.yaml
+    condition_mode: normal
+    tus_enabled: false
+    dn_tus_protocols_enabled: true
+    dn_tus_mechanistic_allowed: true
+    dn_tus_hypothesis_allowed: false
+    dn_tus_protocol_schema_version: 3
+    dn_tus_spike_only_default: true
+    open_data_constraint_assets:
+      - assets/calibration/dn_tus/open_data_hypothesis_v1/constraint_profile.json
+      - research/open_data_v3/derived/open_tfus_parameter_response_surface.json
+      - research/open_data_v3/derived/open_tfus_psth_and_bootstrap.csv
+      - research/open_data_v3/derived/dn_nontus_prior_registry.json
+      - research/open_data_v3/audits/open_tfus_artifact_audit.md
+      - research/open_data_v3/audits/open_data_mechanism_selection.json
+    output_filename: open_data_dn_tus_hypothesis_v1.h5
+    default_seed_base: 26072800
+    assets:
+      - assets/scaffolds/dentate_nucleus_normal_v2.hdf5
+      - models/mainline/normal_v2.yaml
+      - models/mainline/normal_v2_parameters.json
+      - models/mainline/normal_v2_benchmarks.yaml
+      - assets/protocols/dn_tus/mechanistic_v3/enhancement_direct_fast_v3.json
+      - assets/protocols/dn_tus/mechanistic_v3/suppression_local_or_tonic_v3.json
+      - assets/protocols/dn_tus/mechanistic_v3/biphasic_enhancement_then_post_suppression_v3.json
+      - assets/calibration/dn_tus/mechanistic/ultrasound_auditory_drive.json
+      - assets/calibration/dn_tus/mechanistic/ultrasound_vestibular_drive.json
+      - assets/calibration/dn_tus/mechanistic/ultrasound_somatosensory_drive.json
+      - assets/calibration/dn_tus/open_data_hypothesis_v1/constraint_profile.json
+      - research/open_data_v3/derived/open_tfus_parameter_response_surface.json
+      - research/open_data_v3/derived/open_tfus_psth_and_bootstrap.csv
+      - research/open_data_v3/derived/dn_nontus_prior_registry.json
+      - research/open_data_v3/audits/open_tfus_artifact_audit.md
+      - research/open_data_v3/audits/open_data_mechanism_selection.json
+      - legacy_runtime/cerebellar_models/nest_models/eglif_cond_alpha_multisyn_ca_dn_tus.nestml
+    outputs: [spikes, conductance traces, open-data constraint audit, sensory route decomposition, pre-during-post metrics, mechanism ablations, run provenance]
+    prohibited_claims:
+      - Direct subtype-resolved DN ultrasound validation
+      - Transfer of S1 or POm current amplitudes into DN
+      - RSU or FSU equivalence to DN_E, DN_I_local or DN_I_NO
+      - Formal acoustic targeting or candidate promotion
+      - Clinical efficacy or safety
+  research.open_data_pc_dn_source_silenced_v1:
+    title: Zero-ultrasound PC-to-DN_E source-silenced causal probe
+    entrypoint: legacy:run_batch_tus.run_tus_simulation
+    evidence_level: hypothesis_only
+    biological_object: Frozen normal V2 network with only Purkinje-to-DN_E synaptic transmission disabled
+    mathematical_abstraction: Same-scaffold same-seed causal network ablation for testing the functional contribution of the PC-to-DN_E pathway
+    capabilities: [three_class_dn, physiology_protocols_required]
+    configuration: models/mainline/normal_v2.yaml
+    scaffold: assets/scaffolds/dentate_nucleus_normal_v2.hdf5
+    parameters: models/mainline/normal_v2_parameters.json
+    benchmarks: models/mainline/normal_v2_benchmarks.yaml
+    condition_mode: normal
+    tus_enabled: false
+    dn_tus_protocols_enabled: true
+    dn_tus_mechanistic_allowed: true
+    dn_tus_hypothesis_allowed: false
+    dn_tus_protocol_schema_version: 3
+    dn_tus_spike_only_default: true
+    sim_param_overrides:
+      w__purkinje_to_dn_excitatory_glutamatergic: 0.0
+    base_pathology_label: zero_ultrasound_pc_to_dn_e_source_silenced
+    open_data_constraint_assets:
+      - research/open_data_v12_sca_dn_subtypes/derived/sca_dn_subtype_gap_evidence.json
+      - research/open_data_v13_pc_dcn_timing/derived/pc_dcn_timing_probe_audit.json
+      - research/open_data_v16_pc_dn_common_input_controls_corrected/derived/common_input_control_audit.json
+    output_filename: open_data_pc_dn_source_silenced_v1.h5
+    default_seed_base: 26072800
+    assets:
+      - assets/scaffolds/dentate_nucleus_normal_v2.hdf5
+      - models/mainline/normal_v2.yaml
+      - models/mainline/normal_v2_parameters.json
+      - models/mainline/normal_v2_benchmarks.yaml
+      - research/open_data_v12_sca_dn_subtypes/derived/sca_dn_subtype_gap_evidence.json
+      - research/open_data_v13_pc_dcn_timing/derived/pc_dcn_timing_probe_audit.json
+      - research/open_data_v16_pc_dn_common_input_controls_corrected/derived/common_input_control_audit.json
+    outputs: [spikes, paired causal rate metrics, CV2, burst, pause, rebound, run provenance]
+    prohibited_claims:
+      - Direct DN ultrasound validation
+      - Auditory or somatosensory pathway exclusion
+      - Biological proof that the model ablation matches an experimental Purkinje intervention
+      - SCA efficacy or state-dependent TUS validation
+      - Formal candidate or canonical promotion
+      - Clinical efficacy or safety
+  research.sca_state_regularized_ataxia_v1:
+    title: Open-data-constrained regularized ataxia state hypothesis
+    entrypoint: legacy:run_batch_tus.run_tus_simulation
+    evidence_level: hypothesis_only
+    biological_object: Reduced PC-DN-IO state resembling the regularized and rhythmic cerebellar-nuclei signature reported in nondegenerative ataxia
+    mathematical_abstraction: Frozen historical SCA scaffold and parameter override retained only as a state-trend competitor
+    configuration: models/mainline/sca.yaml
+    scaffold: assets/scaffolds/dentate_nucleus_20260108SCA.hdf5
+    parameters: models/mainline/frozen_parameters.json
+    condition_mode: sca
+    tus_enabled: false
+    output_filename: sca_state_regularized_ataxia_v1.h5
+    sim_param_overrides:
+      w__purkinje_to_dn_excitatory_glutamatergic: -1.2
+    base_pathology_label: preregistered_regularized_rhythmic_ataxia_hypothesis
+    open_data_constraint_assets:
+      - research/open_data_v9_ataxia_cn_signatures/derived/ataxia_cn_state_constraints.json
+      - research/open_data_v10_sca_state_hypotheses/derived/sca_state_hypothesis_contract.json
+    default_seed_base: 26073000
+    assets:
+      - assets/scaffolds/dentate_nucleus_20260108SCA.hdf5
+      - models/mainline/sca.yaml
+      - models/mainline/frozen_parameters.json
+      - research/open_data_v9_ataxia_cn_signatures/derived/ataxia_cn_state_constraints.json
+      - research/open_data_v10_sca_state_hypotheses/derived/sca_state_hypothesis_contract.json
+    outputs: [spikes, state-signature metrics, paired trend audit, run provenance]
+    prohibited_claims:
+      - Formal SCA disease model validation
+      - SCA1 representation
+      - Ultrasound efficacy or parameter optimization
+      - Candidate promotion or clinical translation
+  research.sca_state_pause_prone_sca1_v1:
+    title: Open-data-constrained pause-prone SCA1 state competitor
+    entrypoint: legacy:run_batch_tus.run_tus_simulation
+    evidence_level: hypothesis_only
+    biological_object: Reduced PC-DN-IO network testing whether a single frozen PC-to-DN_E inhibitory perturbation produces a pause-prone SCA1-like direction
+    mathematical_abstraction: Normal scaffold plus one preregistered historical pathology-strength override without adaptive parameter search
+    configuration: models/mainline/normal.yaml
+    scaffold: assets/scaffolds/dentate_nucleus_20260107.hdf5
+    parameters: models/mainline/frozen_parameters.json
+    condition_mode: sca
+    tus_enabled: false
+    output_filename: sca_state_pause_prone_sca1_v1.h5
+    sim_param_overrides:
+      w__purkinje_to_dn_excitatory_glutamatergic: -1.2
+    base_pathology_label: preregistered_pause_prone_sca1_competitor
+    open_data_constraint_assets:
+      - research/open_data_v9_ataxia_cn_signatures/derived/ataxia_cn_state_constraints.json
+      - research/open_data_v10_sca_state_hypotheses/derived/sca_state_hypothesis_contract.json
+    default_seed_base: 26073000
+    assets:
+      - assets/scaffolds/dentate_nucleus_20260107.hdf5
+      - models/mainline/normal.yaml
+      - models/mainline/frozen_parameters.json
+      - research/open_data_v9_ataxia_cn_signatures/derived/ataxia_cn_state_constraints.json
+      - research/open_data_v10_sca_state_hypotheses/derived/sca_state_hypothesis_contract.json
+    outputs: [spikes, state-signature metrics, paired trend audit, run provenance]
+    prohibited_claims:
+      - Formal SCA1 disease model validation
+      - Animal-level effect-size calibration from cell-level source data
+      - Ultrasound efficacy or parameter optimization
+      - Candidate promotion or clinical translation
+  mainline.sca:
+    title: SCA-like dentate-network state
+    entrypoint: legacy:run_batch_tus.run_tus_simulation
+    evidence_level: validated
+    biological_object: Reduced PC-DN-IO network with SCA-like PC-DN imbalance
+    mathematical_abstraction: Condition-specific BSB scaffold with NEST enhanced-EGLIF point neurons
+    configuration: models/mainline/sca.yaml
+    scaffold: assets/scaffolds/dentate_nucleus_20260108SCA.hdf5
+    parameters: models/mainline/frozen_parameters.json
+    condition_mode: sca
+    tus_enabled: false
+    output_filename: sca.h5
+    sim_param_overrides:
+      w__purkinje_to_dn_excitatory_glutamatergic: -1.2
+    default_seed_base: 26041800
+    assets:
+      - assets/scaffolds/dentate_nucleus_20260108SCA.hdf5
+      - models/mainline/sca.yaml
+      - models/mainline/frozen_parameters.json
+    outputs: [spikes, population firing summaries, run provenance]
+    prohibited_claims:
+      - Complete SCA disease mechanism
+      - Matched-connectome single-parameter causality
+  mainline.healthy_tus:
+    title: Healthy network with PC-targeted surrogate TUS
+    entrypoint: legacy:run_batch_tus.run_tus_simulation
+    evidence_level: validated
+    biological_object: Healthy PC-DN-IO network exposed to PC-targeted TUS surrogate current
+    mathematical_abstraction: NEST network perturbation using a single-cell-calibrated equivalent current
+    configuration: models/mainline/normal.yaml
+    scaffold: assets/scaffolds/dentate_nucleus_20260107.hdf5
+    parameters: models/mainline/frozen_parameters.json
+    condition_mode: tus_healthy
+    tus_enabled: true
+    output_filename: healthy_tus.h5
+    tus:
+      tus_model: sonic_surrogate
+      tus_surrogate_mode: pc_dominant
+      carrier_freq_hz: 500000.0
+      tus_max_pressure_kpa: 60.0
+      prf_hz: 700.0
+      duty_cycle: 0.3
+      stim_start: 800.0
+      stim_stop: 1200.0
+    default_seed_base: 26042800
+    assets:
+      - assets/scaffolds/dentate_nucleus_20260107.hdf5
+      - assets/calibration/sensitivity_sonic_results.csv
+      - assets/calibration/equivalent_current_mapping.csv
+    outputs: [spikes, healthy-cost summaries, run provenance]
+    prohibited_claims:
+      - Complete acoustic-to-membrane simulation
+      - Clinical safety evidence
+  mainline.sca_tus_overlay:
+    title: Historical SCA plus calibrated TUS overlay
+    entrypoint: legacy:run_batch_tus.run_tus_simulation
+    evidence_level: validated
+    biological_object: SCA-like network with PC-targeted TUS surrogate and explicit network calibration overlay
+    mathematical_abstraction: NEST perturbation plus calibrated synaptic and tonic-input overrides
+    configuration: models/mainline/sca.yaml
+    scaffold: assets/scaffolds/dentate_nucleus_20260108SCA.hdf5
+    parameters: models/mainline/frozen_parameters.json
+    condition_mode: tus
+    tus_enabled: true
+    output_filename: sca_tus_overlay.h5
+    sim_param_overrides:
+      w__purkinje_to_dn_excitatory_glutamatergic: -1.18
+      w__purkinje_to_dn_inhibitory_gabaergic: -0.15
+      I_e__dn_inhibitory_gabaergic: 192.5
+    tus:
+      tus_model: sonic_biophysical_lookup
+      tus_surrogate_mode: pc_bidirectional_lookup
+      pc_sonic_lookup_path: assets/calibration/pc_sonic_biophysical_lookup_v2.csv
+      pc_sonic_lookup_manifest_path: assets/calibration/pc_sonic_biophysical_lookup_v2_manifest.json
+      pc_sonic_lookup_forbid_extrapolation: true
+      pc_sonic_allow_suppressive_candidate_injection: false
+      carrier_freq_hz: 500000.0
+      tus_max_pressure_kpa: 200.0
+      prf_hz: 1000.0
+      duty_cycle: 0.9
+      stim_start: 800.0
+      stim_stop: 1200.0
+    default_seed_base: 26043800
+    assets:
+      - assets/scaffolds/dentate_nucleus_20260108SCA.hdf5
+      - assets/calibration/pc_sonic_biophysical_lookup_v2.csv
+      - assets/calibration/pc_sonic_biophysical_lookup_v2_manifest.json
+    outputs: [spikes, directional recovery summaries, run provenance]
+    prohibited_claims:
+      - Pure TUS-only causal effect
+      - Confirmed treatment efficacy
+  stim_only.dn25:
+    title: DN25 PC-targeted stim-only construction gate
+    entrypoint: extension:dn25
+    evidence_level: candidate
+    biological_object: Paired SCA baseline versus PC-targeted surrogate TUS without treatment-state overlay
+    mathematical_abstraction: Construction and endpoint gate
+    configuration: models/stim_only/dn25.yaml
+    assets: [assets/reference/dn25_smoke_gate_summary.json]
+    default_seed_base: 250001
+    outputs: [construction gates, layered DN_I metrics]
+    prohibited_claims: [Passed DN_I endpoint guardrail, Canonical replacement]
+  stim_only.dn26:
+    title: DN26 DN_I microzone reconstruction candidate
+    entrypoint: extension:dn26
+    evidence_level: candidate
+    biological_object: PC-DN network with bounded DN_I microzone reconstruction
+    mathematical_abstraction: Paired n=6 and n=10 candidate gate
+    configuration: models/stim_only/dn26.yaml
+    assets:
+      - assets/reference/dn26_n6_gate_summary.json
+      - assets/reference/dn26_n10_candidate_gate_summary.json
+    default_seed_base: 26063000
+    outputs: [replicate gates, microzone metrics]
+    prohibited_claims: [Canonical replacement, DN-specific channel validation]
+  dn_direct.dn27_dn30:
+    title: DN-direct reduced and spiking proxy branch
+    entrypoint: extension:dn30
+    evidence_level: proxy
+    biological_object: Differential DN_E and DN_I response under direct TUS hypotheses
+    mathematical_abstraction: Reduced response functions and spiking microzone proxy
+    configuration: models/dn_direct/dn27_dn30.yaml
+    assets: [assets/reference/dn30_full_gate_summary.json]
+    default_seed_base: 300001
+    outputs: [proxy candidates, negative and stress windows]
+    prohibited_claims: [Real biophysical TUS window, Treatment window]
+  dn_direct.dn31_dn59:
+    title: DN-direct true-mechanism admission chain
+    entrypoint: extension:dn59
+    evidence_level: blocked
+    biological_object: Acoustic, channel, cell-type, loop, safety and trajectory evidence gates
+    mathematical_abstraction: Auditable contracts, scorers and fail-closed adapters
+    configuration: models/dn_direct/dn31_dn59.yaml
+    assets:
+      - assets/reference/dn31_mechanism_gate_summary.json
+      - assets/reference/dn56_rerun_protocol_summary.json
+      - assets/reference/dn57_trajectory_scorer_summary.json
+      - assets/reference/dn58_trajectory_contract_summary.json
+      - assets/reference/dn59_adapter_summary.json
+    default_seed_base: 590001
+    outputs: [gate audits, trajectory contracts, adapter reports]
+    prohibited_claims:
+      - Real DN-specific mechanotransduction calibration
+      - Real bidirectional physiology
+      - Treatment efficacy

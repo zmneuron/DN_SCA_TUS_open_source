@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "document_type": "proposed_stage_contracts",
+  "plan_status": "plan_only",
+  "date_Asia_Taipei": "2026-10-11",
+  "workspace": "/root/work/DN_SCA_TUS_open_source",
+  "user_order": [
+    "修复实现与验证",
+    "零超声正常生理",
+    "明确 SCA 亚型及病程",
+    "直接 DN 超声对照",
+    "功能终点验证"
+  ],
+  "disease_target": {
+    "selection_status": "undecided_by_user",
+    "selection_stage": 3,
+    "subtype": null,
+    "species": null,
+    "strain": null,
+    "genotype": null,
+    "age": null,
+    "disease_stage": null,
+    "sca1_is_selected": false,
+    "basis": "用户明确选择先设计通用步骤，第三阶段定型"
+  },
+  "this_document_executes_models": false,
+  "biological_acceptance_ranges": {
+    "status": "to_be_defined_from_condition_matched_evidence_before_fitting",
+    "existing_guardrails_are_automatically_biological_truth": false,
+    "point_model_action_potential_width_is_supported": false
+  },
+  "stage_policy": {
+    "strict_scientific_order": true,
+    "data_preparation_may_start_early": true,
+    "work_completed_does_not_imply_candidate_supported": true,
+    "negative_result_is_valid_completion": true,
+    "promotion_requires_observed_qualified_evidence": true,
+    "stage4_mixed_path_functional_followup_requires_explicit_claim_boundary": true
+  },
+  "execution_policy": {
+    "reuse_raw_spikes_for_analysis_only_changes": true,
+    "run_identity_uses_effective_inputs_not_run_name": true,
+    "analysis_identity_is_separate": true,
+    "failures_and_costs_are_retained": true,
+    "automatic_seed_escalation": false,
+    "maximum_evidence_justified_calibration_rounds": 3,
+    "per_round_and_total_evaluation_budget": "freeze_after_timing_representative_protocol_before_optimization",
+    "suggested_frozen_computational_seed_count": 10,
+    "seed_count_is_animal_power_calculation": false
+  },
+  "audit_finding_mapping": {
+    "F01": [
+      "S1-01",
+      "S3-02",
+      "S4-03"
+    ],
+    "F02": [
+      "S3-01",
+      "S3-02",
+      "S3-03"
+    ],
+    "F03": [
+      "S2-01",
+      "S2-02",
+      "S2-03",
+      "S2-04",
+      "S2-05",
+      "S2-06"
+    ],
+    "F04": [
+      "S1-06",
+      "S4-01"
+    ],
+    "F05": [
+      "S4-02"
+    ],
+    "F06": [
+      "S1-06",
+      "S4-01"
+    ],
+    "F07": [
+      "S1-04",
+      "S1-08",
+      "S4-03"
+    ],
+    "F08": [
+      "S1-05",
+      "S1-08"
+    ],
+    "F09": [
+      "S1-02",
+      "S1-08"
+    ],
+    "F10": [
+      "S1-03",
+      "S2-02",
+      "S2-03",
+      "S2-04"
+    ],
+    "F11": [
+      "S4-03",
+      "S4-04"
+    ],
+    "F12": [
+      "S5-01",
+      "S5-02",
+      "S5-03"
+    ],
+    "planning_observation_actual_calibration_loss": [
+      "S2-05"
+    ],
+    "planning_observation_filename_capabilities": [
+      "S1-07"
+    ],
+    "planning_observation_animal_holdout_and_readiness": [
+      "S5-02"
+    ]
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "gate_id": "G1",
+      "title": "修复实现与验证",
+      "depends_on_gates": [],
+      "criteria": [
+        "审计反例及受影响回归检查通过",
+        "NEST 实际注入与有效参数可追溯",
+        "缺失或模拟 fixture 不触发生理通过",
+        "历史运行按实际资产完成影响分类",
+        "候选能力不由文件名推断"
+      ],
+      "evidence": [
+        "测试日志及原始反例输出",
+        "有效配置和 NEST 读回",
+        "affected_runs.csv 与重分析差异"
+      ],
+      "allowed_scope_on_support": "进入有真实输出的零超声生理验证；不宣称正常生理已成立",
+      "work_packages": [
+        "S1-01",
+        "S1-02",
+        "S1-03",
+        "S1-04",
+        "S1-05",
+        "S1-06",
+        "S1-07",
+        "S1-08"
+      ],
+      "evaluation_status": "not_evaluated",
+      "work_completion": "not_started",
+      "observed_result": null,
+      "completed_evidence_paths": [],
+      "on_missing_evidence": "记录缺口和受限声明；不得以通过、零值或增添随机种子代替证据",
+      "on_negative_result": "可以完成本阶段工作并报告不支持；不自动扩大拟合范围或追求预定改善"
+    },
+    {
+      "stage": 2,
+      "gate_id": "G2",
+      "title": "零超声正常生理",
+      "depends_on_gates": [
+        "G1"
+      ],
+      "criteria": [
+        "正常参考域和细胞身份明确",
+        "单细胞、实际突触及 PC-DN-IO 基准有真实模拟输出",
+        "校准误差来自模拟观测而非参数位置",
+        "预先留出的生理条件与数值误差检查通过",
+        "不支持指标和 local 身份缺口明确且不被通过状态掩盖"
+      ],
+      "evidence": [
+        "条件分层参考目标及拟合/留出清单",
+        "原始 spikes/Vm/突触响应/连接与协议",
+        "新候选参数、状态及源 hash"
+      ],
+      "allowed_scope_on_support": "在已声明参考域中构建疾病候选；关键身份/时序缺口继续限制后续结论",
+      "work_packages": [
+        "S2-01",
+        "S2-02",
+        "S2-03",
+        "S2-04",
+        "S2-05",
+        "S2-06"
+      ],
+      "evaluation_status": "not_evaluated",
+      "work_completion": "not_started",
+      "observed_result": null,
+      "completed_evidence_paths": [],
+      "on_missing_evidence": "记录缺口和受限声明；不得以通过、零值或增添随机种子代替证据",
+      "on_negative_result": "可以完成本阶段工作并报告不支持；不自动扩大拟合范围或追求预定改善"
+    },
+    {
+      "stage": 3,
+      "gate_id": "G3",
+      "title": "明确 SCA 亚型及病程",
+      "depends_on_gates": [
+        "G2"
+      ],
+      "criteria": [
+        "亚型、物种、基因型、年龄/病程与对照确定",
+        "正常参考域与疾病对象匹配",
+        "疾病扰动各有来源或明确假设且结构分支独立",
+        "未参与拟合的联合 PC-DN 表型支持对象",
+        "三类 DN 接口及零超声等价性符合桥接要求"
+      ],
+      "evidence": [
+        "disease_profile.json",
+        "perturbations.json 与匹配连接/随机流记录",
+        "独立疾病验证及桥接报告"
+      ],
+      "allowed_scope_on_support": "开展指定状态下非治疗导向的机制对照；不能声称疗效",
+      "work_packages": [
+        "S3-01",
+        "S3-02",
+        "S3-03"
+      ],
+      "evaluation_status": "not_evaluated",
+      "work_completion": "not_started",
+      "observed_result": null,
+      "completed_evidence_paths": [],
+      "on_missing_evidence": "记录缺口和受限声明；不得以通过、零值或增添随机种子代替证据",
+      "on_negative_result": "可以完成本阶段工作并报告不支持；不自动扩大拟合范围或追求预定改善"
+    },
+    {
+      "stage": 4,
+      "gate_id": "G4",
+      "title": "直接 DN 超声对照",
+      "depends_on_gates": [
+        "G3"
+      ],
+      "criteria": [
+        "runtime 场与声明的真实暴露一致并记录适用域",
+        "机制选择不由 expected_direction 决定",
+        "四状态和 direct/sensory/off-focus 对照可解释",
+        "参数/结构/声场不确定性确有执行记录",
+        "直接作用结论分为支持、不支持或未识别"
+      ],
+      "evidence": [
+        "声学/热学/定位来源及验证报告",
+        "冻结机制与矩阵合同",
+        "原始神经结果、实际参数样本及归因报告"
+      ],
+      "allowed_scope_on_support": "在已表征暴露下验证功能；若仅支持混合路径，不升级直接 DN 因果",
+      "work_packages": [
+        "S4-01",
+        "S4-02",
+        "S4-03",
+        "S4-04"
+      ],
+      "evaluation_status": "not_evaluated",
+      "work_completion": "not_started",
+      "observed_result": null,
+      "completed_evidence_paths": [],
+      "on_missing_evidence": "记录缺口和受限声明；不得以通过、零值或增添随机种子代替证据",
+      "on_negative_result": "可以完成本阶段工作并报告不支持；不自动扩大拟合范围或追求预定改善"
+    },
+    {
+      "stage": 5,
+      "gate_id": "G5",
+      "title": "功能终点验证",
+      "depends_on_gates": [
+        "G4"
+      ],
+      "criteria": [
+        "疾病匹配的主功能终点事先固定",
+        "动物分组无泄露，拟合变换仅用训练数据",
+        "独立疾病治疗数据检验读出迁移",
+        "动物层级获益、正常代价及持续性完整报告",
+        "功能预测、真实获益与直接 DN 归因的结论范围分别保留"
+      ],
+      "evidence": [
+        "endpoint_contract.json 与动物级采样/统计依据",
+        "独立分组和读出性能",
+        "疾病治疗验证、获益代价及失败报告"
+      ],
+      "allowed_scope_on_support": "仅对所验证动物、病程、任务和协议陈述功能效应；不推断临床疗效或安全",
+      "work_packages": [
+        "S5-01",
+        "S5-02",
+        "S5-03"
+      ],
+      "evaluation_status": "not_evaluated",
+      "work_completion": "not_started",
+      "observed_result": null,
+      "completed_evidence_paths": [],
+      "on_missing_evidence": "记录缺口和受限声明；不得以通过、零值或增添随机种子代替证据",
+      "on_negative_result": "可以完成本阶段工作并报告不支持；不自动扩大拟合范围或追求预定改善"
+    }
+  ]
+}

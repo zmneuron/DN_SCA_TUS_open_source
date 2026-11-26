@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "contract_id": "v1_deaf_direct_response_v1",
+  "frozen_on": "2026-08-01",
+  "publication": {
+    "title": "Ultrasound Modulation of Visual Circuits in Mice Independent of Auditory Confound",
+    "doi": "10.1002/advs.202515991",
+    "pmid": "41853842",
+    "pmcid": "PMC13159160",
+    "journal": "Advanced Science",
+    "publication_date": "2026-03-19",
+    "license": "CC BY 4.0"
+  },
+  "system": {
+    "species": "mouse",
+    "recording_region": "primary visual cortex V1",
+    "recording_modality": "two-photon GCaMP6s calcium imaging",
+    "auditory_control": "surgical bilateral cochlear removal with ABR validation",
+    "somatosensory_control": null,
+    "DN_recording": false
+  },
+  "protocol": {
+    "carrier_frequency_hz": 1000000,
+    "negative_peak_pressures_kpa": [0, 69, 178, 315, 450],
+    "pulse_duration_ms": 50,
+    "train_duration_ms": 500,
+    "PRF_hz": 10,
+    "stimulation_interval_s": 30,
+    "PRF_sweep_hz": [2.5, 10, 50, 250, 500, 1000, 2000],
+    "PRF_sweep_pressure_kpa": 315
+  },
+  "preregistered_aggregate_observations": {
+    "hSyn_deaf_pressure_series": {
+      "animal_count": 7,
+      "neuron_count_per_pressure": 3018,
+      "ultrasound_sensitive_neuron_percent_mean_sem": {
+        "0": [0.0984, 0.0467],
+        "69": [0.4502, 0.1459],
+        "178": [0.1731, 0.0999],
+        "315": [0.6129, 0.2145],
+        "450": [1.144, 0.3414]
+      },
+      "zero_vs_450_kpa_p": 0.0065,
+      "trend_interpretation": "sparse direct excitation with a high-pressure aggregate effect; not monotonic across every pressure step"
+    },
+    "visual_neuron_bidirectionality_in_deaf_mice": {
+      "unchanged_subpopulation": true,
+      "ultrasound_inhibited_subpopulation": true,
+      "ultrasound_excited_subpopulation": true,
+      "interpretation": "network-level bidirectional modulation during combined visual and ultrasound stimulation"
+    },
+    "auditory_cell_type_interaction": {
+      "hSyn_UN_proportion_hearing_vs_deaf_significant": false,
+      "PV_positive_high_pressure_response_reduced_after_deafening": true,
+      "CaMKII_alpha_hearing_vs_deaf_pressure_differences_significant": false,
+      "CaMKII_alpha_PRF_2_5_to_2000_Hz_hearing_vs_deaf_differences_significant": false,
+      "interpretation": "auditory contribution is cell-type dependent and is strongest for inhibitory PV-positive responses"
+    }
+  },
+  "asset_policy": {
+    "OA_package_license_verified": true,
+    "official_supplement_downloaded": true,
+    "supplement_contains_figures_and_aggregate_statistics": true,
+    "animal_level_raw_records_present": false,
+    "cell_level_calcium_traces_present": false,
+    "machine_readable_numeric_tables_present": false,
+    "curve_digitization_allowed": false,
+    "pseudo_animal_reconstruction_allowed": false,
+    "aggregate_direction_and_reported_statistics_only": true
+  },
+  "claim_boundary": {
+    "auditory_confound_excluded_for_reported_V1_design": true,
+    "somatosensory_confound_excluded": false,
+    "direct_V1_cellular_response_supported": true,
+    "direct_DN_subtype_response_supported": false,
+    "parameter_transfer_to_DN_protocol_allowed": false,
+    "direct_DN_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  }
+}

@@ -1,0 +1,661 @@
+--- /dev/null
++++ b/research/normal_physiology_v2/README.md
+@@ -0,0 +1,63 @@
++# 零超声正常生理优化：突触初始化、波形分解和时序对照
++
++2026-10-11。已完成 **64 项固定诊断条件**：36 项突触协议、24 项 PC 时序／共同输入对照、4 项核函数时间步长比较。主执行新模拟 62 项，复用本轮两个相同输入的先导结果；目录另保留一个早期读出探针。44 项相关回归测试通过。**G2 仍未通过，正常参数与编译模块未改变。**
++
++本轮推进计划 S2-02／03／04 的可执行诊断，补充数值检查；没有进行生物参数拟合、疾病对象选择或超声优化。阶段状态见 [G2_normal_report.json](G2_normal_report.json)，项目最新入口见 [modeling_revision_status.json](../modeling_revision_status.json)。上一版 32 项诊断与报告保留。
++
++## 发现和修正的测量问题
++
++**1. 首次无响应不能当作正常稳态突触响应。** 当前 PC→DN_E、MF→DN_E 快／慢支路的初始 `x=0`。NEST 3.9.0 的 `tsodyks2_synapse` 对第一个事件直接使用配置的 `x/u`，不会因为已静置很久而更新状态。本轮三个启动探针的首个电导响应均为零。改变 `U` 也不会自动把初始 `u` 改成同一个值。
++
++新版协议分别测量启动状态与条件脉冲后的恢复状态。恢复协议在 100 ms 给出条件脉冲，再等待至少 `max(1000 ms, 10×tau_rec)`，随后测单脉冲、间隔 50 ms 的双脉冲、50 Hz×20 脉冲列车及 1000 ms 恢复。实际 `x/u/U/weight/tau_rec/tau_fac` 均从 NEST 读回；基础模型的初始值没有被暗中覆盖。
++
++**2. 总电流峰值不能直接给出重叠响应的 PPR。** 新版直接记录四个受体的 NEST alpha 核状态，按实际输入中继事件和突触延迟，分解每个脉冲的电导幅度。首次响应为零时，PPR 保留为不可估计。电流另以各受体 `g×(E_rev−Vm)` 重建核对，没有用电流峰值替代释放幅度。
++
++| 当前配置的 PC 通路 | alpha 时间常数（ms） | 恢复后首个幅度（nS） | 50 ms PPR |
++|---|---:|---:|---:|
++| PC→DN_E | 2.5 | 0.4000 | 0.8161 |
++| PC→DN_I_NO | 1.14 | 0.0750 | 0.8161 |
++| PC→DN_I_local | 25.0 | 0.0100 | 0.8161 |
++
++三条通路的 STP 参数相同，所以分解后的 PPR 相近；它们的波形宽度不同。MF→DN_E 快／慢支路的 PPR 分别为约 1.047 和 0.683，反映当前不同的 facilitation 设置。完整 11 条连接的结果见 [synapse_summary.csv](synapse_summary.csv)。
++
++这些值核验当前实现，不是新的实验事实。NO 的 `tau_syn2=1.14 ms` 与 local 的 `25 ms` 仍保留；alpha 核时间常数与实验单指数 IPSC 衰减常数不能直接互换，也没有据此交换两个参数。
++
++## PC 时序与共同输入对照
++
++每个条件为 20 条 PC 输入、8 s 模拟，前 2 s 为启动段，后续六个 1 s 周期各有一个预定事件窗口。固定三个计算种子 `26101101–26101103`，不按结果追加种子。
++
++- 对比无 pause、共同 50 ms pause、各 PC 独立循环移位，以及 PC→DN 权重置零。
++- 各 PC 都有 400 个指定源事件。pause 移除的事件移至评分窗外；循环移位保持每个 PC、每个周期的事件数和环形 ISI 分布。无 pause 与 pause 的 ISI 分布不同，跨周期边界的 ISI 也不声称相同。
++- 每组再交叉“无共同 MF 驱动／有共同 MF 驱动”。共同驱动由五条 MF 输入在事件时刻产生固定短列车，同时使用模型已有快、慢支路。
++- PC 切断时只将其权重设零，保留输入生成器和共同 MF 输入。原始核状态证实：切断时 PC 抑制电导为零，同一 seed 下各 PC 干预的 MF 快／慢电导逐点相同。见 [control_input_audit.json](control_input_audit.json)。
++
++主要指标采用事件到达时间定义的前／期间／后半开窗口。报告每个 seed 内六次窗口的平均值，再作种子内配对差；六次窗口不作为独立动物或六个独立模型。
++
++在三个计算种子中：
++
++- 无共同 MF 输入时，`pause−无pause` 的校正增量为 **3.33–13.33 Hz**。
++- 有共同 MF 输入时，切断 PC 通路后，事件期间相对前窗仍增加 **26.67–40.00 Hz**；`pause−无pause` 的配对增量为 **3.33–16.67 Hz**。
++
++因此，当前模型的时序窗口变化可以包含明显的共同输入成分。只能按匹配对照评价 PC 贡献，不能由总放电增加推断 PC、DN 超声或治疗因果。见 [timing_summary.csv](timing_summary.csv) 和 [paired_timing_contrasts.csv](paired_timing_contrasts.csv)。这仍是单个 DN 的合成输入实验，尚未验证完整 PC–DN–IO 回路。
++
++## 验证、复用与证据边界
++
++- [44 项相关测试](pytest_final.log)覆盖重叠波形分解、零首响应、初始化、事件数、环形 ISI、时间窗与已有正常模型检查；不是全仓库测试。
++- NEST 事件律与测得电导幅度的最大误差为 **3.10×10⁻¹³ nS**；核函数最大相对残差为 **2.81×10⁻¹³**；电流重建最大误差为 **5.68×10⁻¹⁴ pA**。这些是实现一致性检查，不是生理验收。
++- 四项 `dt=0.1/0.05 ms` 比较保持物理中继延迟不变。分解幅度最大差约 **7.72×10⁻¹⁴ nS**；NO 的离散采样峰值仍有约 `4.44×10⁻⁵ nS` 的差异。见 [numerical_kernel_checks.csv](numerical_kernel_checks.csv)。没有将核函数检查推广成随机放电或完整网络收敛通过。
++- [固定执行合同](execution_contract.json)和[执行账本](execution_ledger.json)保留条件、来源哈希、执行成本与失败状态；禁止自动重试和追加种子。再次执行验证为 **0 次新模拟、64 项复用**，原始文件和账本不变，见 [reuse_verification.json](reuse_verification.json)。
++- [31 个受保护资产核对通过](protected_assets_verification.json)，v1 报告保持不变。原始轨迹位于 `responses/` 和两个被复用的 `pilots/` 目录；每项 `response.json` 链接实际 NPZ 和哈希。
++
++当前仍没有条件匹配的独立训练／留出目标。DN_I_local 身份、NO 投射匹配、完整回路特异性、最终候选神经元／网络收敛均待完成，因此不拟合正常参数、不冻结新候选、不进入疾病和超声结论升级。下一步应先完成分参考域的实验波形／放电目标合同，再将这些真实测量作为校准和验证入口。
++
++## 入口与复核
++
++新功能实现于 `src/dn_sca_tus/benchmark/physiology_controls.py`。旧 `physiology.py` 仅增加可选状态记录接口，原调用的默认参数不变。本轮新版矩阵的入口是以下脚本；原有 v1 基准命令仍保留其原协议。
++
++```bash
++cd /root/work/DN_SCA_TUS_open_source
++source scripts/activate_arm64_env.sh
++python scripts/research/run_physiology_controls.py --output research/normal_physiology_v2
++```
++
++相同合同会核对原始哈希并复用；修改代码或合同后会拒绝覆盖旧运行。前后代码快照和补丁见 [source_before.json](source_before.json)、[source_after.json](source_after.json)、[changes.patch](changes.patch)；全交付索引见 [artifact_manifest.json](artifact_manifest.json)。
+--- /dev/null
++++ b/scripts/research/run_physiology_controls.py
+@@ -0,0 +1,204 @@
++"""Frozen, bounded zero-ultrasound kernel and causal-input diagnostics."""
++from __future__ import annotations
++
++import argparse
++import csv
++import json
++import os
++from pathlib import Path
++import sys
++import time
++
++import numpy as np
++
++from dn_sca_tus.assets import sha256_file
++from dn_sca_tus.benchmark.physiology import PhysiologyAssets, save_response
++from dn_sca_tus.benchmark.physiology_controls import (
++    KERNEL_STATES, SYNAPTIC_PATHWAYS, pc_control_response, synaptic_probe,
++)
++from dn_sca_tus.paths import package_root
++
++
++SEEDS = (26101101, 26101102, 26101103)
++
++
++def read(path):
++    return json.loads(path.read_text())
++
++
++def write(path, payload):
++    temporary = path.with_suffix(path.suffix + ".tmp")
++    temporary.write_text(json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False) + "\n")
++    temporary.replace(path)
++
++
++def export_csv(path, rows):
++    with path.open("w", newline="", encoding="utf-8-sig") as handle:
++        writer = csv.DictWriter(handle, fieldnames=list(dict.fromkeys(k for row in rows for k in row)))
++        writer.writeheader(); writer.writerows(rows)
++
++
++def cases():
++    rows = []
++    for name in SYNAPTIC_PATHWAYS:
++        for pattern in ("single", "paired_50ms", "train_recovery"):
++            rows.append({"case_id": f"synapses/{name}/{pattern}", "kind": "synapse", "kwargs": {
++                "connection_name": name, "pattern": pattern, "dt_ms": .1, "seed": SEEDS[0]}})
++    for name in ("purkinje_to_dn_excitatory_glutamatergic", "mossy_fibers_to_dn_excitatory_glutamatergic", "mossy_fibers_to_dn_excitatory_glutamatergic_slow"):
++        rows.append({"case_id": f"synapses/{name}/startup_single", "kind": "synapse", "kwargs": {
++            "connection_name": name, "pattern": "startup_single", "dt_ms": .1, "seed": SEEDS[0]}})
++    for seed in SEEDS:
++        for mf in (False, True):
++            for condition, off in (("no_pause", False), ("shared_pause", False), ("time_shuffled", False), ("shared_pause", True)):
++                rows.append({"case_id": f"timing/{seed}/mf{int(mf)}/{condition}_off{int(off)}", "kind": "timing",
++                             "kwargs": {"seed": seed, "condition": condition, "connection_off": off, "common_mf": mf}})
++    for name in ("purkinje_to_dn_excitatory_glutamatergic", "purkinje_to_dn_inhibitory_nucleo_olivary", "purkinje_to_dn_inhibitory_local", "mossy_fibers_to_dn_excitatory_glutamatergic_slow"):
++        rows.append({"case_id": f"numerical/{name}/single_dt005", "kind": "synapse", "kwargs": {
++            "connection_name": name, "pattern": "single", "dt_ms": .05, "seed": SEEDS[0]}})
++    assert len(rows) == 64
++    return rows
++
++
++def simulation_sources(root):
++    paths = [
++        root / "src/dn_sca_tus/benchmark/physiology.py", root / "src/dn_sca_tus/benchmark/physiology_controls.py",
++        root / "src/dn_sca_tus/benchmark/metrics.py", root / "src/dn_sca_tus/benchmark/protocols.py",
++        Path(__file__).resolve(), Path(os.environ["DNSCA_CEREBMODULE_PATH"]),
++    ]
++    header = Path(sys.prefix) / "include/nest/tsodyks2_synapse.h"
++    if header.is_file(): paths.append(header)
++    return {str(p.resolve()): sha256_file(p) for p in paths}
++
++
++def validate_response(summary):
++    raw = Path(summary["raw_response"])
++    if not raw.is_file() or sha256_file(raw) != summary["raw_sha256"]:
++        raise ValueError("Missing or changed raw diagnostic response")
++    if summary["response_origin"] != "simulated_postsynaptic_or_intrinsic_response":
++        raise ValueError("Actual response provenance required")
++
++
++def summarize(out, completed, ledger):
++    synapses, timing, algebra = [], [], []
++    for case, summary in completed:
++        validate_response(summary)
++        with np.load(summary["raw_response"]) as raw:
++            params = summary["runtime"]["cell_synaptic_parameters"]
++            reconstructed = sum(raw[state] * (params[f"E_rev{i}"] - raw["V_m"]) for i, state in KERNEL_STATES.items())
++            current_error = float(np.max(np.abs(reconstructed - raw["I_syn"])))
++        algebra.append({"case_id": case["case_id"], "current_law_max_error_pA": current_error})
++        if case["kind"] == "synapse":
++            for receptor, metrics in summary["receptor_metrics"].items():
++                row = {"case_id": case["case_id"], "connection": summary["connection_name"],
++                       "pattern": summary["protocol"]["pattern"], "dt_ms": summary["runtime"]["dt_ms"],
++                       "receptor": receptor, **{k: v for k, v in metrics.items() if not isinstance(v, list)}}
++                row.update({"initial_x": summary["runtime"]["synapse_initial_readback"]["x"][0],
++                            "initial_u": summary["runtime"]["synapse_initial_readback"]["u"][0],
++                            "U": summary["runtime"]["synapse_initial_readback"]["U"][0],
++                            "raw_response": summary["raw_response"]})
++                synapses.append(row)
++        else:
++            timing.append({"case_id": case["case_id"], "seed": summary["runtime"]["seed"], "common_mf": summary["common_mf"],
++                           "condition": summary["condition"], "connection_off": summary["connection_off"],
++                           **summary["metrics"], "raw_response": summary["raw_response"]})
++    contrasts = []
++    for seed in SEEDS:
++        for mf in (False, True):
++            group = {(r["condition"], r["connection_off"]): r for r in timing if r["seed"] == seed and r["common_mf"] == mf}
++            pause, no_pause, shuffled, cut = (group[k]["during_minus_baseline_hz"] for k in (("shared_pause", False), ("no_pause", False), ("time_shuffled", False), ("shared_pause", True)))
++            contrasts.append({"seed": seed, "common_mf": mf, "pause_minus_no_pause_hz": pause - no_pause,
++                              "pause_minus_time_shuffled_hz": pause - shuffled, "pause_minus_source_cut_hz": pause - cut,
++                              "source_cut_window_change_hz": cut,
++                              "replicate_unit": "computational_seed_not_within_seed_event_or_animal"})
++    numerical = []
++    for finer in (r for r in synapses if r["dt_ms"] == .05):
++        coarse = next(r for r in synapses if r["connection"] == finer["connection"] and r["pattern"] == "single" and r["dt_ms"] == .1)
++        numerical.append({"connection": finer["connection"], "dt_coarse_ms": .1, "dt_fine_ms": .05,
++                          "fitted_amplitude_difference_nS": finer["first_event_amplitude_nS"] - coarse["first_event_amplitude_nS"],
++                          "sampled_peak_difference_nS": finer["maximum_kernel_nS"] - coarse["maximum_kernel_nS"],
++                          "boundary": "Kernel discretization check; not whole-neuron/network convergence"})
++    export_csv(out / "synapse_summary.csv", synapses)
++    export_csv(out / "timing_summary.csv", timing)
++    export_csv(out / "paired_timing_contrasts.csv", contrasts)
++    export_csv(out / "numerical_kernel_checks.csv", numerical)
++    law_error = max(r["nest_event_law_max_error_nS"] for r in synapses)
++    kernel_error = max(r["kernel_relative_residual"] or 0. for r in synapses)
++    current_error = max(r["current_law_max_error_pA"] for r in algebra)
++    implementation_pass = law_error < 1e-8 and kernel_error < 1e-8 and current_error < 1e-8 and all(abs(r["fitted_amplitude_difference_nS"]) < 1e-8 for r in numerical)
++    report = {"status": "diagnostics_completed_not_biologically_validated", "G2_passed": False,
++              "completed_case_count": len(completed), "synaptic_case_count": sum(c["kind"] == "synapse" and not c["case_id"].startswith("numerical") for c, _ in completed),
++              "timing_case_count": len(timing), "kernel_numerical_case_count": len(numerical),
++              "execution_status_counts": {status: sum(v["status"] == status for v in ledger.values()) for status in sorted({v["status"] for v in ledger.values()})},
++              "engineering_checks": {"passed": implementation_pass, "event_law_max_error_nS": law_error,
++                                     "kernel_max_relative_residual": kernel_error, "current_law_max_error_pA": current_error},
++              "normal_parameters_modified": False, "ultrasound_enabled": False,
++              "calibration_executed": False, "qualified_heldout_target_count": 0,
++              "remaining_gaps": ["condition-matched independent physiology", "local inhibitory and NO identity",
++                                 "full PC-DN-IO circuit specificity", "final-candidate neuron/network numerical convergence"],
++              "statistical_boundary": "Three fixed computational seeds; six events per seed are repeated observations, not independent animals.",
++              "current_reconstruction_checks": algebra}
++    write(out / "diagnostic_report.json", report)
++    return report
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--output", type=Path, default=package_root() / "research/normal_physiology_v2")
++    args = parser.parse_args(); out = args.output.resolve(); out.mkdir(parents=True, exist_ok=True)
++    root = package_root(); assets = PhysiologyAssets.normal_v2(); planned = cases()
++    contract = {"schema_version": 1, "case_limit": 64, "automatic_seed_escalation": False,
++                "automatic_retry": False, "normal_assets": assets.provenance(), "simulation_sources": simulation_sources(root),
++                "cases": planned, "engineering_tolerance": {"event_law_nS": 1e-8, "kernel_relative_residual": 1e-8, "current_law_pA": 1e-8},
++                "scientific_acceptance_thresholds": None}
++    contract_path = out / "execution_contract.json"
++    if contract_path.is_file() and read(contract_path) != contract:
++        raise RuntimeError("Execution contract changed; preserve completed evidence and diagnose before planning a revision")
++    if not contract_path.is_file(): write(contract_path, contract)
++    ledger_path = out / "execution_ledger.json"; ledger = read(ledger_path) if ledger_path.is_file() else {}
++    adoption_path = out / "pilot_adoption.json"; adoption = read(adoption_path) if adoption_path.is_file() else {}
++    completed = []; new_count = reused = 0
++    for case in planned:
++        case_id = case["case_id"]
++        prior = ledger.get(case_id)
++        if prior:
++            if prior["status"] not in {"completed", "adopted_pilot"}:
++                raise RuntimeError(f"Recorded failure/incomplete execution requires diagnosis: {case_id}")
++            summary = read(Path(prior["summary_path"])); validate_response(summary); reused += 1
++        elif case_id in adoption:
++            adopted = adoption[case_id]
++            for path, expected in adopted["source_hashes"].items():
++                if sha256_file(Path(path)) != expected: raise RuntimeError("Pilot simulation code changed")
++            path = Path(adopted["summary_path"])
++            if sha256_file(path) != adopted["summary_sha256"]: raise RuntimeError("Pilot metadata changed")
++            summary = read(path); validate_response(summary)
++            if adopted["kwargs"] != case["kwargs"] or summary["source_assets"] != assets.provenance():
++                raise RuntimeError("Pilot inputs do not match the frozen case")
++            ledger[case_id] = {"status": "adopted_pilot", "summary_path": str(path), "raw_sha256": summary["raw_sha256"], "elapsed_seconds": None}
++            write(ledger_path, ledger); reused += 1
++        else:
++            if len(ledger) >= contract["case_limit"]: raise RuntimeError("Frozen diagnostic budget exhausted")
++            ledger[case_id] = {"status": "running", "kwargs": case["kwargs"]}; write(ledger_path, ledger)
++            started = time.monotonic()
++            try:
++                fn = synaptic_probe if case["kind"] == "synapse" else pc_control_response
++                response = fn(**case["kwargs"], assets=assets)
++                destination = out / "responses" / case_id
++                summary = save_response(response, destination); validate_response(summary)
++                ledger[case_id].update({"status": "completed", "summary_path": str(destination / "response.json"), "raw_sha256": summary["raw_sha256"]})
++                new_count += 1
++            except Exception as exc:
++                ledger[case_id].update({"status": "failed", "error": f"{type(exc).__name__}: {exc}"})
++                raise
++            finally:
++                ledger[case_id]["elapsed_seconds"] = time.monotonic() - started
++                write(ledger_path, ledger)
++        completed.append((case, summary))
++        print(f"{len(completed)}/{len(planned)} {case_id}", flush=True)
++    report = summarize(out, completed, ledger)
++    write(out / "last_invocation.json", {"new_simulations": new_count, "reused_responses": reused, "case_limit": 64})
++    print(json.dumps({"completed": len(completed), "new_simulations": new_count, "reused_responses": reused,
++                      "engineering_checks": report["engineering_checks"], "G2_passed": False}), flush=True)
++
++
++if __name__ == "__main__":
++    main()
+--- a/src/dn_sca_tus/benchmark/physiology.py
++++ b/src/dn_sca_tus/benchmark/physiology.py
+@@ -33,7 +33,8 @@
+                 "parameters": str(self.parameters.resolve()), "parameters_sha256": sha256_file(self.parameters)}
+ 
+ 
+-def _cell(assets: PhysiologyAssets, cell_type: str, *, dt_ms: float, seed: int, overrides: dict | None = None):
++def _cell(assets: PhysiologyAssets, cell_type: str, *, dt_ms: float, seed: int, overrides: dict | None = None,
++          extra_recordables: tuple[str, ...] = ()):
+     import nest
+     nest.set_verbosity("M_ERROR")
+     simulation, parameters = assets.load()
+@@ -54,7 +55,11 @@
+     constants.update(overrides or {})
+     cell = nest.Create(model["model"], params=constants)
+     recorder = nest.Create("spike_recorder"); nest.Connect(cell, recorder)
+-    meter = nest.Create("multimeter", params={"interval":dt_ms,"record_from":["V_m","I_syn","I_AHP","Ca_real"]})
++    record_from = list(dict.fromkeys(["V_m", "I_syn", "I_AHP", "Ca_real", *extra_recordables]))
++    missing = set(record_from) - set(defaults["recordables"])
++    if missing:
++        raise ValueError(f"Unavailable NEST state variables: {sorted(missing)}")
++    meter = nest.Create("multimeter", params={"interval":dt_ms,"record_from":record_from})
+     nest.Connect(meter, cell)
+     return nest, cell, recorder, meter, simulation, parameters
+ 
+--- /dev/null
++++ b/src/dn_sca_tus/benchmark/physiology_controls.py
+@@ -0,0 +1,270 @@
++"""Observed synaptic kernels and paired timing controls at zero ultrasound.
++
++These protocols diagnose the configured implementation. They do not substitute
++for condition-matched physiological targets or a full PC-DN-IO circuit.
++"""
++from __future__ import annotations
++
++import hashlib
++import json
++
++import numpy as np
++
++from .metrics import spike_train_metrics
++from .physiology import PhysiologyAssets, _cell, _connect, _result, _spike_source
++
++
++RELAY_DELAY_MS = 0.1  # Physical delay stays fixed in time-step comparisons.
++KERNEL_STATES = {i: f"syn_kernel{i}__X__syn{i}_spike" for i in (1, 2, 3, 4)}
++SYNAPTIC_PATHWAYS = {
++    "purkinje_to_dn_excitatory_glutamatergic": "dn_excitatory_glutamatergic",
++    "purkinje_to_dn_inhibitory_nucleo_olivary": "dn_inhibitory_nucleo_olivary",
++    "purkinje_to_dn_inhibitory_local": "dn_inhibitory_local",
++    "mossy_fibers_to_dn_excitatory_glutamatergic": "dn_excitatory_glutamatergic",
++    "mossy_fibers_to_dn_excitatory_glutamatergic_slow": "dn_excitatory_glutamatergic",
++    "mossy_fibers_to_dn_inhibitory_nucleo_olivary": "dn_inhibitory_nucleo_olivary",
++    "mossy_fibers_to_dn_inhibitory_local": "dn_inhibitory_local",
++    "dn_inhibitory_local_to_excitatory": "dn_excitatory_glutamatergic",
++    "dn_inhibitory_local_to_local": "dn_inhibitory_local",
++    "dn_inhibitory_local_to_nucleo_olivary": "dn_inhibitory_nucleo_olivary",
++    "dn_inhibitory_nucleo_olivary_to_io": "io",
++}
++
++
++def _grid_times(times, dt_ms):
++    values = np.asarray(times, dtype=float)
++    if values.ndim != 1 or not np.isfinite(values).all() or np.any(values <= 0) or np.any(np.diff(values) <= 0):
++        raise ValueError("Input events must be finite, positive and strictly increasing")
++    if not np.isfinite(dt_ms) or dt_ms <= 0 or not np.allclose(values / dt_ms, np.rint(values / dt_ms), atol=1e-8, rtol=0):
++        raise ValueError("Input events must lie on the requested simulation grid")
++    return values
++
++
++def alpha_kernel(times_ms, arrival_ms, tau_ms):
++    if not np.isfinite(tau_ms) or tau_ms <= 0:
++        raise ValueError("Positive finite alpha-kernel time constant required")
++    elapsed = np.maximum(np.asarray(times_ms, dtype=float) - float(arrival_ms), 0.)
++    return np.e * elapsed / tau_ms * np.exp(-elapsed / tau_ms)
++
++
++def measure_kernel_responses(times_ms, conductance_nS, arrivals_ms, *, tau_ms, assay_start_index=0):
++    """Separate overlapping alpha responses with known physical arrival times.
++
++    Coefficients describe actual recorded kernel states, not peaks of overlapping
++    currents. They are measurements of this kernel model, not fitted biology.
++    """
++    times, values, arrivals = (np.asarray(x, dtype=float) for x in (times_ms, conductance_nS, arrivals_ms))
++    if times.ndim != 1 or values.shape != times.shape or not len(times) or not np.isfinite(values).all():
++        raise ValueError("Finite aligned kernel traces required")
++    if not np.isfinite(times).all() or np.any(np.diff(times) <= 0) or arrivals.ndim != 1 or not len(arrivals) or not np.isfinite(arrivals).all() or np.any(np.diff(arrivals) <= 0):
++        raise ValueError("Increasing sample and arrival times required")
++    if arrivals[0] < times[0] or arrivals[-1] + 5 * tau_ms > times[-1]:
++        raise ValueError("Record pre-input baseline and at least five kernel time constants after the last event")
++    if not isinstance(assay_start_index, int) or not 0 <= assay_start_index < len(arrivals):
++        raise ValueError("Assay must select at least one measured event")
++    keep = times >= arrivals[0] - 1.
++    design = np.column_stack([alpha_kernel(times[keep], event, tau_ms) for event in arrivals])
++    amplitudes, _, rank, _ = np.linalg.lstsq(design, values[keep], rcond=None)
++    if rank != len(arrivals):
++        raise ValueError("Input kernels are not separately identifiable on this time grid")
++    fitted = design @ amplitudes
++    norm = float(np.linalg.norm(values[keep]))
++    assay = amplitudes[assay_start_index:]
++    first = float(assay[0])
++    return {
++        "all_event_amplitudes_nS": amplitudes.tolist(),
++        "event_amplitudes_nS": assay.tolist(),
++        "assay_start_index": assay_start_index,
++        "first_event_amplitude_nS": first,
++        "paired_pulse_ratio": float(assay[1] / first) if len(assay) == 2 and abs(first) > 1e-12 else None,
++        "last_to_first_ratio": float(assay[-1] / first) if len(assay) > 1 and abs(first) > 1e-12 else None,
++        "kernel_relative_residual": float(np.linalg.norm(fitted - values[keep]) / norm) if norm > 1e-12 else None,
++        "minimum_kernel_nS": float(np.min(values)), "maximum_kernel_nS": float(np.max(values)),
++        "kernel_area_nS_ms": float(np.trapz(values, times)),
++        "tau_alpha_ms": float(tau_ms), "measurement_status": "available" if norm > 1e-12 else "no_evoked_response",
++    }
++
++
++def tsodyks2_event_amplitudes(events_ms, *, weight, U, u, x, tau_rec, tau_fac):
++    """Independent event-law comparison to installed NEST tsodyks2_synapse.h.
++
++    The first event uses configured x/u without a silent-period update. A change
++    to U alone does not set initial u. This is an implementation reference only.
++    """
++    times = np.asarray(events_ms, dtype=float)
++    output = []
++    for i, event in enumerate(times):
++        if i:
++            interval = event - times[i - 1]
++            x = 1. + (x - x * u - 1.) * np.exp(-interval / tau_rec)
++            u = U + u * (1. - U) * (np.exp(-interval / tau_fac) if tau_fac > 0 else 0.)
++        output.append(abs(weight) * x * u)
++    return np.asarray(output)
++
++
++def _runtime_context(nest, cell, synapses):
++    return {
++        "nest_version": nest.__version__, "dt_ms": nest.resolution,
++        "seed": nest.rng_seed, "local_num_threads": nest.local_num_threads,
++        "ultrasound_enabled": False,
++        "cell_synaptic_parameters": {key: cell.get(key) for i in (1, 2, 3, 4) for key in (f"tau_syn{i}", f"E_rev{i}")},
++        "effective_synapses": synapses, "relay_delay_ms": RELAY_DELAY_MS,
++    }
++
++
++def synaptic_protocol(assets, connection_name, pattern):
++    simulation, _ = assets.load()
++    cell_type = SYNAPTIC_PATHWAYS[connection_name]
++    synapses = simulation["connection_models"][connection_name]["synapses"]
++    constants = simulation["cell_models"][cell_type]["constants"]
++    # NEST does not update x/u at the first event. A conditioning event is needed
++    # before a long silent interval can produce a rested assay from x=0.
++    rest = max(1000., 10. * max(float(s.get("tau_rec", 0.)) for s in synapses))
++    tail = max(200., 8. * max(float(constants.get(f"tau_syn{s['receptor_type']}", 2.)) for s in synapses))
++    start = 100. + rest
++    if pattern == "single": events = [100., start]
++    elif pattern == "paired_50ms": events = [100., start, start + 50.]
++    elif pattern == "train_recovery": events = [100.] + (start + np.arange(20) * 20.).tolist() + [start + 19 * 20. + 1000.]
++    elif pattern == "startup_single": events = [100.]
++    else: raise ValueError(f"Unknown synaptic protocol: {pattern}")
++    return {"events_ms": events, "duration_ms": events[-1] + tail + 10., "rest_ms": rest,
++            "pattern": pattern, "train_pulses": 20 if pattern == "train_recovery" else None,
++            "recovery_gap_ms": 1000. if pattern == "train_recovery" else None,
++            "assay_start_index": 0 if pattern == "startup_single" else 1,
++            "conditioning_event_ms": None if pattern == "startup_single" else 100.}
++
++
++def synaptic_probe(connection_name, pattern, *, dt_ms=.1, seed=26101101, assets=None):
++    assets = assets or PhysiologyAssets.normal_v2()
++    protocol = synaptic_protocol(assets, connection_name, pattern)
++    times = _grid_times(protocol["events_ms"], dt_ms)
++    cell_type = SYNAPTIC_PATHWAYS[connection_name]
++    nest, cell, spikes, meter, simulation, parameters = _cell(
++        assets, cell_type, dt_ms=dt_ms, seed=seed, extra_recordables=tuple(KERNEL_STATES.values()))
++    source = _spike_source(nest, times, RELAY_DELAY_MS)
++    source_recorder = nest.Create("spike_recorder"); nest.Connect(source, source_recorder)
++    applied = []
++    for synapse in simulation["connection_models"][connection_name]["synapses"]:
++        applied.append(_connect(nest, source, cell, synapse, parameters.get(f"w__{connection_name}", synapse["weight"])))
++    connection_state = {key: np.atleast_1d(value).tolist() for key, value in nest.GetConnections(source=source, target=cell).get(
++        ["weight", "U", "u", "x", "tau_rec", "tau_fac", "delay"]).items()}
++    nest.Simulate(protocol["duration_ms"])
++    result = _result(assets, cell, spikes, meter, connection_name=connection_name, cell_type=cell_type,
++                     protocol=protocol, runtime=_runtime_context(nest, cell, applied))
++    emitted = np.asarray(source_recorder.events["times"])
++    if len(emitted) != len(times) or not np.allclose(emitted, times + RELAY_DELAY_MS, atol=1e-8, rtol=0):
++        raise RuntimeError("Observed relay timing disagrees with the stimulus contract")
++    result["traces"]["presynaptic_events_ms"] = emitted
++    measured = {}
++    for receptor in sorted({s["receptor_type"] for s in applied}):
++        delays = {s["delay"] for s in applied if s["receptor_type"] == receptor}
++        if len(delays) != 1:
++            raise ValueError("Separate measurement required for unequal delays on one receptor")
++        arrivals = emitted + next(iter(delays))
++        measured[str(receptor)] = measure_kernel_responses(
++            result["traces"]["times"], result["traces"][KERNEL_STATES[receptor]], arrivals,
++            tau_ms=float(cell.get(f"tau_syn{receptor}")), assay_start_index=protocol["assay_start_index"])
++        result["traces"][f"arrivals_receptor_{receptor}_ms"] = arrivals
++        if pattern == "train_recovery":
++            amplitudes = measured[str(receptor)]["event_amplitudes_nS"]
++            measured[str(receptor)]["train_last_to_first_ratio"] = amplitudes[-2] / amplitudes[0] if abs(amplitudes[0]) > 1e-12 else None
++            measured[str(receptor)]["recovery_to_first_ratio"] = amplitudes[-1] / amplitudes[0] if abs(amplitudes[0]) > 1e-12 else None
++    if len(applied) == 1:
++        expected = tsodyks2_event_amplitudes(emitted, **{key: values[0] for key, values in connection_state.items() if key != "delay"})
++        item = measured[str(applied[0]["receptor_type"])]
++        item["nest_event_law_expected_nS"] = expected.tolist()
++        item["nest_event_law_max_error_nS"] = float(np.max(np.abs(np.asarray(item["all_event_amplitudes_nS"]) - expected)))
++    result["runtime"]["synapse_initial_readback"] = connection_state
++    current = result["traces"]["I_syn"]
++    result["receptor_metrics"] = measured
++    result["metrics"] = {"minimum_synaptic_current_pA": float(np.min(current)), "maximum_synaptic_current_pA": float(np.max(current))}
++    result["boundary"] = "Actual configured kernel/STP response after stated silent interval; no voltage clamp or biological validation."
++    return result
++
++
++def controlled_pc_inputs(*, seed, condition, n_pc=20, duration_ms=8000., burn_in_ms=2000.,
++                         epoch_ms=1000., pause_ms=50., grid_ms=.1):
++    """Paired event counts; independently shifted controls preserve circular ISIs.
++
++    Pause events are relocated outside all scoring windows. The no-pause and
++    pause conditions have different ISI distributions, which are reported.
++    """
++    if condition not in {"no_pause", "shared_pause", "time_shuffled"}:
++        raise ValueError("Unknown PC timing condition")
++    if (duration_ms, burn_in_ms, epoch_ms, pause_ms, grid_ms) != (8000., 2000., 1000., 50., .1) or n_pc != 20:
++        raise ValueError("This frozen diagnostic protocol uses 8 s, 20 PC, six 1 s epochs and 50 ms pauses")
++    rng = np.random.default_rng(np.random.SeedSequence([seed, 101]))
++    shuffle_rng = np.random.default_rng(np.random.SeedSequence([seed, 102]))
++    centers = np.arange(burn_in_ms + 500., duration_ms, epoch_ms)
++    trains = []
++    for pc in range(n_pc):
++        phase = 10. if pc < n_pc // 2 else int(rng.integers(1, 200)) * grid_ms
++        chunks = [np.arange(phase, burn_in_ms, 20.)]
++        for center in centers:
++            base = np.arange(phase, epoch_ms, 20.)
++            invalid = (base >= 500.) & (base < 550.)
++            # Always make these draws so all conditions use the same base inputs.
++            free = np.setdiff1d(np.arange(500, 2500), np.rint(base / grid_ms).astype(int))
++            replacements = rng.choice(free, int(np.sum(invalid)), replace=False) * grid_ms
++            paused = np.sort(np.concatenate([base[~invalid], replacements]))
++            shift = int(shuffle_rng.integers(2000, 8001)) * grid_ms
++            local = base if condition == "no_pause" else paused
++            if condition == "time_shuffled": local = np.sort((np.rint(local / grid_ms).astype(int) + round(shift / grid_ms)) % 10000) * grid_ms
++            chunks.append(local + center - 500.)
++        train = np.round(np.concatenate(chunks), 8)
++        if len(train) != 400 or np.any(np.diff(train) <= 0):
++            raise ValueError("PC timing construction lost events or created collisions")
++        trains.append(train)
++    return trains, centers
++
++
++def event_window_metrics(spikes_ms, centers_ms, *, latency_ms=0., pause_ms=50.):
++    spikes = np.asarray(spikes_ms)
++    rows = []
++    for event in np.asarray(centers_ms) + latency_ms:
++        intervals = {"baseline": (event - pause_ms, event), "during": (event, event + pause_ms),
++                     "post": (event + pause_ms, event + 2 * pause_ms)}
++        rates = {key: float(np.sum((spikes >= a) & (spikes < b)) / ((b - a) / 1000.)) for key, (a, b) in intervals.items()}
++        rows.append({"arrival_reference_ms": float(event), **rates})
++    if not rows: raise ValueError("Actual event references required")
++    pooled = {key + "_rate_hz": float(np.mean([r[key] for r in rows])) for key in ("baseline", "during", "post")}
++    pooled["during_minus_baseline_hz"] = pooled["during_rate_hz"] - pooled["baseline_rate_hz"]
++    return pooled, rows
++
++
++def pc_control_response(*, seed, condition, connection_off=False, common_mf=False, dt_ms=.1, assets=None):
++    assets = assets or PhysiologyAssets.normal_v2()
++    cell_type = "dn_excitatory_glutamatergic"
++    nest, cell, spikes, meter, simulation, parameters = _cell(
++        assets, cell_type, dt_ms=dt_ms, seed=seed, extra_recordables=tuple(KERNEL_STATES.values()))
++    trains, centers = controlled_pc_inputs(seed=seed, condition=condition)
++    pc_name = f"purkinje_to_{cell_type}"
++    applied = []
++    for train in trains:
++        source = _spike_source(nest, _grid_times(train, dt_ms), RELAY_DELAY_MS)
++        for spec in simulation["connection_models"][pc_name]["synapses"]:
++            applied.append(_connect(nest, source, cell, spec, 0. if connection_off else parameters.get(f"w__{pc_name}", spec["weight"])))
++    # Same deterministic excitatory events across all PC interventions. The
++    # zero-weight condition keeps generator count and neuronal RNG setup fixed.
++    mf_times = np.sort(np.concatenate([center + np.array([0., 10., 20., 30., 40.]) for center in centers]))
++    for _ in range(5):
++        source = _spike_source(nest, _grid_times(mf_times, dt_ms), RELAY_DELAY_MS)
++        for name in ("mossy_fibers_to_dn_excitatory_glutamatergic", "mossy_fibers_to_dn_excitatory_glutamatergic_slow"):
++            for spec in simulation["connection_models"][name]["synapses"]:
++                applied.append(_connect(nest, source, cell, spec, parameters.get(f"w__{name}", spec["weight"]) if common_mf else 0.))
++    nest.Simulate(8000.)
++    result = _result(assets, cell, spikes, meter, cell_type=cell_type, runtime=_runtime_context(nest, cell, applied),
++                     condition=condition, connection_off=connection_off, common_mf=common_mf)
++    latency = float(simulation["connection_models"][pc_name]["synapses"][0]["delay"]) + RELAY_DELAY_MS
++    metrics, event_rows = event_window_metrics(result["spikes_ms"], centers, latency_ms=latency)
++    metrics["whole_observation_rate_hz"] = spike_train_metrics(result["spikes_ms"], start_ms=2000., stop_ms=8000.)["rate_hz"]
++    result.update({"metrics": metrics, "event_windows": event_rows,
++                   "input_event_counts": [len(t) for t in trains],
++                   "input_isi_cv": [float(np.std(np.diff(t)) / np.mean(np.diff(t))) for t in trains],
++                   "input_hash": hashlib.sha256(json.dumps([t.tolist() for t in trains]).encode()).hexdigest(),
++                   "seed_streams": {"cell": seed, "PC_input": [seed, 101], "PC_shuffle": [seed, 102], "MF_input": "fixed_event_schedule"},
++                   "boundary": "Single-DN synthetic input experiment; events within a seed are not independent animals or network replicates."})
++    result["traces"].update({"pc_input_times_ms": np.concatenate(trains),
++                             "pc_input_indices": np.repeat(np.arange(20), [len(t) for t in trains]),
++                             "event_centers_ms": centers, "mf_events_ms": mf_times})
++    return result
+--- /dev/null
++++ b/tests/unit/test_physiology_controls.py
+@@ -0,0 +1,87 @@
++import numpy as np
++import pytest
++
++from dn_sca_tus.benchmark.physiology import PhysiologyAssets
++from dn_sca_tus.benchmark.physiology_controls import (
++    SYNAPTIC_PATHWAYS, alpha_kernel, controlled_pc_inputs, event_window_metrics,
++    measure_kernel_responses, synaptic_protocol, tsodyks2_event_amplitudes,
++)
++
++
++@pytest.mark.parametrize("tau_ms", [1.14, 25., 100.])
++def test_overlap_decomposition_recovers_each_input_without_peak_bias(tau_ms):
++    times = np.arange(.1, 1500., .1)
++    arrivals = [100., 120., 140.]
++    amplitudes = np.array([.3, .12, .07])
++    observed = sum(a * alpha_kernel(times, t, tau_ms) for a, t in zip(amplitudes, arrivals))
++    result = measure_kernel_responses(times, observed, arrivals, tau_ms=tau_ms, assay_start_index=1)
++    np.testing.assert_allclose(result["event_amplitudes_nS"], amplitudes[1:], atol=1e-12)
++    assert result["paired_pulse_ratio"] == pytest.approx(.07 / .12)
++    assert result["kernel_relative_residual"] < 1e-12
++
++
++def test_no_response_does_not_become_a_zero_paired_pulse_ratio():
++    times = np.arange(.1, 500., .1)
++    result = measure_kernel_responses(times, np.zeros_like(times), [100., 150.], tau_ms=25.)
++    assert result["measurement_status"] == "no_evoked_response"
++    assert result["paired_pulse_ratio"] is None
++
++
++def test_unobserved_long_tail_is_rejected():
++    times = np.arange(.1, 200., .1)
++    with pytest.raises(ValueError, match="five kernel"):
++        measure_kernel_responses(times, times * 0., [100., 150.], tau_ms=25.)
++
++
++def test_nest_first_event_initialization_and_conditioning_are_explicit():
++    p = dict(weight=-.8, U=.5, u=.5, x=0., tau_rec=50., tau_fac=0.)
++    alone = tsodyks2_event_amplitudes([5000.], **p)
++    conditioned = tsodyks2_event_amplitudes([100., 5100., 5150.], **p)
++    assert alone[0] == 0. and conditioned[0] == 0.
++    assert conditioned[1] == pytest.approx(.4)
++    assert conditioned[2] / conditioned[1] == pytest.approx(1. - .5 * np.exp(-1.))
++
++
++def test_changing_U_does_not_silently_change_initial_u():
++    result = tsodyks2_event_amplitudes([100.], weight=1., U=.35, u=.5, x=1., tau_rec=500., tau_fac=250.)
++    assert result[0] == .5
++
++
++def test_all_pathways_have_explicit_initialization_and_recovery_protocols():
++    assets = PhysiologyAssets.normal_v2()
++    for name in SYNAPTIC_PATHWAYS:
++        protocol = synaptic_protocol(assets, name, "train_recovery")
++        assert protocol["events_ms"][0] == 100.
++        assert protocol["events_ms"][1] - 100. >= 1000.
++        assert len(protocol["events_ms"]) == 22
++        assert protocol["events_ms"][-1] - protocol["events_ms"][-2] == 1000.
++
++
++def _circular_intervals(times, start, end):
++    selected = times[(times >= start) & (times < end)] - start
++    return np.sort(np.diff(np.r_[selected, selected[0] + end - start]))
++
++
++def test_pc_controls_preserve_counts_and_the_shuffle_preserves_circular_isis():
++    normal, centers = controlled_pc_inputs(seed=31, condition="no_pause")
++    pause, _ = controlled_pc_inputs(seed=31, condition="shared_pause")
++    shuffled, _ = controlled_pc_inputs(seed=31, condition="time_shuffled")
++    for a, b, c in zip(normal, pause, shuffled):
++        assert len(a) == len(b) == len(c) == 400
++        np.testing.assert_array_equal(a[a < 2000.], b[b < 2000.])
++        for center in centers:
++            assert not np.any((b >= center) & (b < center + 50.))
++            # Compensation does not enter baseline or post windows either.
++            for low, high in [(center - 100., center), (center + 50., center + 150.)]:
++                np.testing.assert_array_equal(a[(a >= low) & (a < high)], b[(b >= low) & (b < high)])
++            np.testing.assert_allclose(_circular_intervals(b, center - 500., center + 500.),
++                                       _circular_intervals(c, center - 500., center + 500.), atol=1e-8)
++    assert any(not np.array_equal(b, c) for b, c in zip(pause, shuffled))
++
++
++def test_event_windows_use_arrival_delays_and_half_open_boundaries():
++    metrics, rows = event_window_metrics([52.1, 102.1, 152.1, 202.1], [100.], latency_ms=2.1)
++    assert metrics["baseline_rate_hz"] == 20.
++    assert metrics["during_rate_hz"] == 20.
++    assert metrics["post_rate_hz"] == 20.
++    assert rows[0]["arrival_reference_ms"] == 102.1

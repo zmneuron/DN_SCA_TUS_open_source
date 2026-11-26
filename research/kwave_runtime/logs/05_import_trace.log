@@ -1,0 +1,18 @@
+before_import
+Timeout (0:00:10)!
+Thread 0x0000ffff987e96a0 (most recent call first):
+  File "/root/.cache/dn-sca-tus-arm64/lib/python3.10/ssl.py", line 1130 in read
+  File "/root/.cache/dn-sca-tus-arm64/lib/python3.10/ssl.py", line 1274 in recv_into
+  File "/root/.cache/dn-sca-tus-arm64/lib/python3.10/socket.py", line 705 in readinto
+  File "/root/.cache/dn-sca-tus-arm64/lib/python3.10/http/client.py", line 466 in read
+  File "/root/.cache/dn-sca-tus-arm64/lib/python3.10/urllib/request.py", line 270 in urlretrieve
+  File "/root/work/DN_SCA_TUS_open_source/research/kwave_runtime/source/k-wave-python/kwave/__init__.py", line 266 in download_binaries
+  File "/root/work/DN_SCA_TUS_open_source/research/kwave_runtime/source/k-wave-python/kwave/__init__.py", line 290 in install_binaries
+  File "/root/work/DN_SCA_TUS_open_source/research/kwave_runtime/source/k-wave-python/kwave/__init__.py", line 294 in <module>
+  File "<frozen importlib._bootstrap>", line 241 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 883 in exec_module
+  File "<frozen importlib._bootstrap>", line 688 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1006 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1027 in _find_and_load
+  File "<stdin>", line 5 in <module>
+exit_status=124

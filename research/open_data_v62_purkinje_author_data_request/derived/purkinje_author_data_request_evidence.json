@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "evidence_id": "open_data_v62_purkinje_author_data_request",
+  "status": "purkinje_author_request_package_ready_but_not_sent_and_no_raw_data_received",
+  "request_policy": {
+    "automatic_contact_allowed": false,
+    "request_status": "not_sent",
+    "available_on_request_counts_as_open_data": false,
+    "paper_figures_may_train_formal_classifier": false,
+    "single_cell_morphology_may_train_population_classifier": false
+  },
+  "contact_audit": {
+    "aged_rat": {
+      "schema_version": 1,
+      "study_id": "aged_rat_calbindin_cne_25610",
+      "checked_on": "2026-08-02",
+      "source_type": "PMC article HTML corresponding-author block",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11027960/",
+      "source_excerpt_path": "research/open_data_v62_purkinje_author_data_request/metadata/PMC11027960_contact_excerpt.txt",
+      "doi": "10.1002/cne.25610",
+      "pmcid": "PMC11027960",
+      "corresponding_author": "Peter R. Rapp",
+      "institution": "Laboratory of Behavioral Neuroscience, National Institute on Aging",
+      "email": "rappp@mail.nih.gov",
+      "contact_identity_verified": true,
+      "email_verified": true,
+      "verification_note": "The PMC corresponding-author block explicitly names Peter R. Rapp and prints the NIH email address.",
+      "request_sent": false
+    },
+    "vpa_rat": {
+      "schema_version": 1,
+      "study_id": "vpa_rat_calbindin_srep_45667",
+      "checked_on": "2026-08-02",
+      "source_type": "PMC article HTML author-symbol mapping plus Crossref metadata",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6592903/",
+      "source_excerpt_path": "research/open_data_v62_purkinje_author_data_request/metadata/PMC6592903_contact_excerpt.txt",
+      "doi": "10.1038/s41598-019-45667-1",
+      "pmcid": "PMC6592903",
+      "corresponding_author": "András Czurkó",
+      "institution": "Pharmacology and Drug Safety Research, Gedeon Richter Plc.",
+      "email": null,
+      "contact_identity_verified": true,
+      "email_verified": false,
+      "verification_note": "The PMC author list attaches the correspondence symbol to András Czurkó, but the article page does not expose an email address; no address was inferred.",
+      "request_sent": false
+    },
+    "verified_email_count": 1,
+    "unverified_emails_were_not_inferred": true
+  },
+  "requested_assets": [
+    "raw calbindin-D28k cerebellar images",
+    "animal_id and section_id",
+    "age, sex, strain, and experimental group",
+    "section thickness and section spacing",
+    "lobule identity and tissue orientation",
+    "microscope, objective, pixel size, and acquisition settings",
+    "Purkinje soma center coordinates",
+    "Purkinje soma instance masks",
+    "negative and background annotations",
+    "manual counting and annotation protocol",
+    "inter-rater annotations and adjudication records",
+    "cell and animal exclusion log",
+    "atlas registration, landmarks, or section-level transforms",
+    "animal-level aggregate count tables",
+    "analysis and annotation code",
+    "data dictionary and reusable license"
+  ],
+  "license_terms_requested": [
+    "research reuse",
+    "derivative annotation and model analysis",
+    "public or controlled sharing of normalized coordinates and labels",
+    "retention of file hashes and provenance metadata"
+  ],
+  "acceptance_contract": {
+    "raw_files_received": false,
+    "all_files_sha256_verified": false,
+    "raw_files_read_only": false,
+    "reusable_license_verified": false,
+    "animal_section_pairing_verified": false,
+    "raw_image_annotation_pairing_verified": false,
+    "physical_units_verified": false,
+    "minimum_independent_adult_rats": 2,
+    "negative_samples_required": true,
+    "purkinje_classifier_training_allowed": false,
+    "direct_DN_parameter_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  },
+  "manifest_template": {
+    "path": "research/open_data_v62_purkinje_author_data_request/derived/requested_data_manifest.template.json",
+    "required_file_fields": [
+      "animal_id",
+      "asset_class",
+      "identity_method",
+      "lobule",
+      "negative_sample",
+      "paired_raw_image",
+      "path",
+      "physical_units",
+      "pixel_size_um",
+      "read_only",
+      "section_id",
+      "section_spacing_um",
+      "section_thickness_um",
+      "sha256"
+    ],
+    "requires_animal_level_identity": true,
+    "requires_raw_annotation_pairing": true,
+    "requires_negative_samples": true,
+    "minimum_independent_adult_rats": 2
+  },
+  "v61_dependency": {
+    "contract_id": "open_data_v61_purkinje_identity_search_contract",
+    "open_adult_rat_multi_soma_annotation_available": false,
+    "paper_figure_only_may_define_pc_layer_truth": false,
+    "single_cell_swc_may_define_pc_layer_truth": false
+  },
+  "gates": {
+    "aged_rat_corresponding_author_identity_verified": true,
+    "aged_rat_corresponding_author_email_verified": true,
+    "vpa_rat_corresponding_author_identity_verified": true,
+    "vpa_rat_corresponding_author_email_verified": false,
+    "request_drafts_available": true,
+    "request_sent": false,
+    "raw_files_received": false,
+    "reusable_license_verified": false,
+    "animal_section_pairing_verified": false,
+    "raw_image_annotation_pairing_verified": false,
+    "negative_samples_verified": false,
+    "minimum_two_independent_adult_rats_verified": false,
+    "purkinje_classifier_training_allowed": false,
+    "direct_DN_parameter_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  },
+  "mechanism_decision": {
+    "status": "hypothesis_only_mechanism_competition",
+    "identified_mechanisms": [],
+    "reason": "A request package and a contact route are not physiological, acoustic, or Purkinje population evidence."
+  },
+  "required_next_actions": [
+    "Manually verify the VPA-study email before sending any message.",
+    "Have an authorized human review and send one or both request drafts.",
+    "On receipt, preserve raw files read-only and verify every SHA-256 and license term.",
+    "Reject any dataset lacking animal-section identity, paired annotations, negative samples, or at least two independent adult rats.",
+    "Keep direct-DN optimization and formal promotion closed after Purkinje training eligibility because subject-specific acoustics and direct DN physiology remain absent."
+  ],
+  "source_hashes": {
+    "research/open_data_v62_purkinje_author_data_request/metadata/request_contract.json": "3c955acfe4bede1fe1bcafe3b6e3dc0b75e786bdfc11f501090c2ddf1fc3cc2a",
+    "research/open_data_v62_purkinje_author_data_request/metadata/contact_evidence_aged_rat.json": "40975f0fa4495ee267719bef93b2cf43b753a447b58afaf27578b4ac3357efea",
+    "research/open_data_v62_purkinje_author_data_request/metadata/contact_evidence_vpa_rat.json": "ef38430f680592cd626184eb57ed96ae3f8c751ed6c8abc0c1d8ce8c1084e430",
+    "research/open_data_v62_purkinje_author_data_request/derived/aged_rat_calbindin_request_draft.md": "a96d3ba681129e852a779e323073a7e0a7d352e3860b6960dfd32a97062d99ea",
+    "research/open_data_v62_purkinje_author_data_request/derived/vpa_rat_calbindin_request_draft.md": "05af1fa6a34e666c94deb1deac79b0b7b6caa61e0f3c13612b1eb2470443555e",
+    "research/open_data_v62_purkinje_author_data_request/derived/requested_data_manifest.template.json": "c9c83ce54ed55b16a15569288db466c5ff4688de5e0181272193abce52d63034",
+    "research/open_data_v62_purkinje_author_data_request/metadata/PMC11027960_contact_excerpt.txt": "87b58ca254cc0b6a53429ad38fb63be3a81e398b7b28f9b732ba1afd718820e6",
+    "research/open_data_v62_purkinje_author_data_request/metadata/PMC6592903_contact_excerpt.txt": "39a0b5b0b290fed2d9fc711e0d30c4246b257d4b70e878781f73fa23635aad67",
+    "research/open_data_v61_purkinje_identity_search/metadata/evidence_contract.json": "33ccc704185743f757ee9f218e206618e67dd489712969e729f4a15abea0fe52"
+  }
+}

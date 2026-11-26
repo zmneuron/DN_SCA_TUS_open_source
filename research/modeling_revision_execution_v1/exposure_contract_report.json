@@ -1,0 +1,14 @@
+{
+  "status": "interface_verified_physical_exposure_unvalidated",
+  "scaling_policy": "exact_reference_only",
+  "tests": [
+    "tests.unit.test_modeling_revision::test_local_dose_without_source_reference_is_rejected",
+    "tests.unit.test_modeling_revision::test_missing_and_mismatched_source_pressure_rejected",
+    "tests.unit.test_dn_tus_mechanistic_runtime::test_same_spatial_sample_cannot_assign_pressure_by_cell_type",
+    "tests.unit.test_acoustics3d_runtime_export::test_export_research_field_for_runtime"
+  ],
+  "legacy_field_assets_modified": false,
+  "legacy_spatial_reruns_require_new_qualified_reference": true,
+  "thermal_validation": "not_evaluated",
+  "sensory_transfer_validation": "not_evaluated"
+}

@@ -1,0 +1,67 @@
+{
+  "evidence_boundary": {
+    "allowed_claim": "implementation compatibility with normal inhibitory sign and 0-5 ms response timing only",
+    "direct_ultrasound_evidence": false,
+    "disease_evidence": false,
+    "model_signal": "synthetic matched-rate PC spike trains and DN_E spikes",
+    "source_article": "10.7554/eLife.40101",
+    "source_dataset": "10.5061/dryad.61pt552",
+    "source_signal": "PC complex spikes and DCN spikes",
+    "source_species_state": "anesthetized normal rat",
+    "subtype_identity_evidence": false
+  },
+  "frozen_probe": {
+    "anchor_interval_ms": 20.0,
+    "baseline_window_relative_ms": [
+      -5.0,
+      0.0
+    ],
+    "burn_in_ms": 500.0,
+    "conditions": [
+      "matched_asynchronous",
+      "matched_synchronous"
+    ],
+    "duration_ms": 5000.0,
+    "full_source_response_window_relative_ms": [
+      0.0,
+      5.0
+    ],
+    "jitter_ms": 0.0,
+    "paired_seed_count": 10,
+    "pc_input_count": 100,
+    "per_pc_rate_hz": 50.0,
+    "primary_response_window_relative_ms": [
+      2.0,
+      5.0
+    ],
+    "same_total_spike_count_required": true,
+    "seed_base": 26073100,
+    "synchrony_fraction": 0.25,
+    "synchrony_window_ms": 10.0,
+    "target_cell_type": "dn_excitatory_glutamatergic"
+  },
+  "gates": {
+    "minimum_negative_seed_fraction": 0.8,
+    "paired_bootstrap_95_ci_upper_below_zero": true,
+    "paired_median_sync_minus_async_response_hz_below_zero": true,
+    "static_pc_to_dn_e_delay_at_most_5_ms": true,
+    "static_pc_to_dn_e_weight_negative": true
+  },
+  "generated_date": "2026-07-31",
+  "model_id": "research.open_data_dn_tus_hypothesis_v1",
+  "purpose": "Test whether the frozen normal V2 PC-to-DN_E implementation reproduces the source-defined inhibitory sign and millisecond timing without parameter fitting.",
+  "schema_version": 1,
+  "source_hashes": {
+    "models/mainline/normal_v2.yaml": "f1e4ad9bc228985efa35425da51b0a2c2b214ba75a12bd921468eefcd426363e",
+    "models/mainline/normal_v2_benchmarks.yaml": "d1b29ee0c1818c6a1cbe6a03371999a1a70ef4e19467c8726054919373fd4700",
+    "models/mainline/normal_v2_parameters.json": "c818cff72990a022f19215ad3536e780de73a3973f13b269c88ca8492938910e",
+    "research/open_data_v12_sca_dn_subtypes/derived/sca_dn_subtype_gap_evidence.json": "86ff2cf7fb48787b3850789919994217ccadffe8504f6cd6e3a0a2b5137a1203"
+  },
+  "status": "frozen_before_probe_execution",
+  "stop_rules": [
+    "Do not change weights, delays, cell currents, input rate, synchrony fraction, windows or thresholds after observing results.",
+    "If the dynamic direction gate fails, record the implementation as incompatible or uninformative; do not search for a passing setting.",
+    "Do not transfer the measured amplitude to ultrasound, disease or inhibitory DN subtypes.",
+    "Do not promote a formal candidate."
+  ]
+}

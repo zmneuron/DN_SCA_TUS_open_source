@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "contract_id": "experimental-pc-intervention-direct-cn-recording-v1",
+  "generated_date": "2026-07-31",
+  "required_fields": [
+    "animal_id",
+    "cell_id",
+    "cell_type",
+    "cell_identity_method",
+    "cn_or_dn_location",
+    "pc_intervention_timestamps",
+    "light_intensity",
+    "pulse_duration",
+    "pulse_frequency",
+    "train_duration",
+    "raw_spike_times",
+    "trial_id",
+    "control_condition",
+    "baseline_window",
+    "during_window",
+    "post_window",
+    "rebound_label",
+    "burst_label",
+    "exclusion_criteria",
+    "license",
+    "sha256"
+  ],
+  "required_controls": [
+    "no-light_or_sham",
+    "within-animal_baseline",
+    "stable_trial_identity"
+  ],
+  "validation_scope": "PC-to-DN/CN pathway rate, burst, pause and rebound causality only",
+  "does_not_count_as": [
+    "direct DN ultrasound data",
+    "local DN acoustic dose data",
+    "SCA efficacy data"
+  ],
+  "fail_closed_rules": [
+    "Reject records without animal-level identity and trial-level timestamps.",
+    "Reject figure-digitized or aggregate-only values for parameter fitting.",
+    "Reject data without a redistribution or analysis license.",
+    "Do not unlock direct-DN ultrasound optimization after this contract passes."
+  ]
+}

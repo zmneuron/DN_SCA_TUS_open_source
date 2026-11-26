@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "evidence_id": "open_data_v64_clean_mouse_access_recovery",
+  "status": "paper_declared_public_clean_mouse_data_currently_not_anonymously_retrievable_request_not_sent",
+  "publication": {
+    "doi": "10.1016/j.isci.2023.108372",
+    "pmid": "38047084",
+    "pmcid": "PMC10690554",
+    "title": "Effects of focused ultrasound in a clean mouse model of ultrasonic neuromodulation",
+    "article_license": "CC BY 4.0",
+    "declared_repository": "OSF 4qsed",
+    "lead_contact": "Mikhail G. Shapiro",
+    "lead_contact_email": "mikhail@caltech.edu"
+  },
+  "published_design_audit": {
+    "conditional_adult_deafening_supported": true,
+    "cochlear_and_utricular_coablation_supported": true,
+    "normal_hearing_and_deafened_groups_supported": true,
+    "awake_wide_field_calcium_supported": true,
+    "auditory_visual_somatosensory_motor_rois_supported": true,
+    "sham_and_pressure_series_supported": true,
+    "two_center_frequencies_supported": true,
+    "surface_temperature_measurement_supported": true,
+    "no_direct_cortical_activation_reported_for_tested_parameters": true,
+    "high_pressure_non_auditory_and_damage_risk_reported": true
+  },
+  "osf_access_audit": {
+    "waterbutler_status_codes": [
+      403
+    ],
+    "api_files_status_codes": [
+      401
+    ],
+    "project_zip_status_codes": [
+      301,
+      308,
+      500
+    ],
+    "guid_resolution_status_codes": [
+      302,
+      401
+    ],
+    "public_title_index_result_count": 0,
+    "waterbutler_message": "Forbidden",
+    "api_files_error": "Authentication credentials were not provided.",
+    "project_zip_message": "Unable to resolve",
+    "anonymous_file_inventory_available": false,
+    "anonymous_project_archive_downloaded": false,
+    "project_deleted_or_private_proven": false
+  },
+  "pmc_access_audit": {
+    "oa_listing_declares_tgz": true,
+    "oa_package_https_status_codes": [
+      404
+    ],
+    "supplement_download_status_codes": [
+      200
+    ],
+    "supplement_response_is_pdf": false,
+    "oa_package_downloaded": false,
+    "supplement_pdf_downloaded": false
+  },
+  "request_and_acceptance": {
+    "request_status": "not_sent",
+    "automatic_contact_allowed": false,
+    "request_draft_path": "research/open_data_v64_clean_mouse_access_recovery/derived/clean_mouse_data_request_draft.md",
+    "manifest_template_path": "research/open_data_v64_clean_mouse_access_recovery/derived/requested_data_manifest.template.json",
+    "formal_acceptance_requirements": [
+      "raw and analyzed wide-field imaging traces",
+      "animal_id and trial_id",
+      "hearing/deafening group and DT/saline treatment",
+      "ABR traces and thresholds",
+      "stimulus TTL and complete ultrasound waveform parameters",
+      "per-trial local pressure and transducer geometry",
+      "auditory, visual, somatosensory, motor and focus ROI time courses",
+      "sham and pressure-condition pairing",
+      "temperature traces",
+      "motor observations",
+      "histology and tissue-damage labels",
+      "analysis code and environment",
+      "file-level reusable license and SHA-256"
+    ]
+  },
+  "gates": {
+    "publication_identity_verified": true,
+    "article_CC_BY_4_0_verified": true,
+    "paper_declares_public_OSF_data_and_code": true,
+    "lead_contact_verified": true,
+    "published_deaf_control_design_verified": true,
+    "published_non_auditory_high_pressure_risk_verified": true,
+    "anonymous_OSF_file_inventory_available": false,
+    "anonymous_OSF_raw_data_downloaded": false,
+    "animal_level_raw_records_available": false,
+    "trial_level_raw_traces_available": false,
+    "request_draft_available": true,
+    "request_sent": false,
+    "auditory_confound_excluded_for_reported_design": true,
+    "vestibular_coablation_present": true,
+    "pure_auditory_ablation_design": false,
+    "auditory_vs_vestibular_effect_separable": false,
+    "somatosensory_or_non_auditory_route_isolated": false,
+    "direct_cortical_response_supported_for_tested_parameters": false,
+    "direct_DN_subtype_response_available": false,
+    "parameter_transfer_to_DN_protocol_allowed": false,
+    "direct_DN_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  },
+  "mechanism_decision": {
+    "status": "hypothesis_only_mechanism_competition",
+    "identified_mechanisms": [],
+    "supported_constraints": [
+      "the reported adult Pou4f3-DTR intervention co-ablates cochlear and utricular hair cells",
+      "tested parameters did not yield a direct wide-field cortical calcium response",
+      "higher pressures can introduce non-auditory responses, heating or tissue-damage-associated depolarization"
+    ],
+    "claim_boundary": "The article and metadata support aggregate design-level constraints, but the cochlear-plus-utricular co-ablation does not separate auditory from vestibular causal effects. Current anonymous OSF and PMC supplementary access did not yield animal- or trial-level raw files, so no quantitative fit or DN transfer is allowed."
+  },
+  "required_next_actions": [
+    "Have an authorized human review and send the access-recovery draft to the verified lead contact.",
+    "Ask OSF support to reconcile the publication's public-data statement with current anonymous API and WaterButler behavior.",
+    "On receipt, verify license, animal/trial pairing, raw traces, ABR, local dose, temperature and histology before import.",
+    "Add auditory-only and vestibular-only interventions because the reported Pou4f3-DTR design co-ablates cochlear and utricular hair cells.",
+    "Use the dataset only to constrain auditory and non-auditory cortical routes; repeat the design during rat DN subtype recording for direct-DN claims."
+  ],
+  "source_hashes": {
+    "research/open_data_v64_clean_mouse_access_recovery/metadata/evidence_contract.json": "d0de5f74b25e4844c0ba65f21a708021bebff4d8345179cb08f919496bea0057",
+    "research/open_data_v64_clean_mouse_access_recovery/metadata/PMC10690554_article.html": "7dcbf6d730637d7eece8e96a22a29ad9b62ddba825fae55f8e2646e32073b3c2",
+    "research/open_data_v64_clean_mouse_access_recovery/metadata/PMC10690554_bioc.xml": "f919c485efe132f2d9559527c4369fa44a5a3cd40f12984a80c35fd98285ac30",
+    "research/open_data_v64_clean_mouse_access_recovery/metadata/pubmed_38047084.xml": "9345887c970e6c6f5667b40292758189857652700af7ebc2ffaef7ba5ea56795",
+    "research/open_data_v64_clean_mouse_access_recovery/metadata/crossref_10.1016_j.isci.2023.108372.json": "055033226635df58099405dcf1918ffa953a64e7be8366333a3e18698ac9280f",
+    "research/open_data_v64_clean_mouse_access_recovery/metadata/PMC10690554_oa_file.xml": "0635e49a751010018e935dab7d5dac27d3c2f188f3dd08f127f800e451df53f3",
+    "research/open_data_v64_clean_mouse_access_recovery/derived/clean_mouse_data_request_draft.md": "b7235cde2f9d6d93f288f84d514babaa0ef169c14f40cb09f1d7f72475be0f42",
+    "research/open_data_v64_clean_mouse_access_recovery/derived/requested_data_manifest.template.json": "b1804f7732fce76e9a41127afbd950d22f8f15ac66d2ebf009a1928e383de71c",
+    "research/open_data_v64_clean_mouse_access_recovery/metadata/osf_probes/waterbutler_root.headers": "4ecf51e9aeb35c00f773792b3d7acff895eb8ca2eb7c81f728725c78348127ca",
+    "research/open_data_v64_clean_mouse_access_recovery/metadata/osf_probes/waterbutler_root.body.json": "fdaa684a3f93918ac7023615314a15b1290f282cdd8b540e7f85addfe22257a8",
+    "research/open_data_v64_clean_mouse_access_recovery/metadata/osf_probes/api_files.headers": "847f48b738fdc827fa19bf5ca756b2e66a85cd8b8cc2b91ff7fc5a4fb5107611",
+    "research/open_data_v64_clean_mouse_access_recovery/metadata/osf_probes/api_files.body.json": "2ac53619fec7c2692fdf02e342be4299e5956861d134da882ef8226013b7454e",
+    "research/open_data_v64_clean_mouse_access_recovery/metadata/osf_probes/project_zip.headers": "ba5d0ae5dd2e7beb85f51d86238a2c59f17a8328d65314daeda23db36eefd043",
+    "research/open_data_v64_clean_mouse_access_recovery/metadata/osf_probes/project_zip.body.json": "0ac0a7d85ec65353ef16e46c209158a88c41164ac3c9fc710439c6c3c91221ef",
+    "research/open_data_v64_clean_mouse_access_recovery/metadata/osf_probes/public_title_index.body.json": "337a5845bf62ccbe2bee6d47834c9d6317bc033ab935af60bc66d75c688ef71a",
+    "research/open_data_v64_clean_mouse_access_recovery/metadata/osf_probes/guid_resolution.headers": "bd41011c3c05ce4a9f1e53ee2e51b22c973c9b81e029d76e3195db2c6bb6a95b",
+    "research/open_data_v64_clean_mouse_access_recovery/metadata/osf_probes/guid_resolution.body.json": "2ac53619fec7c2692fdf02e342be4299e5956861d134da882ef8226013b7454e",
+    "research/open_data_v64_clean_mouse_access_recovery/metadata/pmc_access/oa_package_https.headers": "4249cc798c5f8e79c69e7c4e5ca41ab6e7b7d34244825da8b608e1929e22492b",
+    "research/open_data_v64_clean_mouse_access_recovery/metadata/pmc_access/oa_package_https.body.xml": "04b10f58e3f1340fc897c7057a0001c82ebd216d8ced1a96a2f05676b5d22494",
+    "research/open_data_v64_clean_mouse_access_recovery/metadata/pmc_access/supplement_download.headers": "0eddfaaee768965ad71b95b2ba6d0d5e916f5323fbcac3a268c1cb017402b617",
+    "research/open_data_v64_clean_mouse_access_recovery/metadata/pmc_access/supplement_download_preparation.html": "8f47e8481beb15c7550bc88f4c64bd5c205bac28cb6e607d9878ec5967b4514a"
+  }
+}

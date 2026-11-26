@@ -1,0 +1,18 @@
+field_name,unit,required,role,acceptance_criterion
+cell_type,category,true,DN_E/DN_I_local/DN_I_NO label,one of allowed DN cell types
+network_state,category,true,Normal/SCA baseline state,state explicitly recorded
+local_pressure_kpa,kPa,true,local acoustic dose,from calibrated acoustic map
+carrier_frequency_hz,Hz,true,ultrasound carrier,positive
+prf_hz,Hz,true,pulse repetition frequency,positive
+duty_cycle,fraction,true,duty parameter,0 < duty <= 1
+sonication_duration_ms,ms,true,duration,positive
+baseline_rate_hz,Hz,true,pre-TUS firing state,"measured, not inferred"
+stim_rate_hz,Hz,true,during-stim response,measured with window definition
+post_rate_hz,Hz,true,post-stim response,measured with window definition
+delta_rate_hz,Hz,true,rate response target,stim or post minus baseline
+ca_response,DeltaF/F or concentration,true,mechanistic Ca bridge,calibrated or explicitly unitless
+rebound_index,unitless,true,post-stim rebound risk,defined from post window
+burstiness,unitless,true,pattern risk,defined from spikes/events
+sham_matched,boolean,true,sham negative control,same recording/session or paired seed
+auditory_control_matched,boolean,true,auditory confound control,control available or explicitly justified
+split,train/heldout,true,validation split,heldout set present

@@ -1,0 +1,22 @@
+{
+  "generated_at_utc": "2026-06-14T17:45:38Z",
+  "module": "44_dn_direct_tus_integrated_true_mechanism_rerun_gate",
+  "seed": 440001,
+  "claim_boundary": "integrated rerun gate only; no real-mechanism network rerun unless all upstream gates pass",
+  "upstream_gate_count": 5,
+  "upstream_gates_passed": [],
+  "upstream_gates_blocked": [
+    "DN40_real_input_package:all_real_input_blocks_pass",
+    "DN41_channel_parameter_fit:all_channel_celltype_fits_pass",
+    "DN41_channel_parameter_fit:nonzero_current_row_count",
+    "DN42_cell_type_response_ingest:response_real_evidence_pass_all_cell_types",
+    "DN43_subtype_loop_evidence_ingest:all_evidence_blocks_pass"
+  ],
+  "ready_for_integrated_rerun": false,
+  "network_rerun_invoked": false,
+  "mechanism_calibrated_accepted_count": 0,
+  "construction_proxy_reference_count": 61,
+  "rejection_reasons": "DN40_real_input_package:all_real_input_blocks_pass_not_true;DN41_channel_parameter_fit:all_channel_celltype_fits_pass_not_true;DN41_channel_parameter_fit:nonzero_current_row_count_not_>0;DN42_cell_type_response_ingest:response_real_evidence_pass_all_cell_types_not_true;DN43_subtype_loop_evidence_ingest:all_evidence_blocks_pass_not_true",
+  "next_required_step": "DN45_acoustic_safety_real_input_import or provide complete DN40-DN43 real evidence package",
+  "interpretation": "DN30 proxy windows remain construction-level references; true-mechanism rerun is blocked."
+}

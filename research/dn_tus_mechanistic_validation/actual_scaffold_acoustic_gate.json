@@ -1,0 +1,95 @@
+{
+  "asset_valid": true,
+  "candidate_gate_passed": false,
+  "field_sha256": "22e5dbde7c09b7733aee0eee25569aab6ac0a7d48f7d6013fed7d26457a9eae1",
+  "field_validation": {
+    "warnings": [],
+    "summary": {
+      "shape": [
+        34,
+        61,
+        25
+      ],
+      "pressure_min_kpa": 0.0,
+      "pressure_max_kpa": 277.2015075683594,
+      "phase_available": true,
+      "evidence_level": "hypothesis_only"
+    }
+  },
+  "population_samples": {
+    "dn_excitatory_glutamatergic": {
+      "count": 225,
+      "in_bounds_count": 225,
+      "pressure_min_kpa": 157.5020041805791,
+      "pressure_max_kpa": 271.361196067521,
+      "pressure_mean_kpa": 227.9240047000759,
+      "pressure_p50_kpa": 233.17596298729472,
+      "pressure_p95_kpa": 261.6245564767171,
+      "phase_available": true,
+      "provider": "external_field",
+      "field_sha256": "22e5dbde7c09b7733aee0eee25569aab6ac0a7d48f7d6013fed7d26457a9eae1"
+    },
+    "dn_inhibitory_local": {
+      "count": 37,
+      "in_bounds_count": 37,
+      "pressure_min_kpa": 175.54743157409754,
+      "pressure_max_kpa": 271.54134072748764,
+      "pressure_mean_kpa": 234.31567067176306,
+      "pressure_p50_kpa": 238.92379881979215,
+      "pressure_p95_kpa": 260.101409499772,
+      "phase_available": true,
+      "provider": "external_field",
+      "field_sha256": "22e5dbde7c09b7733aee0eee25569aab6ac0a7d48f7d6013fed7d26457a9eae1"
+    },
+    "dn_inhibitory_nucleo_olivary": {
+      "count": 112,
+      "in_bounds_count": 112,
+      "pressure_min_kpa": 162.5309435750824,
+      "pressure_max_kpa": 269.7353955241837,
+      "pressure_mean_kpa": 228.52583652288408,
+      "pressure_p50_kpa": 235.25960574656114,
+      "pressure_p95_kpa": 263.3205493187398,
+      "phase_available": true,
+      "provider": "external_field",
+      "field_sha256": "22e5dbde7c09b7733aee0eee25569aab6ac0a7d48f7d6013fed7d26457a9eae1"
+    },
+    "purkinje_cell": {
+      "count": 360,
+      "in_bounds_count": 360,
+      "pressure_min_kpa": 177.67319352369708,
+      "pressure_max_kpa": 270.66907915419057,
+      "pressure_mean_kpa": 231.88858300274603,
+      "pressure_p50_kpa": 233.51202198923443,
+      "pressure_p95_kpa": 260.46094355341955,
+      "phase_available": true,
+      "provider": "external_field",
+      "field_sha256": "22e5dbde7c09b7733aee0eee25569aab6ac0a7d48f7d6013fed7d26457a9eae1"
+    }
+  },
+  "audit": {
+    "passed": false,
+    "status": "blocked",
+    "checks": {
+      "dn_selective": false,
+      "temperature": true,
+      "mechanical_index": true,
+      "intensity": true,
+      "response_range_coverage": true,
+      "real_imaging_kwave": false
+    },
+    "dn_pressure_p50_kpa": 234.24496574773872,
+    "pc_pressure_p95_kpa": 260.46094355341955,
+    "pc_p95_to_dn_p50_ratio": 1.1119169315848314,
+    "response_range_coverage": {
+      "dn_excitatory_glutamatergic": 1.0,
+      "dn_inhibitory_local": 1.0,
+      "dn_inhibitory_nucleo_olivary": 1.0
+    },
+    "limits": {
+      "pc_ratio_limit": 0.25,
+      "minimum_dn_covered_fraction": 0.9,
+      "maximum_temperature_rise_c": 1.0,
+      "maximum_mechanical_index": 1.9
+    }
+  }
+}

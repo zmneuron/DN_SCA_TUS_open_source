@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "contract_id": "sca1-dcn-cell-resolved-disease-prior-v1",
+  "status": "sca1_dcn_cell_resolved_matrix_downloaded_raw_counts_verified",
+  "source": {
+    "accession": "GSE246183",
+    "pubmed_id": 38016472,
+    "doi": "10.1016/j.neuron.2023.10.039",
+    "repository": "NCBI Gene Expression Omnibus",
+    "reuse_policy": "public GEO repository data; dataset-specific SPDX license not declared",
+    "table_s1_path": "research/open_data_v25_sca1_cell_resolved/raw/GSE246183_Table_S1.xlsx",
+    "table_s1_sha256": "d9e3022eac50ebf8566620317e0969725cc866b81de68609049a77626e18b2b0",
+    "published_table_s1_dcn_nuclei_columns": {
+      "wild_type_column": 590,
+      "sca1_column": 1887,
+      "genotype_specific_composition_use_allowed": false
+    },
+    "mouse_sample_count": 30,
+    "mouse_ages_weeks": [
+      5,
+      12,
+      18,
+      24,
+      30
+    ],
+    "dn_cn_resolved": true,
+    "expression_matrix_downloaded": true,
+    "compressed_h5ad_sha256": "d97bc9236585c1de868716a677eec4cb5dfea5c8d4fcac88626a5066d1e76e36",
+    "h5ad_sha256": "30dd978249cfc34cbe2474877a698e47e002ba3ac80d3e1f61e45b1cbe6985f4",
+    "h5ad_size_bytes": 10974032516,
+    "ultrasound_recording": false
+  },
+  "access_audit": {
+    "accession": "GSE246183",
+    "file": "GSE246183_211027_mouse.h5ad.gz",
+    "official_size_bytes": 3492796692,
+    "official_size_label": "3.3G",
+    "official_url": "https://www.ncbi.nlm.nih.gov/geo/download/?acc=GSE246183&format=file&file=GSE246183_211027_mouse.h5ad.gz",
+    "range_request_supported": true,
+    "chunk_size_bytes": 8388608,
+    "chunk_count": 417,
+    "completed_chunk_count": 417,
+    "partial_download_retained": false,
+    "download_result": "downloaded_from_official_geo_by_verified_range_chunks",
+    "compressed_sha256": "d97bc9236585c1de868716a677eec4cb5dfea5c8d4fcac88626a5066d1e76e36",
+    "decompressed_size_bytes": 10974032516,
+    "decompressed_sha256": "30dd978249cfc34cbe2474877a698e47e002ba3ac80d3e1f61e45b1cbe6985f4",
+    "gzip_integrity_verified": true,
+    "policy": "Only the official GEO endpoint was used. Every byte range and final file size were verified before assembly; no access control was bypassed.",
+    "audit_date": "2026-07-31"
+  },
+  "quality_checks": {
+    "table_s1_hash_verified": true,
+    "dcn_row_present": true,
+    "five_age_points_present": true,
+    "three_replicates_per_age_and_genotype_in_table": true,
+    "animal_level_expression_available": true,
+    "table_s1_mouse_cluster_count_columns_reliable": false
+  },
+  "mechanism_decision": {
+    "dcn_disease_state_dataset_confirmed": true,
+    "dcn_disease_state_expression_direction_available": true,
+    "dn_subtype_specific_disease_state_identified": false,
+    "functional_current_change_identified": false,
+    "direct_dn_ultrasound_response_identified": false,
+    "state_dependent_tus_mechanism_matrix_allowed": false,
+    "sca_tus_efficacy_testing_allowed": false,
+    "direct_dn_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  },
+  "limitations": [
+    "The complete h5ad uses an author-documented correction for two exchanged 30-week sample labels; Table S1 retains the original labels.",
+    "Table S1 mouse cluster count columns are inconsistent with the corrected h5ad across multiple cell types and cannot support genotype-specific composition claims.",
+    "DCN is a cell class in the atlas, not validated DN_E, DN_I_local or DN_I_NO projection identity.",
+    "Cell counts establish dataset composition but not disease-dependent firing, current or rebound."
+  ],
+  "formal_boundary": [
+    "DCN transcriptomic disease effects are not direct ultrasound responses.",
+    "DCN cluster identity is not equivalent to DN_E, DN_I_local or DN_I_NO without marker and projection validation.",
+    "Cell counts are quality and composition observations, not electrophysiological activity.",
+    "No v25 result unlocks direct-DN optimization, SCA TUS efficacy or candidate promotion."
+  ]
+}

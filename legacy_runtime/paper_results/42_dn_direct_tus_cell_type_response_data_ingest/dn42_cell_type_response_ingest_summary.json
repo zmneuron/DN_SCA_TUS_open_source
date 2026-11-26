@@ -1,0 +1,26 @@
+{
+  "generated_at_utc": "2026-06-14T17:32:31Z",
+  "module": "42_dn_direct_tus_cell_type_response_data_ingest",
+  "seed": 420001,
+  "input_path": "source-workspace:\\paper_results\\42_dn_direct_tus_cell_type_response_data_ingest\\dn_cell_type_response_data.csv",
+  "input_rows": 0,
+  "claim_boundary": "cell-type response ingest only; no real DN response surface unless provenance and controls pass",
+  "dn40_all_real_input_blocks_pass": false,
+  "dn41_all_default_currents_zero": true,
+  "response_real_evidence_pass_all_cell_types": false,
+  "passed_cell_types": [],
+  "blocked_cell_types": [
+    "DN_E",
+    "DN_I_local",
+    "DN_I_NO"
+  ],
+  "rejection_by_cell_type": {
+    "DN_E": "dn36_contract_failed:insufficient_rows;insufficient_parameter_grid;missing_sham_control;missing_auditory_control;missing_heldout_split;missing_delta_rate;missing_ca_response;missing_rebound_readout;dn37_fit_failed:blocked_contract_failed;missing_real_or_validated_provenance;missing_sham_control;missing_auditory_control;missing_heldout_split",
+    "DN_I_local": "dn36_contract_failed:insufficient_rows;insufficient_parameter_grid;missing_sham_control;missing_auditory_control;missing_heldout_split;missing_delta_rate;missing_ca_response;missing_rebound_readout;dn37_fit_failed:blocked_contract_failed;missing_real_or_validated_provenance;missing_sham_control;missing_auditory_control;missing_heldout_split",
+    "DN_I_NO": "dn36_contract_failed:insufficient_rows;insufficient_parameter_grid;missing_sham_control;missing_auditory_control;missing_heldout_split;missing_delta_rate;missing_ca_response;missing_rebound_readout;dn37_fit_failed:blocked_contract_failed;missing_real_or_validated_provenance;missing_sham_control;missing_auditory_control;missing_heldout_split"
+  },
+  "may_generate_real_response_surface": false,
+  "may_run_mechanism_calibrated_network": false,
+  "mechanism_calibrated_accepted_count": 0,
+  "next_required_data": "DN_E/DN_I_local/DN_I_NO response rows with source_type experimental_fit or validated_high_fidelity_model, sham, auditory control, and heldout split."
+}

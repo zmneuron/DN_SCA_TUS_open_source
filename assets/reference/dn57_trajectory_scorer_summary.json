@@ -1,0 +1,31 @@
+{
+  "generated_at_utc": "2026-06-14T19:23:34Z",
+  "module": "57_dn_direct_tus_real_trajectory_gate_scorer",
+  "seed": 570001,
+  "claim_boundary": "real trajectory gate scorer only; no network generation, no therapy claim",
+  "source_paths": {
+    "dn56_summary": "source-workspace:\\paper_results\\56_dn_direct_tus_real_biophysical_network_rerun_protocol\\dn56_real_biophysical_network_rerun_protocol_summary.json",
+    "dn56_schema": "source-workspace:\\paper_results\\56_dn_direct_tus_real_biophysical_network_rerun_protocol\\dn56_required_trajectory_schema.csv",
+    "dn56_criteria": "source-workspace:\\paper_results\\56_dn_direct_tus_real_biophysical_network_rerun_protocol\\dn56_acceptance_criteria.csv",
+    "trajectory_input": "source-workspace:\\paper_results\\57_dn_direct_tus_real_trajectory_gate_scorer\\real_trajectory_input.csv"
+  },
+  "input_audit_count": 7,
+  "input_audit_pass_count": 1,
+  "input_audit_blocked_count": 6,
+  "blocked_input_audits": [
+    "dn56_readiness",
+    "trajectory_file_present",
+    "trajectory_schema_fields",
+    "paired_conditions_present",
+    "dn_cell_types_separated",
+    "real_trajectory_provenance"
+  ],
+  "trajectory_gate_scoring_performed": false,
+  "network_rerun_invoked": false,
+  "candidate_window_count": 0,
+  "mechanism_calibrated_accepted_count": 0,
+  "accepted_condition_ids": [],
+  "rejected_condition_ids": [],
+  "synthetic_proxy_can_satisfy_scoring": false,
+  "next_required_action": "Provide DN56-ready real trajectory rows before scoring."
+}

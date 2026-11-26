@@ -1,0 +1,24 @@
+{
+  "generated_at_utc": "2026-06-14T18:13:18Z",
+  "module": "48_dn_direct_tus_cell_type_response_real_calibration_bridge",
+  "seed": 480001,
+  "outputs": {
+    "bridge_audit": "source-workspace:\\paper_results\\48_dn_direct_tus_cell_type_response_real_calibration_bridge\\dn48_response_channel_bridge_audit.csv",
+    "readiness_gates": "source-workspace:\\paper_results\\48_dn_direct_tus_cell_type_response_real_calibration_bridge\\dn48_response_calibration_readiness_gates.csv",
+    "dn42_ingest_audit_shadow": "source-workspace:\\paper_results\\48_dn_direct_tus_cell_type_response_real_calibration_bridge\\dn48_dn42_ingest_audit_shadow.csv",
+    "dn42_dataset_provenance_shadow": "source-workspace:\\paper_results\\48_dn_direct_tus_cell_type_response_real_calibration_bridge\\dn48_dn42_dataset_provenance_shadow.csv",
+    "dn47_fit_audit_shadow": "source-workspace:\\paper_results\\48_dn_direct_tus_cell_type_response_real_calibration_bridge\\dn48_dn47_fit_audit_shadow.csv",
+    "dn47_current_summary_shadow": "source-workspace:\\paper_results\\48_dn_direct_tus_cell_type_response_real_calibration_bridge\\dn48_dn47_current_summary_shadow.csv",
+    "summary": "source-workspace:\\paper_results\\48_dn_direct_tus_cell_type_response_real_calibration_bridge\\dn48_response_real_calibration_bridge_summary.json",
+    "report": "source-workspace:\\paper_results\\48_dn_direct_tus_cell_type_response_real_calibration_bridge\\dn48_response_real_calibration_bridge_report_zh.md",
+    "boundary": "source-workspace:\\paper_results\\48_dn_direct_tus_cell_type_response_real_calibration_bridge\\dn48_response_real_calibration_bridge_boundary_zh.md",
+    "provenance": "source-workspace:\\paper_results\\48_dn_direct_tus_cell_type_response_real_calibration_bridge\\provenance.json"
+  },
+  "source_modules": {
+    "dn42_run": "source-workspace:\\paper_results\\42_dn_direct_tus_cell_type_response_data_ingest\\run.py",
+    "dn47_run": "source-workspace:\\paper_results\\47_dn_direct_tus_mechanosensitive_channel_equation_engine\\run.py",
+    "dn44_summary": "source-workspace:\\paper_results\\44_dn_direct_tus_integrated_true_mechanism_rerun_gate\\dn44_integrated_true_mechanism_rerun_gate_summary.json",
+    "dn46_summary": "source-workspace:\\paper_results\\46_dn_direct_tus_dn40_acoustic_safety_reaudit\\dn46_dn40_acoustic_safety_reaudit_summary.json"
+  },
+  "claim_boundary": "cell-type response/channel bridge only; does not run network or claim treatment efficacy."
+}

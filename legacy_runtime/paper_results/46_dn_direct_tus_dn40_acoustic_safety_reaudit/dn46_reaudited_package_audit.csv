@@ -1,0 +1,5 @@
+block,required_field_count,present_required_field_count,row_count_or_status,gate_pass,rejection_reasons,next_required_action
+acoustic_dose,13,0,0,false,missing_rows;missing_required_fields,Provide skull-aware acoustic map with DN and PC/off-target masks.
+safety,7,0,0,false,missing_rows;missing_required_fields,"Provide temperature rise, MI/TI, derated intensity, and cavitation risk."
+cell_type_response,13,0,0,false,missing_rows;missing_required_fields,Provide DN36-compatible DN_E/DN_I_local/DN_I_NO calcium/ephys rows.
+confound_controls,5,0,0,false,missing_rows;missing_required_fields,Provide matched sham plus auditory/somatosensory controls.

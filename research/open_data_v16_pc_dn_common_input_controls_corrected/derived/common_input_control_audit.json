@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "generated_date": "2026-07-31",
+  "status": "failed_signed_specificity_time_and_topology_indistinguishable",
+  "supersedes_invalid_audit": "research/open_data_v15_pc_dn_common_input_controls/derived/common_input_control_audit.json",
+  "input_validity": {
+    "contracted_duration_ms": 4250.0,
+    "actual_worker_duration_ms": 4250.0,
+    "duration_matches": true,
+    "valid_for_scientific_inference": true
+  },
+  "source_hashes": {
+    "research/open_data_v16_pc_dn_common_input_controls_corrected/derived/common_input_control_contract.json": "c0812cf83e8d968e00118a46325bf0f1e692e2a37cdf3bc02ef4f2f7d1052eb3",
+    "results/pc_dn_common_input_controls_v2_corrected/common_input_control_result.json": "1b4c7838af4775d9416a4a14bc169597682d1183e364d353cbe4fb37ef0d0ea1",
+    "results/pc_dn_common_input_controls_v2_corrected/seed_control_metrics.csv": "beb52b372c866009021eb26e3e007a54d6d07106a3e8428289ddc4ae98734f98",
+    "results/pc_dn_common_input_controls_v2_corrected/null_permutation_metrics.csv": "a81c56ece88064ed61e51b76d024641530f2fdcef3a13d9c2d4a310d6cdfefc9",
+    "results/open_data_dn_tus_hypothesis_v1/n10_paired/runs/enhancement/all-off/20260728T162528Z-research-open_data_dn_tus_hypothesis_v1/worker_config.json": "d882d589129db2ddbad0c10469ec38de6a63665a866f7f396558121e2d4a2600"
+  },
+  "frozen_gate_result": {
+    "observed_signed_negative": false,
+    "time_shift_specific_negative": false,
+    "topology_specific_negative": false,
+    "all_signed_requirements_pass": false
+  },
+  "corrected_failure_characterization": {
+    "observed_bootstrap_95_ci_hz": [
+      -0.02697662201209498,
+      0.33293056650029434
+    ],
+    "observed_indistinguishable_from_zero": true,
+    "observed_minus_time_shift_bootstrap_95_ci_hz": [
+      -0.008545661500744256,
+      0.027808423080290683
+    ],
+    "indistinguishable_from_independent_time_shift": true,
+    "observed_minus_topology_bootstrap_95_ci_hz": [
+      -0.009001838718150799,
+      0.02672270379126168
+    ],
+    "indistinguishable_from_permuted_topology": true,
+    "negative_seed_counts": {
+      "observed": 2,
+      "observed_minus_time_shift": 2,
+      "observed_minus_topology": 2
+    },
+    "interpretation": "Using the authoritative 4250 ms duration, the observed association and both null-adjusted contrasts have confidence intervals spanning zero. The v14 positive association is neither a reliable signed inhibitory effect nor distinguishable from time-shifted or degree-matched topology controls."
+  },
+  "model_decision": {
+    "normal_pc_dn_signed_timing_mechanism_identified": false,
+    "connection_specific_pc_dn_effect_demonstrated": false,
+    "common_network_state_confound_excluded": false,
+    "direct_dn_ultrasound_demonstrated": false,
+    "auditory_somatosensory_pathway_excluded": false,
+    "direct_dn_optimization_allowed": false,
+    "state_dependent_tus_testing_allowed": false,
+    "formal_candidate_promotion_allowed": false,
+    "parameter_retuning_allowed": false
+  },
+  "required_next_validation": [
+    "Freeze a paired zero-ultrasound intervention that sets only PC-to-DN_E synaptic transmission to zero while preserving the same ten seeds and all other parameters.",
+    "Compare baseline and source-silenced DN_E rate, CV2, burst, pause and rebound using animal-equivalent seed-level paired confidence intervals.",
+    "Treat this as a model causality test only; it cannot establish direct DN ultrasound, sensory exclusion or SCA efficacy.",
+    "Do not retune PC-DN weights, delays, event thresholds or windows after this result."
+  ]
+}

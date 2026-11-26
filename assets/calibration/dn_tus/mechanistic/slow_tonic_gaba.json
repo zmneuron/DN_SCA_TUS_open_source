@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "asset_type": "dn_tus_mechanism_calibration",
+  "mechanism_id": "slow_tonic_gaba",
+  "status": "blocked_hypothesis_only",
+  "evidence_level": "hypothesis_only",
+  "parameters": {
+    "microzone_ids": ["zone_0", "zone_1", "zone_2", "zone_3"],
+    "delay_ms": 120.0,
+    "accumulation_tau_ms": 350.0,
+    "recovery_tau_ms": 1200.0,
+    "drive_scale": 0.8,
+    "reversal_potential_mV": -75.0,
+    "maximal_conductance_ns": {
+      "dn_excitatory_glutamatergic": 0.75,
+      "dn_inhibitory_local": 0.4,
+      "dn_inhibitory_nucleo_olivary": 0.45
+    }
+  },
+  "evidence_hull": {
+    "pressure_peak_kpa": [100.0, 300.0],
+    "carrier_freq_hz": [500000.0, 500000.0],
+    "prf_hz": [500.0, 1000.0],
+    "duty_cycle": [0.1, 0.3],
+    "pulse_width_ms": [0.1, 0.3],
+    "train_duration_ms": [500.0, 1500.0],
+    "inter_train_interval_ms": [1000.0, 2000.0],
+    "phase_rad": [0.0, 0.0]
+  },
+  "evidence_ids": [
+    "PMID:38601023"
+  ],
+  "claim_boundary": "Astrocyte and ambient-GABA timing prior transferred from non-DN experiments; no Tier A DN subtype ultrasound data",
+  "candidate_registry_use_allowed": false,
+  "extrapolation_allowed": false
+}

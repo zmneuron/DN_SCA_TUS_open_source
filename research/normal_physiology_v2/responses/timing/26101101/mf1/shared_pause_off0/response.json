@@ -1,0 +1,445 @@
+{
+  "response_origin": "simulated_postsynaptic_or_intrinsic_response",
+  "evidence_level": "unvalidated_diagnostic",
+  "source_assets": {
+    "configuration": "/root/work/DN_SCA_TUS_open_source/models/mainline/normal_v2.yaml",
+    "configuration_sha256": "f1e4ad9bc228985efa35425da51b0a2c2b214ba75a12bd921468eefcd426363e",
+    "parameters": "/root/work/DN_SCA_TUS_open_source/models/mainline/normal_v2_parameters.json",
+    "parameters_sha256": "c818cff72990a022f19215ad3536e780de73a3973f13b269c88ca8492938910e"
+  },
+  "effective_parameters": {
+    "I_e": 183.0,
+    "g_Ca_T": 0.0,
+    "g_AHP": 2.5,
+    "tau_syn2": 2.5
+  },
+  "cell_type": "dn_excitatory_glutamatergic",
+  "runtime": {
+    "nest_version": "3.9.0",
+    "dt_ms": 0.1,
+    "seed": 26101101,
+    "local_num_threads": 1,
+    "ultrasound_enabled": false,
+    "cell_synaptic_parameters": {
+      "tau_syn1": 1.2,
+      "E_rev1": 0.0,
+      "tau_syn2": 2.5,
+      "E_rev2": -80.0,
+      "tau_syn3": 100.0,
+      "E_rev3": 0.0,
+      "tau_syn4": 2.0,
+      "E_rev4": -80.0
+    },
+    "effective_synapses": [
+      {
+        "U": 0.5,
+        "delay": 2.0,
+        "receptor_type": 2,
+        "tau_fac": 0.0,
+        "tau_rec": 50.0,
+        "weight": -0.8,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.5,
+        "delay": 2.0,
+        "receptor_type": 2,
+        "tau_fac": 0.0,
+        "tau_rec": 50.0,
+        "weight": -0.8,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.5,
+        "delay": 2.0,
+        "receptor_type": 2,
+        "tau_fac": 0.0,
+        "tau_rec": 50.0,
+        "weight": -0.8,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.5,
+        "delay": 2.0,
+        "receptor_type": 2,
+        "tau_fac": 0.0,
+        "tau_rec": 50.0,
+        "weight": -0.8,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.5,
+        "delay": 2.0,
+        "receptor_type": 2,
+        "tau_fac": 0.0,
+        "tau_rec": 50.0,
+        "weight": -0.8,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.5,
+        "delay": 2.0,
+        "receptor_type": 2,
+        "tau_fac": 0.0,
+        "tau_rec": 50.0,
+        "weight": -0.8,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.5,
+        "delay": 2.0,
+        "receptor_type": 2,
+        "tau_fac": 0.0,
+        "tau_rec": 50.0,
+        "weight": -0.8,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.5,
+        "delay": 2.0,
+        "receptor_type": 2,
+        "tau_fac": 0.0,
+        "tau_rec": 50.0,
+        "weight": -0.8,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.5,
+        "delay": 2.0,
+        "receptor_type": 2,
+        "tau_fac": 0.0,
+        "tau_rec": 50.0,
+        "weight": -0.8,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.5,
+        "delay": 2.0,
+        "receptor_type": 2,
+        "tau_fac": 0.0,
+        "tau_rec": 50.0,
+        "weight": -0.8,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.5,
+        "delay": 2.0,
+        "receptor_type": 2,
+        "tau_fac": 0.0,
+        "tau_rec": 50.0,
+        "weight": -0.8,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.5,
+        "delay": 2.0,
+        "receptor_type": 2,
+        "tau_fac": 0.0,
+        "tau_rec": 50.0,
+        "weight": -0.8,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.5,
+        "delay": 2.0,
+        "receptor_type": 2,
+        "tau_fac": 0.0,
+        "tau_rec": 50.0,
+        "weight": -0.8,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.5,
+        "delay": 2.0,
+        "receptor_type": 2,
+        "tau_fac": 0.0,
+        "tau_rec": 50.0,
+        "weight": -0.8,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.5,
+        "delay": 2.0,
+        "receptor_type": 2,
+        "tau_fac": 0.0,
+        "tau_rec": 50.0,
+        "weight": -0.8,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.5,
+        "delay": 2.0,
+        "receptor_type": 2,
+        "tau_fac": 0.0,
+        "tau_rec": 50.0,
+        "weight": -0.8,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.5,
+        "delay": 2.0,
+        "receptor_type": 2,
+        "tau_fac": 0.0,
+        "tau_rec": 50.0,
+        "weight": -0.8,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.5,
+        "delay": 2.0,
+        "receptor_type": 2,
+        "tau_fac": 0.0,
+        "tau_rec": 50.0,
+        "weight": -0.8,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.5,
+        "delay": 2.0,
+        "receptor_type": 2,
+        "tau_fac": 0.0,
+        "tau_rec": 50.0,
+        "weight": -0.8,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.5,
+        "delay": 2.0,
+        "receptor_type": 2,
+        "tau_fac": 0.0,
+        "tau_rec": 50.0,
+        "weight": -0.8,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.35,
+        "delay": 1.5,
+        "receptor_type": 1,
+        "tau_fac": 250.0,
+        "tau_rec": 500.0,
+        "weight": 1.5,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.35,
+        "delay": 1.5,
+        "receptor_type": 3,
+        "tau_fac": 0.0,
+        "tau_rec": 500.0,
+        "weight": 1.5,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.35,
+        "delay": 1.5,
+        "receptor_type": 1,
+        "tau_fac": 250.0,
+        "tau_rec": 500.0,
+        "weight": 1.5,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.35,
+        "delay": 1.5,
+        "receptor_type": 3,
+        "tau_fac": 0.0,
+        "tau_rec": 500.0,
+        "weight": 1.5,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.35,
+        "delay": 1.5,
+        "receptor_type": 1,
+        "tau_fac": 250.0,
+        "tau_rec": 500.0,
+        "weight": 1.5,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.35,
+        "delay": 1.5,
+        "receptor_type": 3,
+        "tau_fac": 0.0,
+        "tau_rec": 500.0,
+        "weight": 1.5,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.35,
+        "delay": 1.5,
+        "receptor_type": 1,
+        "tau_fac": 250.0,
+        "tau_rec": 500.0,
+        "weight": 1.5,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.35,
+        "delay": 1.5,
+        "receptor_type": 3,
+        "tau_fac": 0.0,
+        "tau_rec": 500.0,
+        "weight": 1.5,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.35,
+        "delay": 1.5,
+        "receptor_type": 1,
+        "tau_fac": 250.0,
+        "tau_rec": 500.0,
+        "weight": 1.5,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      },
+      {
+        "U": 0.35,
+        "delay": 1.5,
+        "receptor_type": 3,
+        "tau_fac": 0.0,
+        "tau_rec": 500.0,
+        "weight": 1.5,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      }
+    ],
+    "relay_delay_ms": 0.1
+  },
+  "condition": "shared_pause",
+  "connection_off": false,
+  "common_mf": true,
+  "metrics": {
+    "baseline_rate_hz": 40.0,
+    "during_rate_hz": 83.33333333333333,
+    "post_rate_hz": 110.0,
+    "during_minus_baseline_hz": 43.33333333333333,
+    "whole_observation_rate_hz": 64.66666666666667
+  },
+  "event_windows": [
+    {
+      "arrival_reference_ms": 2502.1,
+      "baseline": 40.0,
+      "during": 60.0,
+      "post": 40.0
+    },
+    {
+      "arrival_reference_ms": 3502.1,
+      "baseline": 40.0,
+      "during": 80.0,
+      "post": 120.0
+    },
+    {
+      "arrival_reference_ms": 4502.1,
+      "baseline": 60.0,
+      "during": 80.0,
+      "post": 120.0
+    },
+    {
+      "arrival_reference_ms": 5502.1,
+      "baseline": 40.0,
+      "during": 100.0,
+      "post": 140.0
+    },
+    {
+      "arrival_reference_ms": 6502.1,
+      "baseline": 40.0,
+      "during": 80.0,
+      "post": 120.0
+    },
+    {
+      "arrival_reference_ms": 7502.1,
+      "baseline": 20.0,
+      "during": 100.0,
+      "post": 120.0
+    }
+  ],
+  "input_event_counts": [
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400,
+    400
+  ],
+  "input_isi_cv": [
+    0.2825721013851211,
+    0.28528950252441176,
+    0.2830955806250311,
+    0.28712144086520464,
+    0.28343179772195615,
+    0.28385106758902384,
+    0.28456866185205765,
+    0.2858354066578323,
+    0.2857626212247202,
+    0.2806187220552464,
+    0.2869548880389101,
+    0.2831772384407464,
+    0.2838055919728991,
+    0.28131649868267183,
+    0.4074146742472344,
+    0.406343497048968,
+    0.40540922732963275,
+    0.28026348147345037,
+    0.28185787136271795,
+    0.4051581578002348
+  ],
+  "input_hash": "712559a8a96c25ae9f18415a2fe29dbe188538fa988a3a2222eddb6e66f3fe97",
+  "seed_streams": {
+    "cell": 26101101,
+    "PC_input": [
+      26101101,
+      101
+    ],
+    "PC_shuffle": [
+      26101101,
+      102
+    ],
+    "MF_input": "fixed_event_schedule"
+  },
+  "boundary": "Single-DN synthetic input experiment; events within a seed are not independent animals or network replicates.",
+  "raw_response": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/timing/26101101/mf1/shared_pause_off0/response.npz",
+  "raw_sha256": "099575fbb551cd38dd80b690ccb3e7b54c788177ea9ab5a462f10efed598f66f"
+}

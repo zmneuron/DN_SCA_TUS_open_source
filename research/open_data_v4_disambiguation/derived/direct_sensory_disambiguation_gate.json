@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "status": "blocked_for_direct_dn_optimization",
+  "direct_dn_optimization_allowed": false,
+  "direct_cellular": {
+    "source_sha256": "8d8ce3dd0db43894e8f70fa6fae795f5bac35cde31a5876d08160a05ed2d3b38",
+    "wt_mean": 3.9825632455833335,
+    "trpc6_ko_mean": 0.35669687845454545,
+    "trpc6_rescue_mean": 5.025418593083334,
+    "ko_attenuation_fraction": 0.9104353511899346,
+    "rescue_fraction_of_wt_gap": 1.2876154943144815,
+    "direct_mechanism_supported": true,
+    "claim_boundary": "Cellular direct-mechanism evidence from non-DN preparations; no DN subtype amplitude transfer."
+  },
+  "auditory_masking": {
+    "source_files": {
+      "research/open_data_v4_disambiguation/raw/radboud-auditory-masking/Experiment_I/data/Experiment_I_Dataset.xlsx": "bf0ade70ab5fd805b5772d4d341cd0922f8f82a1594243ef52fe75f79b4d93f4",
+      "research/open_data_v4_disambiguation/raw/radboud-auditory-masking/Experiment_II/data/Experiment_II_Dataset.xlsx": "1e282fb60bf24494755878b266ee060ddfeb5b2cceb9e022c11c92e17fc0b809",
+      "research/open_data_v4_disambiguation/raw/radboud-auditory-masking/Experiment_IV/data/Experiment_IV_Dataset.xlsx": "d4c67109ddfa36a48ed2b0101e950c1de5543e675e70cb7caf7b1790e0f77ae0"
+    },
+    "participant_condition_rows": 510,
+    "paired_unmasked_minus_masked_count": 102,
+    "mean_unmasked_minus_masked_effect": -1.6158465086228115,
+    "ci95_unmasked_minus_masked": [
+      -4.141114307989771,
+      0.8703309483443981
+    ],
+    "auditory_component_nonzero": false,
+    "claim_boundary": "Human motor-cortex outcome and auditory controls; no DN or animal direct-mechanism transfer."
+  },
+  "somatosensory_auditory_projection": {
+    "source_files": {
+      "research/open_data_v4_disambiguation/raw/harvard-somatosensory/all_AEP.mat": "a142be496dac1dc847d6e8312abeaaa230ea61a9ac92adc0a156de5202db53b9",
+      "research/open_data_v4_disambiguation/raw/harvard-somatosensory/all_FEP.mat": "aa4d8c8068faa66b2d3d0f691dd3547388d085cf94dd91ed99da0fce8927daff"
+    },
+    "subject_roi_count": 16,
+    "median_auditory_projection_fraction": 0.016475650689539753,
+    "median_non_auditory_residual_fraction": 0.9835243493104602,
+    "ci95_non_auditory_residual_fraction": [
+      0.9656410770348777,
+      0.9831923542012333
+    ],
+    "claim_boundary": "Human S1/VPL FEP residual after projection onto independent auditory evoked templates; not proof of peripheral somatosensory or DN-direct causality."
+  },
+  "formal_gaps": [
+    "No DN_E, DN_I_local or DN_I_NO direct ultrasound recordings.",
+    "No DN-focus versus auditory-matched versus somatosensory-matched animal matrix.",
+    "No peripheral somatosensory-only control matched to the DN protocol.",
+    "No skull-aware DN versus cochlea versus brainstem dose measurement."
+  ],
+  "allowed_uses": [
+    "Constrain qualitative mechanism ranking.",
+    "Construct auditory and somatosensory competing-route priors.",
+    "Design preregistered animal controls."
+  ],
+  "forbidden_uses": [
+    "Fit absolute DN subtype conductance amplitudes.",
+    "Promote a direct-DN candidate.",
+    "Treat human S1/VPL or non-DN cellular effects as DN subtype identity evidence."
+  ]
+}

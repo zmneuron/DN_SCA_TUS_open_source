@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "dataset_id": "deaf_motor_control_REQUIRED",
+  "received_on": "REQUIRED_ISO_DATE",
+  "correspondence_record": "REQUIRED_PATH",
+  "license": {
+    "document_path": "REQUIRED_PATH",
+    "license_name": "REQUIRED",
+    "research_reuse_allowed": false,
+    "derivative_analysis_allowed": false,
+    "normalized_result_sharing_allowed": false
+  },
+  "animals": [
+    {
+      "animal_id": "REQUIRED",
+      "genotype": "WT|TRIOBP|Samba_LOXHD1",
+      "hearing_status": "normal|deaf",
+      "sex": "female",
+      "age_weeks": "REQUIRED",
+      "ABR_trace_path": "REQUIRED",
+      "ABR_thresholds_path": "REQUIRED"
+    }
+  ],
+  "trials": [
+    {
+      "animal_id": "REQUIRED",
+      "trial_id": "REQUIRED",
+      "condition": "CWre|CWse|PW1.5re|PW8.0re|auditory_click|sham|other",
+      "center_frequency_hz": 500000,
+      "intensity_w_cm2": "REQUIRED",
+      "pressure_pa": "REQUIRED_IF_AVAILABLE",
+      "duration_s": "REQUIRED",
+      "prf_hz": "REQUIRED_IF_PULSED",
+      "stimulus_ttl_path": "REQUIRED",
+      "raw_emg_path": "REQUIRED",
+      "raw_abr_path": "REQUIRED_IF_RECORDED",
+      "motor_success": "REQUIRED",
+      "emg_latency_s": "REQUIRED",
+      "emg_duration_s": "REQUIRED",
+      "sha256": "REQUIRED_64_HEX"
+    }
+  ],
+  "hydrophone_calibration_path": "REQUIRED",
+  "analysis_code_path": "REQUIRED",
+  "exclusion_log_path": "REQUIRED",
+  "data_dictionary_path": "REQUIRED"
+}

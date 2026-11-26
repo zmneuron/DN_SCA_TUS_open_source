@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "generated_date": "2026-07-31",
+  "status": "repository_search_complete_no_open_trial_level_pc_dn_dataset_found",
+  "successful_fulltext_downloads": [
+    "raw/PMC3084242.xml",
+    "raw/PMC3748751.xml",
+    "raw/PMC5902160.xml"
+  ],
+  "open_trial_level_dataset_count": 0,
+  "repository_checks": {
+    "datacite_dataset_count": 0,
+    "dryad_dataset_count": 0,
+    "dandi_dataset_count": 0,
+    "zenodo": "HTTP 400 recorded for all retried candidates",
+    "figshare": "HTTP 403 recorded for all retried candidates",
+    "elife_additional_file_labels": [
+      "Transparent reporting form"
+    ],
+    "elife_source_data_file_count": 0,
+    "pmc_open_access_tarball": "OA API URLs were returned but attempted HTTPS archive downloads returned 404"
+  },
+  "query_assets": {
+    "repository_crosswalk_summary": "/root/work/DN_SCA_TUS_open_source/research/open_data_v18_experimental_pc_dn_intervention/queries/repository_crosswalk_summary.json",
+    "repository_retry_summary": "/root/work/DN_SCA_TUS_open_source/research/open_data_v18_experimental_pc_dn_intervention/queries/repository_retry_summary.json",
+    "dandi_queries": [
+      "/root/work/DN_SCA_TUS_open_source/research/open_data_v18_experimental_pc_dn_intervention/queries/dandi_cerebellar_nuclei_electrophysiology.json",
+      "/root/work/DN_SCA_TUS_open_source/research/open_data_v18_experimental_pc_dn_intervention/queries/dandi_purkinje_cerebellar_nuclei.json",
+      "/root/work/DN_SCA_TUS_open_source/research/open_data_v18_experimental_pc_dn_intervention/queries/dandi_purkinje_optogenetic.json"
+    ]
+  },
+  "recorded_failures": {
+    "chaumont2013": {
+      "zenodo_error": "HTTPError: HTTP Error 400: BAD REQUEST",
+      "figshare_error": "HTTPError: HTTP Error 403: Forbidden",
+      "dryad_title_count": 0
+    },
+    "person_raman2012": {
+      "zenodo_error": "HTTPError: HTTP Error 400: BAD REQUEST",
+      "figshare_error": "HTTPError: HTTP Error 403: Forbidden",
+      "dryad_title_count": 0
+    },
+    "bengtsson2011": {
+      "zenodo_error": "HTTPError: HTTP Error 400: BAD REQUEST",
+      "figshare_error": "HTTPError: HTTP Error 403: Forbidden",
+      "dryad_title_count": 0
+    },
+    "sarnaik2018": {
+      "zenodo_error": "HTTPError: HTTP Error 400: BAD REQUEST",
+      "figshare_error": "HTTPError: HTTP Error 403: Forbidden",
+      "dryad_title_count": 0
+    },
+    "wu2017": {
+      "zenodo_error": "HTTPError: HTTP Error 400: BAD REQUEST",
+      "figshare_error": "HTTPError: HTTP Error 403: Forbidden",
+      "dryad_title_count": 0
+    },
+    "witter2013": {
+      "zenodo_error": "HTTPError: HTTP Error 400: BAD REQUEST",
+      "figshare_error": "HTTPError: HTTP Error 403: Forbidden",
+      "dryad_title_count": 0
+    }
+  },
+  "decision": "No downloadable spike-time, event-time, trial-level or animal-identity-stable PC-intervention/CN-recording dataset was verified. Aggregate paper results may constrain direction only."
+}

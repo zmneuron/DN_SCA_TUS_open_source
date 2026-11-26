@@ -1,0 +1,807 @@
+{
+  "schema_version": 1,
+  "contract_id": "sca1-cerebellum-disease-state-mechanism-prior-v1",
+  "status": "public_sca1_cerebellum_expression_prior_available_without_dn_resolution_or_tus",
+  "source": {
+    "accession": "GSE211678",
+    "repository": "NCBI Gene Expression Omnibus",
+    "reuse_policy": "NCBI places no restrictions on use or distribution of GEO molecular data, with a submitter-rights caveat",
+    "dataset_specific_spdx_license": null,
+    "files": {
+      "GSE211678_DESeq2_Normalized_Counts.csv.gz": {
+        "path": "research/open_data_v24_sca1_disease_state/raw/GSE211678_DESeq2_Normalized_Counts.csv.gz",
+        "size_bytes": 1123591,
+        "sha256": "c88937de77007b95528ef9b8820309067f936d56db83b5757430085243b79185"
+      },
+      "GSE211678_family.soft.gz": {
+        "path": "research/open_data_v24_sca1_disease_state/metadata/GSE211678_family.soft.gz",
+        "size_bytes": 3405,
+        "sha256": "ea2f2191c2369b79667715c37cee278c9e5df6759402b6f6b72528ced093dce3"
+      }
+    },
+    "official_hash_manifest_available": false,
+    "local_sha256_locked": true,
+    "species": "Mus musculus",
+    "age": "12 weeks",
+    "disease_model": "Atxn1 154Q/2Q SCA1 knock-in",
+    "tissue": "whole cerebellum",
+    "biological_replicates": {
+      "SCA1_KI": 3,
+      "wild_type": 3
+    },
+    "dn_cn_resolved": false,
+    "ultrasound_recording": false
+  },
+  "analysis": {
+    "transform": "log2(normalized_count + 1)",
+    "effect": "mean transformed SCA1 KI minus mean transformed WT",
+    "statistical_test": "exact two-sided label permutation over all 20 allocations",
+    "multiplicity": "Benjamini-Hochberg across the prespecified observed-gene panel",
+    "gene_rows": [
+      {
+        "family": "mechanosensitive",
+        "gene": "Piezo1",
+        "status": "observed",
+        "ki_values": [
+          198.8326015,
+          232.0735645,
+          251.7115305
+        ],
+        "wt_values": [
+          281.1987773,
+          257.7312547,
+          238.7800666
+        ],
+        "ki_mean": 227.53923216666666,
+        "wt_mean": 259.23669953333336,
+        "log2_fold_change_ki_vs_wt": -0.19093632196904853,
+        "exact_permutation_p_two_sided": 0.2,
+        "bh_q_value_prespecified_panel": 0.272
+      },
+      {
+        "family": "mechanosensitive",
+        "gene": "Piezo2",
+        "status": "observed",
+        "ki_values": [
+          50.5506614,
+          50.80900525,
+          45.50169975
+        ],
+        "wt_values": [
+          98.60216867,
+          65.95965759,
+          66.39250631
+        ],
+        "ki_mean": 48.953788800000005,
+        "wt_mean": 76.98477752333334,
+        "log2_fold_change_ki_vs_wt": -0.6185267377165591,
+        "exact_permutation_p_two_sided": 0.1,
+        "bh_q_value_prespecified_panel": 0.14782608695652175
+      },
+      {
+        "family": "mechanosensitive",
+        "gene": "Trpc1",
+        "status": "observed",
+        "ki_values": [
+          1708.612355,
+          1805.779511,
+          1690.33974
+        ],
+        "wt_values": [
+          1369.474565,
+          1576.924406,
+          1588.761028
+        ],
+        "ki_mean": 1734.9105353333332,
+        "wt_mean": 1511.7199996666666,
+        "log2_fold_change_ki_vs_wt": 0.20124754007218648,
+        "exact_permutation_p_two_sided": 0.1,
+        "bh_q_value_prespecified_panel": 0.14782608695652175
+      },
+      {
+        "family": "mechanosensitive",
+        "gene": "Trpc3",
+        "status": "observed",
+        "ki_values": [
+          4424.025384,
+          4620.873045,
+          4254.892987
+        ],
+        "wt_values": [
+          5016.841823,
+          6466.489394,
+          6210.611292
+        ],
+        "ki_mean": 4433.263805333333,
+        "wt_mean": 5897.980836333333,
+        "log2_fold_change_ki_vs_wt": -0.40387169675991963,
+        "exact_permutation_p_two_sided": 0.1,
+        "bh_q_value_prespecified_panel": 0.14782608695652175
+      },
+      {
+        "family": "mechanosensitive",
+        "gene": "Trpc6",
+        "status": "observed",
+        "ki_values": [
+          62.34581573,
+          66.60099337,
+          73.57721662
+        ],
+        "wt_values": [
+          72.12566042,
+          43.97310506,
+          65.2277255
+        ],
+        "ki_mean": 67.50800857333333,
+        "wt_mean": 60.442163660000006,
+        "log2_fold_change_ki_vs_wt": 0.1840510569013052,
+        "exact_permutation_p_two_sided": 0.6,
+        "bh_q_value_prespecified_panel": 0.6580645161290322
+      },
+      {
+        "family": "mechanosensitive",
+        "gene": "Kcnk2",
+        "status": "observed",
+        "ki_values": [
+          973.942743,
+          963.3112752,
+          988.451818
+        ],
+        "wt_values": [
+          1002.455382,
+          758.5360623,
+          814.1817879
+        ],
+        "ki_mean": 975.2352787333333,
+        "wt_mean": 858.3910774,
+        "log2_fold_change_ki_vs_wt": 0.19410033910244628,
+        "exact_permutation_p_two_sided": 0.4,
+        "bh_q_value_prespecified_panel": 0.46896551724137936
+      },
+      {
+        "family": "mechanosensitive",
+        "gene": "Kcnk4",
+        "status": "observed",
+        "ki_values": [
+          26.96035275,
+          23.34467809,
+          13.5536978
+        ],
+        "wt_values": [
+          59.34389781,
+          32.97982879,
+          45.42645169
+        ],
+        "ki_mean": 21.28624288,
+        "wt_mean": 45.91672609666667,
+        "log2_fold_change_ki_vs_wt": -1.0881529159878944,
+        "exact_permutation_p_two_sided": 0.1,
+        "bh_q_value_prespecified_panel": 0.14782608695652175
+      },
+      {
+        "family": "mechanosensitive",
+        "gene": "Kcnk10",
+        "status": "observed",
+        "ki_values": [
+          955.4075005,
+          957.1318016,
+          913.9064801
+        ],
+        "wt_values": [
+          765.0797903,
+          935.6499577,
+          898.0460064
+        ],
+        "ki_mean": 942.1485940666666,
+        "wt_mean": 866.2585848,
+        "log2_fold_change_ki_vs_wt": 0.1260247530490446,
+        "exact_permutation_p_two_sided": 0.2,
+        "bh_q_value_prespecified_panel": 0.272
+      },
+      {
+        "family": "ahp_adaptation",
+        "gene": "Kcnn1",
+        "status": "observed",
+        "ki_values": [
+          331.9493432,
+          311.0335051,
+          330.1293535
+        ],
+        "wt_values": [
+          391.6697256,
+          257.7312547,
+          304.0077921
+        ],
+        "ki_mean": 324.3707339333333,
+        "wt_mean": 317.80292413333336,
+        "log2_fold_change_ki_vs_wt": 0.05026057858205668,
+        "exact_permutation_p_two_sided": 0.7,
+        "bh_q_value_prespecified_panel": 0.7437499999999999
+      },
+      {
+        "family": "ahp_adaptation",
+        "gene": "Kcnn2",
+        "status": "observed",
+        "ki_values": [
+          1192.153098,
+          1181.652676,
+          1187.8848
+        ],
+        "wt_values": [
+          1238.91799,
+          1346.065605,
+          1337.168373
+        ],
+        "ki_mean": 1187.2301913333333,
+        "wt_mean": 1307.3839893333331,
+        "log2_fold_change_ki_vs_wt": -0.1379699753482715,
+        "exact_permutation_p_two_sided": 0.1,
+        "bh_q_value_prespecified_panel": 0.14782608695652175
+      },
+      {
+        "family": "ahp_adaptation",
+        "gene": "Kcnn3",
+        "status": "observed",
+        "ki_values": [
+          401.8777581,
+          376.9478903,
+          374.662932
+        ],
+        "wt_values": [
+          526.791216,
+          462.9390783,
+          461.2532017
+        ],
+        "ki_mean": 384.4961934666667,
+        "wt_mean": 483.66116533333326,
+        "log2_fold_change_ki_vs_wt": -0.3282059202895482,
+        "exact_permutation_p_two_sided": 0.1,
+        "bh_q_value_prespecified_panel": 0.14782608695652175
+      },
+      {
+        "family": "ahp_adaptation",
+        "gene": "Kcnma1",
+        "status": "observed",
+        "ki_values": [
+          6083.7721,
+          6211.744196,
+          5564.761067
+        ],
+        "wt_values": [
+          7066.488755,
+          7701.400761,
+          7507.012336
+        ],
+        "ki_mean": 5953.425787666667,
+        "wt_mean": 7424.967283999999,
+        "log2_fold_change_ki_vs_wt": -0.31930801110903495,
+        "exact_permutation_p_two_sided": 0.1,
+        "bh_q_value_prespecified_panel": 0.14782608695652175
+      },
+      {
+        "family": "ahp_adaptation",
+        "gene": "Kcnq2",
+        "status": "observed",
+        "ki_values": [
+          2744.900914,
+          2680.518331,
+          2367.056508
+        ],
+        "wt_values": [
+          3477.552412,
+          3324.855333,
+          3656.24697
+        ],
+        "ki_mean": 2597.4919176666667,
+        "wt_mean": 3486.2182383333334,
+        "log2_fold_change_ki_vs_wt": -0.4263124458976044,
+        "exact_permutation_p_two_sided": 0.1,
+        "bh_q_value_prespecified_panel": 0.14782608695652175
+      },
+      {
+        "family": "ahp_adaptation",
+        "gene": "Kcnq3",
+        "status": "observed",
+        "ki_values": [
+          501.2940589,
+          505.3436198,
+          498.5824547
+        ],
+        "wt_values": [
+          739.516265,
+          544.7779127,
+          578.8960638
+        ],
+        "ki_mean": 501.74004446666663,
+        "wt_mean": 621.0634138333334,
+        "log2_fold_change_ki_vs_wt": -0.29442266193367317,
+        "exact_permutation_p_two_sided": 0.1,
+        "bh_q_value_prespecified_panel": 0.14782608695652175
+      },
+      {
+        "family": "ahp_adaptation",
+        "gene": "Kcnq5",
+        "status": "observed",
+        "ki_values": [
+          116.2665212,
+          114.6635659,
+          111.3339462
+        ],
+        "wt_values": [
+          406.2774543,
+          175.8924202,
+          253.9222171
+        ],
+        "ki_mean": 114.0880111,
+        "wt_mean": 278.69736386666665,
+        "log2_fold_change_ki_vs_wt": -1.1971405521113967,
+        "exact_permutation_p_two_sided": 0.1,
+        "bh_q_value_prespecified_panel": 0.14782608695652175
+      },
+      {
+        "family": "rebound_burst",
+        "gene": "Cacna1g",
+        "status": "observed",
+        "ki_values": [
+          13067.34597,
+          12673.41377,
+          12069.56789
+        ],
+        "wt_values": [
+          13742.22077,
+          15797.33799,
+          16273.15273
+        ],
+        "ki_mean": 12603.442543333333,
+        "wt_mean": 15270.903830000001,
+        "log2_fold_change_ki_vs_wt": -0.27386208177739313,
+        "exact_permutation_p_two_sided": 0.1,
+        "bh_q_value_prespecified_panel": 0.14782608695652175
+      },
+      {
+        "family": "rebound_burst",
+        "gene": "Cacna1h",
+        "status": "observed",
+        "ki_values": [
+          134.8017637,
+          132.5153786,
+          142.3138269
+        ],
+        "wt_values": [
+          491.1848773,
+          252.8453541,
+          341.2807781
+        ],
+        "ki_mean": 136.5436564,
+        "wt_mean": 361.77033650000004,
+        "log2_fold_change_ki_vs_wt": -1.3468815046495912,
+        "exact_permutation_p_two_sided": 0.1,
+        "bh_q_value_prespecified_panel": 0.14782608695652175
+      },
+      {
+        "family": "rebound_burst",
+        "gene": "Cacna1i",
+        "status": "observed",
+        "ki_values": [
+          5349.944998,
+          4734.163395,
+          4708.941863
+        ],
+        "wt_values": [
+          3985.170984,
+          4040.639765,
+          4471.593539
+        ],
+        "ki_mean": 4931.0167519999995,
+        "wt_mean": 4165.8014293333335,
+        "log2_fold_change_ki_vs_wt": 0.24262039083394882,
+        "exact_permutation_p_two_sided": 0.1,
+        "bh_q_value_prespecified_panel": 0.14782608695652175
+      },
+      {
+        "family": "rebound_burst",
+        "gene": "Hcn1",
+        "status": "observed",
+        "ki_values": [
+          7539.631148,
+          7690.698214,
+          7825.324236
+        ],
+        "wt_values": [
+          7155.04811,
+          6942.864699,
+          6883.854602
+        ],
+        "ki_mean": 7685.217866,
+        "wt_mean": 6993.922470333334,
+        "log2_fold_change_ki_vs_wt": 0.13599807021618382,
+        "exact_permutation_p_two_sided": 0.1,
+        "bh_q_value_prespecified_panel": 0.14782608695652175
+      },
+      {
+        "family": "rebound_burst",
+        "gene": "Hcn2",
+        "status": "observed",
+        "ki_values": [
+          7505.088196,
+          6902.472024,
+          6621.949496
+        ],
+        "wt_values": [
+          7791.397291,
+          6249.066819,
+          7164.566778
+        ],
+        "ki_mean": 7009.836572,
+        "wt_mean": 7068.343629333333,
+        "log2_fold_change_ki_vs_wt": -0.008054146634322024,
+        "exact_permutation_p_two_sided": 1.0,
+        "bh_q_value_prespecified_panel": 1.0
+      },
+      {
+        "family": "rebound_burst",
+        "gene": "Hcn3",
+        "status": "observed",
+        "ki_values": [
+          406.9328243,
+          411.2782993,
+          411.4515403
+        ],
+        "wt_values": [
+          385.2788443,
+          346.8989399,
+          373.8946408
+        ],
+        "ki_mean": 409.88755463333337,
+        "wt_mean": 368.69080833333334,
+        "log2_fold_change_ki_vs_wt": 0.15379286559147332,
+        "exact_permutation_p_two_sided": 0.1,
+        "bh_q_value_prespecified_panel": 0.14782608695652175
+      },
+      {
+        "family": "rebound_burst",
+        "gene": "Hcn4",
+        "status": "observed",
+        "ki_values": [
+          192.9350243,
+          188.1306411,
+          181.0386777
+        ],
+        "wt_values": [
+          326.8479295,
+          199.1004479,
+          293.5247647
+        ],
+        "ki_mean": 187.36811436666667,
+        "wt_mean": 273.1577140333333,
+        "log2_fold_change_ki_vs_wt": -0.510979541937389,
+        "exact_permutation_p_two_sided": 0.1,
+        "bh_q_value_prespecified_panel": 0.14782608695652175
+      },
+      {
+        "family": "tonic_gaba",
+        "gene": "Gabra4",
+        "status": "observed",
+        "ki_values": [
+          1511.464776,
+          1541.435362,
+          1611.921917
+        ],
+        "wt_values": [
+          1930.046153,
+          1920.158921,
+          1804.245479
+        ],
+        "ki_mean": 1554.9406849999998,
+        "wt_mean": 1884.8168509999998,
+        "log2_fold_change_ki_vs_wt": -0.2772554556670599,
+        "exact_permutation_p_two_sided": 0.1,
+        "bh_q_value_prespecified_panel": 0.14782608695652175
+      },
+      {
+        "family": "tonic_gaba",
+        "gene": "Gabra5",
+        "status": "observed",
+        "ki_values": [
+          66.55837084,
+          85.1394142,
+          93.90776331
+        ],
+        "wt_values": [
+          786.0784002,
+          150.2414423,
+          242.274409
+        ],
+        "ki_mean": 81.86851611666667,
+        "wt_mean": 392.86475050000007,
+        "log2_fold_change_ki_vs_wt": -1.9041318527709032,
+        "exact_permutation_p_two_sided": 0.1,
+        "bh_q_value_prespecified_panel": 0.14782608695652175
+      },
+      {
+        "family": "tonic_gaba",
+        "gene": "Gabra6",
+        "status": "observed",
+        "ki_values": [
+          30845.17108,
+          32163.47354,
+          32033.19662
+        ],
+        "wt_values": [
+          20711.02034,
+          32079.60162,
+          26697.941
+        ],
+        "ki_mean": 31680.613746666666,
+        "wt_mean": 26496.187653333338,
+        "log2_fold_change_ki_vs_wt": 0.2804067668847221,
+        "exact_permutation_p_two_sided": 0.3,
+        "bh_q_value_prespecified_panel": 0.3923076923076923
+      },
+      {
+        "family": "tonic_gaba",
+        "gene": "Gabrd",
+        "status": "observed",
+        "ki_values": [
+          5920.324961,
+          5803.212329,
+          6022.682429
+        ],
+        "wt_values": [
+          3731.361698,
+          5717.725133,
+          5335.860902
+        ],
+        "ki_mean": 5915.406573,
+        "wt_mean": 4928.315911000001,
+        "log2_fold_change_ki_vs_wt": 0.2872974208958716,
+        "exact_permutation_p_two_sided": 0.1,
+        "bh_q_value_prespecified_panel": 0.14782608695652175
+      },
+      {
+        "family": "tonic_gaba",
+        "gene": "Gabrb1",
+        "status": "observed",
+        "ki_values": [
+          662.2136644,
+          716.8189389,
+          679.6211324
+        ],
+        "wt_values": [
+          870.0728402,
+          793.9588414,
+          774.5792403
+        ],
+        "ki_mean": 686.2179119000001,
+        "wt_mean": 812.8703073,
+        "log2_fold_change_ki_vs_wt": -0.24300068473954362,
+        "exact_permutation_p_two_sided": 0.1,
+        "bh_q_value_prespecified_panel": 0.14782608695652175
+      },
+      {
+        "family": "tonic_gaba",
+        "gene": "Gabrb2",
+        "status": "observed",
+        "ki_values": [
+          26616.60825,
+          28075.40844,
+          26142.17869
+        ],
+        "wt_values": [
+          24576.59054,
+          28737.64563,
+          27274.50751
+        ],
+        "ki_mean": 26944.731793333336,
+        "wt_mean": 26862.91456,
+        "log2_fold_change_ki_vs_wt": 0.006744100810244902,
+        "exact_permutation_p_two_sided": 1.0,
+        "bh_q_value_prespecified_panel": 1.0
+      },
+      {
+        "family": "tonic_gaba",
+        "gene": "Gabrb3",
+        "status": "observed",
+        "ki_values": [
+          8372.87455,
+          8551.70487,
+          8117.69686
+        ],
+        "wt_values": [
+          8173.024203,
+          8168.004265,
+          8141.817879
+        ],
+        "ki_mean": 8347.425426666667,
+        "wt_mean": 8160.948782333333,
+        "log2_fold_change_ki_vs_wt": 0.03226311769016377,
+        "exact_permutation_p_two_sided": 0.4,
+        "bh_q_value_prespecified_panel": 0.46896551724137936
+      },
+      {
+        "family": "glial_gaba",
+        "gene": "Maob",
+        "status": "observed",
+        "ki_values": [
+          759.9449431,
+          814.3173004,
+          887.7672058
+        ],
+        "wt_values": [
+          1011.585212,
+          1015.045842,
+          970.2624168
+        ],
+        "ki_mean": 820.6764831,
+        "wt_mean": 998.9644902666665,
+        "log2_fold_change_ki_vs_wt": -0.2859222853465475,
+        "exact_permutation_p_two_sided": 0.1,
+        "bh_q_value_prespecified_panel": 0.14782608695652175
+      },
+      {
+        "family": "glial_gaba",
+        "gene": "Abat",
+        "status": "observed",
+        "ki_values": [
+          18525.13238,
+          19168.04053,
+          18885.14164
+        ],
+        "wt_values": [
+          20742.06176,
+          18544.43558,
+          19476.29997
+        ],
+        "ki_mean": 18859.438183333332,
+        "wt_mean": 19587.599103333334,
+        "log2_fold_change_ki_vs_wt": -0.05327295290898526,
+        "exact_permutation_p_two_sided": 0.4,
+        "bh_q_value_prespecified_panel": 0.46896551724137936
+      },
+      {
+        "family": "glial_gaba",
+        "gene": "Slc6a1",
+        "status": "observed",
+        "ki_values": [
+          26530.67213,
+          26994.68717,
+          27811.21976
+        ],
+        "wt_values": [
+          31238.62781,
+          28639.92762,
+          31590.02042
+        ],
+        "ki_mean": 27112.193019999995,
+        "wt_mean": 30489.525283333332,
+        "log2_fold_change_ki_vs_wt": -0.16826886167632438,
+        "exact_permutation_p_two_sided": 0.1,
+        "bh_q_value_prespecified_panel": 0.14782608695652175
+      },
+      {
+        "family": "glial_gaba",
+        "gene": "Slc6a11",
+        "status": "observed",
+        "ki_values": [
+          2619.366772,
+          2552.122602,
+          2850.149023
+        ],
+        "wt_values": [
+          12037.68143,
+          4707.565192,
+          7263.573147
+        ],
+        "ki_mean": 2673.8794656666664,
+        "wt_mean": 8002.939922999999,
+        "log2_fold_change_ki_vs_wt": -1.4773986632796365,
+        "exact_permutation_p_two_sided": 0.1,
+        "bh_q_value_prespecified_panel": 0.14782608695652175
+      },
+      {
+        "family": "glial_gaba",
+        "gene": "Best1",
+        "status": "observed",
+        "ki_values": [
+          14.3226874,
+          16.4785963,
+          26.13927432
+        ],
+        "wt_values": [
+          37.43230477,
+          17.10065197,
+          19.80127381
+        ],
+        "ki_mean": 18.980186006666667,
+        "wt_mean": 24.77807685,
+        "log2_fold_change_ki_vs_wt": -0.3311307386139193,
+        "exact_permutation_p_two_sided": 0.5,
+        "bh_q_value_prespecified_panel": 0.5666666666666667
+      }
+    ],
+    "family_summaries": [
+      {
+        "family": "mechanosensitive",
+        "observed_gene_count": 8,
+        "median_log2_fold_change_ki_vs_wt": -0.03245578446000197,
+        "negative_gene_count": 4,
+        "positive_gene_count": 4,
+        "genes_with_abs_log2fc_at_least_0_5": [
+          "Piezo2",
+          "Kcnk4"
+        ],
+        "genes_with_panel_bh_q_at_most_0_05": []
+      },
+      {
+        "family": "ahp_adaptation",
+        "observed_gene_count": 7,
+        "median_log2_fold_change_ki_vs_wt": -0.31930801110903495,
+        "negative_gene_count": 6,
+        "positive_gene_count": 1,
+        "genes_with_abs_log2fc_at_least_0_5": [
+          "Kcnq5"
+        ],
+        "genes_with_panel_bh_q_at_most_0_05": []
+      },
+      {
+        "family": "rebound_burst",
+        "observed_gene_count": 7,
+        "median_log2_fold_change_ki_vs_wt": -0.008054146634322024,
+        "negative_gene_count": 4,
+        "positive_gene_count": 3,
+        "genes_with_abs_log2fc_at_least_0_5": [
+          "Cacna1h",
+          "Hcn4"
+        ],
+        "genes_with_panel_bh_q_at_most_0_05": []
+      },
+      {
+        "family": "tonic_gaba",
+        "observed_gene_count": 7,
+        "median_log2_fold_change_ki_vs_wt": 0.006744100810244902,
+        "negative_gene_count": 3,
+        "positive_gene_count": 4,
+        "genes_with_abs_log2fc_at_least_0_5": [
+          "Gabra5"
+        ],
+        "genes_with_panel_bh_q_at_most_0_05": []
+      },
+      {
+        "family": "glial_gaba",
+        "observed_gene_count": 5,
+        "median_log2_fold_change_ki_vs_wt": -0.2859222853465475,
+        "negative_gene_count": 5,
+        "positive_gene_count": 0,
+        "genes_with_abs_log2fc_at_least_0_5": [
+          "Slc6a11"
+        ],
+        "genes_with_panel_bh_q_at_most_0_05": []
+      }
+    ]
+  },
+  "mechanism_decision": {
+    "sca1_cerebellum_disease_state_direction_available": true,
+    "whole_cerebellum_mechanosensitive_direction_available": true,
+    "whole_cerebellum_ahp_rebound_gaba_direction_available": true,
+    "dn_subtype_specific_disease_state_identified": false,
+    "functional_current_change_identified": false,
+    "direct_dn_ultrasound_response_identified": false,
+    "state_dependent_tus_mechanism_matrix_allowed": false,
+    "sca_tus_efficacy_testing_allowed": false,
+    "direct_dn_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  },
+  "limitations": [
+    "Whole-cerebellum bulk RNA-seq cannot separate Purkinje, granule, glial and cerebellar-nuclear contributions.",
+    "Normalized counts are not direct measurements of membrane current, firing, burst or rebound.",
+    "The count-file column names identify groups but are not directly keyed to the GSM accessions in the retained file.",
+    "NCBI permits GEO reuse but does not transfer any submitter intellectual-property rights.",
+    "No ultrasound, sham, sensory or off-focus condition is present."
+  ],
+  "formal_boundary": [
+    "This dataset is whole-cerebellum or region-level transcriptomics, not DN/CN-resolved electrophysiology.",
+    "No transcript change is interpreted as a direct ultrasound response or an absolute channel conductance.",
+    "No disease-state expression direction unlocks an SCA TUS efficacy claim.",
+    "Any missing gene is reported as missing, not imputed as zero."
+  ]
+}

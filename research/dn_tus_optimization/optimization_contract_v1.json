@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "implemented",
+  "date": "2026-07-16",
+  "layer_order": [
+    "field",
+    "response",
+    "protocol",
+    "network"
+  ],
+  "max_rounds_per_layer": 3,
+  "optimizer": [
+    "scipy.differential_evolution",
+    "scipy.least_squares"
+  ],
+  "success_status": "passed",
+  "failure_status": "failed_no_feasible_solution",
+  "normal_v2_policy": "sha256_snapshot_verified_before_and_after_objective_evaluation",
+  "objective_policy": "injected_by_evidence-owning_workflow",
+  "parameter_policy": "explicit_layer_whitelist_and_bounds",
+  "candidate_authorization": false
+}

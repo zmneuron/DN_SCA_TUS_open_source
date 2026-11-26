@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "dataset": "Ratlas-LH",
+  "species": "rat",
+  "anatomy_type": "population_template_mri_microct_fusion",
+  "status": "research_only_missing_explicit_license_and_dn_label",
+  "eligible_for_formal_dn_candidate": false,
+  "shape": [
+    335,
+    609,
+    247
+  ],
+  "spacing_mm": [
+    0.07500000298023224,
+    0.07500000298023224,
+    0.07500000298023224
+  ],
+  "affine": [
+    [
+      0.07500000298023224,
+      -0.0,
+      -0.0,
+      -12.449999809265137
+    ],
+    [
+      -0.0,
+      0.07500000298023224,
+      -0.0,
+      -17.475000381469727
+    ],
+    [
+      0.0,
+      0.0,
+      0.07500000298023224,
+      -16.424999237060547
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "atlas_label_count": 120,
+  "explicit_dn_label_present": false,
+  "license_status": "freely_available_wording_found_but_spdx_or_equivalent_file_license_not_verified",
+  "registration_status": "native_fused_template_no_independent_dn_mask_registration",
+  "source": {
+    "project": "NITRC Ratlas-LH",
+    "article_doi": "10.1007/s12021-021-09518-x",
+    "downloaded_on": "2026-07-16"
+  },
+  "files": {
+    "fused_head": {
+      "path": "research/open_rodent_anatomy/downloads/Ratlas-LH.nii.gz",
+      "sha256": "43856d6ae6e479da64f9ab6f788156d41e371d4bfa52e0adf7daac5e600ed871"
+    },
+    "brain": {
+      "path": "research/open_rodent_anatomy/downloads/Ratlas-LH_Brain.nii.gz",
+      "sha256": "4a1b9614800ba00588970d42a0118028cbdb6f0d0ef316b6e5db7338e04bd4cf"
+    },
+    "atlas": {
+      "path": "research/open_rodent_anatomy/downloads/Ratlas-LH_Atlas.nii.gz",
+      "sha256": "e45cfdf7fd8b7a57d47930c6a3e55860b79f76c9f506d2c6d18a42217205f8f6"
+    },
+    "labels": {
+      "path": "research/open_rodent_anatomy/downloads/Ratlas-LH_delineations.label",
+      "sha256": "566395d9e7655ec9a8dbccc009b18bc0f94f3382f2ffdcb04c09cc256e88f6ed"
+    }
+  },
+  "allowed_uses": [
+    "research_only_anatomy_audit",
+    "research_only_2d_kwave_demonstrator"
+  ],
+  "forbidden_claims": [
+    "formal_3d_dn_pressure_field",
+    "dn_mask_registration_pass",
+    "candidate_acoustic_gate_pass"
+  ]
+}

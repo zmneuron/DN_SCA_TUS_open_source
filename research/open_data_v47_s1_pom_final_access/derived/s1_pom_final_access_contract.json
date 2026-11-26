@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "contract_id": "s1_pom_final_access_v1",
+  "frozen_on": "2026-08-01",
+  "publication": {
+    "title": "Cell-type-specific bidirectional modulation of the cortico-thalamo-cortical sensory pathway by transcranial focused ultrasound (tFUS)",
+    "doi": "10.1016/j.brs.2026.103151",
+    "pmid": "42362146",
+    "pmcid": "PMC13401079",
+    "electronic_publication_date": "2026-06-26",
+    "journal_issue": "July-August 2026",
+    "license": "CC BY-NC-ND 4.0",
+    "preprint_doi": "10.1101/2024.10.10.617091"
+  },
+  "experimental_design": {
+    "species": "rat",
+    "sex": "male",
+    "recording_regions": ["S1", "POm"],
+    "sensory_input": "hindpaw vibration-tactile stimulation",
+    "conditions_declared": ["tactile-only", "tFUS-only", "tactile-plus-tFUS"],
+    "S1_optotagged_types": ["CaMKII-positive", "PV-positive", "SST-positive"],
+    "POm_waveform_types": ["regular-spiking unit", "fast-spiking unit"],
+    "reported_direction": {
+      "high_PRF_high_duty_high_pressure": "excitatory sensory-pathway modulation",
+      "low_PRF_low_duty_low_pressure": "inhibitory sensory-pathway modulation"
+    }
+  },
+  "official_supplement": {
+    "asset": "mmc1.pdf",
+    "page_count": 8,
+    "contains_machine_readable_raw_data": false,
+    "contains_parameter_equations": true,
+    "contains_temperature_measurement_description": true,
+    "temperature_rat_count": 3,
+    "reported_temperature_table_present_in_downloaded_pdf": false,
+    "contains_dead_rat_vibration_control": true,
+    "dead_rat_count": 1,
+    "artifact_band_hz": [3, 10],
+    "artifact_filter_hz": [10, 300],
+    "contains_unit_latency_summary": true,
+    "contains_optotag_and_histology_figures": true,
+    "contains_trial_level_spike_tables": false
+  },
+  "repository_snapshot": {
+    "repository": "DANDI",
+    "identifier": "001877",
+    "created": "2026-06-24T23:11:43.137495Z",
+    "last_modified": "2026-06-26T18:02:20.890605Z",
+    "draft_status": "Invalid",
+    "asset_count": 0,
+    "active_uploads": 0,
+    "published_version": null
+  },
+  "interpretation_policy": {
+    "tactile_interaction_design_available": true,
+    "tFUS_generated_somatosensory_route_isolated": false,
+    "auditory_route_excluded": false,
+    "vibration_recording_artifact_characterized": true,
+    "biological_vibration_route_excluded_by_dead_rat_filtering": false,
+    "cell_type_bidirectional_trend_available": true,
+    "animal_or_trial_level_fitting_allowed": false,
+    "direct_DN_subtype_response_available": false,
+    "parameter_transfer_to_DN_protocol_allowed": false,
+    "direct_DN_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  }
+}

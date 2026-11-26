@@ -1,0 +1,106 @@
+{
+  "generated_at_utc": "2026-06-14T13:38:00Z",
+  "module": "30_dn_direct_tus_spiking_microzone",
+  "seed": 300301,
+  "outputs": {
+    "dn_microzone_nodes": "source-workspace:\\paper_results\\30_dn_direct_tus_spiking_microzone\\dn_microzone_nodes.csv",
+    "dn_microzone_edges": "source-workspace:\\paper_results\\30_dn_direct_tus_spiking_microzone\\dn_microzone_edges.csv",
+    "dn_microzone_degree_summary": "source-workspace:\\paper_results\\30_dn_direct_tus_spiking_microzone\\dn_microzone_degree_summary.csv",
+    "dn_spiking_summary": "source-workspace:\\paper_results\\30_dn_direct_tus_spiking_microzone\\dn_spiking_summary.csv",
+    "dn_spike_trains": "source-workspace:\\paper_results\\30_dn_direct_tus_spiking_microzone\\dn_spike_trains.csv",
+    "dn_windowed_rate_timeseries": "source-workspace:\\paper_results\\30_dn_direct_tus_spiking_microzone\\dn_windowed_rate_timeseries.csv",
+    "dn_tus_response_provenance": "source-workspace:\\paper_results\\30_dn_direct_tus_spiking_microzone\\dn_tus_response_provenance.csv",
+    "dn_seed_regression": "source-workspace:\\paper_results\\30_dn_direct_tus_spiking_microzone\\dn_seed_regression.csv",
+    "dn_full_gate_summary": "source-workspace:\\paper_results\\30_dn_direct_tus_spiking_microzone\\dn_full_gate_summary.json",
+    "report": "source-workspace:\\paper_results\\30_dn_direct_tus_spiking_microzone\\dn_direct_tus_spiking_microzone_report_zh.md",
+    "boundary": "source-workspace:\\paper_results\\30_dn_direct_tus_spiking_microzone\\dn_direct_tus_spiking_microzone_boundary_zh.md",
+    "provenance": "source-workspace:\\paper_results\\30_dn_direct_tus_spiking_microzone\\provenance.json"
+  },
+  "config": {
+    "normal": {
+      "dn_e_hz": 48.15,
+      "dn_i_local_hz": 8.9,
+      "dn_i_no_hz": 3.81,
+      "burstiness": 0.3,
+      "rebound": 0.04
+    },
+    "sca_high": {
+      "dn_e_hz": 60.9,
+      "dn_i_local_hz": 12.38,
+      "dn_i_no_hz": 5.31,
+      "burstiness": 0.45,
+      "rebound": 0.1
+    },
+    "sca_normal": {
+      "dn_e_hz": 60.9,
+      "dn_i_local_hz": 8.9,
+      "dn_i_no_hz": 3.81,
+      "burstiness": 0.45,
+      "rebound": 0.1
+    },
+    "sca_low": {
+      "dn_e_hz": 60.9,
+      "dn_i_local_hz": 6.35,
+      "dn_i_no_hz": 3.65,
+      "burstiness": 0.45,
+      "rebound": 0.1
+    },
+    "n_microzones": 3,
+    "dn_e_per_zone": 6,
+    "dn_i_local_per_zone": 3,
+    "dn_i_no_per_zone": 2,
+    "io_proxy_per_zone": 1,
+    "pc_background_per_zone": 2,
+    "tau_dn_e_ms": 42.0,
+    "tau_dn_i_local_ms": 50.0,
+    "tau_dn_i_no_ms": 70.0,
+    "current_to_rate_dn_e": 0.32,
+    "current_to_rate_dn_i_local": 0.24,
+    "current_to_rate_dn_i_no": 0.15,
+    "dn_i_local_to_dn_e_gain": 1.1,
+    "dn_e_to_dn_i_local_gain": 0.06,
+    "dn_e_to_dn_i_no_gain": 0.03,
+    "dn_e_recurrent_gain": 0.015,
+    "local_guardrail_hz": 5.5,
+    "no_guardrail_hz": 2.0,
+    "dn_e_lower_guardrail_hz": 39.0,
+    "max_healthy_cost": 0.35,
+    "max_off_target_score": 0.35,
+    "min_meaningful_dn_e_suppression_hz": 2.0,
+    "pc_direct_tus_gain": 0.0,
+    "distance_length_um": 520.0
+  },
+  "parameter_grid": {
+    "pressure_kpa": [
+      75.0,
+      100.0,
+      125.0,
+      150.0
+    ],
+    "prf_hz": [
+      300.0,
+      700.0,
+      1000.0,
+      1800.0
+    ],
+    "duty_cycle": [
+      0.1,
+      0.3,
+      0.5,
+      0.9
+    ],
+    "duration_ms": [
+      500.0
+    ],
+    "conditions": [
+      "DN_E-only direct",
+      "DN_I_local-only direct",
+      "DN_I_NO-only direct",
+      "DN_E/DN_I mixed",
+      "PC-only comparator",
+      "sham/off-target"
+    ]
+  },
+  "source_branch": "DN29 used only for acoustic dose and source-class response provenance",
+  "claim_boundary": "construction-level spiking microzone evidence; not therapy evidence"
+}

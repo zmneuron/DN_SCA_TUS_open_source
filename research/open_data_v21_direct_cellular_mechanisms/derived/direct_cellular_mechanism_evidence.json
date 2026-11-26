@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "generated_date": "2026-07-31",
+  "status": "open_peripheral_cellular_piezo2_blockade_supports_partial_direct_mechanism_without_dn_data",
+  "evidence_class": "aggregate_source_data_mechanism_blockade_non_dn",
+  "contract": {
+    "schema_version": 1,
+    "contract_id": "non-dn-direct-cellular-ultrasound-mechanism-v1",
+    "frozen_date": "2026-07-31",
+    "status": "frozen_before_source_data_inspection",
+    "scientific_question": "Do legally reusable direct cellular ultrasound datasets support a mechanosensitive fast-excitation route or a biphasic excitation/post-stimulus suppression trend outside DN?",
+    "candidate_primary_mechanisms": [
+      "Piezo2-dependent mechanosensitive excitation",
+      "non-Piezo2 residual mechanosensitive excitation",
+      "network-mediated post-stimulus suppression"
+    ],
+    "primary_endpoints": [
+      "ultrasound response probability or evoked action-potential measure",
+      "wild-type versus Piezo2 perturbation effect difference",
+      "during versus pre and post versus pre firing change when complete time windows are available"
+    ],
+    "required_quality_fields": [
+      "experimental unit identity",
+      "cell or animal identity when available",
+      "ultrasound parameters",
+      "control or sham condition",
+      "mechanism perturbation identity",
+      "raw or source-data provenance",
+      "license",
+      "sha256"
+    ],
+    "decision_rules": {
+      "non_dn_data_may_support_direction_only": true,
+      "aggregate_source_data_may_fit_dn_parameters": false,
+      "piezo2_support_may_replace_dn_trpc6_prior": false,
+      "mechanism_blockade_direction_required_for_mechanism_support": true,
+      "post_stimulus_suppression_must_be_separate_from_during_suppression": true,
+      "direct_dn_optimization_allowed": false,
+      "parameter_retuning_during_analysis": false
+    },
+    "formal_boundary": [
+      "No non-DN cell or peripheral-neuron result counts as direct DN_E, DN_I_local or DN_I_NO evidence.",
+      "No source-data figure table may calibrate an absolute DN conductance or acoustic dose.",
+      "Sensory-pathway and SCA gates remain independent and closed."
+    ]
+  },
+  "source": {
+    "title": "Focused ultrasound excites action potentials in mammalian peripheral neurons in part through the mechanically gated ion channel PIEZO2",
+    "publication_doi": "10.1073/pnas.2115821119",
+    "pmcid": "PMC9173751",
+    "dataset_doi": "10.5281/zenodo.6513059",
+    "experimental_system": "mouse peripheral mechanosensory afferents and nerve trunks",
+    "direct_dn_recording": false,
+    "dn_subtype_identity": false,
+    "source_data_is_aggregate_or_derived": true,
+    "raw_time_domain_spike_traces": false,
+    "animal_level_identity_in_source_tables": false
+  },
+  "download_audit": {
+    "dataset_doi": "10.5281/zenodo.6513059",
+    "concept_doi": "10.5281/zenodo.6513058",
+    "license": "cc-by-4.0",
+    "resource_type": "dataset",
+    "file_count": 12,
+    "files": {
+      "research/open_data_v21_direct_cellular_mechanisms/raw/zenodo_6513059/Figure 5B.xlsx": {
+        "sha256": "5d2ee957ca9c8a16ea43cb6e52491f060a8d200678e423e3cdc5d290bdee2a5d",
+        "md5": "71f83dd8899bfb9565b8ceb53debed28",
+        "size_bytes": 12750
+      },
+      "research/open_data_v21_direct_cellular_mechanisms/raw/zenodo_6513059/Figure S2.xlsx": {
+        "sha256": "4d5322729541221b943488fe01b6218fb0aca811f275378ffe6f00263bf468c4",
+        "md5": "b42c40a43750e8f6f9ea54f3189e788a",
+        "size_bytes": 10174
+      },
+      "research/open_data_v21_direct_cellular_mechanisms/raw/zenodo_6513059/Figure 6F.xlsx": {
+        "sha256": "b2bb4980e06b91ba2b73324107c9e3d0cbe8a901dc3a33eedcdcab27d69a23ea",
+        "md5": "494e701bfc0306bed686a5e93de2a129",
+        "size_bytes": 10010
+      },
+      "research/open_data_v21_direct_cellular_mechanisms/raw/zenodo_6513059/Figure 1I.xlsx": {
+        "sha256": "eb97456560b6ee8d4ad9c10b07d499d09fc630fbd0c8fa2e9789a31903a068e5",
+        "md5": "f26760f97ba12ba81f06b776e1090c52",
+        "size_bytes": 13429
+      },
+      "research/open_data_v21_direct_cellular_mechanisms/raw/zenodo_6513059/Figure 5C.xlsx": {
+        "sha256": "d998503693165f7694c4d0b2bcb30a67c4fcb9fa116b66428fc3aef885df3125",
+        "md5": "6e6561720fe2ad3e03e3fc9d7583df4b",
+        "size_bytes": 9245
+      },
+      "research/open_data_v21_direct_cellular_mechanisms/raw/zenodo_6513059/Figure 6E.xlsx": {
+        "sha256": "eaa9bf3916ae8055ee643080ba1491036b7296611173eb7cad26313ef1614137",
+        "md5": "8b5863304c802fc6a9fb352db6a32fe7",
+        "size_bytes": 10704
+      },
+      "research/open_data_v21_direct_cellular_mechanisms/raw/zenodo_6513059/Figure S1.xlsx": {
+        "sha256": "2a715aaafb1a901911ef6a8eefc22912831890c24f03feb7aeb1bf5114b11d18",
+        "md5": "b1ca18aceef40076b6c863aa61d0b293",
+        "size_bytes": 9447
+      },
+      "research/open_data_v21_direct_cellular_mechanisms/raw/zenodo_6513059/Figure 6H.xlsx": {
+        "sha256": "0e90a401d2c8063d7917f405fa4976d1f43bd400715ec9ad3cbf83f2ea104888",
+        "md5": "7949eb64393634244e7113534efd13a8",
+        "size_bytes": 10192
+      },
+      "research/open_data_v21_direct_cellular_mechanisms/raw/zenodo_6513059/Figure 2H.xlsx": {
+        "sha256": "acaec72448c6a022e52cb1ce674ef8d7b2863c93a89c47028f2748d39833ea5d",
+        "md5": "456c0274323656c55540fab9c3effd67",
+        "size_bytes": 26516
+      },
+      "research/open_data_v21_direct_cellular_mechanisms/raw/zenodo_6513059/Figure 4E.xlsx": {
+        "sha256": "5069b98b5e2ea6a4073f9a3c8bd6fb176669e70dbd7c7f3745f0bb01925d5c3e",
+        "md5": "4912f69e817a44d00155891d30af2c0a",
+        "size_bytes": 9466
+      },
+      "research/open_data_v21_direct_cellular_mechanisms/raw/zenodo_6513059/Figure 6G.xlsx": {
+        "sha256": "3bac5efe50174d47b5c02f0ed3bc6d6ac1811e1300d2deefe31fa543e16853ea",
+        "md5": "00e910e0ffaf3d43e1e3a9970ed1d834",
+        "size_bytes": 10015
+      },
+      "research/open_data_v21_direct_cellular_mechanisms/raw/zenodo_6513059/Figure 6D.xlsx": {
+        "sha256": "0b90d612fd3b5cf1eebe8162de8cb65b3a81144f204596d7b88f24ca110c697d",
+        "md5": "c2b74c1a96f092c4457c681723bc2ae4",
+        "size_bytes": 10222
+      }
+    },
+    "official_md5_manifest_verified": true
+  },
+  "source_analysis": {
+    "threshold_analysis": {
+      "endpoint": "FUS sonication energy threshold per fiber",
+      "control_fiber_count": 88,
+      "piezo2_perturbed_fiber_count": 81,
+      "control_median_nj": 193.46,
+      "piezo2_perturbed_median_nj": 546.01,
+      "median_threshold_ratio_perturbed_over_control": 2.8223405355112168,
+      "bootstrap_95_ci_for_perturbed_median_nj": [
+        364.46,
+        873.58
+      ],
+      "bootstrap_95_ci_for_median_ratio": [
+        1.8078174359941535,
+        4.87170989739341
+      ],
+      "published_e50_control_nj": 158.5,
+      "published_e50_piezo2_perturbed_nj": 447.5,
+      "published_e50_ratio": 2.823343848580442,
+      "fiber_level_not_animal_level": true
+    },
+    "responder_analysis": {
+      "control_responders": 83,
+      "control_nonresponders": 5,
+      "piezo2_perturbed_responders": 67,
+      "piezo2_perturbed_nonresponders": 14,
+      "control_response_fraction": 0.9431818181818182,
+      "piezo2_perturbed_response_fraction": 0.8271604938271605,
+      "response_fraction_difference": -0.11602132435465773,
+      "fisher_exact_p": 0.026369613063803247,
+      "interpretation": "Piezo2 perturbation reduces but does not eliminate FUS-sensitive fibers, supporting partial mechanism dependence rather than a complete mechanism identity."
+    },
+    "latency_analysis": {
+      "paired_fiber_count": 172,
+      "fus_minus_electrical_latency_median_ms": 0.8999999999999999,
+      "fus_minus_electrical_latency_mean_ms": 1.6119121511627907,
+      "bootstrap_95_ci_for_median_ms": [
+        0.75,
+        1.15
+      ],
+      "positive_difference_count": 146,
+      "interpretation": "Millisecond-scale delayed FUS responses are compatible with upstream mechanosensitive-channel recruitment, but latency is not a DN-specific endpoint."
+    },
+    "dose_trend_analysis": {
+      "parameter_set_count": 164,
+      "spearman_rho_energy_probability": 0.812589832926197,
+      "spearman_p": 8.013028206302376e-40,
+      "direction": "positive",
+      "parameter_fit_used": false
+    },
+    "thermal_source_data_audit": {
+      "source_table": "Figure S2.xlsx",
+      "reported_value_unit": "paper-defined temperature change scale",
+      "maximum_source_value": 0.510182,
+      "interpretation": "Retain as the paper's thermal-control source table; do not transfer this value to the DN acoustic safety gate."
+    }
+  },
+  "provenance_audit": {
+    "github_repository": "https://github.com/buh2003/FUSPiezo2",
+    "github_license_declared": false,
+    "github_archive_retained": false,
+    "decision": "Only the Zenodo CC-BY source-data files are retained; the GitHub mirror was not retained because its repository metadata declares no license."
+  },
+  "mechanism_decision": {
+    "piezo2_dependent_peripheral_fus_excitation_supported": true,
+    "piezo2_is_sole_fus_mechanism_supported": false,
+    "piezo2_independent_residual_excitation_supported": true,
+    "fast_excitation_trend_supported": true,
+    "post_stimulus_suppression_identified": false,
+    "direct_dn_fast_excitation_identified": false,
+    "dn_e_dn_i_local_dn_i_no_data_present": false,
+    "auditory_somatosensory_pathway_excluded_for_dn": false,
+    "raw_dn_parameter_fit_allowed": false,
+    "direct_dn_optimization_allowed": false,
+    "state_dependent_tus_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  },
+  "cross_model_concordance": {
+    "normal_v2_fast_excitation_prior_qualitatively_concordant": true,
+    "v17_source_silencing_magnitude_calibration_allowed": false,
+    "piezo2_result_replaces_dn_trpc6_prior": false,
+    "interpretation": "Peripheral Piezo2 data strengthen a generic fast mechanosensitive-excitation competitor, but do not identify the molecular transducer in DN and cannot calibrate the normal V2 DN model."
+  },
+  "required_next_validation": [
+    "Obtain direct DN_E/DN_I_local/DN_I_NO recordings with sham, auditory-matched and somatosensory-matched ultrasound conditions.",
+    "Test DN-relevant mechanosensitive and thermosensitive perturbations without copying peripheral-neuron parameters.",
+    "Record during and post windows separately to distinguish fast excitation from delayed adaptation or suppression."
+  ]
+}

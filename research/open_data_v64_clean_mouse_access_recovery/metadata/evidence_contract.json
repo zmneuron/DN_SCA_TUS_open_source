@@ -1,0 +1,58 @@
+{
+  "contract_version": "v64.2",
+  "status": "frozen_before_access_recovery_and_author_request_audit",
+  "frozen_date": "2026-08-02",
+  "question": "Can the paper-declared public clean-mouse data and code be anonymously retrieved and admitted as animal-level direct-versus-auditory evidence?",
+  "publication": {
+    "doi": "10.1016/j.isci.2023.108372",
+    "pmid": "38047084",
+    "pmcid": "PMC10690554",
+    "title": "Effects of focused ultrasound in a clean mouse model of ultrasonic neuromodulation",
+    "article_license": "CC BY 4.0",
+    "declared_repository": "OSF 4qsed",
+    "lead_contact": "Mikhail G. Shapiro",
+    "lead_contact_email": "mikhail@caltech.edu"
+  },
+  "published_design_features": [
+    "conditionally deafened adult Pou4f3+/DTR x Thy1-GCaMP6s mice",
+    "diphtheria-toxin intervention co-ablates cochlear and utricular hair cells",
+    "normal-hearing and deafened group comparison",
+    "awake wide-field cortical calcium imaging",
+    "auditory, visual, somatosensory and motor cortical ROIs",
+    "sham and multiple pressure conditions",
+    "270 kHz and 916 kHz experiments",
+    "ABR or equivalent hearing validation",
+    "brain-surface temperature measurement",
+    "histology and high-pressure damage assessment"
+  ],
+  "access_decision_rules": {
+    "paper_public_availability_statement_counts_as_downloaded_data": false,
+    "osf_web_application_shell_counts_as_file_access": false,
+    "http_401_403_500_proves_project_deleted": false,
+    "pmc_oa_listing_counts_as_successful_package_download": false,
+    "aggregate_figures_count_as_animal_level_raw_records": false,
+    "deaf_mouse_cortical_result_may_transfer_to_rat_DN": false,
+    "absence_of_direct_cortical_calcium_response_proves_all_direct_ultrasound_mechanisms_absent": false,
+    "cochlear_plus_utricular_ablation_counts_as_pure_auditory_ablation": false,
+    "coablation_separates_auditory_from_vestibular_causal_effects": false
+  },
+  "request_policy": {
+    "automatic_contact_allowed": false,
+    "request_status": "not_sent"
+  },
+  "formal_acceptance_requirements": [
+    "raw and analyzed wide-field imaging traces",
+    "animal_id and trial_id",
+    "hearing/deafening group and DT/saline treatment",
+    "ABR traces and thresholds",
+    "stimulus TTL and complete ultrasound waveform parameters",
+    "per-trial local pressure and transducer geometry",
+    "auditory, visual, somatosensory, motor and focus ROI time courses",
+    "sham and pressure-condition pairing",
+    "temperature traces",
+    "motor observations",
+    "histology and tissue-damage labels",
+    "analysis code and environment",
+    "file-level reusable license and SHA-256"
+  ]
+}

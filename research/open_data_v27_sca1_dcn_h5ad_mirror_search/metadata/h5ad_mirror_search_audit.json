@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "audit_id": "sca1-dcn-h5ad-mirror-search-v1",
+  "audit_date": "2026-07-31",
+  "target": "GSE246183_211027_mouse.h5ad.gz",
+  "official_accession": "GSE246183",
+  "official_file_size": "3.3 GB",
+  "official_sources": [
+    {
+      "source": "NCBI GEO",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE246nnn/GSE246183/suppl/GSE246183_211027_mouse.h5ad.gz",
+      "status": "official_but_impractical_streaming_endpoint",
+      "range_request_verified": false,
+      "full_file_retained": false
+    }
+  ],
+  "author_reproducibility_repository": {
+    "url": "https://github.com/ChrLeeee/SCA1_snRNAseq_CB",
+    "status": "analysis_code_and_notebook_repository_no_h5ad_mirror_found",
+    "mouse_data_file_found": false
+  },
+  "mirror_search": {
+    "figshare_mirror_found": false,
+    "zenodo_mirror_found": false,
+    "cellxgene_mirror_found": false,
+    "author_hosted_subset_found": false,
+    "search_scope": [
+      "official GEO supplementary endpoint",
+      "article-linked author repository",
+      "public web search for accession and h5ad filename"
+    ]
+  },
+  "decision": {
+    "full_expression_matrix_available_for_local_analysis": false,
+    "animal_level_pseudobulk_analysis_allowed": false,
+    "new_disease_parameter_fit_allowed": false,
+    "next_action": "request_author_or_repository_subset_or_download_official_file_with_resumable_range_capable_client"
+  },
+  "formal_boundary": [
+    "No mirror was accepted without provenance and byte-level hash verification.",
+    "The v26 publisher tables remain the only retained disease trend asset and are not unrestricted formal evidence.",
+    "No h5ad access result changes any DN-TUS or SCA efficacy gate."
+  ]
+}

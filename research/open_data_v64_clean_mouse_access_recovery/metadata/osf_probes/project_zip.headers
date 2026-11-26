@@ -1,0 +1,41 @@
+HTTP/1.1 301 Moved Permanently
+Server: nginx
+Date: Sun, 02 Aug 2026 15:06:51 GMT
+Content-Type: text/html
+Content-Length: 162
+Location: https://osf.io/download/4qsed?format=zip
+Strict-Transport-Security: max-age=31536000
+X-Frame-Options: SAMEORIGIN
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=()
+Via: 1.1 google
+Alt-Svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+
+HTTP/1.1 308 Permanent Redirect
+Server: nginx
+Date: Sun, 02 Aug 2026 15:06:51 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 269
+Location: https://osf.io/download/4qsed/?format=zip
+Access-Control-Allow-Origin: https://osf.io
+Access-Control-Allow-Credentials: true
+X-Frame-Options: SAMEORIGIN
+X-Cache-Status: MISS
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Expires: -1
+Pragma: no-cache
+Via: 1.1 google
+Alt-Svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+
+HTTP/1.1 500 Internal Server Error
+Server: nginx
+Date: Sun, 02 Aug 2026 15:06:52 GMT
+Content-Type: application/json
+Content-Length: 246
+X-Frame-Options: SAMEORIGIN
+Access-Control-Allow-Origin: https://osf.io
+Access-Control-Allow-Credentials: true
+Via: 1.1 google
+Alt-Svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+

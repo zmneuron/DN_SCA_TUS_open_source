@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "frozen_date": "2026-07-31",
+  "source_accession": "GSE160471",
+  "source_asset": "GSM4873765_mouse_data.RData",
+  "source_object": "VZ",
+  "analysis_scope": "descriptive_cell_level_identity_audit_only",
+  "statistical_unit": {
+    "available_unit": "FACS_pool",
+    "animals_per_pool": 9,
+    "reported_pool_count": 6,
+    "serialized_library_or_plate_label_count": 24,
+    "serialized_library_or_plate_field": "orig.ident",
+    "FACS_pool_field": "FACS",
+    "animal_level_inference_allowed": false,
+    "cell_level_p_values_allowed": false
+  },
+  "nomenclature_amendment": {
+    "date": "2026-07-31",
+    "reason": "The first audit stopped before marker summaries because the serialized final.clusters2 labels are Inh_1 through Inh_5, whereas the fixed author analysis script contains the publication mapping. The mapping below is taken only from source_cluster and the author script, not from marker-expression results.",
+    "marker_results_inspected_before_amendment": false
+  },
+  "prespecified_labels": {
+    "inh_1": "i1",
+    "gly_0": "i2.1",
+    "gly_1": "i2.2",
+    "gly_2": "i2.3",
+    "gly_3": "i3"
+  },
+  "prespecified_metadata_fields": [
+    "orig.ident",
+    "nCount_RNA",
+    "nFeature_RNA",
+    "FACS",
+    "DCN",
+    "final.clusters",
+    "final.clusters2"
+  ],
+  "prespecified_genes": {
+    "inhibitory_identity": [
+      "Gad1",
+      "Gad2",
+      "Slc32a1"
+    ],
+    "glycinergic_identity": [
+      "Slc6a5"
+    ],
+    "excitatory_exclusion": [
+      "Slc17a6"
+    ],
+    "pan_neuronal_qa": [
+      "Snap25",
+      "Rbfox3",
+      "Syt1"
+    ]
+  },
+  "prespecified_outputs": [
+    "cell_metadata_with_prespecified_marker_counts_and_normalized_expression",
+    "cell_type_counts",
+    "FACS_pool_counts_by_cell_type",
+    "library_or_plate_counts_by_cell_type",
+    "nucleus_counts_by_cell_type",
+    "marker_detection_fraction_by_cell_type",
+    "marker_mean_normalized_expression_by_cell_type"
+  ],
+  "prespecified_checks": [
+    "The VZ object contains exactly the five author source clusters inh_1, gly_0, gly_1, gly_2 and gly_3.",
+    "Every author label is represented in Med, Int and Lat metadata.",
+    "Inh1 has lower Slc6a5 detection than Inh2.1 and Inh3, matching the article-level direction.",
+    "No projection identity is inferred from transcript expression or cluster label.",
+    "No DN_I_local mapping is inferred by collapsing Inh2.1, Inh2.2, Inh2.3 or Inh3."
+  ],
+  "forbidden_analyses": [
+    "post_hoc_marker_selection",
+    "cell_as_animal_pseudoreplication",
+    "conductance_or_firing_parameter_fitting",
+    "ultrasound_response_parameter_fitting",
+    "projection_identity_claim_without_tracing",
+    "DN_I_local_unique_identity_claim",
+    "disease_state_inference"
+  ]
+}

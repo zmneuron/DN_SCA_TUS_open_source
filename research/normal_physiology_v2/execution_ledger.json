@@ -1,0 +1,758 @@
+{
+  "synapses/purkinje_to_dn_excitatory_glutamatergic/single": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "purkinje_to_dn_excitatory_glutamatergic",
+      "pattern": "single",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/purkinje_to_dn_excitatory_glutamatergic/single/response.json",
+    "raw_sha256": "45feade8796d9ca91ff671084b16058a9320a7f97c8e0be92c2dfc9d764da97d",
+    "elapsed_seconds": 0.9231620299397036
+  },
+  "synapses/purkinje_to_dn_excitatory_glutamatergic/paired_50ms": {
+    "status": "adopted_pilot",
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/pilots/conditioned_kernel/response.json",
+    "raw_sha256": "a2e1ba51bd95d5d9dfae601d5ec240674721f472bb83ea613f3f9ae35f7cda39",
+    "elapsed_seconds": null
+  },
+  "synapses/purkinje_to_dn_excitatory_glutamatergic/train_recovery": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "purkinje_to_dn_excitatory_glutamatergic",
+      "pattern": "train_recovery",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/purkinje_to_dn_excitatory_glutamatergic/train_recovery/response.json",
+    "raw_sha256": "59b50a8e01e05d8c97b10e22d8209b980fd3de81c916aeacdc5b4df6ca6af0ae",
+    "elapsed_seconds": 0.3007829199777916
+  },
+  "synapses/purkinje_to_dn_inhibitory_nucleo_olivary/single": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "purkinje_to_dn_inhibitory_nucleo_olivary",
+      "pattern": "single",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/purkinje_to_dn_inhibitory_nucleo_olivary/single/response.json",
+    "raw_sha256": "c74774e51a1cc3767d0d1fb6bc7590b95e914f4cbf56923b439a0008cb1ad042",
+    "elapsed_seconds": 0.2197112700669095
+  },
+  "synapses/purkinje_to_dn_inhibitory_nucleo_olivary/paired_50ms": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "purkinje_to_dn_inhibitory_nucleo_olivary",
+      "pattern": "paired_50ms",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/purkinje_to_dn_inhibitory_nucleo_olivary/paired_50ms/response.json",
+    "raw_sha256": "c70cc03a44d04def1c6ca1e542ed6eadb96cac601aa415ee7e1a452e63c1f9c5",
+    "elapsed_seconds": 0.22069048997946084
+  },
+  "synapses/purkinje_to_dn_inhibitory_nucleo_olivary/train_recovery": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "purkinje_to_dn_inhibitory_nucleo_olivary",
+      "pattern": "train_recovery",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/purkinje_to_dn_inhibitory_nucleo_olivary/train_recovery/response.json",
+    "raw_sha256": "8f235d0cf9d98472da948cd1203f0a729baa70c3bfe0d22b369a4a32f1d3d197",
+    "elapsed_seconds": 0.2979620100231841
+  },
+  "synapses/purkinje_to_dn_inhibitory_local/single": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "purkinje_to_dn_inhibitory_local",
+      "pattern": "single",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/purkinje_to_dn_inhibitory_local/single/response.json",
+    "raw_sha256": "1fe407b33027847be962b8b9efebc38c464e180ce2583b295d6bcf4898a459bb",
+    "elapsed_seconds": 0.2501353700645268
+  },
+  "synapses/purkinje_to_dn_inhibitory_local/paired_50ms": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "purkinje_to_dn_inhibitory_local",
+      "pattern": "paired_50ms",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/purkinje_to_dn_inhibitory_local/paired_50ms/response.json",
+    "raw_sha256": "68a3f9abe5390ca72ecb1bfbd0291fafa17a71baf221c0a45d9af62aa236db61",
+    "elapsed_seconds": 0.23111958999652416
+  },
+  "synapses/purkinje_to_dn_inhibitory_local/train_recovery": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "purkinje_to_dn_inhibitory_local",
+      "pattern": "train_recovery",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/purkinje_to_dn_inhibitory_local/train_recovery/response.json",
+    "raw_sha256": "1d4db08f7c501feb69a078889fb0e2c4f49917aa0944efeae37073f0662310a8",
+    "elapsed_seconds": 0.3135767300846055
+  },
+  "synapses/mossy_fibers_to_dn_excitatory_glutamatergic/single": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "mossy_fibers_to_dn_excitatory_glutamatergic",
+      "pattern": "single",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/mossy_fibers_to_dn_excitatory_glutamatergic/single/response.json",
+    "raw_sha256": "a9688352571a6964736c3fd19c36d8fc3aac7a89aa66dfa04c0bd9fbbfaeae0d",
+    "elapsed_seconds": 0.3585038899909705
+  },
+  "synapses/mossy_fibers_to_dn_excitatory_glutamatergic/paired_50ms": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "mossy_fibers_to_dn_excitatory_glutamatergic",
+      "pattern": "paired_50ms",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/mossy_fibers_to_dn_excitatory_glutamatergic/paired_50ms/response.json",
+    "raw_sha256": "28fce973e82a074425e781f3000d4839c1bbfc17058b885a9f7d938e66c82846",
+    "elapsed_seconds": 0.37974130001384765
+  },
+  "synapses/mossy_fibers_to_dn_excitatory_glutamatergic/train_recovery": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "mossy_fibers_to_dn_excitatory_glutamatergic",
+      "pattern": "train_recovery",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/mossy_fibers_to_dn_excitatory_glutamatergic/train_recovery/response.json",
+    "raw_sha256": "700a06b8549616f9279a27f7c2ba6dcb821e4d2b551fe7caa6d059d5fc1e48b4",
+    "elapsed_seconds": 0.441633109934628
+  },
+  "synapses/mossy_fibers_to_dn_excitatory_glutamatergic_slow/single": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "mossy_fibers_to_dn_excitatory_glutamatergic_slow",
+      "pattern": "single",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/mossy_fibers_to_dn_excitatory_glutamatergic_slow/single/response.json",
+    "raw_sha256": "29c26a335754c751dbd07c05359d6eeee9fe2e79b46b08c0a5fbf3883bc1f5b2",
+    "elapsed_seconds": 0.3812337099807337
+  },
+  "synapses/mossy_fibers_to_dn_excitatory_glutamatergic_slow/paired_50ms": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "mossy_fibers_to_dn_excitatory_glutamatergic_slow",
+      "pattern": "paired_50ms",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/mossy_fibers_to_dn_excitatory_glutamatergic_slow/paired_50ms/response.json",
+    "raw_sha256": "696ab08fe15a73c6be518bc4c76e011a7cd72620f7e8bc347df6b595e0c6e228",
+    "elapsed_seconds": 0.3802988800453022
+  },
+  "synapses/mossy_fibers_to_dn_excitatory_glutamatergic_slow/train_recovery": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "mossy_fibers_to_dn_excitatory_glutamatergic_slow",
+      "pattern": "train_recovery",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/mossy_fibers_to_dn_excitatory_glutamatergic_slow/train_recovery/response.json",
+    "raw_sha256": "cd1fe3106f33b564360444063a940cf811d3bc3e60ad23b160d03623acc22cc3",
+    "elapsed_seconds": 0.4874443400185555
+  },
+  "synapses/mossy_fibers_to_dn_inhibitory_nucleo_olivary/single": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "mossy_fibers_to_dn_inhibitory_nucleo_olivary",
+      "pattern": "single",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/mossy_fibers_to_dn_inhibitory_nucleo_olivary/single/response.json",
+    "raw_sha256": "c0b57983f3d635edb1afccb73542a093e0c784274d3eb1bc6432e744b646750f",
+    "elapsed_seconds": 0.38052270002663136
+  },
+  "synapses/mossy_fibers_to_dn_inhibitory_nucleo_olivary/paired_50ms": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "mossy_fibers_to_dn_inhibitory_nucleo_olivary",
+      "pattern": "paired_50ms",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/mossy_fibers_to_dn_inhibitory_nucleo_olivary/paired_50ms/response.json",
+    "raw_sha256": "9a5ff408d32323a8c5d5cf1f06c50cb185feb6f25763c4b221e7b8939fa693e2",
+    "elapsed_seconds": 0.38187031995039433
+  },
+  "synapses/mossy_fibers_to_dn_inhibitory_nucleo_olivary/train_recovery": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "mossy_fibers_to_dn_inhibitory_nucleo_olivary",
+      "pattern": "train_recovery",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/mossy_fibers_to_dn_inhibitory_nucleo_olivary/train_recovery/response.json",
+    "raw_sha256": "19030e90ef45e14d308a0525c2ce12afaa07d3515193688b85f052a005dda6a7",
+    "elapsed_seconds": 0.46697756997309625
+  },
+  "synapses/mossy_fibers_to_dn_inhibitory_local/single": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "mossy_fibers_to_dn_inhibitory_local",
+      "pattern": "single",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/mossy_fibers_to_dn_inhibitory_local/single/response.json",
+    "raw_sha256": "a246ade414d065125f5910899f341a23edbf3fba818ecb970cde0ee40bf756d2",
+    "elapsed_seconds": 0.405429880018346
+  },
+  "synapses/mossy_fibers_to_dn_inhibitory_local/paired_50ms": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "mossy_fibers_to_dn_inhibitory_local",
+      "pattern": "paired_50ms",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/mossy_fibers_to_dn_inhibitory_local/paired_50ms/response.json",
+    "raw_sha256": "a0a997a836efb7e02efd9aaf91e62498df8723c8a7c05f2e3b62648eac9937b5",
+    "elapsed_seconds": 0.38872744992841035
+  },
+  "synapses/mossy_fibers_to_dn_inhibitory_local/train_recovery": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "mossy_fibers_to_dn_inhibitory_local",
+      "pattern": "train_recovery",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/mossy_fibers_to_dn_inhibitory_local/train_recovery/response.json",
+    "raw_sha256": "9672f35ab480c68d38c359d5aceff23868f67608cd2315abdd98bcc578650e23",
+    "elapsed_seconds": 0.4810284699779004
+  },
+  "synapses/dn_inhibitory_local_to_excitatory/single": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "dn_inhibitory_local_to_excitatory",
+      "pattern": "single",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/dn_inhibitory_local_to_excitatory/single/response.json",
+    "raw_sha256": "7119d81bf9cfb15f6f5c393ebf0d098a3b4e5511dec462cfb122609ecc27c744",
+    "elapsed_seconds": 0.2220112499780953
+  },
+  "synapses/dn_inhibitory_local_to_excitatory/paired_50ms": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "dn_inhibitory_local_to_excitatory",
+      "pattern": "paired_50ms",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/dn_inhibitory_local_to_excitatory/paired_50ms/response.json",
+    "raw_sha256": "6e4d38be0be96e087ddfd76d4df7711cb8c6adb62af3eab84720a3d165f7e374",
+    "elapsed_seconds": 0.24167085997760296
+  },
+  "synapses/dn_inhibitory_local_to_excitatory/train_recovery": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "dn_inhibitory_local_to_excitatory",
+      "pattern": "train_recovery",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/dn_inhibitory_local_to_excitatory/train_recovery/response.json",
+    "raw_sha256": "e108a0e5209302e052757a8094f71fed0dc61f68efdeb4da1b453a801e663961",
+    "elapsed_seconds": 0.2879664700012654
+  },
+  "synapses/dn_inhibitory_local_to_local/single": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "dn_inhibitory_local_to_local",
+      "pattern": "single",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/dn_inhibitory_local_to_local/single/response.json",
+    "raw_sha256": "ff4cf569100415d2ad0f30970d893e30932066b98e31993ebe1dcf2f6916531a",
+    "elapsed_seconds": 0.22587186004966497
+  },
+  "synapses/dn_inhibitory_local_to_local/paired_50ms": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "dn_inhibitory_local_to_local",
+      "pattern": "paired_50ms",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/dn_inhibitory_local_to_local/paired_50ms/response.json",
+    "raw_sha256": "c6e194571223f877e4586f7ab3ad4b8faa0f37048d099ba57e1819c189ce40b0",
+    "elapsed_seconds": 0.2283187999855727
+  },
+  "synapses/dn_inhibitory_local_to_local/train_recovery": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "dn_inhibitory_local_to_local",
+      "pattern": "train_recovery",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/dn_inhibitory_local_to_local/train_recovery/response.json",
+    "raw_sha256": "6dda486db7ea686d717fbf5ab957d31e93f0ea25135cded020eeceab0ab30490",
+    "elapsed_seconds": 0.3133567899931222
+  },
+  "synapses/dn_inhibitory_local_to_nucleo_olivary/single": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "dn_inhibitory_local_to_nucleo_olivary",
+      "pattern": "single",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/dn_inhibitory_local_to_nucleo_olivary/single/response.json",
+    "raw_sha256": "baadf7f0fb08164635a7dc78d21a062a6795784addd85cf8138c90e1ba0948fd",
+    "elapsed_seconds": 0.21904721995815635
+  },
+  "synapses/dn_inhibitory_local_to_nucleo_olivary/paired_50ms": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "dn_inhibitory_local_to_nucleo_olivary",
+      "pattern": "paired_50ms",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/dn_inhibitory_local_to_nucleo_olivary/paired_50ms/response.json",
+    "raw_sha256": "f067f7626b546420e06433c945d7302657cb882e40528dcfc3906dedebab4aa0",
+    "elapsed_seconds": 0.22071698994841427
+  },
+  "synapses/dn_inhibitory_local_to_nucleo_olivary/train_recovery": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "dn_inhibitory_local_to_nucleo_olivary",
+      "pattern": "train_recovery",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/dn_inhibitory_local_to_nucleo_olivary/train_recovery/response.json",
+    "raw_sha256": "f30c6e16e7158a4289627b279b2f475194850206ce599fe78a668154ea098393",
+    "elapsed_seconds": 0.2862741498975083
+  },
+  "synapses/dn_inhibitory_nucleo_olivary_to_io/single": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "dn_inhibitory_nucleo_olivary_to_io",
+      "pattern": "single",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/dn_inhibitory_nucleo_olivary_to_io/single/response.json",
+    "raw_sha256": "4902dff30d753ffb66d80cb5b6ec083beb800fad0934cf521e76320c43554f89",
+    "elapsed_seconds": 0.2608234399231151
+  },
+  "synapses/dn_inhibitory_nucleo_olivary_to_io/paired_50ms": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "dn_inhibitory_nucleo_olivary_to_io",
+      "pattern": "paired_50ms",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/dn_inhibitory_nucleo_olivary_to_io/paired_50ms/response.json",
+    "raw_sha256": "1de37d20021777f5587a324226d0084e5b9039ed3dca15bc444518046a2fc982",
+    "elapsed_seconds": 0.24462138989474624
+  },
+  "synapses/dn_inhibitory_nucleo_olivary_to_io/train_recovery": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "dn_inhibitory_nucleo_olivary_to_io",
+      "pattern": "train_recovery",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/dn_inhibitory_nucleo_olivary_to_io/train_recovery/response.json",
+    "raw_sha256": "6a588db336976522f806dce9a17097975f3c9d81bd01be38d8c3ab72781a2163",
+    "elapsed_seconds": 0.3216399400262162
+  },
+  "synapses/purkinje_to_dn_excitatory_glutamatergic/startup_single": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "purkinje_to_dn_excitatory_glutamatergic",
+      "pattern": "startup_single",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/purkinje_to_dn_excitatory_glutamatergic/startup_single/response.json",
+    "raw_sha256": "6adcf6e89eccba1a6c15fd49453e67420d1a4c78ea08d4a74abdb080f7bd9003",
+    "elapsed_seconds": 0.1829750599572435
+  },
+  "synapses/mossy_fibers_to_dn_excitatory_glutamatergic/startup_single": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "mossy_fibers_to_dn_excitatory_glutamatergic",
+      "pattern": "startup_single",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/mossy_fibers_to_dn_excitatory_glutamatergic/startup_single/response.json",
+    "raw_sha256": "752f7c99f180f36c6a455a6d1f56b23ac58e93d1e47b7368d52e234481db0588",
+    "elapsed_seconds": 0.1967705300776288
+  },
+  "synapses/mossy_fibers_to_dn_excitatory_glutamatergic_slow/startup_single": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "mossy_fibers_to_dn_excitatory_glutamatergic_slow",
+      "pattern": "startup_single",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/mossy_fibers_to_dn_excitatory_glutamatergic_slow/startup_single/response.json",
+    "raw_sha256": "29155d2aaa57583cbb108ecce46d83acc0c825096224cae670296679bc99d5f0",
+    "elapsed_seconds": 0.19996704999357462
+  },
+  "timing/26101101/mf0/no_pause_off0": {
+    "status": "completed",
+    "kwargs": {
+      "seed": 26101101,
+      "condition": "no_pause",
+      "connection_off": false,
+      "common_mf": false
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/timing/26101101/mf0/no_pause_off0/response.json",
+    "raw_sha256": "f51871fb95cad89beffb65a5ebaa0cff52c55f47f3e8a3d3b9af1a8dcbfcbcb6",
+    "elapsed_seconds": 0.4738903500838205
+  },
+  "timing/26101101/mf0/shared_pause_off0": {
+    "status": "adopted_pilot",
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/pilots/paired_pc/response.json",
+    "raw_sha256": "6f9570d3a527f476c86fb33d04e0da78c10cc22e46bc1b895f11153536037062",
+    "elapsed_seconds": null
+  },
+  "timing/26101101/mf0/time_shuffled_off0": {
+    "status": "completed",
+    "kwargs": {
+      "seed": 26101101,
+      "condition": "time_shuffled",
+      "connection_off": false,
+      "common_mf": false
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/timing/26101101/mf0/time_shuffled_off0/response.json",
+    "raw_sha256": "9e6fcba4a245a54628f3abb5cee9bfd724c4b514f5c1f4d72a49f682ab49606d",
+    "elapsed_seconds": 0.4943542300025001
+  },
+  "timing/26101101/mf0/shared_pause_off1": {
+    "status": "completed",
+    "kwargs": {
+      "seed": 26101101,
+      "condition": "shared_pause",
+      "connection_off": true,
+      "common_mf": false
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/timing/26101101/mf0/shared_pause_off1/response.json",
+    "raw_sha256": "1da2475df21aa86c69410544573795520d2ed1b582ad1934e698de98461c7888",
+    "elapsed_seconds": 0.44670785998459905
+  },
+  "timing/26101101/mf1/no_pause_off0": {
+    "status": "completed",
+    "kwargs": {
+      "seed": 26101101,
+      "condition": "no_pause",
+      "connection_off": false,
+      "common_mf": true
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/timing/26101101/mf1/no_pause_off0/response.json",
+    "raw_sha256": "c74bb99a307357dc006bfdab1d0b5c91014325419b1d9e36d5bd0a40e7f5d91c",
+    "elapsed_seconds": 0.499217199976556
+  },
+  "timing/26101101/mf1/shared_pause_off0": {
+    "status": "completed",
+    "kwargs": {
+      "seed": 26101101,
+      "condition": "shared_pause",
+      "connection_off": false,
+      "common_mf": true
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/timing/26101101/mf1/shared_pause_off0/response.json",
+    "raw_sha256": "099575fbb551cd38dd80b690ccb3e7b54c788177ea9ab5a462f10efed598f66f",
+    "elapsed_seconds": 0.53492649004329
+  },
+  "timing/26101101/mf1/time_shuffled_off0": {
+    "status": "completed",
+    "kwargs": {
+      "seed": 26101101,
+      "condition": "time_shuffled",
+      "connection_off": false,
+      "common_mf": true
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/timing/26101101/mf1/time_shuffled_off0/response.json",
+    "raw_sha256": "fbfb039480e907094443536ee47829558cc3428c7ce299d7c1abd112e55cd63d",
+    "elapsed_seconds": 0.517547549912706
+  },
+  "timing/26101101/mf1/shared_pause_off1": {
+    "status": "completed",
+    "kwargs": {
+      "seed": 26101101,
+      "condition": "shared_pause",
+      "connection_off": true,
+      "common_mf": true
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/timing/26101101/mf1/shared_pause_off1/response.json",
+    "raw_sha256": "505fcfbf48cab21d3e6221e9c80feadd9eea51297c7195f4a73ffd40a319ba44",
+    "elapsed_seconds": 0.4875537399202585
+  },
+  "timing/26101102/mf0/no_pause_off0": {
+    "status": "completed",
+    "kwargs": {
+      "seed": 26101102,
+      "condition": "no_pause",
+      "connection_off": false,
+      "common_mf": false
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/timing/26101102/mf0/no_pause_off0/response.json",
+    "raw_sha256": "8b5298611f192b4f0d98468407dd775d3cd4ae408217cb17f1850af522674ba0",
+    "elapsed_seconds": 0.47474661003798246
+  },
+  "timing/26101102/mf0/shared_pause_off0": {
+    "status": "completed",
+    "kwargs": {
+      "seed": 26101102,
+      "condition": "shared_pause",
+      "connection_off": false,
+      "common_mf": false
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/timing/26101102/mf0/shared_pause_off0/response.json",
+    "raw_sha256": "b24d98a3acb3c61bbcc37ee8b63febf62e62dc55ef143363983a734cbb583327",
+    "elapsed_seconds": 0.48650379991158843
+  },
+  "timing/26101102/mf0/time_shuffled_off0": {
+    "status": "completed",
+    "kwargs": {
+      "seed": 26101102,
+      "condition": "time_shuffled",
+      "connection_off": false,
+      "common_mf": false
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/timing/26101102/mf0/time_shuffled_off0/response.json",
+    "raw_sha256": "bbddfa03b4ca7078c22e7dc4a9af31b0b4dd381b998a6e0c475e30812f608ac2",
+    "elapsed_seconds": 0.4940227100159973
+  },
+  "timing/26101102/mf0/shared_pause_off1": {
+    "status": "completed",
+    "kwargs": {
+      "seed": 26101102,
+      "condition": "shared_pause",
+      "connection_off": true,
+      "common_mf": false
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/timing/26101102/mf0/shared_pause_off1/response.json",
+    "raw_sha256": "950f5decdaa85c0334176cfb56d2a83136127d2f500257246c4afb66dd87b907",
+    "elapsed_seconds": 0.44722059997729957
+  },
+  "timing/26101102/mf1/no_pause_off0": {
+    "status": "completed",
+    "kwargs": {
+      "seed": 26101102,
+      "condition": "no_pause",
+      "connection_off": false,
+      "common_mf": true
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/timing/26101102/mf1/no_pause_off0/response.json",
+    "raw_sha256": "b1cc698127874050aba288dd00c67cbf4fbba96acc46e92f74296200633a6273",
+    "elapsed_seconds": 0.5001839899923652
+  },
+  "timing/26101102/mf1/shared_pause_off0": {
+    "status": "completed",
+    "kwargs": {
+      "seed": 26101102,
+      "condition": "shared_pause",
+      "connection_off": false,
+      "common_mf": true
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/timing/26101102/mf1/shared_pause_off0/response.json",
+    "raw_sha256": "e5e394fb4f3bb40b8fff727bc7fc6bb0f80ca82fa131b90019f2b2c8de6f9a2c",
+    "elapsed_seconds": 0.5396895699668676
+  },
+  "timing/26101102/mf1/time_shuffled_off0": {
+    "status": "completed",
+    "kwargs": {
+      "seed": 26101102,
+      "condition": "time_shuffled",
+      "connection_off": false,
+      "common_mf": true
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/timing/26101102/mf1/time_shuffled_off0/response.json",
+    "raw_sha256": "59170b3c749fd6d1142d8a853c07293e20e775509940c06bcbfb3bd28ed206fd",
+    "elapsed_seconds": 0.5162864599842578
+  },
+  "timing/26101102/mf1/shared_pause_off1": {
+    "status": "completed",
+    "kwargs": {
+      "seed": 26101102,
+      "condition": "shared_pause",
+      "connection_off": true,
+      "common_mf": true
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/timing/26101102/mf1/shared_pause_off1/response.json",
+    "raw_sha256": "eac19419dbfb7970d52c89c23949eaefe149d2985b2df2b0914e703441e88604",
+    "elapsed_seconds": 0.48543477000202984
+  },
+  "timing/26101103/mf0/no_pause_off0": {
+    "status": "completed",
+    "kwargs": {
+      "seed": 26101103,
+      "condition": "no_pause",
+      "connection_off": false,
+      "common_mf": false
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/timing/26101103/mf0/no_pause_off0/response.json",
+    "raw_sha256": "abf1e7c9a491755513587bed5918efba1082ada9ed0b917717aea216d6c7a9cf",
+    "elapsed_seconds": 0.47061318007763475
+  },
+  "timing/26101103/mf0/shared_pause_off0": {
+    "status": "completed",
+    "kwargs": {
+      "seed": 26101103,
+      "condition": "shared_pause",
+      "connection_off": false,
+      "common_mf": false
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/timing/26101103/mf0/shared_pause_off0/response.json",
+    "raw_sha256": "2c73edb9d62fec1714a85b5a1909b9880da857ee98f6d22d710dfc40bc04f8ac",
+    "elapsed_seconds": 0.48523297999054193
+  },
+  "timing/26101103/mf0/time_shuffled_off0": {
+    "status": "completed",
+    "kwargs": {
+      "seed": 26101103,
+      "condition": "time_shuffled",
+      "connection_off": false,
+      "common_mf": false
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/timing/26101103/mf0/time_shuffled_off0/response.json",
+    "raw_sha256": "baee40efecfdaf9d66bd41e6cfa2d46c568604db4036f95e3e500b4c15aec7cf",
+    "elapsed_seconds": 0.5053880200721323
+  },
+  "timing/26101103/mf0/shared_pause_off1": {
+    "status": "completed",
+    "kwargs": {
+      "seed": 26101103,
+      "condition": "shared_pause",
+      "connection_off": true,
+      "common_mf": false
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/timing/26101103/mf0/shared_pause_off1/response.json",
+    "raw_sha256": "d2f2c27bf08d1b10e1b300723c4afdde453bfcb1183298bea46080817a211a7b",
+    "elapsed_seconds": 0.44639912992715836
+  },
+  "timing/26101103/mf1/no_pause_off0": {
+    "status": "completed",
+    "kwargs": {
+      "seed": 26101103,
+      "condition": "no_pause",
+      "connection_off": false,
+      "common_mf": true
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/timing/26101103/mf1/no_pause_off0/response.json",
+    "raw_sha256": "ef6d3dda49576154b85089023aba29cf1f5415c1fe4df05137504c4bcc3cde43",
+    "elapsed_seconds": 0.5013790500815958
+  },
+  "timing/26101103/mf1/shared_pause_off0": {
+    "status": "completed",
+    "kwargs": {
+      "seed": 26101103,
+      "condition": "shared_pause",
+      "connection_off": false,
+      "common_mf": true
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/timing/26101103/mf1/shared_pause_off0/response.json",
+    "raw_sha256": "296986a7f3e45108fec1da58952e54e27222232cb1ac4f47c9e743bb01ef350b",
+    "elapsed_seconds": 0.5297005800530314
+  },
+  "timing/26101103/mf1/time_shuffled_off0": {
+    "status": "completed",
+    "kwargs": {
+      "seed": 26101103,
+      "condition": "time_shuffled",
+      "connection_off": false,
+      "common_mf": true
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/timing/26101103/mf1/time_shuffled_off0/response.json",
+    "raw_sha256": "1a5ab33e1facd1aa7071eb0c6b7878f362d5f0a1e54c7fdd06cce6f34ee98e74",
+    "elapsed_seconds": 0.5222597100073472
+  },
+  "timing/26101103/mf1/shared_pause_off1": {
+    "status": "completed",
+    "kwargs": {
+      "seed": 26101103,
+      "condition": "shared_pause",
+      "connection_off": true,
+      "common_mf": true
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/timing/26101103/mf1/shared_pause_off1/response.json",
+    "raw_sha256": "f4dfa50111c255eea2f38349f931b796483a59544d7a389a321b3e68a54ab870",
+    "elapsed_seconds": 0.4893203100655228
+  },
+  "numerical/purkinje_to_dn_excitatory_glutamatergic/single_dt005": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "purkinje_to_dn_excitatory_glutamatergic",
+      "pattern": "single",
+      "dt_ms": 0.05,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/numerical/purkinje_to_dn_excitatory_glutamatergic/single_dt005/response.json",
+    "raw_sha256": "9f85915cc75b056c7f1c1f94c545ea313ff18d33b46f94911b029552d4dceec9",
+    "elapsed_seconds": 0.25306213996373117
+  },
+  "numerical/purkinje_to_dn_inhibitory_nucleo_olivary/single_dt005": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "purkinje_to_dn_inhibitory_nucleo_olivary",
+      "pattern": "single",
+      "dt_ms": 0.05,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/numerical/purkinje_to_dn_inhibitory_nucleo_olivary/single_dt005/response.json",
+    "raw_sha256": "d06be0f762d1d403a69b848a51bff331fe0987be76b0314f0f9642c2dbc9c611",
+    "elapsed_seconds": 0.2630617299582809
+  },
+  "numerical/purkinje_to_dn_inhibitory_local/single_dt005": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "purkinje_to_dn_inhibitory_local",
+      "pattern": "single",
+      "dt_ms": 0.05,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/numerical/purkinje_to_dn_inhibitory_local/single_dt005/response.json",
+    "raw_sha256": "a795a4f944885187affb6cd534dd85909f3670fadd29aab693b5818d9fe8183d",
+    "elapsed_seconds": 0.2982762500178069
+  },
+  "numerical/mossy_fibers_to_dn_excitatory_glutamatergic_slow/single_dt005": {
+    "status": "completed",
+    "kwargs": {
+      "connection_name": "mossy_fibers_to_dn_excitatory_glutamatergic_slow",
+      "pattern": "single",
+      "dt_ms": 0.05,
+      "seed": 26101101
+    },
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/numerical/mossy_fibers_to_dn_excitatory_glutamatergic_slow/single_dt005/response.json",
+    "raw_sha256": "ee6ddfed923673166ddb5b85d071e59bc6a18c53421effb64e9faa22219ba265",
+    "elapsed_seconds": 0.535055150045082
+  }
+}

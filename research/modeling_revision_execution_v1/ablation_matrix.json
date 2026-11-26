@@ -1,0 +1,44 @@
+{
+  "evidence_type": "passed_regression_case_index_with_native_current_checks",
+  "tests": [
+    "tests.unit.test_modeling_revision::test_biphasic_ablation_after_final_composition[fast_mechano_excitation_off-g_fast_ns]",
+    "tests.unit.test_modeling_revision::test_biphasic_ablation_after_final_composition[potassium_ahp_off-g_k_us_ns]",
+    "tests.unit.test_modeling_revision::test_total_route_flags_override_combined_mode[flags0]",
+    "tests.unit.test_modeling_revision::test_total_route_flags_override_combined_mode[flags1]",
+    "tests.unit.test_modeling_revision::test_total_route_flags_override_combined_mode[flags2]",
+    "tests.unit.test_modeling_revision::test_local_response_flag_and_unknown_flag",
+    "tests.unit.test_dn_tus_mechanistic_runtime::test_sensory_only_disables_all_direct_conductances",
+    "tests.unit.test_dn_tus_mechanistic_runtime::test_v3_direct_plus_sensory_keeps_direct_and_all_routes",
+    "tests.unit.test_dn_tus_mechanistic_runtime::test_active_mechanism_ablation_zeros_declared_channel[ablation_fast_off.json-g_fast_ns]",
+    "tests.unit.test_dn_tus_mechanistic_runtime::test_active_mechanism_ablation_zeros_declared_channel[ablation_tonic_gaba_off.json-g_gaba_tonic_ns]",
+    "tests.unit.test_dn_tus_mechanistic_runtime::test_active_mechanism_ablation_zeros_declared_channel[ablation_potassium_ahp_off.json-g_k_us_ns]",
+    "tests.unit.test_legacy_mechanistic_tus_runtime::test_sensory_only_routes_poisson_source_to_mossy_fibers",
+    "tests.unit.test_dn_tus_mechanistic_stimulation::test_explicit_sensory_modes[sensory_only-False-True]"
+  ],
+  "native_cell_checks": {
+    "dn_excitatory_glutamatergic": {
+      "fast_baseline_nonzero": true,
+      "fast_ablation_current_zero": true,
+      "potassium_current_observed": true,
+      "asset_reversal_readback_minus90": true,
+      "all_off_same_vm_and_spikes_as_sham": true
+    },
+    "dn_inhibitory_local": {
+      "fast_baseline_nonzero": true,
+      "fast_ablation_current_zero": true,
+      "potassium_current_observed": true,
+      "asset_reversal_readback_minus90": true,
+      "all_off_same_vm_and_spikes_as_sham": true
+    },
+    "dn_inhibitory_nucleo_olivary": {
+      "fast_baseline_nonzero": true,
+      "fast_ablation_current_zero": true,
+      "potassium_current_observed": true,
+      "asset_reversal_readback_minus90": true,
+      "all_off_same_vm_and_spikes_as_sham": true
+    }
+  },
+  "native_raw_report": "nest_integration.json",
+  "semantics": "Fast effector blockade preserves upstream phenomenological AHP state; total direct blockade stops its input.",
+  "boundary": "No claim that every combination has been simulated in the full network."
+}

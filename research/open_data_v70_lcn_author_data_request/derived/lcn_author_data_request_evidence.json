@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "evidence_id": "open_data_v70_lcn_author_data_request",
+  "status": "joint_lcn_mep_eeg_request_package_ready_but_not_sent_and_no_raw_data_received",
+  "publications": [
+    {
+      "doi": "10.1177/1545968318790022",
+      "pmid": "30157709",
+      "year": 2018,
+      "requested_primary_records": [
+        "bilateral forelimb raw EMG/MEP",
+        "stimulus TTL",
+        "hydrophone field scan"
+      ]
+    },
+    {
+      "doi": "10.1109/TNSRE.2020.3002207",
+      "pmid": "32746292",
+      "year": 2020,
+      "requested_primary_records": [
+        "epidural raw EEG",
+        "pdBSI inputs",
+        "delta-power inputs",
+        "stimulus TTL",
+        "hydrophone field scan"
+      ]
+    }
+  ],
+  "contact_audit": {
+    "name": "Hyungmin Kim",
+    "email": "hk@kist.re.kr",
+    "verification_basis": "2018 publisher-version corresponding-author block",
+    "automatic_contact_allowed": false,
+    "request_status": "not_sent",
+    "email_verified_in_2018_article": true
+  },
+  "institutional_repository_audit": {
+    "kist_2018": {
+      "metadata_page_available": true,
+      "anonymous_bitstream_links": [],
+      "anonymous_bitstream_available": false,
+      "copyright_default_notice_present": true
+    },
+    "kist_2020": {
+      "metadata_page_available": true,
+      "anonymous_bitstream_links": [],
+      "anonymous_bitstream_available": false,
+      "copyright_default_notice_present": true
+    },
+    "kist_conference_1": {
+      "metadata_page_available": true,
+      "anonymous_bitstream_links": [],
+      "anonymous_bitstream_available": false,
+      "copyright_default_notice_present": true
+    },
+    "kist_conference_2": {
+      "metadata_page_available": true,
+      "anonymous_bitstream_links": [],
+      "anonymous_bitstream_available": false,
+      "copyright_default_notice_present": true
+    },
+    "kist_conference_3": {
+      "metadata_page_available": true,
+      "anonymous_bitstream_links": [],
+      "anonymous_bitstream_available": false,
+      "copyright_default_notice_present": true
+    }
+  },
+  "request_and_acceptance": {
+    "request_draft_path": "research/open_data_v70_lcn_author_data_request/derived/lcn_mep_eeg_data_request_draft.md",
+    "manifest_template_path": "research/open_data_v70_lcn_author_data_request/derived/requested_data_manifest.template.json",
+    "formal_acceptance_requirements": [
+      "file-level reusable license",
+      "animal_id and trial_id",
+      "condition, session, hemisphere and stroke status",
+      "raw synchronized MEP or EEG traces",
+      "stimulus TTL and exact waveform parameters",
+      "raw hydrophone pressure or intensity matrices and coordinate axes",
+      "transducer geometry and calibration metadata",
+      "sham and baseline pairing",
+      "exclusion logs and analysis code",
+      "SHA-256 for every received file"
+    ]
+  },
+  "gates": {
+    "two_lcn_publications_identity_verified": true,
+    "verified_corresponding_email_available": true,
+    "kist_metadata_records_available": true,
+    "kist_anonymous_bitstreams_available": false,
+    "joint_request_draft_available": true,
+    "acceptance_manifest_available": true,
+    "request_sent": false,
+    "raw_mep_received": false,
+    "raw_eeg_received": false,
+    "raw_hydrophone_scan_received": false,
+    "animal_level_records_available": false,
+    "trial_level_records_available": false,
+    "reusable_license_verified": false,
+    "direct_lcn_neuron_recording_available": false,
+    "direct_DN_subtype_response_available": false,
+    "direct_DN_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  },
+  "mechanism_competition": {
+    "identified_mechanisms": [],
+    "claim_boundary": "The package requests downstream MEP, qEEG and acoustic-field records from two LCN-targeted mouse studies. No request has been sent and no files have been received. Even if recovered, MEP and qEEG remain network readouts rather than direct DN subtype recordings."
+  },
+  "required_next_actions": [
+    "Have an authorized investigator review and send the joint request to the verified corresponding email.",
+    "On receipt, quarantine files read-only and verify the license before analysis.",
+    "Validate animal/trial identity, TTL synchronization, sham pairing and acoustic coordinates.",
+    "Keep direct DN subtype optimization blocked unless separate identity-resolved LCN/DN neural recordings are supplied."
+  ],
+  "source_hashes": {
+    "research/open_data_v70_lcn_author_data_request/metadata/evidence_contract.json": "024edb108cc4478467e2e505c696d38a59a2dd2344012ba37f178b0c17b9bb94",
+    "research/open_data_v70_lcn_author_data_request/metadata/pubmed_32746292.xml": "51f32fc10ad5980f38b209024d3adda4dfe9d6c234a531fea02bf5a3032c984b",
+    "research/open_data_v70_lcn_author_data_request/metadata/crossref_10.1109_TNSRE.2020.3002207.json": "ee8b5e0ab9637e1de34cda42eebffcb8170e5cc04080f6b7d69154b61e95955a",
+    "research/open_data_v70_lcn_author_data_request/metadata/openalex_10.1109_TNSRE.2020.3002207.json": "5cb5c56be56db8dc7d6ef7a36d3ab0aaced0e63fbb5360c0055d8057bfbd9ae7",
+    "research/open_data_v70_lcn_author_data_request/metadata/datacite_10.1109_TNSRE.2020.3002207.json": "c4772b49522a14ee1d70c187c02044d09e9898ac9ebd49231ef0507d79ecb248",
+    "research/open_data_v70_lcn_author_data_request/metadata/europepmc_32746292.json": "2929574880c00d8a03ea65d28403d3ef660e1f31b07ca569f770dfa4a3a665a0",
+    "research/open_data_v70_lcn_author_data_request/metadata/kist/120996_full.html": "fce31d633b719f9631ca17e7277755b155287eb2f28a11f59f7812ea417b4444",
+    "research/open_data_v70_lcn_author_data_request/metadata/kist/118228_full.html": "93775abb01e46734c7ad0e4815e34ac79b3ee4d0987ffaaca769ae8e93381049",
+    "research/open_data_v70_lcn_author_data_request/metadata/kist/79028_full.html": "948b098cbe69c7e323507aca46797596cd7f9ba430d958cb44855fc456e0d318",
+    "research/open_data_v70_lcn_author_data_request/metadata/kist/87847_full.html": "854964f9b6cc8853d8735db1b1ed16304ee8edc95099e183cb2174d18cdeaa55",
+    "research/open_data_v70_lcn_author_data_request/metadata/kist/87122_full.html": "9d080baf183397dd6efc6bb8ee3b064fbb705712589980e021e26e51432b6bf8",
+    "research/open_data_v69_direct_dn_repository_audit/metadata/baek2018/baek2018.txt": "c7f9a4367349646dc4b2f8f05a43e266aa9f81d9266764a0cfeb9558aff34393",
+    "research/open_data_v69_direct_dn_repository_audit/metadata/baek2018/pubmed_30157709.xml": "008178f281a8fed704c0ad58a2d39b98b410ec8271837b1ec0e62e9a7da76b4e",
+    "research/open_data_v70_lcn_author_data_request/derived/lcn_mep_eeg_data_request_draft.md": "7e4dd66e70ca762214bbb89d676670c0e385c4d947d76be188cd16fa29002bab",
+    "research/open_data_v70_lcn_author_data_request/derived/requested_data_manifest.template.json": "9bb24817c858b7237970d0a07d04b17abf56213ee4bd7deab4ba2e2367f88222",
+    "research/open_data_v70_lcn_author_data_request/derived/README.md": "a8daecc3a5663ef6f577e0ae936a756229df6755a2733ab7c70c3935b819379a"
+  }
+}

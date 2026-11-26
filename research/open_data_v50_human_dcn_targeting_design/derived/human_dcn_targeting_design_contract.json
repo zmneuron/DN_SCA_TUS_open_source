@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "contract_id": "human_dcn_targeting_design_v1",
+  "frozen_on": "2026-08-02",
+  "analysis_class": "retrospective_method_and_provenance_audit",
+  "publication": {
+    "title": "Neuromodulation of Deep Cerebellar Nuclei: principles for Focused Ultrasound stimulation and EEG monitoring",
+    "doi": "10.21203/rs.3.rs-9650438/v1",
+    "publication_type": "preprint",
+    "posted_date": "2026-05-11",
+    "license": "CC BY 4.0"
+  },
+  "fixed_audits": [
+    "Verify the official manuscript, supplement and six figure assets against Research Square metadata.",
+    "Extract only text-declared simulation software, anatomy, transducer and sonication settings.",
+    "Treat figure-only transducer comparisons and misalignment curves as qualitative unless machine-readable source values are available.",
+    "Search official metadata and repositories for raw three-dimensional acoustic fields, masks, simulation configurations and code.",
+    "Separate the SAFE-FUS EEG artifact scripts from acoustic simulation code and audit their license independently.",
+    "Assess compatibility with the formal rat DN acoustic provenance gate without transferring human template parameters."
+  ],
+  "interpretation_policy": {
+    "human_DCN_targeting_design_constraints_allowed": true,
+    "navigation_sensitivity_design_constraint_allowed": true,
+    "EEG_artifact_control_design_allowed": true,
+    "figure_digitization_for_formal_metrics_allowed": false,
+    "human_to_rat_parameter_transfer_allowed": false,
+    "formal_DN_field_use_allowed": false,
+    "direct_DN_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  }
+}

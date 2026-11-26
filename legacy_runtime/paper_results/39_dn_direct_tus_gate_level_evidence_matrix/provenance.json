@@ -1,0 +1,57 @@
+{
+  "generated_at_utc": "2026-06-14T17:19:29Z",
+  "module": "39_dn_direct_tus_gate_level_evidence_matrix",
+  "seed": 390001,
+  "outputs": {
+    "gate_level_evidence_matrix": "source-workspace:\\paper_results\\39_dn_direct_tus_gate_level_evidence_matrix\\dn39_gate_level_evidence_matrix.csv",
+    "literature_anchor_matrix": "source-workspace:\\paper_results\\39_dn_direct_tus_gate_level_evidence_matrix\\dn39_literature_anchor_matrix.csv",
+    "next_step_plan": "source-workspace:\\paper_results\\39_dn_direct_tus_gate_level_evidence_matrix\\dn39_next_step_plan.csv",
+    "summary": "source-workspace:\\paper_results\\39_dn_direct_tus_gate_level_evidence_matrix\\dn39_gate_level_summary.json",
+    "report": "source-workspace:\\paper_results\\39_dn_direct_tus_gate_level_evidence_matrix\\dn39_gate_level_evidence_matrix_report_zh.md",
+    "boundary": "source-workspace:\\paper_results\\39_dn_direct_tus_gate_level_evidence_matrix\\dn39_mechanism_boundary_zh.md",
+    "provenance": "source-workspace:\\paper_results\\39_dn_direct_tus_gate_level_evidence_matrix\\provenance.json"
+  },
+  "source_files": {
+    "dn30_spiking_gate": "source-workspace:\\paper_results\\30_dn_direct_tus_spiking_microzone\\dn_full_gate_summary.json",
+    "dn30_real_channel_gate": "source-workspace:\\paper_results\\30_dn_direct_tus_real_channel_calibration\\dn_real_channel_gate_summary.json",
+    "dn31_mechanism_gate": "source-workspace:\\paper_results\\31_dn_direct_tus_mechanism_gated_microzone\\dn31_mechanism_gate_summary.json",
+    "dn32_readiness": "source-workspace:\\paper_results\\32_dn_direct_tus_true_biophysics_roadmap\\dn32_calibration_readiness_summary.json",
+    "dn33_contract": "source-workspace:\\paper_results\\33_dn_direct_tus_acoustic_mechanotransduction_contract\\dn33_contract_summary.json",
+    "dn34_demo_acoustic": "source-workspace:\\paper_results\\34_dn_direct_tus_demo_acoustic_adapter\\dn34_demo_acoustic_adapter_summary.json",
+    "dn35_safety": "source-workspace:\\paper_results\\35_dn_direct_tus_safety_contract\\dn35_safety_summary.json",
+    "dn36_cell_type": "source-workspace:\\paper_results\\36_dn_direct_tus_cell_type_response_contract\\dn36_response_fit_summary.json",
+    "dn37_fit_engine": "source-workspace:\\paper_results\\37_dn_direct_tus_response_surface_fit_engine\\dn37_fit_engine_summary.json",
+    "dn38_subtype_loop": "source-workspace:\\paper_results\\38_dn_direct_tus_subtype_loop_constraints\\dn38_constraint_summary.json"
+  },
+  "source_availability": {
+    "dn30_spiking_gate": true,
+    "dn30_real_channel_gate": true,
+    "dn31_mechanism_gate": true,
+    "dn32_readiness": true,
+    "dn33_contract": true,
+    "dn34_demo_acoustic": true,
+    "dn35_safety": true,
+    "dn36_cell_type": true,
+    "dn37_fit_engine": true,
+    "dn38_subtype_loop": true
+  },
+  "reference_urls": {
+    "Yu_2021_NatCommun": "https://www.nature.com/articles/s41467-021-22743-7",
+    "Yoo_2022_NatCommun": "https://www.nature.com/articles/s41467-022-28040-1",
+    "Matsushita_2024_PNAS_TRPC6": "https://www.pnas.org/doi/10.1073/pnas.2404877121",
+    "Zhu_2023_PNAS_Piezo1": "https://www.pnas.org/doi/10.1073/pnas.2300291120",
+    "Plaksin_2016_eNeuro_NICE": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4917736/",
+    "Darrow_2019_BrainStim": "https://pubmed.ncbi.nlm.nih.gov/31377096/",
+    "Chen_2020_BrainStim_PTZ": "https://pubmed.ncbi.nlm.nih.gov/31575487/",
+    "Zadeh_2024_BrainStim_PRF": "https://www.brainstimjrnl.com/article/S1935-861X(24)00063-9/fulltext",
+    "Kosnoff_2026_NatCommun": "https://www.nature.com/articles/s41467-026-69853-8",
+    "Braun_2024_AuditoryConfound": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11349300/",
+    "BabelBrain_GitHub": "https://github.com/ProteusMRIgHIFU/BabelBrain",
+    "BabelBrain_PubMed": "https://pubmed.ncbi.nlm.nih.gov/37155375/",
+    "OpenLIFU": "https://github.com/OpenwaterHealth/openwater-neuromod-software",
+    "KWave": "https://www.k-wave.org/",
+    "KWave_heating_example": "https://www.k-wave.org/documentation/example_diff_focused_ultrasound_heating.php",
+    "DN_DBS_technical_note": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8422468/"
+  },
+  "claim_boundary": "gate-level evidence matrix only; no mechanism-calibrated DN direct TUS accepted window"
+}

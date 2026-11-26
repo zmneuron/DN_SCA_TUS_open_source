@@ -1,0 +1,141 @@
+{
+  "complete_provenance_case": {
+    "acoustic_provenance_failures": [],
+    "calibration_pressure_error_fraction": 0.1,
+    "raw_field_sha256_matches_condition": true,
+    "simulation_backend": "kwave_python_cpu",
+    "source_licenses_complete": true
+  },
+  "configuration": {
+    "accepted_simulation_backends": [
+      "kwave_python_cpu",
+      "kwave_cpp_cpu",
+      "kwave_cuda"
+    ],
+    "anatomy_evidence_kind_required": "subject_specific_ct_mri_registered",
+    "anatomy_registration_audit_sha256_required": true,
+    "anatomy_registration_protocol_match_required": true,
+    "anatomy_registration_transform_sha256_required": true,
+    "anatomy_subject_specific_required": true,
+    "calibration_evidence_sha256_required": true,
+    "calibration_pressure_error_fraction_maximum": 0.1,
+    "calibration_protocol_match_required": true,
+    "dn_mask_source_sha256_required": true,
+    "explicit_reusable_licenses_required": [
+      "anatomy",
+      "material_map",
+      "transducer",
+      "calibration"
+    ],
+    "field_generation_manifest_sha256_required": true,
+    "grid_convergence_audit_sha256_required": true,
+    "navigation_1mm_dn_coverage_fraction_minimum": 0.9,
+    "navigation_1mm_mechanical_index_limit_exclusive": 1.9,
+    "navigation_1mm_pc_p95_to_dn_p50_ratio_maximum": 0.25,
+    "navigation_1mm_temperature_rise_limit_c": 1.0,
+    "navigation_3mm_failure_mode_characterization_required": true,
+    "navigation_3mm_stop_or_reposition_rule_required": true,
+    "navigation_evidence_sha256_required": true,
+    "navigation_full_physics_resimulation_required": true,
+    "navigation_protocol_match_required": true,
+    "navigation_required_directions": [
+      "x_plus",
+      "x_minus",
+      "y_plus",
+      "y_minus",
+      "z_plus",
+      "z_minus"
+    ],
+    "navigation_reusable_license_required": true,
+    "navigation_sensitivity_offsets_mm": [
+      1.0,
+      3.0
+    ],
+    "navigation_shifted_field_file_hashes_must_match": true,
+    "navigation_shifted_field_manifest_file_required": true,
+    "navigation_shifted_field_manifest_sha256_required": true,
+    "navigation_shifted_field_metrics_must_be_recomputed": true,
+    "navigation_uncertainty_mm_maximum": 1.0,
+    "navigation_unique_solver_run_manifest_per_shift_required": true,
+    "pc_mask_source_sha256_required": true,
+    "raw_field_sha256_must_match_condition": true,
+    "simulation_backend_version_required": true
+  },
+  "contract": {
+    "frozen_date": "2026-08-01",
+    "rejection_rule": "Formal field grade and opaque hashes alone must never establish formal acoustic provenance.",
+    "required_formal_components": [
+      "explicit reusable anatomy license",
+      "explicit reusable material-map license",
+      "explicit reusable transducer license",
+      "calibration evidence SHA-256 and reusable license",
+      "protocol-matched calibration with pressure error at most 10 percent",
+      "real k-Wave backend and version",
+      "field-generation manifest SHA-256",
+      "three-level convergence audit SHA-256",
+      "raw field SHA-256 matching the condition contract"
+    ],
+    "schema_version": 1,
+    "status": "frozen_before_readiness_integration"
+  },
+  "gates": {
+    "complete_formal_acoustic_provenance_structure_accepted": true,
+    "current_formal_DN_acoustic_provenance_available": false,
+    "formal_acoustic_provenance_gate_fail_closed": true,
+    "formal_candidate_promotion_allowed": false,
+    "formal_registered_DN_acoustic_field_available": false,
+    "opaque_hashes_without_licenses_and_calibration_rejected": true
+  },
+  "generated_date": "2026-08-01",
+  "missing_provenance_case": {
+    "eligible_for_formal_use": false,
+    "failures": [
+      "dn_registration_centroid_error_exceeded",
+      "dn_registration_dice_below_limit",
+      "formal_anatomy_evidence_kind_required",
+      "formal_anatomy_license_required",
+      "formal_anatomy_license_reuse_verification_required",
+      "formal_anatomy_registration_audit_sha256_required",
+      "formal_anatomy_registration_protocol_match_required",
+      "formal_anatomy_registration_transform_sha256_required",
+      "formal_anatomy_subject_specific_required",
+      "formal_calibration_evidence_license_required",
+      "formal_calibration_evidence_sha256_required",
+      "formal_calibration_license_reuse_verification_required",
+      "formal_calibration_pressure_error_limit_required",
+      "formal_calibration_protocol_match_required",
+      "formal_dn_mask_provenance_sha256_required",
+      "formal_field_generation_manifest_sha256_required",
+      "formal_grid_convergence_audit_sha256_required",
+      "formal_kwave_backend_required",
+      "formal_material_map_license_required",
+      "formal_material_map_license_reuse_verification_required",
+      "formal_navigation_1mm_audit_sha256_required",
+      "formal_navigation_1mm_dn_coverage_required",
+      "formal_navigation_1mm_pc_selectivity_required",
+      "formal_navigation_3mm_audit_sha256_required",
+      "formal_navigation_3mm_failure_characterization_required",
+      "formal_navigation_evidence_license_required",
+      "formal_navigation_evidence_sha256_required",
+      "formal_navigation_license_reuse_verification_required",
+      "formal_navigation_protocol_id_required",
+      "formal_navigation_protocol_match_required",
+      "formal_navigation_shifted_field_manifest_file_required",
+      "formal_navigation_shifted_field_manifest_sha256_required",
+      "formal_navigation_uncertainty_limit_required",
+      "formal_pc_mask_provenance_sha256_required",
+      "formal_raw_field_sha256_mismatch",
+      "formal_simulation_backend_version_required",
+      "formal_transducer_license_required",
+      "formal_transducer_license_reuse_verification_required"
+    ]
+  },
+  "schema_version": 1,
+  "source_hashes": {
+    "assets/acoustic/mechanistic/synthetic_mechanistic_field_fixture.json": "8009920b1545ccbf7b5086abe24ae48e214fb5b2fa89eaf53c22214604a1bd56",
+    "models/acoustic/rodent_dn_mechanistic_field.yaml": "e5dc8e2e11ce191053c59a3f893d7cdf9da6955c8c742a1a16974ed55069ba03",
+    "research/open_data_v38_formal_acoustic_provenance/derived/formal_acoustic_provenance_contract.json": "40f98af32a527b445930842bd4a21c5e9db3f81494080db3eaf1ec6af02c9a95",
+    "src/dn_sca_tus/acoustics3d/mechanistic.py": "381ba3bce7fe16eedee08a19bebd46098f5b7c30e47fd8cffa0a55b7016dea97"
+  },
+  "status": "formal_acoustic_license_calibration_backend_and_convergence_provenance_gate_enforced"
+}

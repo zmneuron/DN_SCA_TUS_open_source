@@ -1,0 +1,2370 @@
+{
+  "schema_version": "dnsca.whs_v4_section_mapping_audit.v1",
+  "status": "cross_animal_v4_section_mapping_and_single_section_pv_trend_pilot_validated_without_purkinje_identity",
+  "contract": {
+    "contract_version": "v59.1",
+    "status": "frozen_before_image_similarity_and_v4_label_sampling",
+    "frozen_date": "2026-08-02",
+    "purpose": "Validate the legacy Nutil section to raw WHS v4 VisuAlign section mapping and run one research-only nonlinear WHS v4 PV spatial-trend pilot.",
+    "mapping_hypothesis": {
+      "formula": "v4_section_number = 4 * legacy_section_number - 1",
+      "discovery_animal": "25205",
+      "held_out_animals": [
+        "25203",
+        "25204",
+        "25206"
+      ],
+      "pilot_pair": {
+        "legacy_section": "s026",
+        "v4_section": "s103"
+      }
+    },
+    "pre_registered_thresholds": {
+      "all_animals_section_counts_equal": true,
+      "mapping_formula_fraction_min": 1.0,
+      "anchoring_parameter_absolute_error_p95_atlas_voxels_max": 0.01,
+      "pilot_image_gradient_correlation_min": 0.8,
+      "pilot_image_foreground_dice_min": 0.8,
+      "projected_points_inside_atlas_fraction_min": 0.95
+    },
+    "v4_sampling_rules": {
+      "input_object_mask": "legacy s026 segmentation object pixels retained by the source-faithful v58 extraction rules",
+      "image_to_anchor_scaling": "legacy pixel coordinates divided by legacy image dimensions and multiplied by v4 anchoring width and height",
+      "nonlinear_transform": "Nutil CoordinateTransform marker triangulation implemented and internally checked in v58",
+      "linear_projection": "v4 anchoring origin plus transformed x/width times u plus transformed y/height times v",
+      "atlas_sampling": "nearest integer index in WHS_SD_rat_atlas_v4.01.nii.gz; out-of-bounds points remain explicit",
+      "primary_outputs": [
+        "point count by WHS v4 label",
+        "fraction in molecular cerebellar layer label 4",
+        "fraction in deeper or unspecified cerebellum label 5",
+        "fraction outside atlas bounds"
+      ]
+    },
+    "input_sha256": {
+      "raw/PVRat_25203_anchoring.xml": "c5b10f8562306b71a84abe4d76142e5451293a6a7fc83dd8b04ec7c91a02b9dc",
+      "raw/PVRat_25204_anchoring.xml": "5c410d85e8d05bdc6f48b2478bd8ba5747889dd22aa52e9fe0d055c545f6f3c3",
+      "raw/PVRat_25206_anchoring.xml": "9a46cbac5d640475aafe0f7f60b744f239bad9c56dc62ac5a3579735ac48539e",
+      "raw/legacy_25205_s026_analyzed_thumbnail.png": "83efd826bbb5173c5aad026f3694b28a54d321e9da6339aaec89839f553c9364",
+      "raw/rat25205_parv_s103_thumbnail_1.png": "890d602689966f83092fd26111940f15e3c4323aaa97dac8551d120e029985b3",
+      "raw/rat25205_parv_s103_thumbnail_2.png": "649d785f171ebdc97f08dbf9a08426236374dd2a9d2d5e0da1dafd8be199958d",
+      "WHS_SD_rat_atlas_v4.01.nii.gz": "40d45344e9b5ef6b2c22ad9c834d69f34ed2a57b4e4300b6570813769c694cde"
+    },
+    "allowed_claims": {
+      "cross_release_section_mapping_validated": true,
+      "research_only_pv_spatial_trend": true
+    },
+    "prohibited_claims": {
+      "parvalbumin_objects_are_purkinje_cells": true,
+      "purkinje_soma_layer_mask_available": true,
+      "subject_specific_acoustic_registration_available": true,
+      "direct_DN_mechanism_validated": true,
+      "direct_DN_parameter_optimization_allowed": true,
+      "formal_candidate_promotion_allowed": true
+    }
+  },
+  "mapping_audit": {
+    "animals": {
+      "25203": {
+        "role": "held_out",
+        "legacy_section_count": 52,
+        "v4_section_count": 52,
+        "section_counts_equal": true,
+        "mapping_formula_fraction": 1.0,
+        "anchoring_error_p95": 1.9534240891516027e-11,
+        "anchoring_error_max": 2.7842635468289245e-06
+      },
+      "25204": {
+        "role": "held_out",
+        "legacy_section_count": 51,
+        "v4_section_count": 51,
+        "section_counts_equal": true,
+        "mapping_formula_fraction": 1.0,
+        "anchoring_error_p95": 6.662817497726606e-08,
+        "anchoring_error_max": 1.2809910444389061e-05
+      },
+      "25205": {
+        "role": "discovery",
+        "legacy_section_count": 54,
+        "v4_section_count": 54,
+        "section_counts_equal": true,
+        "mapping_formula_fraction": 1.0,
+        "anchoring_error_p95": 2.6125843319846354e-06,
+        "anchoring_error_max": 2.000000363795948
+      },
+      "25206": {
+        "role": "held_out",
+        "legacy_section_count": 53,
+        "v4_section_count": 53,
+        "section_counts_equal": true,
+        "mapping_formula_fraction": 1.0,
+        "anchoring_error_p95": 5.445072019938378e-08,
+        "anchoring_error_max": 8.312337833160655e-06
+      }
+    },
+    "animal_count": 4,
+    "section_pair_count": 210,
+    "all_section_counts_equal": true,
+    "mapping_formula_fraction": 1.0,
+    "anchoring_parameter_absolute_error": {
+      "median": 2.2737367544323206e-13,
+      "p95": 1.1102958126230073e-07,
+      "maximum": 2.000000363795948
+    },
+    "material_reanchoring_rows": [
+      {
+        "animal_id": "25205",
+        "legacy_section_number": 9,
+        "v4_section_number": 35,
+        "expected_v4_section_number": 35,
+        "mapping_formula_match": true,
+        "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s009.png",
+        "v4_filename": "rat25205_parv_s035_thumbnail.png",
+        "anchoring_error_max": 1.0000003738192618
+      },
+      {
+        "animal_id": "25205",
+        "legacy_section_number": 10,
+        "v4_section_number": 39,
+        "expected_v4_section_number": 39,
+        "mapping_formula_match": true,
+        "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s010.png",
+        "v4_filename": "rat25205_parv_s039_thumbnail.png",
+        "anchoring_error_max": 2.000000363795948
+      },
+      {
+        "animal_id": "25205",
+        "legacy_section_number": 11,
+        "v4_section_number": 43,
+        "expected_v4_section_number": 43,
+        "mapping_formula_match": true,
+        "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s011.png",
+        "v4_filename": "rat25205_parv_s043_thumbnail.png",
+        "anchoring_error_max": 1.0000004156301543
+      }
+    ]
+  },
+  "pilot_image_identity_audit": {
+    "low_resolution_v4_image": {
+      "reference_dimensions": [
+        5355,
+        8552
+      ],
+      "candidate_original_dimensions": [
+        714,
+        1140
+      ],
+      "intensity_correlation": 0.9610467991379816,
+      "gradient_correlation": 0.8513579232043221,
+      "foreground_dice": 0.9859775752862906
+    },
+    "high_resolution_v4_image": {
+      "reference_dimensions": [
+        5355,
+        8552
+      ],
+      "candidate_original_dimensions": [
+        7140,
+        11403
+      ],
+      "intensity_correlation": 0.9957565980755205,
+      "gradient_correlation": 0.9802254178536491,
+      "foreground_dice": 0.995869153810916
+    },
+    "orientation_flip_tested": true,
+    "winning_orientation": "unflipped"
+  },
+  "v4_label_sampling_pilot": {
+    "animal_id": "25205",
+    "legacy_section": "s026",
+    "v4_section": "s103",
+    "v4_filename": "rat25205_parv_s103_thumbnail.png",
+    "marker_count": 40,
+    "triangle_count": 82,
+    "object_extraction": {
+      "image_width": 5355,
+      "image_height": 8552,
+      "candidate_black_pixels": 252761,
+      "retained_object_pixels_before_group_filter": 235560,
+      "retained_grouped_pixels": 229537
+    },
+    "input_point_count": 229537,
+    "nonlinear_transform_success_count": 229537,
+    "nonlinear_transform_success_fraction": 1.0,
+    "inside_atlas_count": 229537,
+    "inside_atlas_fraction": 1.0,
+    "molecular_layer_label_4_count": 41924,
+    "molecular_layer_label_4_fraction_of_inside": 0.18264593507800486,
+    "deeper_cerebellum_label_5_count": 54702,
+    "deeper_cerebellum_label_5_fraction_of_inside": 0.23831452009915613,
+    "unassigned_or_out_of_bounds_count": 0,
+    "label_count_row_count": 72,
+    "statistical_unit_warning": "Pixel-label fractions are object-area-weighted spatial trends. Object-center fractions are the appropriate descriptive object-count trend; neither is an animal-level biological replicate.",
+    "object_center_analysis": {
+      "object_count": 18945,
+      "nonlinear_transform_success_count": 18945,
+      "inside_atlas_count": 18945,
+      "inside_atlas_fraction": 1.0,
+      "molecular_layer_label_4_count": 4348,
+      "molecular_layer_label_4_fraction_of_inside": 0.22950646608603853,
+      "deeper_cerebellum_label_5_count": 5637,
+      "deeper_cerebellum_label_5_fraction_of_inside": 0.29754552652414884
+    }
+  },
+  "gates": {
+    "cross_animal_section_mapping_validated": true,
+    "pilot_image_identity_validated": true,
+    "projected_points_inside_atlas_gate_passed": true,
+    "single_section_v4_pv_spatial_trend_available": true,
+    "multi_animal_full_v4_reprocessing_available": false,
+    "purkinje_specific_identity_available": false,
+    "purkinje_soma_layer_mask_available": false,
+    "direct_DN_parameter_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  },
+  "blockers": [
+    "Only one section has been reprocessed as a WHS v4 PV spatial-trend pilot.",
+    "The source object segmentation was generated in the legacy workflow and has not been independently re-segmented from raw WHS v4 histology.",
+    "Parvalbumin is not Purkinje-specific and no morphology classifier, Purkinje co-label or soma-layer ground truth is available.",
+    "The nonlinear transform implementation has no official WHS v4 Nutil point-cloud export for independent coordinate-by-coordinate validation.",
+    "This histology mapping does not provide subject-specific skull acoustics or direct DN ultrasound physiology."
+  ],
+  "interpretation": "The section-number relationship is reproduced in one discovery and three held-out animals, and the legacy s026 image is structurally identical to raw v4 s103. Three adjacent discovery-animal sections have material 1-2 voxel origin-z changes, confirming that v4 includes genuine local re-anchoring rather than a pure filename rewrite. A source-faithful object mask can therefore be projected through the s103 nonlinear anchoring for a single-section WHS v4 PV label trend. This resolves the section-mapping blocker but does not establish Purkinje identity, a Purkinje soma layer, direct DN physiology or a formal acoustic target.",
+  "source_assets": [
+    "research/open_data_v59_whs_v4_section_mapping/metadata/evidence_contract.json",
+    "research/open_data_v56_purkinje_spatial_assets/raw/WHS_SD_rat_atlas_v4.01.nii.gz",
+    "research/open_data_v56_purkinje_spatial_assets/raw/WHS_SD_rat_atlas_v4.01.label",
+    "research/open_data_v58_whs_v4_coordinate_pilot/raw/s026_input_FinalSegmentation.png",
+    "research/open_data_v58_whs_v4_coordinate_pilot/raw/ext-d000008_PVRat_25205_Samp1_resize15__s026_thumbnail_FinalSegmentation.png",
+    "research/open_data_v59_whs_v4_section_mapping/raw/PVRat_25203_anchoring.xml",
+    "research/open_data_v59_whs_v4_section_mapping/raw/PVRat_25204_anchoring.xml",
+    "research/open_data_v58_whs_v4_coordinate_pilot/raw/25205_PVRat_attemptArthur_curIEB.xml",
+    "research/open_data_v59_whs_v4_section_mapping/raw/PVRat_25206_anchoring.xml",
+    "research/open_data_v57_whs_purkinje_histology/raw/Rat25203_anchoring_parv.json",
+    "research/open_data_v57_whs_purkinje_histology/raw/Rat25204_anchoring_parv.json",
+    "research/open_data_v57_whs_purkinje_histology/raw/Rat25205_anchoring_parv.json",
+    "research/open_data_v57_whs_purkinje_histology/raw/Rat25206_anchoring_parv.json",
+    "research/open_data_v59_whs_v4_section_mapping/raw/legacy_25205_s026_analyzed_thumbnail.png",
+    "research/open_data_v59_whs_v4_section_mapping/raw/rat25205_parv_s103_thumbnail_1.png",
+    "research/open_data_v59_whs_v4_section_mapping/raw/rat25205_parv_s103_thumbnail_2.png"
+  ],
+  "source_sha256": {
+    "research/open_data_v59_whs_v4_section_mapping/metadata/evidence_contract.json": "c84a89e6b65c5cfe947c62844a859e0be40fef9c84b9de9b616cac66fd807dc4",
+    "research/open_data_v56_purkinje_spatial_assets/raw/WHS_SD_rat_atlas_v4.01.nii.gz": "40d45344e9b5ef6b2c22ad9c834d69f34ed2a57b4e4300b6570813769c694cde",
+    "research/open_data_v56_purkinje_spatial_assets/raw/WHS_SD_rat_atlas_v4.01.label": "e30991cfce0ff03d1aba6bc10f2863fbe78087b7e380e7ecb508fcbd235839e7",
+    "research/open_data_v58_whs_v4_coordinate_pilot/raw/s026_input_FinalSegmentation.png": "09bed46c41f985b467f4e73ca7fad05c5b84e05d31b28f7f7978733fb6869628",
+    "research/open_data_v58_whs_v4_coordinate_pilot/raw/ext-d000008_PVRat_25205_Samp1_resize15__s026_thumbnail_FinalSegmentation.png": "17c7af0e00264f6cf6151b7b102d645dc33b74bd165d4be89f1fa54a87b9ec9f",
+    "research/open_data_v59_whs_v4_section_mapping/raw/PVRat_25203_anchoring.xml": "c5b10f8562306b71a84abe4d76142e5451293a6a7fc83dd8b04ec7c91a02b9dc",
+    "research/open_data_v59_whs_v4_section_mapping/raw/PVRat_25204_anchoring.xml": "5c410d85e8d05bdc6f48b2478bd8ba5747889dd22aa52e9fe0d055c545f6f3c3",
+    "research/open_data_v58_whs_v4_coordinate_pilot/raw/25205_PVRat_attemptArthur_curIEB.xml": "a81474c9acc84f312429893c3d02ee8540bb64e9bdf28e33f75a43a262ce80e0",
+    "research/open_data_v59_whs_v4_section_mapping/raw/PVRat_25206_anchoring.xml": "9a46cbac5d640475aafe0f7f60b744f239bad9c56dc62ac5a3579735ac48539e",
+    "research/open_data_v57_whs_purkinje_histology/raw/Rat25203_anchoring_parv.json": "98cfe69408b23b379bc73413bce5efb9f4d3def7e5ec36e8b2f3f860362e31c4",
+    "research/open_data_v57_whs_purkinje_histology/raw/Rat25204_anchoring_parv.json": "6448fba64a9d8ab64bb7ba81a585630370fb97dc4567c6856f3c53a0719e020e",
+    "research/open_data_v57_whs_purkinje_histology/raw/Rat25205_anchoring_parv.json": "6c31813225f0e50d57c5ed506528c226f795bdb5124b439e6ba6546d7d0d3a6f",
+    "research/open_data_v57_whs_purkinje_histology/raw/Rat25206_anchoring_parv.json": "28e323795b96cb853e66fd1fdb54b6cde908603eb3491e6eb0b077092564b612",
+    "research/open_data_v59_whs_v4_section_mapping/raw/legacy_25205_s026_analyzed_thumbnail.png": "83efd826bbb5173c5aad026f3694b28a54d321e9da6339aaec89839f553c9364",
+    "research/open_data_v59_whs_v4_section_mapping/raw/rat25205_parv_s103_thumbnail_1.png": "890d602689966f83092fd26111940f15e3c4323aaa97dac8551d120e029985b3",
+    "research/open_data_v59_whs_v4_section_mapping/raw/rat25205_parv_s103_thumbnail_2.png": "649d785f171ebdc97f08dbf9a08426236374dd2a9d2d5e0da1dafd8be199958d"
+  },
+  "mapping_rows": [
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 1,
+      "v4_section_number": 3,
+      "expected_v4_section_number": 3,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s001.png",
+      "v4_filename": "rat25203_parv_s003_thumbnail.png",
+      "anchoring_error_max": 2.842170943040401e-14
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 2,
+      "v4_section_number": 7,
+      "expected_v4_section_number": 7,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s002.png",
+      "v4_filename": "rat25203_parv_s007_thumbnail.png",
+      "anchoring_error_max": 0.0
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 3,
+      "v4_section_number": 11,
+      "expected_v4_section_number": 11,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s003.png",
+      "v4_filename": "rat25203_parv_s011_thumbnail.png",
+      "anchoring_error_max": 1.7053025658242404e-13
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 4,
+      "v4_section_number": 15,
+      "expected_v4_section_number": 15,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s004.png",
+      "v4_filename": "rat25203_parv_s015_thumbnail.png",
+      "anchoring_error_max": 1.7053025658242404e-13
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 5,
+      "v4_section_number": 19,
+      "expected_v4_section_number": 19,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s005.png",
+      "v4_filename": "rat25203_parv_s019_thumbnail.png",
+      "anchoring_error_max": 3.552713678800501e-15
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 6,
+      "v4_section_number": 23,
+      "expected_v4_section_number": 23,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s006.png",
+      "v4_filename": "rat25203_parv_s023_thumbnail.png",
+      "anchoring_error_max": 3.552713678800501e-15
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 7,
+      "v4_section_number": 27,
+      "expected_v4_section_number": 27,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s007.png",
+      "v4_filename": "rat25203_parv_s027_thumbnail.png",
+      "anchoring_error_max": 3.552713678800501e-15
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 8,
+      "v4_section_number": 31,
+      "expected_v4_section_number": 31,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s008.png",
+      "v4_filename": "rat25203_parv_s031_thumbnail.png",
+      "anchoring_error_max": 0.0
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 9,
+      "v4_section_number": 35,
+      "expected_v4_section_number": 35,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s009.png",
+      "v4_filename": "rat25203_parv_s035_thumbnail.png",
+      "anchoring_error_max": 3.410605131648481e-13
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 10,
+      "v4_section_number": 39,
+      "expected_v4_section_number": 39,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s010.png",
+      "v4_filename": "rat25203_parv_s039_thumbnail.png",
+      "anchoring_error_max": 0.0
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 11,
+      "v4_section_number": 43,
+      "expected_v4_section_number": 43,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s011.png",
+      "v4_filename": "rat25203_parv_s043_thumbnail.png",
+      "anchoring_error_max": 1.1368683772161603e-13
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 12,
+      "v4_section_number": 47,
+      "expected_v4_section_number": 47,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s012.png",
+      "v4_filename": "rat25203_parv_s047_thumbnail.png",
+      "anchoring_error_max": 0.0
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 13,
+      "v4_section_number": 51,
+      "expected_v4_section_number": 51,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s013.png",
+      "v4_filename": "rat25203_parv_s051_thumbnail.png",
+      "anchoring_error_max": 1.1368683772161603e-13
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 14,
+      "v4_section_number": 55,
+      "expected_v4_section_number": 55,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s014.png",
+      "v4_filename": "rat25203_parv_s055_thumbnail.png",
+      "anchoring_error_max": 7.105427357601002e-15
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 15,
+      "v4_section_number": 59,
+      "expected_v4_section_number": 59,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s015.png",
+      "v4_filename": "rat25203_parv_s059_thumbnail.png",
+      "anchoring_error_max": 7.105427357601002e-15
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 16,
+      "v4_section_number": 63,
+      "expected_v4_section_number": 63,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s016.png",
+      "v4_filename": "rat25203_parv_s063_thumbnail.png",
+      "anchoring_error_max": 1.1368683772161603e-13
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 17,
+      "v4_section_number": 67,
+      "expected_v4_section_number": 67,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s017.png",
+      "v4_filename": "rat25203_parv_s067_thumbnail.png",
+      "anchoring_error_max": 4.547473508864641e-13
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 18,
+      "v4_section_number": 71,
+      "expected_v4_section_number": 71,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s018.png",
+      "v4_filename": "rat25203_parv_s071_thumbnail.png",
+      "anchoring_error_max": 0.0
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 19,
+      "v4_section_number": 75,
+      "expected_v4_section_number": 75,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s019.png",
+      "v4_filename": "rat25203_parv_s075_thumbnail.png",
+      "anchoring_error_max": 0.0
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 20,
+      "v4_section_number": 79,
+      "expected_v4_section_number": 79,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s020.png",
+      "v4_filename": "rat25203_parv_s079_thumbnail.png",
+      "anchoring_error_max": 5.3809584343866845e-08
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 21,
+      "v4_section_number": 83,
+      "expected_v4_section_number": 83,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s021.png",
+      "v4_filename": "rat25203_parv_s083_thumbnail.png",
+      "anchoring_error_max": 0.0
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 22,
+      "v4_section_number": 87,
+      "expected_v4_section_number": 87,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s022.png",
+      "v4_filename": "rat25203_parv_s087_thumbnail.png",
+      "anchoring_error_max": 1.1368683772161603e-13
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 23,
+      "v4_section_number": 91,
+      "expected_v4_section_number": 91,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s023.png",
+      "v4_filename": "rat25203_parv_s091_thumbnail.png",
+      "anchoring_error_max": 2.7842635468289245e-06
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 24,
+      "v4_section_number": 95,
+      "expected_v4_section_number": 95,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s024.png",
+      "v4_filename": "rat25203_parv_s095_thumbnail.png",
+      "anchoring_error_max": 3.410605131648481e-13
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 25,
+      "v4_section_number": 99,
+      "expected_v4_section_number": 99,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s025.png",
+      "v4_filename": "rat25203_parv_s099_thumbnail.png",
+      "anchoring_error_max": 7.105427357601002e-15
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 26,
+      "v4_section_number": 103,
+      "expected_v4_section_number": 103,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s026.png",
+      "v4_filename": "rat25203_parv_s103_thumbnail.png",
+      "anchoring_error_max": 1.1368683772161603e-13
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 27,
+      "v4_section_number": 107,
+      "expected_v4_section_number": 107,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s027.png",
+      "v4_filename": "rat25203_parv_s107_thumbnail.png",
+      "anchoring_error_max": 1.1368683772161603e-13
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 28,
+      "v4_section_number": 111,
+      "expected_v4_section_number": 111,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s028.png",
+      "v4_filename": "rat25203_parv_s111_thumbnail.png",
+      "anchoring_error_max": 0.0
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 29,
+      "v4_section_number": 115,
+      "expected_v4_section_number": 115,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s029.png",
+      "v4_filename": "rat25203_parv_s115_thumbnail.png",
+      "anchoring_error_max": 0.0
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 30,
+      "v4_section_number": 119,
+      "expected_v4_section_number": 119,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s030.png",
+      "v4_filename": "rat25203_parv_s119_thumbnail.png",
+      "anchoring_error_max": 2.2737367544323206e-13
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 31,
+      "v4_section_number": 123,
+      "expected_v4_section_number": 123,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s031.png",
+      "v4_filename": "rat25203_parv_s123_thumbnail.png",
+      "anchoring_error_max": 7.105427357601002e-15
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 32,
+      "v4_section_number": 127,
+      "expected_v4_section_number": 127,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s032.png",
+      "v4_filename": "rat25203_parv_s127_thumbnail.png",
+      "anchoring_error_max": 4.547473508864641e-13
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 33,
+      "v4_section_number": 131,
+      "expected_v4_section_number": 131,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s033.png",
+      "v4_filename": "rat25203_parv_s131_thumbnail.png",
+      "anchoring_error_max": 1.1368683772161603e-13
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 34,
+      "v4_section_number": 135,
+      "expected_v4_section_number": 135,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s034.png",
+      "v4_filename": "rat25203_parv_s135_thumbnail.png",
+      "anchoring_error_max": 1.0658141036401503e-13
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 35,
+      "v4_section_number": 139,
+      "expected_v4_section_number": 139,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s035.png",
+      "v4_filename": "rat25203_parv_s139_thumbnail.png",
+      "anchoring_error_max": 1.1368683772161603e-13
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 36,
+      "v4_section_number": 143,
+      "expected_v4_section_number": 143,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s036.png",
+      "v4_filename": "rat25203_parv_s143_thumbnail.png",
+      "anchoring_error_max": 0.0
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 37,
+      "v4_section_number": 147,
+      "expected_v4_section_number": 147,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s037.png",
+      "v4_filename": "rat25203_parv_s147_thumbnail.png",
+      "anchoring_error_max": 5.482171694382032e-08
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 38,
+      "v4_section_number": 151,
+      "expected_v4_section_number": 151,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s038.png",
+      "v4_filename": "rat25203_parv_s151_thumbnail.png",
+      "anchoring_error_max": 1.1368683772161603e-13
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 39,
+      "v4_section_number": 155,
+      "expected_v4_section_number": 155,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s039.png",
+      "v4_filename": "rat25203_parv_s155_thumbnail.png",
+      "anchoring_error_max": 2.2737367544323206e-13
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 40,
+      "v4_section_number": 159,
+      "expected_v4_section_number": 159,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s040.png",
+      "v4_filename": "rat25203_parv_s159_thumbnail.png",
+      "anchoring_error_max": 7.105427357601002e-15
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 41,
+      "v4_section_number": 163,
+      "expected_v4_section_number": 163,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s041.png",
+      "v4_filename": "rat25203_parv_s163_thumbnail.png",
+      "anchoring_error_max": 1.1368683772161603e-13
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 42,
+      "v4_section_number": 167,
+      "expected_v4_section_number": 167,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s042.png",
+      "v4_filename": "rat25203_parv_s167_thumbnail.png",
+      "anchoring_error_max": 1.1368683772161603e-13
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 43,
+      "v4_section_number": 171,
+      "expected_v4_section_number": 171,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s043.png",
+      "v4_filename": "rat25203_parv_s171_thumbnail.png",
+      "anchoring_error_max": 1.0231815394945443e-12
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 44,
+      "v4_section_number": 175,
+      "expected_v4_section_number": 175,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s044.png",
+      "v4_filename": "rat25203_parv_s175_thumbnail.png",
+      "anchoring_error_max": 5.819195791900711e-08
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 45,
+      "v4_section_number": 179,
+      "expected_v4_section_number": 179,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s045.png",
+      "v4_filename": "rat25203_parv_s179_thumbnail.png",
+      "anchoring_error_max": 5.684341886080802e-14
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 46,
+      "v4_section_number": 183,
+      "expected_v4_section_number": 183,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s046.png",
+      "v4_filename": "rat25203_parv_s183_thumbnail.png",
+      "anchoring_error_max": 1.7053025658242404e-13
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 47,
+      "v4_section_number": 187,
+      "expected_v4_section_number": 187,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s047.png",
+      "v4_filename": "rat25203_parv_s187_thumbnail.png",
+      "anchoring_error_max": 1.0231815394945443e-12
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 48,
+      "v4_section_number": 191,
+      "expected_v4_section_number": 191,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s048.png",
+      "v4_filename": "rat25203_parv_s191_thumbnail.png",
+      "anchoring_error_max": 1.1368683772161603e-13
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 49,
+      "v4_section_number": 195,
+      "expected_v4_section_number": 195,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s049.png",
+      "v4_filename": "rat25203_parv_s195_thumbnail.png",
+      "anchoring_error_max": 5.684341886080802e-14
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 50,
+      "v4_section_number": 199,
+      "expected_v4_section_number": 199,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s050.png",
+      "v4_filename": "rat25203_parv_s199_thumbnail.png",
+      "anchoring_error_max": 3.552713678800501e-15
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 51,
+      "v4_section_number": 203,
+      "expected_v4_section_number": 203,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s051.png",
+      "v4_filename": "rat25203_parv_s203_thumbnail.png",
+      "anchoring_error_max": 1.7053025658242404e-13
+    },
+    {
+      "animal_id": "25203",
+      "legacy_section_number": 52,
+      "v4_section_number": 207,
+      "expected_v4_section_number": 207,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_6006_Ext_00006a_PVRat_25203_Samp1__s052.png",
+      "v4_filename": "rat25203_parv_s207_thumbnail.png",
+      "anchoring_error_max": 1.7053025658242404e-13
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 1,
+      "v4_section_number": 3,
+      "expected_v4_section_number": 3,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s001.png",
+      "v4_filename": "rat25204_parv_s003_thumbnail.png",
+      "anchoring_error_max": 1.2261780403434271e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 2,
+      "v4_section_number": 7,
+      "expected_v4_section_number": 7,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s002.png",
+      "v4_filename": "rat25204_parv_s007_thumbnail.png",
+      "anchoring_error_max": 1.3168932924334867e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 3,
+      "v4_section_number": 11,
+      "expected_v4_section_number": 11,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s003.png",
+      "v4_filename": "rat25204_parv_s011_thumbnail.png",
+      "anchoring_error_max": 1.5999089784627036e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 4,
+      "v4_section_number": 15,
+      "expected_v4_section_number": 15,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s004.png",
+      "v4_filename": "rat25204_parv_s015_thumbnail.png",
+      "anchoring_error_max": 1.7743817101952132e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 5,
+      "v4_section_number": 19,
+      "expected_v4_section_number": 19,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s005.png",
+      "v4_filename": "rat25204_parv_s019_thumbnail.png",
+      "anchoring_error_max": 2.0336887414894438e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 6,
+      "v4_section_number": 23,
+      "expected_v4_section_number": 23,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s006.png",
+      "v4_filename": "rat25204_parv_s023_thumbnail.png",
+      "anchoring_error_max": 1.236657460879087e-06
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 7,
+      "v4_section_number": 27,
+      "expected_v4_section_number": 27,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s007.png",
+      "v4_filename": "rat25204_parv_s027_thumbnail.png",
+      "anchoring_error_max": 2.930842028120154e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 8,
+      "v4_section_number": 31,
+      "expected_v4_section_number": 31,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s008.png",
+      "v4_filename": "rat25204_parv_s031_thumbnail.png",
+      "anchoring_error_max": 2.955704073128547e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 9,
+      "v4_section_number": 35,
+      "expected_v4_section_number": 35,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s009.png",
+      "v4_filename": "rat25204_parv_s035_thumbnail.png",
+      "anchoring_error_max": 3.104587875032461e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 10,
+      "v4_section_number": 39,
+      "expected_v4_section_number": 39,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s010.png",
+      "v4_filename": "rat25204_parv_s039_thumbnail.png",
+      "anchoring_error_max": 3.2758738523324307e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 11,
+      "v4_section_number": 43,
+      "expected_v4_section_number": 43,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s011.png",
+      "v4_filename": "rat25204_parv_s043_thumbnail.png",
+      "anchoring_error_max": 3.3363597937138585e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 12,
+      "v4_section_number": 47,
+      "expected_v4_section_number": 47,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s012.png",
+      "v4_filename": "rat25204_parv_s047_thumbnail.png",
+      "anchoring_error_max": 2.660960853902925e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 13,
+      "v4_section_number": 51,
+      "expected_v4_section_number": 51,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s013.png",
+      "v4_filename": "rat25204_parv_s051_thumbnail.png",
+      "anchoring_error_max": 6.17903803123987e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 14,
+      "v4_section_number": 55,
+      "expected_v4_section_number": 55,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s014.png",
+      "v4_filename": "rat25204_parv_s055_thumbnail.png",
+      "anchoring_error_max": 5.64773118549855e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 15,
+      "v4_section_number": 59,
+      "expected_v4_section_number": 59,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s015.png",
+      "v4_filename": "rat25204_parv_s059_thumbnail.png",
+      "anchoring_error_max": 3.366929594564119e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 16,
+      "v4_section_number": 63,
+      "expected_v4_section_number": 63,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s016.png",
+      "v4_filename": "rat25204_parv_s063_thumbnail.png",
+      "anchoring_error_max": 3.5729665483154513e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 17,
+      "v4_section_number": 67,
+      "expected_v4_section_number": 67,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s017.png",
+      "v4_filename": "rat25204_parv_s067_thumbnail.png",
+      "anchoring_error_max": 3.736115139086134e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 18,
+      "v4_section_number": 71,
+      "expected_v4_section_number": 71,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s018.png",
+      "v4_filename": "rat25204_parv_s071_thumbnail.png",
+      "anchoring_error_max": 3.6111717580336383e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 19,
+      "v4_section_number": 75,
+      "expected_v4_section_number": 75,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s019.png",
+      "v4_filename": "rat25204_parv_s075_thumbnail.png",
+      "anchoring_error_max": 4.1021094271944074e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 20,
+      "v4_section_number": 79,
+      "expected_v4_section_number": 79,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s020.png",
+      "v4_filename": "rat25204_parv_s079_thumbnail.png",
+      "anchoring_error_max": 1.0899360454175167e-06
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 21,
+      "v4_section_number": 83,
+      "expected_v4_section_number": 83,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s021.png",
+      "v4_filename": "rat25204_parv_s083_thumbnail.png",
+      "anchoring_error_max": 4.113323033833445e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 22,
+      "v4_section_number": 87,
+      "expected_v4_section_number": 87,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s022.png",
+      "v4_filename": "rat25204_parv_s087_thumbnail.png",
+      "anchoring_error_max": 4.1687413402714215e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 23,
+      "v4_section_number": 91,
+      "expected_v4_section_number": 91,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s023.png",
+      "v4_filename": "rat25204_parv_s091_thumbnail.png",
+      "anchoring_error_max": 3.489458030969672e-06
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 24,
+      "v4_section_number": 95,
+      "expected_v4_section_number": 95,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s024.png",
+      "v4_filename": "rat25204_parv_s095_thumbnail.png",
+      "anchoring_error_max": 3.706549356835803e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 25,
+      "v4_section_number": 99,
+      "expected_v4_section_number": 99,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s025.png",
+      "v4_filename": "rat25204_parv_s099_thumbnail.png",
+      "anchoring_error_max": 3.349638771247349e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 26,
+      "v4_section_number": 103,
+      "expected_v4_section_number": 103,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s026.png",
+      "v4_filename": "rat25204_parv_s103_thumbnail.png",
+      "anchoring_error_max": 4.181972116752474e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 27,
+      "v4_section_number": 107,
+      "expected_v4_section_number": 107,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s027.png",
+      "v4_filename": "rat25204_parv_s107_thumbnail.png",
+      "anchoring_error_max": 4.08117576731991e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 28,
+      "v4_section_number": 111,
+      "expected_v4_section_number": 111,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s028.png",
+      "v4_filename": "rat25204_parv_s111_thumbnail.png",
+      "anchoring_error_max": 4.034546082416196e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 29,
+      "v4_section_number": 115,
+      "expected_v4_section_number": 115,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s029.png",
+      "v4_filename": "rat25204_parv_s115_thumbnail.png",
+      "anchoring_error_max": 4.469053812762977e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 30,
+      "v4_section_number": 119,
+      "expected_v4_section_number": 119,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s030.png",
+      "v4_filename": "rat25204_parv_s119_thumbnail.png",
+      "anchoring_error_max": 4.038518949381363e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 31,
+      "v4_section_number": 123,
+      "expected_v4_section_number": 123,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s031.png",
+      "v4_filename": "rat25204_parv_s123_thumbnail.png",
+      "anchoring_error_max": 4.346519384219058e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 32,
+      "v4_section_number": 127,
+      "expected_v4_section_number": 127,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s032.png",
+      "v4_filename": "rat25204_parv_s127_thumbnail.png",
+      "anchoring_error_max": 3.967957522721664e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 33,
+      "v4_section_number": 131,
+      "expected_v4_section_number": 131,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s033.png",
+      "v4_filename": "rat25204_parv_s131_thumbnail.png",
+      "anchoring_error_max": 4.266728799660514e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 34,
+      "v4_section_number": 135,
+      "expected_v4_section_number": 135,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s034.png",
+      "v4_filename": "rat25204_parv_s135_thumbnail.png",
+      "anchoring_error_max": 3.765829806420218e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 35,
+      "v4_section_number": 139,
+      "expected_v4_section_number": 139,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s035.png",
+      "v4_filename": "rat25204_parv_s139_thumbnail.png",
+      "anchoring_error_max": 3.7823984372336774e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 36,
+      "v4_section_number": 143,
+      "expected_v4_section_number": 143,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s036.png",
+      "v4_filename": "rat25204_parv_s143_thumbnail.png",
+      "anchoring_error_max": 3.98738095078401e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 37,
+      "v4_section_number": 147,
+      "expected_v4_section_number": 147,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s037.png",
+      "v4_filename": "rat25204_parv_s147_thumbnail.png",
+      "anchoring_error_max": 1.3936079193421769e-08
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 38,
+      "v4_section_number": 151,
+      "expected_v4_section_number": 151,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s038.png",
+      "v4_filename": "rat25204_parv_s151_thumbnail.png",
+      "anchoring_error_max": 1.3479949129147073e-08
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 39,
+      "v4_section_number": 155,
+      "expected_v4_section_number": 155,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s039.png",
+      "v4_filename": "rat25204_parv_s155_thumbnail.png",
+      "anchoring_error_max": 8.976744927996214e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 40,
+      "v4_section_number": 159,
+      "expected_v4_section_number": 159,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s040.png",
+      "v4_filename": "rat25204_parv_s159_thumbnail.png",
+      "anchoring_error_max": 7.521234390850395e-07
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 41,
+      "v4_section_number": 163,
+      "expected_v4_section_number": 163,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s041.png",
+      "v4_filename": "rat25204_parv_s163_thumbnail.png",
+      "anchoring_error_max": 5.472736299378455e-07
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 42,
+      "v4_section_number": 167,
+      "expected_v4_section_number": 167,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s042.png",
+      "v4_filename": "rat25204_parv_s167_thumbnail.png",
+      "anchoring_error_max": 8.774522216261096e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 43,
+      "v4_section_number": 171,
+      "expected_v4_section_number": 171,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s043.png",
+      "v4_filename": "rat25204_parv_s171_thumbnail.png",
+      "anchoring_error_max": 3.5038935758141764e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 44,
+      "v4_section_number": 175,
+      "expected_v4_section_number": 175,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s044.png",
+      "v4_filename": "rat25204_parv_s175_thumbnail.png",
+      "anchoring_error_max": 3.3426464561745512e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 45,
+      "v4_section_number": 179,
+      "expected_v4_section_number": 179,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s045.png",
+      "v4_filename": "rat25204_parv_s179_thumbnail.png",
+      "anchoring_error_max": 3.622862070569013e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 46,
+      "v4_section_number": 183,
+      "expected_v4_section_number": 183,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s046.png",
+      "v4_filename": "rat25204_parv_s183_thumbnail.png",
+      "anchoring_error_max": 3.4116125657107853e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 47,
+      "v4_section_number": 187,
+      "expected_v4_section_number": 187,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s047.png",
+      "v4_filename": "rat25204_parv_s187_thumbnail.png",
+      "anchoring_error_max": 3.5579851692501515e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 48,
+      "v4_section_number": 191,
+      "expected_v4_section_number": 191,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s048.png",
+      "v4_filename": "rat25204_parv_s191_thumbnail.png",
+      "anchoring_error_max": 3.30571397618933e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 49,
+      "v4_section_number": 195,
+      "expected_v4_section_number": 195,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s049.png",
+      "v4_filename": "rat25204_parv_s195_thumbnail.png",
+      "anchoring_error_max": 3.4487219356165652e-09
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 50,
+      "v4_section_number": 199,
+      "expected_v4_section_number": 199,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s050.png",
+      "v4_filename": "rat25204_parv_s199_thumbnail.png",
+      "anchoring_error_max": 1.2809910444389061e-05
+    },
+    {
+      "animal_id": "25204",
+      "legacy_section_number": 51,
+      "v4_section_number": 203,
+      "expected_v4_section_number": 203,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4224_6066_Ext_00006a_PVRat_25204_Samp1__s051.png",
+      "v4_filename": "rat25204_parv_s203_thumbnail.png",
+      "anchoring_error_max": 1.1752830786804225e-05
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 1,
+      "v4_section_number": 3,
+      "expected_v4_section_number": 3,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s001.png",
+      "v4_filename": "rat25205_parv_s003_thumbnail.png",
+      "anchoring_error_max": 3.98408026751364e-08
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 2,
+      "v4_section_number": 7,
+      "expected_v4_section_number": 7,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s002.png",
+      "v4_filename": "rat25205_parv_s007_thumbnail.png",
+      "anchoring_error_max": 2.8100812489480027e-09
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 3,
+      "v4_section_number": 11,
+      "expected_v4_section_number": 11,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s003.png",
+      "v4_filename": "rat25205_parv_s011_thumbnail.png",
+      "anchoring_error_max": 8.997978249469193e-11
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 4,
+      "v4_section_number": 15,
+      "expected_v4_section_number": 15,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s004.png",
+      "v4_filename": "rat25205_parv_s015_thumbnail.png",
+      "anchoring_error_max": 1.0046215561239083e-10
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 5,
+      "v4_section_number": 19,
+      "expected_v4_section_number": 19,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s005.png",
+      "v4_filename": "rat25205_parv_s019_thumbnail.png",
+      "anchoring_error_max": 1.2373744854051657e-10
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 6,
+      "v4_section_number": 23,
+      "expected_v4_section_number": 23,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s006.png",
+      "v4_filename": "rat25205_parv_s023_thumbnail.png",
+      "anchoring_error_max": 1.3822104420067425e-10
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 7,
+      "v4_section_number": 27,
+      "expected_v4_section_number": 27,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s007.png",
+      "v4_filename": "rat25205_parv_s027_thumbnail.png",
+      "anchoring_error_max": 1.5789600763892156e-10
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 8,
+      "v4_section_number": 31,
+      "expected_v4_section_number": 31,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s008.png",
+      "v4_filename": "rat25205_parv_s031_thumbnail.png",
+      "anchoring_error_max": 1.959669136506183e-10
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 9,
+      "v4_section_number": 35,
+      "expected_v4_section_number": 35,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s009.png",
+      "v4_filename": "rat25205_parv_s035_thumbnail.png",
+      "anchoring_error_max": 1.0000003738192618
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 10,
+      "v4_section_number": 39,
+      "expected_v4_section_number": 39,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s010.png",
+      "v4_filename": "rat25205_parv_s039_thumbnail.png",
+      "anchoring_error_max": 2.000000363795948
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 11,
+      "v4_section_number": 43,
+      "expected_v4_section_number": 43,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s011.png",
+      "v4_filename": "rat25205_parv_s043_thumbnail.png",
+      "anchoring_error_max": 1.0000004156301543
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 12,
+      "v4_section_number": 47,
+      "expected_v4_section_number": 47,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s012.png",
+      "v4_filename": "rat25205_parv_s047_thumbnail.png",
+      "anchoring_error_max": 2.494617981061206e-10
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 13,
+      "v4_section_number": 51,
+      "expected_v4_section_number": 51,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s013.png",
+      "v4_filename": "rat25205_parv_s051_thumbnail.png",
+      "anchoring_error_max": 5.307520680730704e-06
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 14,
+      "v4_section_number": 55,
+      "expected_v4_section_number": 55,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s014.png",
+      "v4_filename": "rat25205_parv_s055_thumbnail.png",
+      "anchoring_error_max": 5.139492488932282e-10
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 15,
+      "v4_section_number": 59,
+      "expected_v4_section_number": 59,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s015.png",
+      "v4_filename": "rat25205_parv_s059_thumbnail.png",
+      "anchoring_error_max": 2.8408908364949443e-10
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 16,
+      "v4_section_number": 63,
+      "expected_v4_section_number": 63,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s016.png",
+      "v4_filename": "rat25205_parv_s063_thumbnail.png",
+      "anchoring_error_max": 3.147116865247437e-10
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 17,
+      "v4_section_number": 67,
+      "expected_v4_section_number": 67,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s017.png",
+      "v4_filename": "rat25205_parv_s067_thumbnail.png",
+      "anchoring_error_max": 3.218091303140137e-10
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 18,
+      "v4_section_number": 71,
+      "expected_v4_section_number": 71,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s018.png",
+      "v4_filename": "rat25205_parv_s071_thumbnail.png",
+      "anchoring_error_max": 3.2971279629173086e-10
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 19,
+      "v4_section_number": 75,
+      "expected_v4_section_number": 75,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s019.png",
+      "v4_filename": "rat25205_parv_s075_thumbnail.png",
+      "anchoring_error_max": 3.322723109549617e-10
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 20,
+      "v4_section_number": 79,
+      "expected_v4_section_number": 79,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s020.png",
+      "v4_filename": "rat25205_parv_s079_thumbnail.png",
+      "anchoring_error_max": 1.1557429857589341e-07
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 21,
+      "v4_section_number": 83,
+      "expected_v4_section_number": 83,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s021.png",
+      "v4_filename": "rat25205_parv_s083_thumbnail.png",
+      "anchoring_error_max": 2.4576641166618174e-07
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 22,
+      "v4_section_number": 87,
+      "expected_v4_section_number": 87,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s022.png",
+      "v4_filename": "rat25205_parv_s087_thumbnail.png",
+      "anchoring_error_max": 4.810999543690149e-10
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 23,
+      "v4_section_number": 91,
+      "expected_v4_section_number": 91,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s023.png",
+      "v4_filename": "rat25205_parv_s091_thumbnail.png",
+      "anchoring_error_max": 5.446552902189385e-10
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 24,
+      "v4_section_number": 95,
+      "expected_v4_section_number": 95,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s024.png",
+      "v4_filename": "rat25205_parv_s095_thumbnail.png",
+      "anchoring_error_max": 4.942332806984626e-10
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 25,
+      "v4_section_number": 99,
+      "expected_v4_section_number": 99,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s025.png",
+      "v4_filename": "rat25205_parv_s099_thumbnail.png",
+      "anchoring_error_max": 6.057077002031622e-13
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 26,
+      "v4_section_number": 103,
+      "expected_v4_section_number": 103,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s026.png",
+      "v4_filename": "rat25205_parv_s103_thumbnail.png",
+      "anchoring_error_max": 6.437678632214749e-10
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 27,
+      "v4_section_number": 107,
+      "expected_v4_section_number": 107,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s027.png",
+      "v4_filename": "rat25205_parv_s107_thumbnail.png",
+      "anchoring_error_max": 6.760026427510678e-10
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 28,
+      "v4_section_number": 111,
+      "expected_v4_section_number": 111,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s028.png",
+      "v4_filename": "rat25205_parv_s111_thumbnail.png",
+      "anchoring_error_max": 7.161484929631536e-10
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 29,
+      "v4_section_number": 115,
+      "expected_v4_section_number": 115,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s029.png",
+      "v4_filename": "rat25205_parv_s115_thumbnail.png",
+      "anchoring_error_max": 7.513929088135407e-10
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 30,
+      "v4_section_number": 119,
+      "expected_v4_section_number": 119,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s030.png",
+      "v4_filename": "rat25205_parv_s119_thumbnail.png",
+      "anchoring_error_max": 8.210835136538829e-10
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 31,
+      "v4_section_number": 123,
+      "expected_v4_section_number": 123,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s031.png",
+      "v4_filename": "rat25205_parv_s123_thumbnail.png",
+      "anchoring_error_max": 6.947350250641193e-08
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 32,
+      "v4_section_number": 127,
+      "expected_v4_section_number": 127,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s032.png",
+      "v4_filename": "rat25205_parv_s127_thumbnail.png",
+      "anchoring_error_max": 2.0616273417317643e-06
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 33,
+      "v4_section_number": 131,
+      "expected_v4_section_number": 131,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s033.png",
+      "v4_filename": "rat25205_parv_s131_thumbnail.png",
+      "anchoring_error_max": 3.749693276988863e-08
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 34,
+      "v4_section_number": 135,
+      "expected_v4_section_number": 135,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s034.png",
+      "v4_filename": "rat25205_parv_s135_thumbnail.png",
+      "anchoring_error_max": 8.54928668654079e-08
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 35,
+      "v4_section_number": 139,
+      "expected_v4_section_number": 139,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s035.png",
+      "v4_filename": "rat25205_parv_s139_thumbnail.png",
+      "anchoring_error_max": 3.8824198873120114e-08
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 36,
+      "v4_section_number": 143,
+      "expected_v4_section_number": 143,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s036.png",
+      "v4_filename": "rat25205_parv_s143_thumbnail.png",
+      "anchoring_error_max": 8.617114662088306e-08
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 37,
+      "v4_section_number": 147,
+      "expected_v4_section_number": 147,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s037.png",
+      "v4_filename": "rat25205_parv_s147_thumbnail.png",
+      "anchoring_error_max": 2.3698583441714416e-08
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 38,
+      "v4_section_number": 151,
+      "expected_v4_section_number": 151,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s038.png",
+      "v4_filename": "rat25205_parv_s151_thumbnail.png",
+      "anchoring_error_max": 3.3895268157820575e-08
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 39,
+      "v4_section_number": 155,
+      "expected_v4_section_number": 155,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s039.png",
+      "v4_filename": "rat25205_parv_s155_thumbnail.png",
+      "anchoring_error_max": 3.599000510435059e-08
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 40,
+      "v4_section_number": 159,
+      "expected_v4_section_number": 159,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s040.png",
+      "v4_filename": "rat25205_parv_s159_thumbnail.png",
+      "anchoring_error_max": 1.3293314426449256e-07
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 41,
+      "v4_section_number": 163,
+      "expected_v4_section_number": 163,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s041.png",
+      "v4_filename": "rat25205_parv_s163_thumbnail.png",
+      "anchoring_error_max": 1.4613328383127387e-10
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 42,
+      "v4_section_number": 167,
+      "expected_v4_section_number": 167,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s042.png",
+      "v4_filename": "rat25205_parv_s167_thumbnail.png",
+      "anchoring_error_max": 9.118980501569723e-13
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 43,
+      "v4_section_number": 171,
+      "expected_v4_section_number": 171,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s043.png",
+      "v4_filename": "rat25205_parv_s171_thumbnail.png",
+      "anchoring_error_max": 8.749788661228125e-13
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 44,
+      "v4_section_number": 175,
+      "expected_v4_section_number": 175,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s044.png",
+      "v4_filename": "rat25205_parv_s175_thumbnail.png",
+      "anchoring_error_max": 7.499973546598807e-13
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 45,
+      "v4_section_number": 179,
+      "expected_v4_section_number": 179,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s045.png",
+      "v4_filename": "rat25205_parv_s179_thumbnail.png",
+      "anchoring_error_max": 9.005825368127701e-13
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 46,
+      "v4_section_number": 183,
+      "expected_v4_section_number": 183,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s046.png",
+      "v4_filename": "rat25205_parv_s183_thumbnail.png",
+      "anchoring_error_max": 1.1246616134407749e-12
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 47,
+      "v4_section_number": 187,
+      "expected_v4_section_number": 187,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s047.png",
+      "v4_filename": "rat25205_parv_s187_thumbnail.png",
+      "anchoring_error_max": 4.547473508864641e-13
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 48,
+      "v4_section_number": 191,
+      "expected_v4_section_number": 191,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s048.png",
+      "v4_filename": "rat25205_parv_s191_thumbnail.png",
+      "anchoring_error_max": 9.094947017729282e-13
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 49,
+      "v4_section_number": 195,
+      "expected_v4_section_number": 195,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s049.png",
+      "v4_filename": "rat25205_parv_s195_thumbnail.png",
+      "anchoring_error_max": 3.541004225837696e-06
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 50,
+      "v4_section_number": 199,
+      "expected_v4_section_number": 199,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s050.png",
+      "v4_filename": "rat25205_parv_s199_thumbnail.png",
+      "anchoring_error_max": 3.25123438784658e-05
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 51,
+      "v4_section_number": 203,
+      "expected_v4_section_number": 203,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s051.png",
+      "v4_filename": "rat25205_parv_s203_thumbnail.png",
+      "anchoring_error_max": 3.5679120941267684e-05
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 52,
+      "v4_section_number": 207,
+      "expected_v4_section_number": 207,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s052.png",
+      "v4_filename": "rat25205_parv_s207_thumbnail.png",
+      "anchoring_error_max": 1.590785976873186e-08
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 53,
+      "v4_section_number": 211,
+      "expected_v4_section_number": 211,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s053.png",
+      "v4_filename": "rat25205_parv_s211_thumbnail.png",
+      "anchoring_error_max": 4.862284569639996e-06
+    },
+    {
+      "animal_id": "25205",
+      "legacy_section_number": 54,
+      "v4_section_number": 215,
+      "expected_v4_section_number": 215,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4204_6046_Ext_00006a_PVRat_25205_Samp1__s054.png",
+      "v4_filename": "rat25205_parv_s215_thumbnail.png",
+      "anchoring_error_max": 7.768867789081924e-07
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 1,
+      "v4_section_number": 3,
+      "expected_v4_section_number": 3,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s001.png",
+      "v4_filename": "rat25206_parv_s003_thumbnail.png",
+      "anchoring_error_max": 9.371939155289333e-08
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 2,
+      "v4_section_number": 7,
+      "expected_v4_section_number": 7,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s002.png",
+      "v4_filename": "rat25206_parv_s007_thumbnail.png",
+      "anchoring_error_max": 1.2470871771363967e-07
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 3,
+      "v4_section_number": 11,
+      "expected_v4_section_number": 11,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s003.png",
+      "v4_filename": "rat25206_parv_s011_thumbnail.png",
+      "anchoring_error_max": 8.793047391597586e-08
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 4,
+      "v4_section_number": 15,
+      "expected_v4_section_number": 15,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s004.png",
+      "v4_filename": "rat25206_parv_s015_thumbnail.png",
+      "anchoring_error_max": 1.0823094437339975e-07
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 5,
+      "v4_section_number": 19,
+      "expected_v4_section_number": 19,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s005.png",
+      "v4_filename": "rat25206_parv_s019_thumbnail.png",
+      "anchoring_error_max": 1.0756692658819844e-07
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 6,
+      "v4_section_number": 23,
+      "expected_v4_section_number": 23,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s006.png",
+      "v4_filename": "rat25206_parv_s023_thumbnail.png",
+      "anchoring_error_max": 1.1772539726395692e-07
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 7,
+      "v4_section_number": 27,
+      "expected_v4_section_number": 27,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s007.png",
+      "v4_filename": "rat25206_parv_s027_thumbnail.png",
+      "anchoring_error_max": 2.5050145943672497e-08
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 8,
+      "v4_section_number": 31,
+      "expected_v4_section_number": 31,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s008.png",
+      "v4_filename": "rat25206_parv_s031_thumbnail.png",
+      "anchoring_error_max": 8.034218221264489e-09
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 9,
+      "v4_section_number": 35,
+      "expected_v4_section_number": 35,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s009.png",
+      "v4_filename": "rat25206_parv_s035_thumbnail.png",
+      "anchoring_error_max": 6.4137650468421015e-09
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 10,
+      "v4_section_number": 39,
+      "expected_v4_section_number": 39,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s010.png",
+      "v4_filename": "rat25206_parv_s039_thumbnail.png",
+      "anchoring_error_max": 7.3772720293741045e-09
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 11,
+      "v4_section_number": 43,
+      "expected_v4_section_number": 43,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s011.png",
+      "v4_filename": "rat25206_parv_s043_thumbnail.png",
+      "anchoring_error_max": 7.862962461691048e-09
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 12,
+      "v4_section_number": 47,
+      "expected_v4_section_number": 47,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s012.png",
+      "v4_filename": "rat25206_parv_s047_thumbnail.png",
+      "anchoring_error_max": 1.2569750726387774e-08
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 13,
+      "v4_section_number": 51,
+      "expected_v4_section_number": 51,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s013.png",
+      "v4_filename": "rat25206_parv_s051_thumbnail.png",
+      "anchoring_error_max": 3.497369712837573e-08
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 14,
+      "v4_section_number": 55,
+      "expected_v4_section_number": 55,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s014.png",
+      "v4_filename": "rat25206_parv_s055_thumbnail.png",
+      "anchoring_error_max": 3.68082112360256e-08
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 15,
+      "v4_section_number": 59,
+      "expected_v4_section_number": 59,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s015.png",
+      "v4_filename": "rat25206_parv_s059_thumbnail.png",
+      "anchoring_error_max": 3.51919438054442e-08
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 16,
+      "v4_section_number": 63,
+      "expected_v4_section_number": 63,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s016.png",
+      "v4_filename": "rat25206_parv_s063_thumbnail.png",
+      "anchoring_error_max": 3.544116115137443e-08
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 17,
+      "v4_section_number": 67,
+      "expected_v4_section_number": 67,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s017.png",
+      "v4_filename": "rat25206_parv_s067_thumbnail.png",
+      "anchoring_error_max": 3.62840753775663e-08
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 18,
+      "v4_section_number": 71,
+      "expected_v4_section_number": 71,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s018.png",
+      "v4_filename": "rat25206_parv_s071_thumbnail.png",
+      "anchoring_error_max": 2.2461926610373162e-08
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 19,
+      "v4_section_number": 75,
+      "expected_v4_section_number": 75,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s019.png",
+      "v4_filename": "rat25206_parv_s075_thumbnail.png",
+      "anchoring_error_max": 3.3499995902297464e-09
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 20,
+      "v4_section_number": 79,
+      "expected_v4_section_number": 79,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s020.png",
+      "v4_filename": "rat25206_parv_s079_thumbnail.png",
+      "anchoring_error_max": 2.9794780899428108e-08
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 21,
+      "v4_section_number": 83,
+      "expected_v4_section_number": 83,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s021.png",
+      "v4_filename": "rat25206_parv_s083_thumbnail.png",
+      "anchoring_error_max": 9.018851485076418e-09
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 22,
+      "v4_section_number": 87,
+      "expected_v4_section_number": 87,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s022.png",
+      "v4_filename": "rat25206_parv_s087_thumbnail.png",
+      "anchoring_error_max": 3.3468331750441394e-07
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 23,
+      "v4_section_number": 91,
+      "expected_v4_section_number": 91,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s023.png",
+      "v4_filename": "rat25206_parv_s091_thumbnail.png",
+      "anchoring_error_max": 8.312337833160655e-06
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 24,
+      "v4_section_number": 95,
+      "expected_v4_section_number": 95,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s024.png",
+      "v4_filename": "rat25206_parv_s095_thumbnail.png",
+      "anchoring_error_max": 1.5877150635890125e-08
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 25,
+      "v4_section_number": 99,
+      "expected_v4_section_number": 99,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s025.png",
+      "v4_filename": "rat25206_parv_s099_thumbnail.png",
+      "anchoring_error_max": 5.580609006017312e-07
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 26,
+      "v4_section_number": 103,
+      "expected_v4_section_number": 103,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s026.png",
+      "v4_filename": "rat25206_parv_s103_thumbnail.png",
+      "anchoring_error_max": 1.1068683941628521e-08
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 27,
+      "v4_section_number": 107,
+      "expected_v4_section_number": 107,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s027.png",
+      "v4_filename": "rat25206_parv_s107_thumbnail.png",
+      "anchoring_error_max": 6.0718374133017505e-06
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 28,
+      "v4_section_number": 111,
+      "expected_v4_section_number": 111,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s028.png",
+      "v4_filename": "rat25206_parv_s111_thumbnail.png",
+      "anchoring_error_max": 4.543303539633614e-08
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 29,
+      "v4_section_number": 115,
+      "expected_v4_section_number": 115,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s029.png",
+      "v4_filename": "rat25206_parv_s115_thumbnail.png",
+      "anchoring_error_max": 1.1212927246428972e-08
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 30,
+      "v4_section_number": 119,
+      "expected_v4_section_number": 119,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s030.png",
+      "v4_filename": "rat25206_parv_s119_thumbnail.png",
+      "anchoring_error_max": 1.3820358323035631e-08
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 31,
+      "v4_section_number": 123,
+      "expected_v4_section_number": 123,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s031.png",
+      "v4_filename": "rat25206_parv_s123_thumbnail.png",
+      "anchoring_error_max": 1.1936717683735942e-08
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 32,
+      "v4_section_number": 127,
+      "expected_v4_section_number": 127,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s032.png",
+      "v4_filename": "rat25206_parv_s127_thumbnail.png",
+      "anchoring_error_max": 1.4569115733276128e-08
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 33,
+      "v4_section_number": 131,
+      "expected_v4_section_number": 131,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s033.png",
+      "v4_filename": "rat25206_parv_s131_thumbnail.png",
+      "anchoring_error_max": 1.6537911914915604e-08
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 34,
+      "v4_section_number": 135,
+      "expected_v4_section_number": 135,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s034.png",
+      "v4_filename": "rat25206_parv_s135_thumbnail.png",
+      "anchoring_error_max": 1.4651407455323895e-08
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 35,
+      "v4_section_number": 139,
+      "expected_v4_section_number": 139,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s035.png",
+      "v4_filename": "rat25206_parv_s139_thumbnail.png",
+      "anchoring_error_max": 1.7568581235638536e-08
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 36,
+      "v4_section_number": 143,
+      "expected_v4_section_number": 143,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s036.png",
+      "v4_filename": "rat25206_parv_s143_thumbnail.png",
+      "anchoring_error_max": 1.9991367374017077e-08
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 37,
+      "v4_section_number": 147,
+      "expected_v4_section_number": 147,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s037.png",
+      "v4_filename": "rat25206_parv_s147_thumbnail.png",
+      "anchoring_error_max": 2.1956714644361108e-08
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 38,
+      "v4_section_number": 151,
+      "expected_v4_section_number": 151,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s038.png",
+      "v4_filename": "rat25206_parv_s151_thumbnail.png",
+      "anchoring_error_max": 1.3892409618521118e-09
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 39,
+      "v4_section_number": 155,
+      "expected_v4_section_number": 155,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s039.png",
+      "v4_filename": "rat25206_parv_s155_thumbnail.png",
+      "anchoring_error_max": 3.710097749853869e-10
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 40,
+      "v4_section_number": 159,
+      "expected_v4_section_number": 159,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s040.png",
+      "v4_filename": "rat25206_parv_s159_thumbnail.png",
+      "anchoring_error_max": 9.39647026854118e-10
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 41,
+      "v4_section_number": 163,
+      "expected_v4_section_number": 163,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s041.png",
+      "v4_filename": "rat25206_parv_s163_thumbnail.png",
+      "anchoring_error_max": 2.270395853612439e-08
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 42,
+      "v4_section_number": 167,
+      "expected_v4_section_number": 167,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s042.png",
+      "v4_filename": "rat25206_parv_s167_thumbnail.png",
+      "anchoring_error_max": 3.979112091906378e-09
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 43,
+      "v4_section_number": 171,
+      "expected_v4_section_number": 171,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s043.png",
+      "v4_filename": "rat25206_parv_s171_thumbnail.png",
+      "anchoring_error_max": 1.9029368185374818e-08
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 44,
+      "v4_section_number": 175,
+      "expected_v4_section_number": 175,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s044.png",
+      "v4_filename": "rat25206_parv_s175_thumbnail.png",
+      "anchoring_error_max": 6.819474826849636e-09
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 45,
+      "v4_section_number": 179,
+      "expected_v4_section_number": 179,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s045.png",
+      "v4_filename": "rat25206_parv_s179_thumbnail.png",
+      "anchoring_error_max": 2.0219514277296236e-08
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 46,
+      "v4_section_number": 183,
+      "expected_v4_section_number": 183,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s046.png",
+      "v4_filename": "rat25206_parv_s183_thumbnail.png",
+      "anchoring_error_max": 1.8979531257387605e-08
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 47,
+      "v4_section_number": 187,
+      "expected_v4_section_number": 187,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s047.png",
+      "v4_filename": "rat25206_parv_s187_thumbnail.png",
+      "anchoring_error_max": 6.105349623433676e-09
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 48,
+      "v4_section_number": 191,
+      "expected_v4_section_number": 191,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s048.png",
+      "v4_filename": "rat25206_parv_s191_thumbnail.png",
+      "anchoring_error_max": 3.414113250715863e-08
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 49,
+      "v4_section_number": 195,
+      "expected_v4_section_number": 195,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s049.png",
+      "v4_filename": "rat25206_parv_s195_thumbnail.png",
+      "anchoring_error_max": 1.3916017765902566e-07
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 50,
+      "v4_section_number": 199,
+      "expected_v4_section_number": 199,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s050.png",
+      "v4_filename": "rat25206_parv_s199_thumbnail.png",
+      "anchoring_error_max": 7.866572171444375e-09
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 51,
+      "v4_section_number": 203,
+      "expected_v4_section_number": 203,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s051.png",
+      "v4_filename": "rat25206_parv_s203_thumbnail.png",
+      "anchoring_error_max": 9.336620365729686e-09
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 52,
+      "v4_section_number": 207,
+      "expected_v4_section_number": 207,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s052.png",
+      "v4_filename": "rat25206_parv_s207_thumbnail.png",
+      "anchoring_error_max": 1.9646646531867873e-09
+    },
+    {
+      "animal_id": "25206",
+      "legacy_section_number": 53,
+      "v4_section_number": 211,
+      "expected_v4_section_number": 211,
+      "mapping_formula_match": true,
+      "legacy_filename": "1301_4164_5986_Ext_00006a_PVRat_25206_Samp1__s053.png",
+      "v4_filename": "rat25206_parv_s211_thumbnail.png",
+      "anchoring_error_max": 3.4950840444025744e-08
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "frozen_date": "2026-08-01",
+  "status": "frozen_before_readiness_integration",
+  "required_formal_bindings": [
+    "record pressure evidence asset ID to manifest asset",
+    "record temperature evidence asset ID to manifest asset",
+    "record evidence SHA-256 equal to manifest asset SHA-256",
+    "record parameter-set ID equal to asset protocol ID",
+    "record evidence method compatible with asset type",
+    "asset license explicitly reusable",
+    "formal acoustic field asset linked to a hashed acoustic audit",
+    "formal acoustic audit has all provenance and registered-field gates open"
+  ],
+  "rejection_rule": "Opaque hashes, self-declared provider strings, unregistered assets, protocol-mismatched assets, and acoustic audits with closed gates must fail before DN54 input is produced."
+}

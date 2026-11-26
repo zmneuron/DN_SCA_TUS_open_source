@@ -1,0 +1,44 @@
+{
+  "response_origin": "simulated_postsynaptic_or_intrinsic_response",
+  "evidence_level": "unvalidated_diagnostic",
+  "source_assets": {
+    "configuration": "/root/work/DN_SCA_TUS_open_source/models/mainline/normal_v2.yaml",
+    "configuration_sha256": "f1e4ad9bc228985efa35425da51b0a2c2b214ba75a12bd921468eefcd426363e",
+    "parameters": "/root/work/DN_SCA_TUS_open_source/models/mainline/normal_v2_parameters.json",
+    "parameters_sha256": "c818cff72990a022f19215ad3536e780de73a3973f13b269c88ca8492938910e"
+  },
+  "effective_parameters": {
+    "I_e": 183.0,
+    "g_Ca_T": 0.0,
+    "g_AHP": 2.5,
+    "tau_syn2": 2.5
+  },
+  "connection_name": "purkinje_to_dn_excitatory_glutamatergic",
+  "cell_type": "dn_excitatory_glutamatergic",
+  "input_times_ms": [
+    100.0,
+    150.0
+  ],
+  "input_relay_delay_ms": 0.1,
+  "synapses": [
+    {
+      "U": 0.5,
+      "delay": 2.0,
+      "receptor_type": 2,
+      "tau_fac": 0.0,
+      "tau_rec": 50.0,
+      "weight": -0.8,
+      "x": 0.0,
+      "synapse_model": "tsodyks2_synapse"
+    }
+  ],
+  "metrics": {
+    "minimum_synaptic_current_pA": -5.864129827251353,
+    "maximum_synaptic_current_pA": 0.0,
+    "charge_pA_ms": -42.01134460642858,
+    "minimum_conductance_nS": -0.0,
+    "maximum_conductance_nS": 0.2528482235314226
+  },
+  "raw_response": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v1/diagnostics/pc_dn_e_synapse/response.npz",
+  "raw_sha256": "d5651e9d4ff6aba808cbb1b133a79814ac115e82db3dcac24207440643af2216"
+}

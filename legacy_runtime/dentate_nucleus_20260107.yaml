@@ -1,0 +1,835 @@
+after_placement:
+  label_microzones:
+    strategy: cerebellar_models.placement.microzones.LabelMicrozones
+    cell_types:
+    - purkinje_cell
+    - dn_excitatory_glutamatergic
+    - dn_inhibitory_gabaergic
+    axis: 0
+    labels:
+    - microzone_1
+    - microzone_2
+    - microzone_3
+    - microzone_4
+cell_types:
+  dn_inhibitory_gabaergic:
+    plotting:
+      display_name: DN_I
+    spatial:
+      density: 1.611e-05
+      morphologies:
+      - dn_inhibitory_gabaergic
+      radius: 7.0
+  io:
+    plotting:
+      display_name: Inferior olivary cells
+    spatial:
+      count: 112
+      radius: 10.0
+  mossy_fibers:
+    spatial:
+      count: 100
+      radius: 1.0
+  purkinje_cell:
+    plotting:
+      display_name: Purkinje cell
+    spatial:
+      morphologies:
+      - PurkinjeCell
+      planar_density: 0.008
+      radius: 15.0
+  dn_excitatory_glutamatergic:
+    plotting:
+      display_name: DN_E
+    spatial:
+      density: 2.51e-05
+      morphologies:
+      - dn_excitatory_glutamatergic
+      radius: 11.5
+connectivity:
+  dn_excitatory_to_inhibitory:
+    presynaptic:
+      cell_types:
+      - dn_excitatory_glutamatergic
+    postsynaptic:
+      cell_types:
+      - dn_inhibitory_gabaergic
+    strategy: bsb.connectivity.AllToAll
+    affinity: 0.2
+  dn_gabaergic_to_gabaergic:
+    affinity: 0.12
+    postsynaptic:
+      cell_types:
+      - dn_inhibitory_gabaergic
+      morphology_labels:
+      - dendrites
+    presynaptic:
+      cell_types:
+      - dn_inhibitory_gabaergic
+      morphology_labels:
+      - axon
+    strategy: bsb.connectivity.VoxelIntersection
+    voxels_post: 150
+    voxels_pre: 150
+  dn_gabaergic_to_excitatory:
+    affinity: 0.15
+    postsynaptic:
+      cell_types:
+      - dn_excitatory_glutamatergic
+    presynaptic:
+      cell_types:
+      - dn_inhibitory_gabaergic
+    strategy: bsb.connectivity.AllToAll
+  dn_inhibitory_gabaergic_to_io:
+    indegree: 6
+    postsynaptic:
+      cell_types:
+      - io
+    presynaptic:
+      cell_types:
+      - dn_inhibitory_gabaergic
+      morphology_labels:
+      - axon
+    strategy: bsb.connectivity.FixedIndegree
+  dn_rim_excitatory_to_excitatory:
+    affinity: 0.08
+    postsynaptic:
+      cell_types:
+      - dn_excitatory_glutamatergic
+      morphology_labels:
+      - dendrites
+    presynaptic:
+      cell_types:
+      - dn_excitatory_glutamatergic
+      morphology_labels:
+      - axon
+    strategy: bsb.connectivity.VoxelIntersection
+    voxels_post: 150
+    voxels_pre: 150
+  io_to_dn_excitatory_glutamatergic:
+    indegree: 10
+    postsynaptic:
+      cell_types:
+      - dn_excitatory_glutamatergic
+    presynaptic:
+      cell_types:
+      - io
+    strategy: bsb.connectivity.FixedIndegree
+  io_to_dn_inhibitory_gabaergic:
+    indegree: 4
+    postsynaptic:
+      cell_types:
+      - dn_inhibitory_gabaergic
+    presynaptic:
+      cell_types:
+      - io
+    strategy: bsb.connectivity.FixedIndegree
+  io_to_purkinje:
+    indegree: 1
+    postsynaptic:
+      cell_types:
+      - purkinje_cell
+    presynaptic:
+      cell_types:
+      - io
+    strategy: bsb.connectivity.FixedIndegree
+  io_to_io:
+    indegree: 4
+    postsynaptic:
+      cell_types:
+      - io
+    presynaptic:
+      cell_types:
+      - io
+    strategy: bsb.connectivity.FixedIndegree
+  mossy_fibers_to_dn_excitatory_glutamatergic:
+    indegree: 5
+    postsynaptic:
+      cell_types:
+      - dn_excitatory_glutamatergic
+    presynaptic:
+      cell_types:
+      - mossy_fibers
+    strategy: bsb.connectivity.FixedIndegree
+  mossy_fibers_to_dn_excitatory_glutamatergic_slow:
+    indegree: 5
+    postsynaptic:
+      cell_types:
+      - dn_excitatory_glutamatergic
+    presynaptic:
+      cell_types:
+      - mossy_fibers
+    strategy: bsb.connectivity.FixedIndegree
+  mossy_fibers_to_dn_inhibitory_gabaergic:
+    indegree: 5
+    postsynaptic:
+      cell_types:
+      - dn_inhibitory_gabaergic
+    presynaptic:
+      cell_types:
+      - mossy_fibers
+    strategy: bsb.connectivity.FixedIndegree
+  mossy_fibers_to_purkinje:
+    indegree: 35
+    postsynaptic:
+      cell_types:
+      - purkinje_cell
+    presynaptic:
+      cell_types:
+      - mossy_fibers
+    strategy: bsb.connectivity.FixedIndegree
+  purkinje_to_dn_excitatory_glutamatergic:
+    indegree: 50
+    postsynaptic:
+      cell_types:
+      - dn_excitatory_glutamatergic
+      morphology_labels:
+      - dendrites
+    presynaptic:
+      cell_types:
+      - purkinje_cell
+      morphology_labels:
+      - axon
+    strategy: bsb.connectivity.FixedIndegree
+  purkinje_to_dn_inhibitory_gabaergic:
+    indegree: 35
+    postsynaptic:
+      cell_types:
+      - dn_inhibitory_gabaergic
+      morphology_labels:
+      - dendrites
+    presynaptic:
+      cell_types:
+      - purkinje_cell
+      morphology_labels:
+      - axon
+    strategy: bsb.connectivity.FixedIndegree
+morphologies:
+- file: ./morphologies/PurkinjeCell.swc
+  parser:
+    tags:
+      '16':
+      - axon
+      - AIS
+      '17':
+      - axon
+      - AIS_K
+      '18':
+      - axon
+      - axonmyelin
+      '19':
+      - axon
+      - nodes
+      '20':
+      - dendrites
+      - basal
+      '21':
+      - dendrites
+      - pf_targets
+      - sc_targets
+      '22':
+      - dendrites
+      - aa_targets
+      - sc_targets
+  pipeline:
+  - axis1: 1
+    axis2: 2
+    func: swap_axes
+- file: ./morphologies/dcn_p.swc
+  name: dn_excitatory_glutamatergic
+  parser:
+    tags:
+      '1':
+      - soma
+      '2':
+      - axon
+      '3':
+      - dendrites
+  pipeline:
+  - axis1: 1
+    axis2: 2
+    func: swap_axes
+- file: ./morphologies/dcn_I.swc
+  name: dn_inhibitory_gabaergic
+  parser:
+    tags:
+      '1':
+      - soma
+      '2':
+      - axon
+      '3':
+      - dendrites
+  pipeline:
+  - axis1: 1
+    axis2: 2
+    func: swap_axes
+name: Dentate Nucleus Core Circuit Configuration
+components:
+- cerebellar_models.nest_models.build_models
+network:
+  chunk_size:
+  - 100.0
+  - 100.0
+  - 100.0
+  x: 250.0
+  y: 180.0
+  z: 420.0
+packages:
+- cerebellar-models~=0.7.0
+- bsb~=6.0
+- bsb-nest~=6.0
+partitions:
+  dn_rim_dorsal:
+    origin:
+    - 0
+    - 0
+    - 20
+    thickness: 200.0
+  io_layer:
+    thickness: 50.0
+  purkinje_layer:
+    thickness: 5.0
+  mf_layer:
+    origin:
+    - 0
+    - 0
+    - 220
+    thickness: 35.0
+placement:
+  dn_rim_placement:
+    cell_types:
+    - dn_excitatory_glutamatergic
+    - dn_inhibitory_gabaergic
+    partitions:
+    - dn_rim_dorsal
+    strategy: bsb.placement.RandomPlacement
+  io_layer_placement:
+    cell_types:
+    - io
+    partitions:
+    - io_layer
+    strategy: bsb.placement.RandomPlacement
+  purkinje_layer_placement:
+    angle: 86.5
+    cell_types:
+    - purkinje_cell
+    partitions:
+    - purkinje_layer
+    spacing_x: 50.0
+    strategy: bsb.placement.ParallelArrayPlacement
+  mf_layer_placement:
+    cell_types:
+    - mossy_fibers
+    partitions:
+    - mf_layer
+    strategy: bsb.placement.RandomPlacement
+regions:
+  dentate_nucleus:
+    children:
+    - dn_rim_dorsal
+    type: group
+  inferior_olivary:
+    children:
+    - io_layer
+    type: group
+simulations:
+  nest_basal_activity:
+    cell_models:
+      dn_inhibitory_gabaergic:
+        constants:
+          A1: 32.0
+          A2: 20.0
+          C_m: 45.0
+          E_L: -70.0
+          E_rev1: 0
+          E_rev2: -80
+          I_e: 153.5
+          V_m: -70.0
+          V_reset: -70
+          V_th: -52.0
+          k_1: 0.35
+          k_2: 0.22
+          k_adap: 0.55
+          lambda_0: 0.95
+          t_ref: 4.0
+          tau_V: 1.2
+          tau_m: 20
+          tau_syn1: 1.2
+          tau_syn2: 25.0
+          Ca_0: 0.05
+          tau_Ca: 30.0
+          k_Ca: 0.004
+          E_Ca: 120.0
+          g_VGCC: 6.5
+          V_half: -20.0
+          k_v: 7.0
+          tau_m_VGCC: 2.0
+          eta: 1.0
+          beta_Ca: 2.0e-05
+          g_AHP: 1.5
+          Kd_Ca: 0.15
+          E_K: -80.0
+        model: eglif_cond_alpha_multisyn_ca
+      io:
+        constants:
+          A1: 1810.923
+          A2: 1358.197
+          C_m: 200
+          E_L: -60.0
+          E_rev1: 0
+          E_rev2: -80
+          I_e: 2.0
+          V_m: -60.0
+          V_reset: -45
+          V_th: -35
+          k_1: 0.191
+          k_2: 0.091
+          k_adap: 1.928
+          lambda_0: 1.2
+          t_ref: 1
+          tau_V: 0.8
+          tau_m: 11
+          tau_syn1: 1
+          tau_syn2: 60
+          Ca_0: 0.05
+          tau_Ca: 50.0
+          k_Ca: 0.0035
+          E_Ca: 120.0
+          g_VGCC: 11.0
+          V_half: -30.0
+          k_v: 5.5
+          tau_m_VGCC: 3.0
+          eta: 1.0
+          beta_Ca: 8.0e-05
+          g_AHP: 3.0
+          Kd_Ca: 0.12
+          E_K: -80.0
+        model: eglif_cond_alpha_multisyn_ca
+      mossy_fibers:
+        model: parrot_neuron
+      purkinje_cell:
+        constants:
+          A1: 157.622
+          A2: 172.622
+          C_m: 334
+          E_L: -65.0
+          E_rev1: 0
+          E_rev2: -80
+          I_e: 706.5
+          V_m: -65.0
+          V_reset: -69
+          V_th: -50
+          k_1: 0.195
+          k_2: 0.041
+          k_adap: 0.1
+          lambda_0: 0.5
+          t_ref: 2.0
+          tau_V: 2.0
+          tau_m: 20
+          tau_syn1: 1.1
+          tau_syn2: 2.8
+          Ca_0: 0.05
+          tau_Ca: 20.0
+          k_Ca: 0.004
+          E_Ca: 120.0
+          g_VGCC: 40.0
+          V_half: -20.0
+          k_v: 5.5
+          tau_m_VGCC: 3.0
+          eta: 1.0
+          beta_Ca: 2.0e-05
+          g_AHP: 3.0
+          Kd_Ca: 0.12
+          E_K: -80.0
+        model: eglif_cond_alpha_multisyn_ca
+      dn_excitatory_glutamatergic:
+        constants:
+          A1: 60.0
+          A2: 35.0
+          C_m: 142.0
+          E_L: -65.0
+          E_rev1: 0
+          E_rev2: -80
+          I_e: 64.7
+          V_m: -65.0
+          V_reset: -68
+          V_th: -46.0
+          k_1: 0.6
+          k_2: 0.4
+          k_adap: 0.9
+          lambda_0: 1.3
+          t_ref: 0.6
+          tau_V: 1.8
+          tau_m: 20
+          tau_syn1: 1.2
+          tau_syn2: 2.5
+          tau_syn3: 100.0
+          Ca_0: 0.05
+          tau_Ca: 10.0
+          k_Ca: 0.004
+          E_Ca: 120.0
+          g_VGCC: 18.0
+          V_half: -30.0
+          k_v: 6.0
+          tau_m_VGCC: 4.0
+          eta: 1.0
+          beta_Ca: 3.3e-05
+          g_AHP: 2.5
+          Kd_Ca: 0.2
+          E_K: -80.0
+        model: eglif_cond_alpha_multisyn_ca
+    connection_models:
+      io_to_purkinje:
+        synapse:
+          U: 0.9
+          delay: 4.0
+          model: tsodyks2_synapse
+          receptor_type: 1
+          tau_fac: 0.0
+          tau_rec: 100.0
+          weight: 30.0
+          x: 0.0
+      mossy_fibers_to_dn_excitatory_glutamatergic:
+        synapse:
+          U: 0.35
+          delay: 1.5
+          model: tsodyks2_synapse
+          receptor_type: 1
+          tau_fac: 250.0
+          tau_rec: 500.0
+          weight: 1.5
+          x: 0.0
+      mossy_fibers_to_dn_excitatory_glutamatergic_slow:
+        synapse:
+          U: 0.35
+          delay: 1.5
+          model: tsodyks2_synapse
+          receptor_type: 3
+          tau_fac: 0.0
+          tau_rec: 500.0
+          weight: 1.5
+          x: 0.0
+      mossy_fibers_to_dn_inhibitory_gabaergic:
+        synapse:
+          U: 0.4
+          delay: 1.5
+          model: tsodyks2_synapse
+          receptor_type: 1
+          tau_fac: 0.0
+          tau_rec: 500.0
+          weight: 1.5
+          x: 0.0
+      mossy_fibers_to_purkinje:
+        synapse:
+          U: 0.3
+          delay: 4.5
+          model: tsodyks2_synapse
+          receptor_type: 1
+          tau_fac: 0.0
+          tau_rec: 400.0
+          weight: 0.5
+          x: 0.0
+      purkinje_to_dn_excitatory_glutamatergic:
+        synapse:
+          U: 0.5
+          delay: 2.0
+          model: tsodyks2_synapse
+          receptor_type: 2
+          tau_fac: 0.0
+          tau_rec: 50.0
+          weight: -1.2
+          x: 0.0
+      purkinje_to_dn_inhibitory_gabaergic:
+        synapse:
+          U: 0.5
+          delay: 3.5
+          model: tsodyks2_synapse
+          receptor_type: 2
+          tau_fac: 0.0
+          tau_rec: 50.0
+          weight: -0.084
+          x: 0.0
+      io_to_dn_excitatory_glutamatergic:
+        synapse:
+          U: 0.7
+          delay: 4.0
+          model: tsodyks2_synapse
+          receptor_type: 1
+          tau_fac: 0.0
+          tau_rec: 400.0
+          weight: 0.4
+          x: 0.0
+      io_to_dn_inhibitory_gabaergic:
+        synapse:
+          U: 0.6
+          delay: 4.0
+          model: tsodyks2_synapse
+          receptor_type: 1
+          tau_fac: 0.0
+          tau_rec: 500.0
+          weight: 0.5
+          x: 0.0
+      dn_inhibitory_gabaergic_to_io:
+        synapse:
+          U: 0.5
+          delay: 4.5
+          model: tsodyks2_synapse
+          receptor_type: 2
+          tau_fac: 0.0
+          tau_rec: 25.0
+          weight: -0.045
+          x: 0.0
+      io_to_io:
+        synapse:
+          delay: 0.1
+          model: static_synapse
+          receptor_type: 1
+          weight: 0.15
+      dn_excitatory_to_inhibitory:
+        synapse:
+          U: 0.5
+          delay: 1.5
+          model: tsodyks2_synapse
+          receptor_type: 1
+          tau_fac: 0.0
+          tau_rec: 100.0
+          weight: 0.4
+          x: 0.0
+      dn_gabaergic_to_excitatory:
+        synapse:
+          U: 0.5
+          delay: 2.0
+          model: tsodyks2_synapse
+          receptor_type: 2
+          tau_fac: 0.0
+          tau_rec: 25.0
+          weight: -0.088
+          x: 0.0
+      dn_rim_excitatory_to_excitatory:
+        synapse:
+          U: 0.5
+          delay: 1.5
+          model: tsodyks2_synapse
+          receptor_type: 1
+          tau_fac: 0.0
+          tau_rec: 100.0
+          weight: 0.27
+          x: 0.0
+      dn_gabaergic_to_gabaergic:
+        synapse:
+          U: 0.5
+          delay: 2.0
+          model: tsodyks2_synapse
+          receptor_type: 2
+          tau_fac: 0.0
+          tau_rec: 25.0
+          weight: -1.30
+          x: 0.0
+    devices:
+      background_noise_full:
+        delay: 0.1
+        device: poisson_generator
+        rate: 15
+        start: 0.0
+        stop: 1500.0
+        targetting:
+          cell_models:
+          - mossy_fibers
+          strategy: cell_model
+        weight: 1.0
+      dn_e_poisson_excitation_full:
+        delay: 0.1
+        device: poisson_generator
+        rate: 15
+        start: 0.0
+        stop: 1500.0
+        targetting:
+          cell_models:
+          - dn_excitatory_glutamatergic
+          strategy: cell_model
+        weight: 0.15
+        receptor_type: 1
+      io_poisson_input_full:
+        delay: 0.1
+        device: poisson_generator
+        rate: 13
+        start: 0.0
+        stop: 1500.0
+        targetting:
+          cell_models:
+          - io
+          strategy: cell_model
+        weight: 0.05
+        receptor_type: 1
+      mossy_fibers_spike_record:
+        delay: 0.1
+        device: spike_recorder
+        targetting:
+          cell_models:
+          - mossy_fibers
+          strategy: cell_model
+      dn_e_spike_record:
+        delay: 0.1
+        device: spike_recorder
+        targetting:
+          cell_models:
+          - dn_excitatory_glutamatergic
+          strategy: cell_model
+      dn_e_voltage_record:
+        delay: 0.1
+        device: multimeter
+        properties:
+        - V_m
+        - I_AHP
+        - I_tus_sonic
+        - I_VGCC
+        - I_Ca_tot
+        - I_syn
+        targetting:
+          cell_models:
+          - dn_excitatory_glutamatergic
+          strategy: cell_model
+        units:
+        - mV
+        - pA
+        - pA
+        - pA
+        - pA
+        - pA
+      dn_e_ca_record:
+        delay: 0.1
+        device: multimeter
+        properties:
+        - Ca_real
+        targetting:
+          cell_models:
+          - dn_excitatory_glutamatergic
+          strategy: cell_model
+        units:
+        - dimensionless
+      dn_i_spike_record:
+        delay: 0.1
+        device: spike_recorder
+        targetting:
+          cell_models:
+          - dn_inhibitory_gabaergic
+          strategy: cell_model
+      dn_i_voltage_record:
+        delay: 0.1
+        device: multimeter
+        properties:
+        - V_m
+        - I_AHP
+        - I_tus_sonic
+        - I_VGCC
+        - I_Ca_tot
+        - I_syn
+        targetting:
+          cell_models:
+          - dn_inhibitory_gabaergic
+          strategy: cell_model
+        units:
+        - mV
+        - pA
+        - pA
+        - pA
+        - pA
+        - pA
+      dn_i_ca_record:
+        delay: 0.1
+        device: multimeter
+        properties:
+        - Ca_real
+        targetting:
+          cell_models:
+          - dn_inhibitory_gabaergic
+          strategy: cell_model
+        units:
+        - dimensionless
+      io_spike_record:
+        delay: 0.1
+        device: spike_recorder
+        targetting:
+          cell_models:
+          - io
+          strategy: cell_model
+      io_voltage_record:
+        delay: 0.1
+        device: multimeter
+        properties:
+        - V_m
+        - I_AHP
+        - I_tus_sonic
+        - I_VGCC
+        - I_Ca_tot
+        - I_syn
+        targetting:
+          cell_models:
+          - io
+          strategy: cell_model
+        units:
+        - mV
+        - pA
+        - pA
+        - pA
+        - pA
+        - pA
+      io_ca_record:
+        delay: 0.1
+        device: multimeter
+        properties:
+        - Ca_real
+        targetting:
+          cell_models:
+          - io
+          strategy: cell_model
+        units:
+        - dimensionless
+      purkinje_spike_record:
+        delay: 0.1
+        device: spike_recorder
+        targetting:
+          cell_models:
+          - purkinje_cell
+          strategy: cell_model
+      purkinje_voltage_record:
+        delay: 0.1
+        device: multimeter
+        properties:
+        - V_m
+        - I_AHP
+        - I_tus_sonic
+        - I_VGCC
+        - I_Ca_tot
+        - I_syn
+        targetting:
+          cell_models:
+          - purkinje_cell
+          strategy: cell_model
+        units:
+        - mV
+        - pA
+        - pA
+        - pA
+        - pA
+        - pA
+      purkinje_ca_record:
+        delay: 0.1
+        device: multimeter
+        properties:
+        - Ca_real
+        targetting:
+          cell_models:
+          - purkinje_cell
+          strategy: cell_model
+        units:
+        - dimensionless
+    duration: 1500
+    modules:
+    - cerebmodule
+    resolution: 0.05
+    seed: 1234
+    simulator: nest
+storage:
+  engine: hdf5
+  root: dentate_nucleus_20260107.hdf5

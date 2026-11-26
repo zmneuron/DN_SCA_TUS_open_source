@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "as_of_date": "2026-07-24",
+  "plan_id": "dn-tus-real-bidirectional-20260724",
+  "overall_status": "software_foundation_complete_external_evidence_blocked",
+  "completed": {
+    "model_and_protocol_freeze": true,
+    "preregistration_contract": true,
+    "freeze_verification_cli": true,
+    "evidence_pack_v2_schema": true,
+    "immutable_trace_import": true,
+    "animal_level_split_leakage_guard": true,
+    "formal_ex_vivo_sample_minimum_guard": true,
+    "formal_in_vivo_control_matrix_guard": true,
+    "dn54_seven_block_bridge": true,
+    "dn54_dn59_input_routing": true,
+    "blocked_extension_nonzero_exit": true,
+    "enhancement_suppression_biphasic_protocol_contract": true,
+    "experiment_handoff_templates": true,
+    "full_test_suite_pass": true
+  },
+  "validation": {
+    "test_count": 211,
+    "failed": 0,
+    "warnings": 12,
+    "warning_class": "third_party_matplotlib_pyparsing_deprecation"
+  },
+  "blocked_external_inputs": {
+    "licensed_registered_ct_mri_atlas": false,
+    "formal_skull_aware_3d_field": false,
+    "hydrophone_validation": false,
+    "dn_e_direct_ultrasound_ephys": false,
+    "dn_i_local_direct_ultrasound_ephys": false,
+    "dn_i_no_direct_ultrasound_ephys": false,
+    "auditory_somatosensory_off_focus_controls": false,
+    "sca_animal_validation": false,
+    "independent_blinded_replication": false
+  },
+  "candidate_state": {
+    "target": "mainline.normal_v2_dn_tus_candidate",
+    "registered": false,
+    "promotion_allowed": false,
+    "mechanism_calibrated_accepted_count": 0
+  },
+  "next_action": "Acquire and import the first real ex_vivo pilot evidence pack without changing frozen model or protocol assets.",
+  "claim_boundary": "The software implementation can enforce evidence contracts but cannot create real anatomy, electrophysiology, animal efficacy, safety, or independent replication evidence."
+}

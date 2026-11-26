@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "contract_id": "sca1-dcn-animal-pseudobulk-v1",
+  "status": "animal_level_dcn_raw_count_pseudobulk_available_with_metadata_conflict_without_functional_or_tus_evidence",
+  "source": {
+    "accession": "GSE246183",
+    "h5ad_sha256": "30dd978249cfc34cbe2474877a698e47e002ba3ac80d3e1f61e45b1cbe6985f4",
+    "h5ad_size_bytes": 10974032516,
+    "table_s1_sha256": "d9e3022eac50ebf8566620317e0969725cc866b81de68609049a77626e18b2b0",
+    "raw_counts_verified": true,
+    "statistical_unit": "animal batch"
+  },
+  "quality_audit": {
+    "dcn_nucleus_count": 2513,
+    "animal_count": 30,
+    "selected_gene_count": 34,
+    "missing_genes": [],
+    "h5ad_genotype_counts": {
+      "WT": 1915,
+      "SCA1": 598
+    },
+    "metadata_genotype_conflict_batches": [
+      "5822",
+      "58231"
+    ],
+    "metadata_timepoint_conflict_batches": []
+  },
+  "analysis": {
+    "animal_gene_rows": 1020,
+    "effect_rows": 578,
+    "primary_mapping": "h5ad obs",
+    "sensitivity_mapping": "Table S1",
+    "large_robust_primary_trend_count": 42,
+    "primary_bh_q_le_0_05_count": 0,
+    "reversal_validation": {
+      "Cacna1g": {
+        "age_directions": {
+          "12wk": "down",
+          "18wk": "down",
+          "24wk": "down",
+          "30wk": "down",
+          "5wk": "down"
+        },
+        "large_robust_trend_ages": [
+          "12wk",
+          "5wk"
+        ],
+        "animal_level_direction_reversal_observed": false,
+        "bh_q_le_0_05_any_age": false
+      },
+      "Gabrb2": {
+        "age_directions": {
+          "12wk": "down",
+          "18wk": "down",
+          "24wk": "up",
+          "30wk": "up",
+          "5wk": "down"
+        },
+        "large_robust_trend_ages": [
+          "12wk",
+          "18wk",
+          "24wk",
+          "5wk"
+        ],
+        "animal_level_direction_reversal_observed": true,
+        "bh_q_le_0_05_any_age": false
+      },
+      "Kcnn2": {
+        "age_directions": {
+          "12wk": "up",
+          "18wk": "up",
+          "24wk": "down",
+          "30wk": "up",
+          "5wk": "down"
+        },
+        "large_robust_trend_ages": [
+          "24wk"
+        ],
+        "animal_level_direction_reversal_observed": true,
+        "bh_q_le_0_05_any_age": false
+      }
+    }
+  },
+  "mechanism_decision": {
+    "animal_pseudobulk_replication_available": true,
+    "metadata_conflict_present": true,
+    "primary_h5ad_mapping_author_corrected": true,
+    "primary_mapping_resolved_by_author_notebook": true,
+    "table_s1_mapping_inference_allowed": false,
+    "published_cell_distribution_directions_fully_validated": false,
+    "functional_current_change_identified": false,
+    "dn_subtype_specific_disease_state_identified": false,
+    "direct_dn_ultrasound_response_identified": false,
+    "absolute_conductance_fit_allowed": false,
+    "state_dependent_tus_mechanism_matrix_allowed": false,
+    "sca_tus_efficacy_testing_allowed": false,
+    "direct_dn_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  },
+  "limitations": [
+    "The deposited h5ad contains author-corrected labels for two 30-week batches while Table S1 retains the original exchanged labels.",
+    "The Table S1 mouse cluster count columns are inconsistent with corrected h5ad counts and are excluded from composition inference.",
+    "Several animals have very few DCN nuclei, reducing pseudobulk stability.",
+    "DCN transcript counts do not identify projection-defined DN_E, DN_I_local or DN_I_NO cells or functional currents.",
+    "No ultrasound exposure is present in this dataset."
+  ]
+}

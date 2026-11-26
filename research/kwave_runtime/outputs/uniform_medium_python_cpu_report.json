@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "date": "2026-07-16",
+  "backend": "python",
+  "device": "cpu",
+  "architecture": "aarch64",
+  "python": "3.10.12",
+  "kwave_version": "0.6.3rc1",
+  "kwave_commit": "8e738e140b3002a2d97d76c1681490462089f64c",
+  "grid_shape": [
+    16,
+    16
+  ],
+  "spacing_m": 0.0001,
+  "time_steps": 12,
+  "time_step_s": 1e-08,
+  "elapsed_seconds": 0.19308105995878577,
+  "pressure_shape": [
+    256,
+    12
+  ],
+  "pressure_peak_max": 0.9999999999999999,
+  "pressure_peak_mean": 0.041110533461550025,
+  "output": "research/kwave_runtime/outputs/uniform_medium_python_cpu_pressure.npz",
+  "output_sha256": "5b57021858dbc4efa219f5dc36098119e22168eb225b75b7b37d306f898591f1",
+  "omp_num_threads": "8"
+}

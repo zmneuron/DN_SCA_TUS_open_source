@@ -1,0 +1,296 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+
+   
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.11.0/umd/popper.min.js" integrity="sha384-b/U6ypiBEHpOf/4+1nzFpr53nxSS+GLCkfwBdFNTxtclqqenISfwAzpKaMNFNmj4" crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script>  
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-table/1.17.1/bootstrap-table.min.css" integrity="sha512-zfridm8+ad8KSyxzl1REhqDP5975y8Q0AYaF22bcVGOnaVxlekxODmCGu0TP+Kbk3JbiNK5ENTHs7pT+yf+rBA==" crossorigin="anonymous"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-table/1.17.1/bootstrap-table.min.js" integrity="sha512-KtafFo5oE7fpMVyO/gXFnwsAXeGwl8Kxyikp1SCtMc+mXrvzO7WP1Zs70gSNmkcrBd9PS3byB/HFKvAVKtTWdg==" crossorigin="anonymous"></script>
+    <script src='/static/csrf-support.js'></script>
+    <script>$(()=>{$("#cookiebannerbutton").click(()=>{$("#cookiebanner").hide();$.get("/cookieaccept");});});</script>
+
+
+  <style>.lb-col{text-align:center;background-color:#f6f8f8}.blue-col{background-color:#d2e0dd}.btn1{background-color:transparent;color:#000;border:transparent 0}.btn2{background-color:#c7d5d6;color:#000;border:#1b3638}.border{padding:10px}.navbar-for{align-items:right}.navbar-toggler{position:absolute;right:0}.dropdown-submenu{position:relative}.dropdown-submenu .dropdown-menu{top:0;left:100%;margin-top:-1px}.nav-item{padding-right:10px}.col-md-1{margin-left:25px}.rightaligned{text-align:start}.gentable{text-align:right;width:180px;border-bottom:1px solid #e9e9e9;padding-right:5px}.card{background-color:transparent;border:transparent}.icon-bar{color:#000;border-color:#000;background-color:#000}.bg-modeldb{background-color:#ffffef!important}h1{font-size:1.8rem}h2{font-size:1.5rem}.lightgray{background-color:#d3d3d3}</style>
+      <meta property="og:site_name" content="ModelDB"/>
+
+      <title>ModelDB: search: deep cerebellar nuclei</title>
+                                 
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->        
+
+    
+    
+
+    
+<style>.search_result{padding-top:1em}</style>
+
+
+</head>
+<body>
+    <nav class="navbar navbar-expand-md navbar-light bg-light bg-modeldb" style="border-bottom: 1px solid black">
+        <a class="navbar-brand" href="/"><img class="d-inline-block align-top" src="/static/modeldb/modeldb-icon.svg" style="width:2.75em; position: absolute; left: 0.2em; top: 0em"/><span style="margin-left: 3em;">ModelDB</span></a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav mr-auto">
+            
+                <li class="nav-item">
+                    
+                        <a class="nav-link" href="/login?next=/search%3Fq%3Ddeep%2Bcerebellar%2Bnuclei">Login</a>
+                    
+                </li>
+            
+
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    Browse
+                </a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink" style="padding:15px">
+                    <a class="dropdown-item" href="/ListByModelName">By Name</a>
+                    <a class="dropdown-item" href="/ListByAnyAuthor">By Author</a>
+                    <a class="dropdown-item" href="/implementers">By Implementer</a>
+                    <a class="dropdown-item" href="/FindBySimulator">By Simulator</a>
+                    <a class="dropdown-item" href="/FindByConcept">By Topic</a>
+                    <a class="dropdown-item" href="/FindByCurrent">By Current</a>
+                    <a class="dropdown-item" href="/FindByRegionList">By Cell Type</a>
+                    <a class="dropdown-item" href="/regions">By Species or Region</a>
+                    <a href="/search?modeltype=Connectionist+Network%3B+Realistic+Network%3B+" class="dropdown-item">Network models</a>
+                    <a href="/ModelList/52404" class="dropdown-item">Pathology models</a>
+                    <a href="#" class="dropdown-item disabled">Papers with models</a>
+                </div>
+            </li>
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" role="button" aria-expanded="False">Analysis</a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink" style="padding:15px">
+                    <a class="dropdown-item" href="/top-papers">Top references</a>
+                    <a class="dropdown-item" href="/trends">Trends</a>
+                </div>
+            </li>
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" role="button" aria-expanded="False">More</a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink" style="padding:15px">
+                    <a class="dropdown-item" href="/search">Advanced search</a>
+                    <a class="dropdown-item" href="/help">Help</a>
+                    <hr style="width:75%"/>
+                    <a class="dropdown-item" href="/api">API documentation</a>
+                    <a class="dropdown-item" href="/ptrm">Papers that reference ModelDB</a>
+                    <a class="dropdown-item" href="/publications">ModelDB + SenseLab publications</a>
+                    <!-- <a class="dropdown-item" href="https://neuron.yale.edu/neuron/static/mailinglistmanager.php?list=senselab">SenseLab mailing list</a> -->
+                    <a class="dropdown-item" href="/mdbresources">Related resources</a>
+                    <a class="dropdown-item" href="/eco">Computational Neuroscience ecosystem</a>
+                    <a class="dropdown-item" href="https://github.com/modeldbrepository">Models in a git repository</a>
+                </div>
+            </li>
+          </ul>
+          <form class="form-inline navbar-form" action="/search">
+            <input class="form-control" name="q" type="text" placeholder="Search">
+            <!--
+                <button class="btn btn-success-outline" type="submit"><i class="fa fa-search"></i></button>
+            -->
+          </form>
+        </div>
+      </nav>
+
+
+  
+    <div class="row maincontainer" style="margin-left: 0.5em; margin-right: 0.5em;">
+    <!-- Page Content -->
+    <div class="container" style="padding-top: 1em">
+        
+<center>
+    <h1>Search results</h1>
+</center>
+
+        
+<div class="row">
+    <div class="col-md-2">
+        <!-- Side Widget Well... e.g. put divs with class well here -->
+        
+    <div class="well">
+        <p>
+            <b>Searched for:</b><br>
+            deep cerebellar nuclei
+        </p>
+
+        
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+                <a href="#papers">Papers</a><br><br>
+            
+        
+    </div>
+
+    </div>
+    <div class="col-md-10">
+        
+<div class="row">
+        <div class="col-lg-12">
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <h2 id="papers">Papers</h2>
+    
+        <div class="search_result">
+            <a href="/citations/136182">Alviña K, Khodakhah K. (2008).</a> Selective regulation of spontaneous activity of neurons of the deep cerebellar nuclei by N-type calcium channels in juvenile rats. <i><a href="https://doi.org/10.1113/jphysiol.2007.148197">The Journal of physiology</a></i>. 586 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=18372310">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/136185">Anchisi D, Scelfo B, Tempia F. (2001).</a> Postsynaptic currents in deep cerebellar nuclei. <i><a href="https://doi.org/10.1152/jn.2001.85.1.323">Journal of neurophysiology</a></i>. 85 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=11152732">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/84865">De Schutter E, Jaeger D, Steuber V. (2004).</a> Passive models of neurons in the deep cerebellar nuclei: the effect of reconstruction errors <i><a href="https://doi.org/10.1016/j.neucom.2004.01.095">Neurocomputing</a></i>. 58-60
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/136199">Gardner EP, Fuchs AF. (1975).</a> Single-unit responses to natural vestibular stimuli and eye movements in deep cerebellar nuclei of the alert rhesus monkey. <i><a href="https://doi.org/10.1152/jn.1975.38.3.627">Journal of neurophysiology</a></i>. 38 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=1079240">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/28331">Gauck V, Jaeger D. (2000).</a> The control of rate and timing of spikes in the deep cerebellar nuclei by inhibition. <i><a href="https://doi.org/10.1523/JNEUROSCI.20-08-03006.2000">The Journal of neuroscience : the official journal of the Society for Neuroscience</a></i>. 20 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=10751453">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/136200">Gauck V, Jaeger D. (2003).</a> The contribution of NMDA and AMPA conductances to the control of spiking in neurons of the deep cerebellar nuclei. <i><a href="https://doi.org/10.1523/JNEUROSCI.23-22-08109.2003">The Journal of neuroscience : the official journal of the Society for Neuroscience</a></i>. 23 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=12954873">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/229373">Gauck V, Thomann M, Jaeger D, Borst A. (2001).</a> Spatial distribution of low- and high-voltage-activated calcium currents in neurons of the deep cerebellar nuclei. <i><a href="https://doi.org/10.1523/JNEUROSCI.21-15-j0004.2001">The Journal of neuroscience : the official journal of the Society for Neuroscience</a></i>. 21 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=11459879">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/115719">Goldman-Wohl DS, Chan E, Baird D, Heintz N. (1994).</a> Kv3.3b: a novel Shaw type potassium channel expressed in terminally differentiated cerebellar Purkinje cells and deep cerebellar nuclei. <i><a href="https://doi.org/10.1523/JNEUROSCI.14-02-00511.1994">The Journal of neuroscience : the official journal of the Society for Neuroscience</a></i>. 14 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=8301351">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/76201">Ikai Y, Takada M, Shinonaga Y, Mizuno N. (1992).</a> Dopaminergic and non-dopaminergic neurons in the ventral tegmental area of the rat project, respectively, to the cerebellar cortex and deep cerebellar nuclei. <i><a href="https://doi.org/10.1016/0306-4522(92)90310-x">Neuroscience</a></i>. 51 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=1362601">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/136247">Jaeger D, Sangrey TD. (2005).</a> Currents underlying hyperpolarization-induced rebound spiking in deep cerebellar nuclei neurons <i>Society for Neuroscience Abstract 179.10</i>. 
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/51520">Jahnsen H. (1986).</a> Electrophysiological characteristics of neurones in the guinea-pig deep cerebellar nuclei in vitro. <i><a href="https://doi.org/10.1113/jphysiol.1986.sp016001">The Journal of physiology</a></i>. 372 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=3723407">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/102205">Jahnsen H. (1986).</a> Extracellular activation and membrane conductances of neurones in the guinea-pig deep cerebellar nuclei in vitro. <i><a href="https://doi.org/10.1113/jphysiol.1986.sp016002">The Journal of physiology</a></i>. 372 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=2425083">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/180998">Luque NR, Garrido JA, Carrillo RR, D'Angelo E, Ros E. (2014).</a> Fast convergence of learning requires plasticity between inferior olive and deep cerebellar nuclei in a manipulation task: a closed-loop robotic simulation. <i><a href="https://doi.org/10.3389/fncom.2014.00097">Frontiers in computational neuroscience</a></i>. 8 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=25177290">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/151197">Morishita W, Sastry BR. (1996).</a> Postsynaptic mechanisms underlying long-term depression of GABAergic transmission in neurons of the deep cerebellar nuclei. <i><a href="https://doi.org/10.1152/jn.1996.76.1.59">Journal of neurophysiology</a></i>. 76 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=8836209">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/2005489">Moscato L et al. (2019).</a> Long-Lasting Response Changes in Deep Cerebellar Nuclei in vivo Correlate With Low-Frequency Oscillations. <i><a href="https://doi.org/10.3389/fncel.2019.00084">Frontiers in cellular neuroscience</a></i>. 13 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=30894802">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/51537">Muri R, Knöpfel T. (1994).</a> Activity induced elevations of intracellular calcium concentration in neurons of the deep cerebellar nuclei. <i><a href="https://doi.org/10.1152/jn.1994.71.1.420">Journal of neurophysiology</a></i>. 71 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=8158239">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/151201">Ouardouz M, Sastry BR. (2000).</a> Mechanisms underlying LTP of inhibitory synaptic transmission in the deep cerebellar nuclei. <i><a href="https://doi.org/10.1152/jn.2000.84.3.1414">Journal of neurophysiology</a></i>. 84 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=10980014">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/136220">Rowland NC, Jaeger D. (2005).</a> Coding of tactile response properties in the rat deep cerebellar nuclei. <i><a href="https://doi.org/10.1152/jn.00285.2005">Journal of neurophysiology</a></i>. 94 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=16061491">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/150007">Sastry BR, Morishita W, Yip S, Shew T. (1997).</a> GABA-ergic transmission in deep cerebellar nuclei. <i><a href="https://doi.org/10.1016/s0301-0082(97)00033-6">Progress in neurobiology</a></i>. 53 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=9364613">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/153156">Uusisaari M, Knöpfel T. (2008).</a> GABAergic synaptic communication in the GABAergic and non-GABAergic cells in the deep cerebellar nuclei. <i><a href="https://doi.org/10.1016/j.neuroscience.2008.07.060">Neuroscience</a></i>. 156 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=18755250">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/136233">Uusisaari M, Obata K, Knöpfel T. (2007).</a> Morphological and electrophysiological properties of GABAergic and non-GABAergic cells in the deep cerebellar nuclei. <i><a href="https://doi.org/10.1152/jn.00974.2006">Journal of neurophysiology</a></i>. 97 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=17093116">PubMed</a>]
+        </div>
+    
+        <div class="search_result">
+            <a href="/citations/2012513">Wilson GW, Garthwaite J. (2010).</a> Hyperpolarization-activated ion channels as targets for nitric oxide signalling in deep cerebellar nuclei. <i><a href="https://doi.org/10.1111/j.1460-9568.2010.07226.x">The European journal of neuroscience</a></i>. 31 [<a href="https://www.ncbi.nlm.nih.gov/pubmed?holding=modeldb&term=20529121">PubMed</a>]
+        </div>
+    
+    <br>
+
+
+    </div>
+</div>
+
+    </div>
+
+    <!-- Footer -->
+<footer>
+    <hr/>
+    <div class="row">
+        <div class="col-lg-12">
+            <p>This database was founded as part of the SenseLab project which was supported by the Human Brain Project (NIDCD, NIMH, NIA, NICD, NINDS), by MURI (Multidisciplinary University Research Initiative), and by R01 DC 009977 from the National Institute for Deafness and other Communication Disorders.</p>
+            <div style="clear:both"></div>
+            <div><p><a href="/howtocite">How to cite and terms of use.</a> &middot; <a href="/privacy-policy">Privacy policy.</a> &middot; Questions? Contact the <a href="mailto:curator@modeldb.science">curator</a>. &middot; Find an issue or want to contribute? Visit our <a href="https://github.com/mcdougallab/modeldb">GitHub page</a>.</p></div>
+        </div>
+        <!-- /.col-lg-12 -->
+    </div>
+</footer>
+
+    </div>
+    
+        <div style="position:fixed; bottom:0px; background-color: black; color: white; padding:1em" id="cookiebanner">
+            <div class="row">
+                <div class="col-sm-8">
+                    This website requires cookies and limited processing of your personal data in order to function. By continuing to browse 
+                    or otherwise use this site, you are agreeing to this use. See our <a href="/privacy-policy" style="color:white;text-decoration: underline;">Privacy policy</a> and
+                    <a href="/howtocite" style="color:white;text-decoration: underline;">how to cite and terms of use.</a> 
+                </div>
+                <div class="col-sm-4 my-auto">
+                    <button id="cookiebannerbutton" type="button" class="btn btn-primary" style="width:100%">I agree; hide this banner</button>
+                </div>
+        </div>
+     
+</body>
+</html>

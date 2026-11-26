@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "files": [
+    "normal_population_metrics.csv",
+    "normal_intrinsic_metrics.csv",
+    "normal_rebound_metrics.csv",
+    "normal_pc_pause_transfer.csv",
+    "normal_synaptic_dynamics.csv",
+    "normal_cross_seed_summary.csv",
+    "analysis_diagnostics.csv"
+  ],
+  "silent_zero_fill": true,
+  "active_neuron_median": true,
+  "analyzed_run_count": 10,
+  "duplicate_recorders_skipped": 10,
+  "status": "available",
+  "diagnostics": [],
+  "physiology_validation": "not_evaluated",
+  "intrinsic_rows_kind": "network_spike_statistics_not_single_cell_protocol",
+  "boundary": "Spontaneous spikes do not establish intrinsic, rebound, pause or synaptic physiology."
+}

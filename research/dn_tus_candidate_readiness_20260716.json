@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "candidate_model_id": "mainline.normal_v2_dn_tus_candidate",
+  "status": "blocked",
+  "candidate_creation_allowed": false,
+  "registry_entry_present": false,
+  "checks": [
+    {
+      "check": "real_kwave_field",
+      "passed": false,
+      "status": "blocked_missing_formal_3d_dn_registration",
+      "path": "/root/work/DN_SCA_TUS_open_source/assets/acoustic/real_field_status.json"
+    },
+    {
+      "check": "three_independent_dn_response_datasets",
+      "passed": false,
+      "status": "blocked_missing_dn_cell_data",
+      "cell_types": {
+        "dn_excitatory_glutamatergic": {
+          "status": "blocked_missing_dn_cell_data",
+          "direct_experimental_points": 0
+        },
+        "dn_inhibitory_local": {
+          "status": "blocked_missing_dn_cell_data",
+          "direct_experimental_points": 0
+        },
+        "dn_inhibitory_nucleo_olivary": {
+          "status": "blocked_missing_dn_cell_data",
+          "direct_experimental_points": 0
+        }
+      },
+      "path": "/root/work/DN_SCA_TUS_open_source/research/dn_tus_cell_response/evidence_status.json"
+    },
+    {
+      "check": "formal_enhancement_protocol",
+      "passed": false,
+      "status": "blocked_missing_dn_cell_data",
+      "path": "/root/work/DN_SCA_TUS_open_source/assets/protocols/dn_tus/enhancement_protocol.json"
+    },
+    {
+      "check": "formal_suppression_protocol",
+      "passed": false,
+      "status": "blocked_missing_dn_cell_data",
+      "path": "/root/work/DN_SCA_TUS_open_source/assets/protocols/dn_tus/suppression_protocol.json"
+    },
+    {
+      "check": "three_formal_dn_adapters",
+      "passed": false,
+      "paths": [
+        "/root/work/DN_SCA_TUS_open_source/assets/calibration/dn_tus/adapters/dn_excitatory_glutamatergic_dn_tus_adapter.json",
+        "/root/work/DN_SCA_TUS_open_source/assets/calibration/dn_tus/adapters/dn_inhibitory_local_dn_tus_adapter.json",
+        "/root/work/DN_SCA_TUS_open_source/assets/calibration/dn_tus/adapters/dn_inhibitory_nucleo_olivary_dn_tus_adapter.json"
+      ]
+    },
+    {
+      "check": "network_n1_gate",
+      "passed": false,
+      "status": "not_run",
+      "path": "/root/work/DN_SCA_TUS_open_source/research/dn_tus_network_validation/n1_gate.json"
+    },
+    {
+      "check": "registry_gate_consistency",
+      "passed": true,
+      "registered": false,
+      "expected_registered": false
+    }
+  ],
+  "blockers": [
+    "real_kwave_field",
+    "three_independent_dn_response_datasets",
+    "formal_enhancement_protocol",
+    "formal_suppression_protocol",
+    "three_formal_dn_adapters",
+    "network_n1_gate"
+  ],
+  "boundary": "A blocked report is a successful fail-closed outcome and must not be converted into a registry candidate by lowering evidence requirements."
+}

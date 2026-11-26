@@ -1,0 +1,150 @@
+{
+  "yaml_config": "dentate_nucleus_20260108SCA.yaml",
+  "search_pattern": "/root/work/DN_SCA_TUS_open_source/research/modeling_revision_execution_v1/full_network_smoke/20261011T084316Z-mainline-normal_v2_candidate/data/input_scaffold.hdf5",
+  "tus_enabled": false,
+  "selected_hdf5": "/root/work/DN_SCA_TUS_open_source/research/modeling_revision_execution_v1/full_network_smoke/20261011T084316Z-mainline-normal_v2_candidate/data/input_scaffold.hdf5",
+  "output_dir_tus": "/root/work/DN_SCA_TUS_open_source/research/modeling_revision_execution_v1/full_network_smoke/20261011T084316Z-mainline-normal_v2_candidate/data",
+  "output_filename_tus": "normal_v2.h5",
+  "output_dir_basal": "/root/work/DN_SCA_TUS_open_source/research/modeling_revision_execution_v1/full_network_smoke/20261011T084316Z-mainline-normal_v2_candidate/data",
+  "output_filename_basal": "normal_v2.h5",
+  "n_runs": 1,
+  "seed_base": 26101101,
+  "carrier_freq_hz": 500000.0,
+  "tus_model": "sonic_biophysical_lookup",
+  "tus_surrogate_mode": "pc_bidirectional_lookup",
+  "dn_tus_protocol_path": null,
+  "mechanistic_protocol_path": null,
+  "mechanistic_evidence_mode": "hypothesis-only",
+  "mechanistic_dt_ms": 1.0,
+  "pc_bidirectional_response_enabled": true,
+  "pc_bidirectional_response_table": null,
+  "pc_sonic_lookup_path": "/root/work/DN_SCA_TUS_open_source/legacy_runtime/PySONIC/pc_sonic_biophysical_lookup_v2.csv",
+  "pc_sonic_lookup_manifest_path": "/root/work/DN_SCA_TUS_open_source/legacy_runtime/PySONIC/pc_sonic_biophysical_lookup_v2_manifest.json",
+  "pc_sonic_lookup_forbid_extrapolation": true,
+  "pc_sonic_allow_suppressive_candidate_injection": false,
+  "pc_sonic_validated_suppression_current_scale": 1.0,
+  "pc_sonic_validated_suppression_adapter_mode": "adaptive_hyperpolarizing",
+  "pc_sonic_validated_suppression_recovery_current_pA": 0.0,
+  "pc_sonic_validated_suppression_negative_phase_fraction": 1.0,
+  "sonic_sonophore_radius_nm": 32.0,
+  "sonic_pc_gain_pA_per_kpa": 0.0,
+  "sonic_dn_gain_pA_per_kpa": 0.0,
+  "sonic_pc_bias_pA": 0.0,
+  "sonic_dn_bias_pA": 0.0,
+  "sonic_calibration_source": "pending runtime PySONIC single-cell surrogate calibration",
+  "pulse_mode": true,
+  "duty_cycle": 0.3,
+  "prf_hz": 1000.0,
+  "focus_mode": "Target",
+  "focus_target_types": null,
+  "manual_focus_center": null,
+  "stim_start": 800.0,
+  "stim_stop": 1200.0,
+  "sim_duration": 1500.0,
+  "tus_max_pressure_kpa": 200.0,
+  "nice_p_thresh_kpa": 10.0,
+  "beam_fwhm_lateral_um": 2500.0,
+  "beam_fwhm_axial_um": 8000.0,
+  "pressure_bin_step_kpa": 5.0,
+  "pressure_bin_amplitude_mode": "bin_midpoint",
+  "tus_param_ramp_ms": 5.0,
+  "tus_param_step_ms": null,
+  "readback_validate_overrides": true,
+  "readback_validation_targets": {
+    "I_e__dn_excitatory_glutamatergic": {
+      "tolerance": 1e-06
+    },
+    "I_e__dn_inhibitory_nucleo_olivary": {
+      "tolerance": 1e-06
+    },
+    "I_e__dn_inhibitory_local": {
+      "tolerance": 1e-06
+    },
+    "I_e__purkinje_cell": {
+      "tolerance": 1e-06
+    },
+    "I_e__io": {
+      "tolerance": 1e-06
+    },
+    "w__mossy_fibers_to_dn_excitatory_glutamatergic": {
+      "tolerance": 1e-06
+    },
+    "w__mossy_fibers_to_dn_inhibitory_nucleo_olivary": {
+      "tolerance": 1e-06
+    },
+    "w__mossy_fibers_to_dn_inhibitory_local": {
+      "tolerance": 1e-06
+    },
+    "w__mossy_fibers_to_purkinje": {
+      "tolerance": 1e-06
+    },
+    "w__io_to_purkinje": {
+      "tolerance": 1e-06
+    },
+    "w__purkinje_to_dn_excitatory_glutamatergic": {
+      "tolerance": 1e-06
+    },
+    "w__purkinje_to_dn_inhibitory_nucleo_olivary": {
+      "tolerance": 1e-06
+    },
+    "w__purkinje_to_dn_inhibitory_local": {
+      "tolerance": 1e-06
+    },
+    "w__dn_excitatory_to_inhibitory_local": {
+      "tolerance": 1e-06
+    },
+    "w__dn_excitatory_to_inhibitory_nucleo_olivary": {
+      "tolerance": 1e-06
+    },
+    "w__dn_inhibitory_local_to_excitatory": {
+      "tolerance": 1e-06
+    },
+    "w__dn_inhibitory_local_to_local": {
+      "tolerance": 1e-06
+    },
+    "w__dn_inhibitory_local_to_nucleo_olivary": {
+      "tolerance": 1e-06
+    },
+    "w__dn_rim_excitatory_to_excitatory": {
+      "tolerance": 1e-06
+    },
+    "w__io_to_dn_excitatory_glutamatergic": {
+      "tolerance": 1e-06
+    },
+    "w__io_to_dn_inhibitory_nucleo_olivary": {
+      "tolerance": 1e-06
+    },
+    "w__io_to_dn_inhibitory_local": {
+      "tolerance": 1e-06
+    },
+    "w__dn_inhibitory_nucleo_olivary_to_io": {
+      "tolerance": 1e-06
+    }
+  },
+  "readback_validation_require_clean": true,
+  "params_json_path": "/root/work/DN_SCA_TUS_open_source/models/mainline/normal_v2_parameters.json",
+  "base_pathology_overrides": {},
+  "base_pathology_label": "",
+  "module_name": "mainline.normal_v2_candidate",
+  "model_contract": {
+    "capabilities": [
+      "three_class_dn",
+      "physiology_protocols_required"
+    ],
+    "parent_hashes": {},
+    "population_counts": {
+      "dn_excitatory_glutamatergic": 225,
+      "dn_inhibitory_local": 37,
+      "dn_inhibitory_nucleo_olivary": 112,
+      "io": 112,
+      "mossy_fibers": 100,
+      "purkinje_cell": 360
+    },
+    "configuration_sha256": "f1e4ad9bc228985efa35425da51b0a2c2b214ba75a12bd921468eefcd426363e"
+  },
+  "dry_run": false,
+  "condition_scope": "normal",
+  "sim_param_overrides": {},
+  "recording_mode": "full",
+  "removed_multimeter_count": 0
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "contract_id": "sca1-dcn-cell-resolved-disease-prior-v1",
+  "frozen_date": "2026-07-31",
+  "status": "frozen_after_table_s1_screen_before_h5ad_download_and_expression_analysis",
+  "scientific_question": "Do GSE246183 mouse DCN nuclei provide animal-level, age-resolved SCA1 disease-state directions for prespecified ultrasound-mechanism gene families without being interpreted as functional electrophysiology or direct TUS evidence?",
+  "admission_gate": {
+    "mouse_dcn_nuclei_confirmed_in_table_s1": true,
+    "wild_type_dcn_nuclei": 590,
+    "sca1_dcn_nuclei": 1887,
+    "full_h5ad_download_allowed": true
+  },
+  "analysis_subset": {
+    "species": "mouse",
+    "cell_type": "DCN",
+    "genotypes": ["WT", "SCA1 KI"],
+    "ages_weeks": [5, 12, 18, 24, 30],
+    "biological_replicates_per_age_and_genotype": 3
+  },
+  "prespecified_gene_families": {
+    "mechanosensitive": ["Piezo1", "Piezo2", "Trpc1", "Trpc3", "Trpc6", "Kcnk2", "Kcnk4", "Kcnk10"],
+    "ahp_adaptation": ["Kcnn1", "Kcnn2", "Kcnn3", "Kcnma1", "Kcnq2", "Kcnq3", "Kcnq5"],
+    "rebound_burst": ["Cacna1g", "Cacna1h", "Cacna1i", "Hcn1", "Hcn2", "Hcn3", "Hcn4"],
+    "tonic_gaba": ["Gabra4", "Gabra5", "Gabra6", "Gabrd", "Gabrb1", "Gabrb2", "Gabrb3"],
+    "glial_gaba": ["Maob", "Abat", "Slc6a1", "Slc6a11", "Best1"]
+  },
+  "primary_endpoints": [
+    "animal-pseudobulk DCN expression difference at each age",
+    "age-consistent SCA1 versus WT direction",
+    "family-level median effect",
+    "cell detection fraction as a secondary descriptive endpoint"
+  ],
+  "decision_rules": {
+    "statistical_unit_is_animal": true,
+    "cell_level_pseudoreplication_allowed": false,
+    "minimum_dcn_nuclei_per_animal": 10,
+    "missing_sample_identity_blocks_animal_inference": true,
+    "expression_alone_proves_functional_current": false,
+    "dcn_expression_may_fit_absolute_conductance": false,
+    "dcn_expression_may_fit_ultrasound_gain_or_dose": false,
+    "dcn_cluster_may_be_mapped_to_dn_e_i_local_i_no_without_marker_validation": false,
+    "direct_dn_ultrasound_response_identified": false,
+    "state_dependent_tus_mechanism_matrix_allowed": false,
+    "sca_tus_efficacy_testing_allowed": false,
+    "formal_candidate_promotion_allowed": false,
+    "parameter_retuning_during_analysis": false
+  },
+  "formal_boundary": [
+    "DCN transcriptomic disease effects are not direct ultrasound responses.",
+    "DCN cluster identity is not equivalent to DN_E, DN_I_local or DN_I_NO without marker and projection validation.",
+    "Cell counts are quality and composition observations, not electrophysiological activity.",
+    "No v25 result unlocks direct-DN optimization, SCA TUS efficacy or candidate promotion."
+  ]
+}

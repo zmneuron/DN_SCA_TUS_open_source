@@ -1,0 +1,172 @@
+{
+  "allowed_model_uses": [
+    "Constrain the sign and millisecond time scale of the normal PC-to-DCN inhibitory route.",
+    "Require disease models to preserve timing and irregularity endpoints rather than rate alone.",
+    "Retain Kv1, PC rhythm and altered PC-to-CN transmission as competing trend mechanisms."
+  ],
+  "analysis_code": {
+    "path": "scripts/research/build_sca_dn_subtype_gap_evidence.py",
+    "sha256": "71c811face8e4964eefe8327c11dd6e3b6dc4ecaccbe9e6ac5098409e95b1f6f"
+  },
+  "derived_tables": [
+    "research/open_data_v12_sca_dn_subtypes/derived/pc_dcn_short_latency_pair_metrics.csv",
+    "research/open_data_v12_sca_dn_subtypes/derived/pc_dcn_short_latency_session_metrics.csv"
+  ],
+  "disease_and_subtype_candidates": [
+    {
+      "allowed_use": "disease network direction competitor",
+      "data_level": "article_aggregate_no_located_trial_level_open_data",
+      "doi": "10.1007/s12311-008-0086-0",
+      "evidence": "PC stimulation inhibits cerebellar-nuclei targets at normal latency, while target firing frequency and irregularity are increased.",
+      "model": "tottering spontaneous ataxia mouse",
+      "subtype_resolved": false
+    },
+    {
+      "allowed_use": "timing-versus-rate disease mechanism competitor",
+      "data_level": "open_article_aggregate_no_located_trial_level_repository",
+      "doi": "10.1038/s41598-018-22654-6",
+      "evidence": "Abnormal beta-range PC rhythm is transmitted to DCN without a mean-rate change.",
+      "model": "Purkinje-cell BK conditional knockout ataxia",
+      "subtype_resolved": false
+    },
+    {
+      "allowed_use": "normal inhibitory excitability mechanism prior",
+      "data_level": "open_article_aggregate_no_located_cell_table",
+      "doi": "10.1038/s41598-020-63583-7",
+      "evidence": "Kv1 blockade changes threshold, spontaneous firing and high-frequency responses in putative GABAergic DCN neurons.",
+      "model": "normal mature GAD67-GFP mouse slices",
+      "subtype_resolved": false
+    }
+  ],
+  "evidence_gates": {
+    "direct_dn_tus_optimization_allowed": false,
+    "direct_dn_ultrasound_evidence_available": false,
+    "disease_dn_i_local_parameter_prior_available": false,
+    "disease_dn_i_no_parameter_prior_available": false,
+    "disease_joint_pc_dn_constraint_available": false,
+    "formal_candidate_promotion_allowed": false,
+    "normal_pc_dcn_amplitude_calibration_allowed": false,
+    "normal_pc_dcn_time_scale_constraint_available": true,
+    "normal_v2_sca_bridge_build_allowed": false,
+    "sca_tus_efficacy_testing_allowed": false,
+    "state_dependent_tus_mechanism_matrix_allowed": false
+  },
+  "forbidden_model_uses": [
+    "Fit ultrasound response amplitudes from the non-ultrasound PC-DCN recordings.",
+    "Treat anesthetized normal rat sessions as SCA animal replicates.",
+    "Map GAD67-GFP neurons uniquely to DN_I_NO or DN_I_local.",
+    "Use cerebellar-cortex GSE246183 cells as deep-nuclei disease subtypes.",
+    "Run outcome-guided disease or ultrasound parameter searches.",
+    "Promote a formal DN-TUS candidate."
+  ],
+  "generated_date": "2026-07-31",
+  "minimum_next_experiments": [
+    "Identity-resolved SCA recordings from retrogradely confirmed DN_I_NO/i1-like cells.",
+    "Projection-excluded local DN inhibitory recordings with stable animal IDs in the same SCA model.",
+    "Same-animal PC, DN_E, DN_I_NO and DN_I_local measurements with rate, burst, pause and synchrony endpoints.",
+    "DN-focus ultrasound versus auditory, somatosensory and off-focus controls after the disease bridge passes."
+  ],
+  "normal_pc_dcn_raw_evidence": {
+    "all_session_median_directions_negative": true,
+    "article_constraints": [
+      "A negative DCN deflection within 5 ms after a PC complex spike is consistent with the PC-DCN inhibitory pathway.",
+      "PC synchrony within a 10 ms-wide window is a control parameter for DCN modulation.",
+      "Longer-latency DCN excitation occurs approximately 200-500 ms before and after complex spikes."
+    ],
+    "article_doi": "10.7554/eLife.40101",
+    "dataset_doi": "10.5061/dryad.61pt552",
+    "license": "CC0-1.0 data; CC-BY-4.0 article",
+    "negative_short_latency_pair_count": 18,
+    "negative_short_latency_pair_fraction": 0.75,
+    "pmid": "30624204",
+    "presynaptic_pc_dcn_pair_count": 24,
+    "session_count": 4,
+    "source_defined_reanalysis": {
+      "article_histogram_bin_ms": 1,
+      "baseline_window_ms": [
+        -50,
+        -10
+      ],
+      "connection_window_ms": [
+        0,
+        5
+      ],
+      "preregistered_before_original_data_collection": false,
+      "result_scope": "direction_and_time_scale_only",
+      "selection_basis": "The article defines a negative DCN deflection within 5 ms as the PC-DCN connection criterion; the baseline window is fixed in this script and is not optimized against outcomes.",
+      "used_for_model_parameter_tuning": false
+    },
+    "species": "Rattus norvegicus",
+    "state": "anesthetized",
+    "ultrasound_exposure": false
+  },
+  "rejected_datasets": [
+    {
+      "accession": "GSE246183",
+      "dn_subtype_parameter_fit_allowed": false,
+      "reason": "Every audited sample source is cerebellar cortex; the SCA1 atlas does not provide anatomical deep-cerebellar-nucleus inhibitory subtypes."
+    }
+  ],
+  "schema_version": 1,
+  "search_audit": {
+    "query_family_count": 4,
+    "result_counts": {
+      "geo_datasets": {
+        "q1": 0,
+        "q2": 0,
+        "q3": 0
+      },
+      "openalex": {
+        "q1": 30,
+        "q2": 20,
+        "q3": 30,
+        "q4": 30
+      },
+      "pubmed": {
+        "q1": 37,
+        "q2": 2,
+        "q3": 2
+      }
+    },
+    "sources": [
+      "OpenAlex",
+      "PubMed",
+      "NCBI GEO"
+    ],
+    "verified_identity_resolved_sca_dn_inhibitory_subtype_dataset_count": 0,
+    "verified_joint_pc_dn_disease_raw_dataset_count": 0,
+    "verified_normal_pc_dcn_raw_dataset_count": 1,
+    "workflow": "multi-source-search"
+  },
+  "source_hashes": {
+    "research/open_data_v12_sca_dn_subtypes/metadata/GSE246183_family.soft.gz": "b25859916c0b25cc748b24b9bd8aaf24ce2e95e4850b3c0a72e235bd5b1e3862",
+    "research/open_data_v12_sca_dn_subtypes/metadata/GSE246183_family_full.soft": "895effe0d2165a6cd9a4114e63f9552a32f27c318603be0841f67a9f867a09ca",
+    "research/open_data_v12_sca_dn_subtypes/metadata/PMC10922326_fulltext.xml": "db90ea5fa99fac05888bf32901ae312b648809237cf75cb94f48bf0b2c294a05",
+    "research/open_data_v12_sca_dn_subtypes/metadata/PMC5845018_fulltext.xml": "1011c423fbf0c998fb920cdef7c31cec8a8e5323fa605b3a2bff8c4f0becbb54",
+    "research/open_data_v12_sca_dn_subtypes/metadata/PMC7181752_fulltext.xml": "e75a5fd8b0fc9b2676d51a656663f4931a293cf8c407e4f7c829c8d8ef684442",
+    "research/open_data_v12_sca_dn_subtypes/metadata/elife_40101.xml": "e83ddef9d906fbd8636669aba44d07bf1c1b9b48e5abd280a07ada3de998fc09",
+    "research/open_data_v12_sca_dn_subtypes/metadata/ncbi_gds_q1_esearch.json": "1600c27ab9378785bc3e44649ee8d8bfac55c321e1e528926be4f11d537fdb97",
+    "research/open_data_v12_sca_dn_subtypes/metadata/ncbi_gds_q2_esearch.json": "1c7ffeb08b43a67af7dd45a9fc47d7ffee20d7479af8919b40a5d42f47d0ebe6",
+    "research/open_data_v12_sca_dn_subtypes/metadata/ncbi_gds_q3_esearch.json": "a1166dcb3e8bad3358fef7b7542645ea06a26fdd347d1640ca1ca5c39003316b",
+    "research/open_data_v12_sca_dn_subtypes/metadata/ncbi_pubmed_q1_esearch.json": "729790020f657b56c50a17a1609591768652ab5705d6227787bfc1b38e8fdc0f",
+    "research/open_data_v12_sca_dn_subtypes/metadata/ncbi_pubmed_q2_esearch.json": "0694ea09826f769b5ab3632dbe1856b44787f21009102c99c381c98fd5541158",
+    "research/open_data_v12_sca_dn_subtypes/metadata/ncbi_pubmed_q3_esearch.json": "42db33f82357936a60c24de71425021dbcd9c6dd1e67dc796893922d7509e678",
+    "research/open_data_v12_sca_dn_subtypes/metadata/openalex_elife_40101.json": "a0de8a7c4d674475a0b51204b778e85d7af147d5106a21c383a14cc5ee463b6c",
+    "research/open_data_v12_sca_dn_subtypes/metadata/openalex_q1.json": "d55cd550b7652af07b96d7f16e47821616df146c37f9da16c8a90b7b8a29b12c",
+    "research/open_data_v12_sca_dn_subtypes/metadata/openalex_q2.json": "7f25f38a9d6ad580fd0cd70eaa2f6dac2414f3d94aaff3cef8067410ece419b2",
+    "research/open_data_v12_sca_dn_subtypes/metadata/openalex_q3.json": "d30a10b9730551585cc8c421f1c0711e71f184dec4b18e127890704e821e36e2",
+    "research/open_data_v12_sca_dn_subtypes/metadata/openalex_q4.json": "fba68971b7a17bc66b550bcf800ab317c6dd768fae7ed56f1742d16ff2fd1621",
+    "research/open_data_v12_sca_dn_subtypes/metadata/pubmed_19082682.xml": "d587bf7a05acf4498a51e145bfa08ed565a232c477d7b253d495ca99140593ed",
+    "research/open_data_v12_sca_dn_subtypes/metadata/pubmed_29523816.xml": "d49cf796c5b8489f3067e7e03e4581ab08249498df957d650a88a6560784cc38",
+    "research/open_data_v12_sca_dn_subtypes/metadata/pubmed_30624204.xml": "1d59494b070508ddffb38774c90bd8e157a7eae9e90a71c7010aadcce31c3d3e",
+    "research/open_data_v12_sca_dn_subtypes/metadata/pubmed_32332769.xml": "0b52ff68d8c15e387e10e19c89d7ac5071cbfe1acf13c46b7470342ecdc3b3be",
+    "research/open_data_v12_sca_dn_subtypes/metadata/zenodo_4976718.json": "1c051e9dfd8747df53c3c58d49fc7320f8ca56f1ee12c6b3b0bd65c6aae368e9",
+    "research/open_data_v12_sca_dn_subtypes/metadata/zenodo_4976718_download_validation.json": "471f7575dedfb856a7547c02d973148241cadddbf9ce03002b2a36a8a60274f6",
+    "research/open_data_v12_sca_dn_subtypes/raw/zenodo_4976718/Ex050725bO.txt": "7dcc587ab331ee49e1df00499f3a8d512dd101271185da484f1e84b1ac23ba96",
+    "research/open_data_v12_sca_dn_subtypes/raw/zenodo_4976718/Ex050913f1.txt": "5c103b3c977165ee6e19558cbf7244bf0c583b88d5a51312ffc8356c07793cbf",
+    "research/open_data_v12_sca_dn_subtypes/raw/zenodo_4976718/Ex050913g.txt": "b328a1075bfaae673b07d6bb257f43d0dae34a3d6ac4bedfab60dd3d91dd27a1",
+    "research/open_data_v12_sca_dn_subtypes/raw/zenodo_4976718/Ex060705b.txt": "bef378a2ebb25c8b57e424a0cb6732390275241cefa215f0d4e2505ff876e526",
+    "research/open_data_v12_sca_dn_subtypes/raw/zenodo_4976718/README_for_Ex050725bO.docx": "5f8b53f6fcc3ed4b53f071a66ba5cec94862172f13edbc4037dab07dfd1aaf7f"
+  },
+  "status": "normal_pc_dcn_raw_network_constraint_available_disease_subtype_gap_persists"
+}

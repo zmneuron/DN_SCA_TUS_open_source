@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "passed_research_only_real_anatomy_2d",
+  "eligible_for_formal_dn_candidate": false,
+  "date": "2026-07-16",
+  "reason_not_formal": [
+    "two_dimensional_coronal_demonstrator_not_three_dimensional_field",
+    "target_is_stereotactic_proxy_without_registered_dn_mask",
+    "dataset_file_license_not_verified_as_explicit_spdx_or_equivalent",
+    "single_resolution_run_not_three_level_convergence"
+  ],
+  "platform": "Linux-5.10.0-216.0.0.115.oe2203sp4.aarch64-aarch64-with-glibc2.34",
+  "kwave_version": "0.6.3rc1",
+  "kwave_commit": "8e738e140b3002a2d97d76c1681490462089f64c",
+  "backend": "python_cpu",
+  "anatomy": "Ratlas-LH MRI-microCT fusion",
+  "anatomy_sha256": "43856d6ae6e479da64f9ab6f788156d41e371d4bfa52e0adf7daac5e600ed871",
+  "brain_sha256": "4a1b9614800ba00588970d42a0118028cbdb6f0d0ef316b6e5db7338e04bd4cf",
+  "coronal_index": 152,
+  "target_world_mm": [
+    -1.6,
+    -6.1,
+    -2.5
+  ],
+  "grid_shape": [
+    168,
+    191
+  ],
+  "spacing_mm": 0.15000000596046448,
+  "time_steps": 2241,
+  "time_step_s": 1.3392857675041472e-08,
+  "carrier_freq_hz": 1000000.0,
+  "source_pressure_pa": 350000.0,
+  "aperture_mm": 20.0,
+  "nominal_focal_length_mm": 14.0,
+  "protocol_source_doi": "10.1088/1361-6560/ac08b1",
+  "elapsed_seconds": 34.45483434991911,
+  "target_pressure_kpa": 337.09219333287865,
+  "brain_pressure_p50_kpa": 372.5994247026532,
+  "brain_pressure_p95_kpa": 784.9659225387259,
+  "output": "research/kwave_runtime/ratlas_lh_2d/ratlas_lh_2d_factor2_pressure.npz",
+  "output_sha256": "affbd76d733ec1fbcdb7d82204ff5181d618920e1710238f2ec67f9a48cc7b35"
+}

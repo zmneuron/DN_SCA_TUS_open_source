@@ -1,0 +1,71 @@
+# DN-SCA-TUS Model
+
+独立、可审计的齿状核 SCA/TUS 计算模型发布候选。模型固定表述为：
+
+> SWC-informed spatial/connectivity scaffold with NEST enhanced-EGLIF electrophysiology and single-cell-calibrated SONIC/NICE surrogate stimulation.
+
+## 当前状态
+
+- 四状态主线：Normal、SCA-like、Healthy+TUS、SCA+TUS calibrated overlay。
+- DN25–DN26：stim-only 与 DN_I 重建候选。
+- DN27–DN30：DN direct TUS proxy，仅用于假说生成。
+- DN31–DN59：真实机制准入链；无真实输入时必须 blocked，真实机制 accepted 数为 0。
+- 本目录是内部 `v1.0.0-rc1`；由于项目许可证、Purkinje 形态和部分第三方代码许可未解决，尚不可作为公开 release。
+- 2026-07-11 内部 RC 已通过独立 Conda 解包、38 项测试、四状态真实 `n=1` clean-room、分析和 strict validation；Docker 权威环境与公开许可门仍未完成。
+
+## 十分钟上手
+
+```bash
+export DNSCA_PACKAGE_ROOT="$PWD"
+export PYTHONPATH="$PWD/src"
+export HDF5_USE_FILE_LOCKING=FALSE
+
+python -m dn_sca_tus models
+python -m dn_sca_tus assets verify
+python -m dn_sca_tus doctor
+python -m dn_sca_tus run --condition normal --dry-run --output-dir runs
+```
+
+安装后可使用 `dnsca` 替代 `python -m dn_sca_tus`。
+
+当前超声调控的模型路线、参数链、运行步骤和对照边界见 `docs/tus_modulation_workflow.md`。
+
+深部齿状核 k-Wave 声场、三类DN独立响应、双向协议和candidate晋级状态见 `docs/dn_tus_candidate_workflow.md`。截至 2026-07-16，该链路工程接口已建立，但真实解剖输入和三类DN直接超声电生理仍缺失，因此candidate保持未注册。
+
+2026-07-24 已冻结真实机制预注册起点，并新增 fail-closed 的
+`evidence-pack v2` 导入与 DN54 桥接。接口只验证真实数据合同、原始
+trace、动物级 split、许可证和 hash，不会把模板或 proxy 计作真实证据：
+
+```bash
+dnsca research verify-dn-tus-freeze \
+  --manifest research/dn_tus_preregistration_20260724/freeze_manifest.json
+dnsca research import-dn-tus-data \
+  --manifest /path/to/real_manifest.json \
+  --output-dir research/imported/<pack_id>
+```
+
+真实 `n=1` 运行需要 NEST 3.9.0、BSB 7.3.1、BSB-NEST 7.3.1，以及通过 `scripts/build_nest_module.py` 构建的 `cerebmodule.so`：
+
+```bash
+dnsca run --condition normal --n-runs 1 --seed-base 26040800 --output-dir runs
+dnsca analyze --run-dir runs/<run_id>
+dnsca validate --run-dir runs/<run_id> --strict
+```
+
+DN59 只接受真实 runner 或 validated high-fidelity 输出：
+
+```bash
+dnsca extension run dn59 \
+  --input real_runner_raw_output.csv \
+  --output-dir runs/dn59
+```
+
+## 目录边界
+
+- `src/`：公开 API 与 CLI。
+- `legacy_runtime/`：保持已验证仿真行为的私有后端，不作为推荐编程接口。
+- `assets/`：由 hash 清单锁定的 scaffold、形态、标定和小型参考证据。
+- `models/`：版本化模型配置和证据等级。
+- `dist/`：内部离线包；不纳入源码仓库。
+
+完整边界见 `MODEL_CARD.md`、`DATA_CARD.md`、`LIMITATIONS.md` 与 `THIRD_PARTY.yml`。

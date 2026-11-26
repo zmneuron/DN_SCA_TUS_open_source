@@ -1,0 +1,30 @@
+{
+  "generated_at_utc": "2026-06-14T17:41:29Z",
+  "module": "43_dn_direct_tus_subtype_loop_evidence_ingest",
+  "seed": 430001,
+  "outputs": {
+    "subtype_schema": "source-workspace:\\paper_results\\43_dn_direct_tus_subtype_loop_evidence_ingest\\dn43_subtype_ratio_schema.csv",
+    "loop_schema": "source-workspace:\\paper_results\\43_dn_direct_tus_subtype_loop_evidence_ingest\\dn43_pc_dn_io_loop_schema.csv",
+    "subtype_audit": "source-workspace:\\paper_results\\43_dn_direct_tus_subtype_loop_evidence_ingest\\dn43_subtype_ratio_evidence_audit.csv",
+    "loop_audit": "source-workspace:\\paper_results\\43_dn_direct_tus_subtype_loop_evidence_ingest\\dn43_pc_dn_io_loop_evidence_audit.csv",
+    "summary": "source-workspace:\\paper_results\\43_dn_direct_tus_subtype_loop_evidence_ingest\\dn43_subtype_loop_evidence_ingest_summary.json",
+    "report": "source-workspace:\\paper_results\\43_dn_direct_tus_subtype_loop_evidence_ingest\\dn43_subtype_loop_evidence_ingest_report_zh.md",
+    "boundary": "source-workspace:\\paper_results\\43_dn_direct_tus_subtype_loop_evidence_ingest\\dn43_subtype_loop_evidence_boundary_zh.md",
+    "provenance": "source-workspace:\\paper_results\\43_dn_direct_tus_subtype_loop_evidence_ingest\\provenance.json"
+  },
+  "subtype_input_path": "source-workspace:\\paper_results\\43_dn_direct_tus_subtype_loop_evidence_ingest\\dn_subtype_ratio_evidence.csv",
+  "loop_input_path": "source-workspace:\\paper_results\\43_dn_direct_tus_subtype_loop_evidence_ingest\\dn_pc_dn_io_loop_evidence.csv",
+  "source_files": {
+    "dn38_summary": "source-workspace:\\paper_results\\38_dn_direct_tus_subtype_loop_constraints\\dn38_constraint_summary.json",
+    "dn42_summary": "source-workspace:\\paper_results\\42_dn_direct_tus_cell_type_response_data_ingest\\dn42_cell_type_response_ingest_summary.json"
+  },
+  "reference_urls": {
+    "Sox14_2019_PMC": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6706002/",
+    "CN_Microcircuitry_2011_PMC": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3167109/",
+    "Bidirectional_DCN_Modulation_2018_PMC": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5862060/",
+    "Dentate_DN_Review_2024_Springer": "https://link.springer.com/article/10.1007/s00701-024-06104-z",
+    "Feedback_Control_Olivocerebellar_Loop_2022_Springer": "https://link.springer.com/rwe/10.1007/978-3-030-23810-0_45",
+    "DN_Neurology_2024": "https://www.neurology.org/doi/10.1212/WNL.0000000000209636"
+  },
+  "claim_boundary": "subtype/loop evidence ingest only; no real DN loop calibration unless provenance and canonical edges pass"
+}

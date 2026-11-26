@@ -1,0 +1,11 @@
+mechanism_block,citation,year,journal_or_source,supported_protocol_use,not_supported_as,evidence_role
+PRF/cell-type response,Yu et al.,2021,Nature Communications,Require PRF-resolved excitatory/inhibitory response surfaces.,DN-specific parameter values,protocol anchor
+Mechanosensitive Ca/channel amplification,Yoo et al.,2022,Nature Communications,Require Ca/channel readouts rather than rate-only claims.,DN TRPC6/Piezo calibration,mechanism anchor
+TRPC6 mechanotransduction,Matsushita et al.,2024,PNAS,Include TRPC6 as a candidate pressure-to-current mechanism.,proof that DN TRPC6 is calibrated,mechanism anchor
+Piezo mechanotransduction,Piezo-family mechanotransduction literature,2010,Science/Nature-family anchors,Include Piezo current as a separately fitted candidate mechanism.,proof of DN Piezo dominance,mechanism anchor
+Human PRF-dependent response,Zadeh et al.,2024,Brain Stimulation,Treat PRF as an independent response axis and report inhibitory outcomes cautiously.,DN or SCA therapeutic parameter,parameter anchor
+Auditory confound,Braun et al.,2024,review/experimental confound literature,Require auditory and somatosensory matched controls.,evidence against all confounds by itself,confound anchor
+Human subthreshold specificity caution,Kosnoff et al.,2026,Nature Communications,Require location-specific and subthreshold-modulation caution.,direct DN activation proof,interpretation boundary
+Reversible suppression,Darrow et al.,2019,Brain Stimulation,Allow suppression as a testable hypothesis window.,DN/SCA efficacy,hypothesis anchor
+Skull-aware planning/reporting,BabelBrain/k-Wave/OpenLIFU/ITRUSST,2021,toolkits and consensus guidance,"Require local dose, skull/tissue provenance, and safety reporting.",completed project-specific propagation,acoustic/safety anchor
+DN target plausibility,DN DBS / ataxia literature,2021,neurosurgical/ataxia literature,Support DN as a network-relevant target.,TUS efficacy or TUS mechanism,target rationale

@@ -1,0 +1,38 @@
+schema_version: 1
+release_status: blocked_pending_review
+components:
+  pysonic:
+    source: local vendored subset of PySONIC
+    license: MIT
+    copyright: Copyright (c) 2018 TNE lab, EPFL
+    status: compatible_with_notice
+  cerebellar_models:
+    source: local modified snapshot, version string 0.9.0
+    license: unknown
+    status: blocked
+    action: identify upstream repository and license or replace with a clean-room minimal implementation
+  purkinje_morphology:
+    path: assets/morphologies/PurkinjeCell.swc
+    source: unknown
+    license: unknown
+    status: blocked
+  dn_e_morphology:
+    path: assets/morphologies/dcn_p.swc
+    source: MouseLight/Janelia AA1021
+    reference: 10.25378/janelia.7822061
+    license: MouseLight terms of use
+    status: review_required
+  dn_i_morphology:
+    path: assets/morphologies/dcn_I.swc
+    source: NeuroMorpho/Jaarsma neuron 114649
+    reference: 10.1002/cne.24479
+    license: NeuroMorpho terms
+    status: review_required
+    boundary: rat non-dentate-specific inhibitory proxy
+  canonical_scaffolds:
+    paths:
+      - assets/scaffolds/dentate_nucleus_20260107.hdf5
+      - assets/scaffolds/dentate_nucleus_20260108SCA.hdf5
+    status: blocked_derived_asset
+    action: release only after all source morphology and code rights are cleared
+

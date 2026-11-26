@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "preregistration_id": "dn-tus-real-bidirectional-20260724",
+  "frozen_at": "2026-07-24",
+  "model_id": "research.normal_v2_dn_tus_mechanistic_v2",
+  "candidate_target": "mainline.normal_v2_dn_tus_candidate",
+  "assets": [
+    {
+      "path": "assets/scaffolds/dentate_nucleus_normal_v2.hdf5",
+      "sha256": "a9278cba20d120111c9caa5badb98257f9e3b899da37d92482e6218a52f66b6d"
+    },
+    {
+      "path": "models/mainline/normal_v2.yaml",
+      "sha256": "f1e4ad9bc228985efa35425da51b0a2c2b214ba75a12bd921468eefcd426363e"
+    },
+    {
+      "path": "models/mainline/normal_v2_parameters.json",
+      "sha256": "c818cff72990a022f19215ad3536e780de73a3973f13b269c88ca8492938910e"
+    },
+    {
+      "path": "legacy_runtime/cerebellar_models/nest_models/eglif_cond_alpha_multisyn_ca_dn_tus.nestml",
+      "sha256": "0b993ee18ba3b4efd1fa066e59fa1ca12a892474b012b9f232887d205def1beb"
+    },
+    {
+      "path": "assets/protocols/dn_tus/mechanistic_v3/enhancement_direct_fast_v3.json",
+      "sha256": "be7d7bd5e0745d552a7967fc11d8ffc5c3a9d99be07d16402ec04beb19f301ee"
+    },
+    {
+      "path": "assets/protocols/dn_tus/mechanistic_v3/suppression_local_or_tonic_v3.json",
+      "sha256": "79f660f416ea6c3d6400112b41c1ed6440443de6f771bc87cf21d5f759bfbbc1"
+    },
+    {
+      "path": "assets/protocols/dn_tus/mechanistic_v3/biphasic_enhancement_then_post_suppression_v3.json",
+      "sha256": "1f78924b2c0ed796025814a961ca8f1fa99bfb68d6e8e1253796414d1c68bef3"
+    },
+    {
+      "path": "src/dn_sca_tus/stimulation/mechanistic.py",
+      "sha256": "270ce5ba284165ce30660ba54fd9992467bad8b52e718f55da24142dcffbf740"
+    },
+    {
+      "path": "src/dn_sca_tus/stimulation/mechanistic_runtime.py",
+      "sha256": "709d71fce5b2b9f09725b9aaac996830ab950bdaaf018b8d757a089490138135"
+    }
+  ],
+  "claim_boundary": "This freeze prevents pre-data parameter drift. All protocols remain hypothesis_only until formal acoustic and Tier-A biological evidence gates pass."
+}

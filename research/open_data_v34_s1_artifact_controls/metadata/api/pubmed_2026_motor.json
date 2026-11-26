@@ -1,0 +1,131 @@
+{
+  "http_status": 200,
+  "method": "GET",
+  "payload": {
+    "header": {
+      "type": "esummary",
+      "version": "0.3"
+    },
+    "result": {
+      "42341923": {
+        "articleids": [
+          {
+            "idtype": "pubmed",
+            "idtypen": 1,
+            "value": "42341923"
+          },
+          {
+            "idtype": "doi",
+            "idtypen": 3,
+            "value": "10.1016/j.brs.2026.103145"
+          },
+          {
+            "idtype": "pii",
+            "idtypen": 4,
+            "value": "S1935-861X(26)00122-1"
+          }
+        ],
+        "attributes": [
+          "Has Abstract"
+        ],
+        "authors": [
+          {
+            "authtype": "Author",
+            "clusterid": "",
+            "name": "Huang H"
+          },
+          {
+            "authtype": "Author",
+            "clusterid": "",
+            "name": "Smets C"
+          },
+          {
+            "authtype": "Author",
+            "clusterid": "",
+            "name": "Chen L"
+          },
+          {
+            "authtype": "Author",
+            "clusterid": "",
+            "name": "Laughlin MM"
+          }
+        ],
+        "availablefromurl": "",
+        "bookname": "",
+        "booktitle": "",
+        "chapter": "",
+        "doccontriblist": [],
+        "docdate": "",
+        "doctype": "citation",
+        "edition": "",
+        "elocationid": "doi: 10.1016/j.brs.2026.103145",
+        "epubdate": "2026 Jun 24",
+        "essn": "1876-4754",
+        "fulljournalname": "Brain stimulation",
+        "history": [
+          {
+            "date": "2026/02/09 00:00",
+            "pubstatus": "received"
+          },
+          {
+            "date": "2026/06/16 00:00",
+            "pubstatus": "revised"
+          },
+          {
+            "date": "2026/06/20 00:00",
+            "pubstatus": "accepted"
+          },
+          {
+            "date": "2026/07/15 12:37",
+            "pubstatus": "medline"
+          },
+          {
+            "date": "2026/06/25 00:33",
+            "pubstatus": "pubmed"
+          },
+          {
+            "date": "2026/06/24 19:30",
+            "pubstatus": "entrez"
+          }
+        ],
+        "issn": "",
+        "issue": "4",
+        "lang": [
+          "eng"
+        ],
+        "lastauthor": "Laughlin MM",
+        "locationlabel": "",
+        "medium": "",
+        "nlmuniqueid": "101465726",
+        "pages": "103145",
+        "pmcrefcount": "",
+        "pubdate": "2026 Jul-Aug",
+        "publisherlocation": "",
+        "publishername": "",
+        "pubstatus": "256",
+        "pubtype": [
+          "Journal Article"
+        ],
+        "recordstatus": "PubMed - indexed for MEDLINE",
+        "references": [],
+        "reportnumber": "",
+        "sortfirstauthor": "Huang H",
+        "sortpubdate": "2026/07/01 00:00",
+        "sorttitle": "parameter specific modulation of neuronal firing and extracellular action potential dynamics by transcranial focused ultrasound stimulation in rat motor cortex",
+        "source": "Brain Stimul",
+        "srccontriblist": [],
+        "srcdate": "",
+        "title": "Parameter specific modulation of neuronal firing and extracellular action potential dynamics by transcranial focused ultrasound stimulation in rat motor cortex.",
+        "uid": "42341923",
+        "vernaculartitle": "",
+        "volume": "19"
+      },
+      "uids": [
+        "42341923"
+      ]
+    }
+  },
+  "response_sha256": "71652082bd32f407dc1c48606a9b8781303a090762bc7f19b0db8878c2331bc2",
+  "status": "ok",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=42341923&retmode=json"
+}

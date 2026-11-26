@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "status": "research_fixture_convergence",
+  "eligible_for_formal_use": false,
+  "passed": false,
+  "comparisons": [
+    {
+      "coarse_spacing_mm": 0.9000000357627869,
+      "fine_spacing_mm": 0.7500000298023224,
+      "dn_p50_relative_change": 0.1967552036902671,
+      "focus_centroid_shift_mm": 0.9246621371881172,
+      "focal_volume_relative_change": 0.18682352941176467
+    },
+    {
+      "coarse_spacing_mm": 0.7500000298023224,
+      "fine_spacing_mm": 0.6000000238418579,
+      "dn_p50_relative_change": 0.03808942273431962,
+      "focus_centroid_shift_mm": 0.5612486303181071,
+      "focal_volume_relative_change": 0.38346354166666674
+    }
+  ],
+  "failures": [
+    "dn_p50_not_converged",
+    "focal_volume_not_converged",
+    "focus_centroid_not_converged"
+  ]
+}

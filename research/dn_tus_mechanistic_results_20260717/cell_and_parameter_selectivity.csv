@@ -1,0 +1,13 @@
+protocol_id,cell_type,pressure_peak_kpa,prf_hz,duty_cycle,train_duration_ms,suppression_mechanism,peak_g_fast_ns,peak_g_k_us_ns,peak_g_gaba_tonic_ns,dominant_channel
+dn_tus_mechanistic_enhancement_direct_gain_v2,dn_excitatory_glutamatergic,100.0,500.0,0.1,250.0,not_applicable,0.2666666666666659,0.0,0.0,fast
+dn_tus_mechanistic_enhancement_direct_gain_v2,dn_inhibitory_local,100.0,500.0,0.1,250.0,not_applicable,0.1166666666249983,0.0,0.0,fast
+dn_tus_mechanistic_enhancement_direct_gain_v2,dn_inhibitory_nucleo_olivary,100.0,500.0,0.1,250.0,not_applicable,0.09999999677006223,0.0,0.0,fast
+dn_tus_mechanistic_local_inhibitory_recruitment_v2,dn_excitatory_glutamatergic,300.0,1000.0,0.3,1500.0,local_inhibitory_recruitment,0.35,0.0,0.0,fast
+dn_tus_mechanistic_local_inhibitory_recruitment_v2,dn_inhibitory_local,300.0,1000.0,0.3,1500.0,local_inhibitory_recruitment,0.9,0.0,0.0,fast
+dn_tus_mechanistic_local_inhibitory_recruitment_v2,dn_inhibitory_nucleo_olivary,300.0,1000.0,0.3,1500.0,local_inhibitory_recruitment,0.25,0.0,0.0,fast
+dn_tus_mechanistic_slow_tonic_gaba_v2,dn_excitatory_glutamatergic,300.0,1000.0,0.3,1500.0,slow_tonic_gaba,0.0,0.0,0.5445483192025288,tonic_gaba
+dn_tus_mechanistic_slow_tonic_gaba_v2,dn_inhibitory_local,300.0,1000.0,0.3,1500.0,slow_tonic_gaba,0.0,0.0,0.2904257702413487,tonic_gaba
+dn_tus_mechanistic_slow_tonic_gaba_v2,dn_inhibitory_nucleo_olivary,300.0,1000.0,0.3,1500.0,slow_tonic_gaba,0.0,0.0,0.3267289915215173,tonic_gaba
+dn_tus_mechanistic_biphasic_ahp_v2,dn_excitatory_glutamatergic,300.0,1000.0,0.1,500.0,biphasic_AHP,0.46188021535170043,0.3784048065144821,0.0,fast
+dn_tus_mechanistic_biphasic_ahp_v2,dn_inhibitory_local,300.0,1000.0,0.1,500.0,biphasic_AHP,0.20207259421636892,0.1351445737551722,0.0,fast
+dn_tus_mechanistic_biphasic_ahp_v2,dn_inhibitory_nucleo_olivary,300.0,1000.0,0.1,500.0,biphasic_AHP,0.17320508075688765,0.16217348850620664,0.0,fast

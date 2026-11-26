@@ -1,0 +1,121 @@
+{
+  "schema_version": 2,
+  "protocol_type": "dn_tus_mechanistic_discrete",
+  "protocol_id": "dn_tus_mechanistic_enhancement_direct_gain_v2",
+  "status": "blocked_hypothesis_only",
+  "evidence_level": "hypothesis_only",
+  "expected_direction": "enhancement",
+  "stimulation": {
+    "pressure_peak_kpa": 100.0,
+    "carrier_freq_hz": 500000.0,
+    "prf_hz": 500.0,
+    "duty_cycle": 0.1,
+    "pulse_width_ms": 0.1,
+    "train_duration_ms": 250.0,
+    "inter_train_interval_ms": 1000.0,
+    "phase_rad": 0.0
+  },
+  "windows_ms": {
+    "pre": [
+      1000.0,
+      2000.0
+    ],
+    "during": [
+      2000.0,
+      2250.0
+    ],
+    "post": [
+      2250.0,
+      4250.0
+    ]
+  },
+  "acoustic_field_asset": {
+    "path": "../../../acoustic/dn_target_field_3d_hypothesis.h5",
+    "sha256": "22e5dbde7c09b7733aee0eee25569aab6ac0a7d48f7d6013fed7d26457a9eae1",
+    "evidence_level": "hypothesis_only"
+  },
+  "mechanism_components": {},
+  "channel_assets": {
+    "dn_excitatory_glutamatergic": {
+      "path": "../../../calibration/dn_tus/mechanistic/dn_excitatory_glutamatergic_channels.json",
+      "sha256": "b57bf2f01517339c72e1b5c52c14fd2cbad386a6b68e08b0912fddd30292113b",
+      "evidence_level": "hypothesis_only"
+    },
+    "dn_inhibitory_local": {
+      "path": "../../../calibration/dn_tus/mechanistic/dn_inhibitory_local_channels.json",
+      "sha256": "6d41c491335092a5df927102e54c97240df6ec6acd6a9845bfebc5380d314b20",
+      "evidence_level": "hypothesis_only"
+    },
+    "dn_inhibitory_nucleo_olivary": {
+      "path": "../../../calibration/dn_tus/mechanistic/dn_inhibitory_nucleo_olivary_channels.json",
+      "sha256": "7447bc604235273828440ed7503a1b4ea31a051ff446f446ef5ea3bd879d36a3",
+      "evidence_level": "hypothesis_only"
+    }
+  },
+  "sensory_drive_asset": {
+    "path": "../../../calibration/dn_tus/mechanistic/ultrasound_sensory_drive.json",
+    "sha256": "939992d4edadc46110c328461405471616913522b746f42ae7ae3438871283e1",
+    "evidence_level": "hypothesis_only"
+  },
+  "suppression_mechanism": "not_applicable",
+  "evidence_hull": {
+    "pressure_peak_kpa": [
+      100.0,
+      300.0
+    ],
+    "carrier_freq_hz": [
+      500000.0,
+      500000.0
+    ],
+    "prf_hz": [
+      500.0,
+      1000.0
+    ],
+    "duty_cycle": [
+      0.1,
+      0.3
+    ],
+    "pulse_width_ms": [
+      0.1,
+      0.3
+    ],
+    "train_duration_ms": [
+      250.0,
+      1500.0
+    ],
+    "inter_train_interval_ms": [
+      1000.0,
+      2000.0
+    ],
+    "phase_rad": [
+      0.0,
+      0.0
+    ]
+  },
+  "ablation_contract": [
+    "direct_all_off",
+    "sensory_all_off",
+    "fast_mechano_excitation_off",
+    "potassium_us_off",
+    "no_io_off"
+  ],
+  "recovery_contract": {
+    "baseline_band_fraction": 0.1,
+    "max_recovery_time_ms": 2000.0
+  },
+  "supported_modes": [
+    "direct_only",
+    "sensory_only",
+    "combined",
+    "all_off"
+  ],
+  "evidence_ids": [
+    "PMID:33947867",
+    "PMID:33074301",
+    "DOI:10.1073/pnas.2404877121"
+  ],
+  "claim_boundary": "Research-only conductance model transferred from non-DN cell-type and mechanosensitive-channel evidence",
+  "candidate_registry_use_allowed": false,
+  "execution_mode": "direct_only",
+  "burn_in_ms": 1000.0
+}

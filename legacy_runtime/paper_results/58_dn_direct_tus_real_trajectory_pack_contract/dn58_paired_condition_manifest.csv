@@ -1,0 +1,9 @@
+condition,network_state,required_cell_types,required_per_parameter_set,seed_rule,comparator_role,rejection_if_missing
+SCA+TUS,SCA,DN_E;DN_I_local;DN_I_NO,true,same seed and paired_seed_group for every required condition in a parameter_set_id,test whether DN_E moves from SCA abnormal state toward Normal under TUS,missing_condition_SCA+TUS
+SCA+sham,SCA,DN_E;DN_I_local;DN_I_NO,true,same seed and paired_seed_group for every required condition in a parameter_set_id,paired abnormal baseline for TUS comparison,missing_condition_SCA+sham
+Normal+TUS,Normal/control,DN_E;DN_I_local;DN_I_NO,true,same seed and paired_seed_group for every required condition in a parameter_set_id,healthy-cost control under same TUS parameters,missing_condition_Normal+TUS
+Normal+sham,Normal/control,DN_E;DN_I_local;DN_I_NO,true,same seed and paired_seed_group for every required condition in a parameter_set_id,healthy reference for toward-normal score,missing_condition_Normal+sham
+sham,Normal/control,DN_E;DN_I_local;DN_I_NO,false,same seed and paired_seed_group for every required condition in a parameter_set_id,stimulation-procedure control,missing_condition_sham
+auditory,Normal/control,DN_E;DN_I_local;DN_I_NO,false,same seed and paired_seed_group for every required condition in a parameter_set_id,auditory confound control,missing_condition_auditory
+somatosensory,Normal/control,DN_E;DN_I_local;DN_I_NO,false,same seed and paired_seed_group for every required condition in a parameter_set_id,somatosensory confound control,missing_condition_somatosensory
+offtarget,Normal/control,DN_E;DN_I_local;DN_I_NO,false,same seed and paired_seed_group for every required condition in a parameter_set_id,PC/off-target exposure control,missing_condition_offtarget

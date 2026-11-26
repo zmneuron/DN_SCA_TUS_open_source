@@ -1,0 +1,29 @@
+{
+  "response_origin": "simulated_postsynaptic_or_intrinsic_response",
+  "evidence_level": "unvalidated_diagnostic",
+  "source_assets": {
+    "configuration": "/root/work/DN_SCA_TUS_open_source/models/mainline/normal_v2.yaml",
+    "configuration_sha256": "f1e4ad9bc228985efa35425da51b0a2c2b214ba75a12bd921468eefcd426363e",
+    "parameters": "/root/work/DN_SCA_TUS_open_source/models/mainline/normal_v2_parameters.json",
+    "parameters_sha256": "c818cff72990a022f19215ad3536e780de73a3973f13b269c88ca8492938910e"
+  },
+  "effective_parameters": {
+    "I_e": 233.0,
+    "g_Ca_T": 0.0,
+    "g_AHP": 2.5,
+    "tau_syn2": 2.5
+  },
+  "cell_type": "dn_excitatory_glutamatergic",
+  "current_delta_pA": 50.0,
+  "metrics": {
+    "rate_hz": 67.2,
+    "first_spike_latency_ms": 13.0,
+    "isi_median_ms": 15.200000000000045,
+    "isi_cv": 0.16219040878959273,
+    "isi_cv2": 0.1999705009334854,
+    "isi_count": 167,
+    "burst_fraction": 0.04790419161676647
+  },
+  "raw_response": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v1/paired_diagnostics/intrinsic/dn_excitatory_glutamatergic/50.0/response.npz",
+  "raw_sha256": "5a995199484f847d7cc774be51124e9bd380caab053d287b7f6aa2df652a14a4"
+}

@@ -1,0 +1,26 @@
+{
+  "generated_at_utc": "2026-06-14T16:55:40Z",
+  "module": "34_dn_direct_tus_demo_acoustic_adapter",
+  "seed": 340001,
+  "claim_boundary": "demo acoustic adapter only; calibrated acoustic gate remains failed",
+  "pressure_shape_yxz": [
+    121,
+    81,
+    81
+  ],
+  "pressure_unit": "kPa",
+  "pressure_max_kpa": 500.0,
+  "dn_mean_pressure_kpa": 405.66910982413634,
+  "dn_p95_pressure_kpa": 475.9486999511719,
+  "dn_focus_overlap_fraction": 1.0,
+  "pc_offtarget_mean_pressure_kpa": 24.6843412247636,
+  "pc_offtarget_ratio": 0.06084846153424064,
+  "dn33_acoustic_gate_pass": false,
+  "dn33_rejection_reasons": "skull_model_present;thermal_model_present;cavitation_metric_present",
+  "why_not_calibrated": [
+    "synthetic demo source, not skull-aware propagation",
+    "synthetic ellipsoid masks, not anatomical DN/PC masks",
+    "temperature_rise_c missing",
+    "mechanical_index missing"
+  ]
+}

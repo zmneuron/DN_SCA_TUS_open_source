@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "evidence_id": "cerebellar_figure_trends_v44",
+  "status": "official_figure_level_remote_network_and_seizure_trends_only",
+  "source": {
+    "title": "Cerebellar focused ultrasound stimulation modulates neural response at hippocampus and suppresses epileptiform activity",
+    "doi": "10.1016/j.brs.2026.103097",
+    "pmid": "41962834",
+    "pii": "S1935861X26000744",
+    "license": "CC BY-NC-ND 4.0",
+    "species": "rat",
+    "protocol_summary": {
+      "carrier_frequency_khz": 500,
+      "pulse_repetition_frequencies_hz": {
+        "LFUS": 1000,
+        "HFUS": 10000
+      },
+      "duty_cycle_percent": 50,
+      "train_duration_ms": 500,
+      "inter_stimulus_interval_s": 10
+    }
+  },
+  "evidence_class": "official_main_figure_derived_aggregate_trend",
+  "extraction_policy": {
+    "curve_digitization_allowed": false,
+    "pseudo_animal_records_allowed": false,
+    "confidence_interval_reconstruction_allowed": false,
+    "parameter_fitting_allowed": false,
+    "allowed_fields": [
+      "reported response-type counts",
+      "comparison direction",
+      "printed significance label",
+      "qualitative time-locked trend"
+    ]
+  },
+  "verified_assets": {
+    "gr3_lrg.jpg": {
+      "path": "research/open_data_v44_cerebellar_figure_trends/raw/gr3_lrg.jpg",
+      "sha256": "8bcb738c7aedfa0db94e731cdf6d09ba533e20019ca3b5a10927614fd4aa5d36",
+      "official_url": "https://ars.els-cdn.com/content/image/1-s2.0-S1935861X26000744-gr3_lrg.jpg"
+    },
+    "gr4_lrg.jpg": {
+      "path": "research/open_data_v44_cerebellar_figure_trends/raw/gr4_lrg.jpg",
+      "sha256": "4584e092432375c66e939bf6d6b49e9a7ea1a072011c86f535647b5ff0045e21",
+      "official_url": "https://ars.els-cdn.com/content/image/1-s2.0-S1935861X26000744-gr4_lrg.jpg"
+    },
+    "gr5_lrg.jpg": {
+      "path": "research/open_data_v44_cerebellar_figure_trends/raw/gr5_lrg.jpg",
+      "sha256": "f3c49b9cb864634dff6c1c268c9f3ade7cb6b8cb4cc9635c2321eef9085b7a7b",
+      "official_url": "https://ars.els-cdn.com/content/image/1-s2.0-S1935861X26000744-gr5_lrg.jpg"
+    },
+    "gr6_lrg.jpg": {
+      "path": "research/open_data_v44_cerebellar_figure_trends/raw/gr6_lrg.jpg",
+      "sha256": "0c3c483414dc029f0911146f2657bce760d95530f6cd156389cf4edb48d58dda",
+      "official_url": "https://ars.els-cdn.com/content/image/1-s2.0-S1935861X26000744-gr6_lrg.jpg"
+    },
+    "gr7_lrg.jpg": {
+      "path": "research/open_data_v44_cerebellar_figure_trends/raw/gr7_lrg.jpg",
+      "sha256": "8cd725de9c5b1a2364e3d7fdd179837c607ca721beb03bad2d8136ea8f6c948a",
+      "official_url": "https://ars.els-cdn.com/content/image/1-s2.0-S1935861X26000744-gr7_lrg.jpg"
+    }
+  },
+  "figure_observations": [
+    {
+      "figure": 3,
+      "asset": "gr3_lrg.jpg",
+      "domain": "remote hippocampal units",
+      "observations": {
+        "response_type_counts": {
+          "EXC": 47,
+          "INH": 5,
+          "PIR": 10
+        },
+        "protocol_comparison": "LFUS_1_kHz_vs_HFUS_10_kHz"
+      },
+      "dn_subtype_measurement": false
+    },
+    {
+      "figure": 4,
+      "asset": "gr4_lrg.jpg",
+      "domain": "remote hippocampal absolute firing-rate change after cerebellar GsMTx4 plus aggregate cerebellar cFos",
+      "observations": {
+        "mechanosensitive_blockade": [
+          {
+            "target": "cerebellar_cortex",
+            "protocol": "LFUS",
+            "direction": "decreased_after_GsMTx4",
+            "significance": "***"
+          },
+          {
+            "target": "cerebellar_cortex",
+            "protocol": "HFUS",
+            "direction": "decreased_after_GsMTx4",
+            "significance": "**"
+          },
+          {
+            "target": "DCN",
+            "protocol": "LFUS",
+            "direction": "decreased_after_GsMTx4",
+            "significance": "**"
+          },
+          {
+            "target": "DCN",
+            "protocol": "HFUS",
+            "direction": "no_significant_change_after_GsMTx4",
+            "significance": "ns"
+          }
+        ],
+        "cFos": [
+          {
+            "region": "Purkinje_cell_layer",
+            "comparison": "LFUS_vs_control",
+            "direction": "higher",
+            "significance": "****"
+          },
+          {
+            "region": "Purkinje_cell_layer",
+            "comparison": "HFUS_vs_control",
+            "direction": "higher",
+            "significance": "****"
+          },
+          {
+            "region": "Purkinje_cell_layer",
+            "comparison": "LFUS_vs_HFUS",
+            "direction": "no_significant_difference",
+            "significance": "ns"
+          },
+          {
+            "region": "DCN",
+            "comparison": "LFUS_vs_control",
+            "direction": "higher",
+            "significance": "****"
+          },
+          {
+            "region": "DCN",
+            "comparison": "HFUS_vs_control",
+            "direction": "higher",
+            "significance": "***"
+          },
+          {
+            "region": "DCN",
+            "comparison": "LFUS_vs_HFUS",
+            "direction": "LFUS_higher",
+            "significance": "*"
+          }
+        ]
+      },
+      "dn_subtype_measurement": false
+    },
+    {
+      "figure": 5,
+      "asset": "gr5_lrg.jpg",
+      "domain": "aggregate remote-region cFos",
+      "observations": [
+        {
+          "region": "dentate_gyrus",
+          "LFUS_vs_control": "lower_**",
+          "HFUS_vs_control": "lower_**",
+          "LFUS_vs_HFUS": "ns"
+        },
+        {
+          "region": "CA1",
+          "LFUS_vs_control": "higher_***",
+          "HFUS_vs_control": "higher_***",
+          "LFUS_vs_HFUS": "ns"
+        },
+        {
+          "region": "hypothalamic_region",
+          "LFUS_vs_control": "higher_****",
+          "HFUS_vs_control": "higher_**",
+          "LFUS_vs_HFUS": "ns"
+        },
+        {
+          "region": "amygdaloid_area",
+          "LFUS_vs_control": "higher_****",
+          "HFUS_vs_control": "higher_****",
+          "LFUS_vs_HFUS": "ns"
+        },
+        {
+          "region": "entorhinal_cortex",
+          "LFUS_vs_control": "higher_****",
+          "HFUS_vs_control": "higher_****",
+          "LFUS_vs_HFUS": "ns"
+        },
+        {
+          "region": "subiculum",
+          "LFUS_vs_control": "higher_****",
+          "HFUS_vs_control": "higher_****",
+          "LFUS_vs_HFUS": "ns"
+        }
+      ],
+      "dn_subtype_measurement": false
+    },
+    {
+      "figure": 6,
+      "asset": "gr6_lrg.jpg",
+      "domain": "hippocampal and cerebellar LFP plus cross-region phase-amplitude coupling",
+      "observations": {
+        "time_locked_lfp_response_visible": true,
+        "LFUS_and_HFUS_PAC_maps_reported": true,
+        "printed_statistical_comparison_for_PAC": false,
+        "quantitative_parameter_transfer": false
+      },
+      "dn_subtype_measurement": false
+    },
+    {
+      "figure": 7,
+      "asset": "gr7_lrg.jpg",
+      "domain": "acute 4-AP seizure ECoG",
+      "observations": {
+        "model": "acute_4_AP_epileptiform_activity_not_SCA",
+        "broadband_2_200_Hz": {
+          "tFUS_group_seizure_to_tFUS": "decreased_***",
+          "tFUS_group_seizure_to_post": "decreased_****",
+          "control_group_remains_elevated_without_tFUS": true
+        },
+        "band_level_pattern": "theta_alpha_beta_gamma return toward baseline during and after tFUS; figure labels do not establish DN subtype causality",
+        "normal_behavior_or_function_cost_measured": false
+      },
+      "dn_subtype_measurement": false
+    }
+  ],
+  "gates": {
+    "official_main_figures_downloaded_and_hashed": true,
+    "figure_derived_aggregate_trends_available": true,
+    "remote_response_type_counts_available": true,
+    "mechanosensitive_target_competition_direction_available": true,
+    "remote_cFos_network_trends_available": true,
+    "remote_LFP_and_PAC_trends_available": true,
+    "acute_4_AP_seizure_suppression_trend_available": true,
+    "open_trial_or_animal_level_raw_data_available": false,
+    "direct_DN_subtype_response_available": false,
+    "auditory_somatosensory_confound_excluded": false,
+    "normal_health_cost_gate_available": false,
+    "SCA_efficacy_evidence_available": false,
+    "parameter_transfer_to_DN_protocol_allowed": false,
+    "direct_DN_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  },
+  "mechanism_decision": {
+    "supported_competitors": [
+      "cerebellar_cortex_mechanosensitive_route",
+      "DCN_mechanosensitive_route_for_LFUS_remote_effect",
+      "distributed_cerebello_hippocampal_network_response",
+      "acute_state_dependent_epileptiform_suppression"
+    ],
+    "not_identified": [
+      "direct_DN_E_enhancement_or_suppression",
+      "DN_I_local_response",
+      "DN_I_NO_response",
+      "auditory_route_contribution",
+      "somatosensory_route_contribution",
+      "normal_animal_health_cost",
+      "SCA_state_dependent_efficacy"
+    ],
+    "interpretation": "The official main figures support aggregate remote-network, target-competition, mechanosensitive-blockade and acute 4-AP seizure trends. They do not provide DN-subtype recordings, sensory-isolation controls, trial-level raw data or a normal-health-cost arm, so no DN response-surface fitting or protocol transfer is allowed."
+  },
+  "prohibited_inferences": [
+    "direct DN_E enhancement",
+    "direct DN_E suppression",
+    "DN_I_local or DN_I_NO response",
+    "auditory or somatosensory confound exclusion",
+    "normal-animal health-cost clearance",
+    "SCA efficacy",
+    "protocol transfer into the DN response surface"
+  ],
+  "required_next_actions": [
+    "Obtain trial-level animal-linked hippocampal, cerebellar and ECoG data with condition labels.",
+    "Record DN_E, DN_I_local and DN_I_NO directly under protocol-matched local dose.",
+    "Add auditory-matched, somatosensory-matched, deafened or cochlear and off-focus controls.",
+    "Measure normal-animal burst, rebound, EMG and behavior costs under the same protocol.",
+    "Do not tune the DN enhancement or suppression window from these aggregate figures."
+  ],
+  "source_hashes": {
+    "research/open_data_v44_cerebellar_figure_trends/derived/cerebellar_figure_trend_contract.json": "21d1197d723f69dd1980682e7949c6a23af8ad2f9c2c7c9d9e8327d84afb7f4f",
+    "research/open_data_v44_cerebellar_figure_trends/raw/gr3_lrg.jpg": "8bcb738c7aedfa0db94e731cdf6d09ba533e20019ca3b5a10927614fd4aa5d36",
+    "research/open_data_v44_cerebellar_figure_trends/raw/gr4_lrg.jpg": "4584e092432375c66e939bf6d6b49e9a7ea1a072011c86f535647b5ff0045e21",
+    "research/open_data_v44_cerebellar_figure_trends/raw/gr5_lrg.jpg": "f3c49b9cb864634dff6c1c268c9f3ade7cb6b8cb4cc9635c2321eef9085b7a7b",
+    "research/open_data_v44_cerebellar_figure_trends/raw/gr6_lrg.jpg": "0c3c483414dc029f0911146f2657bce760d95530f6cd156389cf4edb48d58dda",
+    "research/open_data_v44_cerebellar_figure_trends/raw/gr7_lrg.jpg": "8cd725de9c5b1a2364e3d7fdd179837c607ca721beb03bad2d8136ea8f6c948a"
+  }
+}

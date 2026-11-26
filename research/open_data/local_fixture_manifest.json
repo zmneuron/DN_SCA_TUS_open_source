@@ -1,0 +1,24 @@
+{
+  "manifest_id": "dn-tus-local-fixture-20260716",
+  "records": [
+    {
+      "dataset_id": "fixture-anatomy-metadata",
+      "dataset_type": "anatomy",
+      "destination": "fixture/anatomy_fixture.txt",
+      "evidence_tier": "tier_c",
+      "expected_sha256": "2c98658eff5f4d2100b8ec2a2a89cb5fe70fdeb64abc65a74cde858c35da5c09",
+      "license": {
+        "identifier": "CC0-1.0",
+        "redistribution_allowed": true,
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "metadata": {
+        "fixture_only": true,
+        "scientific_use_allowed": false
+      },
+      "source_type": "local_file",
+      "source_uri": "fixtures/anatomy_fixture.txt"
+    }
+  ],
+  "schema_version": "1.0"
+}

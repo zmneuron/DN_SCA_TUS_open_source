@@ -1,0 +1,7 @@
+feature,dbbs_reference,current_project,interpretation
+DN projection-cell density,9.92e-06,2.51e-05,Current project density is higher; compare species/region and effective partition volume.
+DN inhibitory-cell density,5.58e-06,1.611e-05,Current project density is higher and uses a non-dentate morphology proxy.
+PC to projection-cell rule,AllToAll affinity=0.375,FixedIndegree=50,Rule semantics differ and cannot be compared only by a scalar weight.
+PC to inhibitory-cell rule,AllToAll affinity=0.18,FixedIndegree=35,Convergence distributions require explicit audit.
+MF to projection-cell rule,AllToAll affinity=0.4,FixedIndegree=5,Input statistics and spatial correlation are unresolved.
+MF to inhibitory-cell pathway,not present in dcn.yaml core,FixedIndegree=5,Current pathway needs a direct primary-evidence audit.

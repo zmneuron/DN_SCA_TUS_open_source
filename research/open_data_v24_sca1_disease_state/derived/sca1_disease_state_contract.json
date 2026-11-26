@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "contract_id": "sca1-cerebellum-disease-state-mechanism-prior-v1",
+  "frozen_date": "2026-07-31",
+  "status": "frozen_before_file_level_count_analysis",
+  "scientific_question": "Does an openly accessible SCA1 cerebellar transcriptomic dataset constrain disease-state directions for prespecified excitability, calcium, potassium, GABA, mechanosensitive and glial mechanism families without being treated as DN-specific electrophysiology or TUS efficacy evidence?",
+  "dataset_scope": {
+    "accession": "GSE211678",
+    "species": "Mus musculus",
+    "disease_model": "Atxn1 154Q/2Q SCA1 knock-in",
+    "tissue": "cerebellum and motor cortex; cerebellum is the prespecified analysis subset",
+    "biological_replicates_per_condition": 3
+  },
+  "primary_endpoints": [
+    "gene-family direction and effect size in cerebellum",
+    "prespecified individual-gene log2 fold change",
+    "directional consistency across biological replicates",
+    "availability of DN/CN cell identity, not assumed"
+  ],
+  "prespecified_gene_families": {
+    "mechanosensitive": ["Piezo1", "Piezo2", "Trpc1", "Trpc3", "Trpc6", "Kcnk2", "Kcnk4", "Kcnk10"],
+    "ahp_adaptation": ["Kcnn1", "Kcnn2", "Kcnn3", "Kcnma1", "Kcnq2", "Kcnq3", "Kcnq5"],
+    "rebound_burst": ["Cacna1g", "Cacna1h", "Cacna1i", "Hcn1", "Hcn2", "Hcn3", "Hcn4"],
+    "tonic_gaba": ["Gabra4", "Gabra5", "Gabra6", "Gabrd", "Gabrb1", "Gabrb2", "Gabrb3"],
+    "glial_gaba": ["Maob", "Abat", "Slc6a1", "Slc6a11", "Best1"]
+  },
+  "decision_rules": {
+    "public_repository_data_may_constrain_disease_direction": true,
+    "whole_cerebellum_expression_may_be_called_dn_specific": false,
+    "expression_alone_proves_functional_current": false,
+    "expression_alone_fits_tus_gain_or_dose": false,
+    "animal_level_statistics_required": true,
+    "direct_dn_ultrasound_response_identified": false,
+    "direct_dn_optimization_allowed": false,
+    "sca_tus_efficacy_testing_allowed": false,
+    "formal_candidate_promotion_allowed": false,
+    "parameter_retuning_during_analysis": false
+  },
+  "formal_boundary": [
+    "This dataset is whole-cerebellum or region-level transcriptomics, not DN/CN-resolved electrophysiology.",
+    "No transcript change is interpreted as a direct ultrasound response or an absolute channel conductance.",
+    "No disease-state expression direction unlocks an SCA TUS efficacy claim.",
+    "Any missing gene is reported as missing, not imputed as zero."
+  ]
+}

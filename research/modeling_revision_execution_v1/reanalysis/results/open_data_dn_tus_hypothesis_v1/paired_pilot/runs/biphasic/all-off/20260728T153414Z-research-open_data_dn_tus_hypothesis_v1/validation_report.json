@@ -1,0 +1,278 @@
+{
+  "validation_layers": {
+    "software_integrity": "passed",
+    "rate_guardrails": "incomplete_or_failed",
+    "physiology_validation": "incomplete_or_failed",
+    "disease_validation": "not_evaluated",
+    "direct_dn_attribution": "not_evaluated",
+    "functional_validation": "not_evaluated"
+  },
+  "strict": true,
+  "passed": false,
+  "checks": [
+    {
+      "check": "resolved_config.yaml",
+      "passed": true
+    },
+    {
+      "check": "software_versions.json",
+      "passed": true
+    },
+    {
+      "check": "provenance.json",
+      "passed": true
+    },
+    {
+      "check": "simulation_h5_present",
+      "passed": true
+    },
+    {
+      "check": "h5_readable:open_data_dn_tus_hypothesis_v1.h5",
+      "passed": true
+    },
+    {
+      "check": "analysis_summary_present",
+      "passed": true
+    },
+    {
+      "check": "v2_completed_runs",
+      "passed": true,
+      "completed_runs": 1,
+      "requested_runs": 1
+    },
+    {
+      "check": "v2_population_counts_225_112_37",
+      "passed": true
+    },
+    {
+      "check": "v2_benchmark_manifest_present",
+      "passed": true
+    },
+    {
+      "check": "v2_metric:normal_population_metrics.csv",
+      "passed": true
+    },
+    {
+      "check": "v2_metric:normal_intrinsic_metrics.csv",
+      "passed": true
+    },
+    {
+      "check": "v2_metric:normal_rebound_metrics.csv",
+      "passed": true
+    },
+    {
+      "check": "v2_metric:normal_pc_pause_transfer.csv",
+      "passed": true
+    },
+    {
+      "check": "v2_metric:normal_synaptic_dynamics.csv",
+      "passed": true
+    },
+    {
+      "check": "v2_metric:normal_cross_seed_summary.csv",
+      "passed": true
+    },
+    {
+      "check": "physiology:intrinsic",
+      "passed": false,
+      "status": "not_evaluated",
+      "reason": "No protocol-linked physiology evidence manifest"
+    },
+    {
+      "check": "physiology:rebound",
+      "passed": false,
+      "status": "not_evaluated",
+      "reason": "No protocol-linked physiology evidence manifest"
+    },
+    {
+      "check": "physiology:pc_timing",
+      "passed": false,
+      "status": "not_evaluated",
+      "reason": "No protocol-linked physiology evidence manifest"
+    },
+    {
+      "check": "physiology:synapse",
+      "passed": false,
+      "status": "not_evaluated",
+      "reason": "No protocol-linked physiology evidence manifest"
+    },
+    {
+      "check": "v2_guardrail:dn_excitatory_glutamatergic",
+      "passed": false,
+      "observed_rate_hz": 80.07111111111111,
+      "target_hz": [
+        30.0,
+        80.0
+      ],
+      "pass_runs": 0,
+      "required_pass_runs": 1,
+      "completed_runs": 1
+    },
+    {
+      "check": "v2_guardrail:dn_inhibitory_nucleo_olivary",
+      "passed": true,
+      "observed_rate_hz": 29.8125,
+      "target_hz": [
+        5.0,
+        30.0
+      ],
+      "pass_runs": 1,
+      "required_pass_runs": 1,
+      "completed_runs": 1
+    },
+    {
+      "check": "v2_guardrail:dn_inhibitory_local",
+      "passed": true,
+      "observed_rate_hz": 13.891891891891891,
+      "target_hz": [
+        5.0,
+        25.0
+      ],
+      "pass_runs": 1,
+      "required_pass_runs": 1,
+      "completed_runs": 1
+    },
+    {
+      "check": "v2_guardrail:purkinje_cell",
+      "passed": true,
+      "observed_rate_hz": 58.44166666666667,
+      "target_hz": [
+        40.0,
+        80.0
+      ],
+      "pass_runs": 1,
+      "required_pass_runs": 1,
+      "completed_runs": 1
+    },
+    {
+      "check": "v2_guardrail:io",
+      "passed": true,
+      "observed_rate_hz": 0.7232142857142857,
+      "target_hz": [
+        0.1,
+        3.0
+      ],
+      "pass_runs": 1,
+      "required_pass_runs": 1,
+      "completed_runs": 1
+    },
+    {
+      "check": "v2_dn_e_silent_fraction",
+      "passed": true,
+      "maximum_silent_fraction": 0.0,
+      "upper_limit": 0.2
+    },
+    {
+      "check": "v2_cross_seed_distribution:dn_excitatory_glutamatergic",
+      "passed": false,
+      "run_count": 1,
+      "median_rate_hz": 80.07111111111111,
+      "p05_rate_hz": 80.07111111111111,
+      "p95_rate_hz": 80.07111111111111,
+      "hard_safety_boundary_hz": [
+        30.0,
+        80.0
+      ]
+    },
+    {
+      "check": "v2_cross_seed_distribution:dn_inhibitory_nucleo_olivary",
+      "passed": true,
+      "run_count": 1,
+      "median_rate_hz": 29.8125,
+      "p05_rate_hz": 29.8125,
+      "p95_rate_hz": 29.8125,
+      "hard_safety_boundary_hz": [
+        5.0,
+        30.0
+      ]
+    },
+    {
+      "check": "v2_cross_seed_distribution:dn_inhibitory_local",
+      "passed": true,
+      "run_count": 1,
+      "median_rate_hz": 13.891891891891891,
+      "p05_rate_hz": 13.891891891891891,
+      "p95_rate_hz": 13.891891891891891,
+      "hard_safety_boundary_hz": [
+        5.0,
+        25.0
+      ]
+    },
+    {
+      "check": "v2_cross_seed_distribution:purkinje_cell",
+      "passed": true,
+      "run_count": 1,
+      "median_rate_hz": 58.44166666666667,
+      "p05_rate_hz": 58.44166666666667,
+      "p95_rate_hz": 58.44166666666667,
+      "hard_safety_boundary_hz": [
+        40.0,
+        80.0
+      ]
+    },
+    {
+      "check": "v2_cross_seed_distribution:io",
+      "passed": true,
+      "run_count": 1,
+      "median_rate_hz": 0.7232142857142857,
+      "p05_rate_hz": 0.7232142857142857,
+      "p95_rate_hz": 0.7232142857142857,
+      "hard_safety_boundary_hz": [
+        0.1,
+        3.0
+      ]
+    },
+    {
+      "check": "dn_tus_n10_requested",
+      "passed": false,
+      "requested_runs": 1
+    },
+    {
+      "check": "dn_tus_metric:dn_tus_analysis_manifest.json",
+      "passed": true
+    },
+    {
+      "check": "dn_tus_metric:dn_tus_window_metrics.csv",
+      "passed": true
+    },
+    {
+      "check": "dn_tus_metric:dn_tus_effects.csv",
+      "passed": true
+    },
+    {
+      "check": "dn_tus_metric:dn_tus_cross_seed_summary.csv",
+      "passed": true
+    },
+    {
+      "check": "dn_tus_dn_e_direction_9_of_10",
+      "passed": false,
+      "run_count": 1,
+      "direction_consistent_runs": 0,
+      "expected_direction": "biphasic_enhancement_then_suppression"
+    },
+    {
+      "check": "dn_tus_dn_e_bootstrap_ci_excludes_zero",
+      "passed": false,
+      "bootstrap_ci95_hz": [
+        0.346666666666664,
+        0.346666666666664
+      ],
+      "expected_direction": "biphasic_enhancement_then_suppression"
+    },
+    {
+      "check": "dn_tus_sham_off_focus_and_ablations",
+      "passed": false,
+      "status": "not_available",
+      "path": "/root/work/DN_SCA_TUS_open_source/research/modeling_revision_execution_v1/reanalysis/results/open_data_dn_tus_hypothesis_v1/paired_pilot/runs/biphasic/all-off/20260728T153414Z-research-open_data_dn_tus_hypothesis_v1/metrics/dn_tus_control_summary.json"
+    },
+    {
+      "check": "dn_tus_field_safety_and_pc_off_target",
+      "passed": false,
+      "status": "not_available",
+      "path": "/root/work/DN_SCA_TUS_open_source/research/modeling_revision_execution_v1/reanalysis/results/open_data_dn_tus_hypothesis_v1/paired_pilot/runs/biphasic/all-off/20260728T153414Z-research-open_data_dn_tus_hypothesis_v1/metrics/dn_tus_field_audit.json"
+    }
+  ],
+  "scientific_gate_pass": false,
+  "scientific_gate_scope": "required normal physiology and configured numerical checks only; disease, causal attribution and function have separate statuses",
+  "claim_boundary": "Packaging validation does not upgrade scientific evidence level."
+}

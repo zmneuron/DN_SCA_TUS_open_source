@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "accessed_date": "2026-08-01",
+  "source_type": "conference_abstract_index",
+  "rights_status": "No reusable raw-data license identified",
+  "title": "Disentangling neuromodulation and artefacts induced by transcranial ultrasound stimulation: limited electrophysiological evidence for neuromodulation in the somatosensory cortex of anesthetized rats",
+  "authors": [
+    "Charlotte Smets",
+    "Haorun Huang",
+    "Jyh-Jang Sun",
+    "Myles Mc Laughlin"
+  ],
+  "meeting": "15th FENS Forum of Neuroscience",
+  "poster_id": "PS02-07PM-592",
+  "source_url": "https://world-wide.org/fens-26/disentangling-neuromodulation-artefacts-ae3b3f1c",
+  "declared_design": {
+    "species": "rat",
+    "anesthesia": true,
+    "target": "somatosensory cortex",
+    "recording": "32-channel silicon probe",
+    "frequency_kHz": 500,
+    "pressure_MPa": 1.5,
+    "forepaw_SSEP_alternating_TUS": true,
+    "visual_cortex_control": true,
+    "earbar_control": true,
+    "sound_control": true,
+    "tail_control": true
+  },
+  "declared_results": {
+    "clear_SSEP_modulation": false,
+    "clear_current_source_density_modulation": false,
+    "TUS_evoked_potential_peak_ms": 6,
+    "similar_EP_visual_cortex": true,
+    "similar_EP_earbar": true,
+    "similar_EP_sound": true,
+    "similar_EP_tail": false,
+    "authors_interpretation": "non-specific vibrational origin suggested; origin remained unclear"
+  },
+  "raw_data_link_declared": false,
+  "code_link_declared": false
+}

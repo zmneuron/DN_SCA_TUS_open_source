@@ -1,0 +1,29 @@
+{
+  "scope": "engineering_real_NEST_only",
+  "passed": true,
+  "cell_checks": {
+    "dn_excitatory_glutamatergic": {
+      "fast_baseline_nonzero": true,
+      "fast_ablation_current_zero": true,
+      "potassium_current_observed": true,
+      "asset_reversal_readback_minus90": true,
+      "all_off_same_vm_and_spikes_as_sham": true
+    },
+    "dn_inhibitory_local": {
+      "fast_baseline_nonzero": true,
+      "fast_ablation_current_zero": true,
+      "potassium_current_observed": true,
+      "asset_reversal_readback_minus90": true,
+      "all_off_same_vm_and_spikes_as_sham": true
+    },
+    "dn_inhibitory_nucleo_olivary": {
+      "fast_baseline_nonzero": true,
+      "fast_ablation_current_zero": true,
+      "potassium_current_observed": true,
+      "asset_reversal_readback_minus90": true,
+      "all_off_same_vm_and_spikes_as_sham": true
+    }
+  },
+  "one_ns_current_law_max_error_pA": 0.0,
+  "nest_version": "3.9.0"
+}

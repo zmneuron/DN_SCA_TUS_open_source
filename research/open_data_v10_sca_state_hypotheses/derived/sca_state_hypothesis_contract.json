@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "generated_date": "2026-07-30",
+  "status": "preregistered_hypothesis_only_no_tus_efficacy",
+  "selection_policy": {
+    "adaptive_parameter_search_allowed": false,
+    "outcome_guided_retuning_allowed": false,
+    "single_tested_pause_prone_perturbation": true,
+    "decision_rule": "Evaluate once with paired seeds; retain only as a trend hypothesis if the preregistered direction checks pass."
+  },
+  "states": {
+    "regularized_rhythmic_ataxia": {
+      "model_id": "research.sca_state_regularized_ataxia_v1",
+      "configuration": "models/mainline/sca.yaml",
+      "scaffold": "assets/scaffolds/dentate_nucleus_20260108SCA.hdf5",
+      "sim_param_overrides": {
+        "w__purkinje_to_dn_excitatory_glutamatergic": -1.2
+      },
+      "provenance": "Frozen historical SCA state; re-labelled hypothesis-only because open data support only a nondegenerative regularized/rhythmic ataxia resemblance.",
+      "required_directions_vs_normal": {
+        "cv2": "decrease",
+        "skewness": "decrease",
+        "isi_25_percent": "decrease_or_no_increase"
+      },
+      "rate_gate": "descriptive_only_not_required"
+    },
+    "pause_prone_sca1": {
+      "model_id": "research.sca_state_pause_prone_sca1_v1",
+      "configuration": "models/mainline/normal.yaml",
+      "scaffold": "assets/scaffolds/dentate_nucleus_20260107.hdf5",
+      "sim_param_overrides": {
+        "w__purkinje_to_dn_excitatory_glutamatergic": -1.2
+      },
+      "provenance": "Single non-adaptive competitor using the normal scaffold and the already frozen historical PC-to-DN_E pathology strength; the open SCA1 table is used only for direction, never for amplitude fitting.",
+      "required_directions_vs_normal": {
+        "isi_25_percent": "increase",
+        "cv2": "increase_or_no_decrease"
+      },
+      "rate_gate": "descriptive_only_not_required"
+    }
+  },
+  "open_data_targets": {
+    "nondegenerative_ataxia": {
+      "firing_rate": "not significantly separated at animal level in this small cohort",
+      "cv2": "lower; abnormally regular firing",
+      "skewness": "lower",
+      "rhythmicity_index": "higher",
+      "interpretation": "Nondegenerative ataxia cannot be represented by DN firing-rate elevation alone."
+    },
+    "sca1": {
+      "direction": "SCA1 cells show substantially more long interspike intervals/pause-prone firing than control in the source-data table.",
+      "animal_level_inference_allowed": false
+    },
+    "historical_sca_classification": "closer_to_nondegenerative_regularized_ataxia_signature"
+  },
+  "baseline_parameters": {
+    "normal_pc_to_dn_e_weight": -0.8,
+    "tested_pathology_weight": -1.2
+  },
+  "formal_permissions": {
+    "formal_sca_model_use_allowed": false,
+    "sca_tus_efficacy_testing_allowed": false,
+    "dn_tus_parameter_optimization_allowed": false,
+    "candidate_promotion_allowed": false
+  },
+  "failure_policy": "A failed direction check rejects the tested state mapping. It must not trigger automated weight search, threshold lowering, or post hoc relabelling.",
+  "source_hashes": {
+    "research/open_data_v9_ataxia_cn_signatures/derived/ataxia_cn_state_constraints.json": "95dd63ee529551857db8ae0beddc0be02eddc7bc831d54fedd706972bf723fe4",
+    "results/sca_state_audit_v1/sca_state_open_data_audit.json": "388dac04d7aada3157fca8a189b276dc09d0aba4ef5c083db1cc1e327fc34518",
+    "models/mainline/frozen_parameters.json": "9b0a9d5d1b4aa9b86065b7aee10cc6018c0a8b3444f58ab3173b0e30fa620cdd"
+  }
+}

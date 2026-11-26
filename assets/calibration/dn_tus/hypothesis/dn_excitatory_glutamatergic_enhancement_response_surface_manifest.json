@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "asset_type": "dn_tus_response_surface",
+  "cell_type": "dn_excitatory_glutamatergic",
+  "protocol_kind": "enhancement",
+  "status": "blocked_hypothesis_only",
+  "evidence_level": "hypothesis_only",
+  "sha256": "4504e320be099c5dcee42b492895c3a1df4deed44a9d127a795c188b8227e184",
+  "source_ids": ["PMID:32746292", "PMID:34585122"],
+  "normal_v2_baseline_rate_hz": 55.0,
+  "candidate_registry_use_allowed": false,
+  "extrapolation_allowed": false,
+  "claim_boundary": "Tier B regional cerebellar and Tier C computational boundaries; not DN subtype ultrasound data",
+  "units": {"pressure_peak_kpa":"kPa","carrier_freq_hz":"Hz","prf_hz":"Hz","duty_cycle":"fraction","pulse_width_ms":"ms","train_duration_ms":"ms","inter_train_interval_ms":"ms","phase_rad":"rad","temperature_delta_c":"degC","pre_rate_hz":"Hz","during_rate_hz":"Hz","post_rate_hz":"Hz","locking_value":"fraction","isi_cv":"ratio","burst_fraction":"fraction","pause_fraction":"fraction","adaptation_index":"ratio","rebound_peak_hz":"Hz","rebound_latency_ms":"ms","recovery_time_ms":"ms"}
+}

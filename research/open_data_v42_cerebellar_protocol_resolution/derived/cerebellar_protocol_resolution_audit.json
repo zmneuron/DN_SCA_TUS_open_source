@@ -1,0 +1,302 @@
+{
+  "candidate_system_publication": {
+    "authors": [
+      "ZiYi Chen",
+      "ChengLong Hu",
+      "Xin Ai",
+      "Fan Jiang",
+      "XiaoFeng Hu",
+      "JiaXin Song",
+      "Peng Tan",
+      "JianWen Tan",
+      "YanHao Li"
+    ],
+    "dataset_contributors": [
+      "Qi Shu"
+    ],
+    "doi": "10.1016/j.ultrasmedbio.2025.09.006",
+    "exact_author_overlap": [],
+    "institutions": [
+      "Chongqing Medical University",
+      "Chongqing University",
+      "Dalian Medical University",
+      "Second Affiliated Hospital of Chongqing Medical University"
+    ],
+    "linkage_classification": "strong_technical_similarity_but_not_provenance_linked",
+    "parameter_transfer_allowed": false,
+    "pmid": "41077494",
+    "reason": "The paper and dataset share dual-frequency USAE monitoring, graphite, bovine-heart and in-vivo themes plus institutional overlap, but the repository and DOI metadata declare no relation and the named contributor does not overlap the paper author list.",
+    "repository_or_DOI_relation_declared": false,
+    "technical_overlap": {
+      "USAE_or_vibroacoustic_monitoring": true,
+      "dual_frequency_focused_ultrasound": true,
+      "ex_vivo_bovine_heart": true,
+      "graphite_model": true,
+      "in_vivo_tissue": true,
+      "institution_overlap": true
+    },
+    "title": "Integrated Real-Time Therapy and Monitor Study of a Dual-Frequency Focusing Transducer Based on Vibroacoustic Signals"
+  },
+  "contract": {
+    "decision_rule": "Protocol parameters may be imported only when the repository declares the publication or the publication declares the dataset, with matching authors or identifiers and protocol-specific source files. Technical similarity, institution overlap or matching materials alone are insufficient.",
+    "frozen_date": "2026-08-01",
+    "questions": [
+      "What changed between Mendeley dataset versions 1 and 2?",
+      "Do workbook internals disclose species, group meanings or missing acoustic parameters?",
+      "Is a linked peer-reviewed paper or preprint explicitly declared?",
+      "Can parameters from a technically similar HIFU paper be transferred to the cerebellar experiment?"
+    ],
+    "rejection_rule": "Do not infer species, group-label meanings, carrier frequencies, local pressure, pulse timing or in-vivo temperature from filenames, workbook authors, a related laboratory, or an unlinked publication.",
+    "schema_version": 1,
+    "status": "frozen_before_readiness_integration"
+  },
+  "dataset_versions": {
+    "description_identical": true,
+    "renamed_content": [
+      {
+        "sha256": "4bcad8504dbeaf8db4d7aa3ea29cffc3e8ff2aee070ff965552023c213dd0d8d",
+        "version_1_names": [
+          "Linear fitting of amplitude and temperature at the initial stage of temperature rise through the Mouth nose leading edge acoustic window.xlsx"
+        ],
+        "version_2_names": [
+          "Linear fitting of amplitude and temperature at the initial stage of temperature rise through the anterior rostrofacial insonation pathway.xlsx"
+        ]
+      },
+      {
+        "sha256": "da69395e0a659c524d0c274d787d8558b92005b5ab1e752fe1f68b88bb49be83",
+        "version_1_names": [
+          "Linear fitting of amplitude and temperature at the initial stage of temperature risein situ Cranial vault acoustic window.xlsx"
+        ],
+        "version_2_names": [
+          "Linear fitting of amplitude and temperature at the initial stage of temperature rise through the in situ Cranial-vault insonation pathway.xlsx"
+        ]
+      }
+    ],
+    "unchanged_content_hash_count": 11,
+    "version_1_content_removed": [],
+    "version_1_file_count": 11,
+    "version_1_published_at": "2026-05-08T06:26:22.680Z",
+    "version_2_added_files": [
+      "20s _ USAE _ amplitude _ temperature _ time series of bovine heart tissue.xlsx",
+      "day 0(Ok).xlsx"
+    ],
+    "version_2_file_count": 13,
+    "version_2_published_at": "2026-07-23T22:43:41.861Z"
+  },
+  "gates": {
+    "animal_species_and_group_mapping_resolved": false,
+    "candidate_publication_parameter_transfer_allowed": false,
+    "candidate_system_publication_found": true,
+    "direct_DN_optimization_allowed": false,
+    "explicit_dataset_publication_link_verified": false,
+    "formal_candidate_promotion_allowed": false,
+    "formal_cerebellar_local_dose_resolved": false,
+    "hidden_workbook_protocol_found": false,
+    "version_2_additions_identified": true,
+    "version_history_hash_resolved": true
+  },
+  "generated_date": "2026-08-01",
+  "required_next_actions": [
+    "Request a formal data dictionary for group labels 0, 5 and 10 and correction of the day-8 12-mm animal identifier.",
+    "Request animal species, targeting coordinates, histology or atlas masks, and full dual-frequency pulse parameters.",
+    "Request an explicit repository-to-publication relation or author-signed provenance statement before importing any paper parameters.",
+    "Request protocol-matched local pressure and in-vivo temperature data plus sham, auditory, somatosensory and off-focus controls."
+  ],
+  "schema_version": 1,
+  "source_hashes": {
+    "research/open_data_v40_cerebellar_thermal_behavior/metadata/api/mendeley_files_v2.json": "c37f11fa76fff7f44ffd820e758ce8de15eb32e7553b42c7ffcaddbe0f518857",
+    "research/open_data_v40_cerebellar_thermal_behavior/metadata/api/mendeley_snapshot_v2.json": "6b1c6a00f7898a6d022b91d619753836b600e142bb914c752a04a1425ffbed7b",
+    "research/open_data_v42_cerebellar_protocol_resolution/derived/cerebellar_protocol_resolution_contract.json": "cf611bddfe206575a14fe1707cb7dacd7eb27f6ecb8e9271dfef825f1a1dcb3b",
+    "research/open_data_v42_cerebellar_protocol_resolution/metadata/api/40915d242e65.body": "aeb86d73092e7c2fdf1ab85d57f64ca025d71fcd84d8edea4f316ef3140bd491",
+    "research/open_data_v42_cerebellar_protocol_resolution/metadata/api/b5f9752939aa.body": "634bdfdbe586f229582a2fb594f6d24398754081be8bd4b7be6b7043630e95b1",
+    "research/open_data_v42_cerebellar_protocol_resolution/metadata/api/mendeley_files_v1.json": "a05c7ce9ef645e53995f25cefc2d062aaddd0e7ba7cdc01dcc1f9265b92dcdee",
+    "research/open_data_v42_cerebellar_protocol_resolution/metadata/api/mendeley_snapshot_v1.json": "1e14f7fad42847b42dd66140a3131ee097aac61eb2ee5d580302604eaaedf281",
+    "research/open_data_v42_cerebellar_protocol_resolution/metadata/api/pubmed_41077494.xml": "939e3c98de2b88ee7b991cc0e73ee3d6c7eecf86a9f4bc24ced89a91f70d758b"
+  },
+  "status": "version_and_candidate_publication_resolved_but_cerebellar_protocol_still_unidentified",
+  "unresolved_cerebellar_protocol": {
+    "DN_target_mask_or_histology": null,
+    "animal_species": null,
+    "auditory_or_somatosensory_controls": null,
+    "carrier_frequencies_hz": null,
+    "duty_cycle": null,
+    "group_0_5_10_meaning": null,
+    "in_vivo_temperature": null,
+    "local_pressure_kpa": null,
+    "prf_hz": null,
+    "pulse_width_ms": null,
+    "train_duration_ms": null
+  },
+  "workbook_internal_metadata": {
+    "comment_count": 0,
+    "creators": [
+      "openpyxl",
+      "苏小琪"
+    ],
+    "external_link_count": 0,
+    "files": [
+      {
+        "comment_count": 0,
+        "creator": null,
+        "defined_name_count": 0,
+        "external_link_count": 0,
+        "file": "research/open_data_v40_cerebellar_thermal_behavior/raw/01_20s _ USAE _ amplitude _ temperature _ time series of bovine heart tissue.xlsx",
+        "last_modified_by": null,
+        "sheet_states": {
+          "Sheet1": "visible"
+        }
+      },
+      {
+        "comment_count": 0,
+        "creator": "苏小琪",
+        "defined_name_count": 0,
+        "external_link_count": 0,
+        "file": "research/open_data_v40_cerebellar_thermal_behavior/raw/02_day 0(Ok).xlsx",
+        "last_modified_by": "秋雨临海",
+        "sheet_states": {
+          "Sheet1": "visible",
+          "Sheet2": "visible",
+          "Sheet3": "visible"
+        }
+      },
+      {
+        "comment_count": 0,
+        "creator": "苏小琪",
+        "defined_name_count": 0,
+        "external_link_count": 0,
+        "file": "research/open_data_v40_cerebellar_thermal_behavior/raw/03_day 4-12mm(OK).xlsx",
+        "last_modified_by": "秋雨临海",
+        "sheet_states": {
+          "Sheet1": "visible",
+          "Sheet2": "visible",
+          "Sheet3": "visible"
+        }
+      },
+      {
+        "comment_count": 0,
+        "creator": "苏小琪",
+        "defined_name_count": 0,
+        "external_link_count": 0,
+        "file": "research/open_data_v40_cerebellar_thermal_behavior/raw/04_day 4-24mm(OK).xlsx",
+        "last_modified_by": "秋雨临海",
+        "sheet_states": {
+          "Sheet1": "visible",
+          "Sheet2": "visible",
+          "Sheet3": "visible"
+        }
+      },
+      {
+        "comment_count": 0,
+        "creator": "苏小琪",
+        "defined_name_count": 0,
+        "external_link_count": 0,
+        "file": "research/open_data_v40_cerebellar_thermal_behavior/raw/05_day 4-48mm（OK）.xlsx",
+        "last_modified_by": "秋雨临海",
+        "sheet_states": {
+          "Sheet1": "visible",
+          "Sheet2": "visible",
+          "Sheet3": "visible"
+        }
+      },
+      {
+        "comment_count": 0,
+        "creator": "苏小琪",
+        "defined_name_count": 0,
+        "external_link_count": 0,
+        "file": "research/open_data_v40_cerebellar_thermal_behavior/raw/06_day 8-12mm(OK).xlsx",
+        "last_modified_by": "秋雨临海",
+        "sheet_states": {
+          "Sheet1": "visible",
+          "Sheet2": "visible",
+          "Sheet3": "visible"
+        }
+      },
+      {
+        "comment_count": 0,
+        "creator": "苏小琪",
+        "defined_name_count": 0,
+        "external_link_count": 0,
+        "file": "research/open_data_v40_cerebellar_thermal_behavior/raw/07_day 8-24mm(OK).xlsx",
+        "last_modified_by": "秋雨临海",
+        "sheet_states": {
+          "Sheet1": "visible",
+          "Sheet2": "visible",
+          "Sheet3": "visible"
+        }
+      },
+      {
+        "comment_count": 0,
+        "creator": "苏小琪",
+        "defined_name_count": 0,
+        "external_link_count": 0,
+        "file": "research/open_data_v40_cerebellar_thermal_behavior/raw/08_day 8-48mm(OK).xlsx",
+        "last_modified_by": "秋雨临海",
+        "sheet_states": {
+          "Sheet1": "visible",
+          "Sheet2": "visible",
+          "Sheet3": "visible"
+        }
+      },
+      {
+        "comment_count": 0,
+        "creator": "openpyxl",
+        "defined_name_count": 0,
+        "external_link_count": 0,
+        "file": "research/open_data_v40_cerebellar_thermal_behavior/raw/09_Linear fitting between amplitude and temperature of bovine heart tissue during 20s heating stage.xlsx",
+        "last_modified_by": null,
+        "sheet_states": {
+          "Simple Fit Data4": "visible"
+        }
+      },
+      {
+        "comment_count": 0,
+        "creator": "openpyxl",
+        "defined_name_count": 0,
+        "external_link_count": 0,
+        "file": "research/open_data_v40_cerebellar_thermal_behavior/raw/10_Linear fitting between amplitude and temperature of bovine heart tissue during 30s heating stage.xlsx",
+        "last_modified_by": null,
+        "sheet_states": {
+          "Simple Fit Data3": "visible"
+        }
+      },
+      {
+        "comment_count": 0,
+        "creator": "openpyxl",
+        "defined_name_count": 0,
+        "external_link_count": 0,
+        "file": "research/open_data_v40_cerebellar_thermal_behavior/raw/11_Linear fitting of amplitude and temperature at the initial stage of temperature rise through the anterior rostrofacial insonation pathway.xlsx",
+        "last_modified_by": null,
+        "sheet_states": {
+          "Simple Fit Data": "visible"
+        }
+      },
+      {
+        "comment_count": 0,
+        "creator": "openpyxl",
+        "defined_name_count": 0,
+        "external_link_count": 0,
+        "file": "research/open_data_v40_cerebellar_thermal_behavior/raw/12_Linear fitting of amplitude and temperature at the initial stage of temperature rise through the in situ Cranial-vault insonation pathway.xlsx",
+        "last_modified_by": null,
+        "sheet_states": {
+          "Simple Fit Data1": "visible"
+        }
+      },
+      {
+        "comment_count": 0,
+        "creator": "openpyxl",
+        "defined_name_count": 0,
+        "external_link_count": 0,
+        "file": "research/open_data_v40_cerebellar_thermal_behavior/raw/13_Linear fitting of USAE amplitude and temperature in the initial stage of graphite imitation heating..xlsx",
+        "last_modified_by": null,
+        "sheet_states": {
+          "Simple Fit Data3": "visible"
+        }
+      }
+    ],
+    "hidden_protocol_metadata_found": false,
+    "hidden_sheet_count": 0,
+    "last_modified_by": [
+      "秋雨临海"
+    ]
+  }
+}

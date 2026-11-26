@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "status": "blocked_missing_formal_registered_dn_pc_hu_calibrated_converged_field",
+  "eligible_for_dn_tus_candidate": false,
+  "checked_on": "2026-08-02",
+  "reason": "Ratlas-LH file licensing is resolved as CC-BY-NC-SA-4.0 and real-anatomy 2D plus reduced 3D k-Wave research outputs exist. However, Ratlas-LH has no explicit DN or Purkinje-cell-layer mask, no HU calibration phantom or validated acoustic material mapping, the v54 atlas-based PC-region fixtures fail three-grid convergence, and existing 3D k-Wave fields predate the v54 PC proxy. No field is eligible for formal use.",
+  "research_progress": {
+    "anatomy_manifest": "research/open_rodent_anatomy/anatomy_manifest.json",
+    "crossmodal_pc_proxy_audit": "research/open_data_v54_ratlas_crossmodal_pc_proxy/derived/ratlas_crossmodal_pc_proxy_audit.json",
+    "kwave_runtime_manifest": "research/kwave_runtime/runtime_manifest.json",
+    "real_anatomy_2d_report": "research/kwave_runtime/ratlas_lh_2d/ratlas_lh_2d_convergence_report.json",
+    "research_3d_manifest": "research/kwave_runtime/ratlas_lh_3d/implementation_manifest.json",
+    "research_3d_fixture_convergence": "research/kwave_runtime/ratlas_lh_3d/ratlas_lh_3d_convergence_report.json",
+    "status": "research_geometry_available_but_formal_registration_material_and_convergence_gates_failed"
+  },
+  "allowed_outputs": [
+    "analytic_proxy",
+    "synthetic_test",
+    "research_only_real_anatomy_2d",
+    "research_only_real_anatomy_3d",
+    "atlas_cerebellar_cortical_region_pc_offtarget_proxy"
+  ],
+  "forbidden_claims": [
+    "formal_3d_real_skull_field",
+    "hu_calibrated_acoustic_material_map",
+    "purkinje_cell_layer_resolved_field",
+    "registered_dn_selective_field",
+    "candidate_safety_passed"
+  ],
+  "candidate_inventory": "assets/acoustic/open_rodent_imaging_candidates.csv"
+}

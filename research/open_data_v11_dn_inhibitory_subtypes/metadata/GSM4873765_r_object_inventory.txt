@@ -1,0 +1,141 @@
+R_VERSION	R version 4.5.3 (2026-03-11)
+SEURAT_VERSION	5.5.1
+SEURATOBJECT_VERSION	5.4.0
+LOADED_OBJECTS	RL,VZ,merged,RLpal,VZpal,subareapal,CNpal
+
+OBJECT	RL
+CLASS	Seurat
+TYPEOF	S4
+LENGTH	1
+ATTRIBUTE_NAMES	assays,meta.data,active.assay,active.ident,graphs,neighbors,reductions,project.name,misc,version,commands,tools,class
+SERIALIZED_SLOT_NAMES	assays,meta.data,active.assay,active.ident,graphs,neighbors,reductions,project.name,misc,version,commands,tools
+SLOT	assays	CLASS=list	TYPE=list	DIM=NULL	LENGTH=1
+LIST_NAMES_HEAD	assays	RNA
+SLOT	meta.data	CLASS=data.frame	TYPE=list	DIM=2242x11	LENGTH=11
+DATAFRAME_COLUMNS	meta.data	orig.ident,nCount_RNA,nFeature_RNA,FACS,DCN,RNA_snn_res.2,final.clusters,final.clusters1,final.clusters2,classes,subareas
+DATAFRAME_HEAD	meta.data
+          orig.ident nCount_RNA nFeature_RNA FACS DCN RNA_snn_res.2
+LLL11_A1       LLL11    1984617         6404    4 Med             5
+LLL11_A22      LLL11    1168010         6297    4 Lat             8
+LLL11_A4       LLL11    1180526         7416    4 Med             6
+          final.clusters final.clusters1 final.clusters2 classes subareas
+LLL11_A1            ex_5           2A2_2         IntP.A2  ClassA     IntP
+LLL11_A22           ex_7             3A1          Lat.A1  ClassA      Lat
+LLL11_A4            ex_2           1A2_1         MedL.A1  ClassA     MedL
+LIST_NAMES_HEAD	meta.data	orig.ident,nCount_RNA,nFeature_RNA,FACS,DCN,RNA_snn_res.2,final.clusters,final.clusters1,final.clusters2,classes,subareas
+SLOT	active.assay	CLASS=character	TYPE=character	DIM=NULL	LENGTH=1
+SLOT	active.ident	CLASS=factor	TYPE=integer	DIM=NULL	LENGTH=2242
+SLOT	graphs	CLASS=list	TYPE=list	DIM=NULL	LENGTH=2
+LIST_NAMES_HEAD	graphs	RNA_nn,RNA_snn
+SLOT	neighbors	CLASS=list	TYPE=list	DIM=NULL	LENGTH=0
+SLOT	reductions	CLASS=list	TYPE=list	DIM=NULL	LENGTH=3
+LIST_NAMES_HEAD	reductions	pca,tsne,umap
+SLOT	project.name	CLASS=character	TYPE=character	DIM=NULL	LENGTH=1
+SLOT	misc	CLASS=list	TYPE=list	DIM=NULL	LENGTH=0
+SLOT	version	CLASS=package_version,numeric_version	TYPE=list	DIM=NULL	LENGTH=1
+LIST_NAMES_HEAD	version	
+SLOT	commands	CLASS=list	TYPE=list	DIM=NULL	LENGTH=8
+LIST_NAMES_HEAD	commands	NormalizeData.RNA,FindClusters,FindVariableFeatures.RNA,ScaleData.RNA,RunPCA.RNA,FindNeighbors.RNA.pca,RunTSNE,RunUMAP.RNA.pca
+SLOT	tools	CLASS=list	TYPE=list	DIM=NULL	LENGTH=0
+
+OBJECT	VZ
+CLASS	Seurat
+TYPEOF	S4
+LENGTH	1
+ATTRIBUTE_NAMES	assays,meta.data,active.assay,active.ident,graphs,neighbors,reductions,project.name,misc,version,commands,tools,class
+SERIALIZED_SLOT_NAMES	assays,meta.data,active.assay,active.ident,graphs,neighbors,reductions,project.name,misc,version,commands,tools
+SLOT	assays	CLASS=list	TYPE=list	DIM=NULL	LENGTH=1
+LIST_NAMES_HEAD	assays	RNA
+SLOT	meta.data	CLASS=data.frame	TYPE=list	DIM=2363x8	LENGTH=8
+DATAFRAME_COLUMNS	meta.data	orig.ident,nCount_RNA,nFeature_RNA,FACS,DCN,RNA_snn_res.2,final.clusters,final.clusters2
+DATAFRAME_HEAD	meta.data
+          orig.ident nCount_RNA nFeature_RNA FACS DCN RNA_snn_res.2
+LLL12_E12      LLL12      55492         3058    4 Int            12
+LLL13_O3       LLL13     727353         6008    4 Med            12
+LLL14_J3       LLL14    1329139         6231    4 Med            12
+          final.clusters final.clusters2
+LLL12_E12          gly_3           Inh_5
+LLL13_O3           gly_3           Inh_5
+LLL14_J3           gly_3           Inh_5
+LIST_NAMES_HEAD	meta.data	orig.ident,nCount_RNA,nFeature_RNA,FACS,DCN,RNA_snn_res.2,final.clusters,final.clusters2
+SLOT	active.assay	CLASS=character	TYPE=character	DIM=NULL	LENGTH=1
+SLOT	active.ident	CLASS=factor	TYPE=integer	DIM=NULL	LENGTH=2363
+SLOT	graphs	CLASS=list	TYPE=list	DIM=NULL	LENGTH=2
+LIST_NAMES_HEAD	graphs	RNA_nn,RNA_snn
+SLOT	neighbors	CLASS=list	TYPE=list	DIM=NULL	LENGTH=0
+SLOT	reductions	CLASS=list	TYPE=list	DIM=NULL	LENGTH=2
+LIST_NAMES_HEAD	reductions	pca,tsne
+SLOT	project.name	CLASS=character	TYPE=character	DIM=NULL	LENGTH=1
+SLOT	misc	CLASS=list	TYPE=list	DIM=NULL	LENGTH=0
+SLOT	version	CLASS=package_version,numeric_version	TYPE=list	DIM=NULL	LENGTH=1
+LIST_NAMES_HEAD	version	
+SLOT	commands	CLASS=list	TYPE=list	DIM=NULL	LENGTH=7
+LIST_NAMES_HEAD	commands	NormalizeData.RNA,FindClusters,FindVariableFeatures.RNA,ScaleData.RNA,RunPCA.RNA,FindNeighbors.RNA.pca,RunTSNE
+SLOT	tools	CLASS=list	TYPE=list	DIM=NULL	LENGTH=0
+
+OBJECT	merged
+CLASS	Seurat
+TYPEOF	S4
+LENGTH	1
+ATTRIBUTE_NAMES	assays,meta.data,active.assay,active.ident,graphs,neighbors,reductions,project.name,misc,version,commands,tools,class
+SERIALIZED_SLOT_NAMES	assays,meta.data,active.assay,active.ident,graphs,neighbors,reductions,project.name,misc,version,commands,tools
+SLOT	assays	CLASS=list	TYPE=list	DIM=NULL	LENGTH=1
+LIST_NAMES_HEAD	assays	RNA
+SLOT	meta.data	CLASS=data.frame	TYPE=list	DIM=4605x10	LENGTH=10
+DATAFRAME_COLUMNS	meta.data	orig.ident,nCount_RNA,nFeature_RNA,FACS,DCN,RNA_snn_res.2,final.clusters,final.clusters1,final.clusters2,classes
+DATAFRAME_HEAD	meta.data
+          orig.ident nCount_RNA nFeature_RNA FACS DCN RNA_snn_res.2
+LLL11_A1       LLL11    1984617         6404    4 Med             5
+LLL11_A22      LLL11    1168010         6297    4 Lat             8
+LLL11_A4       LLL11    1180526         7416    4 Med             6
+          final.clusters final.clusters1 final.clusters2 classes
+LLL11_A1            ex_5           2A2_2         IntP.A2  ClassA
+LLL11_A22           ex_7             3A1          Lat.A1  ClassA
+LLL11_A4            ex_2           1A2_1         MedL.A1  ClassA
+LIST_NAMES_HEAD	meta.data	orig.ident,nCount_RNA,nFeature_RNA,FACS,DCN,RNA_snn_res.2,final.clusters,final.clusters1,final.clusters2,classes
+SLOT	active.assay	CLASS=character	TYPE=character	DIM=NULL	LENGTH=1
+SLOT	active.ident	CLASS=factor	TYPE=integer	DIM=NULL	LENGTH=4605
+SLOT	graphs	CLASS=list	TYPE=list	DIM=NULL	LENGTH=2
+LIST_NAMES_HEAD	graphs	RNA_nn,RNA_snn
+SLOT	neighbors	CLASS=list	TYPE=list	DIM=NULL	LENGTH=0
+SLOT	reductions	CLASS=list	TYPE=list	DIM=NULL	LENGTH=2
+LIST_NAMES_HEAD	reductions	pca,tsne
+SLOT	project.name	CLASS=character	TYPE=character	DIM=NULL	LENGTH=1
+SLOT	misc	CLASS=list	TYPE=list	DIM=NULL	LENGTH=0
+SLOT	version	CLASS=package_version,numeric_version	TYPE=list	DIM=NULL	LENGTH=1
+LIST_NAMES_HEAD	version	
+SLOT	commands	CLASS=list	TYPE=list	DIM=NULL	LENGTH=5
+LIST_NAMES_HEAD	commands	FindVariableFeatures.RNA,ScaleData.RNA,RunPCA.RNA,FindNeighbors.RNA.pca,RunTSNE
+SLOT	tools	CLASS=list	TYPE=list	DIM=NULL	LENGTH=0
+
+OBJECT	RLpal
+CLASS	character
+TYPEOF	character
+LENGTH	15
+ATTRIBUTE_NAMES	
+DIM	NULL
+NAMES_HEAD	
+
+OBJECT	VZpal
+CLASS	character
+TYPEOF	character
+LENGTH	5
+ATTRIBUTE_NAMES	
+DIM	NULL
+NAMES_HEAD	
+
+OBJECT	subareapal
+CLASS	character
+TYPEOF	character
+LENGTH	7
+ATTRIBUTE_NAMES	
+DIM	NULL
+NAMES_HEAD	
+
+OBJECT	CNpal
+CLASS	character
+TYPEOF	character
+LENGTH	3
+ATTRIBUTE_NAMES	
+DIM	NULL
+NAMES_HEAD	

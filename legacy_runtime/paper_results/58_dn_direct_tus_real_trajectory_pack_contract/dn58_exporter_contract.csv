@@ -1,0 +1,11 @@
+requirement_id,requirement,pass_rule,rejection_if_failed,rationale
+one_row_per_cell_condition,Export one row per condition x cell_type x parameter_set_id x paired_seed_group.,no duplicate condition/cell rows within a paired group,duplicate_or_missing_rows,DN57 scoring assumes separated DN_E/DN_I_local/DN_I_NO trajectories.
+four_condition_pairing,"Every required parameter_set_id must include SCA+TUS, SCA+sham, Normal+TUS, Normal+sham.",all four required conditions present,missing_required_condition,Toward-normal and healthy-cost gates require paired comparisons.
+three_celltype_pairing,"Every required condition must include DN_E, DN_I_local, DN_I_NO.",all three cell types present,missing_required_cell_type,Aggregated DN_I is not biologically acceptable for this model.
+same_seed_rule,All rows in a parameter_set_id x paired_seed_group must use the same seed.,unique seed count equals one,unpaired_seed_group,Prevents stochastic resampling from masquerading as TUS response.
+same_parameter_rule,"All rows in a parameter_set_id must share pressure, PRF, duty, duration, and carrier frequency.",parameter tuple is constant,unpaired_parameter_tuple,Prevents comparing different TUS protocols as paired conditions.
+real_provenance_only,provenance_type and source_type must be real or validated high-fidelity.,no proxy/synthetic/surrogate/software_path values,invalid_provenance,DN57 must not score proxy rows as real mechanism evidence.
+declared_windows,Rows must declare sampling_window and time_window_start/end_ms.,pre/stim/post window is declared and finite,missing_window_definition,Burstiness and rebound gates depend on locked windows.
+hash_reproducibility,Rows must include trajectory_hash from the exported spike/current trajectory.,hash is nonempty,missing_trajectory_hash,Allows exact rerun and regression audit.
+unit_consistency,Units must match DN56 field contract.,field units are those declared by DN58,unit_mismatch,Prevents hidden unit conversion errors.
+no_treatment_claim,"Exporter metadata must not label rows as therapy, cure, recovery, or clinical efficacy.",construction/mechanism labels only,therapeutic_claim_in_export,"DN58 is a data contract, not a clinical claim."

@@ -1,0 +1,19 @@
+{
+  "model_id": "mainline.normal_v2_candidate",
+  "run_dir": "/tmp/v2-one-shot-n10/20260715T120606Z-mainline-normal_v2_candidate",
+  "requested_runs": 10,
+  "completed_runs": 10,
+  "required_guardrail_runs": 9,
+  "guardrail_pass_runs": {
+    "dn_excitatory_glutamatergic": 10,
+    "dn_inhibitory_nucleo_olivary": 10,
+    "dn_inhibitory_local": 10,
+    "purkinje_cell": 10,
+    "io": 10
+  },
+  "dn_e_maximum_silent_fraction": 0.0,
+  "cross_seed_90_percent_intervals_within_guardrails": true,
+  "strict_validation_pass": true,
+  "scientific_gate_pass": true,
+  "canonical_model_changed": false
+}

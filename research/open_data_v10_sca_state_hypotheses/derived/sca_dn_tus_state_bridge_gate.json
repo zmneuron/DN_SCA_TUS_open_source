@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "generated_date": "2026-07-31",
+  "status": "blocked_incompatible_disease_and_dn_tus_scaffolds",
+  "target_tus_model": "research.open_data_dn_tus_hypothesis_v1",
+  "required_dn_classes": [
+    "dn_excitatory_glutamatergic",
+    "dn_inhibitory_local",
+    "dn_inhibitory_nucleo_olivary"
+  ],
+  "protocol_cell_types": [
+    "dn_excitatory_glutamatergic",
+    "dn_inhibitory_local",
+    "dn_inhibitory_nucleo_olivary"
+  ],
+  "subtype_evidence": {
+    "asset": "research/open_data_v11_dn_inhibitory_subtypes/derived/dn_inhibitory_subtype_evidence.json",
+    "status": "normal_subtype_cell_level_identity_available_disease_projection_function_and_tus_data_absent",
+    "dn_i_no_identity_prior_available": true,
+    "dn_i_no_projection_identity_formally_verified": false,
+    "dn_i_local_unique_identity_prior_available": false,
+    "disease_subtype_parameter_fit_allowed": false,
+    "raw_matrix_analysis_performed": true,
+    "normal_subtype_cell_level_matrix_available": true,
+    "animal_level_subtype_inference_available": false,
+    "functional_or_ultrasound_subtype_parameters_available": false,
+    "download_audit": "research/open_data_v11_dn_inhibitory_subtypes/metadata/download_attempt_audit.json",
+    "download_audit_status": "official_mouse_cell_matrix_downloaded_and_prespecified_identity_audit_completed"
+  },
+  "disease_gap_evidence": {
+    "asset": "research/open_data_v12_sca_dn_subtypes/derived/sca_dn_subtype_gap_evidence.json",
+    "status": "normal_pc_dcn_raw_network_constraint_available_disease_subtype_gap_persists",
+    "normal_pc_dcn_time_scale_constraint_available": true,
+    "normal_pc_dcn_amplitude_calibration_allowed": false,
+    "disease_joint_pc_dn_constraint_available": false,
+    "verified_identity_resolved_sca_dn_inhibitory_subtype_dataset_count": 0
+  },
+  "pc_dcn_timing_implementation_audit": {
+    "asset": "research/open_data_v13_pc_dcn_timing/derived/pc_dcn_timing_probe_audit.json",
+    "status": "failed_primary_event_locked_gate_gross_rate_suppression_only",
+    "static_sign_and_delay_compatible": true,
+    "dynamic_0_5ms_compatibility_demonstrated": false,
+    "parameter_retuning_allowed": false
+  },
+  "full_network_timing_audit": {
+    "asset": "research/open_data_v14_full_network_timing/derived/full_network_timing_audit.json",
+    "status": "passed_event_locked_timing_but_signed_pc_dn_incompatible",
+    "event_locked_structure_detected": true,
+    "signed_pc_dn_inhibitory_timing_compatible": false,
+    "direct_dn_ultrasound_demonstrated": false,
+    "state_dependent_tus_allowed": false
+  },
+  "pc_dn_common_input_control_audit": {
+    "asset": "research/open_data_v15_pc_dn_common_input_controls/derived/common_input_control_audit.json",
+    "status": "invalid_control_duration_mismatch",
+    "connection_specific_effect_demonstrated": false,
+    "common_network_state_confound_excluded": false,
+    "parameter_retuning_allowed": false
+  },
+  "corrected_pc_dn_common_input_control_audit": {
+    "asset": "research/open_data_v16_pc_dn_common_input_controls_corrected/derived/common_input_control_audit.json",
+    "status": "failed_signed_specificity_time_and_topology_indistinguishable",
+    "input_valid": true,
+    "connection_specific_effect_demonstrated": false,
+    "common_network_state_confound_excluded": false
+  },
+  "pc_dn_source_silencing_audit": {
+    "asset": "research/open_data_v17_pc_dn_source_silencing/derived/source_silencing_audit.json",
+    "status": "passed_model_rate_causality_with_burst_destabilization_and_unidentified_timing",
+    "model_rate_causality_demonstrated": true,
+    "model_burst_stabilization_supported": true,
+    "millisecond_signed_timing_identified": false,
+    "experimental_causality_demonstrated": false
+  },
+  "experimental_pc_dn_intervention_evidence": {
+    "source": "/root/work/DN_SCA_TUS_open_source/research/open_data_v18_experimental_pc_dn_intervention/derived/experimental_pc_dn_intervention_evidence.json",
+    "status": "experimental_pc_dn_aggregate_mechanism_available_raw_event_data_absent",
+    "aggregate_pc_to_cn_inhibitory_mechanism_supported": true,
+    "open_trial_level_pc_dn_dataset_count": 0,
+    "raw_parameter_fit_allowed": false,
+    "effect_on_bridge": "Qualitative experimental pathway direction is supported, but no open trial-level data identify subtype, disease-state or ultrasound-response parameters."
+  },
+  "direct_vs_sensory_control_evidence": {
+    "source": "/root/work/DN_SCA_TUS_open_source/research/open_data_v19_direct_vs_sensory_controls/derived/direct_vs_sensory_control_evidence.json",
+    "status": "open_human_auditory_control_data_verified_somatosensory_and_direct_dn_gaps_persist",
+    "open_human_auditory_control_data": true,
+    "auditory_excluded_for_dn": false,
+    "somatosensory_excluded_for_dn": false,
+    "effect_on_bridge": "The human control dataset strengthens confound requirements but supplies no disease, DN-subtype or animal pathway parameter."
+  },
+  "animal_obus_psd_evidence": {
+    "source": "/root/work/DN_SCA_TUS_open_source/research/open_data_v20_animal_ultrasound_electrophysiology/derived/animal_obus_psd_evidence.json",
+    "status": "animal_local_lfp_psd_trend_verified_without_raw_controls_or_dn_recording",
+    "animal_cortical_psd_trend_supported": true,
+    "direct_dn_response_demonstrated": false,
+    "effect_on_bridge": "Animal cortical PSD trends do not identify SCA state, DN subtype, direct DN response or sensory-pathway separation."
+  },
+  "direct_cellular_mechanism_evidence": {
+    "source": "/root/work/DN_SCA_TUS_open_source/research/open_data_v21_direct_cellular_mechanisms/derived/direct_cellular_mechanism_evidence.json",
+    "status": "open_peripheral_cellular_piezo2_blockade_supports_partial_direct_mechanism_without_dn_data",
+    "piezo2_dependent_peripheral_fus_excitation_supported": true,
+    "direct_dn_response_demonstrated": false,
+    "effect_on_bridge": "Non-DN Piezo2 blockade strengthens a generic mechanosensitive-excitation competitor but cannot bridge disease state or DN subtype response."
+  },
+  "dn_intrinsic_mechanism_evidence": {
+    "source": "/root/work/DN_SCA_TUS_open_source/research/open_data_v22_dn_intrinsic_inhibitory_mechanisms/derived/dn_intrinsic_mechanism_evidence.json",
+    "status": "dn_cn_direct_recording_network_inhibition_prior_available_without_ultrasound",
+    "pc_synchrony_dependent_dcn_inhibition_supported": true,
+    "direct_dn_ultrasound_response_identified": false,
+    "dn_subtype_specific_mechanism_identified": false,
+    "effect_on_bridge": "CC0 rat DCN spike trains constrain a normal network-inhibition prior but do not bridge SCA state, DN subtype identity or direct ultrasound response."
+  },
+  "dn_ahp_gaba_mechanism_evidence": {
+    "source": "/root/work/DN_SCA_TUS_open_source/research/open_data_v23_dn_ahp_gaba_mechanisms/derived/dn_ahp_gaba_mechanism_evidence.json",
+    "status": "cc_by_dcn_inhibition_rebound_threshold_prior_available_without_ultrasound",
+    "state_dependent_rebound_threshold_supported": true,
+    "direct_dn_ultrasound_response_identified": false,
+    "tonic_gaba_identified": false,
+    "effect_on_bridge": "CC-BY aggregate DCN data constrain rebound threshold and state dependence but do not bridge SCA state, DN subtype identity or direct ultrasound response."
+  },
+  "sca1_disease_state_evidence": {
+    "source": "/root/work/DN_SCA_TUS_open_source/research/open_data_v24_sca1_disease_state/derived/sca1_disease_state_evidence.json",
+    "status": "public_sca1_cerebellum_expression_prior_available_without_dn_resolution_or_tus",
+    "sca1_cerebellum_disease_state_direction_available": true,
+    "dn_subtype_specific_disease_state_identified": false,
+    "functional_current_change_identified": false,
+    "effect_on_bridge": "Whole-cerebellum SCA1 expression constrains disease direction but cannot validate a DN subtype state or an SCA TUS response matrix."
+  },
+  "sca1_dcn_cell_resolved_access_evidence": {
+    "source": "/root/work/DN_SCA_TUS_open_source/research/open_data_v25_sca1_cell_resolved/derived/sca1_dcn_cell_resolved_access_evidence.json",
+    "status": "sca1_dcn_cell_resolved_matrix_downloaded_raw_counts_verified",
+    "dcn_dataset_confirmed": true,
+    "dcn_expression_direction_available": false,
+    "dn_subtype_specific_disease_state_identified": false,
+    "effect_on_bridge": "GSE246183 confirms age-resolved SCA1 and WT DCN nuclei exist, but the full expression matrix is not yet available for analysis; no disease-state DN mechanism is inferred."
+  },
+  "sca1_dcn_celltype_trend_evidence": {
+    "source": "/root/work/DN_SCA_TUS_open_source/research/open_data_v26_sca1_dcn_celltype_trends/derived/sca1_dcn_celltype_trend_evidence.json",
+    "status": "restricted_publisher_sca1_dcn_age_dependent_expression_trends_available_without_animal_pseudobulk_or_tus",
+    "age_dependent_direction_reversal_supported": true,
+    "single_shared_sca_parameter_direction_supported": false,
+    "animal_pseudobulk_replication_available": false,
+    "formal_unrestricted_evidence_pack_allowed": false,
+    "effect_on_bridge": "Published DCN cell-distribution trends support age-dependent direction reversal, so one shared SCA parameter direction is not supported; they do not provide animal-pseudobulk, functional-current, subtype-resolved or TUS-response evidence."
+  },
+  "sca1_dcn_h5ad_mirror_search_evidence": {
+    "source": "/root/work/DN_SCA_TUS_open_source/research/open_data_v27_sca1_dcn_h5ad_mirror_search/derived/sca1_dcn_h5ad_mirror_search_evidence.json",
+    "status": "official_gse246183_h5ad_downloaded_no_mirror_required",
+    "full_expression_matrix_downloaded": true,
+    "animal_pseudobulk_replication_available": true,
+    "effect_on_bridge": "The official matrix is now downloaded and hash verified; its availability alone does not establish a functional or subtype-resolved SCA bridge."
+  },
+  "sca1_dcn_animal_pseudobulk_evidence": {
+    "source": "/root/work/DN_SCA_TUS_open_source/research/open_data_v28_sca1_dcn_animal_pseudobulk/derived/sca1_dcn_animal_pseudobulk_evidence.json",
+    "status": "animal_level_dcn_raw_count_pseudobulk_available_with_metadata_conflict_without_functional_or_tus_evidence",
+    "animal_pseudobulk_replication_available": true,
+    "metadata_conflict_present": true,
+    "functional_current_change_identified": false,
+    "effect_on_bridge": "Animal-level DCN pseudobulk supports age-dependent trend analysis, but metadata conflicts, absent subtype identity and absent functional/TUS measurements keep the bridge closed."
+  },
+  "cerebellar_tus_2026_update_evidence": {
+    "source": "/root/work/DN_SCA_TUS_open_source/research/open_data_v29_2026_cerebellar_tus_update/derived/cerebellar_tus_2026_update_evidence.json",
+    "status": "2026_cerebellar_tus_network_competitor_evidence_available_without_direct_dn_recording",
+    "cerebellar_cortex_route_required_as_competitor": true,
+    "direct_dn_ultrasound_response_identified": false,
+    "effect_on_bridge": "A 2026 rat study supports PRF-dependent cerebellar network modulation and reports remote hippocampal effects mainly mediated by cerebellar cortex rather than deep nuclei; this strengthens the upstream competitor and does not validate the DN bridge."
+  },
+  "sca1_metadata_correction_evidence": {
+    "source": "/root/work/DN_SCA_TUS_open_source/research/open_data_v30_sca1_metadata_correction/derived/sca1_metadata_correction_evidence.json",
+    "status": "author_corrected_h5ad_genotype_mapping_supported_table_s1_count_columns_unreliable",
+    "animal_pseudobulk_primary_mapping_resolved": true,
+    "table_s1_count_composition_claim_allowed": false,
+    "effect_on_bridge": "The author correction notebook resolves the two exchanged 30-week labels for animal pseudobulk, while Table S1 cluster counts are excluded from genotype-composition claims. Functional and subtype bridge gates remain unmet."
+  },
+  "sca1_dcn_coarse_identity_evidence": {
+    "source": "/root/work/DN_SCA_TUS_open_source/research/open_data_v31_sca1_dcn_coarse_identity/derived/sca1_dcn_coarse_identity_evidence.json",
+    "status": "disease_dcn_coarse_transcript_identity_available_without_projection_defined_subtypes",
+    "coarse_glutamatergic_group_available": true,
+    "coarse_gabaergic_group_available": true,
+    "three_model_subtype_mapping_identified": false,
+    "effect_on_bridge": "Disease-state coarse excitatory and inhibitory marker groups are available, but no projection-verified DN_E, DN_I_local or DN_I_NO mapping exists and no animal-level marker outcome passes BH q<=0.05."
+  },
+  "state_models": [
+    {
+      "state_id": "regularized_rhythmic_ataxia",
+      "model_id": "research.sca_state_regularized_ataxia_v1",
+      "configuration": "models/mainline/sca.yaml",
+      "scaffold": "assets/scaffolds/dentate_nucleus_20260108SCA.hdf5",
+      "parameters": "models/mainline/frozen_parameters.json",
+      "dn_cell_classes": [
+        "dn_excitatory_glutamatergic",
+        "dn_inhibitory_gabaergic"
+      ],
+      "missing_required_dn_classes": [
+        "dn_inhibitory_local",
+        "dn_inhibitory_nucleo_olivary"
+      ],
+      "legacy_unmapped_dn_classes": [
+        "dn_inhibitory_gabaergic"
+      ],
+      "missing_subtype_parameter_keys": [
+        "I_e__dn_inhibitory_local",
+        "I_e__dn_inhibitory_nucleo_olivary",
+        "w__dn_inhibitory_local_to_excitatory",
+        "w__dn_inhibitory_local_to_local",
+        "w__dn_inhibitory_local_to_nucleo_olivary",
+        "w__dn_inhibitory_nucleo_olivary_to_io",
+        "w__io_to_dn_inhibitory_local",
+        "w__io_to_dn_inhibitory_nucleo_olivary",
+        "w__mossy_fibers_to_dn_inhibitory_local",
+        "w__mossy_fibers_to_dn_inhibitory_nucleo_olivary",
+        "w__purkinje_to_dn_inhibitory_local",
+        "w__purkinje_to_dn_inhibitory_nucleo_olivary"
+      ],
+      "protocol_cell_assets_supported": false,
+      "zero_ultrasound_normal_v2_equivalence_demonstrated": false,
+      "state_dependent_tus_run_allowed": false
+    },
+    {
+      "state_id": "pause_prone_sca1",
+      "model_id": "research.sca_state_pause_prone_sca1_v1",
+      "configuration": "models/mainline/normal.yaml",
+      "scaffold": "assets/scaffolds/dentate_nucleus_20260107.hdf5",
+      "parameters": "models/mainline/frozen_parameters.json",
+      "dn_cell_classes": [
+        "dn_excitatory_glutamatergic",
+        "dn_inhibitory_gabaergic"
+      ],
+      "missing_required_dn_classes": [
+        "dn_inhibitory_local",
+        "dn_inhibitory_nucleo_olivary"
+      ],
+      "legacy_unmapped_dn_classes": [
+        "dn_inhibitory_gabaergic"
+      ],
+      "missing_subtype_parameter_keys": [
+        "I_e__dn_inhibitory_local",
+        "I_e__dn_inhibitory_nucleo_olivary",
+        "w__dn_inhibitory_local_to_excitatory",
+        "w__dn_inhibitory_local_to_local",
+        "w__dn_inhibitory_local_to_nucleo_olivary",
+        "w__dn_inhibitory_nucleo_olivary_to_io",
+        "w__io_to_dn_inhibitory_local",
+        "w__io_to_dn_inhibitory_nucleo_olivary",
+        "w__mossy_fibers_to_dn_inhibitory_local",
+        "w__mossy_fibers_to_dn_inhibitory_nucleo_olivary",
+        "w__purkinje_to_dn_inhibitory_local",
+        "w__purkinje_to_dn_inhibitory_nucleo_olivary"
+      ],
+      "protocol_cell_assets_supported": false,
+      "zero_ultrasound_normal_v2_equivalence_demonstrated": false,
+      "state_dependent_tus_run_allowed": false
+    }
+  ],
+  "bridge_gates": {
+    "all_states_have_three_dn_classes": false,
+    "all_states_have_subtype_parameter_contract": false,
+    "all_states_support_protocol_cell_assets": false,
+    "normal_dn_i_no_identity_prior_sufficient_for_bridge": false,
+    "normal_dn_i_local_identity_sufficient_for_bridge": false,
+    "disease_subtype_priors_available": false,
+    "disease_joint_pc_dn_constraint_available": false,
+    "normal_pc_dcn_dynamic_timing_compatibility": false,
+    "normal_pc_dcn_signed_full_network_timing_compatibility": false,
+    "normal_pc_dcn_connection_specificity": false,
+    "zero_ultrasound_equivalence_all_states": false,
+    "state_dependent_tus_mechanism_matrix_allowed": false,
+    "state_dependent_tus_efficacy_testing_allowed": false
+  },
+  "required_bridge_build": [
+    "Create separate normal_v2-derived three-class disease scaffolds for regularized/rhythmic ataxia and pause-prone SCA1.",
+    "Define DN_E, DN_I_local and DN_I_NO disease perturbations independently; do not split the legacy DN_I population by copying one parameter set.",
+    "Pre-register disease perturbations from identity-resolved or cell-type-supported evidence before simulation.",
+    "Demonstrate zero-ultrasound spike and state-metric equivalence to each intended disease hypothesis under paired seeds.",
+    "Re-run state signature gates for rate, CV2, skewness, long-ISI/pause, burst and NO-to-IO feedback.",
+    "Only after bridge gates pass, run non-optimizing enhancement/suppression/biphasic mechanism-direction matrices with direct, sensory and off-focus conditions."
+  ],
+  "minimum_new_evidence": [
+    "Identity-resolved disease data for the i1/ DN_I_NO candidate, including projection or physiology confirmation rather than a transcriptomic 'likely' annotation.",
+    "A local inhibitory identity and disease response for DN_I_local; i2/i3 normal markers alone are not a unique anatomical mapping.",
+    "Projection- or physiology-resolved SCA1 cerebellar-nuclei data that separates DN_E, DN_I_local and DN_I_NO; coarse animal-level transcript groups are insufficient.",
+    "Disease-state PC, DN_E and inhibitory-subtype joint recordings or equivalent constraints on their coupling.",
+    "Functional validation of the animal-level Gabrb2, Kcnn2 and Cacna1g trends before any channel or conductance parameter is fitted."
+  ],
+  "forbidden_actions": [
+    "Apply normal-v2 DN-TUS protocols directly to legacy single-DN_I disease scaffolds.",
+    "Copy legacy DN_I parameters into both DN_I_local and DN_I_NO and call the bridge validated.",
+    "Tune disease or ultrasound parameters against desired treatment direction.",
+    "Interpret a mechanism-direction simulation as disease efficacy.",
+    "Promote a formal DN-TUS candidate."
+  ],
+  "evidence_boundary": "GSE160471 supplies a normal inhibitory identity prior only. It does not supply disease-state subtype parameters, direct DN ultrasound responses, or a validated three-subtype SCA bridge. GSE215336 is rejected as deep-nuclei inhibitory subtype disease evidence because its reported scope is whole-cerebellum Purkinje/glial nuclei. The restricted v26 publisher tables support age-dependent DCN expression reversals but cannot be used as unrestricted formal evidence or as functional animal-level disease parameters.",
+  "source_hashes": {
+    "model_registry.yaml": "798d4e21d58e6e29e52d7df9a38c6c527524f5fefb216d1a78681380ab203062",
+    "models/mainline/normal_v2.yaml": "f1e4ad9bc228985efa35425da51b0a2c2b214ba75a12bd921468eefcd426363e",
+    "models/mainline/normal_v2_parameters.json": "c818cff72990a022f19215ad3536e780de73a3973f13b269c88ca8492938910e",
+    "assets/protocols/dn_tus/mechanistic_v3/enhancement_direct_fast_v3.json": "be7d7bd5e0745d552a7967fc11d8ffc5c3a9d99be07d16402ec04beb19f301ee",
+    "assets/protocols/dn_tus/mechanistic_v3/suppression_local_or_tonic_v3.json": "79f660f416ea6c3d6400112b41c1ed6440443de6f771bc87cf21d5f759bfbbc1",
+    "assets/protocols/dn_tus/mechanistic_v3/biphasic_enhancement_then_post_suppression_v3.json": "1f78924b2c0ed796025814a961ca8f1fa99bfb68d6e8e1253796414d1c68bef3",
+    "research/open_data_v11_dn_inhibitory_subtypes/derived/dn_inhibitory_subtype_evidence.json": "10ac1fb537873a91158315b7a4e9d69448e22dcf6fc11379c85f4f4a5853aa76",
+    "research/open_data_v11_dn_inhibitory_subtypes/metadata/download_attempt_audit.json": "40134ba8da118456c864c047ef522a66915a7dac343c01f9cb63e907e5a3664f",
+    "research/open_data_v12_sca_dn_subtypes/derived/sca_dn_subtype_gap_evidence.json": "86ff2cf7fb48787b3850789919994217ccadffe8504f6cd6e3a0a2b5137a1203",
+    "research/open_data_v13_pc_dcn_timing/derived/pc_dcn_timing_probe_audit.json": "2178287de7fdb1b5b27328af7a1bab87b30811b50dd274f1401eb2fdd35be737",
+    "research/open_data_v14_full_network_timing/derived/full_network_timing_audit.json": "7849e86d2e839cd1bf55927345a2fb1896532d270a5fecf55e53bde4fe500f31",
+    "research/open_data_v15_pc_dn_common_input_controls/derived/common_input_control_audit.json": "91f744cd947ddc151fd8cab7d987cdc04cc2a0c54291dfb73315b8d5b7d0737b",
+    "research/open_data_v16_pc_dn_common_input_controls_corrected/derived/common_input_control_audit.json": "103ae0a2e3853b5aa3e06087213a75128f7f95335ed0c3c74e3f1ee75823f97c",
+    "research/open_data_v17_pc_dn_source_silencing/derived/source_silencing_audit.json": "26299a04d6b2ad5558fa60381e44d1bf5ea348171d99ecf2b633473bc6f4f7b6",
+    "models/mainline/sca.yaml": "3656b54f3f8e9c0c359fb6b8dc34ac294d7d42464a62fabd19d0b6606b008f86",
+    "models/mainline/frozen_parameters.json": "9b0a9d5d1b4aa9b86065b7aee10cc6018c0a8b3444f58ab3173b0e30fa620cdd",
+    "models/mainline/normal.yaml": "ffe1710345280e4c1d3f3b7e487a2222740ae89b7e0b9954508cdaa701889d31"
+  }
+}

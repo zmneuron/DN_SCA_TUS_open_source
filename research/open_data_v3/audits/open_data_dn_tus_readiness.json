@@ -1,0 +1,130 @@
+{
+  "schema_version": 2,
+  "as_of_date": "2026-07-17",
+  "model_id": "research.open_data_dn_tus_hypothesis_v1",
+  "target_model": "mainline.normal_v2_dn_tus_candidate",
+  "strict": true,
+  "evidence_mode": "formal",
+  "status": "blocked",
+  "passed": false,
+  "formal_candidate_ready": false,
+  "candidate_creation_allowed": false,
+  "registry": {
+    "research_model_present": true,
+    "formal_candidate_present": false,
+    "fail_closed_registry_state": true
+  },
+  "gates": {
+    "formal_acoustic_field_pass": false,
+    "tier_a_dn_e_pass": false,
+    "tier_a_dn_i_local_pass": false,
+    "tier_a_dn_i_no_pass": false,
+    "enhancement_mechanism_pass": false,
+    "suppression_mechanism_pass": false,
+    "sensory_confound_pass": false,
+    "off_focus_pass": false,
+    "mechanism_ablations_pass": true,
+    "paired_n10_pass": true,
+    "dn54_dn59_pass": false,
+    "normal_v2_frozen_pass": true,
+    "independent_validation_pass": false
+  },
+  "checks": [
+    {
+      "gate": "formal_acoustic_field_pass",
+      "passed": false,
+      "status": "blocked_missing_formal_3d_dn_registration",
+      "path": "/root/work/DN_SCA_TUS_open_source/assets/acoustic/real_field_status.json"
+    },
+    {
+      "gate": "tier_a_dn_e_pass",
+      "passed": false,
+      "status": "blocked_missing_dn_subtype_ultrasound_data",
+      "path": "/root/work/DN_SCA_TUS_open_source/research/dn_tus_real_evidence_20260717/audit_report.json"
+    },
+    {
+      "gate": "tier_a_dn_i_local_pass",
+      "passed": false,
+      "status": "blocked_missing_dn_subtype_ultrasound_data",
+      "path": "/root/work/DN_SCA_TUS_open_source/research/dn_tus_real_evidence_20260717/audit_report.json"
+    },
+    {
+      "gate": "tier_a_dn_i_no_pass",
+      "passed": false,
+      "status": "blocked_missing_dn_subtype_ultrasound_data",
+      "path": "/root/work/DN_SCA_TUS_open_source/research/dn_tus_real_evidence_20260717/audit_report.json"
+    },
+    {
+      "gate": "enhancement_mechanism_pass",
+      "passed": false,
+      "status": "blocked_formal_evidence",
+      "path": "/root/work/DN_SCA_TUS_open_source/research/dn_tus_mechanistic_validation/enhancement_gate.json"
+    },
+    {
+      "gate": "suppression_mechanism_pass",
+      "passed": false,
+      "status": "blocked_formal_evidence",
+      "path": "/root/work/DN_SCA_TUS_open_source/research/dn_tus_mechanistic_validation/suppression_gate.json"
+    },
+    {
+      "gate": "sensory_confound_pass",
+      "passed": false,
+      "status": "failed_sensory_exceeds_direct",
+      "path": "/root/work/DN_SCA_TUS_open_source/research/dn_tus_mechanistic_validation/sensory_confound_gate.json"
+    },
+    {
+      "gate": "off_focus_pass",
+      "passed": false,
+      "status": "blocked_upstream_acoustic_targeting",
+      "path": "/root/work/DN_SCA_TUS_open_source/research/dn_tus_mechanistic_validation/off_focus_gate.json"
+    },
+    {
+      "gate": "mechanism_ablations_pass",
+      "passed": true,
+      "status": "passed",
+      "path": "/root/work/DN_SCA_TUS_open_source/research/dn_tus_mechanistic_validation/mechanism_ablations_gate.json"
+    },
+    {
+      "gate": "paired_n10_pass",
+      "passed": true,
+      "status": "passed",
+      "path": "/root/work/DN_SCA_TUS_open_source/research/dn_tus_mechanistic_validation/paired_n10_gate.json"
+    },
+    {
+      "gate": "dn54_dn59_pass",
+      "passed": false,
+      "status": "blocked_missing_real_trajectory_pack",
+      "path": "/root/work/DN_SCA_TUS_open_source/research/dn_tus_mechanistic_validation/dn54_dn59_gate.json"
+    },
+    {
+      "gate": "normal_v2_frozen_pass",
+      "passed": true,
+      "status": "passed",
+      "path": "/root/work/DN_SCA_TUS_open_source/research/dn_tus_mechanistic_validation/normal_v2_frozen_gate.json"
+    },
+    {
+      "gate": "independent_validation_pass",
+      "passed": false,
+      "status": "blocked_upstream_formal_gates",
+      "path": "/root/work/DN_SCA_TUS_open_source/research/dn_tus_mechanistic_validation/independent_validation_gate.json"
+    }
+  ],
+  "tier_a_qualifying_points": {
+    "dn_excitatory_glutamatergic": 0,
+    "dn_inhibitory_local": 0,
+    "dn_inhibitory_nucleo_olivary": 0
+  },
+  "blockers": [
+    "blocked_acoustic_targeting",
+    "blocked_missing_dn_subtype_ultrasound_data:dn_excitatory_glutamatergic",
+    "blocked_missing_dn_subtype_ultrasound_data:dn_inhibitory_local",
+    "blocked_missing_dn_subtype_ultrasound_data:dn_inhibitory_nucleo_olivary",
+    "blocked_formal_enhancement_mechanism",
+    "blocked_formal_suppression_mechanism",
+    "blocked_sensory_confound_validation",
+    "blocked_off_focus_validation",
+    "blocked_dn54_dn59_gate",
+    "blocked_independent_validation"
+  ],
+  "claim_boundary": "The mechanistic research model may run with hypothesis-only assets, but formal candidate promotion remains blocked until every evidence and validation gate passes."
+}

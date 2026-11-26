@@ -1,0 +1,23 @@
+{
+  "generated_at_utc": "2026-06-15T01:56:30Z",
+  "module": "58_dn_direct_tus_real_trajectory_pack_contract",
+  "seed": 580001,
+  "outputs": {
+    "trajectory_template": "source-workspace:\\paper_results\\58_dn_direct_tus_real_trajectory_pack_contract\\real_trajectory_input_template.csv",
+    "field_contract": "source-workspace:\\paper_results\\58_dn_direct_tus_real_trajectory_pack_contract\\dn58_real_trajectory_field_contract.csv",
+    "paired_condition_manifest": "source-workspace:\\paper_results\\58_dn_direct_tus_real_trajectory_pack_contract\\dn58_paired_condition_manifest.csv",
+    "exporter_contract": "source-workspace:\\paper_results\\58_dn_direct_tus_real_trajectory_pack_contract\\dn58_exporter_contract.csv",
+    "compliance_audit": "source-workspace:\\paper_results\\58_dn_direct_tus_real_trajectory_pack_contract\\dn58_trajectory_pack_compliance_audit.csv",
+    "summary": "source-workspace:\\paper_results\\58_dn_direct_tus_real_trajectory_pack_contract\\dn58_real_trajectory_pack_contract_summary.json",
+    "report": "source-workspace:\\paper_results\\58_dn_direct_tus_real_trajectory_pack_contract\\dn58_real_trajectory_pack_contract_report_zh.md",
+    "boundary": "source-workspace:\\paper_results\\58_dn_direct_tus_real_trajectory_pack_contract\\dn58_real_trajectory_pack_boundary_zh.md",
+    "provenance": "source-workspace:\\paper_results\\58_dn_direct_tus_real_trajectory_pack_contract\\provenance.json"
+  },
+  "source_paths": {
+    "dn56_schema": "source-workspace:\\paper_results\\56_dn_direct_tus_real_biophysical_network_rerun_protocol\\dn56_required_trajectory_schema.csv",
+    "dn57_summary": "source-workspace:\\paper_results\\57_dn_direct_tus_real_trajectory_gate_scorer\\dn57_real_trajectory_gate_scorer_summary.json",
+    "trajectory_input": "source-workspace:\\paper_results\\58_dn_direct_tus_real_trajectory_pack_contract\\real_trajectory_input_template.csv",
+    "template": "source-workspace:\\paper_results\\58_dn_direct_tus_real_trajectory_pack_contract\\real_trajectory_input_template.csv"
+  },
+  "claim_boundary": "real trajectory data-pack contract only; no network run, no DN57 scoring, no accepted windows"
+}

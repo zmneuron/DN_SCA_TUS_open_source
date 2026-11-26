@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "contract_id": "formal_navigation_provenance_v1",
+  "frozen_on": "2026-08-02",
+  "status": "frozen_before_navigation_gate_audit",
+  "evidence_basis": "research/open_data_v50_human_dcn_targeting_design/derived/human_dcn_targeting_design_evidence.json",
+  "required_formal_components": [
+    "navigation evidence SHA-256",
+    "explicit reusable navigation evidence license",
+    "protocol-matched navigation evidence",
+    "quantified navigation uncertainty no greater than 1 mm",
+    "shifted-field manifest SHA-256",
+    "1 mm sensitivity audit SHA-256",
+    "3 mm sensitivity audit SHA-256",
+    "worst-case 1 mm DN response-hull coverage at least 90 percent",
+    "worst-case 1 mm PC P95 to DN P50 ratio no greater than 0.25",
+    "explicit 3 mm failure-mode characterization"
+  ],
+  "rejection_rule": "Nominal-field selectivity, figure-level misalignment trends or an unverified navigation accuracy claim must never satisfy formal navigation provenance."
+}

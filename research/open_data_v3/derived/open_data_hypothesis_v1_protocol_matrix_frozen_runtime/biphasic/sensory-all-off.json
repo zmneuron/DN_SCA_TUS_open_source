@@ -1,0 +1,161 @@
+{
+  "schema_version": 3,
+  "protocol_type": "dn_tus_mechanistic_discrete",
+  "protocol_id": "dn_tus_mechanistic_biphasic_ahp_v3__open-data-paired__sensory-all-off",
+  "status": "blocked_hypothesis_only",
+  "evidence_level": "hypothesis_only",
+  "expected_direction": "biphasic_enhancement_then_suppression",
+  "stimulation": {
+    "pressure_peak_kpa": 300.0,
+    "carrier_freq_hz": 500000.0,
+    "prf_hz": 1000.0,
+    "duty_cycle": 0.1,
+    "pulse_width_ms": 0.1,
+    "train_duration_ms": 500.0,
+    "inter_train_interval_ms": 1000.0,
+    "phase_rad": 0.0
+  },
+  "windows_ms": {
+    "pre": [
+      1000.0,
+      2000.0
+    ],
+    "during": [
+      2000.0,
+      2500.0
+    ],
+    "post": [
+      2500.0,
+      4500.0
+    ]
+  },
+  "acoustic_field_asset": {
+    "path": "/root/work/DN_SCA_TUS_open_source/assets/acoustic/dn_target_field_3d_hypothesis.h5",
+    "sha256": "22e5dbde7c09b7733aee0eee25569aab6ac0a7d48f7d6013fed7d26457a9eae1",
+    "evidence_level": "hypothesis_only"
+  },
+  "mechanism_components": {
+    "biphasic_AHP": {
+      "path": "/root/work/DN_SCA_TUS_open_source/assets/calibration/dn_tus/mechanistic/biphasic_ahp.json",
+      "sha256": "bb330fa9509b8285a713e4f376689a44c1fd61fe9f8d946c1183dbd09e0cbed0",
+      "evidence_level": "hypothesis_only"
+    }
+  },
+  "channel_assets": {
+    "dn_excitatory_glutamatergic": {
+      "path": "/root/work/DN_SCA_TUS_open_source/assets/calibration/dn_tus/mechanistic_v3/dn_excitatory_glutamatergic_channels.json",
+      "sha256": "89ceffa6da7ca6315d5ef7134a3d2e23d0524dbecce208c58600caa3ebf58a8e",
+      "evidence_level": "hypothesis_only"
+    },
+    "dn_inhibitory_local": {
+      "path": "/root/work/DN_SCA_TUS_open_source/assets/calibration/dn_tus/mechanistic_v3/dn_inhibitory_local_channels.json",
+      "sha256": "8bae59815ac373f0b0d8e9758a82ccdf755c569df4248443f8be7137dbcda6be",
+      "evidence_level": "hypothesis_only"
+    },
+    "dn_inhibitory_nucleo_olivary": {
+      "path": "/root/work/DN_SCA_TUS_open_source/assets/calibration/dn_tus/mechanistic_v3/dn_inhibitory_nucleo_olivary_channels.json",
+      "sha256": "a5f343f91c8e916d06d3832eb33ed0d30d9a369f9fd07ed35893b8bc874c7bde",
+      "evidence_level": "hypothesis_only"
+    }
+  },
+  "suppression_mechanism": "biphasic_AHP",
+  "evidence_hull": {
+    "pressure_peak_kpa": [
+      100.0,
+      300.0
+    ],
+    "carrier_freq_hz": [
+      500000.0,
+      500000.0
+    ],
+    "prf_hz": [
+      500.0,
+      1000.0
+    ],
+    "duty_cycle": [
+      0.1,
+      0.3
+    ],
+    "pulse_width_ms": [
+      0.1,
+      0.3
+    ],
+    "train_duration_ms": [
+      250.0,
+      1000.0
+    ],
+    "inter_train_interval_ms": [
+      1000.0,
+      2000.0
+    ],
+    "phase_rad": [
+      0.0,
+      0.0
+    ]
+  },
+  "ablation_contract": [
+    "direct_all_off",
+    "sensory_all_off",
+    "fast_mechano_excitation_off",
+    "potassium_ahp_off",
+    "no_io_off"
+  ],
+  "recovery_contract": {
+    "baseline_band_fraction": 0.1,
+    "max_recovery_time_ms": 2000.0
+  },
+  "supported_modes": [
+    "direct_only",
+    "auditory_only",
+    "vestibular_only",
+    "somatosensory_only",
+    "sensory_combined",
+    "direct_plus_sensory",
+    "all_off"
+  ],
+  "evidence_ids": [
+    "PMID:33074301",
+    "PMID:31707258"
+  ],
+  "claim_boundary": "Research-only v3 conductance model. Three sensory routes are independent proxies; no direct DN subtype validation or formal acoustic targeting claim.",
+  "candidate_registry_use_allowed": false,
+  "execution_mode": "direct_only",
+  "burn_in_ms": 1000.0,
+  "sensory_route_assets": {
+    "auditory": {
+      "path": "/root/work/DN_SCA_TUS_open_source/assets/calibration/dn_tus/mechanistic/ultrasound_auditory_drive.json",
+      "sha256": "7528de3ddac4660eac59670f987b7e4ad360a204c58d93c9580233f05d3d39db",
+      "evidence_level": "hypothesis_only"
+    },
+    "vestibular": {
+      "path": "/root/work/DN_SCA_TUS_open_source/assets/calibration/dn_tus/mechanistic/ultrasound_vestibular_drive.json",
+      "sha256": "f390af7c0ced9d2da098e6ac8d5800fc98d9c392ea8b41721df698f436e66034",
+      "evidence_level": "hypothesis_only"
+    },
+    "somatosensory": {
+      "path": "/root/work/DN_SCA_TUS_open_source/assets/calibration/dn_tus/mechanistic/ultrasound_somatosensory_drive.json",
+      "sha256": "cfc30fabf526c7e1fbbd10f4f19472aa5b9879e5cfe06165d30114dab30233a2",
+      "evidence_level": "hypothesis_only"
+    }
+  },
+  "normal_baseline_hash": "c818cff72990a022f19215ad3536e780de73a3973f13b269c88ca8492938910e",
+  "evidence_tiers": {
+    "anatomy": "engineering_only",
+    "dn_cell_response": "tier_c",
+    "auditory": "tier_c",
+    "vestibular": "tier_c",
+    "somatosensory": "tier_c"
+  },
+  "uncertainty_set": {
+    "source": "hypothesis_only_cross_region_prior",
+    "parameter_samples": 20,
+    "leave_one_source_out": true
+  },
+  "active_ablations": [],
+  "matrix_metadata": {
+    "base_protocol": "/root/work/DN_SCA_TUS_open_source/assets/protocols/dn_tus/mechanistic_v3/biphasic_enhancement_then_post_suppression_v3.json",
+    "condition": "sensory-all-off",
+    "paired_seed_required": true,
+    "claim_boundary": "Hypothesis-only simulation; not direct DN validation."
+  }
+}

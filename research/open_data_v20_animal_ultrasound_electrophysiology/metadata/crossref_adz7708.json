@@ -1,0 +1,722 @@
+{
+  "status": "ok",
+  "message-type": "work",
+  "message-version": "1.0.0",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          4,
+          10
+        ]
+      ],
+      "date-time": "2026-04-10T19:08:58Z",
+      "timestamp": 1775848138705,
+      "version": "3.50.1"
+    },
+    "reference-count": 57,
+    "publisher": "American Association for the Advancement of Science (AAAS)",
+    "issue": "15",
+    "funder": [
+      {
+        "DOI": "10.13039/100006599",
+        "name": "Focused Ultrasound Foundation",
+        "doi-asserted-by": "publisher",
+        "id": [
+          {
+            "id": "10.13039/100006599",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/100023835",
+        "name": "NIH BRAIN Initiative",
+        "doi-asserted-by": "crossref",
+        "award": [
+          "R01 NS109794"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "R01 NS109794"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/100023835",
+            "id-type": "DOI",
+            "asserted-by": "crossref"
+          }
+        ]
+      },
+      {
+        "name": "NIH NATIONAL EYE INSTITUTE",
+        "award": [
+          "R21 EY035437-01"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "R21 EY035437-01"
+            ]
+          }
+        ]
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "www.science.org"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "Sci. Adv."
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2026,
+          4,
+          10
+        ]
+      ]
+    },
+    "abstract": "<jats:p>Noninvasive stimulation of small, variably shaped brain subregions is crucial for advancing our understanding of brain functions. Current ultrasound neuromodulation faces two major trade-offs when targeting brain subregions: miniaturization versus volumetric control and spatial resolution versus transcranial capability. Here, we present an optically generated Bessel beam ultrasound (OBUS) device designed to overcome these limitations. This miniaturized device, measuring 2.33 millimeters in diameter, delivers a column-shaped field achieving a lateral resolution of 152 micrometers and an axial resolution of 1.93 millimeters, enabling targeting of brain subregions with an elongated volume of tissue activation. Immunofluorescence imaging of mouse brain slices confirms its ability to stimulate cells at depths up to 2.1 millimeters. In addition, OBUS outperforms conventional Gaussian ultrasound in transcranial transmission efficiency and beam shape preservation. Electrophysiological recordings and functional MRI captured rodent brain responses evoked by OBUS, demonstrating OBUS’s ability to noninvasively activate neural circuits in intact brains. This technology offers expanded possibilities for studying brain functions with precision and volumetric control.</jats:p>",
+    "DOI": "10.1126/sciadv.adz7708",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2026,
+          4,
+          10
+        ]
+      ],
+      "date-time": "2026-04-10T18:01:06Z",
+      "timestamp": 1775844066000
+    },
+    "update-policy": "https://doi.org/10.34133/aaas_crossmark",
+    "source": "Crossref",
+    "is-referenced-by-count": 0,
+    "title": [
+      "Miniaturized optically generated Bessel beam ultrasound for volumetric transcranial brain stimulation"
+    ],
+    "prefix": "10.1126",
+    "volume": "12",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-0618-0722",
+        "authenticated-orcid": true,
+        "given": "Yueming",
+        "family": "Li",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Electrical and Computer Engineering, Boston University, Boston, MA 02215, USA."
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-0239-0068",
+        "authenticated-orcid": true,
+        "given": "Guo",
+        "family": "Chen",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Electrical and Computer Engineering, Boston University, Boston, MA 02215, USA."
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-6931-8397",
+        "authenticated-orcid": true,
+        "given": "Tiago R.",
+        "family": "Oliveira",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Radiology, Brigham and Women’s Hospital, Harvard Medical School, Boston, MA 02115, USA."
+          },
+          {
+            "name": "CECS–Center for Engineering, Modeling and Applied Social Sciences, Federal University of ABC (UFABC), São Bernardo do Campo, SP 09606405, Brazil."
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-2588-6330",
+        "authenticated-orcid": true,
+        "given": "Nick",
+        "family": "Todd",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Radiology, Brigham and Women’s Hospital, Harvard Medical School, Boston, MA 02115, USA."
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-7431-3638",
+        "authenticated-orcid": true,
+        "given": "Yong-Zhi",
+        "family": "Zhang",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Radiology, Brigham and Women’s Hospital, Harvard Medical School, Boston, MA 02115, USA."
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-9636-8368",
+        "authenticated-orcid": true,
+        "given": "Carolyn",
+        "family": "Marar",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Biomedical Engineering, Boston University, Boston, MA 02215, USA."
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-7874-0055",
+        "authenticated-orcid": true,
+        "given": "Nan",
+        "family": "Zheng",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Division of Materials Science and Engineering, Boston University, Boston, MA 02215, USA."
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Lu",
+        "family": "Lan",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Electrical and Computer Engineering, Boston University, Boston, MA 02215, USA."
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-1920-5260",
+        "authenticated-orcid": true,
+        "given": "Nathan",
+        "family": "McDannold",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Radiology, Brigham and Women’s Hospital, Harvard Medical School, Boston, MA 02115, USA."
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-5607-6683",
+        "authenticated-orcid": true,
+        "given": "Ji-Xin",
+        "family": "Cheng",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Electrical and Computer Engineering, Boston University, Boston, MA 02215, USA."
+          },
+          {
+            "name": "Department of Biomedical Engineering, Boston University, Boston, MA 02215, USA."
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-9454-847X",
+        "authenticated-orcid": true,
+        "given": "Chen",
+        "family": "Yang",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Electrical and Computer Engineering, Boston University, Boston, MA 02215, USA."
+          },
+          {
+            "name": "Department of Chemistry, Boston University, Boston, MA 02215, USA."
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      }
+    ],
+    "member": "221",
+    "reference": [
+      {
+        "key": "e_1_3_2_2_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/nrn1704"
+      },
+      {
+        "key": "e_1_3_2_3_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41583-019-0122-8"
+      },
+      {
+        "key": "e_1_3_2_4_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/mds.23734"
+      },
+      {
+        "key": "e_1_3_2_5_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.7679223"
+      },
+      {
+        "key": "e_1_3_2_6_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1523/JNEUROSCI.2923-07.2007"
+      },
+      {
+        "key": "e_1_3_2_7_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1523/JNEUROSCI.05-02-00486.1985"
+      },
+      {
+        "key": "e_1_3_2_8_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1523/JNEUROSCI.16-05-01791.1996"
+      },
+      {
+        "key": "e_1_3_2_9_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s00441-004-0936-0"
+      },
+      {
+        "key": "e_1_3_2_10_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.neuro.29.051605.112824"
+      },
+      {
+        "key": "e_1_3_2_11_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41582-018-0128-2"
+      },
+      {
+        "key": "e_1_3_2_12_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.nurt.2008.01.010"
+      },
+      {
+        "key": "e_1_3_2_13_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/mds.27096"
+      },
+      {
+        "key": "e_1_3_2_14_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3389/fncom.2020.561180"
+      },
+      {
+        "key": "e_1_3_2_15_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/ner.13031"
+      },
+      {
+        "key": "e_1_3_2_16_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.1072068"
+      },
+      {
+        "key": "e_1_3_2_17_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/nn1525"
+      },
+      {
+        "key": "e_1_3_2_18_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3389/fnins.2017.00663"
+      },
+      {
+        "key": "e_1_3_2_19_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.1802018115"
+      },
+      {
+        "key": "e_1_3_2_20_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1152/jn.00153.2013"
+      },
+      {
+        "key": "e_1_3_2_21_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/srep28381"
+      },
+      {
+        "key": "e_1_3_2_22_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3389/fnins.2017.00641"
+      },
+      {
+        "key": "e_1_3_2_23_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1523/JNEUROSCI.1990-10.2010"
+      },
+      {
+        "key": "e_1_3_2_24_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/advs.202205634"
+      },
+      {
+        "key": "e_1_3_2_25_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/nprot.2011.371"
+      },
+      {
+        "key": "e_1_3_2_26_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/TBME.2018.2821201"
+      },
+      {
+        "key": "e_1_3_2_27_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s42255-023-00804-z"
+      },
+      {
+        "key": "e_1_3_2_28_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7150/thno.40520"
+      },
+      {
+        "key": "e_1_3_2_29_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.brs.2022.01.014"
+      },
+      {
+        "key": "e_1_3_2_30_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/advs.201902583"
+      },
+      {
+        "key": "e_1_3_2_31_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41598-019-56369-z"
+      },
+      {
+        "key": "e_1_3_2_32_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1063/1.5080426"
+      },
+      {
+        "key": "e_1_3_2_33_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/TUFFC.2022.3140889"
+      },
+      {
+        "key": "e_1_3_2_34_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3390/pharmaceutics14102012"
+      },
+      {
+        "key": "e_1_3_2_35_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1021/acs.accounts.4c00119"
+      },
+      {
+        "key": "e_1_3_2_36_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41467-020-14706-1"
+      },
+      {
+        "key": "e_1_3_2_37_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.pacs.2020.100208"
+      },
+      {
+        "key": "e_1_3_2_38_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41377-021-00580-z"
+      },
+      {
+        "key": "e_1_3_2_39_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41377-022-01004-2"
+      },
+      {
+        "key": "e_1_3_2_40_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/sciadv.abi5464"
+      },
+      {
+        "key": "e_1_3_2_41_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s00542-009-0930-2"
+      },
+      {
+        "key": "e_1_3_2_42_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pone.0267916"
+      },
+      {
+        "key": "e_1_3_2_43_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.pbiomolbio.2006.07.008"
+      },
+      {
+        "key": "e_1_3_2_44_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/23328940.2019.1691896"
+      },
+      {
+        "key": "e_1_3_2_45_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0079-6123(06)62012-8"
+      },
+      {
+        "key": "e_1_3_2_46_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1186/s13054-016-1376-4"
+      },
+      {
+        "key": "e_1_3_2_47_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3389/fnins.2014.00307"
+      },
+      {
+        "key": "e_1_3_2_48_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1523/ENEURO.0514-20.2021"
+      },
+      {
+        "key": "e_1_3_2_49_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.compbiomed.2025.111094"
+      },
+      {
+        "key": "e_1_3_2_50_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1063/1.3665615"
+      },
+      {
+        "key": "e_1_3_2_51_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.ultras.2017.05.005"
+      },
+      {
+        "key": "e_1_3_2_52_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1103/PhysRevE.94.053004"
+      },
+      {
+        "key": "e_1_3_2_53_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/58.105250"
+      },
+      {
+        "key": "e_1_3_2_54_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3390/mi11080763"
+      },
+      {
+        "key": "e_1_3_2_55_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1364/OL.13.000079"
+      },
+      {
+        "key": "e_1_3_2_56_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41467-021-23788-4"
+      },
+      {
+        "key": "e_1_3_2_57_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.mri.2016.08.010"
+      },
+      {
+        "key": "e_1_3_2_58_2",
+        "first-page": "26",
+        "article-title": "An in vivo MRI template set for morphometry, tissue segmentation, and fMRI localization in rats",
+        "volume": "5",
+        "author": "Valdés-Hernández P. A.",
+        "year": "2011",
+        "unstructured": "P. A. Valdés-Hernández, A. Sumiyoshi, H. Nonaka, R. Haga, E. Aubert Vasquez, T. Ogawa, Y. Iturria Medina, J. J. Riera, R. Kawashima, An in vivo MRI template set for morphometry, tissue segmentation, and fMRI localization in rats. Front. Neuroinform. 5, 26 (2011).",
+        "journal-title": "Front. Neuroinform."
+      }
+    ],
+    "container-title": [
+      "Science Advances"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://www.science.org/doi/pdf/10.1126/sciadv.adz7708",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2026,
+          4,
+          10
+        ]
+      ],
+      "date-time": "2026-04-10T18:02:56Z",
+      "timestamp": 1775844176000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://www.science.org/doi/10.1126/sciadv.adz7708"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          4,
+          10
+        ]
+      ]
+    },
+    "references-count": 57,
+    "journal-issue": {
+      "issue": "15",
+      "published-print": {
+        "date-parts": [
+          [
+            2026,
+            4,
+            10
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1126/sciadv.adz7708"
+    ],
+    "URL": "https://doi.org/10.1126/sciadv.adz7708",
+    "relation": {},
+    "ISSN": [
+      "2375-2548"
+    ],
+    "issn-type": [
+      {
+        "value": "2375-2548",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2026,
+          4,
+          10
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "2025-06-13",
+        "order": 0,
+        "name": "received",
+        "label": "Received",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2026-03-06",
+        "order": 2,
+        "name": "accepted",
+        "label": "Accepted",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2026-04-10",
+        "order": 3,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ],
+    "article-number": "eadz7708"
+  }
+}

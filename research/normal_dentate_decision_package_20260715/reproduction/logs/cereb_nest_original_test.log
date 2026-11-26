@@ -1,0 +1,15 @@
+
+Jul 15 08:19:52 Install [Info]: 
+    loaded module cerebmodule
+
+--- stderr ---
+Traceback (most recent call last):
+  File "/tmp/dn_review_repos/cereb-nest/Tests/Check_Models.py", line 6, in <module>
+    VT = nest.Create("volume_transmitter_alberto", 1)
+  File "/root/.cache/dn-sca-tus-arm64/lib64/python3.10/site-packages/nest/ll_api.py", line 216, in stack_checker_func
+    return f(*args, **kwargs)
+  File "/root/.cache/dn-sca-tus-arm64/lib64/python3.10/site-packages/nest/lib/hl_api_nodes.py", line 143, in Create
+    sr(cmd)
+  File "/root/.cache/dn-sca-tus-arm64/lib64/python3.10/site-packages/nest/ll_api.py", line 103, in catching_sli_run
+    raise exceptionCls(commandname, message)
+nest.lib.hl_api_exceptions.NESTErrors.UnknownModelName: UnknownModelName in SLI function Create_l_i: /volume_transmitter_alberto is not a known model name.

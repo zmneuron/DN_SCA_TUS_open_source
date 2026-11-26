@@ -1,0 +1,223 @@
+# eglif_cond_alpha_multisyn_ca_dn_tus - enhanced EGLIF-Ca with mechanistic DN ultrasound conductances
+# ###############################################################################################################################
+#
+# Description
+# +++++++++++
+#
+# eglif_cond_alpha_multisyn_ca extends the eglif_cond_alpha_multisyn model by adding Calcium dynamics
+# and an external surrogate current interface for SONIC/NICE-equivalent stimulation.
+#
+# The membrane potential is given by the following differential equation:
+#
+# .. math::
+#    \begin{cases}
+#        C_m \dfrac{dV_m}{dt} = \dfrac{C_m}{\tau_m}(V_m-E_L)
+#                                 - I_{adap} + I_{dep} + I_e + I_{stim} + I_{syn} + I_{VGCC}\\
+#        \dfrac{dI_{adap}}{dt}=k_{adap}(V_m-E_L)-k_2 \cdot I_{adap}\\
+#        \dfrac{dI_{dep}}{dt} =-k_1 \cdot I_{dep}\\
+#    \end{cases}
+#
+# Voltage-Gated Calcium Channel Current (:math:`I_{VGCC}`):
+#    .. math::
+#       I_{VGCC} = g_{VGCC} \cdot m_{VGCC} \cdot (E_{Ca} - V_m)
+#       \dfrac{dm_{VGCC}}{dt} = \dfrac{m_{\infty}(V_m) - m_{VGCC}}{\tau_{m,VGCC}}
+#       m_{\infty}(V_m) = \dfrac{1}{1 + \exp(-\eta \cdot (V_m - V_{half}) / k_v)}
+#
+# Calcium Concentration Dynamics:
+#
+# .. math::
+#    \dfrac{d[Ca^{2+}]}{dt} = \beta_{Ca} \cdot I_{Ca_{tot}} - \dfrac{[Ca^{2+}] - [Ca^{2+}]_0}{\tau_{Ca}}
+#    I_{Ca_{tot}} = I_{VGCC} + I_{Ca,T}
+#
+#
+# References
+# ++++++++++
+#
+# .. [#geminiani_2018] Geminiani, A., Casellato, C., Locatelli, F., Prestori, F., Pedrocchi, A.,
+#    & D'Angelo, E. (2018). Complex dynamics in simplified neuronal models:
+#    reproducing Golgi cell electroresponsiveness. Frontiers in neuroinformatics, 12, 88.
+#    https://doi.org/10.3389/fninf.2018.00088
+#
+#
+# See also
+# ++++++++
+#
+# eglif_cond_alpha_multisyn
+#
+model eglif_cond_alpha_multisyn_ca_dn_tus:
+    state:
+        V_m mV = -60.0 mV                   # Membrane potential in mV
+        I_dep pA = 0 * pA                   # Depolarizing spike-triggered current
+        I_adap pA = 0 * pA                  # Adaptation current
+        r integer = 0                       # Refractory state
+        m_VGCC real = 0                     # Activation variable for VGCC
+        m_T real = 0                        # Activation variable for T-type (LVA) Ca channel
+        h_T real = 1.0                      # Inactivation variable for T-type Ca channel (starts deinactivated)
+        Ca_real real = 0.05                 # Intracellular Calcium concentration (dimensionless or arbitrary units)
+
+    equations:
+        # Alpha exponential kernels for the postsynaptic receptor
+        kernel syn_kernel1 = (e / tau_syn1) * t * exp(-t / tau_syn1)
+        kernel syn_kernel2 = (e / tau_syn2) * t * exp(-t / tau_syn2)
+        kernel syn_kernel3 = (e / tau_syn3) * t * exp(-t / tau_syn3)
+        kernel syn_kernel4 = (e / tau_syn4) * t * exp(-t / tau_syn4)
+
+        # Update synaptic current
+        inline I_syn1 pA = convolve(syn_kernel1, syn1_spike) * nS * (E_rev1 - V_m)
+        inline I_syn2 pA = convolve(syn_kernel2, syn2_spike) * nS * (E_rev2 - V_m)
+        inline I_syn3 pA = convolve(syn_kernel3, syn3_spike) * nS * (E_rev3 - V_m)
+        inline I_syn4 pA = convolve(syn_kernel4, syn4_spike) * nS * (E_rev4 - V_m)
+        recordable inline I_syn pA =  I_syn1 + I_syn2 + I_syn3 + I_syn4
+
+        # Network-level TUS surrogate current interface.
+        # I_stim is not a membrane sonophore state variable. It is a continuous
+        # current injected by the NEST runner after pressure bins are mapped
+        # through local PySONIC single-cell calibration tables.
+        recordable inline I_tus_sonic pA = I_stim
+
+        # Mechanistic DN-TUS conductance inputs. These are numerical,
+        # evidence-constrained effectors rather than claims that ultrasound is
+        # itself an injected membrane current. All three default to zero at the
+        # runner, preserving the historical enhanced-EGLIF-Ca equations.
+        recordable inline I_fast pA = g_fast * (E_fast - V_m)
+        recordable inline I_K_US pA = g_K_US * (E_K_US - V_m)
+        recordable inline I_GABA_tonic pA = g_GABA_tonic * (E_GABA_tonic - V_m)
+        recordable inline I_tus_mechanistic pA = I_fast + I_K_US + I_GABA_tonic
+
+        # Voltage-Gated Calcium Channel current
+        inline m_inf real = 1.0 / (1.0 + exp(-eta * (V_m - V_half) / k_v))
+        recordable inline I_VGCC pA = g_VGCC * m_VGCC * (E_Ca - V_m)
+
+        # T-type (Low-Voltage Activated) Calcium Channel current
+        # - Activates near resting potentials (subthreshold)
+        # - Inactivates at depolarized potentials; recovers with hyperpolarization
+        inline m_inf_T real = 1.0 / (1.0 + exp(-(V_m - V_half_T) / k_mT))
+        inline h_inf_T real = 1.0 / (1.0 + exp((V_m - V_half_hT) / k_hT))
+        recordable inline I_Ca_T pA = g_Ca_T * m_T * h_T * (E_Ca - V_m)
+
+        # Total Calcium Current
+        recordable inline I_Ca_tot pA = I_VGCC + I_Ca_T
+
+        # Ca-dependent K current (AHP)
+        # f_Ca increases with Ca_real and saturates to 1.0
+        inline f_Ca real = Ca_real / (Ca_real + Kd_Ca)
+        # Use the same (E_rev - V_m) sign convention as synaptic / Ca currents.
+        # Since E_K is typically more negative than V_m, I_AHP is usually negative -> hyperpolarizing when added.
+        recordable inline I_AHP pA = g_AHP * f_Ca * (E_K - V_m)
+
+        # Update membrane potential, adaptation and spike-triggered currents.
+        # Nature-review guardrail: this is the historical enhanced-EGLIF
+        # equation used by the paper mainline, not a Hodgkin-Huxley
+        # current-conservation equation. Keep it unchanged for reproducibility
+        # of existing results; interpret Ca/AHP and I_stim as phenomenological
+        # network-level terms.
+        V_m' = - (V_m - E_L) / tau_m + (I_e + I_stim - I_adap + I_dep + I_syn + I_VGCC + I_Ca_T + I_AHP + I_fast + I_K_US + I_GABA_tonic) / C_m
+        I_dep' = - I_dep * k_1 / ms
+        I_adap' = (V_m - E_L) * (k_adap * nS / ms) - I_adap * (k_2 / ms)
+
+        # Update Calcium Dynamics.
+        # Ca_real is dimensionless in this NESTML model. beta_Ca maps pA-scale
+        # Ca currents to this internal surrogate state; do not report it as an
+        # absolute intracellular calcium concentration without calibration.
+        Ca_real' = beta_Ca * I_Ca_tot / pA / ms - (Ca_real - Ca_0) / tau_Ca
+
+        # Update VGCC activation
+        m_VGCC' = (m_inf - m_VGCC) / tau_m_VGCC
+
+        # Update T-type channel gating
+        m_T' = (m_inf_T - m_T) / tau_m_T
+        h_T' = (h_inf_T - h_T) / tau_h_T
+
+    parameters:
+        C_m pF = 281.0 pF                   # Membrane Capacitance
+        tau_m ms = 30.0 ms                  # Membrane time constant
+        E_L mV = -70.6 mV                   # Leak reversal Potential (aka resting potential)
+        t_ref ms = 0.0 ms                   # Refractory period
+        I_e pA = 0 pA                       # Constant endogenous current
+        V_min mV = -150.0 mV                # Minimal membrane potential value
+
+        V_th mV = -50.4 mV                  # Spike Threshold
+        lambda_0 real = 0.001 / ms          # Escape rate parameter
+        tau_V mV = 0.5 mV                   # Escape rate parameter
+        V_reset mV = -60.0 mV               # Reset potential
+
+        k_1 real = pow(144.0, -1) / ms      # Decay rate
+        k_2 real = pow(80.5, -1) / ms       # Adaptation constant
+        k_adap real = 4 * nS / ms           # Adaptation constant
+        A1 pA = 100.0 pA                    # Current update constant
+        A2 pA = 100.0 pA                    # Current update constant
+
+        E_rev1 mV = 0 mV                    # Postsynaptic receptor reversal Potential
+        tau_syn1 ms = 0.2 ms                # Postsynaptic receptor time constant
+        E_rev2 mV = -80.0 mV                # Postsynaptic receptor reversal Potential
+        tau_syn2 ms = 2.0 ms                # Postsynaptic receptor time constant
+        E_rev3 mV = 0.0 mV                  # Postsynaptic receptor reversal Potential
+        tau_syn3 ms = 2.0 ms                # Postsynaptic receptor time constant
+        E_rev4 mV = -80.0 mV                # Postsynaptic receptor reversal Potential
+        tau_syn4 ms = 2.0 ms                # Postsynaptic receptor time constant
+
+        E_Ca mV = 120.0 mV                  # Calcium reversal potential
+        g_VGCC nS = 0 nS                    # VGCC maximal conductance
+        V_half mV = -35.0 mV                # Half-activation potential for VGCC
+        k_v mV = 6.0 mV                     # Slope factor for VGCC activation
+        tau_m_VGCC ms = 4.0 ms              # Time constant for VGCC activation
+        eta real = 1.0                      # Scaling factor for activation
+
+        # T-type (LVA) Ca channel parameters.
+        # Default is OFF (g_Ca_T=0). Enabling this channel changes the
+        # interpretation of rebound and burst metrics and requires a separate
+        # parameter provenance note.
+        g_Ca_T nS = 0 nS                    # T-type maximal conductance
+        V_half_T mV = -58.0 mV              # Half-activation potential (low threshold)
+        k_mT mV = 5.0 mV                    # Activation slope
+        tau_m_T ms = 2.0 ms                 # Activation time constant
+        V_half_hT mV = -70.0 mV             # Half-inactivation potential (deinactivates when hyperpolarized)
+        k_hT mV = 4.0 mV                    # Inactivation slope
+        tau_h_T ms = 20.0 ms                # Inactivation time constant
+        beta_Ca real = 0.00075              # Calcium influx constant
+        Ca_0 real = 0.05                    # Baseline Calcium concentration
+        k_Ca real = 0.004                   # Calcium constant (possibly redundant or specific usage)
+        tau_Ca ms = 250.0 ms                # Calcium decay time constant
+
+        # New parameters for Ca-dependent K current (AHP)
+        g_AHP nS = 10.0 nS                  # AHP maximal conductance
+        Kd_Ca real = 0.5                    # Ca half-saturation (same units/scale as Ca_real)
+        E_K mV = -80.0 mV                   # Potassium reversal potential
+
+        # Reversal potentials for mechanistic DN-TUS conductance inputs.
+        E_fast mV = 0.0 mV                  # Fast mechanosensitive cation reversal
+        E_K_US mV = -80.0 mV                # Ultrasound-sensitive K reversal
+        E_GABA_tonic mV = -80.0 mV          # Tonic GABA reversal
+
+    internals:
+        RefractoryCounts integer = steps(t_ref) # refractory time in steps
+
+    input:
+        syn1_spike <- spike
+        syn2_spike <- spike
+        syn3_spike <- spike
+        syn4_spike <- spike
+        I_stim pA <- continuous         # legacy external stimulation current
+        g_fast nS <- continuous          # fast mechanosensitive excitation
+        g_K_US nS <- continuous          # ultrasound-sensitive potassium conductance
+        g_GABA_tonic nS <- continuous    # delayed tonic GABA conductance
+
+    output:
+        spike
+
+    update:
+        V_m = max(V_m, V_min)
+        integrate_odes()
+
+        if r > 0:
+            r -= 1
+            V_m = V_reset
+        else:
+            inline lambda real = lambda_0 * exp((V_m - V_th) / tau_V)
+            if random_uniform(0, 1) < - expm1(-lambda * resolution()):
+                r = RefractoryCounts
+                I_dep = A1
+                I_adap += A2
+                V_m = V_reset
+                emit_spike()
+

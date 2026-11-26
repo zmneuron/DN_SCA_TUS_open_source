@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "failed_formal_convergence",
+  "eligible_for_formal_dn_candidate": false,
+  "scope": "research_only_real_anatomy_2d",
+  "comparisons": [
+    {
+      "coarse_spacing_mm": 0.30000001192092896,
+      "fine_spacing_mm": 0.22500000894069672,
+      "target_pressure_change_pct": 10.830109081925379,
+      "brain_p50_change_pct": 2.3407984949229337,
+      "brain_p95_change_pct": 3.5353309501352803,
+      "focus_centroid_shift_mm": 2.0233125631308795,
+      "minus6db_area_change_pct": 62.5
+    },
+    {
+      "coarse_spacing_mm": 0.22500000894069672,
+      "fine_spacing_mm": 0.15000000596046448,
+      "target_pressure_change_pct": 32.59873291226848,
+      "brain_p50_change_pct": 0.2875193048339798,
+      "brain_p95_change_pct": 2.943244393689184,
+      "focus_centroid_shift_mm": 2.0575078352948477,
+      "minus6db_area_change_pct": 0.0
+    }
+  ],
+  "gates": {
+    "target_pressure_change_lt_5pct": false,
+    "focus_centroid_shift_lt_0_1mm": false,
+    "minus6db_area_change_lt_10pct": true
+  },
+  "boundary": "Even a passed 2D convergence result would not replace the required registered 3D DN pressure field."
+}

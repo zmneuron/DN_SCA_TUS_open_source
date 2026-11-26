@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "source_doi": "10.21203/rs.3.rs-8129088/v1",
+  "source_preprint_doi": "10.1101/2025.11.15.688639",
+  "evidence_class": "LCN_AUD_sham_cortical_EEG_network_disambiguation",
+  "formal_direct_dn_evidence": false,
+  "license_or_permission": "AUTHOR_TO_COMPLETE",
+  "files": [
+    {
+      "path": "AUTHOR_TO_COMPLETE",
+      "sha256": "AUTHOR_TO_COMPLETE",
+      "file_role": "trial_level_EEG_or_pairing_or_trigger_or_calibration_or_code",
+      "animal_id": "AUTHOR_TO_COMPLETE",
+      "session_id": "AUTHOR_TO_COMPLETE",
+      "condition": "baseline_or_sham_or_LCN_or_AUD",
+      "channel": "M1_contralateral_or_M1_ipsilateral_or_Au1_or_not_applicable",
+      "sampling_rate_hz": "AUTHOR_TO_COMPLETE",
+      "units": "AUTHOR_TO_COMPLETE",
+      "split": "discovery_or_validation_or_independent_repeat"
+    }
+  ],
+  "required_assertions": {
+    "animal_ids_are_stable": true,
+    "session_order_is_available": true,
+    "stimulation_triggers_are_available": true,
+    "excluded_trials_are_identified": true,
+    "no_DN_cell_identity_is_claimed": true,
+    "no_absolute_DN_parameter_transfer": true
+  }
+}

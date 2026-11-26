@@ -1,0 +1,176 @@
+{
+  "audit_date_Asia_Taipei": "2026-10-11",
+  "root": "/root/work/DN_SCA_TUS_open_source",
+  "probes": {
+    "fast_ablation": {
+      "validated_protocol_input": true,
+      "all_direct_waveforms_unchanged": true,
+      "per_cell_fast_peak_ns": {
+        "dn_excitatory_glutamatergic": {
+          "baseline": 0.46188021535170043,
+          "active_flag_off": 0.46188021535170043,
+          "archived_matrix_asset_zero_workaround": 0.0
+        },
+        "dn_inhibitory_local": {
+          "baseline": 0.20207259421636892,
+          "active_flag_off": 0.20207259421636892,
+          "archived_matrix_asset_zero_workaround": 0.0
+        },
+        "dn_inhibitory_nucleo_olivary": {
+          "baseline": 0.17320508075688765,
+          "active_flag_off": 0.17320508075688765,
+          "archived_matrix_asset_zero_workaround": 0.0
+        }
+      },
+      "scope": "Active-flag defect does not invalidate the archived asset-zero workaround."
+    },
+    "route_ablation_flags": {
+      "direct_all_off": {
+        "direct_unchanged": true,
+        "sensory_unchanged": true
+      },
+      "sensory_all_off": {
+        "direct_unchanged": true,
+        "sensory_unchanged": true
+      }
+    },
+    "prf_insensitivity": {
+      "protocols": [
+        {
+          "prf_hz": 1000,
+          "pulse_width_ms": 0.1
+        },
+        {
+          "prf_hz": 500,
+          "pulse_width_ms": 0.2
+        }
+      ],
+      "duty_cycle_both": 0.1,
+      "validated_inputs": true,
+      "all_direct_waveforms_identical": true
+    },
+    "pressure_reference_disconnect": {
+      "nominal_pressure_kpa": [
+        300,
+        100
+      ],
+      "fixed_local_sample_kpa": 200,
+      "direct_unchanged": true,
+      "sensory_changes": true,
+      "scope": "Actual spatial runner supplies HDF5 samples without rescaling or checking nominal dose consistency."
+    },
+    "silent_population_denominator": {
+      "input_kind": "synthetic engineering counterexample, not experimental data",
+      "known_scaffold_population_size": 112,
+      "active_cells": 1,
+      "events_in_1000ms": 2,
+      "correct_population_mean_hz": 0.017857142857142856,
+      "correct_silent_fraction": 0.9910714285714286,
+      "dn_tus_metrics_observed": {
+        "file": "spikes.h5",
+        "population": "io",
+        "window": "pre",
+        "start_ms": "0.0",
+        "stop_ms": "1000.0",
+        "population_mean_rate_hz": "2.0",
+        "active_neuron_median_rate_hz": "2.0",
+        "silent_fraction": "0.0",
+        "neuron_count": "1",
+        "active_neuron_count": "1"
+      },
+      "extended_metrics_observed": {
+        "file": "spikes.h5",
+        "population": "io",
+        "population_mean_rate_hz": "10.0",
+        "active_neuron_median_rate_hz": "10.0",
+        "silent_fraction": "0.0",
+        "neuron_count": "1",
+        "active_neuron_count": "1"
+      }
+    },
+    "strict_validation_with_missing_physiology": {
+      "source_run": "runs/normal_v2_sham_n1/20260716T181730Z-mainline-normal_v2_candidate",
+      "passed": true,
+      "scientific_gate_pass": true,
+      "failed_checks": [],
+      "rebound_file": "status\nnot_available\n",
+      "all_pause_baseline_rates_zero": true,
+      "original_run_unchanged": true
+    },
+    "scaffold_populations": {
+      "mainline.normal": {
+        "dn_excitatory_glutamatergic": 225,
+        "dn_inhibitory_gabaergic": 149,
+        "io": 112,
+        "mossy_fibers": 101,
+        "purkinje_cell": 360
+      },
+      "mainline.sca": {
+        "dn_excitatory_glutamatergic": 225,
+        "dn_inhibitory_gabaergic": 144,
+        "io": 112,
+        "mossy_fibers": 99,
+        "purkinje_cell": 360
+      },
+      "mainline.normal_v2_candidate": {
+        "dn_excitatory_glutamatergic": 225,
+        "dn_inhibitory_local": 37,
+        "dn_inhibitory_nucleo_olivary": 112,
+        "io": 112,
+        "mossy_fibers": 100,
+        "purkinje_cell": 360
+      }
+    },
+    "actual_runtime_field": {
+      "simulation_kind": "deterministic_fixture",
+      "evidence_level": "hypothesis_only",
+      "source_research_field": "/root/work/DN_SCA_TUS_open_source/research/kwave_runtime/ratlas_lh_3d/ratlas_lh_3d_500khz_factor10_fixture.h5",
+      "simulation_metadata": "{\"axial_fwhm_mm\": 4.0, \"fixture_notice\": \"Analytic deterministic fixture for pipeline validation; not a k-Wave pressure solution\", \"lateral_fwhm_mm\": 1.5, \"skull_attenuation_factor\": 0.72}",
+      "formal_use_allowed": "False"
+    },
+    "reversal_potential_mismatch": {
+      "asset_ahp_reversal_mv": -90.0,
+      "compiled_nest_E_K_US_mv": -80.0,
+      "compiled_nest_g_Ca_T_ns": 0.0,
+      "scope": "Runtime transports conductances; source review found no assignment of asset reversals to neurons."
+    },
+    "io_rebound_window": {
+      "literal_io_pulse": {
+        "amplitude": -300.0,
+        "start": 1000.0,
+        "stop": 1500.0
+      },
+      "shared_scoring_early_recovery_ms": [
+        1300.0,
+        1500.0
+      ],
+      "scope": "Static extraction of actual pulse and scoring configuration, no new neuron trajectory."
+    }
+  },
+  "source_hashes": {
+    "model_registry.yaml": "798d4e21d58e6e29e52d7df9a38c6c527524f5fefb216d1a78681380ab203062",
+    "models/mainline/normal.yaml": "ffe1710345280e4c1d3f3b7e487a2222740ae89b7e0b9954508cdaa701889d31",
+    "models/mainline/sca.yaml": "3656b54f3f8e9c0c359fb6b8dc34ac294d7d42464a62fabd19d0b6606b008f86",
+    "models/mainline/frozen_parameters.json": "9b0a9d5d1b4aa9b86065b7aee10cc6018c0a8b3444f58ab3173b0e30fa620cdd",
+    "models/mainline/normal_v2.yaml": "f1e4ad9bc228985efa35425da51b0a2c2b214ba75a12bd921468eefcd426363e",
+    "models/mainline/normal_v2_parameters.json": "c818cff72990a022f19215ad3536e780de73a3973f13b269c88ca8492938910e",
+    "models/mainline/normal_v2_benchmarks.yaml": "d1b29ee0c1818c6a1cbe6a03371999a1a70ef4e19467c8726054919373fd4700",
+    "assets/scaffolds/dentate_nucleus_20260107.hdf5": "43efbcae525f4a5cd5181494116a161fc0f56eb5151d24774e0f4116035dd3c3",
+    "assets/scaffolds/dentate_nucleus_20260108SCA.hdf5": "4e6859e43755d7cc1fd4c6b272b76595d0009b8cf7a41d43171678d8181d07c5",
+    "assets/scaffolds/dentate_nucleus_normal_v2.hdf5": "a9278cba20d120111c9caa5badb98257f9e3b899da37d92482e6218a52f66b6d",
+    "assets/acoustic/dn_target_field_3d_hypothesis.h5": "22e5dbde7c09b7733aee0eee25569aab6ac0a7d48f7d6013fed7d26457a9eae1",
+    "assets/acoustic/real_field_status.json": "ede76a682d89851626f862af645b454d372f0ec64dafdca00681944656948c85",
+    "assets/calibration/dn_tus/mechanistic/biphasic_ahp.json": "bb330fa9509b8285a713e4f376689a44c1fd61fe9f8d946c1183dbd09e0cbed0",
+    "src/dn_sca_tus/stimulation/mechanistic_runtime.py": "709d71fce5b2b9f09725b9aaac996830ab950bdaaf018b8d757a089490138135",
+    "src/dn_sca_tus/stimulation/mechanistic.py": "270ce5ba284165ce30660ba54fd9992467bad8b52e718f55da24142dcffbf740",
+    "src/dn_sca_tus/analysis/core.py": "4dd44acf7a9e3b140a913950c4409646e5cca1ab443e49f35eb945adaeeb6491",
+    "src/dn_sca_tus/benchmark/protocols.py": "895c47f6e150443b2774d11441601b3f5b96b44346cae0c7158ccc27c19cacc5",
+    "src/dn_sca_tus/validation/core.py": "23fa33dd1d5c8af221596c22a0102d64ca89fb26271d6d52a7326fb9bbc3f648",
+    "src/dn_sca_tus/readout/model.py": "03a0383198a0db1453c2844e96fb45497007a7e242d9fc0039b3cb1adbeb8fee",
+    "src/dn_sca_tus/simulation/runner.py": "9744a245f7eee36a1014ab97b1d085f90e22e459096537366764b44c19da6583",
+    "legacy_runtime/run_batch_tus.py": "5e0b6d8822e887ba1ccf424240943a1fe32c2428c456d754b264b13b53f50c10",
+    "legacy_runtime/cerebellar_models/nest_models/eglif_cond_alpha_multisyn_ca_dn_tus.nestml": "0b993ee18ba3b4efd1fa066e59fa1ca12a892474b012b9f232887d205def1beb",
+    "scripts/research/run_open_data_dn_tus_paired_matrix.py": "b469df3b49ac0a4b978c6355f5c53c12dede63bee651c2a139feb80bc5914a44"
+  },
+  "all_protected_sources_unchanged": true
+}

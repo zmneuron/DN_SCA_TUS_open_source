@@ -1,0 +1,13 @@
+{
+  "status": "software_contract_verified",
+  "explicit_capabilities": true,
+  "tests": [
+    "tests.unit.test_modeling_revision::test_capabilities_survive_candidate_renaming",
+    "tests.unit.test_modeling_revision::test_candidate_stale_configuration_and_parent_rejected",
+    "tests.unit.test_execution_identity::test_identity_tracks_input_and_runtime_content_but_not_output_names",
+    "tests.unit.test_execution_identity::test_reuse_requires_unchanged_raw_and_ignores_reuse_pointer",
+    "tests.unit.test_execution_identity::test_failure_cannot_be_bypassed_by_renaming"
+  ],
+  "normal_candidate_frozen": false,
+  "disease_candidate_created": false
+}

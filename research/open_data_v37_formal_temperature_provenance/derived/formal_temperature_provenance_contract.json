@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "frozen_date": "2026-08-01",
+  "status": "frozen_before_readiness_integration",
+  "required_formal_fields": [
+    "temperature_evidence_method",
+    "temperature_evidence_sha256",
+    "temperature_protocol_matched",
+    "temperature_evidence_license"
+  ],
+  "accepted_methods": [
+    "measured_in_situ",
+    "validated_bioheat_simulation"
+  ],
+  "rejection_rule": "A numeric temperature_rise_c without complete formal provenance must fail closed."
+}

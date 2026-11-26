@@ -1,0 +1,31 @@
+field_name,unit,required,equation_role,acceptance_criterion,literature_anchor
+provenance_type,category,true,evidence gate,experimental_fit or validated_high_fidelity_model for real mechanism,Matsushita_2024_PNAS_TRPC6
+channel_density_s_per_m2,S/m2,true,whole-cell conductance scale,> 0,Matsushita_2024_PNAS_TRPC6
+membrane_area_um2,um2,true,area conversion into m2,> 0,Matsushita_2024_PNAS_TRPC6
+reversal_potential_mV,mV,true,current direction,finite,Matsushita_2024_PNAS_TRPC6
+ca_permeability_fraction,fraction,true,Ca-current fraction,0 <= value <= 1,Matsushita_2024_PNAS_TRPC6
+pressure_half_activation_kpa,kPa,true,pressure Popen midpoint,> 0,Matsushita_2024_PNAS_TRPC6
+pressure_slope_kpa,kPa,true,pressure Popen slope,> 0,Matsushita_2024_PNAS_TRPC6
+max_open_probability,fraction,true,Popen upper bound,0 < value <= 1,Matsushita_2024_PNAS_TRPC6
+activation_tau_ms,ms,true,activation kinetics,> 0,Matsushita_2024_PNAS_TRPC6
+inactivation_tau_ms,ms,true,inactivation/desensitization kinetics,> 0,Matsushita_2024_PNAS_TRPC6
+fit_uncertainty,unitless or CI width,true,fit reliability,finite and >= 0,Matsushita_2024_PNAS_TRPC6
+valid_pressure_min_kpa,kPa,true,fit pressure-domain lower bound,>= 0,Matsushita_2024_PNAS_TRPC6
+valid_pressure_max_kpa,kPa,true,fit pressure-domain upper bound,> valid_pressure_min_kpa,Matsushita_2024_PNAS_TRPC6
+source_url_or_doi,text,true,traceable provenance,non-empty,Matsushita_2024_PNAS_TRPC6
+species_or_model,text,true,biological/model context,non-empty,Matsushita_2024_PNAS_TRPC6
+provenance_type,category,true,evidence gate,experimental_fit or validated_high_fidelity_model for real mechanism,Zhu_2023_PNAS_Piezo1
+channel_density_s_per_m2,S/m2,true,whole-cell conductance scale,> 0,Zhu_2023_PNAS_Piezo1
+membrane_area_um2,um2,true,area conversion into m2,> 0,Zhu_2023_PNAS_Piezo1
+reversal_potential_mV,mV,true,current direction,finite,Zhu_2023_PNAS_Piezo1
+ca_permeability_fraction,fraction,true,Ca-current fraction,0 <= value <= 1,Zhu_2023_PNAS_Piezo1
+pressure_half_activation_kpa,kPa,true,pressure Popen midpoint,> 0,Zhu_2023_PNAS_Piezo1
+pressure_slope_kpa,kPa,true,pressure Popen slope,> 0,Zhu_2023_PNAS_Piezo1
+max_open_probability,fraction,true,Popen upper bound,0 < value <= 1,Zhu_2023_PNAS_Piezo1
+activation_tau_ms,ms,true,activation kinetics,> 0,Zhu_2023_PNAS_Piezo1
+inactivation_tau_ms,ms,true,inactivation/desensitization kinetics,> 0,Zhu_2023_PNAS_Piezo1
+fit_uncertainty,unitless or CI width,true,fit reliability,finite and >= 0,Zhu_2023_PNAS_Piezo1
+valid_pressure_min_kpa,kPa,true,fit pressure-domain lower bound,>= 0,Zhu_2023_PNAS_Piezo1
+valid_pressure_max_kpa,kPa,true,fit pressure-domain upper bound,> valid_pressure_min_kpa,Zhu_2023_PNAS_Piezo1
+source_url_or_doi,text,true,traceable provenance,non-empty,Zhu_2023_PNAS_Piezo1
+species_or_model,text,true,biological/model context,non-empty,Zhu_2023_PNAS_Piezo1

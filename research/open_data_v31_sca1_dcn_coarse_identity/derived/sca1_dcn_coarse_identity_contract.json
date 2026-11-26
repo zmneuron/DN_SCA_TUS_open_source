@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "contract_id": "sca1-dcn-coarse-transcript-identity-v1",
+  "frozen_date": "2026-07-31",
+  "status": "frozen_before_dcn_marker_count_extraction",
+  "scientific_question": "Can the complete GSE246183 DCN matrix support animal-level disease trends for coarse glutamatergic, GABAergic and glycinergic marker-positive groups without claiming projection-defined DN subtypes?",
+  "source": {
+    "accession": "GSE246183",
+    "cell_subset": "obs/sub4 == DCN",
+    "counts_layer": "raw/X",
+    "animal_identifier": "obs/batch",
+    "genotype_mapping": "author-corrected h5ad obs/genotype"
+  },
+  "marker_groups": {
+    "glutamatergic_positive": ["Slc17a6"],
+    "gabaergic_positive": ["Gad1", "Gad2", "Slc32a1"],
+    "glycinergic_positive": ["Slc6a5"],
+    "pan_neuronal_quality": ["Snap25", "Rbfox3", "Syt1"]
+  },
+  "cell_assignment": {
+    "positive_rule": "at least one raw UMI in the marker group",
+    "coarse_excitatory_compatible": "Slc17a6 positive and GABAergic group not detected",
+    "coarse_inhibitory_compatible": "GABAergic group positive and Slc17a6 not detected",
+    "mixed_marker": "Slc17a6 and GABAergic group both positive",
+    "marker_undetected": "neither Slc17a6 nor GABAergic group detected",
+    "glycinergic_inhibitory_compatible": "coarse inhibitory compatible and Slc6a5 positive",
+    "non_glycinergic_inhibitory_compatible": "coarse inhibitory compatible and Slc6a5 not detected; dropout prevents NO identity inference"
+  },
+  "animal_level_analysis": {
+    "statistical_unit": "animal batch",
+    "outcomes": [
+      "fraction of DCN nuclei in each coarse marker category",
+      "marker-group raw-count CPM within all DCN nuclei",
+      "marker-group raw-count CPM within compatible coarse subsets"
+    ],
+    "age_stratification_weeks": [5, 12, 18, 24, 30],
+    "inference": "exact two-sided genotype-label permutation within age",
+    "multiple_testing": "Benjamini-Hochberg within outcome family",
+    "direction_robustness": "leave-one-animal-out sign stability",
+    "minimum_category_nuclei_per_animal": 5
+  },
+  "decision_rules": {
+    "coarse_excitatory_marker_group_equals_dn_e": false,
+    "non_glycinergic_inhibitory_group_equals_dn_i_no": false,
+    "glycinergic_inhibitory_group_equals_dn_i_local": false,
+    "absence_of_slc6a5_proves_no_projection": false,
+    "disease_subtype_parameter_fit_allowed": false,
+    "functional_current_change_identified": false,
+    "direct_dn_ultrasound_response_identified": false,
+    "state_dependent_tus_mechanism_matrix_allowed": false,
+    "sca_tus_efficacy_testing_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  }
+}

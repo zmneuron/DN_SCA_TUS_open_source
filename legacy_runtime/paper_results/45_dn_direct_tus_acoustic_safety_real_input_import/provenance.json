@@ -1,0 +1,22 @@
+{
+  "generated_at_utc": "2026-06-14T17:52:16Z",
+  "module": "45_dn_direct_tus_acoustic_safety_real_input_import",
+  "seed": 450001,
+  "outputs": {
+    "acoustic_schema": "source-workspace:\\paper_results\\45_dn_direct_tus_acoustic_safety_real_input_import\\dn45_acoustic_real_input_schema.csv",
+    "safety_schema": "source-workspace:\\paper_results\\45_dn_direct_tus_acoustic_safety_real_input_import\\dn45_safety_real_input_schema.csv",
+    "acoustic_audit": "source-workspace:\\paper_results\\45_dn_direct_tus_acoustic_safety_real_input_import\\dn45_acoustic_real_input_audit.csv",
+    "safety_audit": "source-workspace:\\paper_results\\45_dn_direct_tus_acoustic_safety_real_input_import\\dn45_safety_real_input_audit.csv",
+    "summary": "source-workspace:\\paper_results\\45_dn_direct_tus_acoustic_safety_real_input_import\\dn45_acoustic_safety_real_input_import_summary.json",
+    "report": "source-workspace:\\paper_results\\45_dn_direct_tus_acoustic_safety_real_input_import\\dn45_acoustic_safety_real_input_import_report_zh.md",
+    "boundary": "source-workspace:\\paper_results\\45_dn_direct_tus_acoustic_safety_real_input_import\\dn45_acoustic_safety_boundary_zh.md",
+    "provenance": "source-workspace:\\paper_results\\45_dn_direct_tus_acoustic_safety_real_input_import\\provenance.json"
+  },
+  "acoustic_input_path": "source-workspace:\\paper_results\\45_dn_direct_tus_acoustic_safety_real_input_import\\dn_acoustic_real_input.csv",
+  "safety_input_path": "source-workspace:\\paper_results\\45_dn_direct_tus_acoustic_safety_real_input_import\\dn_safety_real_input.csv",
+  "source_files": {
+    "dn40_summary": "source-workspace:\\paper_results\\40_dn_direct_tus_real_input_package_contract\\dn40_real_input_package_summary.json",
+    "dn44_summary": "source-workspace:\\paper_results\\44_dn_direct_tus_integrated_true_mechanism_rerun_gate\\dn44_integrated_true_mechanism_rerun_gate_summary.json"
+  },
+  "claim_boundary": "acoustic/safety import only; no DN40 real-input pass unless acoustic and safety gates pass"
+}

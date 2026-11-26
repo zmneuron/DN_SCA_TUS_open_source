@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "generated_date": "2026-07-28",
+  "windows_seconds_relative_to_trial_start": {
+    "baseline": [
+      -0.067,
+      0.0
+    ],
+    "during": [
+      0.0,
+      0.067
+    ],
+    "early_post": [
+      0.067,
+      0.134
+    ]
+  },
+  "extreme_rate_threshold_hz": 300.0,
+  "datasets": [
+    "dandi-000955-tfus-camkii-s1",
+    "dandi-001200-tfus-camkii-pv-s1-pom",
+    "dandi-000945-awake-s1-tfus",
+    "dandi-001199-s1-pom-tfus"
+  ],
+  "unit_rows": 6636,
+  "session_rows": 239,
+  "subjects": [
+    "BH497",
+    "BH498",
+    "BH506",
+    "BH508",
+    "BH512",
+    "BH514",
+    "BH519",
+    "BH521",
+    "BH526",
+    "BH527",
+    "BH549",
+    "BH585",
+    "BH590",
+    "BH596",
+    "BH597",
+    "BH615"
+  ],
+  "extreme_rate_unit_count": 6,
+  "qc_failed_session_count": 2,
+  "formal_parameter_transfer": false,
+  "limitations": [
+    "S1 and POm are not dentate nucleus",
+    "no DN_E, DN_I_local, or DN_I_NO labels",
+    "viral context is session-level and is not a per-unit subtype assignment",
+    "no matched DN sensory/off-focus control matrix",
+    "descriptive windows are not animal-level inferential statistics"
+  ]
+}

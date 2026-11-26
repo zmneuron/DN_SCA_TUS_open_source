@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "goal_id": "dn-tus-real-bidirectional-mechanism-20260730",
+  "created_date": "2026-07-30",
+  "objective": "Build an evidence-graded bidirectional DN ultrasound mechanism model using legitimate open data; when direct DN data are absent, perform only preregistered mechanism competition, ablation, trend and identifiability validation.",
+  "evidence_priority": [
+    "direct DN subtype ultrasound recordings",
+    "DN-region ultrasound recordings with sensory controls",
+    "deep-cerebellar or cerebellar-nuclei ultrasound data",
+    "direct cellular ultrasound blockade data",
+    "auditory, vestibular and somatosensory control data",
+    "cross-region ultrasound response trends",
+    "non-ultrasound DN molecular and electrophysiology priors"
+  ],
+  "formal_stop_rules": [
+    "Never optimize absolute DN subtype amplitudes from cross-region proxy data.",
+    "Never label a mechanism as direct DN without DN recording plus matched sensory and off-focus controls.",
+    "Never promote a candidate while formal readiness is blocked.",
+    "Report failed and null mechanisms alongside successful trends.",
+    "If no direct data exist, preserve all outputs as hypothesis_only."
+  ],
+  "candidate_target": "mainline.normal_v2_dn_tus_candidate",
+  "candidate_creation_allowed": false
+}

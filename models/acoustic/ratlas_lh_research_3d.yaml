@@ -1,0 +1,39 @@
+schema_version: 1
+status: research_only
+eligible_for_formal_use: false
+formal_blockers:
+  - noncommercial_sharealike_license_requires_distribution_review
+  - missing_registered_dn_mask
+  - missing_purkinje_cell_layer_mask
+  - missing_hu_calibration_and_acoustic_material_mapping
+anatomy:
+  dataset: Ratlas-LH
+  head_path: research/open_rodent_anatomy/downloads/Ratlas-LH.nii.gz
+  brain_path: research/open_rodent_anatomy/downloads/Ratlas-LH_Brain.nii.gz
+  atlas_path: research/open_rodent_anatomy/downloads/Ratlas-LH_Atlas.nii.gz
+  downsample_factors: [12, 10, 8]
+  dn_proxy_center_mm: [-1.6, -6.1, -2.5]
+  dn_proxy_radii_mm: [0.8, 1.1, 0.8]
+  pc_proxy_shell_thickness_mm: 0.3
+  pc_region_label_ids: [4, 5]
+  mask_evidence: stereotactic_dn_ellipsoid_and_atlas_cerebellar_cortical_region_pc_proxy
+  pc_proxy_dn_exclusion_source: stereotactic_dn_proxy_subtraction
+  pc_dn_spatial_identifiability_status: failed_v55_cross_atlas
+  pc_dn_spatial_identifiability_note: Ratlas labels 4/5 are a broad cortical-region proxy and the ~dn_mask subtraction is engineered rather than native DN/PC separation
+simulation:
+  carrier_freq_hz: 1000000.0
+  source_pressure_kpa: 350.0
+  duty_cycle: 0.05
+  cycles: 4
+  cfl: 0.2
+  t_end_s: 0.000025
+  aperture_mm: 20.0
+  coupling_pad_mm: 10.0
+  fixture_lateral_fwhm_mm: 1.5
+  fixture_axial_fwhm_mm: 4.0
+  temperature_rise_c_screening: 0.2
+provenance:
+  anatomy_doi: 10.1007/s12021-021-09518-x
+  anatomy_license_id: CC-BY-NC-SA-4.0
+  target_proxy_doi: 10.1088/1361-6560/ac08b1
+  claim_boundary: research engineering only; Ratlas labels 4/5 are a cerebellar cortical region proxy, not a Purkinje-cell-layer mask; no formal DN dosimetry or candidate gate

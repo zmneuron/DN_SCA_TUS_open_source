@@ -1,0 +1,210 @@
+{
+  "acoustic_calibration": {
+    "Ispta_mW_cm2": [
+      100,
+      250,
+      400
+    ],
+    "duty_cycle_fraction": 0.5,
+    "frequency_hz": 1000000,
+    "fresh_rat_skull_calibration_declared": true,
+    "hydrophone": "ONDA HGL0800",
+    "inter_stimulation_interval_s": 3.0,
+    "numeric_skull_transmission_ratio_reported_in_accessible_text": false,
+    "open_field_step_mm": 0.2,
+    "pressure_MPa": [
+      0.15,
+      0.25,
+      0.35
+    ],
+    "pulse_repetition_frequency_hz": 1000,
+    "raw_pressure_matrix_public": false,
+    "registered_DN_or_PC_mask_available": false,
+    "skull_CT_public": false,
+    "sonication_duration_s": 0.3,
+    "subject_specific_skull_identity_available": false,
+    "tone_burst_duration_ms": 0.5
+  },
+  "allowed_uses": [
+    "Validate MI and temperature-calculation code against reported 1 MHz protocol-level values.",
+    "Require submillimeter field sampling in acoustic convergence studies.",
+    "Represent electrical-trigger artifact controls separately from auditory and somatosensory controls.",
+    "Retain engineered mechanosensitive-channel responses as a non-native mechanism comparator."
+  ],
+  "article": {
+    "DN_recording": false,
+    "animal_count": 40,
+    "doi": "10.7150/thno.119770",
+    "engineered_channels": [
+      "MscL-G22S",
+      "MscL-G22N",
+      "MscS"
+    ],
+    "license": "CC BY 4.0",
+    "native_DN_cell_response": false,
+    "pmcid": "PMC12712913",
+    "pmid": "41424861",
+    "recording": "LFP",
+    "species": "male Sprague-Dawley rat",
+    "target": "hippocampus",
+    "title": "Channel-specific differential effects of bacterial mechanosensitive channels for ultrasound neuromodulation in precision sonogenetics"
+  },
+  "artifact_controls": {
+    "TTL_on_transducer_off_control": true,
+    "auditory_route_excluded": false,
+    "electrical_trigger_artifact_constrained": true,
+    "post_mortem_control": true,
+    "somatosensory_route_excluded": false
+  },
+  "contract": {
+    "frozen_date": "2026-08-01",
+    "predeclared_rules": {
+      "engineered_bacterial_channel_response_equals_native_DN_response": false,
+      "fresh_skull_calibration_statement_equals_registered_3D_field": false,
+      "normalized_open_field_map_equals_quantitative_skull_transmission_map": false,
+      "one_MHz_values_can_be_quantitatively_extrapolated_to_500_kHz": false,
+      "open_access_article_equals_open_raw_data": false,
+      "postmortem_and_transducer_off_controls_exclude_auditory_or_somatosensory_routes": false,
+      "water_tank_temperature_equals_in_situ_brain_temperature": false
+    },
+    "schema_version": 1,
+    "scientific_question": "What acoustic-calibration, safety and artifact-control constraints can be transferred from the open 1 MHz rat hippocampal sonogenetic study without treating engineered-channel or non-DN effects as native direct DN evidence?",
+    "status": "frozen_before_model_integration"
+  },
+  "evidence_gates": {
+    "auditory_route_excluded": false,
+    "direct_DN_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false,
+    "formal_raw_parameter_fit_allowed": false,
+    "formal_registered_DN_acoustic_field_available": false,
+    "native_direct_DN_response_identified": false,
+    "public_raw_pressure_field_available": false,
+    "somatosensory_route_excluded": false
+  },
+  "forbidden_uses": [
+    "Fit 500 kHz DN pressure-response parameters from the 1 MHz hippocampal study.",
+    "Treat engineered bacterial-channel effects as native DN_E, DN_I_local or DN_I_NO responses.",
+    "Declare a skull-aware registered DN-selective 3D field.",
+    "Pass in-situ thermal, cavitation, DN-to-PC selectivity or formal promotion gates."
+  ],
+  "generated_date": "2026-08-01",
+  "repository_access_audit": {
+    "article_data_availability": "available upon request from the corresponding author",
+    "exact_repository_search_count": 7,
+    "exact_searches": [
+      {
+        "http_status": 200,
+        "response_sha256": "a48a82689608ee3f66eda656cef195fb346d0d13cbc1d1fa0ba450d7152ff591",
+        "result_count": null,
+        "source_file": "crossref_doi.json",
+        "status": "ok",
+        "verified_raw_repository": false
+      },
+      {
+        "http_status": 200,
+        "response_sha256": "2bc2de68d60ff4db5ec0cfe16e66b6cc74efba548e532c1798e523b0f0df32e6",
+        "result_count": null,
+        "source_file": "openalex_doi.json",
+        "status": "ok",
+        "verified_raw_repository": false
+      },
+      {
+        "http_status": 200,
+        "response_sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+        "result_count": 0,
+        "source_file": "github_exact_doi.json",
+        "status": "ok",
+        "verified_raw_repository": false
+      },
+      {
+        "http_status": 200,
+        "response_sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+        "result_count": 0,
+        "source_file": "github_exact_title.json",
+        "status": "ok",
+        "verified_raw_repository": false
+      },
+      {
+        "http_status": 200,
+        "response_sha256": "8714a90fe1c96b20343de930fa3d5563848145f7c0aa96a70f7f400a9c8367da",
+        "result_count": 0,
+        "source_file": "zenodo_exact_doi.json",
+        "status": "ok",
+        "verified_raw_repository": false
+      },
+      {
+        "http_status": 200,
+        "response_sha256": "af470d4cfd5472c5163e4f37a0f655264431cf72a08e755887804a90f96a544d",
+        "result_count": 0,
+        "source_file": "zenodo_exact_title.json",
+        "status": "ok",
+        "verified_raw_repository": false
+      },
+      {
+        "http_status": 200,
+        "response_sha256": "b4ebf432486bb549eeb7b588200966a8f79d44392a1a903edc51ce8a2cddaa03",
+        "result_count": 0,
+        "source_file": "osf_exact_title.json",
+        "status": "ok",
+        "verified_raw_repository": false
+      },
+      {
+        "http_status": 200,
+        "response_sha256": "c6ad6b0b6fc26e8ee146ed1222670bf87117fff02bbd9a1f4abda66aea49874d",
+        "result_count": 0,
+        "source_file": "datacite_exact_relation.json",
+        "status": "ok",
+        "verified_raw_repository": false
+      },
+      {
+        "http_status": 200,
+        "response_sha256": "0595424161ea863805d9b92c0e52d7aa1e3c46ec58cd8f0d6933759006a5fb74",
+        "result_count": 0,
+        "source_file": "dandi_exact_title.json",
+        "status": "ok",
+        "verified_raw_repository": false
+      }
+    ],
+    "public_animal_level_raw_LFP_available": false,
+    "public_raw_pressure_field_available": false,
+    "verified_raw_repository_count": 0
+  },
+  "safety_trends": {
+    "active_cavitation_monitoring_performed": false,
+    "in_situ_brain_temperature_measured": false,
+    "maximum_MI": 0.35,
+    "pulse_count": 50,
+    "simulated_temperature_rise_C": {
+      "0.15_MPa": 0.046,
+      "0.25_MPa": 0.114,
+      "0.35_MPa": 0.182
+    },
+    "total_protocol_time_s": 150,
+    "water_tank_measured_temperature_rise_C": {
+      "0.15_MPa": 0.1,
+      "0.25_MPa": 0.1,
+      "0.35_MPa": 0.2
+    }
+  },
+  "schema_version": 1,
+  "source_hashes": {
+    "research/open_data_v35_rat_skull_sonogenetic_acoustics/derived/rat_skull_sonogenetic_acoustic_contract.json": "bab5af8bdf2a4815f31c9dff5a0763ba41cf877dce9dffb88156dc3e4257caee",
+    "research/open_data_v35_rat_skull_sonogenetic_acoustics/metadata/PMC12712913_fulltext.txt": "96233c0bcc87ad5928412a896401a01a5d561ddce4b9773e101a15a8756138cc",
+    "research/open_data_v35_rat_skull_sonogenetic_acoustics/metadata/api/crossref_doi.json": "c944a4904d101171bd13fdd3e0c4e614a4b46225edc4b504187d12d70972eef9",
+    "research/open_data_v35_rat_skull_sonogenetic_acoustics/metadata/api/dandi_exact_title.json": "b54f5a60b27806ebca3735bcf44e1b0691c417f35480061db466132d22af3ac0",
+    "research/open_data_v35_rat_skull_sonogenetic_acoustics/metadata/api/datacite_exact_relation.json": "6ac5edd2d791b8aa26aee9e94a9f69f6ffc58d7d754fa25590f4ec147a2cf981",
+    "research/open_data_v35_rat_skull_sonogenetic_acoustics/metadata/api/github_exact_doi.json": "06c169394ba551c2c8bed561cb21f30314fdf26cb5d5d01f62a6b2a70048b9d6",
+    "research/open_data_v35_rat_skull_sonogenetic_acoustics/metadata/api/github_exact_title.json": "32e8b07b5d6a134631e04ce1dfa9ab2ac9078db573a107a408dcb6cfc73452e6",
+    "research/open_data_v35_rat_skull_sonogenetic_acoustics/metadata/api/openalex_doi.json": "c90431e3c53ab625df9e8a4f85b65fdd63d74aaadd491d6ce8ed2ecf142ec532",
+    "research/open_data_v35_rat_skull_sonogenetic_acoustics/metadata/api/osf_exact_title.json": "a660b3e11849c361988e7d1079f48257976eafa4740e763972cfe699323cbd80",
+    "research/open_data_v35_rat_skull_sonogenetic_acoustics/metadata/api/zenodo_exact_doi.json": "f700fd825c237dd2f22e1ee705055f815b6a22af106995b8154f63bab01aac25",
+    "research/open_data_v35_rat_skull_sonogenetic_acoustics/metadata/api/zenodo_exact_title.json": "43873e3ce47889ae3a92d563d41326832bba6d99e2afcecd561ac9c60b8edcf0",
+    "research/open_data_v35_rat_skull_sonogenetic_acoustics/metadata/pmc_oa_manifest.xml": "86b98655b2a4f6e7f8a0a6486527ed904ad5a70a88369f6ecfd6c86ea9b3d5aa",
+    "research/open_data_v35_rat_skull_sonogenetic_acoustics/metadata/v16p2447s1_text.txt": "075adf6382ee7377679bc16b5861b8af37b6c36bb855f1f4870da03f3914bfc6",
+    "research/open_data_v35_rat_skull_sonogenetic_acoustics/raw/PMC12712913_fulltext.xml": "8a3b472d0581e2c886714b59474dbb1b40acf3529e8ab106e0fa5f4e1a0d5929",
+    "research/open_data_v35_rat_skull_sonogenetic_acoustics/raw/thnov16p2447g001.jpg": "cd6ce30427f255b72ff36da3d1049d1529a373ccb1f9208d119c6c0eea0284fc",
+    "research/open_data_v35_rat_skull_sonogenetic_acoustics/raw/v16p2447.pdf": "701ee329fda6eefc06ad27c78edb94a941e6ba5b424e15283e8d17adeb851eca",
+    "research/open_data_v35_rat_skull_sonogenetic_acoustics/raw/v16p2447s1.pdf": "51f106b74796534d1abb916a0cc1c515b270825f569d6280cb2fca83521524f9"
+  },
+  "status": "open_rat_skull_calibration_and_safety_trends_without_raw_field_or_native_DN_mechanism"
+}

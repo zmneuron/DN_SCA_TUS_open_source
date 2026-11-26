@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "evidence_id": "cerebellar_author_data_request_v45",
+  "status": "author_contact_and_version_lineage_resolved_but_raw_data_not_obtained",
+  "publication_family": [
+    {
+      "role": "preprint",
+      "doi": "10.1101/2025.04.09.647932",
+      "title": "Cerebellum-Targeted Transcranial Focused Ultrasound Stimulation Modulates Hippocampus Neural Activities",
+      "date": "2025-04-09",
+      "license_code": "cc_no"
+    },
+    {
+      "role": "conference_proceeding",
+      "doi": "10.1109/EMBC58623.2025.11254334",
+      "pmid": "41336710",
+      "title": "Cerebellum-targeted Transcranial Focused Ultrasound Stimulation Inhibits Hippocampal Neural Activity and Suppresses Epileptiform Activity",
+      "date": "2025-07-14",
+      "license": null
+    },
+    {
+      "role": "journal_article",
+      "doi": "10.1016/j.brs.2026.103097",
+      "pmid": "41962834",
+      "title": "Cerebellar focused ultrasound stimulation modulates neural response at hippocampus and suppresses epileptiform activity",
+      "year": 2026,
+      "license": "CC BY-NC-ND 4.0"
+    }
+  ],
+  "lineage_audit": {
+    "preprint_authors_as_reported": [
+      "Liu, Y.",
+      "Cho, K. Y.",
+      "Hung, T. S.",
+      "Zhuo, C.",
+      "Lai, H. M.",
+      "Tin, C."
+    ],
+    "conference_authors": [
+      "Yingjian Liu",
+      "King Yi Cho",
+      "Chung Tin"
+    ],
+    "journal_authors": [
+      "Yingjian Liu",
+      "King Yi Cho",
+      "Jacky Tin Shing Hung",
+      "Caiyi Zhuo",
+      "Wenxin Shi",
+      "Hei Ming Lai",
+      "Chung Tin"
+    ],
+    "shared_core_authors": [
+      "Chung Tin",
+      "King Yi Cho",
+      "Yingjian Liu"
+    ],
+    "same_study_family_supported": true,
+    "same_animal_or_trial_records_assumed": false,
+    "parameter_identity_assumed": false
+  },
+  "contact": {
+    "corresponding_author": "Chung Tin",
+    "institution": "City University of Hong Kong",
+    "email": "chungtin@cityu.edu.hk",
+    "orcid": "0000-0001-5337-2578",
+    "first_author": "Yingjian Liu",
+    "first_author_orcid": "0000-0001-7843-2194",
+    "request_status": "not_sent",
+    "automatic_contact_allowed": false
+  },
+  "request_contract": {
+    "requested_assets": [
+      {
+        "asset_class": "single_unit_spikes",
+        "required_fields": [
+          "animal_id",
+          "unit_id",
+          "recording_target",
+          "ultrasound_target",
+          "condition",
+          "PRF_hz",
+          "spike_timestamps",
+          "stimulus_TTL",
+          "GsMTx4_before_after_pairing",
+          "sampling_clock"
+        ]
+      },
+      {
+        "asset_class": "LFP_and_ECoG",
+        "required_fields": [
+          "animal_id",
+          "channel_id",
+          "electrode_coordinates",
+          "raw_trace",
+          "sampling_rate_hz",
+          "physical_units",
+          "filter_history",
+          "stimulus_TTL",
+          "4_AP_timing"
+        ]
+      },
+      {
+        "asset_class": "cFos_and_histology",
+        "required_fields": [
+          "animal_id",
+          "region",
+          "raw_image_or_count_table",
+          "quantification_method",
+          "atlas_registration",
+          "GsMTx4_injection_coordinates"
+        ]
+      },
+      {
+        "asset_class": "acoustic_and_safety",
+        "required_fields": [
+          "transducer_model",
+          "free_field_waveform",
+          "hydrophone_model_and_calibration_date",
+          "pressure_field_matrix",
+          "local_pressure_by_target",
+          "skull_or_coupling_geometry",
+          "MI",
+          "temperature_trace"
+        ]
+      },
+      {
+        "asset_class": "animal_and_analysis_metadata",
+        "required_fields": [
+          "animal_id",
+          "sex",
+          "age_or_weight",
+          "randomization",
+          "exclusion_log",
+          "analysis_code",
+          "data_dictionary",
+          "reusable_license"
+        ]
+      }
+    ],
+    "requested_controls": [
+      "sham or zero-output",
+      "cerebellar-cortex versus DCN target labels",
+      "off-focus target",
+      "auditory-matched or cochlear control if performed",
+      "somatosensory-matched control if performed",
+      "normal-animal health-cost observations if performed"
+    ],
+    "acceptance_policy": {
+      "raw_data_received": false,
+      "license_verified": false,
+      "animal_level_pairing_verified": false,
+      "protocol_matched_local_dose_verified": false,
+      "DN_subtype_identity_available": false,
+      "formal_import_allowed": false,
+      "parameter_transfer_to_DN_protocol_allowed": false,
+      "direct_DN_optimization_allowed": false
+    },
+    "draft_path": "research/open_data_v45_cerebellar_author_data_request/derived/author_data_request_draft.md"
+  },
+  "repository_and_access_audit": {
+    "verified_exact_public_raw_repository_count": 0,
+    "datacite_preprint_exact_doi_count": 0,
+    "datacite_embc_exact_doi_count": 0,
+    "github_counts": {
+      "github_title_repositories.json": 0,
+      "github_embc_doi_repositories.json": 0,
+      "github_doi_issues.json": 0
+    },
+    "biorxiv_license_code": "cc_no",
+    "biorxiv_access_status": "cloudflare_403_not_interpreted_as_no_supplement",
+    "ieee_access_status": "http_418_not_interpreted_as_no_fulltext",
+    "figshare_access_status": "http_403_not_interpreted_as_zero_results",
+    "zenodo_author_query_status": "http_400_not_interpreted_as_zero_results"
+  },
+  "gates": {
+    "preprint_metadata_verified": true,
+    "conference_metadata_verified": true,
+    "journal_metadata_verified": true,
+    "same_study_family_supported": true,
+    "same_animal_or_trial_records_verified": false,
+    "corresponding_author_email_verified": true,
+    "author_request_draft_available": true,
+    "request_sent": false,
+    "raw_data_received": false,
+    "reusable_raw_data_license_verified": false,
+    "verified_exact_public_raw_repository_count": 0,
+    "biorxiv_fulltext_or_supplement_absence_proven": false,
+    "ieee_fulltext_absence_proven": false,
+    "direct_DN_subtype_response_available": false,
+    "parameter_transfer_to_DN_protocol_allowed": false,
+    "direct_DN_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  },
+  "mechanism_decision": {
+    "new_information": "The preprint, conference proceeding and journal article form a strongly supported study family with three shared core authors. This resolves a valid author-contact route and identifies the precise raw assets needed for disambiguation.",
+    "claim_boundary": "Version lineage and a contact route do not establish that the same animals or trials were reused, do not provide a reusable license, and do not create direct DN evidence."
+  },
+  "required_next_actions": [
+    "Project owner reviews and manually sends the author data-request draft.",
+    "Record the sent date, message hash and any response without modifying raw correspondence.",
+    "Import received files only after license, hash, animal pairing, units and protocol metadata pass DN54.",
+    "Keep DN optimization and formal promotion closed until direct DN subtype and sensory-control requirements are met."
+  ],
+  "source_hashes": {
+    "research/open_data_v45_cerebellar_author_data_request/derived/cerebellar_author_data_request_contract.json": "eacfb22d2bc1dcb59e371544e3d34ef1686f37b9768e15586354356d59cef95e",
+    "research/open_data_v45_cerebellar_author_data_request/derived/author_data_request_draft.md": "4ada7a4e8ae8bab53fcc5d976426b44376b5ac429db200c36a3d843c64493c4e",
+    "research/open_data_v43_cerebellar_cortex_dcn_2026/metadata/api/pubmed.body": "052a0446f9596063bb5b23b7084d7bd47eb8dd487c5425c6e4e3a160f5488856",
+    "research/open_data_v45_cerebellar_author_data_request/metadata/api/biorxiv_preprint_details.json": "b53fe9ce91c61563da60b2cc183d8a1e3c2abe2474899eea90b63ab5efedae1d",
+    "research/open_data_v45_cerebellar_author_data_request/metadata/api/crossref_preprint.json": "17a914acb411facf012c6cf062438eda91ce45dc7d694436e17e43a5196b4806",
+    "research/open_data_v45_cerebellar_author_data_request/metadata/api/crossref_embc_2025.json": "971b96f07e332f5f63ff319333e8abd2946779f0d177cd0df1b6770e41221adc",
+    "research/open_data_v45_cerebellar_author_data_request/metadata/api/openalex_preprint.json": "df3a3975369806ddbb11446ee4c43092567327736cc17aaee9be349fec2782ad",
+    "research/open_data_v45_cerebellar_author_data_request/metadata/api/openalex_embc_2025.json": "3599ad715a921a1403e63332220adab88de9dc3dde9d0c8a72a7944fc25e036d",
+    "research/open_data_v45_cerebellar_author_data_request/metadata/api/pubmed_embc_2025.xml": "360bca71292df20cf952472ea9591b8be0a53d91a78f55280baebca7cc282f3a",
+    "research/open_data_v45_cerebellar_author_data_request/metadata/api/openalex_chung_tin.json": "8dd4f184c9786efb48cd80ef33f334641e640affc6412f3069e0dbded3d6c4ad",
+    "research/open_data_v45_cerebellar_author_data_request/metadata/search/datacite_preprint_doi.json": "657ee26f6736420ca0ddfd392114e5bdca69b539bf1b791ed1b39dd398b5b209",
+    "research/open_data_v45_cerebellar_author_data_request/metadata/search/datacite_embc_doi.json": "124c25ad7fd1d6d51864cd413cbd880c1cd483af0c53cf837d52af06a53b7129",
+    "research/open_data_v45_cerebellar_author_data_request/metadata/search/github_title_repositories.json": "08c082fdf7ca87ba911a2aabb0f0cf2d3e482a6feeaac9713e4578c20b2600b2",
+    "research/open_data_v45_cerebellar_author_data_request/metadata/search/github_embc_doi_repositories.json": "08c082fdf7ca87ba911a2aabb0f0cf2d3e482a6feeaac9713e4578c20b2600b2",
+    "research/open_data_v45_cerebellar_author_data_request/metadata/search/github_doi_issues.json": "840185ac69ff01c964c2bfead7f7b8a5a7764c3814155124f82ebe285189a90f",
+    "research/open_data_v45_cerebellar_author_data_request/metadata/search/biorxiv_fulltext_access_error.txt": "2b8a373e7323f1e853ddfa5142b9dc12dde064adde617fe94e324167e5e78b5a",
+    "research/open_data_v45_cerebellar_author_data_request/metadata/search/figshare_exact_title_error.txt": "03aaccc640db7fa3ed257a4aa571407345bec3d86230972932a7f485778ab108",
+    "research/open_data_v45_cerebellar_author_data_request/metadata/api/ieee_pdf_access_error.txt": "90ae0f64144174327dd3fb377ab52cd1e68c39947832a056f784cb2beab2d570",
+    "research/open_data_v45_cerebellar_author_data_request/metadata/source_sha256.txt": "869070ca42358af3bf0b1a3a49bcfe00ee9414e4f7cf13fea03e0cdefbb06c49"
+  }
+}

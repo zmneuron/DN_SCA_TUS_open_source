@@ -1,0 +1,63 @@
+{
+  "complete_provenance_case": {
+    "temperature_evidence_method": "measured_in_situ",
+    "temperature_protocol_matched": true,
+    "temperature_provenance_failures": [],
+    "temperature_rise_c": 0.2
+  },
+  "configuration": {
+    "accepted_methods": [
+      "measured_in_situ",
+      "validated_bioheat_simulation"
+    ],
+    "evidence_sha256_required": true,
+    "protocol_match_required": true,
+    "reusable_license_required": true,
+    "screening_assumption_forbidden": true
+  },
+  "contract": {
+    "accepted_methods": [
+      "measured_in_situ",
+      "validated_bioheat_simulation"
+    ],
+    "frozen_date": "2026-08-01",
+    "rejection_rule": "A numeric temperature_rise_c without complete formal provenance must fail closed.",
+    "required_formal_fields": [
+      "temperature_evidence_method",
+      "temperature_evidence_sha256",
+      "temperature_protocol_matched",
+      "temperature_evidence_license"
+    ],
+    "schema_version": 1,
+    "status": "frozen_before_readiness_integration"
+  },
+  "gates": {
+    "complete_temperature_provenance_accepted": true,
+    "current_formal_DN_field_temperature_provenance_available": false,
+    "formal_candidate_promotion_allowed": false,
+    "formal_registered_DN_acoustic_field_available": false,
+    "formal_temperature_gate_fail_closed": true,
+    "numeric_temperature_without_provenance_rejected": true
+  },
+  "generated_date": "2026-08-01",
+  "missing_provenance_case": {
+    "eligible_for_formal_use": false,
+    "failures": [
+      "dn_registration_centroid_error_exceeded",
+      "dn_registration_dice_below_limit",
+      "formal_temperature_evidence_license_required",
+      "formal_temperature_evidence_method_required",
+      "formal_temperature_evidence_sha256_required",
+      "formal_temperature_protocol_match_required"
+    ],
+    "temperature_rise_c": 0.2
+  },
+  "schema_version": 1,
+  "source_hashes": {
+    "assets/acoustic/mechanistic/synthetic_mechanistic_field_fixture.json": "8009920b1545ccbf7b5086abe24ae48e214fb5b2fa89eaf53c22214604a1bd56",
+    "models/acoustic/rodent_dn_mechanistic_field.yaml": "a711fa2f602069e5c0441d3d80012093e47ed2904d90a1ada1991ea8441f5c2f",
+    "research/open_data_v37_formal_temperature_provenance/derived/formal_temperature_provenance_contract.json": "8a093989b3a545f6a47126e502019826f88682b31df61fff5491179d1ffabc08",
+    "src/dn_sca_tus/acoustics3d/mechanistic.py": "71da854d4bf0091021ca85d777800079cc6121d7fa504cdd811d246b2baf2e05"
+  },
+  "status": "formal_temperature_provenance_gate_enforced"
+}

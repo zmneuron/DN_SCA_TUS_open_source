@@ -1,0 +1,28 @@
+{
+  "generated_at_utc": "2026-06-14T17:19:29Z",
+  "module": "39_dn_direct_tus_gate_level_evidence_matrix",
+  "seed": 390001,
+  "claim_boundary": "gate-level evidence matrix only; no mechanism-calibrated DN direct TUS accepted window",
+  "dn31_required_gates_covered": true,
+  "gate_count": 11,
+  "literature_anchor_count": 14,
+  "next_step_count": 5,
+  "evidence_level_counts": {
+    "pass": 1,
+    "partial": 2,
+    "unclear": 0,
+    "fail": 8
+  },
+  "priority1_failed_gates": [
+    "TRPC6_Piezo_DN_pressure_to_current",
+    "DN_E_DN_I_cell_type_TUS_response",
+    "skull_cerebellum_DN_acoustic_propagation",
+    "thermal_cavitation_safety_boundary",
+    "auditory_somatosensory_confound_control",
+    "full_mechanism_calibrated_DN_direct_TUS_window"
+  ],
+  "full_mechanism_calibration_ready": false,
+  "mechanism_calibrated_accepted_count": 0,
+  "most_important_next_step": "DN40_real_input_package_contract",
+  "interpretation": "DN direct TUS remains construction-level bidirectional evidence. The highest-value next move is to replace proxy dose/current/response inputs with a gated real-input package before any further parameter optimization."
+}

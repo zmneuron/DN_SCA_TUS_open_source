@@ -1,0 +1,57 @@
+{
+  "evidence_level": "hypothesis_only",
+  "feature_domain": {
+    "hull_points": [],
+    "lower": [10.0, 0.0, 0.0, 10.0],
+    "require_convex_hull": false,
+    "tolerance": 1e-08,
+    "upper": [100.0, 0.5, 0.8, 140.0]
+  },
+  "feature_mean": [50.0, 0.1, 0.2, 60.0],
+  "feature_names": [
+    "dn_e_rate_hz",
+    "dn_e_burst_fraction",
+    "dn_e_locking_value",
+    "dn_e_rebound_peak_hz"
+  ],
+  "feature_scale": [20.0, 0.1, 0.2, 25.0],
+  "heads": {
+    "amplitude": {
+      "coefficients": [0.18, 0.2, 0.1, 0.12],
+      "intercept": 0.0,
+      "link": "log",
+      "output_range": [0.05, 20.0]
+    },
+    "event_probability": {
+      "coefficients": [0.7, 0.35, 0.4, 0.25],
+      "intercept": -1.25,
+      "link": "logit",
+      "output_range": [0.001, 0.999]
+    },
+    "latency_ms": {
+      "coefficients": [-0.15, -0.05, -0.08, -0.1],
+      "intercept": 3.4,
+      "link": "log",
+      "output_range": [5.0, 250.0]
+    }
+  },
+  "metadata": {
+    "amplitude_unit": "normalized_a.u.",
+    "basis": "mechanism-informed numerical placeholder; not fitted to DN-subtype ultrasound EMG data",
+    "created_utc": "2026-07-16",
+    "feature_order": [
+      "dn_e_rate_hz",
+      "dn_e_burst_fraction",
+      "dn_e_locking_value",
+      "dn_e_rebound_peak_hz"
+    ],
+    "feedback_to_network": false,
+    "formal_candidate_eligible": false
+  },
+  "model_id": "research.dn_e_emg_hypothesis_v1",
+  "model_type": "dn_e_to_emg_nonfeedback_glm",
+  "schema_version": 1,
+  "source_data_sha256": "2ce780129cf0cd5072e97afd07c30b72324a6d5ecb98f45ef39f8a989bb50465",
+  "source_ids": ["HYPOTHESIS:DN_E_TO_EMG_V1"],
+  "status": "hypothesis_only"
+}

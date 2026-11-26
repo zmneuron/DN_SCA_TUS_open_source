@@ -1,0 +1,121 @@
+{
+  "response_origin": "simulated_postsynaptic_or_intrinsic_response",
+  "evidence_level": "unvalidated_diagnostic",
+  "source_assets": {
+    "configuration": "/root/work/DN_SCA_TUS_open_source/models/mainline/normal_v2.yaml",
+    "configuration_sha256": "f1e4ad9bc228985efa35425da51b0a2c2b214ba75a12bd921468eefcd426363e",
+    "parameters": "/root/work/DN_SCA_TUS_open_source/models/mainline/normal_v2_parameters.json",
+    "parameters_sha256": "c818cff72990a022f19215ad3536e780de73a3973f13b269c88ca8492938910e"
+  },
+  "effective_parameters": {
+    "I_e": -9.0,
+    "g_Ca_T": 0.0,
+    "g_AHP": 1.5,
+    "tau_syn2": 1.14
+  },
+  "connection_name": "dn_inhibitory_local_to_nucleo_olivary",
+  "cell_type": "dn_inhibitory_nucleo_olivary",
+  "protocol": {
+    "events_ms": [
+      100.0,
+      1100.0,
+      1150.0
+    ],
+    "duration_ms": 1360.0,
+    "rest_ms": 1000.0,
+    "pattern": "paired_50ms",
+    "train_pulses": null,
+    "recovery_gap_ms": null,
+    "assay_start_index": 1,
+    "conditioning_event_ms": 100.0
+  },
+  "runtime": {
+    "nest_version": "3.9.0",
+    "dt_ms": 0.1,
+    "seed": 26101101,
+    "local_num_threads": 1,
+    "ultrasound_enabled": false,
+    "cell_synaptic_parameters": {
+      "tau_syn1": 3.64,
+      "E_rev1": 0.0,
+      "tau_syn2": 1.14,
+      "E_rev2": -80.0,
+      "tau_syn3": 2.0,
+      "E_rev3": 0.0,
+      "tau_syn4": 2.0,
+      "E_rev4": -80.0
+    },
+    "effective_synapses": [
+      {
+        "U": 0.5,
+        "delay": 2.0,
+        "receptor_type": 2,
+        "tau_fac": 0.0,
+        "tau_rec": 50.0,
+        "weight": -0.1,
+        "x": 1.0,
+        "synapse_model": "tsodyks2_synapse"
+      }
+    ],
+    "relay_delay_ms": 0.1,
+    "synapse_initial_readback": {
+      "weight": [
+        -0.1
+      ],
+      "U": [
+        0.5
+      ],
+      "u": [
+        0.5
+      ],
+      "x": [
+        1.0
+      ],
+      "tau_rec": [
+        50.0
+      ],
+      "tau_fac": [
+        0.0
+      ],
+      "delay": [
+        2.0
+      ]
+    }
+  },
+  "receptor_metrics": {
+    "2": {
+      "all_event_amplitudes_nS": [
+        0.049999999999999996,
+        0.04999999994847121,
+        0.04080301396123578
+      ],
+      "event_amplitudes_nS": [
+        0.04999999994847121,
+        0.04080301396123578
+      ],
+      "assay_start_index": 1,
+      "first_event_amplitude_nS": 0.04999999994847121,
+      "paired_pulse_ratio": 0.8160602800657276,
+      "last_to_first_ratio": 0.8160602800657276,
+      "kernel_relative_residual": 7.483537365522933e-14,
+      "minimum_kernel_nS": 0.0,
+      "maximum_kernel_nS": 0.04996849176666868,
+      "kernel_area_nS_ms": 0.4360465177221987,
+      "tau_alpha_ms": 1.14,
+      "measurement_status": "available",
+      "nest_event_law_expected_nS": [
+        0.05,
+        0.04999999994847116,
+        0.04080301396123574
+      ],
+      "nest_event_law_max_error_nS": 4.85722573273506e-17
+    }
+  },
+  "metrics": {
+    "minimum_synaptic_current_pA": -1.2878898749765457,
+    "maximum_synaptic_current_pA": 0.0
+  },
+  "boundary": "Actual configured kernel/STP response after stated silent interval; no voltage clamp or biological validation.",
+  "raw_response": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/synapses/dn_inhibitory_local_to_nucleo_olivary/paired_50ms/response.npz",
+  "raw_sha256": "f067f7626b546420e06433c945d7302657cb882e40528dcfc3906dedebab4aa0"
+}

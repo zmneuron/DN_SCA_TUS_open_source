@@ -1,0 +1,57 @@
+1/32 intrinsic/dn_excitatory_glutamatergic/-50.0
+2/32 intrinsic/dn_excitatory_glutamatergic/0.0
+3/32 intrinsic/dn_excitatory_glutamatergic/50.0
+4/32 intrinsic/dn_inhibitory_nucleo_olivary/-50.0
+5/32 intrinsic/dn_inhibitory_nucleo_olivary/0.0
+6/32 intrinsic/dn_inhibitory_nucleo_olivary/50.0
+7/32 intrinsic/dn_inhibitory_local/-50.0
+8/32 intrinsic/dn_inhibitory_local/0.0
+9/32 intrinsic/dn_inhibitory_local/50.0
+10/32 intrinsic/purkinje_cell/-50.0
+11/32 intrinsic/purkinje_cell/0.0
+12/32 intrinsic/purkinje_cell/50.0
+13/32 intrinsic/io/-50.0
+14/32 intrinsic/io/0.0
+15/32 intrinsic/io/50.0
+16/32 rebound/dn_excitatory_glutamatergic
+17/32 rebound/dn_inhibitory_nucleo_olivary
+18/32 rebound/dn_inhibitory_local
+19/32 rebound/io
+20/32 synapse/dn_excitatory_glutamatergic/10.0
+21/32 synapse/dn_excitatory_glutamatergic/50.0
+22/32 synapse/dn_excitatory_glutamatergic/100.0
+23/32 synapse/dn_inhibitory_nucleo_olivary/10.0
+24/32 synapse/dn_inhibitory_nucleo_olivary/50.0
+25/32 synapse/dn_inhibitory_nucleo_olivary/100.0
+26/32 synapse/dn_inhibitory_local/10.0
+27/32 synapse/dn_inhibitory_local/50.0
+28/32 synapse/dn_inhibitory_local/100.0
+29/32 pc_timing/s0.0_offFalse
+30/32 pc_timing/s0.0_offTrue
+31/32 pc_timing/s0.5_offFalse
+32/32 pc_timing/s0.5_offTrue
+{
+  "status": "diagnostics_completed_not_biologically_validated",
+  "case_count": 32,
+  "reused_case_count": 0,
+  "normal_parameters_modified": false,
+  "ultrasound_enabled": false,
+  "G2_passed": false,
+  "missing": [
+    "condition-matched held-out physiological targets",
+    "independent local inhibitory identity",
+    "full-network timing specificity",
+    "final-candidate numerical convergence"
+  ],
+  "code_hashes": {
+    "src/dn_sca_tus/benchmark/physiology.py": "8932f103a8304f7c48f1dc6c1354c5290278f6d7dbc0fbed0f78025b451a46ba",
+    "src/dn_sca_tus/benchmark/metrics.py": "72befe00413d595f358890d962bffa64aea102bdf3b8becb096f0b3a9863b4a0",
+    "src/dn_sca_tus/benchmark/protocols.py": "0cb235699fa80ca97c3c9af064ecbb0c5abe01cea4c80216503bc505f185147e"
+  },
+  "assets": {
+    "configuration": "/root/work/DN_SCA_TUS_open_source/models/mainline/normal_v2.yaml",
+    "configuration_sha256": "f1e4ad9bc228985efa35425da51b0a2c2b214ba75a12bd921468eefcd426363e",
+    "parameters": "/root/work/DN_SCA_TUS_open_source/models/mainline/normal_v2_parameters.json",
+    "parameters_sha256": "c818cff72990a022f19215ad3536e780de73a3973f13b269c88ca8492938910e"
+  }
+}

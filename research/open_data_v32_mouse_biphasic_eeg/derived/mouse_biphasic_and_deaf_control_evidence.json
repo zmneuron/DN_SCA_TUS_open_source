@@ -1,0 +1,135 @@
+{
+  "contract": {
+    "contract_id": "mouse-biphasic-and-deaf-auditory-control-v1",
+    "decision_rules": {
+      "absence_of_auditory_route_excludes_somatosensory_route": false,
+      "article_level_or_request_only_data_may_fit_parameters": false,
+      "deafened_non_DN_data_may_reduce_auditory_competitor_uncertainty_only": true,
+      "license_conflict_data_may_enter_formal_pack": false,
+      "non_DN_biphasic_data_may_validate_timing_trend_only": true,
+      "non_DN_data_may_unlock_direct_DN_optimization": false
+    },
+    "formal_unlock_requirements": [
+      "Open animal-level DN recordings under ultrasound.",
+      "Auditory-only or auditory-abolished paired condition.",
+      "Somatosensory-only or somatosensory-abolished paired condition.",
+      "DN-focus and off-focus conditions.",
+      "Unambiguous redistributable license and complete raw traces."
+    ],
+    "frozen_date": "2026-07-31",
+    "prespecified_sources": [
+      {
+        "id": "openneuro-ds005688-v1.0.1",
+        "required_checks": [
+          "animal_count",
+          "cohort_structure",
+          "simultaneous_ultrasound_plus_light_enhancement_reported",
+          "post_ultrasound_suppression_reported",
+          "ultrasound_only_during_effect_reported",
+          "auditory_control_present",
+          "somatosensory_control_present",
+          "DN_recording_present",
+          "license_consistency"
+        ],
+        "role": "animal_biphasic_timing_trend"
+      },
+      {
+        "id": "he2026-deaf-v1",
+        "required_checks": [
+          "deafened_animal_design",
+          "local_V1_readout",
+          "pressure_dependence_reported",
+          "somatosensory_control_present",
+          "DN_recording_present",
+          "open_raw_data_available"
+        ],
+        "role": "auditory_abolished_direct_cortical_trend"
+      }
+    ],
+    "schema_version": 1,
+    "scientific_question": "Can newly located animal evidence validate ultrasound bidirectional timing or exclude auditory mediation without being misclassified as direct DN evidence?",
+    "status": "frozen_before_evidence_scoring"
+  },
+  "deaf_mouse_V1_evidence": {
+    "DN_recording_present": false,
+    "auditory_abolished_design": true,
+    "citation": "He et al., Ultrasound Modulation of Visual Circuits in Mice Independent of Auditory Confound",
+    "doi": "10.1002/advs.202515991",
+    "excitatory_and_inhibitory_visual_circuit_effects_reported": true,
+    "local_readout": "two-photon calcium imaging in V1",
+    "open_raw_data_available": false,
+    "parameter_fit_allowed": false,
+    "permitted_interpretation": "Auditory mediation is not necessary for all cortical ultrasound responses; this does not exclude somatosensory mediation or establish DN response.",
+    "pressure_dependence_reported": true,
+    "publication_date": "2026-03-19",
+    "raw_data_access": "corresponding_author_upon_reasonable_request",
+    "somatosensory_control_present": false,
+    "sparse_direct_response_reported": true,
+    "species": "Mus musculus"
+  },
+  "evidence_gates": {
+    "SCA_TUS_efficacy_testing_allowed": false,
+    "animal_biphasic_timing_trend_available": true,
+    "auditory_abolished_direct_cortical_trend_available": true,
+    "auditory_route_globally_excluded": false,
+    "direct_DN_optimization_allowed": false,
+    "direct_DN_response_identified": false,
+    "formal_candidate_promotion_allowed": false,
+    "formal_raw_parameter_fit_allowed": false,
+    "somatosensory_route_excluded": false,
+    "state_dependent_TUS_mechanism_matrix_allowed": false
+  },
+  "generated_date": "2026-07-31",
+  "openneuro_biphasic_evidence": {
+    "DN_recording_present": false,
+    "README_restriction_present": true,
+    "auditory_control_present": false,
+    "cohort_counts": {
+      "Light + tDUS": 7,
+      "Light Only": 7,
+      "US Only": 6
+    },
+    "complete_raw_ECoG_downloaded": false,
+    "dataset": "OpenNeuro ds005688",
+    "dataset_doi": "doi:10.18112/openneuro.ds005688.v1.0.1",
+    "embedded_BIDS_license": "CC0",
+    "formal_raw_data_use_allowed": false,
+    "license_conflict": true,
+    "local_readouts": [
+      "visual_cortex_ECoG",
+      "somatosensory_cortex_ECoG"
+    ],
+    "participant_count": 20,
+    "permitted_interpretation": "Non-DN animal biphasic timing trend only, pending license clarification.",
+    "post_exposure_suppression_reported": true,
+    "raw_ECoG_bytes_listed": 9035884000,
+    "raw_ECoG_file_count": 89,
+    "repository_declared_license": "CC0",
+    "simultaneous_enhancement_reported": true,
+    "somatosensory_control_present": false,
+    "ultrasound_only_during_activation_reported": false,
+    "version": "1.0.1"
+  },
+  "required_next_data": [
+    "Clarify the ds005688 license conflict before downloading or redistributing the complete raw ECoG dataset.",
+    "Obtain open animal-paired DN recordings with auditory-abolished or auditory-matched controls.",
+    "Add an isolated somatosensory control or ablation arm under matched ultrasound exposure.",
+    "Retain DN-focus, off-focus and sham conditions with animal-level identities."
+  ],
+  "schema_version": 1,
+  "source_hashes": {
+    "research/open_data_v32_mouse_biphasic_eeg/derived/mouse_biphasic_and_deaf_control_contract.json": "912c7ea7f33941cb435d802ac1e219f93f4d3a39fa26fba8d1fbb82cafedd552",
+    "research/open_data_v32_mouse_biphasic_eeg/metadata/PMC11850526_article.html": "7a365bf3558776dea48c75ddec9ec887f0525120e0502fefad70f94ff147a1dc",
+    "research/open_data_v32_mouse_biphasic_eeg/metadata/PMC13159160_article.html": "2ed8a882cd35f1520362bd4a57f80a11d9731a4e4c3cc06747d2762360ffa2a3",
+    "research/open_data_v32_mouse_biphasic_eeg/metadata/crossref_article.json": "4b751e2cde26ea2bc7b2edcd46db4ce29cbb7a81d15d72399efe977905737f94",
+    "research/open_data_v32_mouse_biphasic_eeg/metadata/github/repository.json": "469b4ec46483046ead4f36a7c6803dc901f52479b938914dcabd4ad8111d8b18",
+    "research/open_data_v32_mouse_biphasic_eeg/metadata/github/tree.json": "0030a7cbab6bb7e6b566583a4d24746c90d6c3a90cd6c716f5fa178f9bb1bff8",
+    "research/open_data_v32_mouse_biphasic_eeg/metadata/openneuro_dataset_query.json": "a5b434277fb0d00dbed6f046d016a62a61a3f9cd51270eee454a1a2599556cdb",
+    "research/open_data_v32_mouse_biphasic_eeg/metadata/openneuro_recursive_file_query.json": "c850c52f4ace2081e8f8b5a030c32f313a606dfbb75a1fe30a2a066994e75bad",
+    "research/open_data_v32_mouse_biphasic_eeg/raw/README.txt": "82f609f594b416b1782763bbab1f9b1462b066fe060dee67f78b36b486c399b4",
+    "research/open_data_v32_mouse_biphasic_eeg/raw/dataset_description.json": "867795a23c049866414ae77e49766e5265abb26d3405abebef1348f665ff1b19",
+    "research/open_data_v32_mouse_biphasic_eeg/raw/participants.tsv": "93da22a67bf1c4db009281eb41b37cce561ab7c9f363439fc3b313df3188127c",
+    "research/open_data_v32_mouse_biphasic_eeg/raw/vis_stim_42d7af3.tar.gz": "67858bf77696a0a5bcb1c1aa20176f391e54b89a7bcd573991e5b38f6aec1b1e"
+  },
+  "status": "animal_biphasic_and_deaf_auditory_control_trends_available_without_DN_somatosensory_or_formal_raw_fit"
+}

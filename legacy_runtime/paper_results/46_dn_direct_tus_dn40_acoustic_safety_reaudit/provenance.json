@@ -1,0 +1,20 @@
+{
+  "generated_at_utc": "2026-06-14T18:00:48Z",
+  "module": "46_dn_direct_tus_dn40_acoustic_safety_reaudit",
+  "seed": 460001,
+  "outputs": {
+    "dn45_acoustic_import_audit": "source-workspace:\\paper_results\\46_dn_direct_tus_dn40_acoustic_safety_reaudit\\dn46_dn45_acoustic_import_audit.csv",
+    "dn45_safety_import_audit": "source-workspace:\\paper_results\\46_dn_direct_tus_dn40_acoustic_safety_reaudit\\dn46_dn45_safety_import_audit.csv",
+    "reaudited_package_audit": "source-workspace:\\paper_results\\46_dn_direct_tus_dn40_acoustic_safety_reaudit\\dn46_reaudited_package_audit.csv",
+    "summary": "source-workspace:\\paper_results\\46_dn_direct_tus_dn40_acoustic_safety_reaudit\\dn46_dn40_acoustic_safety_reaudit_summary.json",
+    "report": "source-workspace:\\paper_results\\46_dn_direct_tus_dn40_acoustic_safety_reaudit\\dn46_dn40_acoustic_safety_reaudit_report_zh.md",
+    "boundary": "source-workspace:\\paper_results\\46_dn_direct_tus_dn40_acoustic_safety_reaudit\\dn46_dn40_acoustic_safety_boundary_zh.md",
+    "provenance": "source-workspace:\\paper_results\\46_dn_direct_tus_dn40_acoustic_safety_reaudit\\provenance.json"
+  },
+  "source_modules": {
+    "dn40_run": "source-workspace:\\paper_results\\40_dn_direct_tus_real_input_package_contract\\run.py",
+    "dn45_run": "source-workspace:\\paper_results\\45_dn_direct_tus_acoustic_safety_real_input_import\\run.py",
+    "dn44_summary": "source-workspace:\\paper_results\\44_dn_direct_tus_integrated_true_mechanism_rerun_gate\\dn44_integrated_true_mechanism_rerun_gate_summary.json"
+  },
+  "claim_boundary": "DN40 acoustic/safety re-audit only; it cannot create mechanism-calibrated DN direct TUS windows without DN41-DN44 passing."
+}

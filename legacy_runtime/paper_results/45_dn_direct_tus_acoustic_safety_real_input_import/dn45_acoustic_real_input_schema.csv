@@ -1,0 +1,15 @@
+field_name,unit,required,role,acceptance_criterion,literature_anchor
+source_type,category,true,real acoustic provenance,skull-aware or measured field source,BabelBrain; k-Wave; OpenLIFU
+acoustic_solver,category,true,solver/tool identity,"BabelBrain, k-Wave, OpenLIFU, or equivalent",BabelBrain; k-Wave; OpenLIFU
+subject_or_atlas_id,text,true,anatomical context,non-empty,BabelBrain; k-Wave; OpenLIFU
+voxel_spacing_mm,mm,true,map geometry,three positive values,BabelBrain; k-Wave; OpenLIFU
+carrier_frequency_hz,Hz,true,carrier frequency,positive,BabelBrain; k-Wave; OpenLIFU
+pressure_map_path,path,true,pressure field,declared and source-traceable,BabelBrain; k-Wave; OpenLIFU
+pressure_unit,category,true,pressure units,Pa or kPa,BabelBrain; k-Wave; OpenLIFU
+dn_mask_path,path,true,DN target mask,declared,BabelBrain; k-Wave; OpenLIFU
+pc_offtarget_mask_path,path,true,PC/off-target mask,declared,BabelBrain; k-Wave; OpenLIFU
+dn_mean_pressure_kpa,kPa,true,DN dose summary,finite and positive,BabelBrain; k-Wave; OpenLIFU
+dn_p95_pressure_kpa,kPa,true,DN high-dose summary,finite and positive,BabelBrain; k-Wave; OpenLIFU
+pc_offtarget_ratio,fraction,true,off-target exposure,0 <= value <= threshold,BabelBrain; k-Wave; OpenLIFU
+skull_model_present,boolean,true,skull-aware propagation,true,BabelBrain; k-Wave; OpenLIFU
+tissue_property_source,citation/path,true,medium parameters,non-empty,BabelBrain; k-Wave; OpenLIFU

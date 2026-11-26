@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "as_of_date": "2026-07-16",
+  "status": "blocked_missing_open_dn_e_emg_pairs",
+  "formal_fit_allowed": false,
+  "hypothesis_model_available": true,
+  "qualifying_direct_open_data_rows": 0,
+  "qualifying_regional_open_data_rows": 0,
+  "required_inputs": [
+    "dn_e_rate_hz",
+    "dn_e_burst_fraction",
+    "dn_e_locking_value",
+    "dn_e_rebound_peak_hz"
+  ],
+  "outputs": [
+    "emg_event_probability",
+    "emg_amplitude",
+    "emg_latency_ms"
+  ],
+  "candidate_gate_satisfied": false
+}

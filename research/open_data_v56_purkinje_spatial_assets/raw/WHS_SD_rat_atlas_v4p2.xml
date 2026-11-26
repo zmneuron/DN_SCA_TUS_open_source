@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SpimData version="0.2">
+  <BasePath type="relative">.</BasePath>
+  <SequenceDescription>
+    <ImageLoader format="bdv.hdf5">
+      <hdf5 type="relative">WHS_SD_rat_atlas_v4p1.h5</hdf5>
+    </ImageLoader>
+    <ViewSetups>
+      <ViewSetup>
+        <id>0</id>
+        <name>T2star_v1.01</name>
+        <size>512 1024 512</size>
+        <voxelSize>
+          <unit>mm</unit>
+          <size>0.0390625 0.0390625 0.0390625</size>
+        </voxelSize>
+        <attributes>
+          <illumination>0</illumination>
+          <channel>1</channel>
+          <tile>0</tile>
+          <angle>0</angle>
+		  <displaysettings>0</displaysettings>
+        </attributes>
+      </ViewSetup>
+      <ViewSetup>
+        <id>1</id>
+        <name>T2star_v1.01-FULL</name>
+        <size>512 1024 512</size>
+        <voxelSize>
+          <unit>mm</unit>
+          <size>0.0390625 0.0390625 0.0390625</size>
+        </voxelSize>
+        <attributes>
+          <illumination>0</illumination>
+          <channel>2</channel>
+          <tile>0</tile>
+          <angle>0</angle>
+		  <displaysettings>1</displaysettings>
+        </attributes>
+      </ViewSetup>
+      <ViewSetup>
+        <id>2</id>
+        <name>LABELS BORDER</name>
+        <size>512 1024 512</size>
+        <voxelSize>
+          <unit>mm</unit>
+          <size>0.0390625 0.0390625 0.0390625</size>
+        </voxelSize>
+        <attributes>
+          <illumination>0</illumination>
+          <channel>3</channel>
+          <tile>0</tile>
+          <angle>0</angle>
+		  <displaysettings>2</displaysettings>
+        </attributes>
+      </ViewSetup>
+      <ViewSetup>
+        <id>3</id>
+        <name>LABELS</name>
+        <size>512 1024 512</size>
+        <voxelSize>
+          <unit>mm</unit>
+          <size>0.0390625 0.0390625 0.0390625</size>
+        </voxelSize>
+        <attributes>
+          <illumination>0</illumination>
+          <channel>4</channel>
+          <tile>0</tile>
+          <angle>0</angle>
+		  <displaysettings>3</displaysettings>
+        </attributes>
+      </ViewSetup>
+      <Attributes name="channel">
+        <Channel>
+          <id>1</id>
+          <name>1</name>
+        </Channel>
+        <Channel>
+          <id>2</id>
+          <name>2</name>
+        </Channel>
+        <Channel>
+          <id>3</id>
+          <name>3</name>
+        </Channel>
+        <Channel>
+          <id>4</id>
+          <name>4</name>
+        </Channel>
+      </Attributes>
+	  <Attributes name="tile">
+        <Tile>
+          <id>0</id>
+          <name>0</name>
+        </Tile>
+      </Attributes>
+      <Attributes name="angle">
+        <Angle>
+          <id>0</id>
+          <name>0</name>
+        </Angle>
+      </Attributes>
+	  <Attributes name="displaysettings">
+			<Displaysettings>
+				<id>0</id>
+				<isset>true</isset>
+				<color>51 153 255 255</color>
+				<min>0.0</min>
+				<max>32000.0</max>
+				<Projection_Mode>Sum</Projection_Mode>
+			</Displaysettings>
+			<Displaysettings>
+				<id>1</id>
+				<isset>true</isset>
+				<color>255 193 7 255</color>
+				<min>0.0</min>
+				<max>32000.0</max>
+				<Projection_Mode>Sum</Projection_Mode>
+			</Displaysettings>
+			<Displaysettings>
+				<id>2</id>
+				<isset>true</isset>
+				<color>255 255 255 255</color>
+				<min>0.0</min>
+				<max>512.0</max>
+				<Projection_Mode>Sum</Projection_Mode>
+			</Displaysettings>
+			<Displaysettings>
+				<id>3</id>
+				<isset>true</isset>
+				<color>255 255 255 255</color>
+				<min>0.0</min>
+				<max>2500.0</max>
+				<Projection_Mode>Sum</Projection_Mode>
+			</Displaysettings>
+	  </Attributes>
+	  <Attributes name="illumination">
+        <Illumination>
+          <id>0</id>
+          <name>0</name>
+        </Illumination>
+      </Attributes>
+    </ViewSetups>
+    <Timepoints type="range">
+      <first>0</first>
+      <last>0</last>
+    </Timepoints>
+  </SequenceDescription>
+  <ViewRegistrations>
+    <ViewRegistration timepoint="0" setup="0">
+      <ViewTransform type="affine">
+        <affine>0.0390625 0.0 0.0 -9.53125 0.0 0.0390625 0.0 -24.3359375 0.0 0.0 0.0390625 -9.6875</affine>
+      </ViewTransform>
+    </ViewRegistration>
+    <ViewRegistration timepoint="0" setup="1">
+      <ViewTransform type="affine">
+        <affine>0.0390625 0.0 0.0 -9.53125 0.0 0.0390625 0.0 -24.3359375 0.0 0.0 0.0390625 -9.6875</affine>
+      </ViewTransform>
+    </ViewRegistration>
+    <ViewRegistration timepoint="0" setup="2">
+      <ViewTransform type="affine">
+        <affine>0.0390625 0.0 0.0 -9.53125 0.0 0.0390625 0.0 -24.3359375 0.0 0.0 0.0390625 -9.6875</affine>
+      </ViewTransform>
+    </ViewRegistration>
+    <ViewRegistration timepoint="0" setup="3">
+      <ViewTransform type="affine">
+        <affine>0.0390625 0.0 0.0 -9.53125 0.0 0.0390625 0.0 -24.3359375 0.0 0.0 0.0390625 -9.6875</affine>
+      </ViewTransform>
+    </ViewRegistration>
+  </ViewRegistrations>
+</SpimData>

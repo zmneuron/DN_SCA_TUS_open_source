@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "protocol_type": "dn_tus_discrete",
+  "protocol_id": "dn_tus_suppression_v1",
+  "status": "blocked_missing_dn_cell_data",
+  "expected_direction": "suppression",
+  "stimulation": {
+    "pressure_peak_kpa": 0.0,
+    "carrier_freq_hz": 500000.0,
+    "prf_hz": 0.0,
+    "duty_cycle": 0.0,
+    "pulse_width_ms": 0.0,
+    "train_duration_ms": 500.0,
+    "inter_train_interval_ms": 0.0,
+    "phase_rad": 0.0
+  },
+  "baseline_state_id": "normal_v2_locked",
+  "windows_ms": {"pre": [0.0, 1000.0], "during": [1000.0, 1500.0], "post": [1500.0, 2500.0]},
+  "field_asset": {"path": null, "sha256": null, "evidence_level": "not_applicable"},
+  "response_surfaces": {
+    "dn_excitatory_glutamatergic": {"path": null, "sha256": null, "evidence_level": "hypothesis_only"},
+    "dn_inhibitory_local": {"path": null, "sha256": null, "evidence_level": "hypothesis_only"},
+    "dn_inhibitory_nucleo_olivary": {"path": null, "sha256": null, "evidence_level": "hypothesis_only"}
+  },
+  "adapters": {
+    "dn_excitatory_glutamatergic": {"path": null, "sha256": null, "evidence_level": "hypothesis_only"},
+    "dn_inhibitory_local": {"path": null, "sha256": null, "evidence_level": "hypothesis_only"},
+    "dn_inhibitory_nucleo_olivary": {"path": null, "sha256": null, "evidence_level": "hypothesis_only"}
+  },
+  "controls": ["sham", "off_focus", "dn_e_direct_ablation", "dn_i_local_ablation", "dn_i_no_no_io_ablation"],
+  "evidence_ids": []
+}

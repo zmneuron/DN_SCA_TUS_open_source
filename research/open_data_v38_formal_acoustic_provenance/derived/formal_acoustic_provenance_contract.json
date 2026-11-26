@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "frozen_date": "2026-08-01",
+  "status": "frozen_before_readiness_integration",
+  "required_formal_components": [
+    "explicit reusable anatomy license",
+    "explicit reusable material-map license",
+    "explicit reusable transducer license",
+    "calibration evidence SHA-256 and reusable license",
+    "protocol-matched calibration with pressure error at most 10 percent",
+    "real k-Wave backend and version",
+    "field-generation manifest SHA-256",
+    "three-level convergence audit SHA-256",
+    "raw field SHA-256 matching the condition contract"
+  ],
+  "rejection_rule": "Formal field grade and opaque hashes alone must never establish formal acoustic provenance."
+}

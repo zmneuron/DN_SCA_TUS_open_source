@@ -1,0 +1,25 @@
+schema_version: 1
+status: research_only_missing_explicit_license_and_dn_label
+species: rat
+dataset: Ratlas-LH
+subject_id: population_template
+fused_mri_microct_path: research/open_rodent_anatomy/downloads/Ratlas-LH.nii.gz
+brain_path: research/open_rodent_anatomy/downloads/Ratlas-LH_Brain.nii.gz
+atlas_path: research/open_rodent_anatomy/downloads/Ratlas-LH_Atlas.nii.gz
+label_path: research/open_rodent_anatomy/downloads/Ratlas-LH_delineations.label
+coordinate_system: Ratlas-LH stereotactic millimetres
+source_doi: 10.1007/s12021-021-09518-x
+license_status: freely_available_wording_found_but_file_license_not_explicitly_verified
+registration:
+  dn_dice_minimum: 0.80
+  dn_centroid_error_max_mm: 0.25
+  observed_dn_dice: null
+  observed_dn_centroid_error_mm: null
+  status: blocked_missing_explicit_dn_mask
+research_only_target_proxy:
+  mediolateral_mm: -1.6
+  anteroposterior_mm: -6.1
+  depth_below_skull_mm: 2.5
+  source_doi: 10.1088/1361-6560/ac08b1
+required_masks: [skull, brain, csf, soft_tissue, air, dn, purkinje_layer]
+available_masks: [skull_proxy_from_microct_residual, brain, soft_tissue_proxy, air]

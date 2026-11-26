@@ -1,0 +1,20 @@
+{
+  "generated_at_utc": "2026-06-14T18:26:08Z",
+  "module": "50_dn_direct_tus_real_input_data_pack_template",
+  "seed": 500001,
+  "outputs": {
+    "data_pack_schema": "source-workspace:\\paper_results\\50_dn_direct_tus_real_input_data_pack_template\\real_input_data_pack_schema.csv",
+    "manifest": "source-workspace:\\paper_results\\50_dn_direct_tus_real_input_data_pack_template\\real_input_data_pack_manifest.csv",
+    "empty_template_status": "source-workspace:\\paper_results\\50_dn_direct_tus_real_input_data_pack_template\\empty_template_status.csv",
+    "literature_boundaries": "source-workspace:\\paper_results\\50_dn_direct_tus_real_input_data_pack_template\\literature_evidence_boundaries.csv",
+    "summary": "source-workspace:\\paper_results\\50_dn_direct_tus_real_input_data_pack_template\\dn50_real_input_data_pack_template_summary.json",
+    "priority_doc": "source-workspace:\\paper_results\\50_dn_direct_tus_real_input_data_pack_template\\data_acquisition_priority_zh.md",
+    "boundary": "source-workspace:\\paper_results\\50_dn_direct_tus_real_input_data_pack_template\\dn50_real_input_data_pack_boundary_zh.md",
+    "provenance": "source-workspace:\\paper_results\\50_dn_direct_tus_real_input_data_pack_template\\provenance.json"
+  },
+  "source_files": {
+    "dn49_summary": "source-workspace:\\paper_results\\49_dn_direct_tus_integrated_preflight_dashboard\\dn49_integrated_preflight_summary.json",
+    "dn49_gate_table": "source-workspace:\\paper_results\\49_dn_direct_tus_integrated_preflight_dashboard\\dn49_integrated_preflight_gate_table.csv"
+  },
+  "claim_boundary": "real-input data-pack template only; no network rerun, no mechanism pass, no treatment claim"
+}

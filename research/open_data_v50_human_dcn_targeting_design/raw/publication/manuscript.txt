@@ -1,0 +1,914 @@
+Page 1/27
+Neuromodulation of Deep Cerebellar Nuclei: principles forFocused Ultrasound stimulation and EEG monitoring
+Xavier Corominas Teruel 
+Danish Research Centre for Magnetic Resonance, Department of Radiology and Nuclear Medicine, Copenhagen
+University Hospital - Amager and Hvidovre, Kettegård Allé 30, 2650 Hvidovre, Denmark https://orcid.org/0000-0003-
+2469-2753
+Björn Sigurðsson 
+Danish Research Centre for Magnetic Resonance, Department of Radiology and Nuclear Medicine, Copenhagen
+University Hospital - Amager and Hvidovre, Kettegård Allé 30, 2650 Hvidovre, Denmark https://orcid.org/0000-0002-
+7484-7779
+Samuel Pichardo 
+Department of Radiology, University of Calgary, Calgary, Alberta, Canada https://orcid.org/0000-0002-7919-8587
+Axel Thielscher 
+Danish Research Centre for Magnetic Resonance, Department of Radiology and Nuclear Medicine, Copenhagen
+University Hospital - Amager and Hvidovre, Kettegård Allé 30, 2650 Hvidovre, Denmark https://orcid.org/0000-0002-
+4752-5854
+Hartwig Roman Siebner 
+Danish Research Centre for Magnetic Resonance, Department of Radiology and Nuclear Medicine, Copenhagen
+University Hospital - Amager and Hvidovre, Kettegård Allé 30, 2650 Hvidovre, Denmark https://orcid.org/0000-0002-
+3756-9431
+Lasse Christiansen 
+Danish Research Centre for Magnetic Resonance, Department of Radiology and Nuclear Medicine, Copenhagen
+University Hospital - Amager and Hvidovre, Kettegård Allé 30, 2650 Hvidovre, Denmark https://orcid.org/0000-0002-
+9316-1529
+Method Article
+Keywords: focused ultrasound, neuromodulation, cerebellum, brain stimulation, electroencephalography
+Posted Date: May 11th, 2026
+DOI: https://doi.org/10.21203/rs.3.rs-9650438/v1
+License:   This work is licensed under a Creative Commons Attribution 4.0 International License.   Read Full License
+Additional Declarations: The authors declare potential competing interests as follows: Hartwig R. Siebner has received
+honoraria as speaker from Lundbeck AS, Denmark, as ad-hoc consultant from Lundbeck AS, Denmark, and as editor
+(Neuroimage Clinical) from Elsevier Publishers (Amsterdam, The Netherlands). He has received royalties as book editor
+Page 2/27
+from Springer Publishers (Stuttgart, Germany,), Oxford University Press (Oxford, UK), and from Gyldendal Publishers
+(Copenhagen, Denmark). The other authors declare no conﬂicts of interest.
+Page 3/27
+Abstract
+Non-invasive modulation of deep cerebellar nuclei offers a promising approach for basic neurophysiological research
+and potential therapeutic applications in movement disorders and beyond. In the present report, we deﬁne key
+principles for implementing low-intensity transcranial focused ultrasound (tFUS) targeting of cerebellar output nuclei,
+with the aim of supporting both mechanistic and clinical research. We propose a structured framework covering
+targeting strategies, stimulation delivery, experimental design and concurrent monitoring, with particular emphasis on
+individualized anatomical planning and reproducible workﬂows. We also evaluate current approaches and limitations in
+assessing target engagement using electroencephalography. Together, this work provides a practical foundation for
+ultrasound-based neuromodulation of deep cerebellar structures in humans, positioning, for the ﬁrst time, cerebellar
+tFUS as a feasible non-invasive methodological alternative to invasive techniques.
+Highlights
+● We present a methodological framework for individualized targeting of cerebellar output nuclei.
+● Targeting optimization integrates spatial, temporal, and state-dependent parameters.
+● EEG provides a scalable approach to assess deep-target engagement.
+Introduction
+Brain stimulation has been employed for more than three decades to causally probe and modulate cerebellar function
+in humans (Grimaldi et al., 2014; Miterko et al., 2019). Non-invasive stimulation approaches targeting the cerebellar
+cortex have contributed greatly to the understanding of cerebello-cortical interactions (Caligiore et al., 2017). However,
+the limited depth penetration of conventional transcranial magnetic and electrical stimulation impedes the possibility of
+modulating deep cerebellar targets directly. Consequently, causal evidence regarding the functional contributions of the
+deep cerebellar nuclei (DCN), along with the therapeutic potential of non-invasive DCN neuromodulation, remains
+limited. In this manuscript, we position Low-Intensity Transcranial Focused Ultrasound Stimulation as a way to directly
+target cerebellar nuclei for research and therapeutic purposes. We aim to provide a theoretically grounded, practical
+framework for successfully stimulating deep cerebellar targets with tFUS. For an in-depth introduction of tFUS
+mechanisms of action and safety considerations, the reader is referred to the extensive body of existing literature
+(Aubry et al., 2023; Blackmore et al., 2019; Caffaratti et al., 2025; Darmani et al., 2022; Jerusalem et al., 2019; Martin et
+al., 2024; Murphy et al., 2025; Pasquinelli et al., 2019; Plaksin et al., 2016; Rabut et al., 2020; Sarica et al., 2022; Sorum et
+al., 2021; Yoo et al., 2022).
+Current neuromodulatory strategies fall short of scalable, precise targeting of DCN
+Non-invasive causal interrogation of human cerebellar function has been limited to transcranial magnetic and electrical
+stimulation of the cerebellar cortex (Miterko et al., 2019). In parallel, deep brain stimulation (DBS) delivered via
+implanted electrodes has provided insights into deep cerebellar function (especially the dentate nucleus, DN) and
+alluded to the clinical potential of deep cerebellar stimulation in the management of movement disorders in a limited
+number of clinical cases (see Supplementary Table 1 for a comprehensive list of all cerebellar-DBS reported studies).
+Collectively, experimental and clinical results have stimulated increasing interest within the clinical neurology and
+neuroscience communities, positioning deep cerebellar neuromodulation not only as a promising therapeutic strategy
+for movement disorders (Baker et al., 2023; Tai & Tseng, 2022; Wessel & Hummel, 2018), but also as an opportunity to
+advance the functional and anatomical understanding of cerebello-cortical and cerebello-pontine networks. However,
+current neuromodulatory approaches targeting the DCN suffer from a lack of depth penetrance and precision, which
+Page 4/27
+constrains their widespread use. The rapid decay of the magnetic ﬁeld limits Transcranial Magnetic Stimulation (TMS)
+to the superﬁcial layers of the cerebellar cortex (Siebner et al., 2022), and the heavily convoluted cerebellar cortex
+prevents lobule-speciﬁc targeting (Çan et al., 2019; Deng et al., 2013; Rohira et al., 2025). Similarly, tES also faces a
+fundamental depth-focality trade-off: targeting deeper brain structures calls for higher intensities, which in turn produce
+greater current spread (Guiomar et al., 2025; Liu et al., 2018; Opitz et al., 2015; Saturnino et al., 2021; Saturnino, Siebner,
+et al., 2019; Van Hoornweder et al., 2024). Accordingly, these methods cannot provide selective lobular or direct
+cerebellar nuclear stimulation. Direct nuclear stimulation via deep brain stimulation (DBS) is currently restricted to
+clinical populations and remains a relatively novel neurosurgical intervention, with procedure-related risks and
+secondary effects that may not yet be fully documented (see Supplementary Table 1). Consequently, the functional
+roles of the deep cerebellar nuclei and their therapeutic potential as neuromodulation targets remain insuﬃciently
+characterized, underscoring the urgent need to develop novel, effective, non-invasive approaches for deep cerebellar
+stimulation.
+Low-Intensity Transcranial Focused Ultrasound Stimulation can target deep structures
+Low-intensity Transcranial Focused Ultrasound Stimulation (tFUS) has emerged as a promising non-invasive
+neuromodulation modality. By concentrating acoustic energy at focal points located centimeters away from the
+transducer radiating surface, tFUS permits focal modulation of neural activity in deep brain regions. tFUS generate
+mechanical forces that impact neuronal signalling via mechanical, with sign and magnitude deﬁned by the temporal
+structure of the sonication regimes (Caffaratti et al., 2025; Murphy et al., 2024; Plaksin et al., 2016).
+Despite the rapidly growing interest in tFUS for experimental and clinical neuroscience (Loh et al., 2026; Pellow et al.,
+2024; Sarica et al., 2022), substantial methodological challenges have thus far limited its application to deep cerebellar
+nuclei, leaving these structures largely unexplored. Here, we outline and address these challenges and present a
+comprehensive experimental and methodological framework for implementing personalized tFUS. The presented
+planning and experimental framework will enable the user to accurately target deep cerebellar nuclei while monitoring
+neural responses using electroencephalography (EEG). Beyond neuromodulation (Rabut et al., 2020), the proposed
+framework provides a scalable, individualized foundational methodological resource for cerebellar ultrasound-based
+interventions (e.g., blood-brain barrier opening) while addressing key sources of uncertainty inherent in out-of-MRI
+ultrasound applications.
+General methodological considerations
+Similar to other neuromodulation techniques, precise modulation of deep neural targets with tFUS requires control over
+spatial (target location), temporal (stimulation pattern), and contextual (underlying network state) domains (Bergmann
+et al., 2016; Siddiqi et al., 2024; Siebner et al., 2009). Moreover, like any other neuromodulation technique, the sequential
+or concurrent combination of tFUS with neuroimaging and/or electrophysiology enables precise spatiotemporal
+targeting, veriﬁcation of target engagement, and enables causal coupling of brain and behavior. However, cerebellar
+applications introduce speciﬁc anatomical, physiological, and functional constraints that may require deviations from
+the general neuromodulatory principles and motivate tailored methodological strategies. In the following sections, we
+therefore explore speciﬁc considerations for cerebellar tFUS, highlighting both general considerations and domain-
+speciﬁc challenges.
+Spatial optimization of transducer placement
+The spatial localization and orientation of the ultrasound transducer radiating surface relative to the human scalp
+critically determine the propagation path of the acoustic beam and the location of the resulting focal spot within the
+brain (Aubry et al., 2003). To target deep brain structures, and in particular deep cerebellar nuclei, it is therefore
+Page 5/27
+pertinent to accommodate inter-individual variability in brain and skull morphology via pre-experimental planning based
+on individual anatomical imaging.
+Imaging for cerebellar nuclei segmentation and pre-experimental planning
+To effectively plan ultrasound neuromodulation interventions in out-of-MR settings a minimum but necessary set of
+subject-speciﬁc neuroanatomical information must be acquired. High-resolution structural MRI is essential, where T1-
+and T2-weighted imaging (T1w and T2w) provide the anatomical detail required for accurate localization of deep
+cerebellar nuclei and to generate subject-speciﬁc computational models of the participant’s head and brain (Nielsen et
+al., 2018; Puonti et al., 2020) for geometrically based heuristic trajectory planning (Atkinson-Clement & Kaiser, 2025;
+Lueckel et al., 2025). In addition, given the high iron content of cerebellar nuclei, susceptibility-weighted imaging (SWI)
+or quantitative susceptibility mapping (QSM) offer enhanced contrast that improves delineation of deep nuclear
+boundaries at the individual level (Maderwald et al., 2012).
+Optimization of acoustic beam trajectories for deep cerebellar neuromodulation
+Trajectory planning for ultrasound neuromodulation requires explicit speciﬁcation of the acoustic beam orientation,
+focal depth, and expected energy losses arising from variations in tissue density, composition, and geometry. While
+geometrically based heuristic approaches(Atkinson-Clement & Kaiser, 2025; Lueckel et al., 2025) can be used to
+identify anatomically feasible scalp locations within the transducer range and approximate beam trajectories
+intersecting with the target area, rigorous biophysical modeling(Pichardo, 2023; Treeby & Cox, 2010) is essential to
+accurately characterize acoustic wave propagation, focal pressure, attenuation, refraction, phase aberration, and
+thermal dose across the heterogeneous cranial occipital bone and brain tissues (Aubry et al., 2022). While computed
+tomography (CT) provides gold-standard estimates of skull and tissue density (Aubry et al., 2003; Montanaro et al.,
+2021), its use in healthy participants is often constrained by concerns related to ionizing radiation exposure. To address
+this limitation, MRI-based alternatives have been developed to approximate CT-derived density information. In
+particular, pointwise encoding time reduction with radial acquisition (PETRA), or Zero Echo TIME (ZTE, or similar ultra-
+short time echo imaging) MRI sequences can be used to generate synthetic pseudo-CT images or to predict tissue
+density and acoustic properties (Aubry et al., 2003; Leung et al., 2022; Miller et al., 2015; Miscouridou et al., 2022;
+Montanaro et al., 2021; Yaakub et al., 2023). Importantly, while refraction and attenuation are unavoidable, especially
+when accessing cerebellar nuclei through posterior or occipital acoustic windows with complex curvature, these
+effects can be predicted with simulations. Therefore, they do not pose a fundamental limitation to neuromodulation if
+they are appropriately compensated for during planning. Likewise, the direction of the trajectory intersecting the skull
+surface with a normal incidence can be identiﬁed and projected back to scalp entry points with reduced bone
+intersection angulation and consequent skull refraction. While this approach may improve acoustic transmission
+through the skull, it may increase transducer angulation at the scalp surface, which challenges transducer coupling and
+stability. Finally, trajectory planning should also account for additional anatomical constraints within the posterior fossa
+and occipital regions. Major dural venous sinuses, particularly the transverse and sigmoid sinuses, should be avoided
+or carefully considered during acoustic planning due to their vascular nature and potential effects on ultrasound
+propagation. In addition, acoustic transmission is inﬂuenced by regional variations in bone thickness and density.
+Speciﬁcally, the mastoid and posterolateral temporal bone regions are substantially thicker and denser than adjacent
+occipital bone (Zhang et al., 2023), leading to increased attenuation of the ultrasound beam when transducers are
+positioned closer to the temporal regions. Consequently, optimal trajectory planning for targeting the deep cerebellar
+nuclei involves balancing acoustic eﬃciency, geometric feasibility, and coupling constraints (Fig. 1).
+Subject- and site-speciﬁc acoustic lenses, holographic phase plates or phased-array systems provide another way of
+steering tFUS to the deep cerebellar nuclei by compensating skull-induced losses, which render a broader range of
+Page 6/27
+scalp locations viable (Attali et al., 2025; Maimbourg et al., 2018). This approach offers a substantial advantage over
+purely geometric trajectory planning, as it enables maximal coupling and phase alignment of the ultrasound wavefront
+at the target and maximizes focal pressure deposition despite cranial heterogeneity. Moreover, because acoustic
+lenses can impose precise phase delays on the propagating wave, they enable advanced pressure ﬁeld shaping,
+including adjustment of focal size, multiple simultaneous focal spots, or delivery of spatiotemporally structured
+traveling pressure patterns (Cengiz et al., 2025; Sayed Ahmed & Shahab, 2025). Such ultrasound pressure patterns can
+be achieved only through acoustic lenses or multi-element phased array systems, thereby opening a broad and largely
+unexplored design space for cerebellar neuromodulation that extends beyond conventional single-focus stimulation
+paradigms.
+Transducer constraints
+A variety of commercially available and custom-built ultrasound transducer systems are currently in use, each with
+distinct characteristics and architectures. However, not all systems may be suitable for targeting deep cerebellar nuclei,
+and a set of minimal common requirements is likely necessary to enable effective and reliable stimulation of deep
+structures.
+A ﬁrst consideration for cerebellar nuclei targeting relies on the effective penetration range (i.e., focal depth or length) of
+the ultrasound transducer, which is, at the technical level, primarily determined by the aperture diameter and the radius
+of curvature of the radiating surface (Murphy et al., 2025). As the cerebellar nuclei are typically located approximately
+45–65 mm beneath the skin (Schmahmann et al., 1999), theoretical focal depths of at least ~ 55 mm may be required
+to reach these targets under ideal propagation free-water conditions. However, in practice, ultrasound propagation
+towards the cerebellum is substantially impeded by pronounced skull inhomogeneities, spatial variations in skull
+thickness and density along with angular mismatch between the curved occipital bone and the overlying scalp. The
+resulting large, highly non-perpendicular ultrasound incidence angles can exacerbate refraction and phase aberration at
+the skull, leading to focal distortion and reduced acoustic energy transmission toward the cerebellar nuclei.
+Consequently, focal depths exceeding the nominal anatomical target depth may be necessary in most cases to
+compensate for skull-induced propagation losses and to ensure effective energy delivery to the cerebellar nuclei.
+Closely related to penetration range, the focal volume determines the volume of tissue exposed to effective acoustic
+energy. The focal volume is commonly deﬁned by the full width at half maximum (FWHM) and typically characterized by
+the − 6 dB and/or -3 dB intensity contours (Martin et al., 2024). Depending on the experimental objectives, the focal
+volume may be optimized to be either larger or more spatially conﬁned. For instance, when the goal is to engage the
+entire dentate nucleus, transducers producing larger focal volumes at the target depth may be advantageous.
+Conversely, when selectively targeting smaller cerebellar nuclei or speciﬁc subregions within the dentate nucleus,
+substantially smaller focal volumes may be preferable to enhance spatial precision and minimize off-target effects.
+Beyond transducer geometry, the fundamental frequency must also be considered in targeting the cerebellar nuclei, as
+it is tightly linked to the volume of tissue exposed. At higher frequencies (> 700 kHz), skull-induced attenuation and
+phase aberrations may increase substantially, leading to focal distortion and reduced intracranial pressure (Attali et al.,
+2023). Conversely, low frequencies (< 200 kHz) can improve transmission through the skull, but increase the ultrasound
+wavelength, producing enlarged focal volumes.
+Along the same lines, transducer architecture (e.g., single-element, multielement, phased-array designs) must be
+considered. While annular array and multielement phased-array transducers increase the complexity of driving
+electronics and cost, they enable electronic dynamic focusing and beam steering of focal depth within a single system,
+accommodating interindividual variability in human neuroanatomy. Conversely, single-element transducers with ﬁxed
+Page 7/27
+focal depths may reach the cerebellar nuclei in some individuals but cannot reliably be steered, requiring, in most
+cases, custom-fabricated holographic acoustic lenses for precise individualized targeting.
+Table 1
+Technical speciﬁcations of the evaluated transducers
+TransducerFocal length OperatingFrequency Device architecture Diameteraperture
+CTX250 Steerable, up to 60mm 250 Khz 2-elements annular arraytransducer 64 mm
+CTX500 Steerable, up to 63mm 500 Khz 4-elements annular array 64 mm
+Pulse Fixed focus, 80 mm650 Khz single-element transducer 61 mm
+H317 Steerable, up to 133mm 250 Khz 128-elements phased array 135 mm
+DPX500 Steerable, up to 150mm 500 Khz 4-elements annular array 64 mm
+To further guide transducer selection for deep cerebellar neuromodulation, we conducted an in-silico comparison (see
+Supplementary Materials. 1) of several commercially available transducers across different system conﬁgurations.
+Speciﬁcally, our objective was to identify transducer designs capable of accurately and precisely targeting the anterior-
+inferior-lateral region of the dentate (MNI coordinates: x = -16, y = -54, z = -37), while minimizing off-target exposure to
+surrounding structures (see Supplementary Materials 1 for methodological details). Five commonly used commercially
+ultrasound transducers were evaluated (see Table 1 for details), including the following: (1) CTX250 (SonicConcepts,
+USA); (2) CTX500 (SonicConcepts, USA); (3) Pulse 80mm (BrainSonix, USA); (4) H317 (SonicConcepts, USA); and (5)
+DPX500 (SonicConcepts, USA). All tested transducers except the CTX250 exhibited comparable − 1dB target overlap
+with the DN region (Fig. 2). Despite this general ability to reach the DN, differences were observed across the remaining
+transducers in the distance between the spatial peak location and the intended MNI target coordinates. Speciﬁcally, the
+multielement design and electronic steering capabilities of the DPX500 and H315 allowed for focus steering that
+minimized the distance between the spatial peak and the target coordinates. In contrast, although the CTX500 was able
+to reach the DN, its limited depth range (up to 63.2mm) restricted its ability to effectively target the anterior portion of
+the nuclei. Similarly, the single-element Pulse80mm transducer could reach the mid-anterior region of the DN with
+maximal spatial precision; however, in practical setting, its lack of electronic steering may impose experimental
+limitations in certain participants. Regarding focal volume characteristics, the DPX500, CTX500, and Pulse80mm
+transducers exhibited smaller − 3 dB volumes compared to the H315 and CTX250. Thus, our in-silico analyses suggest
+that DPX500-like and H315-like transducers may offer the most balanced performance for deep cerebellar
+neuromodulation, combining high focality with steering capability.
+Parametric selection of ultrasound pulsing regimes and state-dependency
+tFUS capacity to perturb neural activity or induce sustained neuromodulatory effects is highly inﬂuenced by the
+stimulation regime. tFUS delivers high-frequency mechanical energy as continuous acoustic wave, repeated
+sequentially forming pulse trains with a speciﬁc pulse repetition interval or frequency (PRF). This pulsed delivery is
+essential for limiting thermal accumulation within neural tissue and enabling partial recovery or hyperpolarization of
+membrane potentials between successive pulses. For neuromodulatory applications, pulse trains are further organized
+into repeated stimulation regimes deﬁned by the pulse train repetition interval or frequency (Martin et al., 2024; Murphy
+Page 8/27
+et al., 2025). This hierarchical organization, spanning from individual pulses to pulse trains and repeated pulse-train
+regimes, enables precise control over stimulation timing and supports a wide range of neuromodulatory patterns.
+The modulatory direction (i.e., excitatory, inhibitory) of both acute and longer lasting neural effects has been proposed
+to depend on an interaction between the acoustic pressure and duty cycle (deﬁned as the proportion of active
+sonication within each pulse repetition interval) (Caffaratti et al., 2025; Cox et al., 2025; Murphy et al., 2024; Plaksin et
+al., 2016). Current evidence suggests that low duty cycles (< 10% DC) associated with low PRFs (< 20 Hz)
+predominantly inhibit neural activity when delivered at relatively low acoustic pressures (e.g., ISPPA ~ 10 W/cm²). On
+the other hand, higher duty cycles (> 40% DC) preferentially cause neuronal excitation. The exact mechanisms linking
+acoustic pressure and DC to neural effects remain poorly understood and are likely not uniform across neural circuits.
+A growing body of work indicates that ultrasound stimulation can produce cell-type dependent responses (Lemaire et
+al., 2024; Murphy et al., 2024), suggesting to reﬂect differences in neuronal morphology, membrane mechanics, ion-
+channel composition, myelin concentration, and microcircuit cytoarchitecture. Despite substantial progress in
+characterizing ultrasound neuromodulation across cortical and subcortical targets, the extent to which the existing
+pressure-frequency dyad principles generalize to the cerebellar cortex and deep cerebellar nuclei in remains
+unexplored. In fact, to date, no human studies have directly targeted deep cerebellar nuclei with neuromodulatory
+ultrasound, which underscores a gap in the existing literature and highlights the need for further systematic parametric
+investigations. Importantly, the availability of internationally deﬁned safety and practice guidelines, such as those
+proposed by the International Transcranial Ultrasonic Stimulation Safety and Standards (ITRUSST) (Aubry et al., 2023),
+provides a robust framework for the controlled, systematic, and safe exploration of these parameters in human
+cerebellar research.
+Moreover, like for other neuromodulation techniques, temporal timing and brain-state may be critical, shaping the
+physiological effects of tFUS (Bradley et al., 2022; Ly et al., 2016; Salehinejad et al., 2021; Silvanto & Pascual-Leone,
+2008; Zrenner et al., 2018). Brief pulses and pulse repetition may interact with neurotransmitter gating, spike timing and
+ongoing oscillatory processes, modulating neuronal excitability in a phase-dependent manner (Herrmann et al., 2016;
+Krause et al., 2019; Lakatos et al., 2019; S. Y. Lee et al., 2024; Thut et al., 2017; Vosskuhl et al., 2018). Beyond the
+immediate neural excitability state, longer temporal scales must also be considered (Fig. 3). Repeated exposure to
+stimulation can interact with ongoing metaplasticity and homeostatic regulation process (Ding et al., 2024; Turrigiano,
+2008; Turrigiano & Nelson, 2004). At these timescales, baseline brain-states are no longer static, and prior stimulation
+history may alter excitability, sensitivity to mechanical perturbation, or the directionality of neuromodulatory effects.
+Consequently, identical ultrasound quantitative parameters (e.g., repetition frequency, pressure) delivered on different
+days may produce qualitatively different outcomes altering dose-response relationship. In addition, pharmacological
+agents or physiological states (arousal, vigilance, sleep-wake phase, circadian rhythms, or metabolic status) affecting
+neurotransmitter balance, synaptic history, or ion concentrations can modify baseline excitability and alter, either
+increasing or decreasing, ultrasound-induced immediate and lasting effects. As illustrated in Fig. 3, online monitoring of
+acute neural and/or behavioral effects provides a means to address this variability via state-dependent or even closed-
+loop stimulation.
+Neuronavigation co-registration and coupling considerations
+Despite extensive and careful pre-experimental planning, tFUS may still fail to engage deep cerebellar targets. While
+concurrent neuronavigation enables precise control of transducer positioning relative to the individual subject’s head,
+three primary sources of imprecision can contribute to response variability: (I) brain positional deformation, (II)
+inconsistencies in transducer-scalp coupling, and (III) co-registration errors for neuronavigation and small imprecision
+by the human operator.
+Page 9/27
+MR Imaging induce shifts in brain positioning: implications for spatial targeting
+While out-of-MR tFUS application favours scalability and clinical translation, it introduces challenges related to
+targeting accuracy. Structural MRI is typically acquired with participants in supine position, whereas experimental
+ultrasound stimulation may be performed under different postural conditions. The brain is not rigidly ﬁxed within the
+cranial vault; gravitational forces can induce subtle but measurable posture-dependent displacements of brain tissue,
+including posterior shifts in the supine position (Schmid & Crone, 2025; Schnaudigel et al., 2010; Yokoyama et al., 2021;
+Zappalá et al., 2021). For cerebellar regions, gravitational displacement of > 1mm along the anterior-posterior axis have
+been reported when comparing MRI images acquired in prone versus supine positions (Zappalá et al., 2021).
+Furthermore, MRI hardware, such as head coils and participant support systems, which can exert mechanical pressure
+on the neck during MRI acquisition. Such compression may deform occipital soft tissues or alter cervical alignment,
+inﬂuencing computational anatomical reconstructions (i.e., brain segmentations and FEM), affecting in silico
+transducer placement and acoustic modeling. To mitigate posture- and hardware-related biases, consistent participant
+positioning across MRI scanning and subsequent stimulation sessions may mitigate targeting inaccuracies.
+Coupling introduces a source of variability that cannot readily be quantiﬁed
+During ultrasound interventions, the transducer(s) needs to be coupled to the scalp. This is done by placing acoustic
+coupling media between the radiating surface of the transducer and the scalp to establish an effective physical
+transmission pathway. Common coupling solutions include hydrogel pads, water-ﬁlled balloons, and/or liquid
+ultrasound gels. Unfortunately, the presence of air bubbles within the coupling can result in substantial acoustic
+pressure/intensity attenuation and phase aberration, which is aggravated by the presence of hair. The extent of air-
+induced attenuation and aberration are unknown, and no standardized methodology currently exists to quantitatively
+assess coupling quality in practical experimental setups. Several strategies have been proposed to minimize trapped
+air, including centrifugation of ultrasound gel, meticulous hair preparation (or removal) combined with palpation-based
+inspection of the gelled surface (Murphy et al., 2025). However, no current method ensures nor quantify the coupling
+quality between interspersed gel pads and the skin. Study designs, consequently, need to account for some expectancy
+variability, with the accumulated literature guiding the calculation of adequate sample sizes.
+Neuronavigation co-registration as an additional source of error
+Co-registration procedures typically depend on anatomical landmarks to align physical-world and image MRI spaces,
+and even small registration inaccuracies can propagate into meaningful deviations in tFUS accuracy. Given the small
+focal volume and high spatial speciﬁcity of tFUS (transducer- and depth-dependent), minor translational errors or slight
+angular misalignments at the transducer surface can result in off-target acoustic trajectories, particularly when
+stimulating deep brain structures. This is further aggregated by small variation in transducer to head position whether it
+is handheld, mechanically stabilized or controlled by a robotized arm. Summed, a 2mm co-registration error and 1mm
+imprecision in transducer placement result in a detrimental shift of focal accuracy (Fig. 4). These considerations
+highlight the need for rigorous co-registration procedures and continuous monitoring of transducer position and
+orientation throughout stimulation sessions.
+While concurrent tFUS with MRI enables assessment of spatial target engagement and acoustic attenuation, for
+example, through acoustic radiation force imaging (MR-ARFI) or thermography, uncertainties in both spatial localization
+and delivered intensity arising from co-registration errors and transducer-scalp coupling remain diﬃcult to resolve in
+out-of-scanner tFUS applications. Within this context, electrophysiological readouts, such as electroencephalography,
+offer a unique means to verify target engagement.
+Informing tFUS with EEG
+Page 10/27
+The concurrent/consecutive combination of tFUS with EEG is emerging as a novel method for monitoring the effects of
+ultrasound stimulation, both online and oﬄine. Concurrent EEG serves a dual purpose; it can inform on the state of the
+targeted network and provide a read-out of network effects. While this opens the possibility of state-triggered open-
+loop or even closed-loop tFUS, this application remains in the horizon for now. Instead, EEG may provide low-cost and
+scalable markers of target engagement.
+Across brain targets, tFUS-EEG has been employed in a limited number of studies (see Supplementary Table 2 for a
+comprehensive list of all tFUS-EEG reported studies to date), most of which have focused on the modulatory effects on
+somatosensory evoked potentials or visual evoked potentials. Both somatosensory and visually evoked potentials have
+been demonstrated to be sensitive to tFUS modulation of thalamic and cortical areas (Butler et al., 2022; Dunsford et
+al., 2026; Kim et al., 2023; Kosnoff et al., 2024, 2026; W. Lee et al., 2015, 2016; Legon et al., 2014, 2018; Mueller et al.,
+2014; Nandi et al., 2023; Tang et al., 2025). Here, tFUS is thought to interrupt extrinsically triggered neural
+synchronization that mediates highly coordinated ﬁring located at the site of stimulation or downstream in the network.
+Whether sensory evoked potentials or other EEG markers are best suited to detect acute and/or neural after-effects DN
+targeted tFUS is yet to be investigated.
+Low-intensity focused ultrasound is generally considered a subthreshold technique (Caffaratti et al., 2025) that do not
+elicit action potentials on a pulse-by-pulse basis. This separate tFUS from TMS, where the simultaneous suprathreshold
+excitation of large population of pyramidal neurons generating a strong enough signal for scalp EEG measure time- and
+phase-locked evoked responses (Hernandez-Pavon et al., 2023; Ilmoniemi & Kičić, 2010; Thut et al., 2011; Tremblay et
+al., 2019). Within the safety limits for neuromodulatory tFUS, it is unlikely that TEP-like phase locked responses can be
+evoked. Rather, tFUS neuromodulatory effects are theoretically consistent with sub-threshold modulation of ongoing
+neural dynamics, comparable to those proposed for other subthreshold stimulation modalities (e.g., tDCS, tACS).
+Therefore, alongside subtle changes in evoked potentials, modulation of resting or task-based periodic or aperiodic
+cortical activity may present markers that are sensitive to tFUS modulation of deep cerebellar nuclei (Fig. 5).
+Assessing Dentate Nucleus Modulation by tFUS Through EEG Biomarkers
+The dentate nucleus (DN) is the largest of the deep cerebellar nuclei and the most accessible to tFUS stimulation due
+to its spatial location (Schmahmann et al., 1999). It receives extensive white-matter projections from a broad range of
+cerebellar cortical regions (Nettekoven et al., 2024; Stoodley et al., 2022) and is subdivided based on afferent and
+efferent connectivity proﬁle (Strick et al., 2009). Due to the dentato-thalamo-cortical pathway, distant cortical
+electrophysiological signatures can, in principle, inform on changes DN activity.
+The DN is composed of local inhibitory interneurons alongside large glutamatergic projection neurons that constitute
+its principal output (Benarroch, 2024). These neurons are the main target of inhibitory Purkinje cells projecting from
+cerebellar cortex. Within motor networks, these excitatory neurons project predominantly to the ventrolateral motor
+thalamus and the red nucleus (Sakai et al., 2002). At the thalamic level, motor related inputs from DN are integrated
+with signals from basal ganglia circuits before being relayed onwards to pre- and primary motor cortices. An increased
+output from activity in the motor division of DN can therefore be expected to drive motor related thalamic dynamics
+(Halassa & Sherman, 2019; Sherman & Guillery, 1996; Shine, 2021), and at the cortical level, induce characteristic
+movement related desynchronization (i.e., readiness potentials, contingent negative variation) together with pericentral
+alpha (8–12 Hz) and beta (13–30 Hz) oscillatory desynchronization (Kilavik et al., 2013; Tan et al., 2016).
+Reversely, acute or longer lasting inhibition of DN output should increase pericentral synchronization (Schurger et al.,
+2021) although this effect is likely to depend on the motor state. The most consistent acute tFUS effects in humans
+appear to be inhibitory (Caffaratti et al., 2025, Supplementary Table 2), which renders online tFUS better suited to
+interfere with an ongoing process than to directly augment or entrain network activity. Given the baseline tonic
+Page 11/27
+excitation from DN to thalamus and onwards, the dentato-thalamo-cortical pathway present an ideal neuromodulatory
+target to change movement related cortical activity assessable with scalp EEG (Fig. 6). An interference with DN
+signaling may also affect motor cortical responsiveness to TMS or intracranial stimulation (Xin Li et al., 2024). While
+motor evoked electromyographic (EMG) potentials provide an experimentally simple approach to indirectly investigate
+such modulation in motor cortical excitability, it is confounded by other inputs onto spinal motoneurons and restricted
+to the recorded muscle(s). Thus, MEPs both reﬂect the cortical impact of DN stimulation as well as potential effects
+mediated via the red nucleus. In contrary TMS-EEG offers the possible of assessing muscle-independent effects on
+motor cortical and cortico-subcortical networks, indexed as changes in immediate (Beck et al., 2024; Nuyts et al., 2025)
+and early TMS-evoked EEG potentials (Beck et al., 2025). Paired-pulse TMS-EEG might even provide the possibility of
+studying how DN modulation affects inhibitory and excitatory networks within M1 (Christiansen, Song et al., 2026).
+Concurrent tFUS-EEG: general limitations and considerations
+To ensure eﬃcient ultrasound transmission, a coupling medium must be placed between the transducer and the scalp.
+This requirement prevents the placement of EEG electrodes directly beneath the ultrasound transducer, thereby
+reducing EEG sensitivity to activity originating from areas under the transducer brain region and limiting the feasibility
+of direct local monitoring, especially in more superﬁcial or cortical stimulation targets. Consequently, EEG is better
+suited for capturing distributed, network-level effects. Moreover, tFUS-EEG can also be sensitive to physiological and
+non-physiologically artifacts (Braun et al., 2020). Despite growing interest in the method, standardized protocols for
+data acquisition and signal preprocessing recommendations are still lacking. The frequency, spectral or topographical
+characteristics and origins of potential artifacts remain poorly understood and a detailed characterization is required to
+prevent the inaccurate interpretations of artifact-related effects as genuine neural responses.
+tFUS-EEG setups can lead to electrical coupling between the EEG and ultrasonic driver system, generating spurious
+activity at the pulse repetition frequency that may be mistakenly interpreted as genuine neural entrainment (see
+Supplementary Materials 2 for details). On the same line, tFUS can induce peripheral somatosensory stimulation (Kop
+et al., 2025) and/or auditory (air and bone conducted) stimulation (Braun et al., 2020; Kop et al., 2024). Although these
+artifacts have not yet been thoroughly characterized in tFUS-EEG human studies, it has been demonstrated that
+peripheral multisensory evoked responses to single-pulse TMS can give rise to precentral and frontocentral EEG
+potentials at relatively late latencies (typically > 60 ms post-stimulation) (Conde et al., 2019; Rocchi et al., 2021). In
+ultrasound, the high carrier frequencies used make it unlikely that artifacts originate from the ultrasound frequency
+itself. Instead, the pulse repetition structure is the most probable source of somatosensory and auditory responses.
+Furthermore, mechanical vibrations of skin or brain tissue may introduce motion artifacts mimicking neural responses
+(Nguyen et al., 2025), particularly in EEG electrodes located near the transducer. Consequently, careful inspection,
+control, and mitigation of these artifacts, whenever present, should be a priority in tFUS-EEG recordings. Recommended
+strategies may include implementation of appropriate control stimulation conditions (i.e., defocusing protocols, active
+controls), auditory and, when feasible, somatosensory masking procedures (e.g., topical anesthetics or somatosensory
+saturation), and/or post hoc signal processing approaches capable of identifying and attenuating artifact-related
+components.
+Perspectives
+Converging evidence indicates that the cerebellum supports rapid and eﬃcient information processing, achieved
+through feedback-informed forward models, across sensorimotor and cognitive domains. Despite causal insights into
+the function of the deep cerebellar nuclei, as well as lobule-speciﬁc function, remain largely unexplored due to the
+limitations of current non-invasive neurostimulation techniques. The development of novel neuromodulation
+approaches, such as focused ultrasound, enables selective targeting of deep cerebellar nuclei in both experimental and
+Page 12/27
+clinical populations. In this work, we have presented a practical methodological framework and outlined the
+considerations for successful deep cerebellar targeting. This framework facilitates future investigations into the
+mechanisms of action of ultrasound within cerebellar regions, including electrophysiological target engagement
+monitoring, adaptive network-level neuromodulation, or brain-state dependent modulation. Focused ultrasound
+combined with EEG monitoring enables causal mapping of cerebello-cortical spectral networks, linking network-level
+electrophysiological signatures to the precise anatomy of deep nuclei. In parallel, symptom-speciﬁc responses to
+ultrasound (e.g., tremor modulation) can be localized within anatomical space, supporting the development of brain
+atlases that link spectro-spatial and temporal network dynamics to functionally relevant “sweet spots” for personalized
+therapeutic ultrasound targeting.
+The presented framework is not limited to the motor system. Beyond its established role in motor control, the
+cerebellum is increasingly recognized as contributing to a wide range of non-motor functions (Nettekoven et al., 2024;
+Strick et al., 2009). For example, stimulation of non-motor subregions of the dentate nucleus (DN) is expected to elicit
+cortical responses distinguishable from pure-motor pathways consistent with their preferential connectivity with higher-
+order cerebellar regions (e.g., Crus I and Crus II) (Nettekoven et al., 2024). Likewise, other deep cerebellar nuclei, such
+as the fastigial nucleus, exhibit markedly different connectivity proﬁles, projecting to brainstem autonomic centers,
+vestibular and reticular nuclei, as well as medial and intralaminar thalamic nuclei, thereby inﬂuencing widespread
+cortical and subcortical systems involved in arousal, vigilance, autonomic regulation, and oculomotor and postural
+control (Carey, 2024). Thus, tFUS poses for the ﬁrst time a novel tool to characterize unexplored deep cerebellar
+functions and their spectro-spatial maps. Collectively, this work establishes, for the ﬁrst time, the potential and
+consideration of focused ultrasound as a non-invasive approach for stimulating deep cerebellar nuclei and highlights
+the opportunities and challenges of concurrent/consecutive EEG to monitor tFUS-induced effects. Ultimately, it lays the
+groundwork for broader experimental and clinical adoption of cerebellar focused ultrasound in movement disorders
+and beyond.
+Declarations
+Declaration of competing interests
+Hartwig R. Siebner has received honoraria as speaker from Lundbeck AS, Denmark, as ad-hoc consultant from
+Lundbeck AS, Denmark, and as editor (Neuroimage Clinical) from Elsevier Publishers (Amsterdam, The Netherlands).
+He has received royalties as book editor from Springer Publishers (Stuttgart, Germany,), Oxford University Press
+(Oxford, UK), and from Gyldendal Publishers (Copenhagen, Denmark). The other authors declare no conﬂicts of interest.
+Credit authorship contribution statement
+Xavier Corominas Teruel: Writing - review & editing, Writing - original draft, Visualization, Project administration,
+Methodology, Investigation, Formal analysis, Data curation, Conceptualization. Axel Thielscher: Writing - review &
+editing, Methodology, Conceptualization. Hartwig Roman Siebner: Writing - review & editing, Resources,
+Conceptualization. Lasse Christiansen: Writing - review & editing, Writing - original draft, Methodology, Resources,
+Funding acquisition, Investigation, Conceptualization.
+Acknowledgements
+This work was supported by a ‘Experiment grant’ (grant no. R436-2023-1137) from The Lundbeck Foundation awarded
+to Lasse Christiansen, a Grand Solutions grant “Precision Brain-Circuit Therapy - Precision-BCT” from Innovation Fund
+Denmark to Hartwig R. Siebner (grant no. 9068-00025B) and a Collaborative Project grant “ADAptive and Precise
+Targeting of cortex-basal ganglia circuits in Parkinson’s Disease - ADAPT-PD” from The Lundbeck Foundation to
+Page 13/27
+Hartwig R. Siebner (grant no. R336-2020-1035). Axel Thielscher was supported by The Lundbeck Foundation (grant no.
+R313-2019-622).
+References
+1. Atkinson-Clement C, Kaiser M (2025) Optimizing Transcranial Focused Ultrasound Stimulation: An Open-source
+Tool for Precise Targeting. Neuromodulation 28(1):185–187. https://doi.org/10.1016/j.neurom.2024.06.496
+2. Attali D, Tiennot T, Manuel TJ, Daniel M, Houdouin A, Annic P, Dizeux A, Haroche A, Dadi G, Henensal A, Moyal M, Le
+Berre A, Paolillo C, Charron S, Debacker C, Lui M, Lekcir S, Mancusi R, Gallarda T, Plaze M (2025) Deep transcranial
+ultrasound stimulation using personalized acoustic metamaterials improves treatment-resistant depression in
+humans. Brain Stimul 18(3):1004–1014. https://doi.org/https://doi.org/10.1016/j.brs.2025.04.018
+3. Attali D, Tiennot T, Schafer M, Fouragnan E, Sallet J, Caskey CF, Chen R, Darmani G, Bubrick EJ, Butler C, Stagg CJ,
+Klein-Flügge M, Verhagen L, Yoo S-S, Pauly KB, Aubry J-F (2023) Three-layer model with absorption for conservative
+estimation of the maximum acoustic transmission coeﬃcient through the human skull for transcranial ultrasound
+stimulation. Brain Stimul 16(1):48–55. https://doi.org/https://doi.org/10.1016/j.brs.2022.12.005
+4. Aubry J-F, Attali D, Schafer M, Fouragnan E, Caskey C, Chen R, Darmani G, Bubrick EJ, Sallet J, Butler C, Stagg C,
+Klein-Flügge M, Yoo S-S, Treeby B, Verhagen L, Pauly KB (2023) ITRUSST Consensus on Biophysical Safety for
+Transcranial Ultrasonic Stimulation. https://doi.org/10.48550/arxiv.2311.05359
+5. Aubry J-F, Bates O, Boehm C, Butts Pauly K, Christensen D, Cueto C, Gélat P, Guasch L, Jaros J, Jing Y, Jones R, Li N,
+Marty P, Montanaro H, Neufeld E, Pichardo S, Pinton G, Pulkkinen A, Stanziola A (2022) Benchmark problems for
+transcranial ultrasound simulation: Intercomparison of compressional wave modelsa). J Acoust Soc Am
+152(2):1003–1019 … van ’t Wout,. https://doi.org/10.1121/10.0013426
+. Aubry J-F, Tanter M, Pernot M, Thomas J-L, Fink M (2003) Experimental demonstration of noninvasive transskull
+adaptive focusing based on prior computed tomography scans. J Acoust Soc Am 113(1):84–93.
+https://doi.org/10.1121/1.1529663
+7. Baker KB, Plow EB, Nagel S, Rosenfeldt AB, Gopalakrishnan R, Clark C, Wyant A, Schroedel M, Ozinga J, Davidson S,
+Hogue O, Floden D, Chen J, Ford PJ, Sankary L, Huang X, Cunningham DA, DiFilippo FP, Hu B, Machado AG (2023)
+Cerebellar deep brain stimulation for chronic post-stroke motor rehabilitation: a phase I trial. Nat Med 29(9):2366–
+2374. https://doi.org/10.1038/s41591-023-02507-0
+. Beck MM, Christiansen L, Heyl M, Mastropasqua A, Van Hoornweder S, Thielscher A, Tomasevic L, Siebner HR
+(2025) Not two sides of the same coin: Divergent effects of motor state on corticospinal and cortical responses to
+TMS of motor cortex. BioRxiv, 2025.09.07.674734. https://doi.org/10.1101/2025.09.07.674734
+9. Beck MM, Christiansen L, Madsen MAJ, Jadidi AF, Vinding MC, Thielscher A, Bergmann TO, Siebner HR, Tomasevic
+L (2024) Transcranial magnetic stimulation of primary motor cortex elicits an immediate transcranial evoked
+potential. Brain Stimulation: Basic Translational Clin Res Neuromodulation 17(4):802–812.
+https://doi.org/10.1016/j.brs.2024.06.008
+10. Benarroch E (2024) What Is the Role of the Dentate Nucleus in Normal and Abnormal Cerebellar Function?
+Neurology 103(3):e209636. https://doi.org/10.1212/WNL.0000000000209636
+11. Bergmann TO, Karabanov A, Hartwigsen G, Thielscher A, Siebner HR (2016) Combining non-invasive transcranial
+brain stimulation with neuroimaging and electrophysiology: Current approaches and future perspectives.
+NeuroImage 140:4–19. https://doi.org/10.1016/j.neuroimage.2016.02.012
+12. Blackmore J, Shrivastava S, Sallet J, Butler CR, Cleveland RO (2019) Ultrasound Neuromodulation: A Review of
+Results, Mechanisms and Safety. Ultrasound Med Biol 45(7):1509–1536.
+https://doi.org/https://doi.org/10.1016/j.ultrasmedbio.2018.12.015
+Page 14/27
+13. Bradley C, Nydam AS, Dux PE, Mattingley JB (2022) State-dependent effects of neural stimulation on brain function
+and cognition. Nat Rev Neurosci 23(8):459–475. https://doi.org/10.1038/s41583-022-00598-1
+14. Braun V, Blackmore J, Cleveland RO, Butler CR (2020) Transcranial ultrasound stimulation in humans is associated
+with an auditory confound that can be effectively masked. Brain Stimul 13(6):1527–1534.
+https://doi.org/https://doi.org/10.1016/j.brs.2020.08.014
+15. Butler CR, Rhodes E, Blackmore J, Cheng X, Peach RL, Veldsman M, Sheerin F, Cleveland RO (2022) Transcranial
+ultrasound stimulation to human middle temporal complex improves visual motion detection and modulates
+electrophysiological responses. Brain Stimul 15(5):1236–1245.
+https://doi.org/https://doi.org/10.1016/j.brs.2022.08.022
+1. Caffaratti H, Slater B, Shaheen N, Rhone A, Calmus R, Kritikos M, Kumar S, Dlouhy B, Oya H, Griﬃths T, Boes AD,
+Trapp N, Kaiser M, Sallet J, Banks MI, Howard MA, Zanaty M, Petkov CI (2025) Neuromodulation with Ultrasound:
+Hypotheses on the Directionality of Effects and Community Resource. https://doi.org/10.7554/elife.100827.3
+17. Caligiore D, Pezzulo G, Baldassarre G, Bostan AC, Strick PL, Doya K, Helmich RC, Dirkx M, Houk J, Jörntell H, Lago-
+Rodriguez A, Galea JM, Miall RC, Popa T, Kishore A, Verschure PFMJ, Zucca R, Herreros I (2017) Consensus Paper:
+Towards a Systems-Level View of Cerebellar Function: the Interplay Between Cerebellum, Basal Ganglia, and
+Cortex. Cerebellum 16(1):203–229. https://doi.org/10.1007/s12311-016-0763-3
+1. Çan MK, Laakso I, Nieminen JO, Murakami T, Ugawa Y (2019) Coil model comparison for cerebellar transcranial
+magnetic stimulation. Biomedical Phys Eng Express 5(1):015020. https://doi.org/10.1088/2057-1976/aaee5b
+19. Carey MR (2024) The cerebellum. Curr Biol 34(1):R7–R11. https://doi.org/10.1016/j.cub.2023.11.048
+20. Cengiz C, Eger ZE, Pewekar M, Acar P, Legon W, Shahab S (2025) A Roadmap to Holographic Focused Ultrasound
+Approaches for Generating Gradient Thermal Patterns. Int J Numer Methods Biomed Eng 41(6):e70055.
+https://doi.org/https://doi.org/10.1002/cnm.70055
+21. Christiansen L, Song Y, Haagerup D, Beck MM, Montemagno KT, Rothwell J, Siebner HR (2026) Direct Assessment
+of Short-Latency Intracortical Inhibition via Immediate TMS-Evoked Potentials. BioRxiv, 2026.04.15.718740.
+https://doi.org/10.64898/2026.04.15.718740
+22. Conde V, Tomasevic L, Akopian I, Stanek K, Saturnino GB, Thielscher A, Bergmann TO, Siebner HR (2019) The non-
+transcranial TMS-evoked potential is an inherent source of ambiguity in TMS-EEG studies. NeuroImage 185:300–
+312. https://doi.org/https://doi.org/10.1016/j.neuroimage.2018.10.052
+23. Cox SS, Connolly DJ, Peng X, Badran BW (2025) A Comprehensive Review of Low-Intensity Focused Ultrasound
+Parameters and Applications in Neurologic and Psychiatric Disorders. Neuromodulation: Technol Neural Interface
+28(1):1–15. https://doi.org/https://doi.org/10.1016/j.neurom.2024.07.008
+24. Darmani G, Bergmann TO, Butts Pauly K, Caskey CF, de Lecea L, Fomenko A, Fouragnan E, Legon W, Murphy KR,
+Nandi T, Phipps MA, Pinton G, Ramezanpour H, Sallet J, Yaakub SN, Yoo SS, Chen R (2022) Non-invasive
+transcranial ultrasound stimulation for neuromodulation. Clin Neurophysiol 135:51–73.
+https://doi.org/https://doi.org/10.1016/j.clinph.2021.12.010
+25. Deng Z-D, Lisanby SH, Peterchev AV (2013) Electric ﬁeld depth-focality tradeoff in transcranial magnetic
+stimulation: Simulation comparison of 50 coil designs. Brain Stimulation: Basic Translational Clin Res
+Neuromodulation 6(1):1–13. https://doi.org/10.1016/j.brs.2012.02.005
+2. Ding MYR, Arora T, Sarica C, Yang AZ, Nasrkhani N, Grippe T, Nankoo J-F, Tran S, Samuel N, Xia X, Lozano AM, Chen
+R (2024) Investigation of Metaplasticity Associated with Transcranial Focused Ultrasound Neuromodulation in
+Humans. J Neurosci 44(44):e2438232024. https://doi.org/10.1523/JNEUROSCI.2438-23.2024
+27. Dunsford S, Murphy K, Darrieutort E, Fouragnan E, Ganis G (2026) Unilateral online ultrasound stimulation of early
+visual cortex suppresses responses to contralateral visual stimuli. Brain Stimul 19(2):103023.
+Page 15/27
+https://doi.org/https://doi.org/10.1016/j.brs.2025.103023
+2. Grimaldi G, Argyropoulos GP, Boehringer A, Celnik P, Edwards MJ, Ferrucci R, Galea JM, Groiss SJ, Hiraoka K,
+Kassavetis P, Lesage E, Manto M, Miall RC, Priori A, Sadnicka A, Ugawa Y, Ziemann U (2014) Non-invasive
+Cerebellar Stimulation—a Consensus Paper. Cerebellum 13(1):121–138. https://doi.org/10.1007/s12311-013-
+0514-7
+29. Guiomar R, Catoira B, Castilho P, Baeken C, Ganho-Ávila A (2025) Optimisation and development of new tDCS
+montages to target the cerebellum in schizophrenia: An electrical current modeling study. Schizophr Res 283:48–
+58. https://doi.org/https://doi.org/10.1016/j.schres.2025.06.016
+30. Halassa MM, Sherman SM (2019) Thalamocortical Circuit Motifs: A General Framework. Neuron 103(5):762–770.
+https://doi.org/https://doi.org/10.1016/j.neuron.2019.06.005
+31. Hernandez-Pavon JC, Veniero D, Bergmann TO, Belardinelli P, Bortoletto M, Casarotto S, Casula EP, Farzan F,
+Fecchio M, Julkunen P, Kallioniemi E, Lioumis P, Metsomaa J, Miniussi C, Mutanen TP, Rocchi L, Rogasch NC, Shaﬁ
+MM, Siebner HR, Ilmoniemi RJ (2023) TMS combined with EEG: Recommendations and open issues for data
+collection and analysis. Brain Stimul 16(2):567–593. https://doi.org/https://doi.org/10.1016/j.brs.2023.02.009
+32. Herrmann CS, Murray MM, Ionta S, Hutt A, Lefebvre J (2016) Shaping Intrinsic Neural Oscillations with Periodic
+Stimulation. J Neurosci 36(19):5328. https://doi.org/10.1523/JNEUROSCI.0236-16.2016
+33. Ilmoniemi RJ, Kičić D (2010) Methodology for Combined TMS and EEG. Brain Topogr 22(4):233–248.
+https://doi.org/10.1007/s10548-009-0123-4
+34. Jerusalem A, Al-Rekabi Z, Chen H, Ercole A, Malboubi M, Tamayo-Elizalde M, Verhagen L, Contera S (2019)
+Electrophysiological-mechanical coupling in the neuronal membrane and its role in ultrasound neuromodulation
+and general anaesthesia. Acta Biomater 97:116–140. https://doi.org/https://doi.org/10.1016/j.actbio.2019.07.041
+35. Kilavik BE, Zaepffel M, Brovelli A, MacKay WA, Riehle A (2013) The ups and downs of beta oscillations in
+sensorimotor cortex. Exp Neurol 245:15–26. https://doi.org/https://doi.org/10.1016/j.expneurol.2012.09.014
+3. Kim H-C, Lee W, Weisholtz DS, Yoo S-S (2023) Transcranial focused ultrasound stimulation of cortical and thalamic
+somatosensory areas in human. PLoS ONE 18(7):e0288654. https://doi.org/10.1371/journal.pone.0288654
+37. Kop BR, de Jong L, Kim BP, den Ouden HEM, Verhagen L (2025) Parameter optimisation for mitigating
+somatosensory confounds during transcranial ultrasonic stimulation. Brain Stimul 18(4):1224–1236.
+https://doi.org/https://doi.org/10.1016/j.brs.2025.06.009
+3. Kop BR, Oghli S, Grippe Y, Nandi TC, Lefkes T, Meijer J, Farboud SW, Engels S, Hamani M, Null M, Radetz M, Hassan
+A, Darmani U, Chetverikov G, den Ouden A, Bergmann HEM, Chen TO, R., Verhagen L (2024) Auditory confounds can
+drive online effects of transcranial ultrasonic stimulation in humans. ELife, 12, RP88762.
+https://doi.org/10.7554/eLife.88762
+39. Kosnoff J, Gonsisko C, Yu K, Zhang J, Ding Y, Zhang Y, He B (2026) Transcranial focused ultrasound induces source
+localizable cortical activation in resting state humans when applied concurrently with transcranial electric
+stimulation. Nature Communications, 17(1), 2023. https://doi.org/10.1038/s41467-026-69853-8
+40. Kosnoff J, Yu K, Liu C, He B (2024) Transcranial focused ultrasound to V5 enhances human visual motion brain-
+computer interface by modulating feature-based attention. Nat Commun 15(1):4382.
+https://doi.org/10.1038/s41467-024-48576-8
+41. Krause MR, Vieira PG, Csorba BA, Pilly PK, Pack CC (2019) Transcranial alternating current stimulation entrains
+single-neuron activity in the primate brain. Proceedings of the National Academy of Sciences, 116(12), 5747–5755.
+https://doi.org/10.1073/pnas.1815958116
+42. Lakatos P, Gross J, Thut G (2019) A New Unifying Account of the Roles of Neuronal Entrainment. Curr Biol
+29(18):R890–R905. https://doi.org/10.1016/j.cub.2019.07.075
+Page 16/27
+43. Lee SY, Kozalakis K, Baftizadeh F, Campagnola L, Jarsky T, Koch C, Anastassiou CA (2024) Cell-class-speciﬁc
+electric ﬁeld entrainment of neural activity. Neuron 112(15):2614–2630e5.
+https://doi.org/10.1016/j.neuron.2024.05.009
+44. Lee W, Kim H, Jung Y, Song I-U, Chung YA, Yoo S-S (2015) Image-Guided Transcranial Focused Ultrasound
+Stimulates Human Primary Somatosensory Cortex. Sci Rep 5(1):8743. https://doi.org/10.1038/srep08743
+45. Lee W, Kim H-C, Jung Y, Chung YA, Song I-U, Lee J-H, Yoo S-S (2016) Transcranial focused ultrasound stimulation
+of human primary visual cortex. Sci Rep 6(1):34026. https://doi.org/10.1038/srep34026
+4. Legon W, Ai L, Bansal P, Mueller JK (2018) Neuromodulation with single-element transcranial focused ultrasound in
+human thalamus. Hum Brain Mapp 39(5):1995–2006. https://doi.org/https://doi.org/10.1002/hbm.23981
+47. Legon W, Sato TF, Opitz A, Mueller J, Barbour A, Williams A, Tyler WJ (2014) Transcranial focused ultrasound
+modulates the activity of primary somatosensory cortex in humans. Nat Neurosci 17(2):322–329.
+https://doi.org/10.1038/nn.3620
+4. Lemaire T, Yuan Y, Gellman C, LeMessurier AM, Dray H, Little SR, Froemke JP, R. C., Shoham S (2024) Microscopic
+deconstruction of cortical circuit stimulation by transcranial ultrasound. BioRxiv, 2024.10.10.617091.
+https://doi.org/10.1101/2024.10.10.617091
+49. Leung SA, Moore D, Gilbo Y, Snell J, Webb TD, Meyer CH, Miller GW, Ghanouni P, Pauly B, K (2022) Comparison
+between MR and CT imaging used to correct for skull-induced phase aberrations during transcranial focused
+ultrasound. Sci Rep 12(1):13407. https://doi.org/10.1038/s41598-022-17319-4
+50. Li X, Baker, Kenneth B, O’Laughlin G, Plow EB (2024) Paired DBS and TMS Reveals Dentato-Cortical Facilitation
+Underlying Upper Extremity Movement in Chronic Stroke Survivors. Neurorehabilitation and Neural Repair, 38(2),
+109–121. https://doi.org/10.1177/15459683231219265
+51. Liu A, Vöröslakos M, Kronberg G, Henin S, Krause MR, Huang Y, Opitz A, Mehta A, Pack CC, Krekelberg B, Berényi A,
+Parra LC, Melloni L, Devinsky O, Buzsáki G (2018) Immediate neurophysiological effects of transcranial electrical
+stimulation. Nat Commun 9(1). https://doi.org/10.1038/s41467-018-07233-7
+52. Loh A, Attalla G, Darmani G, Sarica C, Boutet A, Germann J, Elias GJB, Su S, Fan H, Iskin S, Pijar J, Yuen J, Ibrahim
+GM, Hodaie M, Kalia SK, Chen R, Lozano AM (2026) Transcranial ultrasound neuromodulation: A registry-based
+analysis of global clinical trials. Brain Stimul 19(3):103076.
+https://doi.org/https://doi.org/10.1016/j.brs.2026.103076
+53. Lueckel M, Vijayakumar S, Bergmann TO (2025) PlanTUS: A heuristic tool for prospective planning of transcranial
+ultrasound transducer placements. Brain Stimulation: Basic Translational Clin Res Neuromodulation 18(5):1563–
+1565. https://doi.org/10.1016/j.brs.2025.08.013
+54. Ly JQM, Gaggioni G, Chellappa SL, Papachilleos S, Brzozowski A, Borsu C, Rosanova M, Sarasso S, Middleton B,
+Luxen A, Archer SN, Phillips C, Dijk D-J, Maquet P, Massimini M, Vandewalle G (2016) Circadian regulation of
+human cortical excitability. Nat Commun 7(1):11828. https://doi.org/10.1038/ncomms11828
+55. Maderwald S, Thürling M, Küper M, Theysohn N, Müller O, Beck A, Aurich V, Ladd ME, Timmann D (2012) Direct
+visualization of cerebellar nuclei in patients with focal cerebellar lesions and its application for lesion-symptom
+mapping. NeuroImage 63(3):1421–1431. https://doi.org/https://doi.org/10.1016/j.neuroimage.2012.07.063
+5. Maimbourg G, Houdouin A, Deﬃeux T, Tanter M, Aubry J-F (2018) 3D-printed adaptive acoustic lens as a disruptive
+technology for transcranial ultrasound therapy using single-element transducers. Phys Med Biol 63(2):025026.
+https://doi.org/10.1088/1361-6560/aaa037
+57. Martin E, Aubry J-F, Schafer M, Verhagen L, Treeby B, Pauly KB (2024) ITRUSST consensus on standardised
+reporting for transcranial ultrasound stimulation. Brain Stimulation: Basic Translational Clin Res Neuromodulation
+17(3):607–615. https://doi.org/10.1016/j.brs.2024.04.013
+Page 17/27
+5. Miller GW, Eames M, Snell J, Aubry J-F (2015) Ultrashort echo-time MRI versus CT for skull aberration correction in
+MR-guided transcranial focused ultrasound: In vitro comparison on human calvaria. Med Phys 42(5):2223–2233.
+https://doi.org/https://doi.org/10.1118/1.4916656
+59. Miscouridou M, Pineda-Pardo JA, Stagg CJ, Treeby BE, Stanziola A (2022) Classical and Learned MR to Pseudo-CT
+Mappings for Accurate Transcranial Ultrasound Simulation. IEEE Trans Ultrason Ferroelectr Freq Control
+69(10):2896–2905. https://doi.org/10.1109/TUFFC.2022.3198522
+0. Miterko LN, Baker KB, Beckinghausen J, Bradnam LV, Cheng MY, Cooperrider J, DeLong MR, Gornati SV, Hallett M,
+Heck DH, Hoebeek FE, Kouzani AZ, Kuo S-H, Louis ED, Machado A, Manto M, McCambridge AB, Nitsche MA, Taib
+NO, Ben, … Sillitoe RV (2019) Consensus Paper: Experimental Neurostimulation of the Cerebellum. Cerebellum
+18(6):1064–1097. https://doi.org/10.1007/s12311-019-01041-5
+1. Montanaro H, Pasquinelli C, Lee HJ, Kim H, Siebner HR, Kuster N, Thielscher A, Neufeld E (2021) The impact of CT
+image parameters and skull heterogeneity modeling on the accuracy of transcranial focused ultrasound
+simulations. J Neural Eng 18(4):046041. https://doi.org/10.1088/1741-2552/abf68d
+2. Mueller J, Legon W, Opitz A, Sato TF, Tyler WJ (2014) Transcranial Focused Ultrasound Modulates Intrinsic and
+Evoked EEG Dynamics. Brain Stimul 7(6):900–908. https://doi.org/https://doi.org/10.1016/j.brs.2014.08.008
+3. Murphy KR, Farrell JS, Bendig J, Mitra A, Luff C, Stelzer IA, Yamaguchi H, Angelakos CC, Choi M, Bian W, DiIanni T,
+Pujol EM, Matosevich N, Airan R, Gaudillière B, Konofagou EE, Butts-Pauly K, Soltesz I, de Lecea L (2024) Optimized
+ultrasound neuromodulation for non-invasive control of behavior and physiology. Neuron 112(19):3252–3266e5.
+https://doi.org/https://doi.org/10.1016/j.neuron.2024.07.002
+4. Murphy KR, Nandi T, Kop B, Osada T, Lueckel M, N’Djin WA, Caulﬁeld KA, Fomenko A, Siebner HR, Ugawa Y,
+Verhagen L, Bestmann S, Martin E, Butts Pauly K, Fouragnan E, Bergmann TO (2025) A practical guide to
+transcranial ultrasonic stimulation from the IFCN-endorsed ITRUSST consortium. Clin Neurophysiol 171:192–226.
+https://doi.org/https://doi.org/10.1016/j.clinph.2025.01.004
+5. Nandi T, Johnstone A, Martin E, Zich C, Cooper R, Bestmann S, Bergmann TO, Treeby B, Stagg CJ (2023) Ramped
+V1 transcranial ultrasonic stimulation modulates but does not evoke visual evoked potentials. Brain Stimul
+16(2):553–555. https://doi.org/https://doi.org/10.1016/j.brs.2023.02.004
+. Nettekoven C, Zhi D, Shahshahani L, Pinho AL, Saadon-Grosman N, Buckner RL, Diedrichsen J (2024) A hierarchical
+atlas of the human cerebellum for functional precision mapping. Nat Commun 15(1):8376.
+https://doi.org/10.1038/s41467-024-52371-w
+7. Nguyen DT, Konofagou EE, Dmochowski JP (2025) Mechanical artifacts during transcranial focused ultrasound
+mimic biologically evoked responses. Brain Stimulation: Basic Translational Clin Res Neuromodulation
+18(4):1094–1096. https://doi.org/10.1016/j.brs.2025.05.114
+. Nielsen JD, Madsen KH, Puonti O, Siebner HR, Bauer C, Madsen CG, Saturnino GB, Thielscher A (2018) Automatic
+skull segmentation from MR images for realistic volume conductor models of the head: Assessment of the state-
+of-the-art. NeuroImage 174:587–598. https://doi.org/https://doi.org/10.1016/j.neuroimage.2018.03.001
+9. Nuyts M, Beck MM, Banach A, Thielscher A, Meesen R, Tomasevic L, Siebner HR, Christiansen L (2025) Rostro-
+caudal TMS mapping of immediate transcranial evoked potentials reveals a pericentral crescendo-decrescendo
+pattern. NeuroImage 319:121446. https://doi.org/https://doi.org/10.1016/j.neuroimage.2025.121446
+70. Nelson O, Trabelsi S, S., Kays J, S (2008) Dielectric Spectroscopy of Melons for Potential Quality Sensing. Trans
+ASABE 51(6):2209–2214. https://doi.org/https://doi.org/10.13031/2013.25384
+71. Opitz A, Paulus W, Will S, Antunes A, Thielscher A (2015) Determinants of the electric ﬁeld during transcranial direct
+current stimulation. NeuroImage 109:140–150. https://doi.org/https://doi.org/10.1016/j.neuroimage.2015.01.033
+Page 18/27
+72. Pasquinelli C, Hanson LG, Siebner HR, Lee HJ, Thielscher A (2019) Safety of transcranial focused ultrasound
+stimulation: A systematic review of the state of knowledge from both human and animal studies. Brain
+Stimulation: Basic Translational Clin Res Neuromodulation 12(6):1367–1380.
+https://doi.org/10.1016/j.brs.2019.07.024
+73. Pellow C, Pichardo S, Pike GB (2024) A systematic review of preclinical and clinical transcranial ultrasound
+neuromodulation and opportunities for functional connectomics. Brain Stimul 17(4):734–751.
+https://doi.org/https://doi.org/10.1016/j.brs.2024.06.005
+74. Pichardo S (2023) BabelBrain: An Open-Source Application for Prospective Modeling of Transcranial Focused
+Ultrasound for Neuromodulation Applications. IEEE Trans Ultrason Ferroelectr Freq Control 70(7):587–599.
+https://doi.org/10.1109/TUFFC.2023.3274046
+75. Plaksin M, Kimmel E, Shoham S (2016) Cell-Type-Selective Effects of Intramembrane Cavitation as a Unifying
+Theoretical Framework for Ultrasonic Neuromodulation. Eneuro 3(3). https://doi.org/10.1523/ENEURO.0136-
+15.2016. ENEURO.0136-15.2016
+7. Puonti O, Van Leemput K, Saturnino GB, Siebner HR, Madsen KH, Thielscher A (2020) Accurate and robust whole-
+head segmentation from magnetic resonance images for individualized head modeling. NeuroImage 219:117044.
+https://doi.org/https://doi.org/10.1016/j.neuroimage.2020.117044
+77. Rabut C, Yoo S, Hurt RC, Jin Z, Li H, Guo H, Ling B, Shapiro MG (2020) Ultrasound Technologies for Imaging and
+Modulating Neural Activity. Neuron 108(1):93–110. https://doi.org/10.1016/j.neuron.2020.09.003
+7. Rocchi L, Di Santo A, Brown K, Ibáñez J, Casula E, Rawji V, Di Lazzaro V, Koch G, Rothwell J (2021) Disentangling
+EEG responses to TMS due to cortical and peripheral activations. Brain Stimulation: Basic Translational Clin Res
+Neuromodulation 14(1):4–18. https://doi.org/10.1016/j.brs.2020.10.011
+79. Rohira V, Corominas-Teruel X, Ouarab S, Popa T, Gallea C, Valero-Cabré A, Bracco M (2025) Improving cerebellar
+TMS targeting: MRI-neuronavigation and landmark-based approaches assessed by E-ﬁeld modeling. Brain
+Stimulation: Basic Translational Clin Res Neuromodulation 18(4):1052–1055.
+https://doi.org/10.1016/j.brs.2025.05.010
+0. Sakai ST, Inase M, Tanji J (2002) The relationship between MI and SMA afferents and cerebellar and pallidal
+efferents in the macaque monkey. Somatosens Motor Res 19(2):139–148.
+https://doi.org/10.1080/08990220220131533
+1. Salehinejad MA, Wischnewski M, Ghanavati E, Mosayebi-Samani M, Kuo M-F, Nitsche MA (2021) Cognitive
+functions and underlying parameters of human brain physiology are associated with chronotype. Nat Commun
+12(1):4672. https://doi.org/10.1038/s41467-021-24885-0
+2. Sarica C, Nankoo J-F, Fomenko A, Grippe TC, Yamamoto K, Samuel N, Milano V, Vetkas A, Darmani G, Cizmeci MN,
+Lozano AM, Chen R (2022) Human Studies of Transcranial Ultrasound neuromodulation: A systematic review of
+effectiveness and safety. Brain Stimul 15(3):737–746. https://doi.org/https://doi.org/10.1016/j.brs.2022.05.002
+3. Saturnino GB, Madsen KH, Thielscher A (2021) Optimizing the electric ﬁeld strength in multiple targets for
+multichannel transcranial electric stimulation. J Neural Eng 18(1). https://doi.org/10.1088/1741-2552/abca15
+4. Saturnino GB, Puonti O, Nielsen JD, Antonenko D, Madsen KH, Thielscher A (2019) SimNIBS 2.1: A Comprehensive
+Pipeline for Individualized Electric Field Modelling for Transcranial Brain Stimulation. In S. Makarov, M. Horner, & G.
+Noetscher (Eds.), Brain and Human Body Modeling (pp. 3–25). https://doi.org/10.1007/978-3-030-21293-3
+5. Saturnino GB, Siebner HR, Thielscher A, Madsen KH (2019) Accessibility of cortical regions to focal TES:
+Dependence on spatial position, safety, and practical constraints. NeuroImage 203(September):116183.
+https://doi.org/10.1016/j.neuroimage.2019.116183
+Page 19/27
+. Sayed Ahmed M, Shahab S (2025) Dynamic and Reconﬁgurable Acoustic Fields Enabled by Morphing Fluidic
+Holographic Lenses. Adv Mater Technol 10(22):e00741. https://doi.org/https://doi.org/10.1002/admt.202500741
+7. Schmahmann JD, Doyon J, McDonald D, Holmes C, Lavoie K, Hurwitz AS, Kabani N, Toga A, Evans A, Petrides M
+(1999) Three-Dimensional MRI Atlas of the Human Cerebellum in Proportional Stereotaxic Space. NeuroImage
+10(3):233–260. https://doi.org/https://doi.org/10.1006/nimg.1999.0459
+. Schmid FR, Crone JS (2025) A shift towards more precision: Addressing the profound implications of brain shift in
+model-based planning for ultrasonic brain stimulation. Brain Stimulation: Basic Translational Clin Res
+Neuromodulation 18(2):276–277. https://doi.org/10.1016/j.brs.2025.02.013
+9. Schnaudigel S, Preul C, Ugur T, Mentzel HJ, Witte OW, Tittgemeyer M, Hagemann G (2010) Positional Brain
+Deformation Visualized With Magnetic Resonance Morphometry. Neurosurgery, 66(2).
+https://journals.lww.com/neurosurgery/fulltext/2010/02000/positional_brain_deformation_visualized_with.27.aspx
+90. Schurger A, Hu P, Ben, Pak J, Roskies AL (2021) What Is the Readiness Potential? Trends Cogn Sci 25(7):558–570.
+https://doi.org/https://doi.org/10.1016/j.tics.2021.04.001
+91. Sherman SM, Guillery RW (1996) Functional organization of thalamocortical relays. J Neurophysiol 76(3):1367–
+1395. https://doi.org/10.1152/jn.1996.76.3.1367
+92. Shine JM (2021) The thalamus integrates the macrosystems of the brain to facilitate complex, adaptive brain
+network dynamics. Prog Neurobiol 199:101951. https://doi.org/https://doi.org/10.1016/j.pneurobio.2020.101951
+93. Siddiqi SH, Khosravani S, Rolston JD, Fox MD (2024) The future of brain circuit-targeted therapeutics.
+Neuropsychopharmacology 49(1):179–188. https://doi.org/10.1038/s41386-023-01670-9
+94. Siebner HR, Bergmann TO, Bestmann S, Massimini M, Johansen-Berg H, Mochizuki H, Bohning DE, Boorman ED,
+Groppa S, Miniussi C, Pascual-Leone A, Huber R, Taylor PCJ, Ilmoniemi RJ, De Gennaro L, Strafella AP, Kähkönen S,
+Klöppel S, Frisoni GB, Rossini PM (2009) Consensus paper: Combining transcranial stimulation with neuroimaging.
+Brain Stimulation: Basic Translational Clin Res Neuromodulation 2(2):58–80.
+https://doi.org/10.1016/j.brs.2008.11.002
+95. Siebner HR, Funke K, Aberra AS, Antal A, Bestmann S, Chen R, Classen J, Davare M, Di Lazzaro V, Fox PT, Hallett M,
+Karabanov AN, Kesselheim J, Beck MM, Koch G, Liebetanz D, Meunier S, Miniussi C, Paulus W, Ugawa Y (2022)
+Transcranial magnetic stimulation of the brain: What is stimulated? – A consensus and critical position paper. Clin
+Neurophysiol 140:59–97. https://doi.org/https://doi.org/10.1016/j.clinph.2022.04.022
+9. Silvanto J, Pascual-Leone A (2008) State-Dependency of Transcranial Magnetic Stimulation. Brain Topogr 21(1):1–
+10. https://doi.org/10.1007/s10548-008-0067-0
+97. Sorum B, Rietmeijer RA, Gopakumar K, Adesnik H, Brohawn SG (2021) Ultrasound activates mechanosensitive
+TRAAK K+ channels through the lipid membrane. Proceedings of the National Academy of Sciences, 118(6),
+e2006980118. https://doi.org/10.1073/pnas.2006980118
+9. Stoodley CJ, Desmond JE, Guell X, Schmahmann JD (2022) Functional Topography of the Human Cerebellum
+Revealed by Functional Neuroimaging Studies. In: Manto MU, Gruol DL, Schmahmann JD, Koibuchi N, Sillitoe RV
+(eds) Handbook of the Cerebellum and Cerebellar Disorders. Springer International Publishing, pp 797–833.
+https://doi.org/10.1007/978-3-030-23810-0_30
+99. Strick PL, Dum RP, Fiez JA (2009) Cerebellum and Nonmotor Function. Annual Review of Neuroscience, 32(Volume
+32, 2009), 413–434. https://doi.org/https://doi.org/10.1146/annurev.neuro.31.060407.125606
+100. Tai C-H, Tseng S-H (2022) Cerebellar deep brain stimulation for movement disorders. Neurobiol Dis 175:105899.
+https://doi.org/https://doi.org/10.1016/j.nbd.2022.105899
+101. Tan H, Wade C, Brown P (2016) Post-Movement Beta Activity in Sensorimotor Cortex Indexes Conﬁdence in the
+Estimations from Internal Models. J Neurosci 36(5):1516. https://doi.org/10.1523/JNEUROSCI.3204-15.2016
+Page 20/27
+102. Tang KWK, Jeong J, Hsieh J-C, Yao M, Ding H, Wang W, Liu X, Pyatnitskiy I, He W, Moscoso-Barrera WD, Lozano AR,
+Artman B, Huh H, Wilson PS, Wang H (2025) Bioadhesive hydrogel-coupled and miniaturized ultrasound transducer
+system for long-term, wearable neuromodulation. Nat Commun 16(1):4940. https://doi.org/10.1038/s41467-025-
+60181-x
+103. Thut G, Bergmann TO, Fröhlich F, Soekadar SR, Brittain JS, Valero-Cabré A, Sack AT, Miniussi C, Antal A, Siebner HR,
+Ziemann U, Herrmann CS (2017) Guiding transcranial brain stimulation by EEG/MEG to interact with ongoing brain
+activity and associated functions: A position paper. Clin Neurophysiol 128(5):843–857.
+https://doi.org/10.1016/j.clinph.2017.01.003
+104. Thut G, Veniero D, Romei V, Miniussi C, Schyns P, Gross J (2011) Rhythmic TMS causes local entrainment of natural
+oscillatory signatures. Curr Biol 21(14):1176–1185. https://doi.org/10.1016/j.cub.2011.05.049
+105. Treeby BE, Cox BT (2010) k-Wave: MATLAB toolbox for the simulation and reconstruction of photoacoustic wave
+ﬁelds. J Biomed Opt 15(2):021314. https://doi.org/10.1117/1.3360308
+10. Tremblay S, Rogasch NC, Premoli I, Blumberger DM, Casarotto S, Chen R, Di Lazzaro V, Farzan F, Ferrarelli F,
+Fitzgerald PB, Hui J, Ilmoniemi RJ, Kimiskidis VK, Kugiumtzis D, Lioumis P, Pascual-Leone A, Pellicciari MC, Rajji T,
+Thut G, Daskalakis ZJ (2019) Clinical utility and prospective of TMS–EEG. Clin Neurophysiol 130(5):802–844.
+https://doi.org/https://doi.org/10.1016/j.clinph.2019.01.001
+107. Turrigiano GG (2008) The Self-Tuning Neuron: Synaptic Scaling of Excitatory Synapses. Cell 135(3):422–435.
+https://doi.org/10.1016/j.cell.2008.10.008
+10. Turrigiano GG, Nelson SB (2004) Homeostatic plasticity in the developing nervous system. Nat Rev Neurosci
+5(2):97–107. https://doi.org/10.1038/nrn1327
+109. Van Hoornweder S, Cappozzo V, De Herde L, Puonti O, Siebner HR, Meesen RLJ, Thielscher A (2024) Head and
+shoulders—The impact of an extended head model on the simulation and optimization of transcranial electric
+stimulation. Imaging Neuroscience, 2, imag-2-00379. https://doi.org/10.1162/imag_a_00379
+110. Veniero D, Bortoletto M, Miniussi C (2009) TMS-EEG co-registration: On TMS-induced artifact. Clin Neurophysiol
+120(7):1392–1399. https://doi.org/https://doi.org/10.1016/j.clinph.2009.04.023
+111. Vosskuhl J, Strüber D, Herrmann CS (2018) Non-invasive Brain Stimulation: A Paradigm Shift in Understanding
+Brain Oscillations. Front Hum Neurosci 12(May):1–19. https://doi.org/10.3389/fnhum.2018.00211
+112. Wessel MJ, Hummel FC (2018) Non-invasive Cerebellar Stimulation: a Promising Approach for Stroke Recovery?
+Cerebellum 17(3):359–371. https://doi.org/10.1007/s12311-017-0906-1
+113. Yaakub SN, White TA, Kerfoot E, Verhagen L, Hammers A, Fouragnan EF (2023) Pseudo-CTs from T1-weighted MRI
+for planning of low-intensity transcranial focused ultrasound neuromodulation: An open-source tool. Brain
+Stimulation: Basic Translational Clin Res Neuromodulation 16(1):75–78. https://doi.org/10.1016/j.brs.2023.01.838
+114. Yokoyama Y, Yamada Y, Kosugi K, Yamada M, Narita K, Nakahara T, Fujiwara H, Toda M, Jinzaki M (2021) Effect of
+gravity on brain structure as indicated on upright computed tomography. Sci Rep 11(1):392.
+https://doi.org/10.1038/s41598-020-79695-z
+115. Yoo S, Mittelstein DR, Hurt RC, Lacroix J, Shapiro MG (2022) Focused ultrasound excites cortical neurons via
+mechanosensitive calcium accumulation and ion channel ampliﬁcation. Nat Commun 13(1):493.
+https://doi.org/10.1038/s41467-022-28040-1
+11. Zappalá S, Bennion NJ, Potts MR, Wu J, Kusmia S, Jones DK, Evans SL, Marshall D (2021) Full-ﬁeld MRI
+measurements of in-vivo positional brain shift reveal the signiﬁcance of intra-cranial geometry and head
+orientation for stereotactic surgery. Sci Rep 11(1):17684. https://doi.org/10.1038/s41598-021-97150-5
+117. Zrenner C, Desideri D, Belardinelli P, Ziemann U (2018) Real-time EEG-deﬁned excitability states determine eﬃcacy
+of TMS-induced plasticity in human motor cortex. Brain Stimulation: Basic Translational Clin Res Neuromodulation
+Page 21/27
+11(2):374–389. https://doi.org/10.1016/j.brs.2017.11.016
+Figures
+Figure 1
+Spatial transducer optimization workﬂow for cerebellar tFUS human delivery. Anatomical, and tissue-density related
+prior information, together with complementary functional or structural imaging, is required as an initial step to inform
+stimulation planning and to evaluate safety constraints. Individual CT or MR-PETRA/ZTE acquisitions are required to
+estimate subject-speciﬁc skull density and derive acoustic tissue properties. In parallel, high-resolution structural
+anatomical imaging (e.g., T1- and T2-weighted, SWI, DWI and fMRI) is necessary to identify target structures in subject-
+native space and neuronavigation. Structural imaging also supports the reconstruction of ﬁnite element models (FEM),
+required for geometry-based numerical simulations and optimization procedures. Ideal acoustic scalp “sweet spots” of
+transducer position and trajectory can be identiﬁed through geometric exploration of brain structures, favoring regions
+with maximal beam convergence and minimal phase aberration. Quantiﬁcation of angular difference between skin and
+skull surface, transducer angular tilt, transducer range, skin elements normally intersecting target nuclei, and skull
+Page 22/27
+elements normally intersecting target nuclei together with its skin origins (i.e., backward skull-skin intersection) can be
+employed to identify geometrical sweet-spots for cerebellar targeting. Identiﬁed trajectories must be evaluated
+simulating the forward propagation of the beam. Finally, mechanical adjustments, steering or phase correction can be
+employed to further optimize transducer positioning when necessary. T1w T1-weighted imaging; T2w: T2-weighted
+imaging; SWI: susceptibility-weighted imaging; PETRA: pointwise encoding time reduction with radial acquisition; CT:
+computed tomography; DWI: diffusion-weighted imaging; fMRI: functional magnetic resonance imaging; MRI: magnetic
+resonance imaging; FDTD: Finite-Difference Time-Domain.
+Figure 2
+Transducer comparison for cerebellar dentate nucleus targeting. Multiple transducer models are currently in use and
+commercially available, with different ranges, fundamental frequencies and focal volumes. Here, we systematically
+evaluated the suitability of ﬁve commonly used transducers for targeting the anterior-inferior-lateral region of the DN,
+using an MNI152 template brain model (see Supplementary Material 1 for methodological details). (A) Simulated
+acoustic intensity distributions for the ﬁve evaluated transducers (CTX250, CTX500, Pulse80 single-element, H317, and
+DPX500). For visualization consistency, displayed intensities are restricted to the -3 dB focal region (corresponding to a
+0.5 fractional threshold of the normalized 0-10 W/cm² intensity range). Individual transducer ﬁelds and their spatial
+overlap are shown relative to the segmented dentate nucleus mask (blue-green color coded), with the intended target
+location. (B) Example functional connectivity map of the targeted dentate nucleus subregion obtained from the -3dB to
+whole brain connectivity map overlap across tested transducers (positive clusters are displayed in red, while negative
+clusters in blue). Functional connectivity proﬁle further exempliﬁes the potential of tFUS for the exploration cerebellar
+networks beyond motor functions and networks, according to the example targeted anterior-inferior-lateral DN
+subregion on this simulation (functional connectivity maps were obtained from NeuroSynth Database). (C) Top
+panel:radar plot summarizing the relative performance of each transducer across four normalized metrics: maximum
+effective range, -3dB focal volume, -1dB target overlap, and focus-target distance. Metrics were normalized using min-
+max scaling, with directions adjusted such that higher values (i.e., more peripheral positions on the radar plot)
+Page 23/27
+consistently indicate more favorable performance; accordingly, greater range and -1dB overlap, as well as smaller -3dB
+volume and focus-target distance, were treated as optimal. Each radar axis spans from 0 (worst, plot center) to 1 (best,
+outer ring). Individual transducer proﬁles are shown as colored polygons. The dashed black polygon represents an
+idealized performance pattern, deﬁned as the mean normalized performance of the Pareto-optimal (i.e., optimized
+pattern) transducers identiﬁed within the small, tested set. Larger enclosed areas indicate a more favorable overall
+trade-off between focality, targeting accuracy, and effective operating range. Bottom panel: bar plots showing the
+absolute (non-normalized) values of the four evaluated metrics in each transducer.
+Figure 3
+Parametric selection of tFUS and state dependency. Stimulation parameters, such as pulse length, amplitude,
+waveform, pulse repetition intervals or pulse train repetition intervals must be deﬁned pre-experimentally according to
+safety constrains and the desired biological effect. However, internal and external contextual factors can condition
+neuromodulation response and direction, even in the presence of identical stimulation parameters. Thus, ongoing brain
+states, pharmacological inﬂuences, and temporal alignment of stimulation with task demands or behavioral states
+needs to be controlled for precise and predictable stimulation effects. Finally, monitoring of ultrasound-induced effects,
+in particular circuit-level oscillatory dynamics and behavioral outcomes, provides critical feedback for assessing target
+engagement and enable iterative, subject-speciﬁc closed-loop parameter reﬁnement.
+Page 24/27
+Figure 4
+Effects of transducer misalignment on targeting accuracy. Consecutive registration of tFUS to MRI enables off-scanner
+ultrasound stimulation but may compromise targeting precision. Even minor discrepancies between imaging space and
+physical space can result in suboptimal transducer placement, including small positional offsets, angular
+misalignment, or inadequate acoustic coupling. To investigate the impact of brain displacement and transducer
+misalignment, we simulated ultrasound propagation under conditions of transducer displacement. Using the target
+deﬁned in Figure 2 (anterior-inferior-lateral region of the dentate nucleus; MNI coordinates: x = -16, y = -54, z = -37), we
+evaluated how misalignment affects stimulation accuracy. Simulations were conducted using the DPX500 transducer
+and the same MNI template model described previously. Stimulation inaccuracy was assessed by introducing spatial
+shifts of the transducer along the X and Y axes. The resulting -3 dB volume of the normalized in situ derated pressure is
+shown to illustrate the effects. A.The top panel shows the optimized beam trajectory, with the transducer centered in
+the X, Y, and Z planes. B. The center-left panel illustrates beam propagation with small positional deviations (+1 mm),
+including shifts along the Y axis, X axis, and combined X+Y displacement relative to the optimized position. The center-
+right panel shows larger misalignments (+3 mm), again along the Y axis, X axis, and combined X+Y displacement. Note
+that, according to offset = height × tan(θ), the focal displacement resulting from angular tilt of the transducer can be
+estimated (assuming free-water conditions). Accordingly, even when the transducer is properly centered, a 1° tilt toward
+the +X plane will shift the focal spot along the positive X axis as a function of propagation depth. At an approximate
+depth of 60 mm (i.e., average skin to dentate distance), this results in a lateral displacement of ~1 mm along the +X
+axis, similar to the simulated pressure ﬁeld produced by a +1 mm lateral transducer shift. Similarly, a physical
+displacement of the transducer by +3 mm along the X axis produces an effect equivalent to a ~3° tilt at the centered
+position, resulting in an approximate 3 mm lateral shift of the focal beam at ~60 mm depth. C. The bottom-left panel
+shows the fractional percentage overlap (ranging from 0 to 1) between the -1 dB focal volume and the dentate nuclei
+across all simulated conditions. The bottom-right panel presents the Euclidean distance (mm) between the peak
+intensity location and the intended MNI target coordinates for each condition. Notably, a 3 mm misalignment critically
+Page 25/27
+impairs targeting accuracy, resulting in increased focal displacement and minimal overlap with the target region.
+Furthermore, skull heterogeneity may introduce subject-speciﬁc phase aberrations and refraction effects that are not
+consistent across individuals. This variability underscores the importance of individualized biophysical simulations and
+real-time monitoring of target engagement.
+Figure 5
+Electroencephalography target engagement monitoring during tFUS interventions: General EEG assessment
+opportunities. Concurrent and/or consecutive EEG recordings can be used to monitor the neuromodulatory effects of
+tFUS in deep cerebellar nuclei. Although direct electrophysiological signatures arising from the deep cerebellar nuclei
+are diﬃcult to capture with scalp EEG, stimulation-induced network-level responses can provide an indirect yet speciﬁc
+readout of tFUS effects. EEG offers a wide range of unexplored analytical approaches for target engagement
+monitoring, including phase-based measures (e.g., inter-trial phase coherence or connectivity metrics), frequency-
+domain oscillatory analyses (e.g., time-frequency power domains, cross-frequency-phase schemes, etc.), or
+characterization of aperiodic signal components. Finally, although time-, phase-, frequency- and aperiodic features can
+be analyzed independently, neural communication is inherently non-linear, and interactions across these domains may
+provide further critical insight into the modulatory effects of ultrasound stimulation. For instance, phase-to-phase
+coupling within or across different frequency ranges, phase-to-amplitude coupling, or amplitude-to-amplitude coupling
+(AAC), offer further opportunities for the characterization of tFUS effects, providing a multidimensional framework for
+characterizing complex neural communication dynamics.
+Page 26/27
+Figure 6
+EEG target engagement monitoring opportunities during cerebellar tFUS. Established models of cerebellar motor
+function and connectivity indicate that the dentate nucleus is functionally linked to the motor cortex via disynaptic
+pathways through the ventrolateral thalamic nuclei. During voluntary movement and visuomotor tasks, readiness
+potentials and/or contingent negative variation, beta and mu rhythms constitute well-characterized electrophysiological
+signatures of local network activity. Modulation of motor dentate pathways can therefore be assessed indirectly at the
+cortical level, serving as candidate markers of dentate nucleus target engagement. Beyond motor networks, this
+Page 27/27
+networked framework further enables monitoring and spectro-spatial mapping of tFUS-induced effects across non-
+motor distributed cerebellar-cortical systems.
+Supplementary Files
+This is a list of supplementary ﬁles associated with this preprint. Click to download.
+SupplementaryMaterials.docx

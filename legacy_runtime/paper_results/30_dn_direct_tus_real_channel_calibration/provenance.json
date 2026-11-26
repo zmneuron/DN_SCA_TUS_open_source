@@ -1,0 +1,26 @@
+{
+  "generated_at_utc": "2026-06-14T09:29:02Z",
+  "module": "30_dn_direct_tus_real_channel_calibration",
+  "seed": 300001,
+  "outputs": {
+    "dn_real_channel_parameter_table": "source-workspace:\\paper_results\\30_dn_direct_tus_real_channel_calibration\\dn_real_channel_parameter_table.csv",
+    "dn_ttype_kca_calibration": "source-workspace:\\paper_results\\30_dn_direct_tus_real_channel_calibration\\dn_ttype_kca_calibration.csv",
+    "dn_real_channel_state_trace": "source-workspace:\\paper_results\\30_dn_direct_tus_real_channel_calibration\\dn_real_channel_state_trace.csv",
+    "dn_trpc6_piezo_missingness_matrix": "source-workspace:\\paper_results\\30_dn_direct_tus_real_channel_calibration\\dn_trpc6_piezo_missingness_matrix.csv",
+    "dn_sonic_recruitment_audit": "source-workspace:\\paper_results\\30_dn_direct_tus_real_channel_calibration\\dn_sonic_recruitment_audit.csv",
+    "dn_real_channel_gate_matrix": "source-workspace:\\paper_results\\30_dn_direct_tus_real_channel_calibration\\dn_real_channel_gate_matrix.csv",
+    "dn_real_channel_gate_summary": "source-workspace:\\paper_results\\30_dn_direct_tus_real_channel_calibration\\dn_real_channel_gate_summary.json",
+    "report": "source-workspace:\\paper_results\\30_dn_direct_tus_real_channel_calibration\\dn_real_channel_calibration_report_zh.md",
+    "boundary": "source-workspace:\\paper_results\\30_dn_direct_tus_real_channel_calibration\\dn_real_channel_mechanism_boundary_zh.md",
+    "provenance": "source-workspace:\\paper_results\\30_dn_direct_tus_real_channel_calibration\\provenance.json"
+  },
+  "source_files": {
+    "pysonic_dn_e": "source-workspace:\\PySONIC\\PySONIC\\neurons\\dcn_proj.py",
+    "pysonic_dn_i": "source-workspace:\\PySONIC\\PySONIC\\neurons\\dcn_int.py",
+    "nestml_ca_ahp": "source-workspace:\\cerebellar_models\\nest_models\\eglif_cond_alpha_multisyn_ca.nestml",
+    "pysonic_sensitivity": "source-workspace:\\PySONIC\\sensitivity_sonic_results.csv",
+    "branch29_proxy_gate": "source-workspace:\\paper_results\\29_dn_direct_tus_biophysical_calibration\\gate_summary.json"
+  },
+  "claim_boundary": "real-channel calibration audit; no treatment claim; no full DN direct TUS accepted window",
+  "figure_dir_default": "source-workspace:historical-external-path"
+}

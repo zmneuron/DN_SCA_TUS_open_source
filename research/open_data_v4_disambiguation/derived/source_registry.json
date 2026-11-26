@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "zenodo-14004997-trpc6",
+      "doi": "10.5281/zenodo.14004997",
+      "license": "CC-BY-4.0",
+      "route": "direct_cellular"
+    },
+    {
+      "id": "radboud-jh6z-yh31",
+      "doi": "10.34973/jh6z-yh31",
+      "license": "CC-BY-4.0",
+      "route": "auditory_masking"
+    },
+    {
+      "id": "harvard-dvn-380AEI",
+      "doi": "10.7910/DVN/380AEI",
+      "license": "CC0-1.0",
+      "route": "somatosensory_target_and_auditory_control"
+    }
+  ],
+  "unavailable_direct_sources": [
+    {
+      "id": "PMC13159160",
+      "reason": "data available from corresponding author on reasonable request"
+    },
+    {
+      "id": "OSF-4qsed",
+      "reason": "public paper link found but API/download access returned HTTP 401 in this environment"
+    }
+  ]
+}

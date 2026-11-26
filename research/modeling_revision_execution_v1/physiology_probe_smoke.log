@@ -1,0 +1,66 @@
+
+Oct 11 08:47:40 Install [Info]: 
+    loaded module 
+    /root/work/DN_SCA_TUS_open_source/.local/nest_module/cerebmodule.so
+
+Oct 11 08:47:40 eglif_cond_alpha_multisyn_ca [Warning]: 
+    Simulation resolution has changed. Internal state and parameters of the 
+    model have been reset!
+
+Oct 11 08:47:40 eglif_cond_alpha_multisyn_ca_dn_tus [Warning]: 
+    Simulation resolution has changed. Internal state and parameters of the 
+    model have been reset!
+
+Oct 11 08:47:40 eglif_cond_alpha_multisyn [Warning]: 
+    Simulation resolution has changed. Internal state and parameters of the 
+    model have been reset!
+
+Oct 11 08:47:40 SimulationManager::set_status [Info]: 
+    Temporal resolution changed from 0.1 to 0.1 ms.
+
+Oct 11 08:47:40 NodeManager::prepare_nodes [Info]: 
+    Preparing 3 nodes for simulation.
+
+Oct 11 08:47:40 SimulationManager::start_updating_ [Info]: 
+    Number of local nodes: 3
+    Simulation time (ms): 3000
+    Number of OpenMP threads: 1
+    Number of MPI processes: 1
+
+Oct 11 08:47:41 SimulationManager::run [Info]: 
+    Simulation finished.
+dn_e_intrinsic {"rate_hz": 50.4, "first_spike_latency_ms": 16.799999999999955, "isi_median_ms": 20.199999999999932, "isi_cv": 0.1385219157456944, "isi_cv2": 0.18084776972773786, "isi_count": 125, "burst_fraction": 0.0}
+
+Oct 11 08:47:41 Install [Info]: 
+    loaded module 
+    /root/work/DN_SCA_TUS_open_source/.local/nest_module/cerebmodule.so
+
+Oct 11 08:47:41 eglif_cond_alpha_multisyn_ca [Warning]: 
+    Simulation resolution has changed. Internal state and parameters of the 
+    model have been reset!
+
+Oct 11 08:47:41 eglif_cond_alpha_multisyn_ca_dn_tus [Warning]: 
+    Simulation resolution has changed. Internal state and parameters of the 
+    model have been reset!
+
+Oct 11 08:47:41 eglif_cond_alpha_multisyn [Warning]: 
+    Simulation resolution has changed. Internal state and parameters of the 
+    model have been reset!
+
+Oct 11 08:47:41 SimulationManager::set_status [Info]: 
+    Temporal resolution changed from 0.1 to 0.1 ms.
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "<stdin>", line 5, in <lambda>
+  File "/root/work/DN_SCA_TUS_open_source/src/dn_sca_tus/benchmark/physiology.py", line 97, in synapse_response
+    applied.append(_connect(nest,source,cell,synapse,weight))
+  File "/root/work/DN_SCA_TUS_open_source/src/dn_sca_tus/benchmark/physiology.py", line 83, in _connect
+    nest.Connect(source, cell, syn_spec=spec)
+  File "/root/.cache/dn-sca-tus-arm64/lib64/python3.10/site-packages/nest/ll_api.py", line 216, in stack_checker_func
+    return f(*args, **kwargs)
+  File "/root/.cache/dn-sca-tus-arm64/lib64/python3.10/site-packages/nest/lib/hl_api_connections.py", line 289, in Connect
+    sr("Connect")
+  File "/root/.cache/dn-sca-tus-arm64/lib64/python3.10/site-packages/nest/ll_api.py", line 103, in catching_sli_run
+    raise exceptionCls(commandname, message)
+nest.lib.hl_api_exceptions.NESTErrors.IllegalConnection: IllegalConnection in SLI function Connect_g_g_D_D: Creation of connection is not possible because:
+The target node or synapse model does not support spike input.

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "status": "2026_cerebellar_tus_network_competitor_evidence_available_without_direct_dn_recording",
+  "generated_date": "2026-07-31",
+  "sources": {
+    "rat_cerebellar_tus_article": {
+      "doi": "10.1016/j.brs.2026.103097",
+      "pubmed_id": 41962834,
+      "publication_date": "2026-04-08",
+      "version_of_record_license": "CC BY-NC-ND 4.0",
+      "public_raw_data_found": false,
+      "public_supplement_found": false,
+      "direct_dn_recording_reported_in_public_abstract": false,
+      "target": "cerebellum-targeted tFUS",
+      "recording_target": "hippocampal electrophysiology",
+      "parameters": {
+        "frequency_khz": 500,
+        "duty_cycle_percent": 50,
+        "duration_ms": 500,
+        "prf_hz": [
+          1000,
+          10000
+        ],
+        "interstimulus_interval_seconds": 10
+      },
+      "reported_direction": {
+        "ten_khz_cerebellar_activation": true,
+        "ten_khz_remote_hippocampal_inhibition": true,
+        "one_khz_remote_hippocampal_inhibition": false,
+        "remote_effect_mainly_cerebellar_cortex_not_deep_nucleus": true
+      }
+    },
+    "human_dcn_framework_preprint": {
+      "doi": "10.21203/rs.3.rs-9650438/v1",
+      "publication_date": "2026-05-11",
+      "license": "CC BY 4.0",
+      "type": "methodological preprint",
+      "experimental_direct_dn_response_dataset": false,
+      "role": "targeting, experimental-design and EEG-monitoring framework only"
+    },
+    "safe_fus_repository": {
+      "repository": "XavierCorominas/SAFE-FUS",
+      "processing_code_available": true,
+      "raw_eeg_data_available": false,
+      "license_declared": false,
+      "scope": "tFUS-EEG pulse-artifact cleaning example",
+      "readme_mentions_onset_offset_artifact_interpolation": true
+    }
+  },
+  "mechanism_decision": {
+    "prf_dependent_cerebellar_network_modulation_supported": true,
+    "cerebellar_cortex_route_required_as_competitor": true,
+    "deep_cerebellar_nucleus_is_dominant_remote_route_supported": false,
+    "direct_dn_ultrasound_response_identified": false,
+    "direct_vs_auditory_somatosensory_disambiguated": false,
+    "absolute_dn_parameter_fit_allowed": false,
+    "direct_dn_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  },
+  "formal_boundary": [
+    "The rat study records hippocampal responses after cerebellar targeting and is not a direct DN electrophysiology dataset.",
+    "The reported cortical-versus-deep-nucleus mediation direction is retained as an upstream network competitor, not as a DN effect-size fit.",
+    "The human DCN preprint is a methodological framework and does not supply experimental target-engagement data.",
+    "The SAFE-FUS repository supplies processing code without a declared repository license or public raw EEG dataset."
+  ],
+  "source_hashes": {
+    "research/open_data_v29_2026_cerebellar_tus_update/metadata/SAFE-FUS_README.md": "e562135432e366b072939b44933fe9d0c407af7d8bc5559a54a73a248d4c564e",
+    "research/open_data_v29_2026_cerebellar_tus_update/metadata/crossref_cerebellar_hippocampus_2026.json": "978ff7da820c951e5eeb586e9297d639d2796e6f12c484c2af7253e2ccc3593a",
+    "research/open_data_v29_2026_cerebellar_tus_update/metadata/crossref_dn_framework_2026.json": "6e3209ad02147c1229858ef4f04307ea9cc8bd19332367817d7b781791d7e8a5",
+    "research/open_data_v29_2026_cerebellar_tus_update/metadata/europepmc_cerebellar_hippocampus_2026.json": "f7939bbcc72bd5f3c29e7dab559869dd6e6fca2e8d893a6df57e3f6546ee33af",
+    "research/open_data_v29_2026_cerebellar_tus_update/metadata/github_safe_fus.json": "9061871ef162cbca9396bca6f5d1680ab43c3d73db951969f5da4bd66db77e20",
+    "research/open_data_v29_2026_cerebellar_tus_update/metadata/github_safe_fus_contents.json": "3235974ec2dc6468224bbc6570cf9427c49d6aa3db0e4bd6e554997e06aa908e",
+    "research/open_data_v29_2026_cerebellar_tus_update/metadata/pubmed_41962834.txt": "95811563df222b11a3f8367a0a6f5f342ef03d4b00f1260712d74b54639c9b40"
+  }
+}

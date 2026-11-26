@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "status": "dual_preprint_versions_verified_no_formal_publication_or_open_raw_EEG_repository",
+  "frozen_on": "2026-08-01",
+  "publication": {
+    "title": "Deep cerebellar tFUS engages cortical circuits via convergent local and sensory-driven mechanisms",
+    "authors": [
+      "Anvar Sariev",
+      "Hongchae Baek",
+      "Dajung Jung",
+      "Hyungmin Kim",
+      "Alexandr Pak"
+    ],
+    "biorxiv_doi": "10.1101/2025.11.15.688639",
+    "biorxiv_version": "1",
+    "biorxiv_posted_date": "2025-11-16",
+    "biorxiv_license": "cc_by_nc_nd",
+    "biorxiv_published": "NA",
+    "research_square_doi": "10.21203/rs.3.rs-8129088/v1",
+    "research_square_posted_date": "2025-12-16",
+    "formal_publication_doi": null
+  },
+  "version_lineage": {
+    "supported": [
+      "The bioRxiv and Research Square records have the same title and author order.",
+      "Both Crossref records are posted-content preprints."
+    ],
+    "not_supported": [
+      "No publication relation field links either preprint to a formal journal article.",
+      "File identity and animal-data identity between the two preprints are not assumed."
+    ]
+  },
+  "repository_audit": {
+    "verified_zero_result_sources": [
+      "DataCite",
+      "DANDI",
+      "Dryad",
+      "GitHub repositories",
+      "GitHub issues"
+    ],
+    "error_sources_not_counted_as_zero": {
+      "Zenodo": "HTTP 400 validation response",
+      "Figshare": "HTTP 403 HTML response"
+    },
+    "europe_pmc": {
+      "has_pdf": "N",
+      "has_supplement": "N",
+      "has_database_cross_references": "N"
+    },
+    "openalex_datasets": null,
+    "verified_open_raw_EEG_repository_count": 0
+  },
+  "mechanistic_interpretation": {
+    "allowed": [
+      "Qualitative competition between auditory-only, target-only and convergent local-plus-sensory models.",
+      "Design of future same-animal direct, auditory, somatosensory and dose-matched off-focus controls."
+    ],
+    "forbidden": [
+      "Treat LCN-target remote EEG as a direct LCN or DN cellular recording.",
+      "Treat AUD targeting as a dose-matched DN off-focus or somatosensory-only control.",
+      "Estimate direct-versus-auditory fractions from aggregate EEG figures.",
+      "Transfer the sonication parameters into a formal DN enhancement or suppression window.",
+      "Open direct DN optimization or formal candidate promotion."
+    ]
+  },
+  "gates": {
+    "biorxiv_v1_metadata_verified": true,
+    "research_square_v1_metadata_verified": true,
+    "same_title_verified": true,
+    "same_author_order_verified": true,
+    "dual_preprint_versions_verified": true,
+    "formal_publication_found": false,
+    "biorxiv_published_relation_available": false,
+    "crossref_relation_available": false,
+    "exact_title_search_contains_only_known_preprints": true,
+    "datacite_verified_zero_results": true,
+    "dandi_verified_zero_results": true,
+    "dryad_verified_zero_results": true,
+    "github_repository_verified_zero_results": true,
+    "github_issue_verified_zero_results": true,
+    "zenodo_query_completed": false,
+    "zenodo_error_not_zero": true,
+    "figshare_query_completed": false,
+    "figshare_error_not_zero": true,
+    "europe_pmc_open_data_links_available": false,
+    "openalex_dataset_link_available": false,
+    "verified_open_raw_EEG_repository_count": 0,
+    "direct_LCN_or_DN_recording_available": false,
+    "auditory_route_excluded": false,
+    "somatosensory_route_excluded": false,
+    "parameter_transfer_to_DN_protocol_allowed": false,
+    "direct_DN_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  },
+  "next_actions": [
+    "Keep the author raw-EEG request route manual and record any response as a new immutable evidence pack.",
+    "Repeat failed Zenodo and Figshare searches before claiming an exhaustive repository-negative result.",
+    "Require direct DN subtype recordings with local dose and auditory, somatosensory and off-focus controls before DN optimization."
+  ],
+  "source_hashes": {
+    "research/open_data_v48_lcn_version_repository_refresh/derived/lcn_version_repository_refresh_contract.json": "f93b9cfcf41c9eacf2b3a0811f3009d7f9b354127c76ef06cbab2769957d7599",
+    "research/open_data_v48_lcn_version_repository_refresh/metadata/search/query_manifest.json": "6eaf7ddadd91d02eb05865fbc60217e13ae475f397bcf9233326cdd846879ff1",
+    "research/open_data_v6_lcn_convergent/derived/lcn_auditory_convergent_evidence.json": "a9c7d47e7efcb043ddc23cb72f1f1e868abc2f733bc723c7a1b582173bf64646",
+    "research/open_data_v48_lcn_version_repository_refresh/metadata/api/biorxiv_details.json": "b602b27a2f52b953e149a54dac61f0319cbcf29fe6d4ec9b8828cb53fa7795ae",
+    "research/open_data_v48_lcn_version_repository_refresh/metadata/api/crossref_biorxiv.json": "4a4970e44f6f15e401b8a6f2afcb7bff144da74431768f898aab3e49e317a54b",
+    "research/open_data_v48_lcn_version_repository_refresh/metadata/api/crossref_researchsquare.json": "84af074b96f944a24dfe5b462f05644262af904f3be86a830d021acfcf3005c7",
+    "research/open_data_v48_lcn_version_repository_refresh/metadata/api/crossref_title.json": "5f53fdbcf7caf7a13cc21fbbc06bee91fa4b29524d71105b10f17b103f0abd25",
+    "research/open_data_v48_lcn_version_repository_refresh/metadata/api/dandi_title.json": "0595424161ea863805d9b92c0e52d7aa1e3c46ec58cd8f0d6933759006a5fb74",
+    "research/open_data_v48_lcn_version_repository_refresh/metadata/api/datacite_title.json": "ab79fff58a989f6768d258df9e9977037634260eb9a8bfd64592b0e7acc80af3",
+    "research/open_data_v48_lcn_version_repository_refresh/metadata/api/dryad_title.json": "e3580d54e4b725f96181b46c75e0fc89c79cd49da366ac861d6f1a51f9f291dc",
+    "research/open_data_v48_lcn_version_repository_refresh/metadata/api/europepmc_biorxiv.json": "62492c9e1a81e771a499a968a9b484130563a0815fadf1d40f73a71c5c70dba8",
+    "research/open_data_v48_lcn_version_repository_refresh/metadata/api/figshare_title.json": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4",
+    "research/open_data_v48_lcn_version_repository_refresh/metadata/api/github_biorxiv_issues.json": "840185ac69ff01c964c2bfead7f7b8a5a7764c3814155124f82ebe285189a90f",
+    "research/open_data_v48_lcn_version_repository_refresh/metadata/api/github_title_repos.json": "08c082fdf7ca87ba911a2aabb0f0cf2d3e482a6feeaac9713e4578c20b2600b2",
+    "research/open_data_v48_lcn_version_repository_refresh/metadata/api/openalex_biorxiv.json": "a89f458007cbe3014e79b3df2315194154c11a7c0ef75fa9e38a0276fe352884",
+    "research/open_data_v48_lcn_version_repository_refresh/metadata/api/zenodo_title.json": "8105c5098c3b8051ed4e35cc510a7c4af8dcca8edb46986c9a37ba5469c6985c"
+  }
+}

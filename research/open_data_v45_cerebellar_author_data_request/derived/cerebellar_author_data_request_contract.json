@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "contract_id": "cerebellar_author_data_request_v1",
+  "frozen_on": "2026-08-01",
+  "publication_family": [
+    {
+      "role": "preprint",
+      "doi": "10.1101/2025.04.09.647932",
+      "title": "Cerebellum-Targeted Transcranial Focused Ultrasound Stimulation Modulates Hippocampus Neural Activities",
+      "date": "2025-04-09",
+      "license_code": "cc_no"
+    },
+    {
+      "role": "conference_proceeding",
+      "doi": "10.1109/EMBC58623.2025.11254334",
+      "pmid": "41336710",
+      "title": "Cerebellum-targeted Transcranial Focused Ultrasound Stimulation Inhibits Hippocampal Neural Activity and Suppresses Epileptiform Activity",
+      "date": "2025-07-14",
+      "license": null
+    },
+    {
+      "role": "journal_article",
+      "doi": "10.1016/j.brs.2026.103097",
+      "pmid": "41962834",
+      "title": "Cerebellar focused ultrasound stimulation modulates neural response at hippocampus and suppresses epileptiform activity",
+      "year": 2026,
+      "license": "CC BY-NC-ND 4.0"
+    }
+  ],
+  "lineage_policy": {
+    "same_study_family_supported": true,
+    "same_animal_or_trial_records_assumed": false,
+    "parameter_identity_assumed": false,
+    "evidence_basis": [
+      "overlapping authors",
+      "near-identical intervention and biological system",
+      "progressive preprint-conference-journal chronology"
+    ]
+  },
+  "contact": {
+    "corresponding_author": "Chung Tin",
+    "institution": "City University of Hong Kong",
+    "email": "chungtin@cityu.edu.hk",
+    "orcid": "0000-0001-5337-2578",
+    "first_author": "Yingjian Liu",
+    "first_author_orcid": "0000-0001-7843-2194",
+    "request_status": "not_sent",
+    "automatic_contact_allowed": false
+  },
+  "requested_assets": [
+    {
+      "asset_class": "single_unit_spikes",
+      "required_fields": [
+        "animal_id",
+        "unit_id",
+        "recording_target",
+        "ultrasound_target",
+        "condition",
+        "PRF_hz",
+        "spike_timestamps",
+        "stimulus_TTL",
+        "GsMTx4_before_after_pairing",
+        "sampling_clock"
+      ]
+    },
+    {
+      "asset_class": "LFP_and_ECoG",
+      "required_fields": [
+        "animal_id",
+        "channel_id",
+        "electrode_coordinates",
+        "raw_trace",
+        "sampling_rate_hz",
+        "physical_units",
+        "filter_history",
+        "stimulus_TTL",
+        "4_AP_timing"
+      ]
+    },
+    {
+      "asset_class": "cFos_and_histology",
+      "required_fields": [
+        "animal_id",
+        "region",
+        "raw_image_or_count_table",
+        "quantification_method",
+        "atlas_registration",
+        "GsMTx4_injection_coordinates"
+      ]
+    },
+    {
+      "asset_class": "acoustic_and_safety",
+      "required_fields": [
+        "transducer_model",
+        "free_field_waveform",
+        "hydrophone_model_and_calibration_date",
+        "pressure_field_matrix",
+        "local_pressure_by_target",
+        "skull_or_coupling_geometry",
+        "MI",
+        "temperature_trace"
+      ]
+    },
+    {
+      "asset_class": "animal_and_analysis_metadata",
+      "required_fields": [
+        "animal_id",
+        "sex",
+        "age_or_weight",
+        "randomization",
+        "exclusion_log",
+        "analysis_code",
+        "data_dictionary",
+        "reusable_license"
+      ]
+    }
+  ],
+  "requested_controls": [
+    "sham or zero-output",
+    "cerebellar-cortex versus DCN target labels",
+    "off-focus target",
+    "auditory-matched or cochlear control if performed",
+    "somatosensory-matched control if performed",
+    "normal-animal health-cost observations if performed"
+  ],
+  "acceptance_policy": {
+    "raw_data_received": false,
+    "license_verified": false,
+    "animal_level_pairing_verified": false,
+    "protocol_matched_local_dose_verified": false,
+    "DN_subtype_identity_available": false,
+    "formal_import_allowed": false,
+    "parameter_transfer_to_DN_protocol_allowed": false,
+    "direct_DN_optimization_allowed": false
+  }
+}

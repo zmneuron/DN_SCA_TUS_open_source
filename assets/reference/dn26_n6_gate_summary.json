@@ -1,0 +1,51 @@
+{
+  "generated_at_utc": "2026-06-02T13:39:18Z",
+  "module": "26_dn_i_biophysical_reconstruction",
+  "stage": "n6",
+  "variant_id": "dn_local_microzone_bounded_allmicrozone_drive48",
+  "n_runs": 6,
+  "seed_base": 26062900,
+  "reuse_existing": true,
+  "stage_pass": true,
+  "construction_pass": true,
+  "endpoint_pass": true,
+  "canonical_overwrite": false,
+  "tus_intervention_label": "sca_tus_stim_only",
+  "sim_param_overrides": {},
+  "base_pathology_label": "sca_pc_dn_e_weight_plus_audited_pc_dn_i_plus_allmicrozone_dn_e_dn_i_drive_guardrail",
+  "base_pathology_overrides": {
+    "w__purkinje_to_dn_excitatory_glutamatergic": -1.2,
+    "w__purkinje_to_dn_inhibitory_gabaergic": -0.065,
+    "w__dn_excitatory_to_inhibitory": 0.325
+  },
+  "normal_h5s": [
+    "source-workspace:/paper_results/data/dn_i_biophysical_reconstruction/n6/normal_reference/repeats/dn_i_recon_normal_reference__run001.h5",
+    "source-workspace:/paper_results/data/dn_i_biophysical_reconstruction/n6/normal_reference/repeats/dn_i_recon_normal_reference__run002.h5",
+    "source-workspace:/paper_results/data/dn_i_biophysical_reconstruction/n6/normal_reference/repeats/dn_i_recon_normal_reference__run003.h5",
+    "source-workspace:/paper_results/data/dn_i_biophysical_reconstruction/n6/normal_reference/repeats/dn_i_recon_normal_reference__run004.h5",
+    "source-workspace:/paper_results/data/dn_i_biophysical_reconstruction/n6/normal_reference/repeats/dn_i_recon_normal_reference__run005.h5",
+    "source-workspace:/paper_results/data/dn_i_biophysical_reconstruction/n6/normal_reference/repeats/dn_i_recon_normal_reference__run006.h5"
+  ],
+  "baseline_h5s": [
+    "source-workspace:/paper_results/data/dn_i_biophysical_reconstruction/n6/sca_baseline/repeats/dn_i_recon_sca_paired_baseline__run001.h5",
+    "source-workspace:/paper_results/data/dn_i_biophysical_reconstruction/n6/sca_baseline/repeats/dn_i_recon_sca_paired_baseline__run002.h5",
+    "source-workspace:/paper_results/data/dn_i_biophysical_reconstruction/n6/sca_baseline/repeats/dn_i_recon_sca_paired_baseline__run003.h5",
+    "source-workspace:/paper_results/data/dn_i_biophysical_reconstruction/n6/sca_baseline/repeats/dn_i_recon_sca_paired_baseline__run004.h5",
+    "source-workspace:/paper_results/data/dn_i_biophysical_reconstruction/n6/sca_baseline/repeats/dn_i_recon_sca_paired_baseline__run005.h5",
+    "source-workspace:/paper_results/data/dn_i_biophysical_reconstruction/n6/sca_baseline/repeats/dn_i_recon_sca_paired_baseline__run006.h5"
+  ],
+  "tus_h5s": [
+    "source-workspace:/paper_results/data/dn_i_biophysical_reconstruction/n6/sca_tus_stim_only/repeats/dn_i_recon_sca_tus_stim_only__run001.h5",
+    "source-workspace:/paper_results/data/dn_i_biophysical_reconstruction/n6/sca_tus_stim_only/repeats/dn_i_recon_sca_tus_stim_only__run002.h5",
+    "source-workspace:/paper_results/data/dn_i_biophysical_reconstruction/n6/sca_tus_stim_only/repeats/dn_i_recon_sca_tus_stim_only__run003.h5",
+    "source-workspace:/paper_results/data/dn_i_biophysical_reconstruction/n6/sca_tus_stim_only/repeats/dn_i_recon_sca_tus_stim_only__run004.h5",
+    "source-workspace:/paper_results/data/dn_i_biophysical_reconstruction/n6/sca_tus_stim_only/repeats/dn_i_recon_sca_tus_stim_only__run005.h5",
+    "source-workspace:/paper_results/data/dn_i_biophysical_reconstruction/n6/sca_tus_stim_only/repeats/dn_i_recon_sca_tus_stim_only__run006.h5"
+  ],
+  "summary_csv": "source-workspace:/paper_results/26_dn_i_biophysical_reconstruction/figures/n6/DNI_RECON_SummaryTable_SpikeStats_vs_SCA.csv",
+  "active_summary_csv": "source-workspace:/paper_results/26_dn_i_biophysical_reconstruction/figures/n6/DNI_RECON_SummaryTable_SpikeStats_vs_SCA_active_window.csv",
+  "dn_i_microzone_metrics_csv": "source-workspace:/paper_results/26_dn_i_biophysical_reconstruction/n6_dn_i_microzone_metrics.csv",
+  "replicate_combined_gate_csv": "source-workspace:/paper_results/26_dn_i_biophysical_reconstruction/n6_replicate_combined_gates.csv",
+  "replicate_pass_count": 5,
+  "replicate_required_pass_count": 5
+}

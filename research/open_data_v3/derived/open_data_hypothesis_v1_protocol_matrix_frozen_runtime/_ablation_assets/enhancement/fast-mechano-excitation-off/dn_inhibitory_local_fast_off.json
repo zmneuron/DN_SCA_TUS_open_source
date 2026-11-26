@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "asset_type": "dn_tus_mechanism_parameters",
+  "asset_id": "dn-i-local-mechanistic-channels-hypothesis-v2-refined__fast-off",
+  "parameter_family_id": "dn-i-local-independent-channel-family-v2-refined",
+  "cell_type": "dn_inhibitory_local",
+  "evidence_level": "hypothesis_only",
+  "status": "blocked_hypothesis_only",
+  "source_ids": [
+    "PMID:33947867",
+    "PMID:17093116",
+    "DOI:10.1073/pnas.2404877121",
+    "TIER_C_PARAMETER_GRID_20260719"
+  ],
+  "evidence_hull": {
+    "dimensions": [
+      "pressure_kpa",
+      "carrier_frequency_hz",
+      "prf_hz",
+      "duty_cycle_fraction",
+      "pulse_width_ms",
+      "train_duration_ms"
+    ],
+    "points": [
+      {
+        "pressure_kpa": 100.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 500.0,
+        "duty_cycle_fraction": 0.1,
+        "pulse_width_ms": 0.1,
+        "train_duration_ms": 250.0
+      },
+      {
+        "pressure_kpa": 100.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 500.0,
+        "duty_cycle_fraction": 0.1,
+        "pulse_width_ms": 0.1,
+        "train_duration_ms": 1500.0
+      },
+      {
+        "pressure_kpa": 100.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 500.0,
+        "duty_cycle_fraction": 0.1,
+        "pulse_width_ms": 0.3,
+        "train_duration_ms": 250.0
+      },
+      {
+        "pressure_kpa": 100.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 500.0,
+        "duty_cycle_fraction": 0.1,
+        "pulse_width_ms": 0.3,
+        "train_duration_ms": 1500.0
+      },
+      {
+        "pressure_kpa": 100.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 500.0,
+        "duty_cycle_fraction": 0.3,
+        "pulse_width_ms": 0.1,
+        "train_duration_ms": 250.0
+      },
+      {
+        "pressure_kpa": 100.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 500.0,
+        "duty_cycle_fraction": 0.3,
+        "pulse_width_ms": 0.1,
+        "train_duration_ms": 1500.0
+      },
+      {
+        "pressure_kpa": 100.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 500.0,
+        "duty_cycle_fraction": 0.3,
+        "pulse_width_ms": 0.3,
+        "train_duration_ms": 250.0
+      },
+      {
+        "pressure_kpa": 100.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 500.0,
+        "duty_cycle_fraction": 0.3,
+        "pulse_width_ms": 0.3,
+        "train_duration_ms": 1500.0
+      },
+      {
+        "pressure_kpa": 100.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 1000.0,
+        "duty_cycle_fraction": 0.1,
+        "pulse_width_ms": 0.1,
+        "train_duration_ms": 250.0
+      },
+      {
+        "pressure_kpa": 100.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 1000.0,
+        "duty_cycle_fraction": 0.1,
+        "pulse_width_ms": 0.1,
+        "train_duration_ms": 1500.0
+      },
+      {
+        "pressure_kpa": 100.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 1000.0,
+        "duty_cycle_fraction": 0.1,
+        "pulse_width_ms": 0.3,
+        "train_duration_ms": 250.0
+      },
+      {
+        "pressure_kpa": 100.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 1000.0,
+        "duty_cycle_fraction": 0.1,
+        "pulse_width_ms": 0.3,
+        "train_duration_ms": 1500.0
+      },
+      {
+        "pressure_kpa": 100.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 1000.0,
+        "duty_cycle_fraction": 0.3,
+        "pulse_width_ms": 0.1,
+        "train_duration_ms": 250.0
+      },
+      {
+        "pressure_kpa": 100.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 1000.0,
+        "duty_cycle_fraction": 0.3,
+        "pulse_width_ms": 0.1,
+        "train_duration_ms": 1500.0
+      },
+      {
+        "pressure_kpa": 100.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 1000.0,
+        "duty_cycle_fraction": 0.3,
+        "pulse_width_ms": 0.3,
+        "train_duration_ms": 250.0
+      },
+      {
+        "pressure_kpa": 100.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 1000.0,
+        "duty_cycle_fraction": 0.3,
+        "pulse_width_ms": 0.3,
+        "train_duration_ms": 1500.0
+      },
+      {
+        "pressure_kpa": 300.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 500.0,
+        "duty_cycle_fraction": 0.1,
+        "pulse_width_ms": 0.1,
+        "train_duration_ms": 250.0
+      },
+      {
+        "pressure_kpa": 300.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 500.0,
+        "duty_cycle_fraction": 0.1,
+        "pulse_width_ms": 0.1,
+        "train_duration_ms": 1500.0
+      },
+      {
+        "pressure_kpa": 300.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 500.0,
+        "duty_cycle_fraction": 0.1,
+        "pulse_width_ms": 0.3,
+        "train_duration_ms": 250.0
+      },
+      {
+        "pressure_kpa": 300.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 500.0,
+        "duty_cycle_fraction": 0.1,
+        "pulse_width_ms": 0.3,
+        "train_duration_ms": 1500.0
+      },
+      {
+        "pressure_kpa": 300.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 500.0,
+        "duty_cycle_fraction": 0.3,
+        "pulse_width_ms": 0.1,
+        "train_duration_ms": 250.0
+      },
+      {
+        "pressure_kpa": 300.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 500.0,
+        "duty_cycle_fraction": 0.3,
+        "pulse_width_ms": 0.1,
+        "train_duration_ms": 1500.0
+      },
+      {
+        "pressure_kpa": 300.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 500.0,
+        "duty_cycle_fraction": 0.3,
+        "pulse_width_ms": 0.3,
+        "train_duration_ms": 250.0
+      },
+      {
+        "pressure_kpa": 300.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 500.0,
+        "duty_cycle_fraction": 0.3,
+        "pulse_width_ms": 0.3,
+        "train_duration_ms": 1500.0
+      },
+      {
+        "pressure_kpa": 300.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 1000.0,
+        "duty_cycle_fraction": 0.1,
+        "pulse_width_ms": 0.1,
+        "train_duration_ms": 250.0
+      },
+      {
+        "pressure_kpa": 300.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 1000.0,
+        "duty_cycle_fraction": 0.1,
+        "pulse_width_ms": 0.1,
+        "train_duration_ms": 1500.0
+      },
+      {
+        "pressure_kpa": 300.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 1000.0,
+        "duty_cycle_fraction": 0.1,
+        "pulse_width_ms": 0.3,
+        "train_duration_ms": 250.0
+      },
+      {
+        "pressure_kpa": 300.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 1000.0,
+        "duty_cycle_fraction": 0.1,
+        "pulse_width_ms": 0.3,
+        "train_duration_ms": 1500.0
+      },
+      {
+        "pressure_kpa": 300.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 1000.0,
+        "duty_cycle_fraction": 0.3,
+        "pulse_width_ms": 0.1,
+        "train_duration_ms": 250.0
+      },
+      {
+        "pressure_kpa": 300.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 1000.0,
+        "duty_cycle_fraction": 0.3,
+        "pulse_width_ms": 0.1,
+        "train_duration_ms": 1500.0
+      },
+      {
+        "pressure_kpa": 300.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 1000.0,
+        "duty_cycle_fraction": 0.3,
+        "pulse_width_ms": 0.3,
+        "train_duration_ms": 250.0
+      },
+      {
+        "pressure_kpa": 300.0,
+        "carrier_frequency_hz": 500000.0,
+        "prf_hz": 1000.0,
+        "duty_cycle_fraction": 0.3,
+        "pulse_width_ms": 0.3,
+        "train_duration_ms": 1500.0
+      }
+    ]
+  },
+  "mechanisms": {
+    "fast_excitatory": {
+      "enabled": true,
+      "max_conductance_ns": 0.0,
+      "reversal_mv": 0.0,
+      "onset_tau_ms": 12.0,
+      "decay_tau_ms": 80.0,
+      "lower_confidence_ns": 0.0,
+      "upper_confidence_ns": 0.9
+    },
+    "potassium_us": {
+      "enabled": true,
+      "max_conductance_ns": 0.15,
+      "reversal_mv": -80.0,
+      "onset_tau_ms": 35.0,
+      "decay_tau_ms": 260.0,
+      "lower_confidence_ns": 0.0,
+      "upper_confidence_ns": 0.6
+    },
+    "gaba_tonic": {
+      "enabled": true,
+      "max_conductance_ns": 0.4,
+      "reversal_mv": -80.0,
+      "onset_tau_ms": 350.0,
+      "decay_tau_ms": 1200.0,
+      "lower_confidence_ns": 0.0,
+      "upper_confidence_ns": 1.0
+    }
+  },
+  "claim_boundary": "Hypothesis-only Cartesian parameter-support grid for spatial execution; not experimental evidence and forbidden for formal candidate calibration."
+}

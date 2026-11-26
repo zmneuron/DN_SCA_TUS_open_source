@@ -1,0 +1,71 @@
+{
+  "generated_at_utc": "2026-06-14T06:52:45Z",
+  "module": "28_dn_direct_tus_bidirectional",
+  "seed": 280001,
+  "outputs": {
+    "dn_direct_tus_summary": "source-workspace:\\paper_results\\28_dn_direct_tus_bidirectional\\dn_direct_tus_summary.csv",
+    "dn_direct_tus_parameter_response_map": "source-workspace:\\paper_results\\28_dn_direct_tus_bidirectional\\dn_direct_tus_parameter_response_map.csv",
+    "dn_direct_tus_timeseries": "source-workspace:\\paper_results\\28_dn_direct_tus_bidirectional\\dn_direct_tus_timeseries.csv",
+    "dn_direct_tus_seed_regression": "source-workspace:\\paper_results\\28_dn_direct_tus_bidirectional\\dn_direct_tus_seed_regression.csv",
+    "dn_direct_tus_reference_states": "source-workspace:\\paper_results\\28_dn_direct_tus_bidirectional\\dn_direct_tus_reference_states.csv",
+    "dn_direct_tus_gate_summary": "source-workspace:\\paper_results\\28_dn_direct_tus_bidirectional\\dn_direct_tus_gate_summary.json",
+    "dn_direct_tus_bidirectional_report": "source-workspace:\\paper_results\\28_dn_direct_tus_bidirectional\\dn_direct_tus_bidirectional_report_zh.md",
+    "dn_direct_tus_mechanism_boundary": "source-workspace:\\paper_results\\28_dn_direct_tus_bidirectional\\dn_direct_tus_mechanism_boundary_zh.md",
+    "provenance": "source-workspace:\\paper_results\\28_dn_direct_tus_bidirectional\\provenance.json"
+  },
+  "config": {
+    "normal": {
+      "dn_e_hz": 45.0,
+      "dn_i_hz": 14.0
+    },
+    "sca": {
+      "dn_e_hz": 62.0,
+      "dn_i_hz": 10.0
+    },
+    "dn_e_tau_ms": 45.0,
+    "dn_i_tau_ms": 55.0,
+    "dn_e_current_to_hz": 0.15,
+    "dn_i_current_to_hz": 0.18,
+    "dn_i_to_dn_e_inhibition": 0.85,
+    "dn_e_to_dn_i_excitation": 0.06,
+    "dn_e_recurrent_gain": 0.02,
+    "sca_hyperactivity_bias_hz": 0.0,
+    "baseline_noise_hz": 0.035,
+    "stress_noise_multiplier": 2.0,
+    "dn_i_guardrail_hz": 8.0,
+    "sca_burstiness_proxy": 0.45,
+    "sca_rebound_proxy": 0.1,
+    "dn_e_lower_guardrail_hz": 39.0,
+    "min_meaningful_dn_e_suppression_hz": 2.0,
+    "pc_direct_tus_gain": 0.0,
+    "pc_background_hz": 25.0
+  },
+  "parameter_grid": {
+    "pressure_kpa": [
+      50.0,
+      100.0,
+      150.0
+    ],
+    "prf_hz": [
+      300.0,
+      700.0,
+      1000.0,
+      1800.0
+    ],
+    "duty_cycle": [
+      0.1,
+      0.3,
+      0.5,
+      0.9
+    ],
+    "conditions": [
+      "DN_E-only direct",
+      "DN_I-only direct",
+      "DN_E/DN_I mixed",
+      "PC-only comparator",
+      "sham/off-target"
+    ]
+  },
+  "claim_boundary": "DN direct construction-level exploratory assay; not canonical replacement or therapy claim",
+  "canonical_protection": "No canonical PC/TUS source file is imported or modified by this branch."
+}

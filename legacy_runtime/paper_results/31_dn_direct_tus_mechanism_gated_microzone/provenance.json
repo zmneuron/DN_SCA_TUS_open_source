@@ -1,0 +1,25 @@
+{
+  "generated_at_utc": "2026-06-14T17:52:39Z",
+  "module": "31_dn_direct_tus_mechanism_gated_microzone",
+  "seed": 310001,
+  "outputs": {
+    "dn31_mechanism_gate_matrix": "source-workspace:\\paper_results\\31_dn_direct_tus_mechanism_gated_microzone\\dn31_mechanism_gate_matrix.csv",
+    "dn31_candidate_window_audit": "source-workspace:\\paper_results\\31_dn_direct_tus_mechanism_gated_microzone\\dn31_candidate_window_audit.csv",
+    "dn31_mechanism_gate_summary": "source-workspace:\\paper_results\\31_dn_direct_tus_mechanism_gated_microzone\\dn31_mechanism_gate_summary.json",
+    "report": "source-workspace:\\paper_results\\31_dn_direct_tus_mechanism_gated_microzone\\dn31_mechanism_gated_microzone_report_zh.md",
+    "boundary": "source-workspace:\\paper_results\\31_dn_direct_tus_mechanism_gated_microzone\\dn31_mechanism_gated_microzone_boundary_zh.md",
+    "provenance": "source-workspace:\\paper_results\\31_dn_direct_tus_mechanism_gated_microzone\\provenance.json"
+  },
+  "copied_reference_outputs": {
+    "dn30_spiking_summary": "source-workspace:\\paper_results\\31_dn_direct_tus_mechanism_gated_microzone\\source_dn_spiking_summary.csv",
+    "dn30_full_gate_summary": "source-workspace:\\paper_results\\31_dn_direct_tus_mechanism_gated_microzone\\source_dn_full_gate_summary.json",
+    "real_channel_gate_summary": "source-workspace:\\paper_results\\31_dn_direct_tus_mechanism_gated_microzone\\source_dn_real_channel_gate_summary.json",
+    "real_channel_gate_matrix": "source-workspace:\\paper_results\\31_dn_direct_tus_mechanism_gated_microzone\\source_dn_real_channel_gate_matrix.csv"
+  },
+  "source_branches": {
+    "dn30_spiking_microzone": "source-workspace:\\paper_results\\30_dn_direct_tus_spiking_microzone",
+    "real_channel_audit": "source-workspace:\\paper_results\\30_dn_direct_tus_real_channel_calibration"
+  },
+  "claim_boundary": "mechanism-gated construction result; no therapy efficacy; no calibrated DN direct TUS window yet",
+  "figure_dir_default": "source-workspace:historical-external-path"
+}

@@ -1,0 +1,40 @@
+{
+  "generated_at_utc": "2026-06-14T19:02:49Z",
+  "module": "55_dn_direct_tus_gate_rerun_orchestrator",
+  "seed": 550001,
+  "data_pack_dir": "source-workspace:\\paper_results\\50_dn_direct_tus_real_input_data_pack_template",
+  "claim_boundary": "controlled upstream gate rerun orchestration only; no DN network rerun, no mechanism accepted windows",
+  "dn54_compliance_pass_all": false,
+  "dn54_blocked_blocks": [
+    "acoustic_dose",
+    "safety",
+    "mechanosensitive_channel",
+    "cell_type_response",
+    "subtype_ratio",
+    "pc_dn_io_loop",
+    "confound_healthy_cost"
+  ],
+  "orchestrated_gate_count": 7,
+  "orchestrated_gate_invoked_count": 0,
+  "orchestrated_gate_pass_count": 0,
+  "orchestrated_gate_blocked_count": 7,
+  "blocked_orchestrated_gates": [
+    "acoustic_safety_import",
+    "real_input_package_reaudit",
+    "mechanosensitive_channel_current",
+    "cell_type_response_ingest",
+    "response_channel_bridge",
+    "subtype_loop_evidence",
+    "integrated_preflight"
+  ],
+  "upstream_gate_rerun_performed": false,
+  "ready_for_real_biophysical_network_rerun": false,
+  "dn49_shadow_ready_for_network_rerun": false,
+  "network_rerun_invoked": false,
+  "mechanism_calibrated_accepted_count": 0,
+  "next_required_action": [
+    "If DN54 is blocked, complete the real data pack before any upstream rerun.",
+    "If DN55 upstream gates are blocked, repair the specific DN45-DN49 evidence blocks.",
+    "Only a later DN56 may define a real-biophysical network rerun protocol after DN49/DN44 readiness is independently true."
+  ]
+}

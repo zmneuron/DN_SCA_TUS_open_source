@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "frozen_date": "2026-08-01",
+  "status": "frozen_before_readiness_integration",
+  "questions": [
+    "What changed between Mendeley dataset versions 1 and 2?",
+    "Do workbook internals disclose species, group meanings or missing acoustic parameters?",
+    "Is a linked peer-reviewed paper or preprint explicitly declared?",
+    "Can parameters from a technically similar HIFU paper be transferred to the cerebellar experiment?"
+  ],
+  "decision_rule": "Protocol parameters may be imported only when the repository declares the publication or the publication declares the dataset, with matching authors or identifiers and protocol-specific source files. Technical similarity, institution overlap or matching materials alone are insufficient.",
+  "rejection_rule": "Do not infer species, group-label meanings, carrier frequencies, local pressure, pulse timing or in-vivo temperature from filenames, workbook authors, a related laboratory, or an unlinked publication."
+}

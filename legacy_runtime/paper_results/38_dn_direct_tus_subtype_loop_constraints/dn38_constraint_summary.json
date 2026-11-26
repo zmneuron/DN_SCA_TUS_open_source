@@ -1,0 +1,20 @@
+{
+  "generated_at_utc": "2026-06-14T17:07:50Z",
+  "module": "38_dn_direct_tus_subtype_loop_constraints",
+  "seed": 380001,
+  "claim_boundary": "constraint contract only; DN_I_local/DN_I_NO and PC-DN-IO remain proxy until evidence tables pass",
+  "all_constraint_gates_pass": false,
+  "gate_status": {
+    "dn_subtype_ratio_constraints": false,
+    "pc_dn_io_loop_constraints": false
+  },
+  "rejection_by_table": {
+    "dn_subtype_ratio_constraints": "missing_rows;missing_required_fields;missing_provenance",
+    "pc_dn_io_loop_constraints": "missing_rows;missing_required_fields;missing_provenance;missing_negative_control"
+  },
+  "next_required_data": [
+    "DN inhibitory subtype proportion evidence",
+    "PC-DN and DN-IO/IO-DN connectivity with weights/delays",
+    "negative controls for loop contribution to rebound"
+  ]
+}

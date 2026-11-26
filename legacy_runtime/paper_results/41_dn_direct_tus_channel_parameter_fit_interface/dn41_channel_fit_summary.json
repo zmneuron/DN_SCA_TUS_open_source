@@ -1,0 +1,28 @@
+{
+  "generated_at_utc": "2026-06-14T17:27:18Z",
+  "module": "41_dn_direct_tus_channel_parameter_fit_interface",
+  "seed": 410001,
+  "claim_boundary": "channel fit interface only; no DN current unless every channel parameter field passes",
+  "dn40_all_real_input_blocks_pass": false,
+  "channel_celltype_audit_count": 6,
+  "channel_celltype_fit_pass_count": 0,
+  "all_channel_celltype_fits_pass": false,
+  "nonzero_current_row_count": 0,
+  "all_default_currents_zero": true,
+  "may_run_mechanism_calibrated_network": false,
+  "mechanism_calibrated_accepted_count": 0,
+  "blocked_pairs": [
+    "TRPC6:DN_E",
+    "TRPC6:DN_I_local",
+    "TRPC6:DN_I_NO",
+    "Piezo1:DN_E",
+    "Piezo1:DN_I_local",
+    "Piezo1:DN_I_NO"
+  ],
+  "next_required_data": [
+    "DN_E/DN_I_local/DN_I_NO TRPC6/Piezo channel density",
+    "reversal potential and Ca permeability fraction",
+    "pressure-Popen and activation/inactivation kinetics",
+    "fit uncertainty and provenance for every channel/cell-type pair"
+  ]
+}

@@ -1,0 +1,6 @@
+transducer,design,frequency_hz,aperture_mm,maximum_focal_depth_mm,figure_level_tradeoff
+CTX250,two-element annular array,250000.0,64.0,60.0,"lowest target overlap, largest focus-target distance and largest focal volume among the displayed comparisons"
+CTX500,four-element annular array,500000.0,64.0,63.2,moderate target overlap and focal volume with a visibly nonzero focus-target distance
+Pulse80mm,single element,650000.0,61.0,80.0,"smallest displayed focal volume and high overlap, with residual offset from the fixed focal depth"
+H317,128-element phased array,250000.0,135.0,133.0,high displayed overlap and low focus-target distance with a larger focal volume than Pulse80mm or DPX500
+DPX500,four-element annular array,500000.0,64.0,150.0,high displayed overlap and minimal focus-target distance with a small-to-moderate focal volume

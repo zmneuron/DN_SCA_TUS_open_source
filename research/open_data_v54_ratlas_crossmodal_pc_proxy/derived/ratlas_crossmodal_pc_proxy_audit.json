@@ -1,0 +1,139 @@
+{
+  "article_method_checks": {
+    "brain_and_skull_templates_aligned_declared": true,
+    "five_skulls_in_template_declared": true,
+    "no_hu_calibration_phantom_declared": true,
+    "seven_mri_rats_declared": true
+  },
+  "atlas_resolution": {
+    "explicit_dentate_nucleus": false,
+    "explicit_fastigial_nucleus": false,
+    "explicit_interposed_nucleus": false,
+    "explicit_purkinje_cell_layer": false,
+    "label_4_molecular_layer": true,
+    "label_5_granule_layer": true
+  },
+  "claim_boundary": "Ratlas-LH is a population-average MRI/micro-CT fused template. Labels 4 and 5 form a conservative cerebellar cortical off-target region proxy, not a Purkinje-cell-layer mask. No HU calibration phantom was used, no subject-level paired CT/MRI files are distributed, and the atlas has no explicit dentate, interposed or fastigial label.",
+  "common_grid": {
+    "affine_mm": [
+      [
+        0.07500000298023224,
+        -0.0,
+        -0.0,
+        -12.449999809265137
+      ],
+      [
+        -0.0,
+        0.07500000298023224,
+        -0.0,
+        -17.475000381469727
+      ],
+      [
+        0.0,
+        0.0,
+        0.07500000298023224,
+        -16.424999237060547
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "passed": true,
+    "shape": [
+      335,
+      609,
+      247
+    ],
+    "voxel_size_mm": [
+      0.07500000298023224,
+      0.07500000298023224,
+      0.07500000298023224
+    ]
+  },
+  "failures": [],
+  "gates": {
+    "acoustic_material_mapping_available": false,
+    "direct_DN_parameter_optimization_allowed": false,
+    "explicit_purkinje_cell_layer_mask_available": false,
+    "explicit_ratlas_dn_mask_available": false,
+    "formal_candidate_promotion_allowed": false,
+    "formal_registered_DN_acoustic_field_available": false,
+    "formal_registered_dn_pc_masks_available": false,
+    "hounsfield_calibrated_ct_available": false,
+    "ratlas_file_license_resolved": true,
+    "research_crossmodal_mri_microct_geometry_available": true,
+    "research_pc_offtarget_region_proxy_available": true,
+    "subject_level_paired_ct_mri_files_available": false,
+    "validated_fischer_to_ratlas_transform_available": false
+  },
+  "generated_on": "2026-08-02",
+  "license": {
+    "commercial_reuse_allowed": false,
+    "id": "CC-BY-NC-SA-4.0",
+    "sharealike_required": true,
+    "verified_from_official_nitrc_project": true
+  },
+  "microct_residual": {
+    "density_sound_speed_attenuation_mapping_available": false,
+    "hounsfield_calibrated": false,
+    "maximum": 1664499968.0,
+    "minimum_positive": 99968.0,
+    "nonzero_voxels": 5184047,
+    "p05": 17000000.0,
+    "p50": 340600000.0,
+    "p95": 864200000.0
+  },
+  "next_required_assets": [
+    "Subject-level paired CT and MRI volumes or a released subject-level transform chain.",
+    "HU calibration phantom data or independently validated density, sound-speed and attenuation calibration.",
+    "A Purkinje-cell-layer mask, or preregistered justification for using the broader molecular/granule-layer off-target region.",
+    "A validated Fischer-344-to-Ratlas-LH transformation carrying the dentate masks into the fused skull coordinate frame."
+  ],
+  "pc_region_proxy": {
+    "evidence_class": "cerebellar_cortical_region_proxy_not_purkinje_cell_layer",
+    "label_ids": [
+      4,
+      5
+    ],
+    "layer_metrics": {
+      "granule_cell_level": {
+        "centroid_mm": [
+          -0.07545594151786084,
+          -10.907422372767288,
+          -4.474876085722073
+        ],
+        "label": 5,
+        "volume_mm3": 113.57044828077778,
+        "voxel_count": 269204
+      },
+      "molecular_layer": {
+        "centroid_mm": [
+          -0.051177207740700226,
+          -11.017479970502079,
+          -4.218085892271082
+        ],
+        "label": 4,
+        "volume_mm3": 106.91115077363793,
+        "voxel_count": 253419
+      }
+    },
+    "path": "research/open_data_v54_ratlas_crossmodal_pc_proxy/derived/Ratlas-LH_cerebellar_cortical_layers_pc_offtarget_proxy.nii.gz",
+    "sha256": "93dc71367402808955b181b81d615e82a5c2d202b8d1fa4bdcab66a9507f1146",
+    "volume_mm3": 220.4815990544157,
+    "voxel_count": 522623
+  },
+  "schema_version": 1,
+  "source_hashes": {
+    "research/open_data_v54_ratlas_crossmodal_pc_proxy/metadata/PMC8370892_fulltext.xml": "06dbfa9df64f74a418ccf9d7b5a2c431e36384f51f3f549bc825b9553dbee00b",
+    "research/open_data_v54_ratlas_crossmodal_pc_proxy/metadata/nitrc_ratlas_lham_project_snapshot.html": "7808d16983e2e501ad9668681a72b03904de429d9c178d05b6d6fc9f1b937c9a",
+    "research/open_data_v54_ratlas_crossmodal_pc_proxy/metadata/ratlas_crossmodal_contract.json": "8457c42ba528353c7103022fa69d373ddb79426fe0536015b732ed7a52ec69f6",
+    "research/open_rodent_anatomy/downloads/Ratlas-LH.nii.gz": "43856d6ae6e479da64f9ab6f788156d41e371d4bfa52e0adf7daac5e600ed871",
+    "research/open_rodent_anatomy/downloads/Ratlas-LH_Atlas.nii.gz": "e45cfdf7fd8b7a57d47930c6a3e55860b79f76c9f506d2c6d18a42217205f8f6",
+    "research/open_rodent_anatomy/downloads/Ratlas-LH_Brain.nii.gz": "4a1b9614800ba00588970d42a0118028cbdb6f0d0ef316b6e5db7338e04bd4cf",
+    "research/open_rodent_anatomy/downloads/Ratlas-LH_delineations.label": "566395d9e7655ec9a8dbccc009b18bc0f94f3382f2ffdcb04c09cc256e88f6ed"
+  },
+  "status": "licensed_ratlas_mri_microct_geometry_and_cerebellar_pc_region_proxy_verified_without_hu_or_dn_registration"
+}

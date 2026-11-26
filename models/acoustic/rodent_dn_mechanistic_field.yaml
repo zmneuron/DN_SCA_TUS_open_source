@@ -1,0 +1,88 @@
+schema_version: 2
+model_status: research_engineering
+formal_failure_status: blocked_acoustic_targeting
+claim_boundary: >-
+  This configuration defines software gates only. Existing proxy anatomy and
+  synthetic fixtures do not constitute a formally validated dentate-nucleus field.
+field_grades:
+  research:
+    formal_use_allowed: false
+    accepted_mask_evidence: [proxy, registered]
+  formal:
+    formal_use_allowed_only_after_all_gates: true
+    accepted_mask_evidence: [registered]
+coordinate_contract:
+  chain: anatomical_entity_id -> population/placement_id -> nest_gid
+  anatomical_entity_id_unique: true
+  population_placement_id_unique: true
+  gid_globally_unique: true
+  coordinate_unit: mm
+  out_of_grid_policy: fail_closed
+conditions:
+  required:
+    - dn_focus
+    - sham
+    - off_focus_lateral
+    - off_focus_axial
+  shared_across_conditions:
+    - grid_geometry
+    - anatomy_sha256
+    - material_map_sha256
+    - transducer_sha256
+  off_focus_minimum_shift: one_lateral_or_axial_fwhm
+gates:
+  registration_dice_minimum: 0.80
+  registration_centroid_error_limit_mm: 0.25
+  pc_p95_to_dn_p50_limit: 0.25
+  dn_response_hull_fraction_minimum: 0.90
+  temperature_rise_limit_c: 1.0
+  mechanical_index_limit_exclusive: 1.9
+  formal_temperature_provenance:
+    accepted_methods: [measured_in_situ, validated_bioheat_simulation]
+    evidence_sha256_required: true
+    protocol_match_required: true
+    reusable_license_required: true
+    screening_assumption_forbidden: true
+  formal_acoustic_provenance:
+    explicit_reusable_licenses_required: [anatomy, material_map, transducer, calibration]
+    anatomy_evidence_kind_required: subject_specific_ct_mri_registered
+    anatomy_subject_specific_required: true
+    dn_mask_source_sha256_required: true
+    pc_mask_source_sha256_required: true
+    anatomy_registration_transform_sha256_required: true
+    anatomy_registration_audit_sha256_required: true
+    anatomy_registration_protocol_match_required: true
+    calibration_evidence_sha256_required: true
+    calibration_protocol_match_required: true
+    calibration_pressure_error_fraction_maximum: 0.10
+    accepted_simulation_backends: [kwave_python_cpu, kwave_cpp_cpu, kwave_cuda]
+    simulation_backend_version_required: true
+    field_generation_manifest_sha256_required: true
+    grid_convergence_audit_sha256_required: true
+    raw_field_sha256_must_match_condition: true
+    navigation_evidence_sha256_required: true
+    navigation_reusable_license_required: true
+    navigation_protocol_match_required: true
+    navigation_uncertainty_mm_maximum: 1.0
+    navigation_shifted_field_manifest_sha256_required: true
+    navigation_shifted_field_manifest_file_required: true
+    navigation_shifted_field_file_hashes_must_match: true
+    navigation_shifted_field_metrics_must_be_recomputed: true
+    navigation_full_physics_resimulation_required: true
+    navigation_unique_solver_run_manifest_per_shift_required: true
+    navigation_sensitivity_offsets_mm: [1.0, 3.0]
+    navigation_required_directions: [x_plus, x_minus, y_plus, y_minus, z_plus, z_minus]
+    navigation_1mm_dn_coverage_fraction_minimum: 0.90
+    navigation_1mm_pc_p95_to_dn_p50_ratio_maximum: 0.25
+    navigation_1mm_temperature_rise_limit_c: 1.0
+    navigation_1mm_mechanical_index_limit_exclusive: 1.9
+    navigation_3mm_failure_mode_characterization_required: true
+    navigation_3mm_stop_or_reposition_rule_required: true
+  sham_peak_fraction_limit: 0.01
+  off_focus_dn_p95_fraction_limit: 0.50
+convergence:
+  levels: 3
+  order: coarse_to_fine
+  dn_p50_relative_change_limit_exclusive: 0.05
+  focus_centroid_shift_limit_mm_exclusive: 0.10
+  focal_volume_relative_change_limit_exclusive: 0.10

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "retrieved_on": "2026-07-16",
+  "cutoff_date": "2026-07-16",
+  "sources": [
+    "PubMed E-utilities"
+  ],
+  "queries": [
+    {
+      "source": "PubMed",
+      "query_id": "direct_dn_ultrasound",
+      "query": "((\"Cerebellar Nuclei\"[Mesh] OR \"deep cerebellar nuclei\"[tiab] OR \"deep cerebellar nucleus\"[tiab] OR \"lateral cerebellar nucleus\"[tiab] OR \"lateral cerebellar nuclei\"[tiab] OR \"dentate nucleus\"[tiab] OR \"dentate nuclei\"[tiab] OR \"fastigial nucleus\"[tiab]) AND (\"focused ultrasound\"[tiab] OR \"low-intensity ultrasound\"[tiab] OR \"transcranial ultrasonic stimulation\"[tiab] OR \"ultrasound stimulation\"[tiab] OR \"ultrasonic stimulation\"[tiab])) AND (\"1900/01/01\"[Date - Publication] : \"2026/07/16\"[Date - Publication])",
+      "retrieved_on": "2026-07-16",
+      "result_count": "17",
+      "retained_ids": 17,
+      "raw_file": "source_data/pubmed_esearch_direct_dn_ultrasound.json",
+      "sha256": "696368cf77566ea87d57c30abab5c03296304adc03c99cc3fe251f457a5dc0f5"
+    },
+    {
+      "source": "PubMed",
+      "query_id": "dn_cell_type_ephys",
+      "query": "((\"Cerebellar Nuclei\"[Mesh] OR \"cerebellar nuclei\"[tiab] OR \"lateral cerebellar nucleus\"[tiab]) AND (glutamatergic[tiab] OR GABAergic[tiab] OR glycinergic[tiab] OR \"nucleo-olivary\"[tiab] OR \"nucleoolivary\"[tiab] OR interneuron*[tiab]) AND (electrophysiolog*[tiab] OR \"patch clamp\"[tiab] OR firing[tiab] OR excitability[tiab] OR transcriptom*[tiab])) AND (\"1900/01/01\"[Date - Publication] : \"2026/07/16\"[Date - Publication])",
+      "retrieved_on": "2026-07-16",
+      "result_count": "97",
+      "retained_ids": 97,
+      "raw_file": "source_data/pubmed_esearch_dn_cell_type_ephys.json",
+      "sha256": "b186492f010aad8245aa7bb5b37f0cb233156cd9bda71008f13caefab6aa18a2"
+    },
+    {
+      "source": "PubMed",
+      "query_id": "ultrasound_mechanosensitivity",
+      "query": "((ultrasound[tiab] OR ultrasonic[tiab]) AND (mechanosensitive[tiab] OR Piezo1[tiab] OR TRP*[tiab] OR ion-channel*[tiab]) AND (neuron*[tiab] OR neural[tiab] OR brain[tiab])) AND (\"1900/01/01\"[Date - Publication] : \"2026/07/16\"[Date - Publication])",
+      "retrieved_on": "2026-07-16",
+      "result_count": "153",
+      "retained_ids": 153,
+      "raw_file": "source_data/pubmed_esearch_ultrasound_mechanosensitivity.json",
+      "sha256": "2e74912c7eabbad54b0ab044fb799008ebf0b671fe6d6fa72042fec16f03275f"
+    },
+    {
+      "source": "PubMed",
+      "query_id": "ultrasound_cell_type_selectivity",
+      "query": "((\"focused ultrasound\"[tiab] OR \"ultrasound neuromodulation\"[tiab] OR \"ultrasonic neuromodulation\"[tiab]) AND (\"cell type\"[tiab] OR \"cell-type\"[tiab] OR excitatory[tiab] OR inhibitory[tiab] OR GABAergic[tiab] OR glutamatergic[tiab])) AND (\"1900/01/01\"[Date - Publication] : \"2026/07/16\"[Date - Publication])",
+      "retrieved_on": "2026-07-16",
+      "result_count": "144",
+      "retained_ids": 144,
+      "raw_file": "source_data/pubmed_esearch_ultrasound_cell_type_selectivity.json",
+      "sha256": "fbb9a7f45313e82af7df3b4e6b773ea91769b89ba1fc5c2df9fdd1c7ff67c98c"
+    },
+    {
+      "source": "PubMed",
+      "query_id": "sonic_models",
+      "query": "((SONIC[tiab] OR NICE[tiab] OR MorphoSONIC[tiab] OR PySONIC[tiab] OR \"intramembrane cavitation\"[tiab]) AND (ultrasound[tiab] OR ultrasonic[tiab] OR neuromodulation[tiab])) AND (\"1900/01/01\"[Date - Publication] : \"2026/07/16\"[Date - Publication])",
+      "retrieved_on": "2026-07-16",
+      "result_count": "1236",
+      "retained_ids": 300,
+      "raw_file": "source_data/pubmed_esearch_sonic_models.json",
+      "sha256": "7f805bc25e6072bca5ecf7626c38d0976aef8becbc72e5d17392fe63eec7ee70"
+    },
+    {
+      "source": "PubMed",
+      "query_id": "ultrasound_confounds",
+      "query": "((\"focused ultrasound\"[tiab] OR \"ultrasound neuromodulation\"[tiab] OR \"ultrasonic stimulation\"[tiab]) AND (auditory[tiab] OR cochlear[tiab] OR vestibular[tiab] OR heating[tiab] OR thermal[tiab] OR vibration*[tiab] OR confound*[tiab])) AND (\"1900/01/01\"[Date - Publication] : \"2026/07/16\"[Date - Publication])",
+      "retrieved_on": "2026-07-16",
+      "result_count": "2311",
+      "retained_ids": 300,
+      "raw_file": "source_data/pubmed_esearch_ultrasound_confounds.json",
+      "sha256": "606bd2d9fb371a7516742f153205bf47c6d016b9a7cb9a3db93a370d43a2aa95"
+    }
+  ],
+  "records_fetched": 978,
+  "classification_note": "Automated inventory is screening-only. direct_experimental remains false until manual full-text adjudication confirms cell identity and sufficient acoustic parameters."
+}

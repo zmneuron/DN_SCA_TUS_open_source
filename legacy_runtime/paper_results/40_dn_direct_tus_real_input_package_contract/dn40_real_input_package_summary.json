@@ -1,0 +1,30 @@
+{
+  "generated_at_utc": "2026-06-14T17:24:05Z",
+  "module": "40_dn_direct_tus_real_input_package_contract",
+  "seed": 400001,
+  "claim_boundary": "real-input contract only; no real biophysical DN direct TUS run without package pass",
+  "schema_field_count": 38,
+  "block_gate_status": {
+    "acoustic_dose": false,
+    "safety": false,
+    "cell_type_response": false,
+    "confound_controls": false
+  },
+  "all_real_input_blocks_pass": false,
+  "blocked_blocks": [
+    "acoustic_dose",
+    "safety",
+    "cell_type_response",
+    "confound_controls"
+  ],
+  "rejection_by_block": {
+    "acoustic_dose": "missing_rows;missing_required_fields",
+    "safety": "missing_rows;missing_required_fields",
+    "cell_type_response": "missing_rows;missing_required_fields",
+    "confound_controls": "missing_rows;missing_required_fields"
+  },
+  "dn39_full_mechanism_ready": false,
+  "mechanism_calibrated_accepted_count": 0,
+  "next_step_after_pass": "DN41_channel_parameter_fit_interface and DN42_cell_type_response_data_ingest",
+  "interpretation": "DN40 freezes the real-input boundary. If any required block is missing, downstream DN network runs remain proxy/construction-level only."
+}

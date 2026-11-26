@@ -1,0 +1,65 @@
+{
+  "contract_id": "open_data_v15_pc_dn_common_input_controls",
+  "status": "frozen_before_control_execution",
+  "generated_date": "2026-07-31",
+  "registration_scope": "Prospective for the control analyses only. The positive v14 observed effect was already known when this contract was written.",
+  "purpose": "Determine whether the v14 positive PC-ensemble/DN_E event association survives time-destroying and topology-destroying negative controls without changing the model or selecting a passing analysis.",
+  "inputs": {
+    "v14_contract": "research/open_data_v14_full_network_timing/derived/full_network_timing_contract.json",
+    "v14_result": "results/full_network_timing_v1/full_network_timing_result.json",
+    "scaffold": "results/open_data_dn_tus_hypothesis_v1/n10_paired/runs/enhancement/all-off/20260728T162528Z-research-open_data_dn_tus_hypothesis_v1/data/input_scaffold.hdf5",
+    "repeat_glob": "results/open_data_dn_tus_hypothesis_v1/n10_paired/runs/enhancement/all-off/20260728T162528Z-research-open_data_dn_tus_hypothesis_v1/data/repeats/open_data_dn_tus_hypothesis_v1__run*.h5"
+  },
+  "fixed_analysis": {
+    "duration_ms": 5000.0,
+    "time_resolution_ms": 1.0,
+    "event_window_ms": 10.0,
+    "minimum_connected_pc_count": 13,
+    "primary_response_window_ms": [2.0, 5.0],
+    "baseline_window_ms": [-20.0, -5.0],
+    "valid_anchor_interval_ms": [20.0, 4995.0],
+    "anchor_collapse_refractory_ms": 10.0,
+    "primary_unit": "animal-equivalent seed",
+    "seed_count": 10
+  },
+  "negative_controls": {
+    "independent_pc_circular_shift": {
+      "permutations_per_seed": 20,
+      "random_seed": 26073115,
+      "minimum_absolute_shift_ms": 250.0,
+      "description": "Each PC train is independently circularly shifted while preserving its spike count and within-train temporal structure."
+    },
+    "pc_identity_permutation": {
+      "permutations_per_seed": 20,
+      "random_seed": 26073116,
+      "description": "PC identities are globally permuted before applying the frozen scaffold adjacency, preserving every target indegree and all recorded spike trains while destroying the actual PC-DN_E topology."
+    }
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "random_seed": 26073117,
+    "confidence": 0.95
+  },
+  "signed_compatibility_gate": {
+    "expected_direction": "negative",
+    "requirements": [
+      "Observed valid-boundary seed effects have a 95 percent bootstrap CI entirely below zero.",
+      "Observed-minus-time-shift-null seed effects have a 95 percent bootstrap CI entirely below zero.",
+      "Observed-minus-topology-null seed effects have a 95 percent bootstrap CI entirely below zero.",
+      "At least 7 of 10 seeds are negative for each of the three contrasts."
+    ]
+  },
+  "interpretation_rules": {
+    "all_signed_requirements_pass": "Supports only normal-network signed timing specificity; does not establish direct DN ultrasound, sensory exclusion or SCA efficacy.",
+    "observed_association_fails_but_null_adjustment_passes": "Signed causal compatibility still fails because the absolute observed response is not inhibitory.",
+    "null_adjustment_fails": "The v14 association is compatible with common temporal drive and/or non-specific topology and cannot identify PC-to-DN_E inhibition.",
+    "insufficient_events": "Fail as uninformative; do not lower the event threshold."
+  },
+  "prohibitions": [
+    "No model rerun or parameter change",
+    "No weight, delay, threshold, permutation-count or window search",
+    "No use of ultrasound-on or SCA conditions",
+    "No replacement of the signed inhibitory gate with an unsigned association gate",
+    "No direct-DN optimization or candidate promotion"
+  ]
+}

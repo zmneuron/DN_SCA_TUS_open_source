@@ -1,0 +1,110 @@
+{
+  "candidate_protocol_screening": [
+    {
+      "candidate_temperature_input_available": false,
+      "carrier_frequency_hz": 500000.0,
+      "duty_cycle": 0.1,
+      "formal_safety_gate_passed": false,
+      "formal_temperature_gate_passed": false,
+      "isppa_w_cm2_screening": 0.31218781218781216,
+      "ispta_w_cm2_screening": 0.031218781218781216,
+      "mechanical_index_screening": 0.1414213562373095,
+      "nominal_MI_below_preregistered_limit": true,
+      "pressure_peak_kpa": 100.0,
+      "protocol_id": "enhancement",
+      "relative_acoustic_exposure_index": 0.00025000000000000006,
+      "relative_to_v35_single_train": 0.013605442176870755,
+      "train_duration_s": 0.25
+    },
+    {
+      "candidate_temperature_input_available": false,
+      "carrier_frequency_hz": 500000.0,
+      "duty_cycle": 0.1,
+      "formal_safety_gate_passed": false,
+      "formal_temperature_gate_passed": false,
+      "isppa_w_cm2_screening": 2.8096903096903096,
+      "ispta_w_cm2_screening": 0.280969030969031,
+      "mechanical_index_screening": 0.42426406871192845,
+      "nominal_MI_below_preregistered_limit": true,
+      "pressure_peak_kpa": 300.0,
+      "protocol_id": "biphasic",
+      "relative_acoustic_exposure_index": 0.0045,
+      "relative_to_v35_single_train": 0.24489795918367352,
+      "train_duration_s": 0.5
+    },
+    {
+      "candidate_temperature_input_available": false,
+      "carrier_frequency_hz": 500000.0,
+      "duty_cycle": 0.3,
+      "formal_safety_gate_passed": false,
+      "formal_temperature_gate_passed": false,
+      "isppa_w_cm2_screening": 2.8096903096903096,
+      "ispta_w_cm2_screening": 0.8429070929070929,
+      "mechanical_index_screening": 0.42426406871192845,
+      "nominal_MI_below_preregistered_limit": true,
+      "pressure_peak_kpa": 300.0,
+      "protocol_id": "suppression",
+      "relative_acoustic_exposure_index": 0.0405,
+      "relative_to_v35_single_train": 2.204081632653062,
+      "train_duration_s": 1.5
+    }
+  ],
+  "contract": {
+    "acceptance_rules": {
+      "candidate_MI_limit": 1.9,
+      "candidate_temperature_limit_C": 1.0,
+      "maximum_MI_absolute_error": 1e-12,
+      "maximum_zero_intercept_Ispta_temperature_relative_error": 0.02
+    },
+    "frozen_date": "2026-08-01",
+    "interpretation_rules": {
+      "MI_screening_pass_equals_formal_safety_pass": false,
+      "one_MHz_temperature_coefficients_transfer_to_500_kHz": false,
+      "relative_exposure_index_equals_temperature_prediction": false,
+      "unknown_candidate_temperature_fails_closed": true,
+      "water_tank_temperature_equals_in_situ_temperature": false
+    },
+    "schema_version": 1,
+    "source_evidence": "research/open_data_v35_rat_skull_sonogenetic_acoustics/derived/rat_skull_sonogenetic_acoustic_evidence.json",
+    "status": "frozen_before_safety_reproduction"
+  },
+  "gates": {
+    "all_candidate_nominal_MI_below_limit": true,
+    "candidate_temperature_identified": false,
+    "direct_DN_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false,
+    "formal_candidate_safety_gate_passed": false,
+    "formal_registered_DN_acoustic_field_available": false,
+    "project_MI_formula_validated_against_v35": true,
+    "reported_v35_temperature_trend_reproduced": true
+  },
+  "generated_date": "2026-08-01",
+  "interpretation": "The implementation reproduces the reported MI and the near-linear reported Ispta-temperature trend. Candidate MI values are screening calculations only. Candidate temperature remains unidentified because local Ispta, skull transmission, tissue geometry, repetition schedule and in-situ thermometry are not available; no formal safety gate is passed.",
+  "schema_version": 1,
+  "source_hashes": {
+    "research/dn_tus_preregistration_20260724/preregistration.json": "3eec1b5d110e2b9f484420f6f6e8a063caa541236fd65cdd15af4e3a81d99c66",
+    "research/open_data_v35_rat_skull_sonogenetic_acoustics/derived/rat_skull_sonogenetic_acoustic_evidence.json": "2fa4b023a01aa3f3e01dfda3cff5c5477a7dfdf625854fdbfe365b963f1567b9",
+    "research/open_data_v36_safety_reproduction/derived/safety_reproduction_contract.json": "0dd9e6c28efb7852e2333417c381d6c2f21cf5ea52f276ba411bcbb93315b238"
+  },
+  "status": "MI_formula_and_reported_thermal_trend_reproduced_but_candidate_temperature_unidentified",
+  "v35_reproduction": {
+    "MI_absolute_error": 0.0,
+    "MI_formula_reproduced": true,
+    "maximum_relative_error": 0.009817671809256603,
+    "predicted_temperature_C": [
+      0.045548387096774196,
+      0.11387096774193549,
+      0.18219354838709678
+    ],
+    "reported_maximum_MI": 0.35,
+    "reported_temperature_C": [
+      0.046,
+      0.114,
+      0.182
+    ],
+    "reported_thermal_trend_reproduced": true,
+    "reproduced_maximum_MI": 0.35,
+    "temperature_model": "zero-intercept linear trend versus reported Ispta",
+    "temperature_slope_C_per_mW_cm2": 0.00045548387096774196
+  }
+}

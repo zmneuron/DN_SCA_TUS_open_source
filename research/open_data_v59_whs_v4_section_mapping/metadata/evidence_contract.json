@@ -1,0 +1,57 @@
+{
+  "contract_version": "v59.1",
+  "status": "frozen_before_image_similarity_and_v4_label_sampling",
+  "frozen_date": "2026-08-02",
+  "purpose": "Validate the legacy Nutil section to raw WHS v4 VisuAlign section mapping and run one research-only nonlinear WHS v4 PV spatial-trend pilot.",
+  "mapping_hypothesis": {
+    "formula": "v4_section_number = 4 * legacy_section_number - 1",
+    "discovery_animal": "25205",
+    "held_out_animals": ["25203", "25204", "25206"],
+    "pilot_pair": {
+      "legacy_section": "s026",
+      "v4_section": "s103"
+    }
+  },
+  "pre_registered_thresholds": {
+    "all_animals_section_counts_equal": true,
+    "mapping_formula_fraction_min": 1.0,
+    "anchoring_parameter_absolute_error_p95_atlas_voxels_max": 0.01,
+    "pilot_image_gradient_correlation_min": 0.8,
+    "pilot_image_foreground_dice_min": 0.8,
+    "projected_points_inside_atlas_fraction_min": 0.95
+  },
+  "v4_sampling_rules": {
+    "input_object_mask": "legacy s026 segmentation object pixels retained by the source-faithful v58 extraction rules",
+    "image_to_anchor_scaling": "legacy pixel coordinates divided by legacy image dimensions and multiplied by v4 anchoring width and height",
+    "nonlinear_transform": "Nutil CoordinateTransform marker triangulation implemented and internally checked in v58",
+    "linear_projection": "v4 anchoring origin plus transformed x/width times u plus transformed y/height times v",
+    "atlas_sampling": "nearest integer index in WHS_SD_rat_atlas_v4.01.nii.gz; out-of-bounds points remain explicit",
+    "primary_outputs": [
+      "point count by WHS v4 label",
+      "fraction in molecular cerebellar layer label 4",
+      "fraction in deeper or unspecified cerebellum label 5",
+      "fraction outside atlas bounds"
+    ]
+  },
+  "input_sha256": {
+    "raw/PVRat_25203_anchoring.xml": "c5b10f8562306b71a84abe4d76142e5451293a6a7fc83dd8b04ec7c91a02b9dc",
+    "raw/PVRat_25204_anchoring.xml": "5c410d85e8d05bdc6f48b2478bd8ba5747889dd22aa52e9fe0d055c545f6f3c3",
+    "raw/PVRat_25206_anchoring.xml": "9a46cbac5d640475aafe0f7f60b744f239bad9c56dc62ac5a3579735ac48539e",
+    "raw/legacy_25205_s026_analyzed_thumbnail.png": "83efd826bbb5173c5aad026f3694b28a54d321e9da6339aaec89839f553c9364",
+    "raw/rat25205_parv_s103_thumbnail_1.png": "890d602689966f83092fd26111940f15e3c4323aaa97dac8551d120e029985b3",
+    "raw/rat25205_parv_s103_thumbnail_2.png": "649d785f171ebdc97f08dbf9a08426236374dd2a9d2d5e0da1dafd8be199958d",
+    "WHS_SD_rat_atlas_v4.01.nii.gz": "40d45344e9b5ef6b2c22ad9c834d69f34ed2a57b4e4300b6570813769c694cde"
+  },
+  "allowed_claims": {
+    "cross_release_section_mapping_validated": true,
+    "research_only_pv_spatial_trend": true
+  },
+  "prohibited_claims": {
+    "parvalbumin_objects_are_purkinje_cells": true,
+    "purkinje_soma_layer_mask_available": true,
+    "subject_specific_acoustic_registration_available": true,
+    "direct_DN_mechanism_validated": true,
+    "direct_DN_parameter_optimization_allowed": true,
+    "formal_candidate_promotion_allowed": true
+  }
+}

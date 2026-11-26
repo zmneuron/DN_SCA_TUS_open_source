@@ -1,0 +1,52 @@
+{
+  "generated_at_utc": "2026-06-14T18:00:48Z",
+  "module": "46_dn_direct_tus_dn40_acoustic_safety_reaudit",
+  "seed": 460001,
+  "claim_boundary": "DN40 acoustic/safety re-audit only; it cannot create mechanism-calibrated DN direct TUS windows without DN41-DN44 passing.",
+  "input_paths": {
+    "acoustic": "source-workspace:\\paper_results\\46_dn_direct_tus_dn40_acoustic_safety_reaudit\\dn46_acoustic_real_input.csv",
+    "safety": "source-workspace:\\paper_results\\46_dn_direct_tus_dn40_acoustic_safety_reaudit\\dn46_safety_real_input.csv",
+    "cell_type_response": "source-workspace:\\paper_results\\46_dn_direct_tus_dn40_acoustic_safety_reaudit\\dn46_cell_type_response_input.csv",
+    "confound_controls": "source-workspace:\\paper_results\\46_dn_direct_tus_dn40_acoustic_safety_reaudit\\dn46_confound_control_input.csv"
+  },
+  "input_row_counts": {
+    "acoustic": 0,
+    "safety": 0,
+    "cell_type_response": 0,
+    "confound_controls": 0
+  },
+  "dn45_import_gate_status": {
+    "acoustic_import_gate_pass": false,
+    "safety_import_gate_pass": false,
+    "acoustic_safety_import_pass": false
+  },
+  "dn45_rejection_reasons": {
+    "acoustic": "missing_rows;missing_required_fields;missing_real_acoustic_source;missing_pressure_map_path;missing_masks;skull_model_missing;invalid_dose_values;off_target_exposure_fail",
+    "safety": "missing_rows;missing_required_fields;missing_real_safety_source;temperature_rise_fail;mechanical_index_fail;thermal_index_fail;cavitation_risk_fail;derated_intensity_missing"
+  },
+  "dn40_reaudited_block_gate_status": {
+    "acoustic_dose": false,
+    "safety": false,
+    "cell_type_response": false,
+    "confound_controls": false
+  },
+  "dn40_reaudited_rejection_by_block": {
+    "acoustic_dose": "missing_rows;missing_required_fields",
+    "safety": "missing_rows;missing_required_fields",
+    "cell_type_response": "missing_rows;missing_required_fields",
+    "confound_controls": "missing_rows;missing_required_fields"
+  },
+  "dn40_reaudited_acoustic_safety_blocks_pass": false,
+  "dn40_reaudited_all_real_input_blocks_pass": false,
+  "dn44_ready_for_integrated_rerun_before_dn46": false,
+  "ready_for_integrated_true_mechanism_rerun_after_dn46": false,
+  "network_rerun_invoked": false,
+  "mechanism_calibrated_accepted_count": 0,
+  "dn41_to_dn44_required_before_mechanism": true,
+  "next_required_action": [
+    "Provide real DN_E/DN_I_local/DN_I_NO cell-type TUS response rows through DN42.",
+    "Provide mechanosensitive pressure-to-current channel fits through DN41.",
+    "Provide subtype/PC-DN-IO loop evidence through DN43.",
+    "Re-run DN44 only after the above gates and DN40 package blocks pass."
+  ]
+}

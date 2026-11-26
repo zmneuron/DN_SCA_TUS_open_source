@@ -1,0 +1,26 @@
+{
+  "params": {
+    "I_e__dn_excitatory_glutamatergic": 83.0,
+    "I_e__dn_inhibitory_gabaergic": 180.0,
+    "I_e__purkinje_cell": 710.0,
+    "I_e__io": -250.0,
+    "w__mossy_fibers_to_dn_excitatory_glutamatergic": 1.5,
+    "w__mossy_fibers_to_dn_inhibitory_gabaergic": 1.5,
+    "w__mossy_fibers_to_purkinje": 0.5,
+    "w__io_to_purkinje": 30.0,
+    "w__purkinje_to_dn_excitatory_glutamatergic": -0.8,
+    "w__purkinje_to_dn_inhibitory_gabaergic": -0.1,
+    "w__dn_gabaergic_to_excitatory": -0.02,
+    "w__dn_gabaergic_to_gabaergic": -1.5,
+    "w__dn_excitatory_to_inhibitory": 0.4,
+    "w__dn_rim_excitatory_to_excitatory": 0.4,
+    "rate__background_noise_full": 15.0,
+    "rate__dn_e_poisson_excitation_full": 18.0,
+    "rate__io_poisson_input_full": 0.1,
+    "w__io_to_dn_excitatory_glutamatergic": 0.4,
+    "w__io_to_dn_inhibitory_gabaergic": 0.5,
+    "w__dn_inhibitory_gabaergic_to_io": -0.045
+  },
+  "timestamp": "2026-03-13T11:51:00",
+  "note": "Manually harmonized to ensure PC 50-60Hz, DN_E 30-50Hz, DN_I 10-20Hz, IO 0-10Hz"
+}

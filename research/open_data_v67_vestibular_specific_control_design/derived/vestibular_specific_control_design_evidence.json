@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "evidence_id": "open_data_v67_vestibular_specific_control_design",
+  "status": "auditory_intact_otoconia_deficient_models_support_future_control_design_without_ultrasound_response_data",
+  "frozen_contract": {
+    "contract_version": "v67.1",
+    "status": "frozen_vestibular_specific_control_design_prior",
+    "frozen_date": "2026-08-02",
+    "question": "Can an auditory-intact otoconia-deficient mouse design provide a future vestibular-specific ultrasound control?",
+    "decision_rules": {
+      "non_ultrasound_mutant_characterization_counts_as_ultrasound_control_data": false,
+      "normal_ABR_alone_proves_all_auditory_routes_intact": false,
+      "otoconia_deficiency_counts_as_complete_vestibular_ablation": false,
+      "design_prior_transfers_to_rat_DN_parameters": false
+    },
+    "required_future_matrix": [
+      "wild-type plus sham and ultrasound",
+      "otoconia-deficient plus sham and ultrasound",
+      "auditory validation by ABR and DPOAE",
+      "vestibular validation by VsEP and postmortem otoconia assessment",
+      "same-animal EMG, behavior and identity-resolved DN recording",
+      "DN-focus and off-focus local-dose matching"
+    ]
+  },
+  "model_characterization": {
+    "oc90_normal_hearing_by_abr_dpoae": true,
+    "otop1_normal_abr_dpoae_reported": true,
+    "otop1_and_nox3_lack_otoconia": true,
+    "macular_afferents_remain_spontaneously_active": true
+  },
+  "repository_audit": {
+    "biostudies_exact_doi_hits": 0,
+    "zenodo_exact_doi_hits": 0,
+    "datacite_linked_dataset_hits": 0,
+    "github_search_result_count": 1,
+    "github_exact_raw_data_repository_verified": false,
+    "animal_level_ultrasound_records_available": false
+  },
+  "gates": {
+    "auditory_intact_otoconia_deficient_model_supported": true,
+    "otoconia_deficiency_is_complete_vestibular_ablation": false,
+    "protocol_matched_ultrasound_control_available": false,
+    "animal_level_ultrasound_records_available": false,
+    "auditory_vs_vestibular_effect_separable_now": false,
+    "future_vestibular_specific_control_design_supported": true,
+    "direct_DN_subtype_response_available": false,
+    "direct_DN_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  },
+  "mechanism_competition": {
+    "identified_mechanisms": [],
+    "claim_boundary": "Oc90-null and Otop1-tilted mice support a future auditory-intact, otoconia-impaired control design. No protocol-matched ultrasound response dataset was found, otoconia deficiency is not complete vestibular ablation, and no DN parameter transfer is allowed."
+  },
+  "required_next_actions": [
+    "wild-type plus sham and ultrasound",
+    "otoconia-deficient plus sham and ultrasound",
+    "auditory validation by ABR and DPOAE",
+    "vestibular validation by VsEP and postmortem otoconia assessment",
+    "same-animal EMG, behavior and identity-resolved DN recording",
+    "DN-focus and off-focus local-dose matching"
+  ],
+  "source_hashes": {
+    "research/open_data_v67_vestibular_specific_control_design/metadata/evidence_contract.json": "07e685c7877d74a17100d4a00f85452093989ce4044161a8eb76950c8bf6ec86",
+    "research/open_data_v67_vestibular_specific_control_design/metadata/PMC2567131_article.html": "05ae2612e6f2a64c96cc3d303cf49c3a887e6bf0c0e8ed2f9e683ede297335a6",
+    "research/open_data_v67_vestibular_specific_control_design/metadata/PMC2580812_article.html": "91caced3ae74d09768a1e161569153b05e57587db2920f1a4f33a8ef8df88649",
+    "research/open_data_v67_vestibular_specific_control_design/metadata/pubmed_18355969.xml": "952829410758193397a283fb63121dc1268106d7136fd28e5e830eaab86946fa",
+    "research/open_data_v67_vestibular_specific_control_design/metadata/pubmed_18661184.xml": "96cb9e440320ae51917e3c60e9f637264876e1ee1de1de48450850c22141a852",
+    "research/open_data_v67_vestibular_specific_control_design/metadata/pubmed_30969887.xml": "1d4769b0609f8fa93c16119f7dd9c2784e4fe106ab973ee5e3c40aab7b7a80b7",
+    "research/open_data_v67_vestibular_specific_control_design/metadata/crossref_10.1016_j.neuroscience.2008.01.055.json": "395d3cbbc13b54d01f4171b11d371e5dad14d0efe02422a14cff03fa1d23832c",
+    "research/open_data_v67_vestibular_specific_control_design/metadata/crossref_10.1007_s10162-008-0132-0.json": "6ac567e11aaf355cb054af742f0daf046478f7d6023fb59271c42159ab6797e6",
+    "research/open_data_v67_vestibular_specific_control_design/metadata/crossref_10.1152_jn.00811.2018.json": "de80700580089a4f3c87e7b3250c6e7c1db29fb3794c39aa46a3544eee2ad1fe",
+    "research/open_data_v67_vestibular_specific_control_design/metadata/search/europepmc_oc90.json": "0a1bf9baee73ca303639edae2463cf927f75a37cf137fd009825e72e0eb11a69",
+    "research/open_data_v67_vestibular_specific_control_design/metadata/search/github.json": "2d84e8e6c4b30e664d6981d9b312d480db684723f3e5a5c04e578d5ee4db7ecc",
+    "research/open_data_v67_vestibular_specific_control_design/metadata/search/datacite_oc90.json": "816451fc3a79157439fde1cb8b885024c915ed4d0005a0012bf0fd1dcc4ddecd"
+  }
+}

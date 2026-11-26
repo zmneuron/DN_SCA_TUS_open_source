@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "asset_type": "dn_tus_open_data_constraint_profile",
+  "model_id": "research.open_data_dn_tus_hypothesis_v1",
+  "status": "blocked_hypothesis_only",
+  "evidence_level": "hypothesis_only",
+  "source_assets": {
+    "research/open_data_v3/audits/dn_tus_open_data_audit.json": "e8571987078c4442ffd6e3ae7b09db74a9c0d8219437f99b4bb0cf90ca01d512",
+    "research/open_data_v3/derived/open_tfus_parameter_response_surface.json": "066a863ac6d692519b0de09824403c1b6b9cc5f45cec76cf1a1f222422d12b84",
+    "research/open_data_v3/derived/open_tfus_psth_and_bootstrap.csv": "cf553fa5f11fbac05d96faebcea13b3c8c2838378c2ebb931fe0567abc5dc6c6",
+    "research/open_data_v3/audits/open_tfus_artifact_audit.md": "ebe0ba56ff54950dc60701e276967a75bb0c705cfd32379f77bf9efa9b93d7fb",
+    "research/open_data_v3/derived/dn_nontus_prior_registry.json": "60d89453d75e3b8c129ef0327095a8dd3140ee69d08f522f3cab908fe38a6852",
+    "research/open_data_v3/audits/open_data_mechanism_selection.json": "9b50908c99222a3719a9160b3fb31199c1998ff9ff82963b99808f57185aab46"
+  },
+  "permitted_transfers": [
+    "dimensionless response direction",
+    "relative parameter sensitivity",
+    "time-window ordering",
+    "candidate-mechanism ranking"
+  ],
+  "forbidden_transfers": [
+    "cortical or thalamic current amplitude into DN",
+    "RSU/FSU label into DN_E/DN_I_local/DN_I_NO",
+    "formal response-surface calibration",
+    "candidate promotion"
+  ],
+  "mechanism_assets": [
+    {
+      "mechanism_id": "direct_fast_excitation",
+      "open_data_support": "weak_cross_region_only",
+      "supporting_observation": "Cortical/thalamic datasets contain descriptive enhancement windows, but DN expression prior is sparse for Piezo1/Piezo2/TRPC6.",
+      "required_ablation": "fast_mechano_excitation_off",
+      "decision": "retain_for_sensitivity_only"
+    },
+    {
+      "mechanism_id": "potassium_ahp_adaptation",
+      "open_data_support": "moderate_prior_only",
+      "supporting_observation": "Kcnn2 nonzero fraction=0.808333; Kcnk10=0.458333; biphasic groups remain descriptive.",
+      "required_ablation": "potassium_us_off",
+      "decision": "retain_as_leading_biphasic_hypothesis"
+    },
+    {
+      "mechanism_id": "slow_tonic_gaba",
+      "open_data_support": "moderate_expression_prior_only",
+      "supporting_observation": "Gabra1 nonzero fraction=0.881250; Gabra2=0.702083; no DN ultrasound blockade data.",
+      "required_ablation": "tonic_gaba_off",
+      "decision": "retain_as_suppression_competitor"
+    },
+    {
+      "mechanism_id": "sensory_mediated_modulation",
+      "open_data_support": "required_confound_branch",
+      "supporting_observation": "Auditory-confound literature and low-PRF sensitivity require an explicit parallel route; linked OSF raw data remains inaccessible to automated retrieval.",
+      "required_ablation": "sensory_all_off",
+      "decision": "retain_as_mandatory_competing_explanation"
+    }
+  ],
+  "formal_parameter_transfer": false,
+  "candidate_registry_use_allowed": false
+}

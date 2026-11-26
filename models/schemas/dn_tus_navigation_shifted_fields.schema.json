@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dn_tus_navigation_shifted_fields.schema.json",
+  "title": "DN TUS navigation shifted-field manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "protocol_id", "nominal_field_sha256",
+    "navigation_evidence_sha256", "coordinate_frame", "registration_method",
+    "measured_navigation_error_mm", "anatomy_sha256", "material_map_sha256",
+    "transducer_sha256", "shifted_fields", "three_mm_failure_mode_characterized",
+    "three_mm_failed_directions", "three_mm_stop_or_reposition_rule"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "protocol_id": {"type": "string", "minLength": 1},
+    "nominal_field_sha256": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"},
+    "navigation_evidence_sha256": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"},
+    "coordinate_frame": {"type": "string", "minLength": 1},
+    "registration_method": {"type": "string", "minLength": 1},
+    "measured_navigation_error_mm": {"type": "number", "minimum": 0, "maximum": 1},
+    "anatomy_sha256": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"},
+    "material_map_sha256": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"},
+    "transducer_sha256": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"},
+    "shifted_fields": {
+      "type": "array",
+      "minItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["offset_mm", "direction", "offset_vector_mm", "path", "sha256", "solver_run_manifest_path", "metrics"],
+        "properties": {
+          "offset_mm": {"enum": [1.0, 3.0]},
+          "direction": {"enum": ["x_plus", "x_minus", "y_plus", "y_minus", "z_plus", "z_minus"]},
+          "offset_vector_mm": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}},
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"},
+          "solver_run_manifest_path": {"type": "string", "minLength": 1},
+          "metrics": {"type": "object"}
+        }
+      }
+    },
+    "three_mm_failure_mode_characterized": {"const": true},
+    "three_mm_failed_directions": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "three_mm_stop_or_reposition_rule": {"type": "string", "minLength": 1}
+  }
+}

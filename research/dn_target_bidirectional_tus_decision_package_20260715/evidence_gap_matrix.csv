@@ -1,0 +1,13 @@
+component,current_state,evidence_gap,decision,priority,pass_condition
+Direct target,PC is the direct target in current mainline TUS routes,No validated DN-target pressure map or coordinate transform,Do not retarget by name only; build field interface first,P0,DN coverage and PC off-focus exposure quantified from external field
+Scaffold geometry,V2 placement supports connectivity and relative layout,Coordinates are not validated anatomical/acoustic space,Require explicit affine and unit mapping,P0,All cells inside field domain with zero silent clipping
+DN_E response,No DN-specific ultrasound transfer function,PC lookup cannot be transferred,Initial status blocked_missing_dn_cell_data,P0,Two independent direction-consistent experimental points
+DN_I_local response,No direct ultrasound data,Local inhibitory recruitment is only a network hypothesis,Keep separate response family,P0,Cell-specific protocol and network ablation pass
+DN_I_NO response,NO loop exists but ultrasound response unknown,No direct transfer function,Keep separate response family,P0,Cell protocol plus NO→IO direction pass
+Bidirectional control,Current lookup contains PC bidirectional windows,Direction depends on protocol cell type and state,Use discrete evidence points and convex-hull interpolation,P0,Enhancement and inhibition each pass 9/10 seeds
+Thermal inhibition,Temperature is metadata only,Thermal suppression can mimic neural inhibition,Add independent temperature branch and exclusion gate,P0,Direction remains after nonthermal matched control or is labeled thermal
+Auditory confound,No auditory circuit or skull-vibration model,Indirect activation can dominate observed effects,Require sham off-focus and envelope metadata,P0,Main DN effect not reproduced by auditory/vibration control
+Full-wave acoustics,Analytic ellipsoid only,No skull transmission or phase correction,Adopt external HDF5/NPZ pressure map,P0,Validated k-Wave/BabelBrain or measured map available
+Open-source neural model,PySONIC PC-oriented lookup available,DN morphology and channels are unvalidated,Use for sensitivity only,P1,DN-specific experimental calibration exists
+Post-stimulation dynamics,Current TUS summaries emphasize mean rates,Adaptation rebound and recovery can reverse direction,Add pre/during/post metrics,P1,Recovery and rebound remain inside normal safety gates
+Canonical promotion,No DN-TUS V2 registry entry,Evidence package is decision-only,Keep candidate absent,P0,All pressure response confound and n10 gates pass

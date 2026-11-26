@@ -1,0 +1,117 @@
+{
+  "response_origin": "simulated_postsynaptic_or_intrinsic_response",
+  "evidence_level": "unvalidated_diagnostic",
+  "source_assets": {
+    "configuration": "/root/work/DN_SCA_TUS_open_source/models/mainline/normal_v2.yaml",
+    "configuration_sha256": "f1e4ad9bc228985efa35425da51b0a2c2b214ba75a12bd921468eefcd426363e",
+    "parameters": "/root/work/DN_SCA_TUS_open_source/models/mainline/normal_v2_parameters.json",
+    "parameters_sha256": "c818cff72990a022f19215ad3536e780de73a3973f13b269c88ca8492938910e"
+  },
+  "effective_parameters": {
+    "I_e": 183.0,
+    "g_Ca_T": 0.0,
+    "g_AHP": 2.5,
+    "tau_syn2": 2.5
+  },
+  "connection_name": "purkinje_to_dn_excitatory_glutamatergic",
+  "cell_type": "dn_excitatory_glutamatergic",
+  "protocol": {
+    "events_ms": [
+      100.0,
+      1100.0
+    ],
+    "duration_ms": 1310.0,
+    "rest_ms": 1000.0,
+    "pattern": "single",
+    "train_pulses": null,
+    "recovery_gap_ms": null,
+    "assay_start_index": 1,
+    "conditioning_event_ms": 100.0
+  },
+  "runtime": {
+    "nest_version": "3.9.0",
+    "dt_ms": 0.05,
+    "seed": 26101101,
+    "local_num_threads": 1,
+    "ultrasound_enabled": false,
+    "cell_synaptic_parameters": {
+      "tau_syn1": 1.2,
+      "E_rev1": 0.0,
+      "tau_syn2": 2.5,
+      "E_rev2": -80.0,
+      "tau_syn3": 100.0,
+      "E_rev3": 0.0,
+      "tau_syn4": 2.0,
+      "E_rev4": -80.0
+    },
+    "effective_synapses": [
+      {
+        "U": 0.5,
+        "delay": 2.0,
+        "receptor_type": 2,
+        "tau_fac": 0.0,
+        "tau_rec": 50.0,
+        "weight": -0.8,
+        "x": 0.0,
+        "synapse_model": "tsodyks2_synapse"
+      }
+    ],
+    "relay_delay_ms": 0.1,
+    "synapse_initial_readback": {
+      "weight": [
+        -0.8
+      ],
+      "U": [
+        0.5
+      ],
+      "u": [
+        0.5
+      ],
+      "x": [
+        0.0
+      ],
+      "tau_rec": [
+        50.0
+      ],
+      "tau_fac": [
+        0.0
+      ],
+      "delay": [
+        2.0
+      ]
+    }
+  },
+  "receptor_metrics": {
+    "2": {
+      "all_event_amplitudes_nS": [
+        3.071523522644903e-172,
+        0.39999999917553314
+      ],
+      "event_amplitudes_nS": [
+        0.39999999917553314
+      ],
+      "assay_start_index": 1,
+      "first_event_amplitude_nS": 0.39999999917553314,
+      "paired_pulse_ratio": null,
+      "last_to_first_ratio": null,
+      "kernel_relative_residual": 4.810352952983928e-14,
+      "minimum_kernel_nS": 0.0,
+      "maximum_kernel_nS": 0.39999999917553564,
+      "kernel_area_nS_ms": 2.718191215274257,
+      "tau_alpha_ms": 2.5,
+      "measurement_status": "available",
+      "nest_event_law_expected_nS": [
+        0.0,
+        0.3999999991755386
+      ],
+      "nest_event_law_max_error_nS": 5.440092820663267e-15
+    }
+  },
+  "metrics": {
+    "minimum_synaptic_current_pA": -8.595669409655727,
+    "maximum_synaptic_current_pA": 0.0
+  },
+  "boundary": "Actual configured kernel/STP response after stated silent interval; no voltage clamp or biological validation.",
+  "raw_response": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/responses/numerical/purkinje_to_dn_excitatory_glutamatergic/single_dt005/response.npz",
+  "raw_sha256": "9f85915cc75b056c7f1c1f94c545ea313ff18d33b46f94911b029552d4dceec9"
+}

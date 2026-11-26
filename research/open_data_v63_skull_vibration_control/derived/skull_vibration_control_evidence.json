@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "evidence_id": "open_data_v63_skull_vibration_control",
+  "status": "animal_mechanical_vibration_competitor_weakened_without_direct_or_sensory_pathway_identification",
+  "study": {
+    "doi": "10.1088/1361-6560/acda0c",
+    "pmid": "37254870",
+    "title": "Investigating the impact of skull vibrations on motor responses to focused ultrasound neuromodulation in small rodents and methods to mitigate them",
+    "species": "C57BL/6 mouse",
+    "license": "CC BY 4.0",
+    "control_conditions": [
+      "fixed 1.5 kHz PRF FUS",
+      "random-PRF FUS",
+      "air-puff",
+      "sham",
+      "piezoelectric actuator vibration at PRF",
+      "piezoelectric actuator vibration at third harmonic"
+    ]
+  },
+  "aggregate_control_comparison": {
+    "fixed_fus_motor_response_percent": 70.2,
+    "actuator_prf_motor_response_percent": 5.73,
+    "actuator_third_harmonic_motor_response_percent": 22.9,
+    "sham_motor_response_percent": 14.1,
+    "fixed_fus_minus_actuator_prf_percentage_points": 64.47,
+    "fixed_fus_minus_actuator_third_harmonic_percentage_points": 47.300000000000004,
+    "actuator_prf_minus_sham_percentage_points": -8.37,
+    "actuator_third_harmonic_minus_sham_percentage_points": 8.799999999999999,
+    "peak_skull_vibration_percent_of_max": 88.1,
+    "low_prf_skull_vibration_percent_of_max": 75.5,
+    "random_prf_vibration_reduction_percent": 4.2,
+    "source_statistical_unit": "group-level published summary; animal-level records unavailable"
+  },
+  "repository_audit": {
+    "datacite_exact_doi_result_count": 0,
+    "dryad_title_result_count": 0,
+    "github_repository_result_count": 0,
+    "openalex_linked_dataset_count": 0,
+    "osf_search_status": "endpoint_http_404_not_interpreted_as_no_dataset",
+    "zenodo_search_status": "endpoint_http_400_not_interpreted_as_no_dataset",
+    "github_code_search_status": "authentication_required_not_interpreted_as_no_code",
+    "independent_open_raw_repository_verified": false
+  },
+  "gates": {
+    "publication_and_doi_verified": true,
+    "CC_BY_4_0_verified": true,
+    "animal_mechanical_vibration_control_available": true,
+    "sham_and_air_puff_controls_reported": true,
+    "fixed_and_random_prf_FUS_reported": true,
+    "actuator_motor_response_lower_than_FUS": true,
+    "actuator_response_reported_not_different_from_sham": true,
+    "animal_level_raw_records_available": false,
+    "auditory_pathway_isolated": false,
+    "somatosensory_pathway_isolated": false,
+    "direct_neural_route_identified": false,
+    "direct_DN_subtype_response_available": false,
+    "parameter_transfer_to_DN_protocol_allowed": false,
+    "direct_DN_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  },
+  "mechanism_competition": {
+    "weakened_model": "skull vibration alone is sufficient to reproduce the reported FUS motor-response rate",
+    "retained_models": [
+      "auditory pathway activation not reproduced by the actuator waveform",
+      "somatosensory or peripheral mechanoreceptor activation not matched by the actuator waveform",
+      "direct neural action at a non-DN target",
+      "combined direct and sensory routes"
+    ],
+    "identified_mechanisms": [],
+    "claim_boundary": "A piezoelectric skull-vibration actuator produced lower group-level motor responses than FUS and responses reported as not different from sham. This weakens one sufficiency model but does not isolate auditory, somatosensory, or direct neural causality."
+  },
+  "required_next_actions": [
+    "animal-level paired records",
+    "protocol-matched skull or scalp vibration waveform",
+    "auditory readout or hearing-ablation arm",
+    "peripheral nerve or DRG readout",
+    "DN-focus and off-focus conditions",
+    "DN_E, DN_I_local and DN_I_NO recording",
+    "local acoustic dose and safety measurements"
+  ],
+  "source_hashes": {
+    "research/open_data_v63_skull_vibration_control/metadata/evidence_contract.json": "13dd56c5b57dbfca207c2bf1f28f70bf83a591ae556dfc8509e4033057decb83",
+    "research/open_data_v63_skull_vibration_control/metadata/pubmed_37254870.xml": "694e37bd78fad3ee6f046bbf6bbbb5c1d4ac150cf156476b7022e08f30167a99",
+    "research/open_data_v63_skull_vibration_control/metadata/crossref_10.1088_1361-6560_acda0c.json": "809617777327546f3d19bbea0b83dc7d96b18dc59035d9d30a9a60f585e437db",
+    "research/open_data_v63_skull_vibration_control/metadata/openalex_10.1088_1361-6560_acda0c.json": "6b1cb772bd3ab1df1519cb90b0b746191c3d27eaa00416d47876da4960286274",
+    "research/open_data_v63_skull_vibration_control/metadata/search/datacite_doi.json": "64427274ea00881b2f03ba1704eb12df7c5450f537057ddfe4397d53e4c89db2",
+    "research/open_data_v63_skull_vibration_control/metadata/search/dryad_title.json": "0c5d1ac9ae2dac7f74e18f4b8bfd1d2c21aaae9b81e01055ae04a1ef8701daf8",
+    "research/open_data_v63_skull_vibration_control/metadata/search/github_repositories.json": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "research/open_data_v63_skull_vibration_control/metadata/search/github_code_access_error.txt": "bedae131f84678c58a624db462bf984d714af083914426de0139aba3bc791f21",
+    "research/open_data_v63_skull_vibration_control/metadata/search/osf_search_access_error.txt": "58076eb33cc2aef74475b3b1477a2799fa6bf8cf2fafdae597bd48f077228693",
+    "research/open_data_v63_skull_vibration_control/metadata/search/zenodo_search_access_error.txt": "29e59159af0c606ef12b8398441c392624c520baf547b8f4d2ae3159aec92b85"
+  }
+}

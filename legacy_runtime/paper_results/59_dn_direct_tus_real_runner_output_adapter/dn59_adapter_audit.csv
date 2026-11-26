@@ -1,0 +1,9 @@
+audit_id,pass_status,observed,expected,rejection_reason,repair_action
+raw_input_present,false,0,>0 rows,missing_or_empty_raw_runner_output,Provide externally generated real runner/high-fidelity output CSV.
+all_dn58_fields_exported,false,37,37 fields,no_adapted_rows,Use DN58 field contract as output header.
+required_mapping_present,false,,raw fields or accepted aliases for all required DN58 fields,missing_mappings:ca_proxy_or_concentration|carrier_frequency_hz|cell_type|condition|dn_e_burstiness|dn_e_dn_i_local_balance|dn_e_firing_rate_hz|dn_e_rebound_peak_hz|dn_i_local_firing_rate_hz|dn_i_no_feedback_risk|dn_i_no_firing_rate_hz|duty_cycle|exporter_id|kca_ahp_current_pA|local_pressure_kpa|mechanical_index|network_state|normal_tus_healthy_cost_score|offtarget_score|paired_seed_group|parameter_set_id|piezo_current_pA|prf_hz|provenance_type|run_id|seed|sonication_duration_ms|source_type|t_type_ca_current_pA|temperature_rise_c|trpc6_current_pA,Export raw runner fields using DN59 accepted aliases.
+real_provenance_type,false,missing,experimental_fit;real_biophysical_network_rerun;validated_high_fidelity_model,invalid_or_missing_provenance_type,"Use experimental_fit, validated_high_fidelity_model, or real_biophysical_network_rerun."
+real_source_type,false,missing,experimental_fit;real_biophysical_network_rerun;validated_high_fidelity_model,invalid_or_missing_source_type,Use real or validated source_type values.
+proxy_marker_exclusion,true,missing,no synthetic/demo/proxy/surrogate/software_path,,Remove proxy/synthetic/software-path rows before adaptation.
+numeric_unit_parse,true,all_numeric_fields_parse,all numeric DN58 fields finite when present,,Fix unit conversion or raw numeric fields before DN58.
+trajectory_hash_nonempty,false,0,all adapted rows hashed,missing_hash,Let DN59 compute or pass through stable trajectory_hash.

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "adapter_type": "dn_tus_hypothesis_phenomenological_i_stim",
+  "cell_type": "dn_inhibitory_nucleo_olivary",
+  "protocol_kind": "enhancement",
+  "status": "blocked_hypothesis_only",
+  "evidence_level": "hypothesis_only",
+  "baseline_state_id": "normal_v2_locked_hypothesis_enhancement",
+  "normal_v2_baseline_I_e_pA": -9.0,
+  "pressure_points_kpa": [100.0, 200.0, 300.0],
+  "during_current_pA": [5.0, 10.0, 16.0],
+  "post_current_pA": [2.0, 4.0, 7.0],
+  "post_decay_tau_ms": 150.0,
+  "source_hashes": {"response_surface_sha256":"eb0ff50d7a1f4985feb838739ddb04cd538c33b0399fc04b29f3c86ab22cf5e3","normal_v2_parameters_sha256":"c818cff72990a022f19215ad3536e780de73a3973f13b269c88ca8492938910e"},
+  "hypothesis_basis_ids": ["PMID:32746292", "PMID:34585122", "PMID:25589749"],
+  "claim_boundary": "not_a_direct_ultrasound_membrane_current",
+  "candidate_registry_use_allowed": false
+}

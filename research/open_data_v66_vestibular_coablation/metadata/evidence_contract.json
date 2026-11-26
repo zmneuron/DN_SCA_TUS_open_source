@@ -1,0 +1,44 @@
+{
+  "contract_version": "v66.1",
+  "status": "frozen_vestibular_coablation_and_otolith_competitor_audit",
+  "frozen_date": "2026-08-02",
+  "question": "Does the clean-mouse deafening design isolate auditory loss, and is there open animal-level evidence that separates a vestibular ultrasound route from direct neural action?",
+  "clean_mouse_publication": {
+    "doi": "10.1016/j.isci.2023.108372",
+    "pmid": "38047084",
+    "pmcid": "PMC10690554",
+    "model": "adult Pou4f3-DTR mouse after diphtheria toxin",
+    "verified_target_tissues": ["cochlear hair cells", "utricular hair cells"]
+  },
+  "utricular_ablation_publication": {
+    "doi": "10.1523/JNEUROSCI.1709-12.2012",
+    "pmid": "23100430",
+    "pmcid": "PMC3544304",
+    "title": "Hair Cell Replacement in Adult Mouse Utricles after Targeted Ablation of Hair Cells with Diphtheria Toxin"
+  },
+  "otolith_ultrasound_publication": {
+    "doi": "10.1121/1.4984287",
+    "pmid": "28618821",
+    "pmcid": "PMC5552392",
+    "title": "Low-intensity ultrasound activates vestibular otolith organs through acoustic radiation force",
+    "species": "oyster toadfish (Opsanus tau)",
+    "carrier_frequency_mhz": 5.0
+  },
+  "decision_rules": {
+    "cochlear_plus_utricular_ablation_counts_as_pure_auditory_ablation": false,
+    "absence_of_response_after_coablation_identifies_the_auditory_route": false,
+    "non_mammalian_otolith_afferent_response_transfers_to_rat_DN_parameters": false,
+    "article_level_figures_count_as_animal_level_raw_ultrasound_data": false,
+    "pmc_readability_counts_as_open_reuse_license": false,
+    "vestibular_plausibility_counts_as_vestibular_route_exclusion": false
+  },
+  "formal_upgrade_requirements": [
+    "protocol-matched auditory-only, vestibular-only, combined and sham interventions",
+    "animal_id and trial_id",
+    "raw vestibular afferent, ABR, EMG and DN traces",
+    "complete waveform and local-dose records",
+    "stable DN_E, DN_I_local and DN_I_NO identity",
+    "same-animal direct, sensory and off-focus pairing",
+    "file-level reusable license and SHA-256"
+  ]
+}

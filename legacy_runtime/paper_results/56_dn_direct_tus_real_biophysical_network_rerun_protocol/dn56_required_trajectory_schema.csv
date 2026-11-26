@@ -1,0 +1,27 @@
+field,unit,required,window,population_or_layer,provenance_requirement,rationale
+run_id,id,true,all,experiment,real rerun identifier,Paired comparison requires traceable run identity.
+seed,integer,true,all,experiment,paired deterministic seed,"SCA+TUS, SCA+sham, Normal+TUS and Normal+sham must share seed design."
+condition,label,true,all,experiment,SCA+TUS;SCA+sham;Normal+TUS;Normal+sham;sham;offtarget;auditory;somatosensory,Every TUS effect must be contrasted against state and confound controls.
+network_state,label,true,all,network,SCA or Normal,Bidirectionality is defined relative to SCA baseline and Normal reference.
+cell_type,label,true,all,DN_E;DN_I_local;DN_I_NO,DN_E/DN_I_local/DN_I_NO separately labeled and provenance-tagged,Aggregated DN_I is not allowed as the main mechanism field because local inhibition and feedback have different protocol roles.
+local_pressure_kpa,kPa,true,stim,acoustic dose,skull-aware or measured local DN pressure,Pressure must be local to DN target and within validated lookup range.
+carrier_frequency_hz,Hz,true,stim,acoustic dose,transducer/acoustic record,Carrier frequency affects focal geometry and mechanical drive.
+prf_hz,Hz,true,stim,TUS protocol,experiment or validated high-fidelity model,PRF is a required axis for cell-type response surfaces.
+duty_cycle,fraction,true,stim,TUS protocol,experiment or validated high-fidelity model,"Duty controls exposure burden, adaptation and rebound risk."
+sonication_duration_ms,ms,true,stim,TUS protocol,experiment or validated high-fidelity model,Duration separates transient response from post-stim rebound.
+temperature_rise_c,degC,true,stim/post,safety,thermal simulation or measurement,Thermal cost must not explain DN response.
+mechanical_index,unitless,true,stim,safety,reported safety metric,Mechanical/cavitation risk must remain bounded.
+trpc6_current_pA,pA,true,stim/post,channel,DN cell-type-specific experimental_fit or validated_high_fidelity_model,"TRPC6 must be a calibrated current, not a label."
+piezo_current_pA,pA,true,stim/post,channel,DN cell-type-specific experimental_fit or validated_high_fidelity_model,"Piezo must be a calibrated current, not a surrogate scalar."
+ca_proxy_or_concentration,declared,true,stim/post,channel/cell,unit and provenance declared per row,Ca must drive KCa/adaptation consistently and cannot be negative.
+kca_ahp_current_pA,pA,true,stim/post,cell dynamics,calibrated equation or validated model,KCa/AHP is needed to distinguish suppression from rebound-prone overdrive.
+t_type_ca_current_pA,pA,true,post,cell dynamics,calibrated equation or validated model,T-type Ca contribution is evaluated only in post-stimulation rebound windows.
+dn_e_firing_rate_hz,Hz,true,pre/stim/post,DN_E,spike-derived,Mean rate is necessary but insufficient.
+dn_i_local_firing_rate_hz,Hz,true,pre/stim/post,DN_I_local,spike-derived,Local inhibitory guardrail must not collapse.
+dn_i_no_firing_rate_hz,Hz,true,pre/stim/post,DN_I_NO,spike-derived,Nucleo-olivary feedback risk must be separated from local inhibition.
+dn_e_burstiness,index,true,pre/stim/post,DN_E,ISI or burst detector,Rate reduction with higher burstiness is rejected.
+dn_e_rebound_peak_hz,Hz,true,post,DN_E,post-stim window,Post-stim rebound cannot be counted as successful inhibition.
+dn_e_dn_i_local_balance,ratio_or_difference,true,pre/stim/post,network,paired trajectory,E/I balance must move toward Normal without suppressing DN_I_local below guardrail.
+dn_i_no_feedback_risk,index,true,post,DN_I_NO/IO_proxy,loop model or measured proxy,"DN_I_NO risk is evaluated as feedback/rebound, not local DN_E inhibition."
+normal_tus_healthy_cost_score,index,true,stim/post,Normal+TUS,paired control,A parameter window that damages Normal dynamics is not accepted.
+offtarget_score,index,true,stim/post,PC/offtarget/auditory/somatosensory,matched controls,Main effect cannot be explained by off-target or sensory confounds.

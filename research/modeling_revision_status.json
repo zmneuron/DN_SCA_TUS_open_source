@@ -1,0 +1,36 @@
+{
+  "document_type": "latest_execution_index",
+  "updated_date_Asia_Taipei": "2026-10-11",
+  "current_stage": 2,
+  "disease_target": {
+    "selection_status": "undecided_by_user",
+    "selection_stage": 3,
+    "subtype": null,
+    "species": null,
+    "strain": null,
+    "genotype": null,
+    "age": null,
+    "disease_stage": null,
+    "sca1_is_selected": false,
+    "basis": "用户明确选择先设计通用步骤，第三阶段定型"
+  },
+  "stage1": {
+    "status": "engineering_verified",
+    "report": "/root/work/DN_SCA_TUS_open_source/research/modeling_revision_execution_v1/G1_engineering_report.json"
+  },
+  "stage2": {
+    "status": "diagnostics_extended_scientific_validation_incomplete",
+    "gate_passed": false,
+    "report": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/G2_normal_report.json",
+    "readme": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/README.md"
+  },
+  "later_stages": {
+    "3": "not_started",
+    "4": "not_started",
+    "5": "not_started"
+  },
+  "history": [
+    "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v1/G2_normal_report.json",
+    "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/G2_normal_report.json"
+  ]
+}

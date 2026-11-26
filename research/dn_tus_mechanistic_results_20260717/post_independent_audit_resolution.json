@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "as_of_date": "2026-07-17",
+  "finding": "The independent audit noted that pressure_kpa_by_cell_type could theoretically assign different pressures to cell types at the same spatial sample.",
+  "resolution": "The runtime now rejects any cell-type pressure mapping whose three values differ. Spatial pressure differences must come from coordinates/field sampling, never from cell identity.",
+  "status": "resolved",
+  "remaining_limitation": "The response transfer is still hypothesis-only and is not a fitted six-dimensional DN-subtype response surface."
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "as_of_date": "2026-07-16",
+  "overall_status": "blocked_missing_dn_cell_data",
+  "candidate_gate_satisfied": false,
+  "cell_types": {
+    "dn_excitatory_glutamatergic": {
+      "status": "blocked_missing_dn_cell_data",
+      "direct_experimental_points": 0
+    },
+    "dn_inhibitory_local": {
+      "status": "blocked_missing_dn_cell_data",
+      "direct_experimental_points": 0
+    },
+    "dn_inhibitory_nucleo_olivary": {
+      "status": "blocked_missing_dn_cell_data",
+      "direct_experimental_points": 0
+    }
+  },
+  "direct_region_level_dn_ultrasound_pmids": [
+    "30157709",
+    "30441409",
+    "32746292",
+    "40886912",
+    "41962834"
+  ],
+  "interpretation": "Region-level cerebellar/DN targeting evidence exists, but no qualifying study provides independent ultrasound response data for DN_E, DN_I_local, and DN_I_NO.",
+  "independent_recheck": {
+    "completed_on": "2026-07-16",
+    "sources": ["PubMed", "CrossRef", "OpenAlex", "publisher and supplementary-material pages"],
+    "pubmed_unique_records_screened": 56,
+    "region_or_targeted_records_manually_adjudicated": 13,
+    "result": "confirmed_zero_qualifying_points_for_all_three_dn_cell_types",
+    "report": "research/dn_tus_cell_response_recheck_20260716/final_evidence_status.json"
+  },
+  "next_gate": "Acquire cell-type-resolved electrophysiology with complete acoustic metadata and at least two independent direction-consistent points per required response family."
+}

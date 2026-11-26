@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "dataset_id": "dandi-000955-tfus-camkii-s1",
+  "metadata": {
+    "repository": "DANDI",
+    "identifier": "DANDI:000955",
+    "version": "draft",
+    "doi": null,
+    "title": "Neural Spiking Data in Rats Responding to Optogenetic Stimulation and Transcranial Focused Ultrasound Stimulation in the Somatosensory Cortex",
+    "license": [
+      "spdx:CC-BY-4.0"
+    ],
+    "access": [
+      {
+        "status": "dandi:OpenAccess",
+        "schemaKey": "AccessRequirements"
+      }
+    ],
+    "description": "In these recordings, we stimulate rats that were injected with AAV virus to optogenetically tag for CaMKII  to distinguish between excitatory pyramidal neurons and inhibitory interneurons. We alternate between stimulating them optogenetically in order to tag the neuronal subtype and testing different PRFs (pulse repetition frequencies) and pulse durations of ultrasound stimulation using a 128-element random array ultrasound transducer to stimulate the somatosensory cortex. Electrophysiological recordings were acquired using 32-channel NeuroNexus electrodes (Model: A1x32-Poly3-10mm-50-177-A32), surgically inserted into the rat brain. Ultrasound stimulation is delivered every 2.5 seconds with a 10% jitter, and each recording has 500 trials. Optogenetic stimulation was delivered at 120A for 10ms. The PRFs tested were 30 Hz, 300 Hz, 1500 Hz, 3000 Hz, and 4500 Hz, with pulse durations including 4, 40, 200, and 400 microseconds, and a 67 millisecond ultrasound duration. \n\nFile Information: All subjects were male Wistar rats. Ultrasound test files are named in the format SubjectName_PRF_PulseDuration_UltrasoundDuration_Voltage. Optogenetics test files are named in the format SubjectName_opto_Current_Duration_OrderWithinUltrasoundPRFtests .Each file contains spike time data with the time series data for the onset of each trial of ultrasound stimulation or optogenetic stimulation.",
+    "asset_count": 11,
+    "storage_size": 10556448
+  },
+  "download_root": "/root/work/DN_SCA_TUS_open_source/research/open_data_v3/raw/dandi-000955-tfus-camkii-s1",
+  "file_count": 11,
+  "downloaded_size": 10556448,
+  "files": [
+    {
+      "path": "sub-BH549/sub-BH549_ses-20240331T132633_ecephys.nwb",
+      "size": 382552,
+      "sha256": "2678898cdce8e4543abf7baab821f7220612e47339e1822c54af98e29ca4352c",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/8bd9b191-2a8a-4876-ba5d-3c161f70446c/download/"
+    },
+    {
+      "path": "sub-BH549/sub-BH549_ses-20240331T132711_ecephys.nwb",
+      "size": 683656,
+      "sha256": "777bd5698700e3c588c0f472e1324aa3e5cc379646cac44e0d57df768dddfe03",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/916aee34-b97d-498d-baf7-ee5b29cbc215/download/"
+    },
+    {
+      "path": "sub-BH549/sub-BH549_ses-20240331T132745_ecephys.nwb",
+      "size": 281192,
+      "sha256": "00bcc0f1d05f539c51c0e8cf786e2d06d1e4b248758bb9d7582c993967dbc492",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/e2920bf5-91d0-4925-8b91-7c731907300a/download/"
+    },
+    {
+      "path": "sub-BH549/sub-BH549_ses-20240402T174640_ecephys.nwb",
+      "size": 4091704,
+      "sha256": "bc7804b843fa71c03e36c5f15d421af24c3d386cd1f49f4a0932d1fef97d527b",
+      "status": "downloaded_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/1cb347cf-d20b-4ec5-9c78-d0bff559bdb2/download/"
+    },
+    {
+      "path": "sub-BH549/sub-BH549_ses-20240402T183011_ecephys.nwb",
+      "size": 1128472,
+      "sha256": "9418c4dcec0cc46bca727f9be42fbfed3415d7cac6a0065308f275b445d09b02",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/ee313735-03a4-433e-835e-6391554c923e/download/"
+    },
+    {
+      "path": "sub-BH549/sub-BH549_ses-20240402T185111_ecephys.nwb",
+      "size": 594848,
+      "sha256": "e34cf9258a6e8fbd4fb9a2430b10f0219975ae5c45dc4585648bb132c4e96ebd",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/2a337e62-a635-4cd9-aa39-a3133aefff22/download/"
+    },
+    {
+      "path": "sub-BH549/sub-BH549_ses-20240402T191417_ecephys.nwb",
+      "size": 1168696,
+      "sha256": "6283bfb66df3bce581709f777e7de60133ad197a7e01a7acdb303d1098f50cd4",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/439b2cf2-277a-4a8d-bc7f-837715147ace/download/"
+    },
+    {
+      "path": "sub-BH549/sub-BH549_ses-20240402T193215_ecephys.nwb",
+      "size": 460424,
+      "sha256": "c11045cc4608bf163db2a0db62155c163f8f2f71b674549578cd2a0638c426c9",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/950ea86c-11dc-4fb7-ae7f-8e7a5a672513/download/"
+    },
+    {
+      "path": "sub-BH549/sub-BH549_ses-20240402T205303_ecephys.nwb",
+      "size": 813880,
+      "sha256": "4a0d04438fd6fa7a8b1839967204021cd632737ef4908f8675de2bdb2c809677",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/c5233fb0-5033-4317-bfac-39a8972defbd/download/"
+    },
+    {
+      "path": "sub-BH549/sub-BH549_ses-20240402T222007_ecephys.nwb",
+      "size": 617808,
+      "sha256": "8e61569fe379b5fa589701eea688acc37c0de509e42b8dee529b05040f65efc9",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/54849596-f7b5-4947-a02f-fe2854c9597e/download/"
+    },
+    {
+      "path": "sub-BH549/sub-BH549_ses-20240402T225009_ecephys.nwb",
+      "size": 333216,
+      "sha256": "fc35d32e13fe987e34b62069600d7807e426444a67c0412110b3b87687c2f6e7",
+      "status": "existing_verified",
+      "source_url": "https://api.dandiarchive.org/api/assets/98e68d5e-4341-419e-a0c7-57f0444c627e/download/"
+    }
+  ]
+}

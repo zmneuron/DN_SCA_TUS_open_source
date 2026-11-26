@@ -1,0 +1,17 @@
+{
+  "generated_at_utc": "2026-06-14T16:52:16Z",
+  "module": "33_dn_direct_tus_acoustic_mechanotransduction_contract",
+  "seed": 330001,
+  "claim_boundary": "contract layer only; no real DN direct current without acoustic and channel calibration",
+  "acoustic_gate_pass": false,
+  "mechanosensitive_specs_total": 6,
+  "complete_channel_specs": 0,
+  "nonzero_current_rows": 0,
+  "all_default_currents_zero": true,
+  "current_gate": "blocked_no_current",
+  "next_required_data": [
+    "skull-aware DN acoustic map with masks and safety metrics",
+    "DN_E/DN_I_local/DN_I_NO TRPC6/Piezo density and pressure-Popen curves",
+    "cell-type calcium/ephys validation under PRF x duty x pressure"
+  ]
+}

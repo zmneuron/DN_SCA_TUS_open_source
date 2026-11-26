@@ -1,0 +1,135 @@
+{
+  "contract": {
+    "contract_id": "s1-pom-bidirectional-access-v1",
+    "decision_rules": {
+      "empty_repository_counts_as_open_raw_data": false,
+      "inconsistent_unit_column_description_is_resolved_by_declared_metadata": false,
+      "non_DN_S1_POm_data_unlocks_direct_DN_optimization": false,
+      "repository_description_counts_as_trial_data": false,
+      "session_level_virus_label_equals_per_unit_identity": false,
+      "tactile_input_arm_equals_ultrasound_somatosensory_confound_control": false
+    },
+    "formal_unlock_requirements": [
+      "DANDI 001877 or an equivalent repository contains downloadable animal-level raw traces.",
+      "Per-unit CaMKII, PV and SST identities are linked to ultrasound trials.",
+      "Auditory-only or auditory-abolished controls are paired within animals.",
+      "Peripheral somatosensory-only or somatosensory-abolished controls are paired within animals.",
+      "DN-focus and off-focus DN recordings are available."
+    ],
+    "frozen_date": "2026-08-01",
+    "required_checks": [
+      "DANDI_001877_asset_count",
+      "DANDI_001877_validation_status",
+      "DANDI_001877_license",
+      "tFUS_without_tactile_arm_declared",
+      "tFUS_with_tactile_arm_declared",
+      "auditory_control_declared",
+      "per_unit_optotag_identity_available",
+      "S1_and_POm_recordings_declared",
+      "DN_recording_present",
+      "legacy_DANDI_001200_overlap"
+    ],
+    "schema_version": 1,
+    "scientific_question": "Does the 2026 S1-POm bidirectional tFUS study provide open animal-level data that can distinguish cell-type-specific ultrasound effects from auditory and somatosensory routes?",
+    "status": "frozen_before_repository_scoring"
+  },
+  "evidence_gates": {
+    "auditory_route_excluded": false,
+    "direct_DN_optimization_allowed": false,
+    "direct_DN_response_identified": false,
+    "formal_candidate_promotion_allowed": false,
+    "formal_raw_parameter_fit_allowed": false,
+    "open_animal_S1_POm_bidirectional_raw_data_available": false,
+    "per_unit_optotag_identity_available": false,
+    "somatosensory_route_excluded": false,
+    "state_dependent_TUS_mechanism_matrix_allowed": false,
+    "tactile_interaction_design_declared": true
+  },
+  "formal_study": {
+    "DANDI_identifier": "001877",
+    "asset_count": 0,
+    "declared_design": {
+      "CaMKII_optotag": true,
+      "DN_recording": false,
+      "POm_recording": true,
+      "PV_optotag": true,
+      "S1_recording": true,
+      "SST_optotag": true,
+      "auditory_control": false,
+      "tFUS_with_hindpaw_tactile": true,
+      "tFUS_without_tactile": true
+    },
+    "doi": "10.1016/j.brs.2026.103151",
+    "empty_repository": true,
+    "first_publication_date": "2026-06-26",
+    "formal_parameter_fit_allowed": false,
+    "invalid_repository": true,
+    "license": [
+      "spdx:CC-BY-4.0"
+    ],
+    "raw_trial_data_available": false,
+    "repository_open_access_declared": true,
+    "repository_status": "Invalid",
+    "size_bytes": 0,
+    "title": "Cell-Type-Specific Bidirectional Modulation of the Cortico\u2013Thalamo\u2013Cortical Sensory Pathway by Transcranial Focused Ultrasound (tFUS)",
+    "version_validation_errors": [
+      {
+        "field": "assetsSummary",
+        "message": "Value error, A Dandiset containing no files or zero bytes is not publishable"
+      }
+    ]
+  },
+  "generated_date": "2026-08-01",
+  "legacy_DANDI_001200_audit": {
+    "actual_unit_label_values": {
+      "POm": 503,
+      "S1": 13
+    },
+    "aggregate_sha256": "25c84644b29ab7bd4cd30af50b38d8712b469c81576eeb8a968cad9d3bd7b841",
+    "file_count": 54,
+    "identity_conflict": true,
+    "interpretation": "The unit column description declares numeric RSU/FSU labels, but every observed value is a recording-region label (S1 or POm). CaMKII/PV identity appears only in session notes, so individual units cannot be assigned an optotagged identity.",
+    "per_unit_optotag_identity_available": false,
+    "session_notes": {
+      "VirusCaMKII;Recording:S1; stim at:POM": 13,
+      "VirusCaMKII;Recording:S1; stim at:S1": 17,
+      "VirusPV;Recording:S1; stim at:POM": 14,
+      "VirusPV;Recording:S1; stim at:S1": 10
+    },
+    "session_types": {
+      "this is an optical stimulation session.": 27,
+      "this is an tFUS stimulation session.": 27
+    },
+    "subject_file_counts": {
+      "BH585": 24,
+      "BH597": 30
+    },
+    "unit_column_descriptions": {
+      "label 1 = RSU, label 2 = FSU": 54
+    }
+  },
+  "required_next_actions": [
+    "Monitor DANDI 001877 until nonzero validated assets are published, then freeze a new version before analysis.",
+    "Require per-unit optotag identity rather than session-level virus annotations.",
+    "Add auditory-abolished or auditory-matched controls.",
+    "Add ultrasound-matched peripheral somatosensory-only or somatosensory-abolished controls.",
+    "Do not transfer S1/POm amplitudes to DN subtypes."
+  ],
+  "route_interpretation": {
+    "auditory_route_isolated": false,
+    "cell_type_bidirectional_raw_effect_verified": false,
+    "reason": "A tactile sensory-input interaction arm is not equivalent to an ultrasound-matched peripheral somatosensory-confound arm. The intended 001877 repository has no assets, and legacy 001200 cannot resolve per-unit cell identity.",
+    "tactile_input_interaction_design_declared": true,
+    "ultrasound_somatosensory_confound_isolated": false
+  },
+  "schema_version": 1,
+  "source_hashes": {
+    "research/open_data_v33_s1_pom_bidirectional/derived/s1_pom_bidirectional_access_contract.json": "fd204faec84714cee85c7882c969c1d712f5725cae78c5bedf645f7bbc79716b",
+    "research/open_data_v33_s1_pom_bidirectional/metadata/dandi/001200_dandiset.json": "7dd58f32dd089bb1b6378592fdc4c645bca2664b0a8235b4ed6e5cb3ad2a8556",
+    "research/open_data_v33_s1_pom_bidirectional/metadata/dandi/001200_draft_version.json": "664dbbba3c40326b01cf641ac76a804c1b0dc1ecea88869b9be788f2a783ed7f",
+    "research/open_data_v33_s1_pom_bidirectional/metadata/dandi/001877_dandiset.json": "abb774a5d1426dd223dbb1612a080cfe992ae6191093d88697b3ee78382796b2",
+    "research/open_data_v33_s1_pom_bidirectional/metadata/dandi/001877_draft_info.json": "bad74a501f43cef98b6df1f481914c332b6549e17a446d1ac64347fa04374302",
+    "research/open_data_v33_s1_pom_bidirectional/metadata/dandi/001877_draft_version.json": "5be582a0d460e6259185c80ea2b8efd9c93dffe3fd650ab7aa5284edcca74f09"
+  },
+  "status": "declared_S1_POm_bidirectional_tactile_design_found_but_DANDI001877_empty_and_legacy_unit_identity_unresolved"
+}

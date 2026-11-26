@@ -1,0 +1,38 @@
+{
+  "generated_at_utc": "2026-06-14T18:26:08Z",
+  "module": "50_dn_direct_tus_real_input_data_pack_template",
+  "seed": 500001,
+  "claim_boundary": "real-input data-pack template only; no network rerun, no mechanism pass, no treatment claim",
+  "template_count": 7,
+  "field_count": 111,
+  "manifest_block_count": 7,
+  "literature_boundary_count": 8,
+  "intentionally_empty_template_count": 7,
+  "all_templates_intentionally_empty": true,
+  "allowed_real_provenance_values": [
+    "experimental_fit",
+    "validated_high_fidelity_model",
+    "skull_aware_simulation",
+    "atlas_skull_aware_simulation",
+    "experimentally_measured_field",
+    "thermal_simulation",
+    "experimentally_measured_temperature",
+    "validated_safety_model",
+    "literature_curated",
+    "experimental_tracing",
+    "anatomical_dataset",
+    "validated_atlas_model"
+  ],
+  "dn49_ready_before_dn50": false,
+  "ready_for_real_biophysical_network_rerun": false,
+  "network_rerun_invoked": false,
+  "mechanism_calibrated_accepted_count": 0,
+  "synthetic_rows_counted_as_real_evidence": false,
+  "next_required_action": [
+    "Fill acoustic and safety templates with skull-aware or measured data.",
+    "Fill TRPC6/Piezo channel templates with DN-specific experimental_fit or validated_high_fidelity_model rows.",
+    "Fill cell-type response templates for DN_E, DN_I_local, and DN_I_NO with controls and heldout splits.",
+    "Fill subtype/loop templates with literature-curated, tracing, anatomical, or atlas evidence.",
+    "Fill confound/healthy-cost controls before rerunning DN49."
+  ]
+}

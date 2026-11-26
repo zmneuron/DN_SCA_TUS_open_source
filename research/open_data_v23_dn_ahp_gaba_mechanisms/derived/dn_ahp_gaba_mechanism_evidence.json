@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "contract_id": "dn-cn-ahp-rebound-gaba-mechanism-evidence-v1",
+  "status": "cc_by_dcn_inhibition_rebound_threshold_prior_available_without_ultrasound",
+  "source": {
+    "pmc_id": "PMC3084242",
+    "doi": "10.1371/journal.pone.0018822",
+    "title": "In Vivo Analysis of Inhibitory Synaptic Inputs and Rebounds in Deep Cerebellar Nuclear Neurons",
+    "license": "CC BY 4.0",
+    "source_kind": "article_aggregate",
+    "official_oa_license_verified": true,
+    "files": {
+      "PMC3084242.html": {
+        "path": "research/open_data_v23_dn_ahp_gaba_mechanisms/metadata/PMC3084242.html",
+        "size_bytes": 236958,
+        "sha256": "e94f6aee658017a1d440cf4b3b7c79201d7fa8b5ddc70de3320e6faf9b277c98"
+      },
+      "PMC3084242_oa.xml": {
+        "path": "research/open_data_v23_dn_ahp_gaba_mechanisms/metadata/PMC3084242_oa.xml",
+        "size_bytes": 448,
+        "sha256": "460de8f99781f8358b3d023a7ba25c818dca875a9e57d9c7d5c42c93a410b962"
+      }
+    },
+    "direct_dn_recording": true,
+    "ultrasound_recording": false,
+    "cell_type_identity": "DCN neurons; DN_E/DN_I_local/DN_I_NO subtype identity unavailable",
+    "animal_level_inference_available": false
+  },
+  "download_audit": {
+    "pmc_id": "PMC3084242",
+    "doi": "10.1371/journal.pone.0018822",
+    "title": "In Vivo Analysis of Inhibitory Synaptic Inputs and Rebounds in Deep Cerebellar Nuclear Neurons",
+    "license": "CC BY 4.0",
+    "source_kind": "article_aggregate",
+    "official_oa_license_verified": true,
+    "files": {
+      "PMC3084242.html": {
+        "path": "research/open_data_v23_dn_ahp_gaba_mechanisms/metadata/PMC3084242.html",
+        "size_bytes": 236958,
+        "sha256": "e94f6aee658017a1d440cf4b3b7c79201d7fa8b5ddc70de3320e6faf9b277c98"
+      },
+      "PMC3084242_oa.xml": {
+        "path": "research/open_data_v23_dn_ahp_gaba_mechanisms/metadata/PMC3084242_oa.xml",
+        "size_bytes": 448,
+        "sha256": "460de8f99781f8358b3d023a7ba25c818dca875a9e57d9c7d5c42c93a410b962"
+      }
+    }
+  },
+  "aggregate_observations": [
+    {
+      "observation_id": "io_saturated_inhibition_rebound",
+      "region": "deep cerebellar nuclei",
+      "species": "cat",
+      "recording": "in vivo whole-cell",
+      "intervention": "saturated inferior-olive stimulation",
+      "statistical_unit": "cell",
+      "n": 14,
+      "inhibition_percent_mean": -88.0,
+      "inhibition_percent_sem": 7.8,
+      "inhibition_duration_ms_mean": 12.5,
+      "rebound_percent_mean": 72.0,
+      "rebound_percent_sem": 14.0,
+      "rebound_duration_ms_min": 10.0,
+      "interpretation": "strong inhibition was followed by rebound"
+    },
+    {
+      "observation_id": "extracellular_maximal_inhibition_rebound",
+      "region": "deep cerebellar nuclei",
+      "species": "cat",
+      "recording": "extracellular metal electrode",
+      "intervention": "maximal inferior-olive stimulation",
+      "statistical_unit": "cell",
+      "n": 36,
+      "inhibition_percent_mean": -87.0,
+      "inhibition_percent_sem": 3.7,
+      "inhibition_duration_ms_mean": 13.0,
+      "inhibition_duration_ms_sem": 1.5,
+      "rebound_percent_mean": 124.0,
+      "rebound_percent_sem": 22.0,
+      "rebound_duration_ms_mean": 26.0,
+      "rebound_duration_ms_sem": 8.2,
+      "interpretation": "maximal inhibition was associated with saturated rebound"
+    },
+    {
+      "observation_id": "extracellular_graded_inhibition_no_rebound",
+      "region": "deep cerebellar nuclei",
+      "species": "cat",
+      "recording": "extracellular metal electrode",
+      "intervention": "graded submaximal inferior-olive inhibition",
+      "statistical_unit": "cell",
+      "n": 11,
+      "inhibition_percent_mean": -67.0,
+      "inhibition_percent_sem": 5.7,
+      "rebound_detected": false,
+      "rebound_detection_rule": "post-inhibitory excitation exceeding 2 SD of prestimulus baseline",
+      "interpretation": "submaximal inhibition did not cross the rebound threshold"
+    }
+  ],
+  "mechanism_observations": {
+    "hyperpolarization_increased_rebound": true,
+    "depolarization_reduced_rebound": true,
+    "low_threshold_calcium_deinactivation_consistent": true,
+    "rebound_requires_strong_preceding_inhibition": true,
+    "synaptic_gaba_not_tonic_gaba": true
+  },
+  "mechanism_decision": {
+    "state_dependent_rebound_threshold_supported": true,
+    "intrinsic_rebound_competitor_supported": true,
+    "ahp_channel_specific_mechanism_identified": false,
+    "tonic_gaba_identified": false,
+    "dn_subtype_specific_mechanism_identified": false,
+    "direct_dn_ultrasound_response_identified": false,
+    "ultrasound_dose_fit_allowed": false,
+    "direct_dn_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  },
+  "limitations": [
+    "The retained evidence is article-level aggregate text, not raw spike or voltage traces.",
+    "The study used cat DCN neurons and does not resolve the three rat DN model subtypes.",
+    "The intervention was inferior-olive electrical stimulation, not ultrasound.",
+    "The data constrain rebound threshold and state dependence but cannot set a TUS suppression or enhancement window."
+  ],
+  "formal_boundary": [
+    "No v23 result counts as direct DN ultrasound response evidence.",
+    "No article-level aggregate may set an absolute conductance or acoustic dose.",
+    "Synaptic GABA release evidence cannot validate the model's tonic-GABA term.",
+    "Rebound evidence constrains a competing state-dependent mechanism and cannot be merged with pure during-stimulation suppression.",
+    "All direct-DN, sensory-confound, SCA-efficacy and promotion gates remain closed."
+  ]
+}

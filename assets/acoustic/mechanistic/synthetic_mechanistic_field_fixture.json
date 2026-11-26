@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "fixture_kind": "deterministic_synthetic_mechanistic_field",
+  "field_grade": "research",
+  "mask_evidence": "proxy",
+  "coordinate_frame": "synthetic_rat_dn_mm",
+  "claim_boundary": "Software-path fixture only; not measured anatomy, k-Wave dosimetry, or formal DN targeting evidence.",
+  "grid": {
+    "shape": [17, 17, 17],
+    "spacing_mm": [0.5, 0.5, 0.5],
+    "origin_mm": [-4.0, -4.0, -4.0]
+  },
+  "masks": {
+    "dn": {"center_mm": [0.0, 0.0, 0.0], "radii_mm": [1.0, 1.0, 1.0]},
+    "pc": {"center_mm": [0.0, 0.0, 3.0], "radii_mm": [2.0, 2.0, 0.5]}
+  },
+  "registration": {"dice": 0.0, "centroid_error_mm": 99.0},
+  "acoustics": {
+    "carrier_freq_hz": 500000.0,
+    "duty_cycle": 0.05,
+    "response_pressure_hull_kpa": [100.0, 300.0],
+    "lateral_fwhm_mm": 1.5
+  },
+  "shared_hashes": {
+    "anatomy_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "material_map_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "transducer_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+  },
+  "conditions": {
+    "dn_focus": {
+      "center_mm": [0.0, 0.0, 0.0],
+      "target_offset_mm": [0.0, 0.0, 0.0],
+      "sigma_mm": [0.75, 0.75, 1.0],
+      "peak_kpa": 220.0,
+      "temperature_rise_c": 0.2
+    },
+    "sham": {
+      "center_mm": [0.0, 0.0, 0.0],
+      "target_offset_mm": [0.0, 0.0, 0.0],
+      "sigma_mm": [0.75, 0.75, 1.0],
+      "peak_kpa": 0.0,
+      "temperature_rise_c": 0.0
+    },
+    "off_focus_lateral": {
+      "center_mm": [3.0, 0.0, 0.0],
+      "target_offset_mm": [3.0, 0.0, 0.0],
+      "sigma_mm": [0.75, 0.75, 1.0],
+      "peak_kpa": 220.0,
+      "temperature_rise_c": 0.2
+    },
+    "off_focus_axial": {
+      "center_mm": [0.0, 0.0, -3.0],
+      "target_offset_mm": [0.0, 0.0, -3.0],
+      "sigma_mm": [0.75, 0.75, 1.0],
+      "peak_kpa": 220.0,
+      "temperature_rise_c": 0.2
+    }
+  },
+  "mapping": [
+    {"anatomical_entity_id": "dn-e-000", "population": "dn_excitatory_glutamatergic", "placement_id": 0, "gid": 1001, "coordinate_mm": [0.0, 0.0, 0.0]},
+    {"anatomical_entity_id": "dn-local-000", "population": "dn_inhibitory_local", "placement_id": 0, "gid": 2001, "coordinate_mm": [0.5, 0.0, 0.0]},
+    {"anatomical_entity_id": "dn-no-000", "population": "dn_inhibitory_nucleo_olivary", "placement_id": 0, "gid": 3001, "coordinate_mm": [-0.5, 0.0, 0.0]},
+    {"anatomical_entity_id": "pc-000", "population": "purkinje_cell", "placement_id": 0, "gid": 4001, "coordinate_mm": [0.0, 0.0, 3.0]}
+  ]
+}

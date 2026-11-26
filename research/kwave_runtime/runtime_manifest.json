@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "status": "passed_official_python_cpu_backend",
+  "validated_on": "2026-07-16",
+  "platform": {
+    "os": "Linux",
+    "architecture": "aarch64",
+    "kernel": "5.10.0-216.0.0.115.oe2203sp4.aarch64",
+    "device": "cpu",
+    "gpu_required": false
+  },
+  "kwave": {
+    "repository": "https://github.com/waltsims/k-wave-python",
+    "commit": "8e738e140b3002a2d97d76c1681490462089f64c",
+    "version": "0.6.3rc1",
+    "backend": "python",
+    "device": "cpu",
+    "solver": "official NumPy kspaceFirstOrder implementation"
+  },
+  "python": {
+    "version": "3.10.12",
+    "environment": "$HOME/.cache/dn-sca-tus-kwave-runtime; lock recorded in research/kwave_runtime/python_freeze.txt",
+    "freeze": "research/kwave_runtime/python_freeze.txt"
+  },
+  "bootstrap": {
+    "reason": "The pinned upstream package unconditionally checks and downloads OMP and CUDA executables during import even when backend=python is requested.",
+    "method": "Local non-executable solver placeholders plus the MD5 metadata format expected by upstream suppress the unused download. No upstream Python solver source is patched.",
+    "safety": "The placeholders exit with status 126 if invoked. The smoke test explicitly requests backend=python and device=cpu.",
+    "script": "scripts/acoustic/kwave_backend/prepare_python_backend.py"
+  },
+  "smoke_test": {
+    "status": "passed",
+    "script": "scripts/acoustic/kwave_backend/run_uniform_medium_smoke.py",
+    "command": "scripts/acoustic/kwave_backend/run_python_backend.sh",
+    "medium": "uniform water-like medium",
+    "grid_shape": [16, 16],
+    "spacing_m": 0.0001,
+    "time_steps": 12,
+    "time_step_s": 1e-08,
+    "output": "research/kwave_runtime/outputs/uniform_medium_python_cpu_pressure.npz",
+    "output_sha256": "5b57021858dbc4efa219f5dc36098119e22168eb225b75b7b37d306f898591f1",
+    "report": "research/kwave_runtime/outputs/uniform_medium_python_cpu_report.json",
+    "repeated_runs_exact": true,
+    "reproducibility_report": "research/kwave_runtime/outputs/reproducibility_report.json"
+  },
+  "cpp_fallback": {
+    "attempted": false,
+    "reason": "Not required because the preferred official Python/NumPy CPU backend passed on ARM64.",
+    "compiler_available": "GCC 10.3.1",
+    "hdf5_wrapper_available": true
+  },
+  "limitations": [
+    "This validates the ARM64 CPU solver runtime and a uniform-medium numerical smoke test only.",
+    "It is not a skull propagation simulation and does not remove the missing anatomical-input gate.",
+    "The placeholder executable metadata is an import bootstrap workaround for the pinned upstream package and must not be used with backend=cpp."
+  ]
+}

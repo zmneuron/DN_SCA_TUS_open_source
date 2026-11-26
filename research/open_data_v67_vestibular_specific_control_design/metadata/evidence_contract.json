@@ -1,0 +1,20 @@
+{
+  "contract_version": "v67.1",
+  "status": "frozen_vestibular_specific_control_design_prior",
+  "frozen_date": "2026-08-02",
+  "question": "Can an auditory-intact otoconia-deficient mouse design provide a future vestibular-specific ultrasound control?",
+  "decision_rules": {
+    "non_ultrasound_mutant_characterization_counts_as_ultrasound_control_data": false,
+    "normal_ABR_alone_proves_all_auditory_routes_intact": false,
+    "otoconia_deficiency_counts_as_complete_vestibular_ablation": false,
+    "design_prior_transfers_to_rat_DN_parameters": false
+  },
+  "required_future_matrix": [
+    "wild-type plus sham and ultrasound",
+    "otoconia-deficient plus sham and ultrasound",
+    "auditory validation by ABR and DPOAE",
+    "vestibular validation by VsEP and postmortem otoconia assessment",
+    "same-animal EMG, behavior and identity-resolved DN recording",
+    "DN-focus and off-focus local-dose matching"
+  ]
+}

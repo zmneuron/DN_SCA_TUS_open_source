@@ -1,0 +1,71 @@
+{
+  "contract_version": "v60.1",
+  "status": "frozen_before_multi_animal_v4_projection",
+  "frozen_date": "2026-08-02",
+  "purpose": "Project all available PV object centers from four rats through their section-specific nonlinear WHS v4 anchorings and report animal-level spatial trends without treating objects as independent biological replicates.",
+  "input_cohort": {
+    "animal_ids": ["25203", "25204", "25205", "25206"],
+    "animal_count": 4,
+    "sex": "female",
+    "strain": "Sprague-Dawley",
+    "object_identity": "parvalbumin-positive segmented object",
+    "purkinje_specific": false
+  },
+  "preconditions": {
+    "v59_cross_animal_mapping_gate_required": true,
+    "section_mapping_formula": "v4_section_number = 4 * legacy_section_number - 1",
+    "legacy_resize_factor": 0.15,
+    "legacy_image_dimension_rule": "floor(original anchoring width or height multiplied by 0.15)",
+    "missing_object_sections_are_allowed_if_no rows reference them": true
+  },
+  "pre_registered_technical_thresholds": {
+    "object_center_legacy_image_bounds_fraction_min_per_animal": 1.0,
+    "section_mapping_fraction_min_per_animal": 1.0,
+    "nonlinear_transform_success_fraction_min_per_animal": 0.999,
+    "inside_whs_v4_atlas_fraction_min_per_animal": 0.95,
+    "all_four_animals_required": true
+  },
+  "pre_registered_outputs": {
+    "primary_animal_level": [
+      "fraction of object centers in WHS v4 molecular cerebellar layer label 4",
+      "fraction of object centers in WHS v4 cerebellum unspecified label 5",
+      "fraction of object centers outside atlas or nonlinear triangulation",
+      "number of object-bearing sections"
+    ],
+    "secondary_descriptive": [
+      "animal-level median, minimum, maximum and coefficient of variation",
+      "leave-one-animal-out mean fractions",
+      "legacy WHS v2 to nonlinear WHS v4 label transition counts",
+      "all WHS v4 label counts per animal"
+    ],
+    "inferential_rule": "No object-level p-value or confidence interval may be interpreted as an animal-level biological inference; n=4 is reported descriptively."
+  },
+  "input_sha256": {
+    "Rat_25203_quantifier_IEB_Objects_All.csv": "7cd26dc27d378ccfb565f354e7829aa4728579c30a8921a294670884769405f8",
+    "Rat_25204_quantifier_IEB_Objects_All.csv": "e8ae3eaf03b1a6f9e2eb65641164aec735c3dcd345a7519a0c69baa70e31a754",
+    "Rat_25205_quantifier_IEB_Objects_All.csv": "42074ded751c7720ab6c5f34306a4e8ab46f7c371a4e02f4de95e7bfdeea9aad",
+    "Rat_25206_quantifier_IEB_Objects_All.csv": "fdde3afc9bf19ecacf9116e886a97edf5fd7b518115c55267e5550c55cb78b8a",
+    "PVRat_25203_anchoring.xml": "c5b10f8562306b71a84abe4d76142e5451293a6a7fc83dd8b04ec7c91a02b9dc",
+    "PVRat_25204_anchoring.xml": "5c410d85e8d05bdc6f48b2478bd8ba5747889dd22aa52e9fe0d055c545f6f3c3",
+    "25205_PVRat_attemptArthur_curIEB.xml": "a81474c9acc84f312429893c3d02ee8540bb64e9bdf28e33f75a43a262ce80e0",
+    "PVRat_25206_anchoring.xml": "9a46cbac5d640475aafe0f7f60b744f239bad9c56dc62ac5a3579735ac48539e",
+    "Rat25203_anchoring_parv.json": "98cfe69408b23b379bc73413bce5efb9f4d3def7e5ec36e8b2f3f860362e31c4",
+    "Rat25204_anchoring_parv.json": "6448fba64a9d8ab64bb7ba81a585630370fb97dc4567c6856f3c53a0719e020e",
+    "Rat25205_anchoring_parv.json": "6c31813225f0e50d57c5ed506528c226f795bdb5124b439e6ba6546d7d0d3a6f",
+    "Rat25206_anchoring_parv.json": "28e323795b96cb853e66fd1fdb54b6cde908603eb3491e6eb0b077092564b612",
+    "WHS_SD_rat_atlas_v4.01.nii.gz": "40d45344e9b5ef6b2c22ad9c834d69f34ed2a57b4e4300b6570813769c694cde",
+    "WHS_SD_rat_atlas_v4.01.label": "e30991cfce0ff03d1aba6bc10f2863fbe78087b7e380e7ecb508fcbd235839e7"
+  },
+  "allowed_claims": {
+    "multi_animal_whs_v4_pv_object_center_spatial_trend": true,
+    "cross_atlas_version_transition_audit": true
+  },
+  "prohibited_claims": {
+    "pv_objects_are_purkinje_cells": true,
+    "purkinje_soma_layer_mask_available": true,
+    "object_count_is_animal_replication": true,
+    "direct_dn_ultrasound_response": true,
+    "direct_dn_parameter_optimization_allowed": true,
+    "formal_candidate_promotion_allowed": true
+  }
+}

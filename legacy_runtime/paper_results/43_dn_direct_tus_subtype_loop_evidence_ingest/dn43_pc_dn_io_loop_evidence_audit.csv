@@ -1,0 +1,4 @@
+canonical_edge,row_count,canonical_edge_present,source_type_values,allowed_real_provenance,negative_control_present,all_weights_positive,all_delays_positive,gate_pass,rejection_reasons
+PC->DN_E:GABA_A,0,false,,false,false,false,false,false,missing_rows;missing_required_edge;missing_real_provenance;missing_negative_control;invalid_weight;invalid_delay
+DN_I_NO->IO:GABA_A,0,false,,false,false,false,false,false,missing_rows;missing_required_edge;missing_real_provenance;missing_negative_control;invalid_weight;invalid_delay
+IO->PC:AMPA,0,false,,false,false,false,false,false,missing_rows;missing_required_edge;missing_real_provenance;missing_negative_control;invalid_weight;invalid_delay

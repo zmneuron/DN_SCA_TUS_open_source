@@ -1,0 +1,5164 @@
+{
+  "schema_version": 1,
+  "generated_date": "2026-07-28",
+  "statistical_unit": "animal after within-animal session median",
+  "bootstrap_samples": 2000,
+  "bootstrap_seed": 260728,
+  "qc_exclusion": "session excluded if any unit exceeds 300 Hz",
+  "groups": [
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "FSU_putative_inhibitory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 2,
+      "during_delta_hz": {
+        "estimate": 0.611940298507462,
+        "ci95_low": 0.17910447761193993,
+        "ci95_high": 1.044776119402984,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.044776119402984094,
+        "ci95_low": -0.05970149253731449,
+        "ci95_high": 0.14925373134328268,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "enhancement_supported",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "RSU_putative_excitatory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 2,
+      "during_delta_hz": {
+        "estimate": 0.5074626865671639,
+        "ci95_low": 0.0,
+        "ci95_high": 1.0149253731343277,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.08955223880596996,
+        "ci95_low": -0.20895522388059717,
+        "ci95_high": 0.029850746268657247,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 2,
+      "during_delta_hz": {
+        "estimate": 0.5820895522388057,
+        "ci95_low": 0.14925373134328268,
+        "ci95_high": 1.0149253731343286,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.02238805970149249,
+        "ci95_low": 0.014925373134328623,
+        "ci95_high": 0.02985074626865636,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "enhancement_supported",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "FSU_putative_inhibitory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 9,
+      "during_delta_hz": {
+        "estimate": 0.0,
+        "ci95_low": -0.11940298507462543,
+        "ci95_high": 0.37313432835820903,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.05970149253731449,
+        "ci95_low": -0.14925373134328357,
+        "ci95_high": 0.29850746268656536,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "RSU_putative_excitatory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 9,
+      "during_delta_hz": {
+        "estimate": -0.14925373134328312,
+        "ci95_low": -0.33256599430156353,
+        "ci95_high": 0.05970149253731338,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.08955223880597019,
+        "ci95_low": -0.05970149253731316,
+        "ci95_high": 0.19414713448449,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.9999999999999996,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.014925373134328401,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 40,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.5074626865671643,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.02985074626865547,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 40,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "FSU_putative_inhibitory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 3,
+      "during_delta_hz": {
+        "estimate": 1.1194029850746263,
+        "ci95_low": 0.23880597014925353,
+        "ci95_high": 11.910447761194028,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 1.2089552238805967,
+        "ci95_low": -0.17910447761194037,
+        "ci95_high": 2.17910447761194,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "response_class": "enhancement_supported",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 40,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "RSU_putative_excitatory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 3,
+      "during_delta_hz": {
+        "estimate": 0.6865671641791042,
+        "ci95_low": 0.26865671641791034,
+        "ci95_high": 6.567164179104479,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 1.223880597014925,
+        "ci95_low": -0.26865671641791034,
+        "ci95_high": 1.3432835820895512,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "response_class": "enhancement_supported",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 400,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 3.134328358208955,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.17910447761194037,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "biphasic_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 400,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "FSU_putative_inhibitory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 3,
+      "during_delta_hz": {
+        "estimate": 1.671641791044776,
+        "ci95_low": 0.029850746268656803,
+        "ci95_high": 18.328358208955223,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 1.5522388059701484,
+        "ci95_low": -0.17910447761194037,
+        "ci95_high": 1.8507462686567164,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "response_class": "enhancement_supported",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 400,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "RSU_putative_excitatory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 3,
+      "during_delta_hz": {
+        "estimate": 0.6268656716417911,
+        "ci95_low": 0.26865671641791045,
+        "ci95_high": 4.358208955223881,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.7462686567164178,
+        "ci95_low": 0.1492537313432838,
+        "ci95_high": 1.0746268656716413,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "response_class": "enhancement_supported",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "FSU_putative_inhibitory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.014925373134327735,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.07462686567164134,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "RSU_putative_excitatory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": -0.014925373134328623,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.11940298507462632,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "suppression_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.0,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.05970149253731094,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "no_change_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "FSU_putative_inhibitory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 8,
+      "during_delta_hz": {
+        "estimate": -0.07462686567164167,
+        "ci95_low": -0.3283582089552244,
+        "ci95_high": 0.22057201676347327,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.1470480111756488,
+        "ci95_low": -0.25373134328358216,
+        "ci95_high": 0.20895522388059717,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "RSU_putative_excitatory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 8,
+      "during_delta_hz": {
+        "estimate": -0.14925373134328357,
+        "ci95_low": -0.2940960223512976,
+        "ci95_high": 0.07462686567164178,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.14925373134328357,
+        "ci95_low": -0.25373134328358204,
+        "ci95_high": 0.052790236012058234,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 300,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "FSU_putative_inhibitory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 2,
+      "during_delta_hz": {
+        "estimate": 0.014925373134327735,
+        "ci95_low": -0.1194029850746281,
+        "ci95_high": 0.14925373134328357,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.25373134328358216,
+        "ci95_low": -0.5074626865671643,
+        "ci95_high": 0.0,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 300,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "RSU_putative_excitatory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 2,
+      "during_delta_hz": {
+        "estimate": 0.3283582089552244,
+        "ci95_low": 0.11940298507462721,
+        "ci95_high": 0.5373134328358216,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.3283582089552235,
+        "ci95_low": -0.05970149253731449,
+        "ci95_high": 0.7164179104477615,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "enhancement_supported",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 300,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 3,
+      "during_delta_hz": {
+        "estimate": 0.388059701492538,
+        "ci95_low": -0.07462686567164134,
+        "ci95_high": 0.522388059701492,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.20895522388059629,
+        "ci95_low": -0.31343283582089576,
+        "ci95_high": 0.3432835820895521,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 300,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "FSU_putative_inhibitory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 8,
+      "during_delta_hz": {
+        "estimate": 0.07462686567164167,
+        "ci95_low": -0.11940298507462721,
+        "ci95_high": 0.11940298507462721,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.014925373134328429,
+        "ci95_low": -0.17910447761193993,
+        "ci95_high": 0.0746268656716419,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 300,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "RSU_putative_excitatory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 8,
+      "during_delta_hz": {
+        "estimate": 0.08955223880597005,
+        "ci95_low": 0.0,
+        "ci95_high": 0.4179104477611939,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.08955223880597007,
+        "ci95_low": -0.25373134328358204,
+        "ci95_high": 0.17910447761194037,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "FSU_putative_inhibitory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 2,
+      "during_delta_hz": {
+        "estimate": 0.14925373134328312,
+        "ci95_low": -0.059701492537313605,
+        "ci95_high": 0.35820895522387985,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.2910447761194024,
+        "ci95_low": 0.14925373134328268,
+        "ci95_high": 0.4328358208955221,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "RSU_putative_excitatory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 2,
+      "during_delta_hz": {
+        "estimate": 0.4552238805970148,
+        "ci95_low": 0.3880597014925371,
+        "ci95_high": 0.5223880597014925,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.044776119402985204,
+        "ci95_low": -0.28358208955223896,
+        "ci95_high": 0.37313432835820937,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "enhancement_supported",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 3,
+      "during_delta_hz": {
+        "estimate": 0.07462686567164223,
+        "ci95_low": -0.014925373134328623,
+        "ci95_high": 0.4477611940298507,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.02985074626865636,
+        "ci95_low": -0.044776119402985426,
+        "ci95_high": 0.37313432835820937,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "FSU_putative_inhibitory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 10,
+      "during_delta_hz": {
+        "estimate": 0.05223880597014885,
+        "ci95_low": -0.029850746268657247,
+        "ci95_high": 0.6567164179104478,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.07462686567164178,
+        "ci95_low": -0.606843829632327,
+        "ci95_high": 0.1343283582089546,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "RSU_putative_excitatory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 10,
+      "during_delta_hz": {
+        "estimate": 0.14925373134328357,
+        "ci95_low": 0.05970149253731316,
+        "ci95_high": 0.787768474699672,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.22388059701492558,
+        "ci95_low": -0.32835820895522416,
+        "ci95_high": 0.05970149253731316,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "response_class": "enhancement_supported",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 4500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "FSU_putative_inhibitory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 2,
+      "during_delta_hz": {
+        "estimate": -0.04477611940298587,
+        "ci95_low": -0.11940298507462543,
+        "ci95_high": 0.029850746268653694,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.014925373134328623,
+        "ci95_low": -0.11940298507462721,
+        "ci95_high": 0.08955223880596996,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 4500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "RSU_putative_excitatory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 2,
+      "during_delta_hz": {
+        "estimate": 0.2985074626865667,
+        "ci95_low": -0.029850746268657247,
+        "ci95_high": 0.6268656716417906,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.17910447761194082,
+        "ci95_low": -0.11940298507462543,
+        "ci95_high": 0.47761194029850706,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 4500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 3,
+      "during_delta_hz": {
+        "estimate": -0.07462686567164134,
+        "ci95_low": -0.5373134328358211,
+        "ci95_high": 0.17910447761193993,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.11940298507462632,
+        "ci95_low": -0.44776119402985026,
+        "ci95_high": 0.2835820895522376,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 4500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "FSU_putative_inhibitory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 10,
+      "during_delta_hz": {
+        "estimate": 0.029850746268656803,
+        "ci95_low": -0.05970149253731338,
+        "ci95_high": 0.1865671641791038,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.0,
+        "ci95_low": -0.39552238805970186,
+        "ci95_high": 0.11940298507462677,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 4500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "not_applicable",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "RSU_putative_excitatory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 10,
+      "during_delta_hz": {
+        "estimate": -0.08955223880596974,
+        "ci95_low": -0.17910447761194057,
+        "ci95_high": 0.10447761194029859,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.0,
+        "ci95_low": -0.716417910447761,
+        "ci95_high": 0.4179104477611941,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000955-tfus-camkii-s1",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "CaMKII_dataset_context_only",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII_dataset_context_only"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.05970149253731338,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.04477611940298498,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000955-tfus-camkii-s1",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 7,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "CaMKII_dataset_context_only",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII_dataset_context_only"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.865671641791045,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.3880597014925371,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "biphasic_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000955-tfus-camkii-s1",
+      "prf_hz": 1500,
+      "pulse_duration_us": 4,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 7,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "CaMKII_dataset_context_only",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII_dataset_context_only"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.7164179104477613,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.2985074626865667,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "biphasic_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000955-tfus-camkii-s1",
+      "prf_hz": 1500,
+      "pulse_duration_us": 40,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 7,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "CaMKII_dataset_context_only",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII_dataset_context_only"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.6865671641791042,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.8358208955223878,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "biphasic_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000955-tfus-camkii-s1",
+      "prf_hz": 1500,
+      "pulse_duration_us": 600,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 7,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "CaMKII_dataset_context_only",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII_dataset_context_only"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 1.0447761194029859,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.6567164179104479,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000955-tfus-camkii-s1",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "CaMKII_dataset_context_only",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII_dataset_context_only"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.02985074626865636,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.35820895522388074,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000955-tfus-camkii-s1",
+      "prf_hz": 300,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "CaMKII_dataset_context_only",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII_dataset_context_only"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.11940298507462677,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.31343283582089576,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000955-tfus-camkii-s1",
+      "prf_hz": 300,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 7,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "CaMKII_dataset_context_only",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII_dataset_context_only"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 1.582089552238806,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.22388059701492535,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "biphasic_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000955-tfus-camkii-s1",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "CaMKII_dataset_context_only",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII_dataset_context_only"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.8208955223880599,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.014925373134328401,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000955-tfus-camkii-s1",
+      "prf_hz": 4500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "CaMKII_dataset_context_only",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII_dataset_context_only"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.0,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.11940298507462721,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "no_change_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-000955-tfus-camkii-s1",
+      "prf_hz": 4500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 7,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "CaMKII_dataset_context_only",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII_dataset_context_only"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.3880597014925371,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.35820895522388074,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001199-s1-pom-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 10,
+      "recording_region": "unresolved",
+      "stimulation_target": "unresolved",
+      "viral_context": "unresolved",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "unresolved"
+      ],
+      "session_count": 5,
+      "during_delta_hz": {
+        "estimate": -0.022432925552597738,
+        "ci95_low": -0.08973170221039095,
+        "ci95_high": 0.044865851105195476,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.149552837017319,
+        "ci95_low": -0.4486585110519563,
+        "ci95_high": 0.1495528370173183,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001199-s1-pom-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 15,
+      "recording_region": "unresolved",
+      "stimulation_target": "unresolved",
+      "viral_context": "unresolved",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "unresolved"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.17946340442078235,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.4785690784554182,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001199-s1-pom-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "unresolved",
+      "stimulation_target": "unresolved",
+      "viral_context": "unresolved",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "unresolved"
+      ],
+      "session_count": 3,
+      "during_delta_hz": {
+        "estimate": -0.1458140160918855,
+        "ci95_low": -0.20189632997337958,
+        "ci95_high": -0.0897317022103914,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.14581401609188524,
+        "ci95_low": -0.007477641850865968,
+        "ci95_high": 0.29910567403463645,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "suppression_supported",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001199-s1-pom-tfus",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 10,
+      "recording_region": "unresolved",
+      "stimulation_target": "unresolved",
+      "viral_context": "unresolved",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "unresolved"
+      ],
+      "session_count": 8,
+      "during_delta_hz": {
+        "estimate": 0.03738820925433062,
+        "ci95_low": -0.5383902132623454,
+        "ci95_high": 0.09720934406125675,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.09720934406125686,
+        "ci95_low": -0.7552418269374563,
+        "ci95_high": 0.17198576256991582,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001199-s1-pom-tfus",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 15,
+      "recording_region": "unresolved",
+      "stimulation_target": "unresolved",
+      "viral_context": "unresolved",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "unresolved"
+      ],
+      "session_count": 6,
+      "during_delta_hz": {
+        "estimate": 0.08506753252122645,
+        "ci95_low": -0.07477641850865946,
+        "ci95_high": 0.1196422696138546,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.179463404420782,
+        "ci95_low": -0.048245065906929646,
+        "ci95_high": 0.4337032273502224,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001199-s1-pom-tfus",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "unresolved",
+      "stimulation_target": "unresolved",
+      "viral_context": "unresolved",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "unresolved"
+      ],
+      "session_count": 6,
+      "during_delta_hz": {
+        "estimate": 0.09720934406125684,
+        "ci95_low": 0.05234349295606139,
+        "ci95_high": 0.37388209254329563,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.15703047886818433,
+        "ci95_low": -0.06729877665779327,
+        "ci95_high": 0.4037926599467593,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "response_class": "enhancement_supported",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001199-s1-pom-tfus",
+      "prf_hz": 300,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 10,
+      "recording_region": "unresolved",
+      "stimulation_target": "unresolved",
+      "viral_context": "unresolved",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "unresolved"
+      ],
+      "session_count": 4,
+      "during_delta_hz": {
+        "estimate": 0.38135973439416126,
+        "ci95_low": 0.36640445069242966,
+        "ci95_high": 0.3963150180958928,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.3177997786618009,
+        "ci95_low": 0.09720934406125681,
+        "ci95_high": 0.538390213262345,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "enhancement_supported",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001199-s1-pom-tfus",
+      "prf_hz": 300,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "unresolved",
+      "stimulation_target": "unresolved",
+      "viral_context": "unresolved",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "unresolved"
+      ],
+      "session_count": 2,
+      "during_delta_hz": {
+        "estimate": 0.18694104627164787,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.32901624143810015,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001199-s1-pom-tfus",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 10,
+      "recording_region": "unresolved",
+      "stimulation_target": "unresolved",
+      "viral_context": "unresolved",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "unresolved"
+      ],
+      "session_count": 9,
+      "during_delta_hz": {
+        "estimate": 0.029910567403463872,
+        "ci95_low": -0.1794634044207818,
+        "ci95_high": 0.14955283701731814,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.06729877665779305,
+        "ci95_low": -0.4037926599467594,
+        "ci95_high": 0.13459755331558632,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001199-s1-pom-tfus",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 15,
+      "recording_region": "unresolved",
+      "stimulation_target": "unresolved",
+      "viral_context": "unresolved",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "unresolved"
+      ],
+      "session_count": 8,
+      "during_delta_hz": {
+        "estimate": 0.4860467203062828,
+        "ci95_low": -0.09720934406125689,
+        "ci95_high": 2.9477611940298507,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.16450812071904994,
+        "ci95_low": -0.7835820895522387,
+        "ci95_high": 0.9347052313582389,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001199-s1-pom-tfus",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "unresolved",
+      "stimulation_target": "unresolved",
+      "viral_context": "unresolved",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "unresolved"
+      ],
+      "session_count": 8,
+      "during_delta_hz": {
+        "estimate": 0.12711991146472051,
+        "ci95_low": -0.16450812071904986,
+        "ci95_high": 0.44865851105195487,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -3.3306690738754696e-16,
+        "ci95_low": -0.05982113480692722,
+        "ci95_high": 0.09720934406125692,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001199-s1-pom-tfus",
+      "prf_hz": 4500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 10,
+      "recording_region": "unresolved",
+      "stimulation_target": "unresolved",
+      "viral_context": "unresolved",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "unresolved"
+      ],
+      "session_count": 3,
+      "during_delta_hz": {
+        "estimate": -0.07851523943409192,
+        "ci95_low": -0.18694104627164748,
+        "ci95_high": 0.02991056740346365,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.1084258068375557,
+        "ci95_low": -0.052343492956061444,
+        "ci95_high": 0.26919510663117285,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001199-s1-pom-tfus",
+      "prf_hz": 4500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 15,
+      "recording_region": "unresolved",
+      "stimulation_target": "unresolved",
+      "viral_context": "unresolved",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "unresolved"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": -0.4935243621571501,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.17946340442078168,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "suppression_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001199-s1-pom-tfus",
+      "prf_hz": 4500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "unresolved",
+      "stimulation_target": "unresolved",
+      "viral_context": "unresolved",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "unresolved"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": -0.11964226961385455,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.34397152513983176,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "suppression_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 10,
+      "recording_region": "S1",
+      "stimulation_target": "POM",
+      "viral_context": "PV",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "PV"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": -0.08973170221039095,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.02991056740346343,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "suppression_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "POM",
+      "viral_context": "CaMKII",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": -0.08973170221039073,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.20937397182424555,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "suppression_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "POM",
+      "viral_context": "PV",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "PV"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": -0.10468698591212278,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.044865851105195476,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "suppression_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "CaMKII",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": -0.11964226961385493,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.1495528370173182,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "suppression_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "PV",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "PV"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.10468698591212255,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.10468698591212333,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "biphasic_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 10,
+      "recording_region": "S1",
+      "stimulation_target": "POM",
+      "viral_context": "CaMKII",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": -0.02991056740346365,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 1.1665121287350821,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "suppression_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 10,
+      "recording_region": "S1",
+      "stimulation_target": "POM",
+      "viral_context": "PV",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "PV"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": -0.08973170221039095,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.0598211348069273,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "suppression_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 10,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "CaMKII",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": -0.08973170221039095,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.7178536176831274,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "suppression_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 15,
+      "recording_region": "S1",
+      "stimulation_target": "POM",
+      "viral_context": "CaMKII",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.2093739718242455,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.1495528370173182,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 15,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "CaMKII",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.8973170221039093,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.029910567403463643,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "POM",
+      "viral_context": "PV",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "PV"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.02991056740346365,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.02991056740346365,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "biphasic_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "PV",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "PV"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.02991056740346365,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.1196422696138546,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 300,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "PV",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "PV"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.0,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.0598211348069273,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "no_change_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 10,
+      "recording_region": "S1",
+      "stimulation_target": "POM",
+      "viral_context": "CaMKII",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.1645081207190498,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.40379265994675917,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 10,
+      "recording_region": "S1",
+      "stimulation_target": "POM",
+      "viral_context": "PV",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "PV"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": -0.02991056740346365,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.02991056740346365,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "suppression_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 10,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "CaMKII",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": -0.2991056740346365,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.19441868812251384,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "suppression_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 15,
+      "recording_region": "S1",
+      "stimulation_target": "POM",
+      "viral_context": "CaMKII",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": -0.2093739718242455,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.1794634044207818,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "suppression_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "POM",
+      "viral_context": "CaMKII",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": -0.044865851105195476,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.05982113480692752,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "suppression_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "POM",
+      "viral_context": "PV",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "PV"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.1495528370173182,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.02991056740346365,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "biphasic_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "CaMKII",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": -0.23928453922770876,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.508479645858882,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "suppression_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "PV",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "PV"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": -0.14955283701731814,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.14955283701731825,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "suppression_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 4500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 10,
+      "recording_region": "S1",
+      "stimulation_target": "POM",
+      "viral_context": "PV",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "PV"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.08973170221039106,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.11964226961385457,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 4500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "POM",
+      "viral_context": "CaMKII",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": -0.02991056740346365,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 1.749768193102623,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "suppression_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 4500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "POM",
+      "viral_context": "PV",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "PV"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": -0.2841503903329047,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.044865851105195476,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "suppression_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 4500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "CaMKII",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.1345975533155864,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 1.256243830945473,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "context_specific",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 4500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "viral_context": "PV",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "PV"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": -0.014955283701731825,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.10468698591212272,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "suppression_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "FSU_putative_inhibitory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 2,
+      "during_delta_hz": {
+        "estimate": 0.611940298507462,
+        "ci95_low": 0.17910447761193993,
+        "ci95_high": 1.044776119402984,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.044776119402984094,
+        "ci95_low": -0.05970149253731449,
+        "ci95_high": 0.14925373134328268,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "enhancement_supported",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "RSU_putative_excitatory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 2,
+      "during_delta_hz": {
+        "estimate": 0.5074626865671639,
+        "ci95_low": 0.0,
+        "ci95_high": 1.0149253731343277,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.08955223880596996,
+        "ci95_low": -0.20895522388059717,
+        "ci95_high": 0.029850746268657247,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 2,
+      "during_delta_hz": {
+        "estimate": 0.5820895522388057,
+        "ci95_low": 0.14925373134328268,
+        "ci95_high": 1.0149253731343286,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.02238805970149249,
+        "ci95_low": 0.014925373134328623,
+        "ci95_high": 0.02985074626865636,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "enhancement_supported",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "FSU_putative_inhibitory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 9,
+      "during_delta_hz": {
+        "estimate": 0.0,
+        "ci95_low": -0.11940298507462543,
+        "ci95_high": 0.37313432835820903,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.05970149253731449,
+        "ci95_low": -0.14925373134328357,
+        "ci95_high": 0.29850746268656536,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "RSU_putative_excitatory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 9,
+      "during_delta_hz": {
+        "estimate": -0.14925373134328312,
+        "ci95_low": -0.33256599430156353,
+        "ci95_high": 0.05970149253731338,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.08955223880597019,
+        "ci95_low": -0.05970149253731316,
+        "ci95_high": 0.19414713448449,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.9999999999999996,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.014925373134328401,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 40,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.5074626865671643,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.02985074626865547,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 40,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "FSU_putative_inhibitory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 3,
+      "during_delta_hz": {
+        "estimate": 1.1194029850746263,
+        "ci95_low": 0.23880597014925353,
+        "ci95_high": 11.910447761194028,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 1.2089552238805967,
+        "ci95_low": -0.17910447761194037,
+        "ci95_high": 2.17910447761194,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "response_class": "enhancement_supported",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 40,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "RSU_putative_excitatory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 3,
+      "during_delta_hz": {
+        "estimate": 0.6865671641791042,
+        "ci95_low": 0.26865671641791034,
+        "ci95_high": 6.567164179104479,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 1.223880597014925,
+        "ci95_low": -0.26865671641791034,
+        "ci95_high": 1.3432835820895512,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "response_class": "enhancement_supported",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 400,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 3.134328358208955,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.17910447761194037,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "biphasic_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 400,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "FSU_putative_inhibitory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 3,
+      "during_delta_hz": {
+        "estimate": 1.671641791044776,
+        "ci95_low": 0.029850746268656803,
+        "ci95_high": 18.328358208955223,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 1.5522388059701484,
+        "ci95_low": -0.17910447761194037,
+        "ci95_high": 1.8507462686567164,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "response_class": "enhancement_supported",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 400,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "RSU_putative_excitatory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 3,
+      "during_delta_hz": {
+        "estimate": 0.6268656716417911,
+        "ci95_low": 0.26865671641791045,
+        "ci95_high": 4.358208955223881,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.7462686567164178,
+        "ci95_low": 0.1492537313432838,
+        "ci95_high": 1.0746268656716413,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "response_class": "enhancement_supported",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "FSU_putative_inhibitory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.014925373134327735,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.07462686567164134,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "RSU_putative_excitatory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": -0.014925373134328623,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.11940298507462632,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "suppression_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.0,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.05970149253731094,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "no_change_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "FSU_putative_inhibitory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 8,
+      "during_delta_hz": {
+        "estimate": -0.07462686567164167,
+        "ci95_low": -0.3283582089552244,
+        "ci95_high": 0.22057201676347327,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.1470480111756488,
+        "ci95_low": -0.25373134328358216,
+        "ci95_high": 0.20895522388059717,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "RSU_putative_excitatory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 8,
+      "during_delta_hz": {
+        "estimate": -0.14925373134328357,
+        "ci95_low": -0.2940960223512976,
+        "ci95_high": 0.07462686567164178,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.14925373134328357,
+        "ci95_low": -0.25373134328358204,
+        "ci95_high": 0.052790236012058234,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 300,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "FSU_putative_inhibitory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 2,
+      "during_delta_hz": {
+        "estimate": 0.014925373134327735,
+        "ci95_low": -0.1194029850746281,
+        "ci95_high": 0.14925373134328357,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.25373134328358216,
+        "ci95_low": -0.5074626865671643,
+        "ci95_high": 0.0,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 300,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "RSU_putative_excitatory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 2,
+      "during_delta_hz": {
+        "estimate": 0.3283582089552244,
+        "ci95_low": 0.11940298507462721,
+        "ci95_high": 0.5373134328358216,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.3283582089552235,
+        "ci95_low": -0.05970149253731449,
+        "ci95_high": 0.7164179104477615,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "enhancement_supported",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 300,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 3,
+      "during_delta_hz": {
+        "estimate": 0.388059701492538,
+        "ci95_low": -0.07462686567164134,
+        "ci95_high": 0.522388059701492,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.20895522388059629,
+        "ci95_low": -0.31343283582089576,
+        "ci95_high": 0.3432835820895521,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 300,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "FSU_putative_inhibitory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 8,
+      "during_delta_hz": {
+        "estimate": 0.07462686567164167,
+        "ci95_low": -0.11940298507462721,
+        "ci95_high": 0.11940298507462721,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.014925373134328429,
+        "ci95_low": -0.17910447761193993,
+        "ci95_high": 0.0746268656716419,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 300,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "RSU_putative_excitatory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 8,
+      "during_delta_hz": {
+        "estimate": 0.08955223880597005,
+        "ci95_low": 0.0,
+        "ci95_high": 0.4179104477611939,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.08955223880597007,
+        "ci95_low": -0.25373134328358204,
+        "ci95_high": 0.17910447761194037,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "FSU_putative_inhibitory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 2,
+      "during_delta_hz": {
+        "estimate": 0.14925373134328312,
+        "ci95_low": -0.059701492537313605,
+        "ci95_high": 0.35820895522387985,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.2910447761194024,
+        "ci95_low": 0.14925373134328268,
+        "ci95_high": 0.4328358208955221,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "RSU_putative_excitatory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 2,
+      "during_delta_hz": {
+        "estimate": 0.4552238805970148,
+        "ci95_low": 0.3880597014925371,
+        "ci95_high": 0.5223880597014925,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.044776119402985204,
+        "ci95_low": -0.28358208955223896,
+        "ci95_high": 0.37313432835820937,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "enhancement_supported",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 3,
+      "during_delta_hz": {
+        "estimate": 0.07462686567164223,
+        "ci95_low": -0.014925373134328623,
+        "ci95_high": 0.4477611940298507,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.02985074626865636,
+        "ci95_low": -0.044776119402985426,
+        "ci95_high": 0.37313432835820937,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "FSU_putative_inhibitory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 10,
+      "during_delta_hz": {
+        "estimate": 0.05223880597014885,
+        "ci95_low": -0.029850746268657247,
+        "ci95_high": 0.6567164179104478,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.07462686567164178,
+        "ci95_low": -0.606843829632327,
+        "ci95_high": 0.1343283582089546,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "RSU_putative_excitatory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 10,
+      "during_delta_hz": {
+        "estimate": 0.14925373134328357,
+        "ci95_low": 0.05970149253731316,
+        "ci95_high": 0.787768474699672,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.22388059701492558,
+        "ci95_low": -0.32835820895522416,
+        "ci95_high": 0.05970149253731316,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "response_class": "enhancement_supported",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 4500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "FSU_putative_inhibitory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 2,
+      "during_delta_hz": {
+        "estimate": -0.04477611940298587,
+        "ci95_low": -0.11940298507462543,
+        "ci95_high": 0.029850746268653694,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.014925373134328623,
+        "ci95_low": -0.11940298507462721,
+        "ci95_high": 0.08955223880596996,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 4500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "RSU_putative_excitatory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 2,
+      "during_delta_hz": {
+        "estimate": 0.2985074626865667,
+        "ci95_low": -0.029850746268657247,
+        "ci95_high": 0.6268656716417906,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.17910447761194082,
+        "ci95_low": -0.11940298507462543,
+        "ci95_high": 0.47761194029850706,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 4500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 3,
+      "during_delta_hz": {
+        "estimate": -0.07462686567164134,
+        "ci95_low": -0.5373134328358211,
+        "ci95_high": 0.17910447761193993,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.11940298507462632,
+        "ci95_low": -0.44776119402985026,
+        "ci95_high": 0.2835820895522376,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 4500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "FSU_putative_inhibitory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 10,
+      "during_delta_hz": {
+        "estimate": 0.029850746268656803,
+        "ci95_low": -0.05970149253731338,
+        "ci95_high": 0.1865671641791038,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.0,
+        "ci95_low": -0.39552238805970186,
+        "ci95_high": 0.11940298507462677,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000945-awake-s1-tfus",
+      "prf_hz": 4500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": null,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "RSU_putative_excitatory",
+      "viral_contexts": [
+        "not_applicable"
+      ],
+      "session_count": 10,
+      "during_delta_hz": {
+        "estimate": -0.08955223880596974,
+        "ci95_low": -0.17910447761194057,
+        "ci95_high": 0.10447761194029859,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.0,
+        "ci95_low": -0.716417910447761,
+        "ci95_high": 0.4179104477611941,
+        "subject_count": 7,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000955-tfus-camkii-s1",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII_dataset_context_only"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.05970149253731338,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.04477611940298498,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000955-tfus-camkii-s1",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 7,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII_dataset_context_only"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.865671641791045,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.3880597014925371,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "biphasic_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000955-tfus-camkii-s1",
+      "prf_hz": 1500,
+      "pulse_duration_us": 4,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 7,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII_dataset_context_only"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.7164179104477613,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.2985074626865667,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "biphasic_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000955-tfus-camkii-s1",
+      "prf_hz": 1500,
+      "pulse_duration_us": 40,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 7,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII_dataset_context_only"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.6865671641791042,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.8358208955223878,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "biphasic_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000955-tfus-camkii-s1",
+      "prf_hz": 1500,
+      "pulse_duration_us": 600,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 7,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII_dataset_context_only"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 1.0447761194029859,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.6567164179104479,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000955-tfus-camkii-s1",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII_dataset_context_only"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.02985074626865636,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.35820895522388074,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000955-tfus-camkii-s1",
+      "prf_hz": 300,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII_dataset_context_only"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.11940298507462677,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.31343283582089576,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000955-tfus-camkii-s1",
+      "prf_hz": 300,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 7,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII_dataset_context_only"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 1.582089552238806,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.22388059701492535,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "biphasic_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000955-tfus-camkii-s1",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII_dataset_context_only"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.8208955223880599,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.014925373134328401,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000955-tfus-camkii-s1",
+      "prf_hz": 4500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII_dataset_context_only"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.0,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.11940298507462721,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "no_change_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-000955-tfus-camkii-s1",
+      "prf_hz": 4500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 7,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "awake",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII_dataset_context_only"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.3880597014925371,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.35820895522388074,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001199-s1-pom-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 10,
+      "recording_region": "unresolved",
+      "stimulation_target": "unresolved",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "unresolved"
+      ],
+      "session_count": 5,
+      "during_delta_hz": {
+        "estimate": -0.022432925552597738,
+        "ci95_low": -0.08973170221039095,
+        "ci95_high": 0.044865851105195476,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.149552837017319,
+        "ci95_low": -0.4486585110519563,
+        "ci95_high": 0.1495528370173183,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001199-s1-pom-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 15,
+      "recording_region": "unresolved",
+      "stimulation_target": "unresolved",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "unresolved"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.17946340442078235,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.4785690784554182,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001199-s1-pom-tfus",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "unresolved",
+      "stimulation_target": "unresolved",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "unresolved"
+      ],
+      "session_count": 3,
+      "during_delta_hz": {
+        "estimate": -0.1458140160918855,
+        "ci95_low": -0.20189632997337958,
+        "ci95_high": -0.0897317022103914,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.14581401609188524,
+        "ci95_low": -0.007477641850865968,
+        "ci95_high": 0.29910567403463645,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "suppression_supported",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001199-s1-pom-tfus",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 10,
+      "recording_region": "unresolved",
+      "stimulation_target": "unresolved",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "unresolved"
+      ],
+      "session_count": 8,
+      "during_delta_hz": {
+        "estimate": 0.03738820925433062,
+        "ci95_low": -0.5383902132623454,
+        "ci95_high": 0.09720934406125675,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.09720934406125686,
+        "ci95_low": -0.7552418269374563,
+        "ci95_high": 0.17198576256991582,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001199-s1-pom-tfus",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 15,
+      "recording_region": "unresolved",
+      "stimulation_target": "unresolved",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "unresolved"
+      ],
+      "session_count": 6,
+      "during_delta_hz": {
+        "estimate": 0.08506753252122645,
+        "ci95_low": -0.07477641850865946,
+        "ci95_high": 0.1196422696138546,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.179463404420782,
+        "ci95_low": -0.048245065906929646,
+        "ci95_high": 0.4337032273502224,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001199-s1-pom-tfus",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "unresolved",
+      "stimulation_target": "unresolved",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "unresolved"
+      ],
+      "session_count": 6,
+      "during_delta_hz": {
+        "estimate": 0.09720934406125684,
+        "ci95_low": 0.05234349295606139,
+        "ci95_high": 0.37388209254329563,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.15703047886818433,
+        "ci95_low": -0.06729877665779327,
+        "ci95_high": 0.4037926599467593,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "response_class": "enhancement_supported",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001199-s1-pom-tfus",
+      "prf_hz": 300,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 10,
+      "recording_region": "unresolved",
+      "stimulation_target": "unresolved",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "unresolved"
+      ],
+      "session_count": 4,
+      "during_delta_hz": {
+        "estimate": 0.38135973439416126,
+        "ci95_low": 0.36640445069242966,
+        "ci95_high": 0.3963150180958928,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.3177997786618009,
+        "ci95_low": 0.09720934406125681,
+        "ci95_high": 0.538390213262345,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "enhancement_supported",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001199-s1-pom-tfus",
+      "prf_hz": 300,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "unresolved",
+      "stimulation_target": "unresolved",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "unresolved"
+      ],
+      "session_count": 2,
+      "during_delta_hz": {
+        "estimate": 0.18694104627164787,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.32901624143810015,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001199-s1-pom-tfus",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 10,
+      "recording_region": "unresolved",
+      "stimulation_target": "unresolved",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "unresolved"
+      ],
+      "session_count": 9,
+      "during_delta_hz": {
+        "estimate": 0.029910567403463872,
+        "ci95_low": -0.1794634044207818,
+        "ci95_high": 0.14955283701731814,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.06729877665779305,
+        "ci95_low": -0.4037926599467594,
+        "ci95_high": 0.13459755331558632,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001199-s1-pom-tfus",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 15,
+      "recording_region": "unresolved",
+      "stimulation_target": "unresolved",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "unresolved"
+      ],
+      "session_count": 8,
+      "during_delta_hz": {
+        "estimate": 0.4860467203062828,
+        "ci95_low": -0.09720934406125689,
+        "ci95_high": 2.9477611940298507,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.16450812071904994,
+        "ci95_low": -0.7835820895522387,
+        "ci95_high": 0.9347052313582389,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001199-s1-pom-tfus",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "unresolved",
+      "stimulation_target": "unresolved",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "unresolved"
+      ],
+      "session_count": 8,
+      "during_delta_hz": {
+        "estimate": 0.12711991146472051,
+        "ci95_low": -0.16450812071904986,
+        "ci95_high": 0.44865851105195487,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -3.3306690738754696e-16,
+        "ci95_low": -0.05982113480692722,
+        "ci95_high": 0.09720934406125692,
+        "subject_count": 3,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001199-s1-pom-tfus",
+      "prf_hz": 4500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 10,
+      "recording_region": "unresolved",
+      "stimulation_target": "unresolved",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "unresolved"
+      ],
+      "session_count": 3,
+      "during_delta_hz": {
+        "estimate": -0.07851523943409192,
+        "ci95_low": -0.18694104627164748,
+        "ci95_high": 0.02991056740346365,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.1084258068375557,
+        "ci95_low": -0.052343492956061444,
+        "ci95_high": 0.26919510663117285,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001199-s1-pom-tfus",
+      "prf_hz": 4500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 15,
+      "recording_region": "unresolved",
+      "stimulation_target": "unresolved",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "unresolved"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": -0.4935243621571501,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.17946340442078168,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "suppression_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001199-s1-pom-tfus",
+      "prf_hz": 4500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "unresolved",
+      "stimulation_target": "unresolved",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "unresolved"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": -0.11964226961385455,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.34397152513983176,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "suppression_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 10,
+      "recording_region": "S1",
+      "stimulation_target": "POM",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "PV"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": -0.08973170221039095,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.02991056740346343,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "suppression_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "POM",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII",
+        "PV"
+      ],
+      "session_count": 2,
+      "during_delta_hz": {
+        "estimate": -0.09720934406125675,
+        "ci95_low": -0.10468698591212278,
+        "ci95_high": -0.08973170221039073,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.12711991146472051,
+        "ci95_low": 0.044865851105195476,
+        "ci95_high": 0.20937397182424555,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "suppression_supported",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 1500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII",
+        "PV"
+      ],
+      "session_count": 2,
+      "during_delta_hz": {
+        "estimate": -0.00747764185086619,
+        "ci95_low": -0.11964226961385493,
+        "ci95_high": 0.10468698591212255,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.12711991146472076,
+        "ci95_low": -0.1495528370173182,
+        "ci95_high": -0.10468698591212333,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 10,
+      "recording_region": "S1",
+      "stimulation_target": "POM",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII",
+        "PV"
+      ],
+      "session_count": 2,
+      "during_delta_hz": {
+        "estimate": -0.0598211348069273,
+        "ci95_low": -0.08973170221039095,
+        "ci95_high": -0.02991056740346365,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.5533454969640774,
+        "ci95_low": -0.0598211348069273,
+        "ci95_high": 1.1665121287350821,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "suppression_supported",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 10,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": -0.08973170221039095,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.7178536176831274,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "suppression_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 15,
+      "recording_region": "S1",
+      "stimulation_target": "POM",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.2093739718242455,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.1495528370173182,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 15,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.8973170221039093,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.029910567403463643,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "POM",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "PV"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.02991056740346365,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.02991056740346365,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "biphasic_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 30,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "PV"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.02991056740346365,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.1196422696138546,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 300,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "PV"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.0,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.0598211348069273,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "no_change_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 10,
+      "recording_region": "S1",
+      "stimulation_target": "POM",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII",
+        "PV"
+      ],
+      "session_count": 2,
+      "during_delta_hz": {
+        "estimate": 0.06729877665779307,
+        "ci95_low": -0.02991056740346365,
+        "ci95_high": 0.1645081207190498,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.2168516136751114,
+        "ci95_low": 0.02991056740346365,
+        "ci95_high": 0.40379265994675917,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 10,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": -0.2991056740346365,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.19441868812251384,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "suppression_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 15,
+      "recording_region": "S1",
+      "stimulation_target": "POM",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": -0.2093739718242455,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.1794634044207818,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "suppression_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "POM",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII",
+        "PV"
+      ],
+      "session_count": 2,
+      "during_delta_hz": {
+        "estimate": 0.05234349295606136,
+        "ci95_low": -0.044865851105195476,
+        "ci95_high": 0.1495528370173182,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.04486585110519559,
+        "ci95_low": -0.05982113480692752,
+        "ci95_high": -0.02991056740346365,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 3000,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII",
+        "PV"
+      ],
+      "session_count": 2,
+      "during_delta_hz": {
+        "estimate": -0.19441868812251345,
+        "ci95_low": -0.23928453922770876,
+        "ci95_high": -0.14955283701731814,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": -0.3290162414381001,
+        "ci95_low": -0.508479645858882,
+        "ci95_high": -0.14955283701731825,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "suppression_supported",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 4500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 10,
+      "recording_region": "S1",
+      "stimulation_target": "POM",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "PV"
+      ],
+      "session_count": 1,
+      "during_delta_hz": {
+        "estimate": 0.08973170221039106,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.11964226961385457,
+        "ci95_low": null,
+        "ci95_high": null,
+        "subject_count": 1,
+        "inferential_eligible": false
+      },
+      "response_class": "enhancement_descriptive_only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 4500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "POM",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII",
+        "PV"
+      ],
+      "session_count": 2,
+      "during_delta_hz": {
+        "estimate": -0.15703047886818416,
+        "ci95_low": -0.2841503903329047,
+        "ci95_high": -0.02991056740346365,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.8524511709987137,
+        "ci95_low": -0.044865851105195476,
+        "ci95_high": 1.749768193102623,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "suppression_supported",
+      "formal_parameter_transfer": false
+    },
+    {
+      "pooling_level": "cross_viral_context_sensitivity",
+      "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+      "prf_hz": 4500,
+      "pulse_duration_us": 200,
+      "ultrasound_duration_ms": 67,
+      "drive_voltage_v": 5,
+      "recording_region": "S1",
+      "stimulation_target": "S1",
+      "anesthesia_state": "anesthetized",
+      "unit_cell_class": "unknown",
+      "viral_contexts": [
+        "CaMKII",
+        "PV"
+      ],
+      "session_count": 2,
+      "during_delta_hz": {
+        "estimate": 0.05982113480692729,
+        "ci95_low": -0.014955283701731825,
+        "ci95_high": 0.1345975533155864,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "early_post_delta_hz": {
+        "estimate": 0.5757784225166752,
+        "ci95_low": -0.10468698591212272,
+        "ci95_high": 1.256243830945473,
+        "subject_count": 2,
+        "inferential_eligible": true
+      },
+      "response_class": "uncertain",
+      "formal_parameter_transfer": false
+    }
+  ],
+  "formal_parameter_transfer": false,
+  "limitations": [
+    "S1 and POm are not dentate nucleus",
+    "context-specific groups usually contain one animal",
+    "cross-viral-context groups are sensitivity analyses and are biologically confounded",
+    "confidence intervals with two animals are descriptive and unstable"
+  ]
+}

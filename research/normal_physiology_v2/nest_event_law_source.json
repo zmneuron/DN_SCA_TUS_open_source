@@ -1,0 +1,9 @@
+{
+  "nest_version": "3.9.0",
+  "header": "/root/.cache/dn-sca-tus-arm64/include/nest/tsodyks2_synapse.h",
+  "header_sha256": "2a5fe0f7a904b9977d66d53ab7f4b2720ccf688551c82d08f7894f74c4860f11",
+  "line_start": 232,
+  "line_stop": 256,
+  "excerpt": "tsodyks2_synapse< targetidentifierT >::send( Event& e, size_t t, const CommonSynapseProperties& )\n{\n  Node* target = get_target( t );\n  const double t_spike = e.get_stamp().get_ms();\n\n  if ( t_lastspike_ >= 0.0 )\n  {\n    // only update x and u if this is not the first spike to pass through the synapse\n\n    const double h = t_spike - t_lastspike_;\n    double x_decay = std::exp( -h / tau_rec_ );\n    double u_decay = ( tau_fac_ == 0 ) ? 0.0 : std::exp( -h / tau_fac_ ); // tau_fac == 0 disables facilitation\n\n    // now we compute spike number n+1\n    x_ = 1. + ( x_ - x_ * u_ - 1. ) * x_decay; // Eq. 5 from reference [3]_\n    u_ = U_ + u_ * ( 1. - U_ ) * u_decay;      // Eq. 4 from [3]_\n  }\n\n  // We use the current values for the spike number n.\n  e.set_receiver( *target );\n  e.set_weight( x_ * u_ * weight_ );\n  // send the spike to the target\n  e.set_delay_steps( get_delay_steps() );\n  e.set_rport( get_rport() );\n  e();",
+  "role": "installed implementation reference, not biological data"
+}

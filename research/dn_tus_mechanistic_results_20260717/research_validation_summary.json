@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "as_of_date": "2026-07-17",
+  "model_id": "research.normal_v2_dn_tus_mechanistic",
+  "model_status": "runnable_hypothesis_only",
+  "formal_candidate_ready": false,
+  "software_validation": {
+    "pytest_passed": 191,
+    "pytest_failed": 0,
+    "mechanistic_dry_run": "passed",
+    "real_network_n1": "passed",
+    "canonical_normal_v2_frozen": true
+  },
+  "cell_type_selectivity": {
+    "same_physical_field": true,
+    "independent_parameter_families": true,
+    "shared_gain_forbidden": true,
+    "dn_e_low_dose_peak_fast_ns": 0.2666666666666659,
+    "dn_i_local_low_dose_peak_fast_ns": 0.1166666666249983,
+    "dn_i_no_low_dose_peak_fast_ns": 0.09999999677006223
+  },
+  "parameter_selectivity": {
+    "low_dose_enhancement": "100 kPa, 500 Hz PRF, 10% duty, 250 ms train; fast conductance dominates",
+    "high_dose_tonic_suppression": "300 kPa, 1000 Hz PRF, 30% duty, 1500 ms train; delayed tonic GABA dominates",
+    "intermediate_biphasic": "300 kPa, 1000 Hz PRF, 10% duty, 500 ms train; fast excitation followed by K/AHP",
+    "same_parameter_conflicting_protocols_allowed": false
+  },
+  "paired_n1_dn_e_effects_hz": {
+    "enhancement_direct_during": 3.075555555555553,
+    "sensory_only_during": 5.795555555555552,
+    "enhancement_combined_during": 11.25333333333333,
+    "local_inhibitory_direct_during": 6.776296296296302,
+    "tonic_gaba_direct_during": -2.971851851851852,
+    "biphasic_direct_during": 11.235555555555564,
+    "biphasic_direct_post": -2.211111111111112
+  },
+  "mechanism_competition": {
+    "direct_enhancement": "research_n1_direction_pass",
+    "local_inhibitory_recruitment": "failed_to_suppress_dn_e",
+    "slow_tonic_gaba": "research_n1_direction_pass",
+    "biphasic_ahp": "research_n1_biphasic_direction_pass",
+    "selected_research_suppression_mechanism": "slow_tonic_gaba"
+  },
+  "formal_blockers": [
+    "blocked_acoustic_targeting",
+    "blocked_missing_dn_subtype_ultrasound_data:dn_excitatory_glutamatergic",
+    "blocked_missing_dn_subtype_ultrasound_data:dn_inhibitory_local",
+    "blocked_missing_dn_subtype_ultrasound_data:dn_inhibitory_nucleo_olivary",
+    "blocked_sensory_confound_validation",
+    "blocked_off_focus_validation",
+    "blocked_mechanism_ablations",
+    "blocked_paired_n10_mechanistic_matrix",
+    "blocked_dn54_dn59_gate"
+  ],
+  "n10_status": "not_run_because_upstream_formal_evidence_and_acoustic_gates_are_blocked",
+  "claim_boundary": "The implementation demonstrates a runnable conductance-based research model and hypothesis-level paired n=1 bidirectionality. It does not establish subtype-resolved biological validation or formal deep-DN targeting."
+}

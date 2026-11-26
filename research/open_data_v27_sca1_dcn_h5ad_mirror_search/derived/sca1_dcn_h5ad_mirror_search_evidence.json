@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "official_gse246183_h5ad_downloaded_no_mirror_required",
+  "target": "GSE246183_211027_mouse.h5ad.gz",
+  "source_audit": "research/open_data_v27_sca1_dcn_h5ad_mirror_search/metadata/h5ad_mirror_search_audit.json",
+  "scientific_decision": {
+    "full_expression_matrix_downloaded": true,
+    "animal_pseudobulk_replication_available": true,
+    "state_dependent_tus_mechanism_matrix_allowed": false,
+    "sca_tus_efficacy_testing_allowed": false,
+    "direct_dn_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  },
+  "completed_follow_up": [
+    "Downloaded the complete official h5ad with a resumable range-chunk workflow.",
+    "Verified compressed and decompressed SHA-256 hashes and raw/X integer counts.",
+    "Performed animal-batch pseudobulk while preserving h5ad-versus-Table-S1 metadata conflicts."
+  ],
+  "remaining_follow_up": [
+    "Resolve the two 30-week genotype label conflicts and the DCN aggregate-count discrepancy with the data authors.",
+    "Do not use transcript directions as functional-current or ultrasound-response parameters."
+  ]
+}

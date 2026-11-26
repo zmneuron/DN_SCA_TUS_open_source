@@ -1,0 +1,32 @@
+{
+  "generated_at_utc": "2026-06-14T18:13:18Z",
+  "module": "48_dn_direct_tus_cell_type_response_real_calibration_bridge",
+  "seed": 480001,
+  "response_input": "source-workspace:\\paper_results\\48_dn_direct_tus_cell_type_response_real_calibration_bridge\\dn48_cell_type_response_rows.csv",
+  "channel_input": "source-workspace:\\paper_results\\48_dn_direct_tus_cell_type_response_real_calibration_bridge\\dn48_channel_fit_parameters.csv",
+  "claim_boundary": "cell-type response/channel bridge only; does not run network or claim treatment efficacy.",
+  "cell_type_bridge_pass_all": false,
+  "passed_cell_types": [],
+  "blocked_cell_types": [
+    "DN_E",
+    "DN_I_local",
+    "DN_I_NO"
+  ],
+  "response_surface_ready_for_real_mechanism": false,
+  "all_readiness_gates_pass": false,
+  "dn42_response_real_evidence_pass_all_cell_types": false,
+  "dn47_may_update_real_channel_gate": false,
+  "network_rerun_invoked": false,
+  "mechanism_calibrated_accepted_count": 0,
+  "rejection_by_cell_type": {
+    "DN_E": "dn42_real_response_gate_failed;dn47_real_channel_current_missing;response_channel_pressure_overlap_missing;sham_or_auditory_control_missing",
+    "DN_I_local": "dn42_real_response_gate_failed;dn47_real_channel_current_missing;response_channel_pressure_overlap_missing;sham_or_auditory_control_missing",
+    "DN_I_NO": "dn42_real_response_gate_failed;dn47_real_channel_current_missing;response_channel_pressure_overlap_missing;sham_or_auditory_control_missing"
+  },
+  "next_required_action": [
+    "Provide real DN cell-type response rows if DN42 is blocked.",
+    "Provide real DN mechanosensitive channel fits if DN47 is blocked.",
+    "Ensure response pressures overlap the channel fit pressure domain.",
+    "Keep network rerun blocked until DN44 integrated gate passes."
+  ]
+}

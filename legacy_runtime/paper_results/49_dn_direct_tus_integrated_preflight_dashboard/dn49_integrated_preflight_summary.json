@@ -1,0 +1,37 @@
+{
+  "generated_at_utc": "2026-06-14T18:17:40Z",
+  "module": "49_dn_direct_tus_integrated_preflight_dashboard",
+  "seed": 490001,
+  "claim_boundary": "integrated preflight only; does not rerun DN network or claim treatment efficacy",
+  "source_paths": {
+    "dn30_gate": "source-workspace:\\paper_results\\30_dn_direct_tus_spiking_microzone\\dn_full_gate_summary.json",
+    "dn39_summary": "source-workspace:\\paper_results\\39_dn_direct_tus_gate_level_evidence_matrix\\dn39_gate_level_summary.json",
+    "dn46_summary": "source-workspace:\\paper_results\\46_dn_direct_tus_dn40_acoustic_safety_reaudit\\dn46_dn40_acoustic_safety_reaudit_summary.json",
+    "dn47_summary": "source-workspace:\\paper_results\\47_dn_direct_tus_mechanosensitive_channel_equation_engine\\dn47_channel_equation_engine_summary.json",
+    "dn48_summary": "source-workspace:\\paper_results\\48_dn_direct_tus_cell_type_response_real_calibration_bridge\\dn48_response_real_calibration_bridge_summary.json",
+    "dn43_summary": "source-workspace:\\paper_results\\43_dn_direct_tus_subtype_loop_evidence_ingest\\dn43_subtype_loop_evidence_ingest_summary.json",
+    "dn44_summary": "source-workspace:\\paper_results\\44_dn_direct_tus_integrated_true_mechanism_rerun_gate\\dn44_integrated_true_mechanism_rerun_gate_summary.json"
+  },
+  "preflight_gate_count": 7,
+  "preflight_pass_count": 0,
+  "preflight_blocked_count": 7,
+  "blocked_gates": [
+    "real_input_package",
+    "acoustic_safety_context",
+    "mechanosensitive_channel_current",
+    "cell_type_response_bridge",
+    "subtype_loop_evidence",
+    "confound_and_healthy_cost_controls",
+    "dn44_integrated_rerun_gate"
+  ],
+  "ready_for_real_biophysical_network_rerun": false,
+  "network_rerun_invoked": false,
+  "mechanism_calibrated_accepted_count": 0,
+  "construction_proxy_reference_count": "61",
+  "proxy_reference_used_for_pass": false,
+  "next_required_action": [
+    "Resolve every blocked preflight gate before rerunning DN direct TUS network.",
+    "After all gates pass, update DN44 and only then invoke the integrated network rerun.",
+    "Keep DN30 proxy candidates as references, not evidence for real mechanism calibration."
+  ]
+}

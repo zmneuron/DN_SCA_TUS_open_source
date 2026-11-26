@@ -1,0 +1,22 @@
+{
+  "counterexample_kind": "constructed_software_fixture_not_biological_data",
+  "IO_112_cells": {
+    "population_mean_rate_hz": 0.017857142857142856,
+    "active_neuron_median_rate_hz": 2.0,
+    "silent_fraction": 0.9910714285714286,
+    "neuron_count": 112,
+    "active_neuron_count": 1,
+    "known_neuron_id_count": 112,
+    "isi_valid_neuron_count": 1
+  },
+  "tests": [
+    "tests.unit.test_modeling_revision::test_complete_io_recording_includes_silent_cells_and_boundaries[events0-0.017857142857142856-0.9910714285714286]",
+    "tests.unit.test_modeling_revision::test_complete_io_recording_includes_silent_cells_and_boundaries[events1-0.0-1.0]",
+    "tests.unit.test_modeling_revision::test_unrecorded_neurons_are_not_silent_neurons",
+    "tests.unit.test_modeling_revision::test_missing_scope_never_guesses_population_from_senders",
+    "tests.unit.test_modeling_revision::test_analysis_refuses_partial_recorder_time_coverage",
+    "tests.unit.test_dn_tus_analysis::test_dn_tus_analysis_uses_protocol_windows_and_silent_zero_fill",
+    "tests.unit.test_normal_v2::test_spike_metrics_and_silent_zero_fill",
+    "tests.unit.test_registry::test_every_model_has_claim_boundaries_and_assets"
+  ]
+}

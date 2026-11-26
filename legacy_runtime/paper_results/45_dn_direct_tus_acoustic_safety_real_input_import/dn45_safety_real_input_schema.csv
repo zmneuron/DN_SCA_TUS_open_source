@@ -1,0 +1,12 @@
+field_name,unit,required,role,acceptance_criterion,literature_anchor
+source_type,category,true,safety provenance,thermal simulation or measurement source,k-Wave heating; BabelBrain thermal modeling; local safety standard
+temperature_rise_c,degC,true,thermal safety,finite and <= max_temperature_rise_c,k-Wave heating; BabelBrain thermal modeling; local safety standard
+max_temperature_rise_c,degC,true,thermal threshold,finite and positive,k-Wave heating; BabelBrain thermal modeling; local safety standard
+mechanical_index,MI,true,mechanical safety,finite and <= max_mechanical_index,k-Wave heating; BabelBrain thermal modeling; local safety standard
+max_mechanical_index,MI,true,MI threshold,finite and positive,k-Wave heating; BabelBrain thermal modeling; local safety standard
+thermal_index,TI,true,thermal index,finite and <= max_thermal_index,k-Wave heating; BabelBrain thermal modeling; local safety standard
+max_thermal_index,TI,true,TI threshold,finite and positive,k-Wave heating; BabelBrain thermal modeling; local safety standard
+derated_intensity_w_cm2,W/cm2,true,derated exposure,finite and positive,k-Wave heating; BabelBrain thermal modeling; local safety standard
+cavitation_risk,category/probability,true,cavitation boundary,low or quantified below threshold,k-Wave heating; BabelBrain thermal modeling; local safety standard
+exposure_duration_ms,ms,true,sonication duration,positive,k-Wave heating; BabelBrain thermal modeling; local safety standard
+safety_threshold_source,citation/path,true,threshold provenance,non-empty,k-Wave heating; BabelBrain thermal modeling; local safety standard

@@ -1,0 +1,3381 @@
+{
+  "http_status": 200,
+  "method": "GET",
+  "payload": {
+    "aggregations": {
+      "access_status": {
+        "buckets": [
+          {
+            "doc_count": 10129,
+            "is_selected": false,
+            "key": "open",
+            "label": "Open"
+          },
+          {
+            "doc_count": 400,
+            "is_selected": false,
+            "key": "restricted",
+            "label": "Restricted"
+          },
+          {
+            "doc_count": 18,
+            "is_selected": false,
+            "key": "embargoed",
+            "label": "Embargoed"
+          }
+        ],
+        "label": "Access status"
+      },
+      "file_type": {
+        "buckets": [
+          {
+            "doc_count": 8598,
+            "is_selected": false,
+            "key": "pdf",
+            "label": "PDF"
+          },
+          {
+            "doc_count": 499,
+            "is_selected": false,
+            "key": "zip",
+            "label": "ZIP"
+          },
+          {
+            "doc_count": 239,
+            "is_selected": false,
+            "key": "docx",
+            "label": "DOCX"
+          },
+          {
+            "doc_count": 184,
+            "is_selected": false,
+            "key": "xlsx",
+            "label": "XLSX"
+          },
+          {
+            "doc_count": 145,
+            "is_selected": false,
+            "key": "txt",
+            "label": "TXT"
+          },
+          {
+            "doc_count": 127,
+            "is_selected": false,
+            "key": "png",
+            "label": "PNG"
+          },
+          {
+            "doc_count": 124,
+            "is_selected": false,
+            "key": "jpg",
+            "label": "JPG"
+          },
+          {
+            "doc_count": 117,
+            "is_selected": false,
+            "key": "wav",
+            "label": "WAV"
+          },
+          {
+            "doc_count": 95,
+            "is_selected": false,
+            "key": "csv",
+            "label": "CSV"
+          },
+          {
+            "doc_count": 79,
+            "is_selected": false,
+            "key": "html",
+            "label": "HTML"
+          }
+        ],
+        "label": "File type"
+      },
+      "publication_date": {
+        "buckets": [
+          {
+            "doc_count": 3,
+            "is_selected": false,
+            "key": "2000",
+            "label": "2000"
+          },
+          {
+            "doc_count": 8,
+            "is_selected": false,
+            "key": "2001",
+            "label": "2001"
+          },
+          {
+            "doc_count": 20,
+            "is_selected": false,
+            "key": "2002",
+            "label": "2002"
+          },
+          {
+            "doc_count": 18,
+            "is_selected": false,
+            "key": "2003",
+            "label": "2003"
+          },
+          {
+            "doc_count": 18,
+            "is_selected": false,
+            "key": "2004",
+            "label": "2004"
+          },
+          {
+            "doc_count": 26,
+            "is_selected": false,
+            "key": "2005",
+            "label": "2005"
+          },
+          {
+            "doc_count": 37,
+            "is_selected": false,
+            "key": "2006",
+            "label": "2006"
+          },
+          {
+            "doc_count": 60,
+            "is_selected": false,
+            "key": "2007",
+            "label": "2007"
+          },
+          {
+            "doc_count": 51,
+            "is_selected": false,
+            "key": "2008",
+            "label": "2008"
+          },
+          {
+            "doc_count": 57,
+            "is_selected": false,
+            "key": "2009",
+            "label": "2009"
+          },
+          {
+            "doc_count": 57,
+            "is_selected": false,
+            "key": "2010",
+            "label": "2010"
+          },
+          {
+            "doc_count": 86,
+            "is_selected": false,
+            "key": "2011",
+            "label": "2011"
+          },
+          {
+            "doc_count": 89,
+            "is_selected": false,
+            "key": "2012",
+            "label": "2012"
+          },
+          {
+            "doc_count": 128,
+            "is_selected": false,
+            "key": "2013",
+            "label": "2013"
+          },
+          {
+            "doc_count": 173,
+            "is_selected": false,
+            "key": "2014",
+            "label": "2014"
+          },
+          {
+            "doc_count": 161,
+            "is_selected": false,
+            "key": "2015",
+            "label": "2015"
+          },
+          {
+            "doc_count": 214,
+            "is_selected": false,
+            "key": "2016",
+            "label": "2016"
+          },
+          {
+            "doc_count": 274,
+            "is_selected": false,
+            "key": "2017",
+            "label": "2017"
+          },
+          {
+            "doc_count": 347,
+            "is_selected": false,
+            "key": "2018",
+            "label": "2018"
+          },
+          {
+            "doc_count": 520,
+            "is_selected": false,
+            "key": "2019",
+            "label": "2019"
+          },
+          {
+            "doc_count": 649,
+            "is_selected": false,
+            "key": "2020",
+            "label": "2020"
+          },
+          {
+            "doc_count": 659,
+            "is_selected": false,
+            "key": "2021",
+            "label": "2021"
+          },
+          {
+            "doc_count": 934,
+            "is_selected": false,
+            "key": "2022",
+            "label": "2022"
+          },
+          {
+            "doc_count": 1209,
+            "is_selected": false,
+            "key": "2023",
+            "label": "2023"
+          },
+          {
+            "doc_count": 1438,
+            "is_selected": false,
+            "key": "2024",
+            "label": "2024"
+          },
+          {
+            "doc_count": 1740,
+            "is_selected": false,
+            "key": "2025",
+            "label": "2025"
+          },
+          {
+            "doc_count": 1548,
+            "is_selected": false,
+            "key": "2026",
+            "label": "2026"
+          }
+        ],
+        "label": "Publication date"
+      },
+      "resource_type": {
+        "buckets": [
+          {
+            "doc_count": 8822,
+            "inner": {
+              "buckets": [
+                {
+                  "doc_count": 6863,
+                  "is_selected": false,
+                  "key": "publication-article",
+                  "label": "Journal article"
+                },
+                {
+                  "doc_count": 400,
+                  "is_selected": false,
+                  "key": "publication-conferencepaper",
+                  "label": "Conference paper"
+                },
+                {
+                  "doc_count": 216,
+                  "is_selected": false,
+                  "key": "publication-other",
+                  "label": "Other"
+                },
+                {
+                  "doc_count": 140,
+                  "is_selected": false,
+                  "key": "publication-preprint",
+                  "label": "Preprint"
+                },
+                {
+                  "doc_count": 104,
+                  "is_selected": false,
+                  "key": "publication-section",
+                  "label": "Book chapter"
+                },
+                {
+                  "doc_count": 100,
+                  "is_selected": false,
+                  "key": "publication-journal",
+                  "label": "Journal"
+                },
+                {
+                  "doc_count": 86,
+                  "is_selected": false,
+                  "key": "publication-dissertation",
+                  "label": "Thesis"
+                },
+                {
+                  "doc_count": 65,
+                  "is_selected": false,
+                  "key": "publication-book",
+                  "label": "Book"
+                },
+                {
+                  "doc_count": 61,
+                  "is_selected": false,
+                  "key": "publication-report",
+                  "label": "Report"
+                },
+                {
+                  "doc_count": 48,
+                  "is_selected": false,
+                  "key": "publication-taxonomictreatment",
+                  "label": "Taxonomic treatment"
+                }
+              ]
+            },
+            "is_selected": false,
+            "key": "publication",
+            "label": "Publication"
+          },
+          {
+            "doc_count": 950,
+            "inner": {
+              "buckets": []
+            },
+            "is_selected": false,
+            "key": "dataset",
+            "label": "Dataset"
+          },
+          {
+            "doc_count": 212,
+            "inner": {
+              "buckets": [
+                {
+                  "doc_count": 7,
+                  "is_selected": false,
+                  "key": "software-computationalnotebook",
+                  "label": "Computational notebook"
+                }
+              ]
+            },
+            "is_selected": false,
+            "key": "software",
+            "label": "Software"
+          },
+          {
+            "doc_count": 197,
+            "inner": {
+              "buckets": [
+                {
+                  "doc_count": 169,
+                  "is_selected": false,
+                  "key": "image-figure",
+                  "label": "Figure"
+                },
+                {
+                  "doc_count": 6,
+                  "is_selected": false,
+                  "key": "image-other",
+                  "label": "Other"
+                },
+                {
+                  "doc_count": 4,
+                  "is_selected": false,
+                  "key": "image-diagram",
+                  "label": "Diagram"
+                },
+                {
+                  "doc_count": 2,
+                  "is_selected": false,
+                  "key": "image-photo",
+                  "label": "Photo"
+                }
+              ]
+            },
+            "is_selected": false,
+            "key": "image",
+            "label": "Image"
+          },
+          {
+            "doc_count": 139,
+            "inner": {
+              "buckets": []
+            },
+            "is_selected": false,
+            "key": "video",
+            "label": "Video/Audio"
+          },
+          {
+            "doc_count": 96,
+            "inner": {
+              "buckets": []
+            },
+            "is_selected": false,
+            "key": "other",
+            "label": "Other"
+          },
+          {
+            "doc_count": 52,
+            "inner": {
+              "buckets": []
+            },
+            "is_selected": false,
+            "key": "presentation",
+            "label": "Presentation"
+          },
+          {
+            "doc_count": 46,
+            "inner": {
+              "buckets": []
+            },
+            "is_selected": false,
+            "key": "poster",
+            "label": "Poster"
+          },
+          {
+            "doc_count": 19,
+            "inner": {
+              "buckets": []
+            },
+            "is_selected": false,
+            "key": "model",
+            "label": "Model"
+          },
+          {
+            "doc_count": 5,
+            "inner": {
+              "buckets": []
+            },
+            "is_selected": false,
+            "key": "event",
+            "label": "Event"
+          }
+        ],
+        "label": "Resource types"
+      },
+      "subject": {
+        "buckets": [
+          {
+            "doc_count": 354,
+            "is_selected": false,
+            "key": "Biodiversity",
+            "label": "Biodiversity"
+          },
+          {
+            "doc_count": 331,
+            "is_selected": false,
+            "key": "ultrasound",
+            "label": "ultrasound"
+          },
+          {
+            "doc_count": 270,
+            "is_selected": false,
+            "key": "Animalia",
+            "label": "Animalia"
+          },
+          {
+            "doc_count": 235,
+            "is_selected": false,
+            "key": "Taxonomy",
+            "label": "Taxonomy"
+          },
+          {
+            "doc_count": 194,
+            "is_selected": false,
+            "key": "Ultrasound",
+            "label": "Ultrasound"
+          },
+          {
+            "doc_count": 136,
+            "is_selected": false,
+            "key": "Arthropoda",
+            "label": "Arthropoda"
+          },
+          {
+            "doc_count": 133,
+            "is_selected": false,
+            "key": "Chordata",
+            "label": "Chordata"
+          },
+          {
+            "doc_count": 129,
+            "is_selected": false,
+            "key": "Mammalia",
+            "label": "Mammalia"
+          },
+          {
+            "doc_count": 126,
+            "is_selected": false,
+            "key": "Insecta",
+            "label": "Insecta"
+          },
+          {
+            "doc_count": 123,
+            "is_selected": false,
+            "key": "Chiroptera",
+            "label": "Chiroptera"
+          }
+        ],
+        "label": "Subjects"
+      }
+    },
+    "hits": {
+      "hits": [
+        {
+          "conceptrecid": "3333331",
+          "created": "2019-07-12T05:32:36.971365+00:00",
+          "doi": "10.31014/aior.1994.02.02.38",
+          "doi_url": "https://doi.org/10.31014/aior.1994.02.02.38",
+          "files": [
+            {
+              "checksum": "md5:351984c871063c6764a5e1ec8ac09524",
+              "id": "30a2bcd4-56dd-46b9-ac2c-f1598653386a",
+              "key": "1.pdf",
+              "links": {
+                "self": "https://zenodo.org/api/records/3333332/files/1.pdf/content"
+              },
+              "size": 2877222
+            }
+          ],
+          "id": 3333332,
+          "links": {
+            "access": "https://zenodo.org/api/records/3333332/access",
+            "access_grants": "https://zenodo.org/api/records/3333332/access/grants",
+            "access_links": "https://zenodo.org/api/records/3333332/access/links",
+            "access_request": "https://zenodo.org/api/records/3333332/access/request",
+            "access_users": "https://zenodo.org/api/records/3333332/access/users",
+            "archive": "https://zenodo.org/api/records/3333332/files-archive",
+            "archive_media": "https://zenodo.org/api/records/3333332/media-files-archive",
+            "communities": "https://zenodo.org/api/records/3333332/communities",
+            "communities-suggestions": "https://zenodo.org/api/records/3333332/communities-suggestions",
+            "doi": "https://doi.org/10.31014/aior.1994.02.02.38",
+            "draft": "https://zenodo.org/api/records/3333332/draft",
+            "file_modification": "https://zenodo.org/api/records/3333332/file-modification",
+            "files": "https://zenodo.org/api/records/3333332/files",
+            "latest": "https://zenodo.org/api/records/3333332/versions/latest",
+            "latest_html": "https://zenodo.org/records/3333332/latest",
+            "media_files": "https://zenodo.org/api/records/3333332/media-files",
+            "parent": "https://zenodo.org/api/records/3333331",
+            "parent_html": "https://zenodo.org/records/3333331",
+            "preview_html": "https://zenodo.org/records/3333332?preview=1",
+            "quota_increase": "https://zenodo.org/api/records/3333332/quota-increase",
+            "request_deletion": "https://zenodo.org/api/records/3333332/request-deletion",
+            "requests": "https://zenodo.org/api/records/3333332/requests",
+            "reserve_doi": "https://zenodo.org/api/records/3333332/draft/pids/doi",
+            "self": "https://zenodo.org/api/records/3333332",
+            "self_doi": "https://doi.org/10.31014/aior.1994.02.02.38",
+            "self_doi_html": "https://zenodo.org/doi/10.31014/aior.1994.02.02.38",
+            "self_html": "https://zenodo.org/records/3333332",
+            "self_iiif_manifest": "https://zenodo.org/api/iiif/record:3333332/manifest",
+            "self_iiif_sequence": "https://zenodo.org/api/iiif/record:3333332/sequence/default",
+            "thumbnails": {
+              "10": "https://zenodo.org/api/iiif/record:3333332:1.pdf/full/%5E10,/0/default.jpg",
+              "100": "https://zenodo.org/api/iiif/record:3333332:1.pdf/full/%5E100,/0/default.jpg",
+              "1200": "https://zenodo.org/api/iiif/record:3333332:1.pdf/full/%5E1200,/0/default.jpg",
+              "250": "https://zenodo.org/api/iiif/record:3333332:1.pdf/full/%5E250,/0/default.jpg",
+              "50": "https://zenodo.org/api/iiif/record:3333332:1.pdf/full/%5E50,/0/default.jpg",
+              "750": "https://zenodo.org/api/iiif/record:3333332:1.pdf/full/%5E750,/0/default.jpg"
+            },
+            "versions": "https://zenodo.org/api/records/3333332/versions"
+          },
+          "metadata": {
+            "access_right": "open",
+            "creators": [
+              {
+                "affiliation": "Fatima Ultrasound Centre, Pakistan",
+                "name": "Babar Javaid"
+              },
+              {
+                "affiliation": "Fatima Ultrasound Centre, Pakistan",
+                "name": "Syed Amir Gillani"
+              },
+              {
+                "affiliation": "Fatima Ultrasound Centre, Pakistan",
+                "name": "Mustafa Ali Siddiqui"
+              },
+              {
+                "affiliation": "Fatima Ultrasound Centre, Pakistan",
+                "name": "Ikram Akhtar"
+              },
+              {
+                "affiliation": "Fatima Ultrasound Centre, Pakistan",
+                "name": "Sana Ali"
+              },
+              {
+                "affiliation": "Fatima Ultrasound Centre, Pakistan",
+                "name": "Shazia Kausar"
+              },
+              {
+                "affiliation": "Fatima Ultrasound Centre, Pakistan",
+                "name": "Tania Bashir"
+              },
+              {
+                "affiliation": "Fatima Ultrasound Centre, Pakistan",
+                "name": "Hakeemullah Ghouri"
+              }
+            ],
+            "description": "<p>Liver cirrhosis is the irrecoverable disease of the liver, finally it causes necrosis of liver cells, as a result, change normal cells into an abnormal knot as well as structural abnormalities occur. It caused by many of reason, but here we discussed only by the hepatitis b virus and hepatitis b virus. The hazard of liver cirrhosis increased day by day. Recently liver cirrhosis prevalence of Pakistan was 13.5%. Sonography can easily diagnose the liver cirrhosis caused by hepatitis b and c virus. Objective: The object of this study to examine the analyses of ultra-sonographic diagnosis of liver cirrhosis in patients with chronic viral hepatitis B and C. Method: the cross-sectional study was conducted at Fatima ultrasound center. All age group patients with hepatitis B and C virus liver cirrhosis was included. Scanner GE Logic 5 and 7 Pro, DP-20 used for this study to examine the collaboration of liver cirrhosis. The liver cirrhosis associated hepatitis B virus and hepatitis C virus were analyzed on trans-abdominal by concave prob 2.5- 5MHz. Result: Total 376 patients determine to have hepatitis B and C virus cause liver cirrhosis were incorporate all age patients which a large portion of them was male the absolute level of liver cirrhosis was 46%. Conclusion: We observe that liver cirrhosis associated with hepatitis B and C virus more common in male than female. Rural areas are more effective by liver cirrhosis associated with hepatitis B and C virus.</p>",
+            "doi": "10.31014/aior.1994.02.02.38",
+            "journal": {
+              "issue": "2",
+              "pages": "202-213",
+              "title": "Journal of Health and Medical Sciences",
+              "volume": "2"
+            },
+            "keywords": [
+              "Chronic Liver Disease, Hepatitis"
+            ],
+            "language": "eng",
+            "license": {
+              "id": "cc-by-4.0"
+            },
+            "publication_date": "2019-06-06",
+            "relations": {
+              "version": [
+                {
+                  "index": 0,
+                  "is_last": true,
+                  "parent": {
+                    "pid_type": "recid",
+                    "pid_value": "3333331"
+                  }
+                }
+              ]
+            },
+            "resource_type": {
+              "subtype": "article",
+              "title": "Journal article",
+              "type": "publication"
+            },
+            "title": "Correlation of Sonographic Appearance of Chronic Liver Disease with Serological Findings of Hepatitis B and C in Multan City"
+          },
+          "modified": "2024-07-22T20:56:45.274630+00:00",
+          "owners": [
+            {
+              "id": "43329"
+            }
+          ],
+          "recid": "3333332",
+          "revision": 7,
+          "state": "done",
+          "stats": {
+            "downloads": 276,
+            "unique_downloads": 256,
+            "unique_views": 157,
+            "version_downloads": 276,
+            "version_unique_downloads": 256,
+            "version_unique_views": 157,
+            "version_views": 158,
+            "views": 158
+          },
+          "status": "published",
+          "submitted": true,
+          "swh": null,
+          "title": "Correlation of Sonographic Appearance of Chronic Liver Disease with Serological Findings of Hepatitis B and C in Multan City",
+          "updated": "2024-07-22T20:56:45.274630+00:00"
+        },
+        {
+          "conceptdoi": "10.5281/zenodo.3669897",
+          "conceptrecid": "3669897",
+          "created": "2020-10-13T13:49:16.354684+00:00",
+          "doi": "10.5281/zenodo.3669898",
+          "doi_url": "https://doi.org/10.5281/zenodo.3669898",
+          "files": [
+            {
+              "checksum": "md5:cfca63bd818df4a536ded45df9f2c2ba",
+              "id": "975ed0a7-8e1d-4c61-9b1f-c12a06691512",
+              "key": "elaba29894840_Jasiuniene-et-al_Evaluation of bonding quality by using ultrasonic waves.pdf",
+              "links": {
+                "self": "https://zenodo.org/api/records/3669898/files/elaba29894840_Jasiuniene-et-al_Evaluation%20of%20bonding%20quality%20by%20using%20ultrasonic%20waves.pdf/content"
+              },
+              "size": 228867
+            }
+          ],
+          "id": 3669898,
+          "links": {
+            "access": "https://zenodo.org/api/records/3669898/access",
+            "access_grants": "https://zenodo.org/api/records/3669898/access/grants",
+            "access_links": "https://zenodo.org/api/records/3669898/access/links",
+            "access_request": "https://zenodo.org/api/records/3669898/access/request",
+            "access_users": "https://zenodo.org/api/records/3669898/access/users",
+            "archive": "https://zenodo.org/api/records/3669898/files-archive",
+            "archive_media": "https://zenodo.org/api/records/3669898/media-files-archive",
+            "communities": "https://zenodo.org/api/records/3669898/communities",
+            "communities-suggestions": "https://zenodo.org/api/records/3669898/communities-suggestions",
+            "doi": "https://doi.org/10.5281/zenodo.3669898",
+            "draft": "https://zenodo.org/api/records/3669898/draft",
+            "file_modification": "https://zenodo.org/api/records/3669898/file-modification",
+            "files": "https://zenodo.org/api/records/3669898/files",
+            "latest": "https://zenodo.org/api/records/3669898/versions/latest",
+            "latest_html": "https://zenodo.org/records/3669898/latest",
+            "media_files": "https://zenodo.org/api/records/3669898/media-files",
+            "parent": "https://zenodo.org/api/records/3669897",
+            "parent_doi": "https://doi.org/10.5281/zenodo.3669897",
+            "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.3669897",
+            "parent_html": "https://zenodo.org/records/3669897",
+            "preview_html": "https://zenodo.org/records/3669898?preview=1",
+            "quota_increase": "https://zenodo.org/api/records/3669898/quota-increase",
+            "request_deletion": "https://zenodo.org/api/records/3669898/request-deletion",
+            "requests": "https://zenodo.org/api/records/3669898/requests",
+            "reserve_doi": "https://zenodo.org/api/records/3669898/draft/pids/doi",
+            "self": "https://zenodo.org/api/records/3669898",
+            "self_doi": "https://doi.org/10.5281/zenodo.3669898",
+            "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.3669898",
+            "self_html": "https://zenodo.org/records/3669898",
+            "self_iiif_manifest": "https://zenodo.org/api/iiif/record:3669898/manifest",
+            "self_iiif_sequence": "https://zenodo.org/api/iiif/record:3669898/sequence/default",
+            "thumbnails": {
+              "10": "https://zenodo.org/api/iiif/record:3669898:elaba29894840_Jasiuniene-et-al_Evaluation%20of%20bonding%20quality%20by%20using%20ultrasonic%20waves.pdf/full/%5E10,/0/default.jpg",
+              "100": "https://zenodo.org/api/iiif/record:3669898:elaba29894840_Jasiuniene-et-al_Evaluation%20of%20bonding%20quality%20by%20using%20ultrasonic%20waves.pdf/full/%5E100,/0/default.jpg",
+              "1200": "https://zenodo.org/api/iiif/record:3669898:elaba29894840_Jasiuniene-et-al_Evaluation%20of%20bonding%20quality%20by%20using%20ultrasonic%20waves.pdf/full/%5E1200,/0/default.jpg",
+              "250": "https://zenodo.org/api/iiif/record:3669898:elaba29894840_Jasiuniene-et-al_Evaluation%20of%20bonding%20quality%20by%20using%20ultrasonic%20waves.pdf/full/%5E250,/0/default.jpg",
+              "50": "https://zenodo.org/api/iiif/record:3669898:elaba29894840_Jasiuniene-et-al_Evaluation%20of%20bonding%20quality%20by%20using%20ultrasonic%20waves.pdf/full/%5E50,/0/default.jpg",
+              "750": "https://zenodo.org/api/iiif/record:3669898:elaba29894840_Jasiuniene-et-al_Evaluation%20of%20bonding%20quality%20by%20using%20ultrasonic%20waves.pdf/full/%5E750,/0/default.jpg"
+            },
+            "versions": "https://zenodo.org/api/records/3669898/versions"
+          },
+          "metadata": {
+            "access_right": "open",
+            "communities": [
+              {
+                "id": "eu"
+              }
+            ],
+            "creators": [
+              {
+                "affiliation": "Ultrasound Research Institute, Kaunas University of Technology, Lithuania",
+                "name": "Yilmaz, Bengisu"
+              },
+              {
+                "affiliation": "Ultrasound Research Institute, Kaunas University of Technology, Lithuania",
+                "name": "Jasiuniene, Elena"
+              },
+              {
+                "affiliation": "Ultrasound Research Institute, Kaunas University of Technology, Lithuania",
+                "name": "Mazeika, Liudas"
+              }
+            ],
+            "description": "<p>Adhesive bonding with substantial weight saving advantage has significant potential for the aerospace industry. An essential step to be able to use this potential is the determination of bonding quality of the adhesive joints by non-destructive testing. Among various NDT methods, the ultrasonic inspection is a well-known and established technique to evaluate bonding quality. Despite the remarkable number of studies has been conducted using ultrasonic inspection, evaluating bonding quality of the adhesive joints is still a challenge. In this work, the propagation of the ultrasonic waves through the single-lap adhesive joints with aluminium alloy and carbon fibre reinforced composite laminate adherends has been investigated. Different case studies, - three different quality interfaces have been analysed. The numerical analysis for each case has been performed by semi analytical finite element method and by finite element method based simulations. The ability of the ultrasonic wave parameters to be used for the evaluation of the bonding quality was evaluated.</p>",
+            "doi": "10.5281/zenodo.3669898",
+            "grants": [
+              {
+                "acronym": "NDTonAIR",
+                "code": "722134",
+                "funder": {
+                  "acronym": "EC",
+                  "doi": "10.13039/501100000780",
+                  "name": "European Commission"
+                },
+                "internal_id": "10.13039/501100000780::722134",
+                "program": "H2020-EU.1.3.",
+                "title": "NDTonAIR: Training Network in Non-Destructive Testing and Structural Health Monitoring of\nAircraft structures",
+                "url": "https://cordis.europa.eu/projects/722134"
+              }
+            ],
+            "keywords": [
+              "composite materials",
+              "Ultrasonics",
+              "Adhesives and Bonding"
+            ],
+            "language": "eng",
+            "license": {
+              "id": "cc-by-nc-4.0"
+            },
+            "meeting": {
+              "acronym": "ECNDT"
+            },
+            "publication_date": "2018-08-01",
+            "relations": {
+              "version": [
+                {
+                  "index": 0,
+                  "is_last": true,
+                  "parent": {
+                    "pid_type": "recid",
+                    "pid_value": "3669897"
+                  }
+                }
+              ]
+            },
+            "resource_type": {
+              "subtype": "conferencepaper",
+              "title": "Conference paper",
+              "type": "publication"
+            },
+            "title": "Evaluation of bonding quality by using ultrasonic waves"
+          },
+          "modified": "2024-07-22T12:45:18.699571+00:00",
+          "owners": [
+            {
+              "id": "91373"
+            }
+          ],
+          "recid": "3669898",
+          "revision": 5,
+          "state": "done",
+          "stats": {
+            "downloads": 94,
+            "unique_downloads": 91,
+            "unique_views": 133,
+            "version_downloads": 94,
+            "version_unique_downloads": 91,
+            "version_unique_views": 133,
+            "version_views": 135,
+            "views": 135
+          },
+          "status": "published",
+          "submitted": true,
+          "swh": null,
+          "title": "Evaluation of bonding quality by using ultrasonic waves",
+          "updated": "2024-07-22T12:45:18.699571+00:00"
+        },
+        {
+          "conceptdoi": "10.5281/zenodo.3473560",
+          "conceptrecid": "3473560",
+          "created": "2019-10-04T21:10:36.397195+00:00",
+          "doi": "10.5281/zenodo.3473561",
+          "doi_url": "https://doi.org/10.5281/zenodo.3473561",
+          "files": [
+            {
+              "checksum": "md5:830875671f2d2ee4734bf3a5d002fed6",
+              "id": "43537105-b877-4b02-b32d-53de6594c56c",
+              "key": "nbottenus/REFoCUS-v1.0.zip",
+              "links": {
+                "self": "https://zenodo.org/api/records/3473561/files/nbottenus/REFoCUS-v1.0.zip/content"
+              },
+              "size": 415975
+            }
+          ],
+          "id": 3473561,
+          "links": {
+            "access": "https://zenodo.org/api/records/3473561/access",
+            "access_grants": "https://zenodo.org/api/records/3473561/access/grants",
+            "access_links": "https://zenodo.org/api/records/3473561/access/links",
+            "access_request": "https://zenodo.org/api/records/3473561/access/request",
+            "access_users": "https://zenodo.org/api/records/3473561/access/users",
+            "archive": "https://zenodo.org/api/records/3473561/files-archive",
+            "archive_media": "https://zenodo.org/api/records/3473561/media-files-archive",
+            "communities": "https://zenodo.org/api/records/3473561/communities",
+            "communities-suggestions": "https://zenodo.org/api/records/3473561/communities-suggestions",
+            "doi": "https://doi.org/10.5281/zenodo.3473561",
+            "draft": "https://zenodo.org/api/records/3473561/draft",
+            "file_modification": "https://zenodo.org/api/records/3473561/file-modification",
+            "files": "https://zenodo.org/api/records/3473561/files",
+            "latest": "https://zenodo.org/api/records/3473561/versions/latest",
+            "latest_html": "https://zenodo.org/records/3473561/latest",
+            "media_files": "https://zenodo.org/api/records/3473561/media-files",
+            "parent": "https://zenodo.org/api/records/3473560",
+            "parent_doi": "https://doi.org/10.5281/zenodo.3473560",
+            "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.3473560",
+            "parent_html": "https://zenodo.org/records/3473560",
+            "preview_html": "https://zenodo.org/records/3473561?preview=1",
+            "quota_increase": "https://zenodo.org/api/records/3473561/quota-increase",
+            "request_deletion": "https://zenodo.org/api/records/3473561/request-deletion",
+            "requests": "https://zenodo.org/api/records/3473561/requests",
+            "reserve_doi": "https://zenodo.org/api/records/3473561/draft/pids/doi",
+            "self": "https://zenodo.org/api/records/3473561",
+            "self_doi": "https://doi.org/10.5281/zenodo.3473561",
+            "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.3473561",
+            "self_html": "https://zenodo.org/records/3473561",
+            "self_iiif_manifest": "https://zenodo.org/api/iiif/record:3473561/manifest",
+            "self_iiif_sequence": "https://zenodo.org/api/iiif/record:3473561/sequence/default",
+            "versions": "https://zenodo.org/api/records/3473561/versions"
+          },
+          "metadata": {
+            "access_right": "open",
+            "creators": [
+              {
+                "affiliation": "Duke University + MicroElastic Ultrasound Inc",
+                "name": "Nick Bottenus"
+              }
+            ],
+            "description": "<p>This release is intended for use with the paper \"Extending Retrospective Encoding for Robust Recovery of the Multistatic Dataset\"</p>",
+            "doi": "10.5281/zenodo.3473561",
+            "license": {
+              "id": "other-open"
+            },
+            "publication_date": "2019-10-04",
+            "related_identifiers": [
+              {
+                "identifier": "https://github.com/nbottenus/REFoCUS/tree/v1.0",
+                "relation": "isSupplementTo",
+                "scheme": "url"
+              }
+            ],
+            "relations": {
+              "version": [
+                {
+                  "index": 0,
+                  "is_last": true,
+                  "parent": {
+                    "pid_type": "recid",
+                    "pid_value": "3473560"
+                  }
+                }
+              ]
+            },
+            "resource_type": {
+              "title": "Software",
+              "type": "software"
+            },
+            "title": "nbottenus/REFoCUS: Extending Retrospective Encoding for Robust Recovery of the Multistatic Dataset",
+            "version": "v1.0"
+          },
+          "modified": "2020-01-25T07:23:49.742536+00:00",
+          "owners": [
+            {
+              "id": "32418"
+            }
+          ],
+          "recid": "3473561",
+          "revision": 5,
+          "state": "done",
+          "stats": {
+            "downloads": 42,
+            "unique_downloads": 38,
+            "unique_views": 405,
+            "version_downloads": 42,
+            "version_unique_downloads": 38,
+            "version_unique_views": 404,
+            "version_views": 426,
+            "views": 427
+          },
+          "status": "published",
+          "submitted": true,
+          "swh": null,
+          "title": "nbottenus/REFoCUS: Extending Retrospective Encoding for Robust Recovery of the Multistatic Dataset",
+          "updated": "2020-01-25T07:23:49.742536+00:00"
+        },
+        {
+          "conceptdoi": "10.5281/zenodo.603138",
+          "conceptrecid": "603138",
+          "created": "2017-09-01T09:34:47.847065+00:00",
+          "doi": "10.5281/zenodo.545928",
+          "doi_url": "https://doi.org/10.5281/zenodo.545928",
+          "files": [
+            {
+              "checksum": "md5:e2b770a6ee2f06ebe480ed0962252100",
+              "id": "1aa236fc-ccf2-403e-af15-cfc50988d556",
+              "key": "OASBUD.mat",
+              "links": {
+                "self": "https://zenodo.org/api/records/545928/files/OASBUD.mat/content"
+              },
+              "size": 296800010
+            }
+          ],
+          "id": 545928,
+          "links": {
+            "access": "https://zenodo.org/api/records/545928/access",
+            "access_grants": "https://zenodo.org/api/records/545928/access/grants",
+            "access_links": "https://zenodo.org/api/records/545928/access/links",
+            "access_request": "https://zenodo.org/api/records/545928/access/request",
+            "access_users": "https://zenodo.org/api/records/545928/access/users",
+            "archive": "https://zenodo.org/api/records/545928/files-archive",
+            "archive_media": "https://zenodo.org/api/records/545928/media-files-archive",
+            "communities": "https://zenodo.org/api/records/545928/communities",
+            "communities-suggestions": "https://zenodo.org/api/records/545928/communities-suggestions",
+            "doi": "https://doi.org/10.5281/zenodo.545928",
+            "draft": "https://zenodo.org/api/records/545928/draft",
+            "file_modification": "https://zenodo.org/api/records/545928/file-modification",
+            "files": "https://zenodo.org/api/records/545928/files",
+            "latest": "https://zenodo.org/api/records/545928/versions/latest",
+            "latest_html": "https://zenodo.org/records/545928/latest",
+            "media_files": "https://zenodo.org/api/records/545928/media-files",
+            "parent": "https://zenodo.org/api/records/603138",
+            "parent_doi": "https://doi.org/10.5281/zenodo.603138",
+            "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.603138",
+            "parent_html": "https://zenodo.org/records/603138",
+            "preview_html": "https://zenodo.org/records/545928?preview=1",
+            "quota_increase": "https://zenodo.org/api/records/545928/quota-increase",
+            "request_deletion": "https://zenodo.org/api/records/545928/request-deletion",
+            "requests": "https://zenodo.org/api/records/545928/requests",
+            "reserve_doi": "https://zenodo.org/api/records/545928/draft/pids/doi",
+            "self": "https://zenodo.org/api/records/545928",
+            "self_doi": "https://doi.org/10.5281/zenodo.545928",
+            "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.545928",
+            "self_html": "https://zenodo.org/records/545928",
+            "self_iiif_manifest": "https://zenodo.org/api/iiif/record:545928/manifest",
+            "self_iiif_sequence": "https://zenodo.org/api/iiif/record:545928/sequence/default",
+            "versions": "https://zenodo.org/api/records/545928/versions"
+          },
+          "metadata": {
+            "access_right": "open",
+            "creators": [
+              {
+                "affiliation": "Department of Ultrasound, Institute of Fundamental Technological Research, Polish Academy of Sciences, Warsaw, Poland",
+                "name": "Hanna Piotrzkowska-Wróblewska"
+              },
+              {
+                "affiliation": "Department of Ultrasound, Institute of Fundamental Technological Research, Polish Academy of Sciences, Warsaw, Poland",
+                "name": "Katarzyna Dobruch-Sobczak"
+              },
+              {
+                "affiliation": "Department of Ultrasound, Institute of Fundamental Technological Research, Polish Academy of Sciences, Warsaw, Poland",
+                "name": "Michał Byra"
+              },
+              {
+                "affiliation": "Department of Ultrasound, Institute of Fundamental Technological Research, Polish Academy of Sciences, Warsaw, Poland",
+                "name": "Andrzej Nowicki"
+              }
+            ],
+            "description": "<p>The dataset presented in: H. Piotrzkowska-Wróblewska, K. Dobruch-Sobczak, M. Byra, A. Nowicki, \"Open access database of raw ultrasonic signals acquired from malignant and benign breast lesions\", Medical Physics, http://dx.doi.org/10.1002/mp.12538. </p>",
+            "doi": "10.5281/zenodo.545928",
+            "journal": {
+              "title": "Medical Physics"
+            },
+            "keywords": [
+              "breast lesions, quantitative ultrasound, dataset, medical image analysis"
+            ],
+            "license": {
+              "id": "cc-by-nc-4.0"
+            },
+            "publication_date": "2017-08-31",
+            "related_identifiers": [
+              {
+                "identifier": "10.1002/mp.12538",
+                "relation": "isSupplementTo",
+                "scheme": "doi"
+              },
+              {
+                "identifier": "http://bluebox.ippt.gov.pl/~hpiotrzk/",
+                "relation": "isIdenticalTo",
+                "scheme": "url"
+              }
+            ],
+            "relations": {
+              "version": [
+                {
+                  "index": 0,
+                  "is_last": true,
+                  "parent": {
+                    "pid_type": "recid",
+                    "pid_value": "603138"
+                  }
+                }
+              ]
+            },
+            "resource_type": {
+              "title": "Dataset",
+              "type": "dataset"
+            },
+            "title": "Open access database of raw ultrasonic signals acquired from malignant and benign breast lesions"
+          },
+          "modified": "2020-01-24T19:26:24.026085+00:00",
+          "owners": [
+            {
+              "id": "30286"
+            }
+          ],
+          "recid": "545928",
+          "revision": 7,
+          "state": "done",
+          "stats": {
+            "downloads": 4044,
+            "unique_downloads": 2946,
+            "unique_views": 8563,
+            "version_downloads": 4030,
+            "version_unique_downloads": 2934,
+            "version_unique_views": 8535,
+            "version_views": 9657,
+            "views": 9692
+          },
+          "status": "published",
+          "submitted": true,
+          "swh": null,
+          "title": "Open access database of raw ultrasonic signals acquired from malignant and benign breast lesions",
+          "updated": "2020-01-24T19:26:24.026085+00:00"
+        },
+        {
+          "conceptdoi": "10.5281/zenodo.7882893",
+          "conceptrecid": "7882893",
+          "created": "2023-05-01T09:14:44.358465+00:00",
+          "doi": "10.5281/zenodo.7882894",
+          "doi_url": "https://doi.org/10.5281/zenodo.7882894",
+          "files": [],
+          "id": 7882894,
+          "links": {
+            "access": "https://zenodo.org/api/records/7882894/access",
+            "access_grants": "https://zenodo.org/api/records/7882894/access/grants",
+            "access_links": "https://zenodo.org/api/records/7882894/access/links",
+            "access_request": "https://zenodo.org/api/records/7882894/access/request",
+            "access_users": "https://zenodo.org/api/records/7882894/access/users",
+            "archive": "https://zenodo.org/api/records/7882894/files-archive",
+            "archive_media": "https://zenodo.org/api/records/7882894/media-files-archive",
+            "communities": "https://zenodo.org/api/records/7882894/communities",
+            "communities-suggestions": "https://zenodo.org/api/records/7882894/communities-suggestions",
+            "doi": "https://doi.org/10.5281/zenodo.7882894",
+            "draft": "https://zenodo.org/api/records/7882894/draft",
+            "file_modification": "https://zenodo.org/api/records/7882894/file-modification",
+            "files": "https://zenodo.org/api/records/7882894/files",
+            "latest": "https://zenodo.org/api/records/7882894/versions/latest",
+            "latest_html": "https://zenodo.org/records/7882894/latest",
+            "media_files": "https://zenodo.org/api/records/7882894/media-files",
+            "parent": "https://zenodo.org/api/records/7882893",
+            "parent_doi": "https://doi.org/10.5281/zenodo.7882893",
+            "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.7882893",
+            "parent_html": "https://zenodo.org/records/7882893",
+            "preview_html": "https://zenodo.org/records/7882894?preview=1",
+            "quota_increase": "https://zenodo.org/api/records/7882894/quota-increase",
+            "request_deletion": "https://zenodo.org/api/records/7882894/request-deletion",
+            "requests": "https://zenodo.org/api/records/7882894/requests",
+            "reserve_doi": "https://zenodo.org/api/records/7882894/draft/pids/doi",
+            "self": "https://zenodo.org/api/records/7882894",
+            "self_doi": "https://doi.org/10.5281/zenodo.7882894",
+            "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.7882894",
+            "self_html": "https://zenodo.org/records/7882894",
+            "self_iiif_manifest": "https://zenodo.org/api/iiif/record:7882894/manifest",
+            "self_iiif_sequence": "https://zenodo.org/api/iiif/record:7882894/sequence/default",
+            "versions": "https://zenodo.org/api/records/7882894/versions"
+          },
+          "metadata": {
+            "access_right": "restricted",
+            "creators": [
+              {
+                "affiliation": "National-Regional Key Technology Engineering Laboratory for Medical Ultrasound, Guangdong Key Laboratory for Biomedical Measure-ments and Ultrasound Imaging, School of Biomedical Engineering, Health Science Centre, Shenzhen University",
+                "name": "Xuegang Song"
+              }
+            ],
+            "description": "<p>&nbsp;In studies of Alzheimer&rsquo;s disease (AD), insignificant imaging features and limited sample size are main limiting factors to diagnosis performance. Multi-site data increase sample size, but are susceptible to privacy issue and inter-site heterogeneity. Therefore, we propose a knowledge-guided federated graph attention learning network via diffusion module for multi-site AD diagnosis. First, we utilize multiple templates to extract regions-of-interest (ROI)-based features on structural magnetic resonance imaging (sMRI) data, with forming a high-dimensional feature vector for each subject. Second, we fuse prior knowledge into LassoNet to select discriminative features, where those famous AD-related features are given priority to be selected. This module also outputs a feature-value-map to represent features&rsquo; importance. Third, we design an attention-guided diffusion module to synthesise samples, which puts more synthesis attention on those key features. The diffusion module is trained in federated learning framework, and the synthesised samples incorporate global sample information. Therefore, allocating synthesised samples to clients augments training samples and relieves data heterogeneity between clients. Fourth, we design a federated graph attention learning network as a classifier to realize diagnosis. This module captures the relationship between subjects and the relationship between features for deep feature learning, and is designed in federated learning framework for privacy protection. Last, we evaluate our method based on three AD datasets, and the experimental results show the proposed method is effective.</p>",
+            "doi": "10.5281/zenodo.7882894",
+            "publication_date": "2023-05-01",
+            "relations": {
+              "version": [
+                {
+                  "index": 0,
+                  "is_last": true,
+                  "parent": {
+                    "pid_type": "recid",
+                    "pid_value": "7882893"
+                  }
+                }
+              ]
+            },
+            "resource_type": {
+              "subtype": "article",
+              "title": "Journal article",
+              "type": "publication"
+            },
+            "title": "Knowledge-guided Federated Graph Attention Learning via Diffusion Module for Alzheimer's Disease Diagnosis"
+          },
+          "modified": "2023-05-01T09:14:45.341471+00:00",
+          "owners": [
+            {
+              "id": "537679"
+            }
+          ],
+          "recid": "7882894",
+          "revision": 1,
+          "state": "done",
+          "stats": {
+            "downloads": 1,
+            "unique_downloads": 1,
+            "unique_views": 83,
+            "version_downloads": 1,
+            "version_unique_downloads": 1,
+            "version_unique_views": 83,
+            "version_views": 88,
+            "views": 88
+          },
+          "status": "published",
+          "submitted": true,
+          "swh": null,
+          "title": "Knowledge-guided Federated Graph Attention Learning via Diffusion Module for Alzheimer's Disease Diagnosis",
+          "updated": "2023-05-01T09:14:45.341471+00:00"
+        },
+        {
+          "conceptrecid": "13788015",
+          "created": "2024-09-19T18:55:11.860531+00:00",
+          "doi": "10.1109/ACCESS.2024.3381630",
+          "doi_url": "https://doi.org/10.1109/ACCESS.2024.3381630",
+          "files": [
+            {
+              "checksum": "md5:072201adb862c96d32f75753e97bc28d",
+              "id": "5bd8bdb3-2d3d-4b57-b549-686cb2f1f50f",
+              "key": "USGAN_pix2pix_weights.tar.gz",
+              "links": {
+                "self": "https://zenodo.org/api/records/13788016/files/USGAN_pix2pix_weights.tar.gz/content"
+              },
+              "size": 616878031
+            }
+          ],
+          "id": 13788016,
+          "links": {
+            "access": "https://zenodo.org/api/records/13788016/access",
+            "access_grants": "https://zenodo.org/api/records/13788016/access/grants",
+            "access_links": "https://zenodo.org/api/records/13788016/access/links",
+            "access_request": "https://zenodo.org/api/records/13788016/access/request",
+            "access_users": "https://zenodo.org/api/records/13788016/access/users",
+            "archive": "https://zenodo.org/api/records/13788016/files-archive",
+            "archive_media": "https://zenodo.org/api/records/13788016/media-files-archive",
+            "communities": "https://zenodo.org/api/records/13788016/communities",
+            "communities-suggestions": "https://zenodo.org/api/records/13788016/communities-suggestions",
+            "doi": "https://doi.org/10.1109/ACCESS.2024.3381630",
+            "draft": "https://zenodo.org/api/records/13788016/draft",
+            "file_modification": "https://zenodo.org/api/records/13788016/file-modification",
+            "files": "https://zenodo.org/api/records/13788016/files",
+            "latest": "https://zenodo.org/api/records/13788016/versions/latest",
+            "latest_html": "https://zenodo.org/records/13788016/latest",
+            "media_files": "https://zenodo.org/api/records/13788016/media-files",
+            "parent": "https://zenodo.org/api/records/13788015",
+            "parent_html": "https://zenodo.org/records/13788015",
+            "preview_html": "https://zenodo.org/records/13788016?preview=1",
+            "quota_increase": "https://zenodo.org/api/records/13788016/quota-increase",
+            "request_deletion": "https://zenodo.org/api/records/13788016/request-deletion",
+            "requests": "https://zenodo.org/api/records/13788016/requests",
+            "reserve_doi": "https://zenodo.org/api/records/13788016/draft/pids/doi",
+            "self": "https://zenodo.org/api/records/13788016",
+            "self_doi": "https://doi.org/10.1109/ACCESS.2024.3381630",
+            "self_doi_html": "https://zenodo.org/doi/10.1109/ACCESS.2024.3381630",
+            "self_html": "https://zenodo.org/records/13788016",
+            "self_iiif_manifest": "https://zenodo.org/api/iiif/record:13788016/manifest",
+            "self_iiif_sequence": "https://zenodo.org/api/iiif/record:13788016/sequence/default",
+            "versions": "https://zenodo.org/api/records/13788016/versions"
+          },
+          "metadata": {
+            "access_right": "open",
+            "contributors": [
+              {
+                "affiliation": "Wageningen University & Research",
+                "name": "Afonso, Manya",
+                "orcid": "0000-0003-0389-0515",
+                "type": "ProjectManager"
+              },
+              {
+                "affiliation": null,
+                "name": "Sanches, Joao",
+                "orcid": "0000-0001-9089-2740",
+                "type": "ProjectLeader"
+              },
+              {
+                "affiliation": "Instituto Superior Técnico",
+                "name": "Fróis Vieira, Diogo",
+                "orcid": "0000-0003-3515-4782",
+                "type": "ProjectMember"
+              },
+              {
+                "affiliation": "Instituto Superior Técnico",
+                "name": "Raposo, Afonso",
+                "orcid": "0000-0002-0161-5248",
+                "type": "ProjectMember"
+              },
+              {
+                "affiliation": "Instituto Superior Técnico",
+                "name": "Azeitona, António",
+                "type": "ProjectMember"
+              }
+            ],
+            "creators": [
+              {
+                "affiliation": null,
+                "name": "Afonso, Manya"
+              }
+            ],
+            "custom": {
+              "code:codeRepository": "https://github.com/manyaafonso/ultrasound_denoising_GAN",
+              "code:developmentStatus": {
+                "id": "active",
+                "title": {
+                  "en": "Active"
+                }
+              },
+              "code:programmingLanguage": [
+                {
+                  "id": "python",
+                  "title": {
+                    "en": "Python"
+                  }
+                }
+              ]
+            },
+            "description": "<p>In this work, we developed a pipeline for generating pixel-aligned ground truth image pairs to train a denoising model for b-mode ultrasound images.</p>\n<p>Two pix2pix GAN models are provided for:</p>\n<p>(1) denoising a bmode ultrasound image</p>\n<p>(2) simulating a b-mode ultrasound image from a speckle free modality image.</p>\n<p>The pytorch version of pix2pix was used, and an usage demo is provided in the linked github repository.</p>\n<p>All development and testing was done on Google Colab.</p>\n<p>&nbsp;</p>\n<p>If you find these models useful, please cite our article:</p>\n<p>D. F. Vieira, A. Raposo, A. Azeitona, M. V. Afonso, L. M. Pedro and J. Sanches, \"Ultrasound Despeckling With GANs and Cross Modality Transfer Learning,\" in <em>IEEE Access</em>, vol. 12, pp. 45811-45823, 2024, doi: 10.1109/ACCESS.2024.3381630.</p>",
+            "doi": "10.1109/ACCESS.2024.3381630",
+            "grants": [
+              {
+                "code": "LA/P/0083/2020",
+                "funder": {
+                  "acronym": "FCT",
+                  "doi": "10.13039/501100001871",
+                  "name": "Fundação para a Ciência e Tecnologia"
+                },
+                "internal_id": "10.13039/501100001871::LA/P/0083/2020",
+                "program": "6817 - DCRRNI ID",
+                "title": "LARSyS - Laboratory of Robotics and Engineering Systems",
+                "url": "http://www.fct.pt/apoios/projectos/consulta/vglobal_projecto.phtml.en?idProjecto=168216&idElemConcurso=14951"
+              },
+              {
+                "code": "2022.02665.PTDC",
+                "funder": {
+                  "acronym": "FCT",
+                  "doi": "10.13039/501100001871",
+                  "name": "Fundação para a Ciência e Tecnologia"
+                },
+                "internal_id": "10.13039/501100001871::2022.02665.PTDC",
+                "title": "I-CARD - Cellular architecture deconstructed: Artificial Intelligence to predict cancer invasion"
+              }
+            ],
+            "journal": {
+              "pages": "45811-45823",
+              "title": "IEEE Access",
+              "volume": "12"
+            },
+            "keywords": [
+              "denoising",
+              "multi modality",
+              "GANs",
+              "synthetic data",
+              "medical imaging"
+            ],
+            "license": {
+              "id": "apache2.0"
+            },
+            "publication_date": "2024-09-19",
+            "relations": {
+              "version": [
+                {
+                  "index": 0,
+                  "is_last": true,
+                  "parent": {
+                    "pid_type": "recid",
+                    "pid_value": "13788015"
+                  }
+                }
+              ]
+            },
+            "resource_type": {
+              "title": "Model",
+              "type": "model"
+            },
+            "title": "GANs for ultrasound denoising and simulation"
+          },
+          "modified": "2024-09-20T08:37:39.839756+00:00",
+          "owners": [
+            {
+              "id": "1191109"
+            }
+          ],
+          "recid": "13788016",
+          "revision": 6,
+          "state": "done",
+          "stats": {
+            "downloads": 99,
+            "unique_downloads": 85,
+            "unique_views": 154,
+            "version_downloads": 99,
+            "version_unique_downloads": 85,
+            "version_unique_views": 154,
+            "version_views": 155,
+            "views": 155
+          },
+          "status": "published",
+          "submitted": true,
+          "swh": null,
+          "title": "GANs for ultrasound denoising and simulation",
+          "updated": "2024-09-20T08:37:39.839756+00:00"
+        },
+        {
+          "conceptdoi": "10.5281/zenodo.20356279",
+          "conceptrecid": "20356279",
+          "created": "2026-05-23T14:20:03.090388+00:00",
+          "doi": "10.5281/zenodo.20356280",
+          "doi_url": "https://doi.org/10.5281/zenodo.20356280",
+          "files": [
+            {
+              "checksum": "md5:e017852def557f5af5e33a515a838114",
+              "id": "d85abc64-9318-41af-9ca8-06767c55d2e4",
+              "key": "53-59.pdf",
+              "links": {
+                "self": "https://zenodo.org/api/records/20356280/files/53-59.pdf/content"
+              },
+              "size": 612399
+            }
+          ],
+          "id": 20356280,
+          "links": {
+            "access": "https://zenodo.org/api/records/20356280/access",
+            "access_grants": "https://zenodo.org/api/records/20356280/access/grants",
+            "access_links": "https://zenodo.org/api/records/20356280/access/links",
+            "access_request": "https://zenodo.org/api/records/20356280/access/request",
+            "access_users": "https://zenodo.org/api/records/20356280/access/users",
+            "archive": "https://zenodo.org/api/records/20356280/files-archive",
+            "archive_media": "https://zenodo.org/api/records/20356280/media-files-archive",
+            "communities": "https://zenodo.org/api/records/20356280/communities",
+            "communities-suggestions": "https://zenodo.org/api/records/20356280/communities-suggestions",
+            "doi": "https://doi.org/10.5281/zenodo.20356280",
+            "draft": "https://zenodo.org/api/records/20356280/draft",
+            "file_modification": "https://zenodo.org/api/records/20356280/file-modification",
+            "files": "https://zenodo.org/api/records/20356280/files",
+            "latest": "https://zenodo.org/api/records/20356280/versions/latest",
+            "latest_html": "https://zenodo.org/records/20356280/latest",
+            "media_files": "https://zenodo.org/api/records/20356280/media-files",
+            "parent": "https://zenodo.org/api/records/20356279",
+            "parent_doi": "https://doi.org/10.5281/zenodo.20356279",
+            "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.20356279",
+            "parent_html": "https://zenodo.org/records/20356279",
+            "preview_html": "https://zenodo.org/records/20356280?preview=1",
+            "quota_increase": "https://zenodo.org/api/records/20356280/quota-increase",
+            "request_deletion": "https://zenodo.org/api/records/20356280/request-deletion",
+            "requests": "https://zenodo.org/api/records/20356280/requests",
+            "reserve_doi": "https://zenodo.org/api/records/20356280/draft/pids/doi",
+            "self": "https://zenodo.org/api/records/20356280",
+            "self_doi": "https://doi.org/10.5281/zenodo.20356280",
+            "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.20356280",
+            "self_html": "https://zenodo.org/records/20356280",
+            "self_iiif_manifest": "https://zenodo.org/api/iiif/record:20356280/manifest",
+            "self_iiif_sequence": "https://zenodo.org/api/iiif/record:20356280/sequence/default",
+            "thumbnails": {
+              "10": "https://zenodo.org/api/iiif/record:20356280:53-59.pdf/full/%5E10,/0/default.jpg",
+              "100": "https://zenodo.org/api/iiif/record:20356280:53-59.pdf/full/%5E100,/0/default.jpg",
+              "1200": "https://zenodo.org/api/iiif/record:20356280:53-59.pdf/full/%5E1200,/0/default.jpg",
+              "250": "https://zenodo.org/api/iiif/record:20356280:53-59.pdf/full/%5E250,/0/default.jpg",
+              "50": "https://zenodo.org/api/iiif/record:20356280:53-59.pdf/full/%5E50,/0/default.jpg",
+              "750": "https://zenodo.org/api/iiif/record:20356280:53-59.pdf/full/%5E750,/0/default.jpg"
+            },
+            "versions": "https://zenodo.org/api/records/20356280/versions"
+          },
+          "metadata": {
+            "access_right": "open",
+            "creators": [
+              {
+                "affiliation": "Department of Ultrasound Diagnostics No. 2, Center for the  Development of Professional Qualifications of Medical Workers, Uzbekistan",
+                "name": "Mamadalieva, Ya.S."
+              },
+              {
+                "affiliation": "Department of Ultrasound Diagnostics No. 2, Center for the  Development of Professional Qualifications of Medical Workers, Uzbekistan",
+                "name": "Pulatova, I.Z."
+              },
+              {
+                "affiliation": "Department of Ultrasound Diagnostics No. 2, Center for the  Development of Professional Qualifications of Medical Workers, Uzbekistan",
+                "name": "Khushnazarov, Kh.Kh."
+              },
+              {
+                "affiliation": "Department of Ultrasound Diagnostics No. 2, Center for the  Development of Professional Qualifications of Medical Workers, Uzbekistan",
+                "name": "Shamsieva, L.E."
+              },
+              {
+                "affiliation": "Department of Ultrasound Diagnostics No. 2, Center for the  Development of Professional Qualifications of Medical Workers, Uzbekistan",
+                "name": "Shomansurova, N.H."
+              }
+            ],
+            "description": "<p class=\"MsoNormal\"><strong>Background: </strong>Timely detection of prostate cancer (PCa) at early stages remains a critical challenge in modern urology. Compression elastography is an innovative ultrasound-based technique that provides qualitative assessment of tissue stiffness via color-coded cartographic mapping.</p>\n<p class=\"MsoNormal\"><strong>Objective: </strong>To evaluate the diagnostic value of multiparametric transrectal ultrasound (TRUS) combined with compression elastography for early and differential diagnosis of prostate focal lesions.</p>\n<p class=\"MsoNormal\"><strong>Methods: </strong>A total of 146 male patients (age range: 48&ndash;85 years) were examined using TRUS with simultaneous gray-scale imaging, color/power Doppler mapping, and real-time compression elastography, divided into three groups: BPH (n=47), suspected PCa (n=70), and histologically verified PCa (n=29). MRI was the reference standard in 89 cases.</p>\n<p class=\"MsoNormal\"><strong>Results: </strong>Types 3&ndash;4 elastograms (high stiffness) were found in 99.9% of verified PCa cases versus 12.8% of BPH patients (p&lt;0.05). Overall diagnostic sensitivity was 93.1%, specificity 87.2%, and accuracy 90.6%.</p>\n<p class=\"MsoNormal\"><strong>Conclusions: </strong>Multiparametric TRUS with compression elastography is a highly informative non-invasive method for early PCa detection and facilitates appropriate patient selection for targeted biopsy.</p>",
+            "doi": "10.5281/zenodo.20356280",
+            "journal": {
+              "issue": "5",
+              "pages": "53-59",
+              "title": "Egyptian Medical Journal of the National Research Center",
+              "volume": "4"
+            },
+            "keywords": [
+              "prostate cancer; compression elastography; Doppler imaging; early diagnosis; transrectal ultrasound; multiparametric ultrasound"
+            ],
+            "language": "eng",
+            "license": {
+              "id": "cc-by-4.0"
+            },
+            "publication_date": "2026-05-23",
+            "references": [
+              "1. Alekseev B.Ya., Nyushko K.M. Combined treatment of prostate cancer: clinical observations. Onkourology. 2022;4:77–87. (in Russian).",
+              "2. Rudenko O.V., Safonov D.V., Rychtik P.I., Gurbatov S.N., Romanov S.V. Physical bases of elastography. Part 2: shear wave elastography (lecture). Radiology-Practice. 2019;4(46):62–71. (in Russian).",
+              "3. Ferraioli G., Filice C., Castera L. et al. WFUMB Guidelines and Recommendations for Clinical Use of Ultrasound Elastography. Part 3: Liver. Ultrasound in Medicine and Biology. 2015;41(5):1161–1179.",
+              "4. Kaprin A.D., Alekseev B.Ya., Matveev V.B. et al. Prostate cancer. Modern Oncology. 2021;23(2):211–247. (in Russian).",
+              "5. Bolotskov A.S., Volkov A.A., Petritsko M.I. Shear wave elastography in the diagnosis of prostate diseases. Medical Bulletin of the North Caucasus. 2013;8(3):73–76."
+            ],
+            "relations": {
+              "version": [
+                {
+                  "index": 0,
+                  "is_last": true,
+                  "parent": {
+                    "pid_type": "recid",
+                    "pid_value": "20356279"
+                  }
+                }
+              ]
+            },
+            "resource_type": {
+              "subtype": "article",
+              "title": "Journal article",
+              "type": "publication"
+            },
+            "title": "MULTIPARAMETRIC ULTRASOUND DIAGNOSIS OF FOCAL PROSTATE DISEASES USING COMPRESSION ELASTOGRAPHY"
+          },
+          "modified": "2026-05-23T14:20:03.365748+00:00",
+          "owners": [
+            {
+              "id": "488486"
+            }
+          ],
+          "recid": "20356280",
+          "revision": 4,
+          "state": "done",
+          "stats": {
+            "downloads": 21,
+            "unique_downloads": 21,
+            "unique_views": 20,
+            "version_downloads": 21,
+            "version_unique_downloads": 21,
+            "version_unique_views": 20,
+            "version_views": 20,
+            "views": 20
+          },
+          "status": "published",
+          "submitted": true,
+          "swh": null,
+          "title": "MULTIPARAMETRIC ULTRASOUND DIAGNOSIS OF FOCAL PROSTATE DISEASES USING COMPRESSION ELASTOGRAPHY",
+          "updated": "2026-05-23T14:20:03.365748+00:00"
+        },
+        {
+          "conceptdoi": "10.5281/zenodo.4084959",
+          "conceptrecid": "4084959",
+          "created": "2020-10-13T12:51:28.024150+00:00",
+          "doi": "10.5281/zenodo.4084960",
+          "doi_url": "https://doi.org/10.5281/zenodo.4084960",
+          "files": [
+            {
+              "checksum": "md5:9562b82f53b24a7376c1a59b55ca89b8",
+              "id": "c1159bcb-8348-486b-b6e6-674939da3be1",
+              "key": "Investigation on complex shaped aerospace structure_Reliability and Cost balance.pdf",
+              "links": {
+                "self": "https://zenodo.org/api/records/4084960/files/Investigation%20on%20complex%20shaped%20aerospace%20structure_Reliability%20and%20Cost%20balance.pdf/content"
+              },
+              "size": 1129239
+            }
+          ],
+          "id": 4084960,
+          "links": {
+            "access": "https://zenodo.org/api/records/4084960/access",
+            "access_grants": "https://zenodo.org/api/records/4084960/access/grants",
+            "access_links": "https://zenodo.org/api/records/4084960/access/links",
+            "access_request": "https://zenodo.org/api/records/4084960/access/request",
+            "access_users": "https://zenodo.org/api/records/4084960/access/users",
+            "archive": "https://zenodo.org/api/records/4084960/files-archive",
+            "archive_media": "https://zenodo.org/api/records/4084960/media-files-archive",
+            "communities": "https://zenodo.org/api/records/4084960/communities",
+            "communities-suggestions": "https://zenodo.org/api/records/4084960/communities-suggestions",
+            "doi": "https://doi.org/10.5281/zenodo.4084960",
+            "draft": "https://zenodo.org/api/records/4084960/draft",
+            "file_modification": "https://zenodo.org/api/records/4084960/file-modification",
+            "files": "https://zenodo.org/api/records/4084960/files",
+            "latest": "https://zenodo.org/api/records/4084960/versions/latest",
+            "latest_html": "https://zenodo.org/records/4084960/latest",
+            "media_files": "https://zenodo.org/api/records/4084960/media-files",
+            "parent": "https://zenodo.org/api/records/4084959",
+            "parent_doi": "https://doi.org/10.5281/zenodo.4084959",
+            "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.4084959",
+            "parent_html": "https://zenodo.org/records/4084959",
+            "preview_html": "https://zenodo.org/records/4084960?preview=1",
+            "quota_increase": "https://zenodo.org/api/records/4084960/quota-increase",
+            "request_deletion": "https://zenodo.org/api/records/4084960/request-deletion",
+            "requests": "https://zenodo.org/api/records/4084960/requests",
+            "reserve_doi": "https://zenodo.org/api/records/4084960/draft/pids/doi",
+            "self": "https://zenodo.org/api/records/4084960",
+            "self_doi": "https://doi.org/10.5281/zenodo.4084960",
+            "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.4084960",
+            "self_html": "https://zenodo.org/records/4084960",
+            "self_iiif_manifest": "https://zenodo.org/api/iiif/record:4084960/manifest",
+            "self_iiif_sequence": "https://zenodo.org/api/iiif/record:4084960/sequence/default",
+            "thumbnails": {
+              "10": "https://zenodo.org/api/iiif/record:4084960:Investigation%20on%20complex%20shaped%20aerospace%20structure_Reliability%20and%20Cost%20balance.pdf/full/%5E10,/0/default.jpg",
+              "100": "https://zenodo.org/api/iiif/record:4084960:Investigation%20on%20complex%20shaped%20aerospace%20structure_Reliability%20and%20Cost%20balance.pdf/full/%5E100,/0/default.jpg",
+              "1200": "https://zenodo.org/api/iiif/record:4084960:Investigation%20on%20complex%20shaped%20aerospace%20structure_Reliability%20and%20Cost%20balance.pdf/full/%5E1200,/0/default.jpg",
+              "250": "https://zenodo.org/api/iiif/record:4084960:Investigation%20on%20complex%20shaped%20aerospace%20structure_Reliability%20and%20Cost%20balance.pdf/full/%5E250,/0/default.jpg",
+              "50": "https://zenodo.org/api/iiif/record:4084960:Investigation%20on%20complex%20shaped%20aerospace%20structure_Reliability%20and%20Cost%20balance.pdf/full/%5E50,/0/default.jpg",
+              "750": "https://zenodo.org/api/iiif/record:4084960:Investigation%20on%20complex%20shaped%20aerospace%20structure_Reliability%20and%20Cost%20balance.pdf/full/%5E750,/0/default.jpg"
+            },
+            "versions": "https://zenodo.org/api/records/4084960/versions"
+          },
+          "metadata": {
+            "access_right": "open",
+            "communities": [
+              {
+                "id": "eu"
+              }
+            ],
+            "creators": [
+              {
+                "affiliation": "Prof. K. Baršauskas Ultrasound Research Institute, Kaunas University of Technology, Kaunas, Lithuania",
+                "name": "Damira Smagulova"
+              },
+              {
+                "affiliation": "Prof. K. Baršauskas Ultrasound Research Institute, Kaunas University of Technology, K. Baršausko St. 59, LT, 51423, Kaunas, Lithuania",
+                "name": "Bengisu Yilmaz"
+              },
+              {
+                "affiliation": "Prof. K. Baršauskas Ultrasound Research Institute, Kaunas University of Technology, K. Baršausko St. 59, LT, 51423, Kaunas, Lithuania",
+                "name": "Mastan Raja Papanaboina"
+              },
+              {
+                "affiliation": "Prof. K. Baršauskas Ultrasound Research Institute, Kaunas University of Technology, K. Baršausko St. 59, LT, 51423, Kaunas, Lithuania",
+                "name": "Elena Jasiuniene"
+              }
+            ],
+            "description": "<p>The objective of this work is to identify different types of defects in carbon fiber reinforced polymer (CFRP) specimen provided along &lsquo;Student Challenge&rsquo; by using different nondestructive techniques, mostly focused on ultrasonic inspection. Due to complex geometry of the sample the aim of the team is to compare the performance of suitable non-destructive techniques in order to detect, locate, and size the defects. Factors affecting the performance of NDT techniques are sample structure, geometry, dimension, layer thicknesses, material characteristics and their capabilities due to physical phenomena. For each technique, most suitable measurement parameters have been selected: 10 MHz, 32 element transducers for phased array ultrasonic inspection, 15 MHz focused single element transducers for immersion tank inspection, 50 MHz focused transducers with acoustic microscope, and 200 kV voltage along with 600 mA current for X-ray tomography investigations. The results has been compared according to detectability of defects, cost, and time for the inspections. The five different inclusions are identified using different NDT techniques and the size of the defects has been measured. The team reported the quantified performance comparison for the different type of ultrasonic inspections along with the visual inspection and X-ray tomography NDT techniques.</p>",
+            "doi": "10.5281/zenodo.4084960",
+            "grants": [
+              {
+                "acronym": "NDTonAIR",
+                "code": "722134",
+                "funder": {
+                  "acronym": "EC",
+                  "doi": "10.13039/501100000780",
+                  "name": "European Commission"
+                },
+                "internal_id": "10.13039/501100000780::722134",
+                "program": "H2020-EU.1.3.",
+                "title": "NDTonAIR: Training Network in Non-Destructive Testing and Structural Health Monitoring of\nAircraft structures",
+                "url": "https://cordis.europa.eu/projects/722134"
+              }
+            ],
+            "language": "eng",
+            "license": {
+              "id": "other-open"
+            },
+            "publication_date": "2020-01-07",
+            "relations": {
+              "version": [
+                {
+                  "index": 0,
+                  "is_last": true,
+                  "parent": {
+                    "pid_type": "recid",
+                    "pid_value": "4084959"
+                  }
+                }
+              ]
+            },
+            "resource_type": {
+              "subtype": "conferencepaper",
+              "title": "Conference paper",
+              "type": "publication"
+            },
+            "title": "Investigation on complex shaped aerospace structure: Reliability and Cost balance"
+          },
+          "modified": "2024-07-19T15:00:13.311405+00:00",
+          "owners": [
+            {
+              "id": "145209"
+            }
+          ],
+          "recid": "4084960",
+          "revision": 5,
+          "state": "done",
+          "stats": {
+            "downloads": 63,
+            "unique_downloads": 62,
+            "unique_views": 109,
+            "version_downloads": 63,
+            "version_unique_downloads": 62,
+            "version_unique_views": 109,
+            "version_views": 110,
+            "views": 110
+          },
+          "status": "published",
+          "submitted": true,
+          "swh": null,
+          "title": "Investigation on complex shaped aerospace structure: Reliability and Cost balance",
+          "updated": "2024-07-19T15:00:13.311405+00:00"
+        },
+        {
+          "conceptdoi": "10.5281/zenodo.6685689",
+          "conceptrecid": "6685689",
+          "created": "2022-06-22T15:15:09.612951+00:00",
+          "doi": "10.5281/zenodo.6685690",
+          "doi_url": "https://doi.org/10.5281/zenodo.6685690",
+          "files": [
+            {
+              "checksum": "md5:89cd5362136a51faf941c5917b06b23d",
+              "id": "a57ff1d9-2d8c-4c08-b844-681b828721c6",
+              "key": "20220606-statistical results.docx",
+              "links": {
+                "self": "https://zenodo.org/api/records/6685690/files/20220606-statistical%20results.docx/content"
+              },
+              "size": 53380
+            }
+          ],
+          "id": 6685690,
+          "links": {
+            "access": "https://zenodo.org/api/records/6685690/access",
+            "access_grants": "https://zenodo.org/api/records/6685690/access/grants",
+            "access_links": "https://zenodo.org/api/records/6685690/access/links",
+            "access_request": "https://zenodo.org/api/records/6685690/access/request",
+            "access_users": "https://zenodo.org/api/records/6685690/access/users",
+            "archive": "https://zenodo.org/api/records/6685690/files-archive",
+            "archive_media": "https://zenodo.org/api/records/6685690/media-files-archive",
+            "communities": "https://zenodo.org/api/records/6685690/communities",
+            "communities-suggestions": "https://zenodo.org/api/records/6685690/communities-suggestions",
+            "doi": "https://doi.org/10.5281/zenodo.6685690",
+            "draft": "https://zenodo.org/api/records/6685690/draft",
+            "file_modification": "https://zenodo.org/api/records/6685690/file-modification",
+            "files": "https://zenodo.org/api/records/6685690/files",
+            "latest": "https://zenodo.org/api/records/6685690/versions/latest",
+            "latest_html": "https://zenodo.org/records/6685690/latest",
+            "media_files": "https://zenodo.org/api/records/6685690/media-files",
+            "parent": "https://zenodo.org/api/records/6685689",
+            "parent_doi": "https://doi.org/10.5281/zenodo.6685689",
+            "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.6685689",
+            "parent_html": "https://zenodo.org/records/6685689",
+            "preview_html": "https://zenodo.org/records/6685690?preview=1",
+            "quota_increase": "https://zenodo.org/api/records/6685690/quota-increase",
+            "request_deletion": "https://zenodo.org/api/records/6685690/request-deletion",
+            "requests": "https://zenodo.org/api/records/6685690/requests",
+            "reserve_doi": "https://zenodo.org/api/records/6685690/draft/pids/doi",
+            "self": "https://zenodo.org/api/records/6685690",
+            "self_doi": "https://doi.org/10.5281/zenodo.6685690",
+            "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.6685690",
+            "self_html": "https://zenodo.org/records/6685690",
+            "self_iiif_manifest": "https://zenodo.org/api/iiif/record:6685690/manifest",
+            "self_iiif_sequence": "https://zenodo.org/api/iiif/record:6685690/sequence/default",
+            "versions": "https://zenodo.org/api/records/6685690/versions"
+          },
+          "metadata": {
+            "access_right": "open",
+            "creators": [
+              {
+                "affiliation": "Department of ultrasound, Hunan Provincial People's Hospital (The First-affiliated Hospital of Hunan Normal University), Changsha, Hunan China",
+                "name": "Ping Zhang"
+              },
+              {
+                "affiliation": "Department of ultrasound, Hunan Provincial People's Hospital (The First-affiliated Hospital of Hunan Normal University), Changsha, Hunan China",
+                "name": "Juanjuan Xie"
+              },
+              {
+                "affiliation": "Department of ultrasound, Hunan Provincial People's Hospital (The First-affiliated Hospital of Hunan Normal University), Changsha, Hunan China",
+                "name": "Kun Ao"
+              },
+              {
+                "affiliation": "Department of ultrasound, Hunan Provincial People's Hospital (The First-affiliated Hospital of Hunan Normal University), Changsha, Hunan China",
+                "name": "Ying Qian"
+              },
+              {
+                "affiliation": "Department of ultrasound, Hunan Provincial People's Hospital (The First-affiliated Hospital of Hunan Normal University), Changsha, Hunan China",
+                "name": "Kang Zhao"
+              }
+            ],
+            "description": "<p>&nbsp; &nbsp; This is the statistical details of the paper, including the results of&nbsp;Levene test, Kolmogorov-Smirnov analysis, df value and 95%CI, etc.</p>",
+            "doi": "10.5281/zenodo.6685690",
+            "journal": {
+              "title": "Advances in Clinical and Experimental Medicine"
+            },
+            "license": {
+              "id": "cc-by-4.0"
+            },
+            "publication_date": "2022-06-22",
+            "relations": {
+              "version": [
+                {
+                  "index": 0,
+                  "is_last": true,
+                  "parent": {
+                    "pid_type": "recid",
+                    "pid_value": "6685689"
+                  }
+                }
+              ]
+            },
+            "resource_type": {
+              "subtype": "article",
+              "title": "Journal article",
+              "type": "publication"
+            },
+            "title": "Combination of serum FOXR2 and transvaginal three‐dimensional power Doppler  ultrasonography in diagnosis of uterine lesions"
+          },
+          "modified": "2022-06-23T13:51:14.818698+00:00",
+          "owners": [
+            {
+              "id": "365262"
+            }
+          ],
+          "recid": "6685690",
+          "revision": 2,
+          "state": "done",
+          "stats": {
+            "downloads": 35,
+            "unique_downloads": 33,
+            "unique_views": 106,
+            "version_downloads": 35,
+            "version_unique_downloads": 33,
+            "version_unique_views": 106,
+            "version_views": 107,
+            "views": 107
+          },
+          "status": "published",
+          "submitted": true,
+          "swh": null,
+          "title": "Combination of serum FOXR2 and transvaginal three‐dimensional power Doppler  ultrasonography in diagnosis of uterine lesions",
+          "updated": "2022-06-23T13:51:14.818698+00:00"
+        },
+        {
+          "conceptrecid": "7505690",
+          "created": "2023-01-05T10:49:18.917697+00:00",
+          "doi": "10.37871/jbres1604",
+          "doi_url": "https://doi.org/10.37871/jbres1604",
+          "files": [
+            {
+              "checksum": "md5:1214c19e5f9c93efb9ed1dea85c2c937",
+              "id": "11de0ce0-2b7a-4b56-aac5-5806fcd507b8",
+              "key": "jbres1604.pdf",
+              "links": {
+                "self": "https://zenodo.org/api/records/7505691/files/jbres1604.pdf/content"
+              },
+              "size": 1333982
+            }
+          ],
+          "id": 7505691,
+          "links": {
+            "access": "https://zenodo.org/api/records/7505691/access",
+            "access_grants": "https://zenodo.org/api/records/7505691/access/grants",
+            "access_links": "https://zenodo.org/api/records/7505691/access/links",
+            "access_request": "https://zenodo.org/api/records/7505691/access/request",
+            "access_users": "https://zenodo.org/api/records/7505691/access/users",
+            "archive": "https://zenodo.org/api/records/7505691/files-archive",
+            "archive_media": "https://zenodo.org/api/records/7505691/media-files-archive",
+            "communities": "https://zenodo.org/api/records/7505691/communities",
+            "communities-suggestions": "https://zenodo.org/api/records/7505691/communities-suggestions",
+            "doi": "https://doi.org/10.37871/jbres1604",
+            "draft": "https://zenodo.org/api/records/7505691/draft",
+            "file_modification": "https://zenodo.org/api/records/7505691/file-modification",
+            "files": "https://zenodo.org/api/records/7505691/files",
+            "latest": "https://zenodo.org/api/records/7505691/versions/latest",
+            "latest_html": "https://zenodo.org/records/7505691/latest",
+            "media_files": "https://zenodo.org/api/records/7505691/media-files",
+            "parent": "https://zenodo.org/api/records/7505690",
+            "parent_html": "https://zenodo.org/records/7505690",
+            "preview_html": "https://zenodo.org/records/7505691?preview=1",
+            "quota_increase": "https://zenodo.org/api/records/7505691/quota-increase",
+            "request_deletion": "https://zenodo.org/api/records/7505691/request-deletion",
+            "requests": "https://zenodo.org/api/records/7505691/requests",
+            "reserve_doi": "https://zenodo.org/api/records/7505691/draft/pids/doi",
+            "self": "https://zenodo.org/api/records/7505691",
+            "self_doi": "https://doi.org/10.37871/jbres1604",
+            "self_doi_html": "https://zenodo.org/doi/10.37871/jbres1604",
+            "self_html": "https://zenodo.org/records/7505691",
+            "self_iiif_manifest": "https://zenodo.org/api/iiif/record:7505691/manifest",
+            "self_iiif_sequence": "https://zenodo.org/api/iiif/record:7505691/sequence/default",
+            "thumbnails": {
+              "10": "https://zenodo.org/api/iiif/record:7505691:jbres1604.pdf/full/%5E10,/0/default.jpg",
+              "100": "https://zenodo.org/api/iiif/record:7505691:jbres1604.pdf/full/%5E100,/0/default.jpg",
+              "1200": "https://zenodo.org/api/iiif/record:7505691:jbres1604.pdf/full/%5E1200,/0/default.jpg",
+              "250": "https://zenodo.org/api/iiif/record:7505691:jbres1604.pdf/full/%5E250,/0/default.jpg",
+              "50": "https://zenodo.org/api/iiif/record:7505691:jbres1604.pdf/full/%5E50,/0/default.jpg",
+              "750": "https://zenodo.org/api/iiif/record:7505691:jbres1604.pdf/full/%5E750,/0/default.jpg"
+            },
+            "versions": "https://zenodo.org/api/records/7505691/versions"
+          },
+          "metadata": {
+            "access_right": "open",
+            "creators": [
+              {
+                "affiliation": "Department of Ultrasound, Peking University Third Hospital, Beijing 100191, China",
+                "name": "Zhiqiang L"
+              }
+            ],
+            "description": "<p>Budd-Chiari Syndrome (BCS) is a rare but specific vascular disease. However, the first symptoms of BCS in clinical can be various, such as abdominal pain, lower limb swelling, liver enlargement, etc. BCS is easily misdiagnosed as various diseases which delays the optimal duration of treatment and leads to serious consequences. Ultrasound is usually the initial examination for such patients. There are some specific ultrasonographic manifestations of hepatic vein and inferior vena cava in BCS. However, if ultrasound doctors are not familiar with these specific and non-specific signs, it is easy to point the diagnosis to other diseases, such as cirrhosis, varicose veins of lower limbs, et al. Therefore, it is necessary to summarize the clinical manifestations and ultrasonic features of BSC so as to improve the sensitivity of ultrasound physicians to detect such diseases and improve the diagnostic accuracy.</p>",
+            "doi": "10.37871/jbres1604",
+            "journal": {
+              "issue": "11",
+              "pages": "1363-1366",
+              "title": "J Biomed Res Environ Sci",
+              "volume": "3"
+            },
+            "keywords": [
+              "Budd-Chiari Syndrome (BCS)",
+              "Vascular disease",
+              "Ultrasonic diagnosis",
+              "Rare disease"
+            ],
+            "language": "ang",
+            "license": {
+              "id": "cc-by-4.0"
+            },
+            "publication_date": "2022-11-22",
+            "relations": {
+              "version": [
+                {
+                  "index": 0,
+                  "is_last": true,
+                  "parent": {
+                    "pid_type": "recid",
+                    "pid_value": "7505690"
+                  }
+                }
+              ]
+            },
+            "resource_type": {
+              "subtype": "article",
+              "title": "Journal article",
+              "type": "publication"
+            },
+            "subjects": [
+              {
+                "identifier": "https://www.jelsciences.com/topics/41/vascular-medicine",
+                "scheme": "url",
+                "term": "Vascular Medicine"
+              },
+              {
+                "identifier": "https://www.jelsciences.com/topics/8/cardiovascular-diseases",
+                "scheme": "url",
+                "term": "Cardiovascular Diseases"
+              }
+            ],
+            "title": "Budd-Chiari Syndrome: From Clinical to Ultrasonic Diagnosis"
+          },
+          "modified": "2024-07-15T11:17:41.294080+00:00",
+          "owners": [
+            {
+              "id": "186175"
+            }
+          ],
+          "recid": "7505691",
+          "revision": 5,
+          "state": "done",
+          "stats": {
+            "downloads": 93,
+            "unique_downloads": 90,
+            "unique_views": 74,
+            "version_downloads": 93,
+            "version_unique_downloads": 90,
+            "version_unique_views": 74,
+            "version_views": 76,
+            "views": 76
+          },
+          "status": "published",
+          "submitted": true,
+          "swh": null,
+          "title": "Budd-Chiari Syndrome: From Clinical to Ultrasonic Diagnosis",
+          "updated": "2024-07-15T11:17:41.294080+00:00"
+        },
+        {
+          "conceptrecid": "1118478",
+          "created": "2017-12-19T13:03:32.796117+00:00",
+          "doi": "10.15557/JoU.2017.0013",
+          "doi_url": "https://doi.org/10.15557/JoU.2017.0013",
+          "files": [
+            {
+              "checksum": "md5:f473ec42f94becb55db71950c3bfbd70",
+              "id": "877f83a6-1d39-4543-b3db-794f83ebe0fa",
+              "key": "10.15557_JoU.2017.0013.pdf",
+              "links": {
+                "self": "https://zenodo.org/api/records/1118479/files/10.15557_JoU.2017.0013.pdf/content"
+              },
+              "size": 422133
+            }
+          ],
+          "id": 1118479,
+          "links": {
+            "access": "https://zenodo.org/api/records/1118479/access",
+            "access_grants": "https://zenodo.org/api/records/1118479/access/grants",
+            "access_links": "https://zenodo.org/api/records/1118479/access/links",
+            "access_request": "https://zenodo.org/api/records/1118479/access/request",
+            "access_users": "https://zenodo.org/api/records/1118479/access/users",
+            "archive": "https://zenodo.org/api/records/1118479/files-archive",
+            "archive_media": "https://zenodo.org/api/records/1118479/media-files-archive",
+            "communities": "https://zenodo.org/api/records/1118479/communities",
+            "communities-suggestions": "https://zenodo.org/api/records/1118479/communities-suggestions",
+            "doi": "https://doi.org/10.15557/JoU.2017.0013",
+            "draft": "https://zenodo.org/api/records/1118479/draft",
+            "file_modification": "https://zenodo.org/api/records/1118479/file-modification",
+            "files": "https://zenodo.org/api/records/1118479/files",
+            "latest": "https://zenodo.org/api/records/1118479/versions/latest",
+            "latest_html": "https://zenodo.org/records/1118479/latest",
+            "media_files": "https://zenodo.org/api/records/1118479/media-files",
+            "parent": "https://zenodo.org/api/records/1118478",
+            "parent_html": "https://zenodo.org/records/1118478",
+            "preview_html": "https://zenodo.org/records/1118479?preview=1",
+            "quota_increase": "https://zenodo.org/api/records/1118479/quota-increase",
+            "request_deletion": "https://zenodo.org/api/records/1118479/request-deletion",
+            "requests": "https://zenodo.org/api/records/1118479/requests",
+            "reserve_doi": "https://zenodo.org/api/records/1118479/draft/pids/doi",
+            "self": "https://zenodo.org/api/records/1118479",
+            "self_doi": "https://doi.org/10.15557/JoU.2017.0013",
+            "self_doi_html": "https://zenodo.org/doi/10.15557/JoU.2017.0013",
+            "self_html": "https://zenodo.org/records/1118479",
+            "self_iiif_manifest": "https://zenodo.org/api/iiif/record:1118479/manifest",
+            "self_iiif_sequence": "https://zenodo.org/api/iiif/record:1118479/sequence/default",
+            "thumbnails": {
+              "10": "https://zenodo.org/api/iiif/record:1118479:10.15557_JoU.2017.0013.pdf/full/%5E10,/0/default.jpg",
+              "100": "https://zenodo.org/api/iiif/record:1118479:10.15557_JoU.2017.0013.pdf/full/%5E100,/0/default.jpg",
+              "1200": "https://zenodo.org/api/iiif/record:1118479:10.15557_JoU.2017.0013.pdf/full/%5E1200,/0/default.jpg",
+              "250": "https://zenodo.org/api/iiif/record:1118479:10.15557_JoU.2017.0013.pdf/full/%5E250,/0/default.jpg",
+              "50": "https://zenodo.org/api/iiif/record:1118479:10.15557_JoU.2017.0013.pdf/full/%5E50,/0/default.jpg",
+              "750": "https://zenodo.org/api/iiif/record:1118479:10.15557_JoU.2017.0013.pdf/full/%5E750,/0/default.jpg"
+            },
+            "versions": "https://zenodo.org/api/records/1118479/versions"
+          },
+          "metadata": {
+            "access_right": "open",
+            "creators": [
+              {
+                "affiliation": "Self-Education Ultrasound Study Group, Department Genetics and Pathomorphology of the Pomeranian Medical University in Szczecin, Poland",
+                "name": "Smereczyński, Andrzej"
+              },
+              {
+                "affiliation": "Self-Education Ultrasound Study Group, Department Genetics and Pathomorphology of the Pomeranian Medical University in Szczecin, Poland",
+                "name": "Kołaczyk, Katarzyna"
+              },
+              {
+                "affiliation": "Self-Education Ultrasound Study Group, Department Genetics and Pathomorphology of the Pomeranian Medical University in Szczecin, Poland",
+                "name": "Bernatowicz, Elżbieta"
+              }
+            ],
+            "description": "Transabdominal ultrasound not always allows to determine the nature of ascites based solely on its characteristics. Aim: The aim of the study was to present difficulties in determining the nature of ascites using transabdominal ultrasonography solely based on extra-organ lesions as well as, after the inclusion of the overall abdominal assessment and the clinical picture. Materials and methods: A total of 18 patients with non-neoplastic ascites and 62 patients with neoplastic ascites whose final diagnosis was based on cytological and histopathological findings were evaluated between 2005 and 2015. Abdominal ultrasound was performed to detect the presence of fluid in all accessible spaces, and, additionally, to determine the presence of potential peritoneal tumor implants as well as to evaluate the parietal peritoneum and the greater omentum. Different digital ultrasound machines equipped with 3–6 MHz and linear 7–12 MHz transducers were used in the study. Double-sided Fisher's exact test with statistical significance at p &lt; 0.05 was used for the analysis of the obtained results. Results: Statistically significant differences between benign and neoplastic ascites were found for: anechoic peritoneal fluid (&lt;0.0001); fluid and thickened omentum with smooth surface (&lt;0.0001); fluid and thickened omentum with smooth surface and varices (0.01); fluid and thickened omentum with hypoechoic foci (0.049); fluid and thickened omentum with tumor implants (0.009). The inclusion of the overall assessment of abdominal organs and the clinical data allowed for an improvement in ultrasonographic diagnostic accuracy in benign and neoplastic ascites from 83.3% and 67.7% to 94.4% and 93.5%, respectively. Conclusions: When used alone, an assessment of acoustic fluid characteristics and extra-organ peritoneal lesions limits the possibility to differentiate between benign and malignant ascites. These results improve after the inclusion of sonographic assessment of all abdominal organs in combination with clinical data.",
+            "doi": "10.15557/JoU.2017.0013",
+            "journal": {
+              "issue": "69",
+              "title": "Journal of Ultrasonography",
+              "volume": "17"
+            },
+            "keywords": [
+              "ascites",
+              "greater omentum",
+              "tumor implants"
+            ],
+            "license": {
+              "id": "cc-by-4.0"
+            },
+            "publication_date": "2017-12-19",
+            "relations": {
+              "version": [
+                {
+                  "index": 0,
+                  "is_last": true,
+                  "parent": {
+                    "pid_type": "recid",
+                    "pid_value": "1118478"
+                  }
+                }
+              ]
+            },
+            "resource_type": {
+              "subtype": "article",
+              "title": "Journal article",
+              "type": "publication"
+            },
+            "title": "Difficulties in differentiating the nature of ascites based on ultrasound imaging"
+          },
+          "modified": "2024-08-02T21:46:30.051874+00:00",
+          "owners": [
+            {
+              "id": "39432"
+            }
+          ],
+          "recid": "1118479",
+          "revision": 8,
+          "state": "done",
+          "stats": {
+            "downloads": 127,
+            "unique_downloads": 126,
+            "unique_views": 97,
+            "version_downloads": 127,
+            "version_unique_downloads": 126,
+            "version_unique_views": 97,
+            "version_views": 100,
+            "views": 100
+          },
+          "status": "published",
+          "submitted": true,
+          "swh": null,
+          "title": "Difficulties in differentiating the nature of ascites based on ultrasound imaging",
+          "updated": "2024-08-02T21:46:30.051874+00:00"
+        },
+        {
+          "conceptrecid": "20333097",
+          "created": "2026-05-21T21:25:23.012278+00:00",
+          "doi": "10.3390/diagnostics15030389",
+          "doi_url": "https://doi.org/10.3390/diagnostics15030389",
+          "files": [
+            {
+              "checksum": "md5:869b4bbb0d3b538bd13295775c0b72d7",
+              "id": "be7987ff-086b-4e68-a533-6ff8b8bc2f69",
+              "key": "39941319-15-00389.pdf",
+              "links": {
+                "self": "https://zenodo.org/api/records/20333099/files/39941319-15-00389.pdf/content"
+              },
+              "size": 5629061
+            }
+          ],
+          "id": 20333099,
+          "links": {
+            "access": "https://zenodo.org/api/records/20333099/access",
+            "access_grants": "https://zenodo.org/api/records/20333099/access/grants",
+            "access_links": "https://zenodo.org/api/records/20333099/access/links",
+            "access_request": "https://zenodo.org/api/records/20333099/access/request",
+            "access_users": "https://zenodo.org/api/records/20333099/access/users",
+            "archive": "https://zenodo.org/api/records/20333099/files-archive",
+            "archive_media": "https://zenodo.org/api/records/20333099/media-files-archive",
+            "communities": "https://zenodo.org/api/records/20333099/communities",
+            "communities-suggestions": "https://zenodo.org/api/records/20333099/communities-suggestions",
+            "doi": "https://doi.org/10.3390/diagnostics15030389",
+            "draft": "https://zenodo.org/api/records/20333099/draft",
+            "file_modification": "https://zenodo.org/api/records/20333099/file-modification",
+            "files": "https://zenodo.org/api/records/20333099/files",
+            "latest": "https://zenodo.org/api/records/20333099/versions/latest",
+            "latest_html": "https://zenodo.org/records/20333099/latest",
+            "media_files": "https://zenodo.org/api/records/20333099/media-files",
+            "parent": "https://zenodo.org/api/records/20333097",
+            "parent_html": "https://zenodo.org/records/20333097",
+            "preview_html": "https://zenodo.org/records/20333099?preview=1",
+            "quota_increase": "https://zenodo.org/api/records/20333099/quota-increase",
+            "request_deletion": "https://zenodo.org/api/records/20333099/request-deletion",
+            "requests": "https://zenodo.org/api/records/20333099/requests",
+            "reserve_doi": "https://zenodo.org/api/records/20333099/draft/pids/doi",
+            "self": "https://zenodo.org/api/records/20333099",
+            "self_doi": "https://doi.org/10.3390/diagnostics15030389",
+            "self_doi_html": "https://zenodo.org/doi/10.3390/diagnostics15030389",
+            "self_html": "https://zenodo.org/records/20333099",
+            "self_iiif_manifest": "https://zenodo.org/api/iiif/record:20333099/manifest",
+            "self_iiif_sequence": "https://zenodo.org/api/iiif/record:20333099/sequence/default",
+            "thumbnails": {
+              "10": "https://zenodo.org/api/iiif/record:20333099:39941319-15-00389.pdf/full/%5E10,/0/default.jpg",
+              "100": "https://zenodo.org/api/iiif/record:20333099:39941319-15-00389.pdf/full/%5E100,/0/default.jpg",
+              "1200": "https://zenodo.org/api/iiif/record:20333099:39941319-15-00389.pdf/full/%5E1200,/0/default.jpg",
+              "250": "https://zenodo.org/api/iiif/record:20333099:39941319-15-00389.pdf/full/%5E250,/0/default.jpg",
+              "50": "https://zenodo.org/api/iiif/record:20333099:39941319-15-00389.pdf/full/%5E50,/0/default.jpg",
+              "750": "https://zenodo.org/api/iiif/record:20333099:39941319-15-00389.pdf/full/%5E750,/0/default.jpg"
+            },
+            "versions": "https://zenodo.org/api/records/20333099/versions"
+          },
+          "metadata": {
+            "access_right": "open",
+            "communities": [
+              {
+                "id": "idiapjgol"
+              }
+            ],
+            "creators": [
+              {
+                "affiliation": "Faculty of Medicine and Health Science, Universitat Internacional de Catalunya, 08195 Barcelona, Spain; ACTIUM Functional Anatomy Group, 08195 Barcelona, Spain",
+                "name": "Rodríguez-Sanz J"
+              },
+              {
+                "affiliation": "PhysiUZerapy Health Sciences Research Group, Health Sciences Faculty, Department of Physiatry and Nursing, University of Zaragoza, 50009 Zaragoza, Spain",
+                "name": "Malo-Urriés M"
+              },
+              {
+                "affiliation": "PhysiUZerapy Health Sciences Research Group, Health Sciences Faculty, Department of Physiatry and Nursing, University of Zaragoza, 50009 Zaragoza, Spain",
+                "name": "Borrella-Andrés S"
+              },
+              {
+                "affiliation": "PhysiUZerapy Health Sciences Research Group, Health Sciences Faculty, Department of Physiatry and Nursing, University of Zaragoza, 50009 Zaragoza, Spain",
+                "name": "Albarova-Corral I"
+              },
+              {
+                "affiliation": "Faculty of Medicine and Health Science, Universitat Internacional de Catalunya, 08195 Barcelona, Spain; ACTIUM Functional Anatomy Group, 08195 Barcelona, Spain; Fundació Institut Universitari per a la Recerca a l'Atenció Primària de Salut Jordi Gol i Gurina, 08035 Barcelona, Spain",
+                "name": "López-de-Celis C",
+                "orcid": "0000-0002-9524-4248"
+              }
+            ],
+            "description": "Background: While MRI is the gold standard for meniscal assessment, its cost and accessibility limitations have led to growing interest in ultrasound, though its validity for quantifying meniscal tissue remains unclear. To validate the use of ultrasound in quantifying meniscal tissue across the anterior, middle, and posterior regions of both menisci (medial and lateral) in longitudinal and transverse planes by comparison with cadaveric dissection. Methods: A cross-sectional study was conducted on ten cryopreserved anatomical donors, obtaining a total of 120 ultrasound scans from the different meniscal regions. Following ultrasound imaging, cadaveric dissection was performed to facilitate photometric measurements, thereby enabling validation of the ultrasound findings. The intra-examiner reliability of the ultrasound measurements was also assessed. Results: The intra-examiner reliability of ultrasound measurements ranged from moderate to excellent. A strong and statistically significant positive correlation was observed between ultrasound and photometric measurements across all meniscal regions (r &gt; 0.821; p &lt; 0.05). In the medial meniscus, ultrasound visualized 99.1% of the anterior region (8.71 mm with ultrasound; 8.64 mm with photometry), 96.3% of the middle region (9.09 mm with ultrasound; 9.39 mm with photometry), and 98.5% of the posterior region (10.54 mm with ultrasound; 10.61 mm with photometry). In the lateral meniscus, ultrasound visualized 107.1% of the anterior region, 105.1% of the middle region, and 97.8% of the posterior region. The observed excess in tissue visualization in some regions likely reflects the inclusion of adjacent connective tissue, indistinguishable from meniscal tissue on ultrasound. Conclusions: Ultrasound is a valid and reliable modality for visualizing most meniscal tissue across regions, with a measurement discrepancy under 0.7 mm compared to anatomical dissection. However, caution is advised as adjacent connective tissue may sometimes be misidentified as meniscal tissue during evaluations.",
+            "doi": "10.3390/diagnostics15030389",
+            "journal": {
+              "issue": "3",
+              "pages": "389",
+              "title": "Diagnostics",
+              "volume": "15"
+            },
+            "keywords": [
+              "cadaver",
+              "knee",
+              "meniscus",
+              "ultrasound",
+              "validation"
+            ],
+            "language": "eng",
+            "license": {
+              "id": "cc-by-4.0"
+            },
+            "publication_date": "2025-02-06",
+            "relations": {
+              "version": [
+                {
+                  "index": 0,
+                  "is_last": true,
+                  "parent": {
+                    "pid_type": "recid",
+                    "pid_value": "20333097"
+                  }
+                }
+              ]
+            },
+            "resource_type": {
+              "subtype": "article",
+              "title": "Journal article",
+              "type": "publication"
+            },
+            "title": "Validation of Ultrasound for Quantification of Knee Meniscal Tissue: A Cadaveric Study."
+          },
+          "modified": "2026-06-30T10:43:26.096813+00:00",
+          "owners": [
+            {
+              "id": "1612462"
+            }
+          ],
+          "recid": "20333099",
+          "revision": 9,
+          "state": "done",
+          "stats": {
+            "downloads": 6,
+            "unique_downloads": 6,
+            "unique_views": 8,
+            "version_downloads": 6,
+            "version_unique_downloads": 6,
+            "version_unique_views": 8,
+            "version_views": 8,
+            "views": 8
+          },
+          "status": "published",
+          "submitted": true,
+          "swh": null,
+          "title": "Validation of Ultrasound for Quantification of Knee Meniscal Tissue: A Cadaveric Study.",
+          "updated": "2026-06-30T10:43:26.096813+00:00"
+        },
+        {
+          "conceptdoi": "10.5281/zenodo.4432443",
+          "conceptrecid": "4432443",
+          "created": "2021-01-11T16:00:39.056231+00:00",
+          "doi": "10.5281/zenodo.4432444",
+          "doi_url": "https://doi.org/10.5281/zenodo.4432444",
+          "files": [
+            {
+              "checksum": "md5:b9033ed1ccd7b341282f62353734b623",
+              "id": "42e4eb9a-7944-4b11-88fa-ed16201c07bc",
+              "key": "158.Maham 11787 paid, huma 10110, tayyab.pdf",
+              "links": {
+                "self": "https://zenodo.org/api/records/4432444/files/158.Maham%2011787%20paid,%20huma%2010110,%20tayyab.pdf/content"
+              },
+              "size": 677675
+            }
+          ],
+          "id": 4432444,
+          "links": {
+            "access": "https://zenodo.org/api/records/4432444/access",
+            "access_grants": "https://zenodo.org/api/records/4432444/access/grants",
+            "access_links": "https://zenodo.org/api/records/4432444/access/links",
+            "access_request": "https://zenodo.org/api/records/4432444/access/request",
+            "access_users": "https://zenodo.org/api/records/4432444/access/users",
+            "archive": "https://zenodo.org/api/records/4432444/files-archive",
+            "archive_media": "https://zenodo.org/api/records/4432444/media-files-archive",
+            "communities": "https://zenodo.org/api/records/4432444/communities",
+            "communities-suggestions": "https://zenodo.org/api/records/4432444/communities-suggestions",
+            "doi": "https://doi.org/10.5281/zenodo.4432444",
+            "draft": "https://zenodo.org/api/records/4432444/draft",
+            "file_modification": "https://zenodo.org/api/records/4432444/file-modification",
+            "files": "https://zenodo.org/api/records/4432444/files",
+            "latest": "https://zenodo.org/api/records/4432444/versions/latest",
+            "latest_html": "https://zenodo.org/records/4432444/latest",
+            "media_files": "https://zenodo.org/api/records/4432444/media-files",
+            "parent": "https://zenodo.org/api/records/4432443",
+            "parent_doi": "https://doi.org/10.5281/zenodo.4432443",
+            "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.4432443",
+            "parent_html": "https://zenodo.org/records/4432443",
+            "preview_html": "https://zenodo.org/records/4432444?preview=1",
+            "quota_increase": "https://zenodo.org/api/records/4432444/quota-increase",
+            "request_deletion": "https://zenodo.org/api/records/4432444/request-deletion",
+            "requests": "https://zenodo.org/api/records/4432444/requests",
+            "reserve_doi": "https://zenodo.org/api/records/4432444/draft/pids/doi",
+            "self": "https://zenodo.org/api/records/4432444",
+            "self_doi": "https://doi.org/10.5281/zenodo.4432444",
+            "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.4432444",
+            "self_html": "https://zenodo.org/records/4432444",
+            "self_iiif_manifest": "https://zenodo.org/api/iiif/record:4432444/manifest",
+            "self_iiif_sequence": "https://zenodo.org/api/iiif/record:4432444/sequence/default",
+            "thumbnails": {
+              "10": "https://zenodo.org/api/iiif/record:4432444:158.Maham%2011787%20paid,%20huma%2010110,%20tayyab.pdf/full/%5E10,/0/default.jpg",
+              "100": "https://zenodo.org/api/iiif/record:4432444:158.Maham%2011787%20paid,%20huma%2010110,%20tayyab.pdf/full/%5E100,/0/default.jpg",
+              "1200": "https://zenodo.org/api/iiif/record:4432444:158.Maham%2011787%20paid,%20huma%2010110,%20tayyab.pdf/full/%5E1200,/0/default.jpg",
+              "250": "https://zenodo.org/api/iiif/record:4432444:158.Maham%2011787%20paid,%20huma%2010110,%20tayyab.pdf/full/%5E250,/0/default.jpg",
+              "50": "https://zenodo.org/api/iiif/record:4432444:158.Maham%2011787%20paid,%20huma%2010110,%20tayyab.pdf/full/%5E50,/0/default.jpg",
+              "750": "https://zenodo.org/api/iiif/record:4432444:158.Maham%2011787%20paid,%20huma%2010110,%20tayyab.pdf/full/%5E750,/0/default.jpg"
+            },
+            "versions": "https://zenodo.org/api/records/4432444/versions"
+          },
+          "metadata": {
+            "access_right": "open",
+            "creators": [
+              {
+                "affiliation": null,
+                "name": "Dr Hadiya Maqsood, Dr Asia Rashid, Dr Maham Arshad"
+              }
+            ],
+            "description": "<p><strong><em>Aim:</em></strong><em> While ultrasound reproduction gadgets have for quite some time been accessible as aides to ultrasound schooling, it is indistinct how they are utilized. We directed an overview to decide the current usage of crisis purpose of-care ultrasound recreation and depict the current patterns in the utilization of ultrasound recreation.</em></p>\n\n<p><strong><em>Methods:</em></strong><em> A study was shipped off 1290 individuals from the American College of Emergency Physicians Ultrasound Section through email. The study recorded 25 inquiries that questioned how study members utilized ultrasound recreation gadgets. Our current research was conducted at Sir Ganga Ram Hospital, Lahore from March 2019 to February 2020. </em></p>\n\n<p><strong><em>Results:</em></strong><em> One hundred and fifty-four general reactions were collected. Most study respondents (86%) demonstrated that ultrasound reproduction gadgets are accessible in their facility, with nearly half (46%) of the survey respondents detailing both high and low-fidelity ultrasound testing systems that are accessible, and fewer describing low-fidelity testing systems only (35%) or high-fidelity testing systems only (8%). Most respondents (85%) with ultrasonic testing systems use them to prepare residents, liners, co-workers and staff. Only 23% of study members use ultrasonic testing systems for graduation.</em></p>\n\n<p><strong><em>Conclusion:</em></strong><em> Ultrasound reenactment gadgets are far reaching among our overview respondents, who speak to a little level of the ACEP ultrasound area. Ultrasound test systems are used to help ultrasound students at different degrees of preparing.</em></p>\n\n<p><strong>Keywords: </strong><em>ultrasound simulation, emergency service.</em></p>",
+            "doi": "10.5281/zenodo.4432444",
+            "license": {
+              "id": "cc-by-4.0"
+            },
+            "publication_date": "2021-01-11",
+            "relations": {
+              "version": [
+                {
+                  "index": 0,
+                  "is_last": true,
+                  "parent": {
+                    "pid_type": "recid",
+                    "pid_value": "4432443"
+                  }
+                }
+              ]
+            },
+            "resource_type": {
+              "subtype": "article",
+              "title": "Journal article",
+              "type": "publication"
+            },
+            "title": "THE PRESENT THE USE OF THE ULTRASOUND SIMULATION AT THE POINT OF EMERGENCY SERVICE AND EXPLAIN THE CURRENT STATE OF THE TRENDS IN THE USE OF ULTRASOUND SIMULATION"
+          },
+          "modified": "2024-07-19T10:35:20.872667+00:00",
+          "owners": [
+            {
+              "id": "67504"
+            }
+          ],
+          "recid": "4432444",
+          "revision": 5,
+          "state": "done",
+          "stats": {
+            "downloads": 44,
+            "unique_downloads": 44,
+            "unique_views": 86,
+            "version_downloads": 44,
+            "version_unique_downloads": 44,
+            "version_unique_views": 86,
+            "version_views": 91,
+            "views": 91
+          },
+          "status": "published",
+          "submitted": true,
+          "swh": null,
+          "title": "THE PRESENT THE USE OF THE ULTRASOUND SIMULATION AT THE POINT OF EMERGENCY SERVICE AND EXPLAIN THE CURRENT STATE OF THE TRENDS IN THE USE OF ULTRASOUND SIMULATION",
+          "updated": "2024-07-19T10:35:20.872667+00:00"
+        },
+        {
+          "conceptdoi": "10.5281/zenodo.7841249",
+          "conceptrecid": "7841249",
+          "created": "2023-04-18T12:25:26.461731+00:00",
+          "doi": "10.5281/zenodo.7841250",
+          "doi_url": "https://doi.org/10.5281/zenodo.7841250",
+          "files": [
+            {
+              "checksum": "md5:717921be9c72a49bf2ba2534bba5a043",
+              "id": "23d74884-8d7a-4819-891c-4fa6aadcd232",
+              "key": "UltrasoundImageEnhancementchallenge2023_04-18-2023_02-25-06.pdf",
+              "links": {
+                "self": "https://zenodo.org/api/records/7841250/files/UltrasoundImageEnhancementchallenge2023_04-18-2023_02-25-06.pdf/content"
+              },
+              "size": 2570731
+            }
+          ],
+          "id": 7841250,
+          "links": {
+            "access": "https://zenodo.org/api/records/7841250/access",
+            "access_grants": "https://zenodo.org/api/records/7841250/access/grants",
+            "access_links": "https://zenodo.org/api/records/7841250/access/links",
+            "access_request": "https://zenodo.org/api/records/7841250/access/request",
+            "access_users": "https://zenodo.org/api/records/7841250/access/users",
+            "archive": "https://zenodo.org/api/records/7841250/files-archive",
+            "archive_media": "https://zenodo.org/api/records/7841250/media-files-archive",
+            "communities": "https://zenodo.org/api/records/7841250/communities",
+            "communities-suggestions": "https://zenodo.org/api/records/7841250/communities-suggestions",
+            "doi": "https://doi.org/10.5281/zenodo.7841250",
+            "draft": "https://zenodo.org/api/records/7841250/draft",
+            "file_modification": "https://zenodo.org/api/records/7841250/file-modification",
+            "files": "https://zenodo.org/api/records/7841250/files",
+            "latest": "https://zenodo.org/api/records/7841250/versions/latest",
+            "latest_html": "https://zenodo.org/records/7841250/latest",
+            "media_files": "https://zenodo.org/api/records/7841250/media-files",
+            "parent": "https://zenodo.org/api/records/7841249",
+            "parent_doi": "https://doi.org/10.5281/zenodo.7841249",
+            "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.7841249",
+            "parent_html": "https://zenodo.org/records/7841249",
+            "preview_html": "https://zenodo.org/records/7841250?preview=1",
+            "quota_increase": "https://zenodo.org/api/records/7841250/quota-increase",
+            "request_deletion": "https://zenodo.org/api/records/7841250/request-deletion",
+            "requests": "https://zenodo.org/api/records/7841250/requests",
+            "reserve_doi": "https://zenodo.org/api/records/7841250/draft/pids/doi",
+            "self": "https://zenodo.org/api/records/7841250",
+            "self_doi": "https://doi.org/10.5281/zenodo.7841250",
+            "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.7841250",
+            "self_html": "https://zenodo.org/records/7841250",
+            "self_iiif_manifest": "https://zenodo.org/api/iiif/record:7841250/manifest",
+            "self_iiif_sequence": "https://zenodo.org/api/iiif/record:7841250/sequence/default",
+            "thumbnails": {
+              "10": "https://zenodo.org/api/iiif/record:7841250:UltrasoundImageEnhancementchallenge2023_04-18-2023_02-25-06.pdf/full/%5E10,/0/default.jpg",
+              "100": "https://zenodo.org/api/iiif/record:7841250:UltrasoundImageEnhancementchallenge2023_04-18-2023_02-25-06.pdf/full/%5E100,/0/default.jpg",
+              "1200": "https://zenodo.org/api/iiif/record:7841250:UltrasoundImageEnhancementchallenge2023_04-18-2023_02-25-06.pdf/full/%5E1200,/0/default.jpg",
+              "250": "https://zenodo.org/api/iiif/record:7841250:UltrasoundImageEnhancementchallenge2023_04-18-2023_02-25-06.pdf/full/%5E250,/0/default.jpg",
+              "50": "https://zenodo.org/api/iiif/record:7841250:UltrasoundImageEnhancementchallenge2023_04-18-2023_02-25-06.pdf/full/%5E50,/0/default.jpg",
+              "750": "https://zenodo.org/api/iiif/record:7841250:UltrasoundImageEnhancementchallenge2023_04-18-2023_02-25-06.pdf/full/%5E750,/0/default.jpg"
+            },
+            "versions": "https://zenodo.org/api/records/7841250/versions"
+          },
+          "metadata": {
+            "access_right": "open",
+            "creators": [
+              {
+                "affiliation": "Fudan University, China",
+                "name": "Yi Guo"
+              },
+              {
+                "affiliation": "Fudan University Shanghai Cancer Center, China",
+                "name": "Shichong Zhou"
+              },
+              {
+                "affiliation": "Shanghai University, China",
+                "name": "Jun Shi"
+              },
+              {
+                "affiliation": "Fudan University, China",
+                "name": "Yuanyuan Wang"
+              }
+            ],
+            "description": "<p>We propose to hold the challenge of enhancement for ultrasound images in conjunction with MICCAI 2023. We will provide various ultrasound data of multiple organs, including the thyroid, carotid artery, abdomen, and breast. The challenging task of reconstructing high-quality ultrasound images from low-quality ones will be conducted. A total of 3000 ultrasound images (1500 pairs of low- and high-quality images) from 109 patients will be provided in the challenge.</p>\n\n<p>Ultrasound imaging is commonly used for aiding disease diagnosis and treatment, with advantages in noninvasive. Lately, medical ultrasound shows prospects revolving from expensive big-size machines in hospitals to economical hand-held devices in wider use. The barrier is that ultrasound examination with a handheld device has the drawback of low imaging quality due to hardware limitations. Toward this, ultrasound image enhancement provides a potential low-cost solution. Restoring high-quality images from low-quality ones using computer algorithms would exempt requirements for hardware improvements and promote ultrasound device revolutions and wider applications.</p>\n\n<p>By releasing the training data for ultrasound imaging enhancement, running the online evaluation server, and holding the challenge talks, the USenhance 2023 is expected to attract much attention from the research community, and advance the research on high-quality ultrasound imaging significantly.</p>",
+            "doi": "10.5281/zenodo.7841250",
+            "keywords": [
+              "Ultrasound",
+              "image quality enhancement",
+              "multiple organs",
+              "MICCAI Challenges"
+            ],
+            "license": {
+              "id": "cc-by-nd-4.0"
+            },
+            "meeting": {
+              "acronym": "MICCAI 2023",
+              "title": "International Conference on Medical Image Computing and Computer Assisted Intervention (MICCAI) 2023"
+            },
+            "publication_date": "2023-04-18",
+            "relations": {
+              "version": [
+                {
+                  "index": 0,
+                  "is_last": true,
+                  "parent": {
+                    "pid_type": "recid",
+                    "pid_value": "7841249"
+                  }
+                }
+              ]
+            },
+            "resource_type": {
+              "title": "Other",
+              "type": "other"
+            },
+            "title": "Ultrasound Image Enhancement challenge 2023"
+          },
+          "modified": "2024-07-12T07:00:13.432784+00:00",
+          "owners": [
+            {
+              "id": "87637"
+            }
+          ],
+          "recid": "7841250",
+          "revision": 5,
+          "state": "done",
+          "stats": {
+            "downloads": 1720,
+            "unique_downloads": 1218,
+            "unique_views": 1617,
+            "version_downloads": 1703,
+            "version_unique_downloads": 1205,
+            "version_unique_views": 1597,
+            "version_views": 1754,
+            "views": 1780
+          },
+          "status": "published",
+          "submitted": true,
+          "swh": null,
+          "title": "Ultrasound Image Enhancement challenge 2023",
+          "updated": "2024-07-12T07:00:13.432784+00:00"
+        },
+        {
+          "conceptdoi": "10.5281/zenodo.13913317",
+          "conceptrecid": "13913317",
+          "created": "2024-10-10T14:24:57.968081+00:00",
+          "doi": "10.5281/zenodo.13913318",
+          "doi_url": "https://doi.org/10.5281/zenodo.13913318",
+          "files": [
+            {
+              "checksum": "md5:8f174cb3389d07bd77d7878680fd0f88",
+              "id": "7f8f2792-c236-432a-b591-c924f6ab44ce",
+              "key": "IJPCR,Vol16,Issue5,Article609.pdf",
+              "links": {
+                "self": "https://zenodo.org/api/records/13913318/files/IJPCR,Vol16,Issue5,Article609.pdf/content"
+              },
+              "size": 281640
+            }
+          ],
+          "id": 13913318,
+          "links": {
+            "access": "https://zenodo.org/api/records/13913318/access",
+            "access_grants": "https://zenodo.org/api/records/13913318/access/grants",
+            "access_links": "https://zenodo.org/api/records/13913318/access/links",
+            "access_request": "https://zenodo.org/api/records/13913318/access/request",
+            "access_users": "https://zenodo.org/api/records/13913318/access/users",
+            "archive": "https://zenodo.org/api/records/13913318/files-archive",
+            "archive_media": "https://zenodo.org/api/records/13913318/media-files-archive",
+            "communities": "https://zenodo.org/api/records/13913318/communities",
+            "communities-suggestions": "https://zenodo.org/api/records/13913318/communities-suggestions",
+            "doi": "https://doi.org/10.5281/zenodo.13913318",
+            "draft": "https://zenodo.org/api/records/13913318/draft",
+            "file_modification": "https://zenodo.org/api/records/13913318/file-modification",
+            "files": "https://zenodo.org/api/records/13913318/files",
+            "latest": "https://zenodo.org/api/records/13913318/versions/latest",
+            "latest_html": "https://zenodo.org/records/13913318/latest",
+            "media_files": "https://zenodo.org/api/records/13913318/media-files",
+            "parent": "https://zenodo.org/api/records/13913317",
+            "parent_doi": "https://doi.org/10.5281/zenodo.13913317",
+            "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.13913317",
+            "parent_html": "https://zenodo.org/records/13913317",
+            "preview_html": "https://zenodo.org/records/13913318?preview=1",
+            "quota_increase": "https://zenodo.org/api/records/13913318/quota-increase",
+            "request_deletion": "https://zenodo.org/api/records/13913318/request-deletion",
+            "requests": "https://zenodo.org/api/records/13913318/requests",
+            "reserve_doi": "https://zenodo.org/api/records/13913318/draft/pids/doi",
+            "self": "https://zenodo.org/api/records/13913318",
+            "self_doi": "https://doi.org/10.5281/zenodo.13913318",
+            "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.13913318",
+            "self_html": "https://zenodo.org/records/13913318",
+            "self_iiif_manifest": "https://zenodo.org/api/iiif/record:13913318/manifest",
+            "self_iiif_sequence": "https://zenodo.org/api/iiif/record:13913318/sequence/default",
+            "thumbnails": {
+              "10": "https://zenodo.org/api/iiif/record:13913318:IJPCR,Vol16,Issue5,Article609.pdf/full/%5E10,/0/default.jpg",
+              "100": "https://zenodo.org/api/iiif/record:13913318:IJPCR,Vol16,Issue5,Article609.pdf/full/%5E100,/0/default.jpg",
+              "1200": "https://zenodo.org/api/iiif/record:13913318:IJPCR,Vol16,Issue5,Article609.pdf/full/%5E1200,/0/default.jpg",
+              "250": "https://zenodo.org/api/iiif/record:13913318:IJPCR,Vol16,Issue5,Article609.pdf/full/%5E250,/0/default.jpg",
+              "50": "https://zenodo.org/api/iiif/record:13913318:IJPCR,Vol16,Issue5,Article609.pdf/full/%5E50,/0/default.jpg",
+              "750": "https://zenodo.org/api/iiif/record:13913318:IJPCR,Vol16,Issue5,Article609.pdf/full/%5E750,/0/default.jpg"
+            },
+            "versions": "https://zenodo.org/api/records/13913318/versions"
+          },
+          "metadata": {
+            "access_right": "open",
+            "alternate_identifiers": [
+              {
+                "identifier": "https://impactfactor.org/PDF/IJPCR/16/IJPCR,Vol16,Issue5,Article609.pdf"
+              }
+            ],
+            "creators": [
+              {
+                "affiliation": "MBBS, MD, Department of Obstetrics & Gynaecology, Senior Resident DMCH, Laheriasarai, Darbhanga, Bihar, India",
+                "name": "Sneh Priya"
+              },
+              {
+                "affiliation": "MBBS, MD, Department of Radiodiagnosis, Senior Resident, AIIMS, Delhi, India",
+                "name": "Madhuri Kumari"
+              },
+              {
+                "affiliation": "MBBS, MD, Department of Radiodiagnosis, Senior Resident, IGIMS, Patna, Bihar, India",
+                "name": "Chandra Bhushan Singh"
+              }
+            ],
+            "custom": {
+              "code:codeRepository": "https://impactfactor.org/PDF/IJPCR/16/IJPCR,Vol16,Issue5,Article609.pdf",
+              "code:developmentStatus": {
+                "id": "active",
+                "title": {
+                  "en": "Active"
+                }
+              }
+            },
+            "dates": [
+              {
+                "type": "accepted"
+              }
+            ],
+            "description": "<p><strong>Background:</strong>&nbsp;Placenta Accreta Spectrum (PAS) disorder is a serious obstetric condition characterized by abnormal placental attachment, leading to increased maternal morbidity and mortality. Accurate prenatal diagnosis, primarily through ultrasound, is crucial for planning appropriate management strategies and improving maternal and neonatal outcomes.&nbsp;<strong>Aim:</strong>&nbsp;This study aims to evaluate the diagnostic accuracy of ultrasound in detecting PAS disorder and to assess the correlation between ultrasound findings, surgical outcomes, and neonatal health.&nbsp;<strong>Methods:</strong>&nbsp;The study analyzed the sensitivity, specificity, positive predictive value (PPV), and negative predictive value (NPV) of ultrasound in diagnosing PAS. Additionally, the correlation between ultrasound findings and surgical outcomes, such as estimated blood loss (EBL) and the necessity of hysterectomy and neonatal outcomes, was assessed using statistical methods in SPSS version 23.0.&nbsp;<strong>Results:</strong>&nbsp;Ultrasound identified PAS in 78 out of 100 cases, with surgical confirmation in 85 cases. The sensitivity and specificity of ultrasound were 91.8% and 68.2%, respectively, with a PPV of 82.1% and an NPV of 81.5%. There was a significant correlation between the depth of placental invasion on ultrasound and EBL (r = 0.75, p &lt; 0.01). Neonates born to mothers with PAS were more likely to have lower birth weights and require NICU admission.&nbsp;<strong>Conclusion:</strong>&nbsp;Ultrasound demonstrated high sensitivity but moderate specificity in diagnosing PAS disorder. The findings underscore the importance of combining ultrasound with other diagnostic methods to reduce false positives and optimize clinical management. The correlation between ultrasound findings and surgical and neonatal outcomes suggests that ultrasound is valuable not only in diagnosis but also in guiding clinical decisions.&nbsp;<strong>Recommendations:</strong>&nbsp;Further research is recommended to enhance the specificity of ultrasound in PAS diagnosis, possibly through the development of more refined imaging criteria or the integration of additional diagnostic tools. Training programs for sonographers should also be emphasized to ensure consistency and accuracy in PAS detection.</p>\n<p>&nbsp;</p>\n<p>&nbsp;</p>\n<div>&nbsp;</div>",
+            "doi": "10.5281/zenodo.13913318",
+            "journal": {
+              "issue": "5",
+              "pages": "3126-3130",
+              "title": "International Journal of Pharmaceutical and Clinical Research",
+              "volume": "16"
+            },
+            "keywords": [
+              "Placenta Accreta Spectrum, Ultrasound, Diagnostic Accuracy, Maternal Outcomes, Neonatal Outcome"
+            ],
+            "language": "eng",
+            "license": {
+              "id": "cc-by-4.0"
+            },
+            "publication_date": "2024-05-31",
+            "references": [
+              "1. Jauniaux E, Bhide A. Prenatal ultrasound diagnosis and outcome of placenta previa accreta after cesarean delivery: A systematic review and meta-analysis. Am J Obstet Gynecol. 2017 ;217(1):27-36. 2. Bowman ZS, Eller AG, Kennedy AM, et al. Accuracy of ultrasound for the prediction of placenta accreta. Am J Obstet Gynecol. 2014 ;210(3):177.e1-7. 3. Cali G, Giambanco L, Puccio G, Forlani F. Morbidly adherent placenta: evaluation of ultrasound diagnostic criteria and differentiation of placenta accreta from percreta. Ultrasound Obstet Gynecol. 2019;53(1):107-113. 4. Pagani G, Cali G, Acharya G, et al. Diagnostic accuracy of ultrasound in detecting the severity of abnormally invasive placenta: a systematic review and meta-analysis. Acta Obstet Gynecol Scand. 2018;97(7):25-38. 5. Silver RM, Branch DW. Placenta accreta spectrum. N Engl J Med. 2018;379(24):2347- 2356. 6. Collins SL, Ashcroft A, Braun T, Calda P, Langhoff-Roos J, Morel O, et al. Proposal forstandardized ultrasound descriptors of abnormally invasive placenta (AIP). Ultrasound Obstet Gynecol. 2016 Apr;47(4):271-275. 7. Haba R, Pristavu A, Cobzeanu M, Carauleanu A, Scripcariu IS, Vasilache I, et al. Predicting placenta accreta spectrum disorders in a cohort of pregnant patients in the North-East region of Romania—Diagnostic accuracy of ultrasound and magnetic resonance imaging. Diagnostics. 2022 8. Del Negro V, Aleksa N, Galli C, Ciminello E, Derme M, Vena F, et al. Ultrasonographic diagnosis of placenta accreta spectrum (PAS) disorder: Ideation of an ultrasonographic score and correlation with surgical and neonatal outcomes. Diagnostics 2020; 11(1). 9. di Pasquo E, Ghi T, Calỉ G, D'Antonio F, Fratelli N, Forlani F, et al. Intracervical lakes as a sonographic marker of placenta accreta spectrum (PAS) in patients with previa and low-lying placenta. Ultrasound Obstet Gynecol. 2019."
+            ],
+            "relations": {
+              "version": [
+                {
+                  "index": 0,
+                  "is_last": true,
+                  "parent": {
+                    "pid_type": "recid",
+                    "pid_value": "13913317"
+                  }
+                }
+              ]
+            },
+            "resource_type": {
+              "subtype": "article",
+              "title": "Journal article",
+              "type": "publication"
+            },
+            "title": "Diagnostic Accuracy of Ultrasound for Placenta Accreta Spectrum (PAS) Disorder: Correlation with Surgical and Neonatal Outcomes",
+            "version": "https://impactfactor.org/PDF/IJPCR/16/IJPCR,Vol16,Issue5,Article609.pdf"
+          },
+          "modified": "2024-10-10T14:24:58.246271+00:00",
+          "owners": [
+            {
+              "id": "578652"
+            }
+          ],
+          "recid": "13913318",
+          "revision": 4,
+          "state": "done",
+          "stats": {
+            "downloads": 105,
+            "unique_downloads": 102,
+            "unique_views": 36,
+            "version_downloads": 105,
+            "version_unique_downloads": 102,
+            "version_unique_views": 36,
+            "version_views": 36,
+            "views": 36
+          },
+          "status": "published",
+          "submitted": true,
+          "swh": null,
+          "title": "Diagnostic Accuracy of Ultrasound for Placenta Accreta Spectrum (PAS) Disorder: Correlation with Surgical and Neonatal Outcomes",
+          "updated": "2024-10-10T14:24:58.246271+00:00"
+        },
+        {
+          "conceptdoi": "10.5281/zenodo.13929804",
+          "conceptrecid": "13929804",
+          "created": "2024-10-17T12:11:34.868799+00:00",
+          "doi": "10.5281/zenodo.13929805",
+          "doi_url": "https://doi.org/10.5281/zenodo.13929805",
+          "files": [
+            {
+              "checksum": "md5:fa31fdf2e8c387524c71ac35e83db019",
+              "id": "cfebc915-6d76-46b5-af4c-9bb3be01cba0",
+              "key": "Data 30_08_22.zip",
+              "links": {
+                "self": "https://zenodo.org/api/records/13929805/files/Data%2030_08_22.zip/content"
+              },
+              "size": 2908424433
+            }
+          ],
+          "id": 13929805,
+          "links": {
+            "access": "https://zenodo.org/api/records/13929805/access",
+            "access_grants": "https://zenodo.org/api/records/13929805/access/grants",
+            "access_links": "https://zenodo.org/api/records/13929805/access/links",
+            "access_request": "https://zenodo.org/api/records/13929805/access/request",
+            "access_users": "https://zenodo.org/api/records/13929805/access/users",
+            "archive": "https://zenodo.org/api/records/13929805/files-archive",
+            "archive_media": "https://zenodo.org/api/records/13929805/media-files-archive",
+            "communities": "https://zenodo.org/api/records/13929805/communities",
+            "communities-suggestions": "https://zenodo.org/api/records/13929805/communities-suggestions",
+            "doi": "https://doi.org/10.5281/zenodo.13929805",
+            "draft": "https://zenodo.org/api/records/13929805/draft",
+            "file_modification": "https://zenodo.org/api/records/13929805/file-modification",
+            "files": "https://zenodo.org/api/records/13929805/files",
+            "latest": "https://zenodo.org/api/records/13929805/versions/latest",
+            "latest_html": "https://zenodo.org/records/13929805/latest",
+            "media_files": "https://zenodo.org/api/records/13929805/media-files",
+            "parent": "https://zenodo.org/api/records/13929804",
+            "parent_doi": "https://doi.org/10.5281/zenodo.13929804",
+            "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.13929804",
+            "parent_html": "https://zenodo.org/records/13929804",
+            "preview_html": "https://zenodo.org/records/13929805?preview=1",
+            "quota_increase": "https://zenodo.org/api/records/13929805/quota-increase",
+            "request_deletion": "https://zenodo.org/api/records/13929805/request-deletion",
+            "requests": "https://zenodo.org/api/records/13929805/requests",
+            "reserve_doi": "https://zenodo.org/api/records/13929805/draft/pids/doi",
+            "self": "https://zenodo.org/api/records/13929805",
+            "self_doi": "https://doi.org/10.5281/zenodo.13929805",
+            "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.13929805",
+            "self_html": "https://zenodo.org/records/13929805",
+            "self_iiif_manifest": "https://zenodo.org/api/iiif/record:13929805/manifest",
+            "self_iiif_sequence": "https://zenodo.org/api/iiif/record:13929805/sequence/default",
+            "versions": "https://zenodo.org/api/records/13929805/versions"
+          },
+          "metadata": {
+            "access_right": "open",
+            "alternate_identifiers": [
+              {
+                "identifier": "https://marineinfo.org/id/dataset/8597"
+              }
+            ],
+            "communities": [
+              {
+                "id": "fh"
+              }
+            ],
+            "creators": [
+              {
+                "affiliation": "Flanders Hydraulics",
+                "name": "Brouwers, Bart",
+                "orcid": "0000-0003-0515-5311"
+              }
+            ],
+            "description": "<p>A standard ultrasound imaging transducer was towed trough mud at known velocities. During this movement ultrasound images were acquired at high frequency (+/- 350 Hz). Based on these images the relative velocity between the transducer and the mud was deduced using the OpenPIV script (Python version). The output was compared to the imposed velocity of the transducer to validate the accurcy of the UIV technique applied in mud. This was done for various velocities ranging from 500 mm/s to 1750 mm/s in increments of 250 mm/s. The density of the mud was fixed at 1.15 g/cm&sup3; and the ultrasound frequency to 3.5 MHz. The combination of PIV algorithm applied to ultrasound images is referred to as Ultrasound Image Velocimetry (UIV).</p>",
+            "doi": "10.5281/zenodo.13929805",
+            "keywords": [
+              "Ultrasound imaging velocimetry",
+              "Cohesive sediments",
+              "Fluid mud",
+              "Rheology",
+              "Sedimentation",
+              "Nautical bottom"
+            ],
+            "license": {
+              "id": "cc-by-4.0"
+            },
+            "notes": "<p>A conventional medical ultrasound scanner was used to acquire the ultrasound images. The transducer was a phased array operated in plane wave mode. The ultrasound frequency was fixed at 3.5 MHz. The ultrasound images were processed using the open source OpenPIV script in python. Further processing to of the output of the PIV algorithm, such as analysis of accuracy, standard deviation, ... in function of depth &nbsp;was done with self written fit-for-purpose python scripts. &nbsp;</p>",
+            "publication_date": "2024-03-11",
+            "references": [
+              "Brouwers, B. (2024). Validation experiments of Ultrasound Image Velocimetry (UIV) applied in cohesive sediments (fluid mud) [Data set]. Flanders Hydraulics. https://marineinfo.org/id/dataset/8597"
+            ],
+            "related_identifiers": [
+              {
+                "identifier": "10.1007/s42452-024-05747-y",
+                "relation": "isDescribedBy",
+                "resource_type": "publication-article",
+                "scheme": "doi"
+              }
+            ],
+            "relations": {
+              "version": [
+                {
+                  "index": 0,
+                  "is_last": true,
+                  "parent": {
+                    "pid_type": "recid",
+                    "pid_value": "13929804"
+                  }
+                }
+              ]
+            },
+            "resource_type": {
+              "title": "Dataset",
+              "type": "dataset"
+            },
+            "title": "Validation experiments of Ultrasound Image Velocimetry (UIV) applied in cohesive sediments (fluid mud)"
+          },
+          "modified": "2024-10-17T12:11:35.188865+00:00",
+          "owners": [
+            {
+              "id": "477188"
+            }
+          ],
+          "recid": "13929805",
+          "revision": 4,
+          "state": "done",
+          "stats": {
+            "downloads": 120,
+            "unique_downloads": 118,
+            "unique_views": 194,
+            "version_downloads": 120,
+            "version_unique_downloads": 118,
+            "version_unique_views": 194,
+            "version_views": 208,
+            "views": 208
+          },
+          "status": "published",
+          "submitted": true,
+          "swh": null,
+          "title": "Validation experiments of Ultrasound Image Velocimetry (UIV) applied in cohesive sediments (fluid mud)",
+          "updated": "2024-10-17T12:11:35.188865+00:00"
+        },
+        {
+          "conceptrecid": "4992123",
+          "created": "2021-06-19T09:23:08.586789+00:00",
+          "doi": "10.5061/dryad.17tp1",
+          "doi_url": "https://doi.org/10.5061/dryad.17tp1",
+          "files": [
+            {
+              "checksum": "md5:0263f3a6e6f57aab17583f94d1291311",
+              "id": "fb4f6e81-cab1-4432-a047-75a5abeece97",
+              "key": "BMJopen-Role of Broadband Ultrasound Attenuation Measured by Calcaneal Quantitative Ultrasound in the Fall Incidence in Middle-Aged and Old People.sav",
+              "links": {
+                "self": "https://zenodo.org/api/records/4992124/files/BMJopen-Role%20of%20Broadband%20Ultrasound%20Attenuation%20Measured%20by%20Calcaneal%20Quantitative%20Ultrasound%20in%20the%20Fall%20Incidence%20in%20Middle-Aged%20and%20Old%20People.sav/content"
+              },
+              "size": 28249
+            }
+          ],
+          "id": 4992124,
+          "links": {
+            "access": "https://zenodo.org/api/records/4992124/access",
+            "access_grants": "https://zenodo.org/api/records/4992124/access/grants",
+            "access_links": "https://zenodo.org/api/records/4992124/access/links",
+            "access_request": "https://zenodo.org/api/records/4992124/access/request",
+            "access_users": "https://zenodo.org/api/records/4992124/access/users",
+            "archive": "https://zenodo.org/api/records/4992124/files-archive",
+            "archive_media": "https://zenodo.org/api/records/4992124/media-files-archive",
+            "communities": "https://zenodo.org/api/records/4992124/communities",
+            "communities-suggestions": "https://zenodo.org/api/records/4992124/communities-suggestions",
+            "doi": "https://doi.org/10.5061/dryad.17tp1",
+            "draft": "https://zenodo.org/api/records/4992124/draft",
+            "file_modification": "https://zenodo.org/api/records/4992124/file-modification",
+            "files": "https://zenodo.org/api/records/4992124/files",
+            "latest": "https://zenodo.org/api/records/4992124/versions/latest",
+            "latest_html": "https://zenodo.org/records/4992124/latest",
+            "media_files": "https://zenodo.org/api/records/4992124/media-files",
+            "parent": "https://zenodo.org/api/records/4992123",
+            "parent_html": "https://zenodo.org/records/4992123",
+            "preview_html": "https://zenodo.org/records/4992124?preview=1",
+            "quota_increase": "https://zenodo.org/api/records/4992124/quota-increase",
+            "request_deletion": "https://zenodo.org/api/records/4992124/request-deletion",
+            "requests": "https://zenodo.org/api/records/4992124/requests",
+            "reserve_doi": "https://zenodo.org/api/records/4992124/draft/pids/doi",
+            "self": "https://zenodo.org/api/records/4992124",
+            "self_doi": "https://doi.org/10.5061/dryad.17tp1",
+            "self_doi_html": "https://zenodo.org/doi/10.5061/dryad.17tp1",
+            "self_html": "https://zenodo.org/records/4992124",
+            "self_iiif_manifest": "https://zenodo.org/api/iiif/record:4992124/manifest",
+            "self_iiif_sequence": "https://zenodo.org/api/iiif/record:4992124/sequence/default",
+            "versions": "https://zenodo.org/api/records/4992124/versions"
+          },
+          "metadata": {
+            "access_right": "open",
+            "communities": [
+              {
+                "id": "dryad"
+              }
+            ],
+            "creators": [
+              {
+                "affiliation": "Antai Medical Cooperation, Tien Sheng Memorial Hospital*",
+                "name": "Ou, Ling-Chun"
+              },
+              {
+                "affiliation": "National Cheng Kung University",
+                "name": "Chang, Yin-Fan"
+              },
+              {
+                "affiliation": "National Cheng Kung University",
+                "name": "Chang, Chin-Sung"
+              },
+              {
+                "affiliation": "National Cheng Kung University",
+                "name": "Chiu, Ching-Ju"
+              },
+              {
+                "affiliation": "National Cheng Kung University",
+                "name": "Chao, Ting-Hsing"
+              },
+              {
+                "affiliation": "National Cheng Kung University",
+                "name": "Sun, Zih-Jie"
+              },
+              {
+                "affiliation": "China Medical University",
+                "name": "Lin, Ruey-Mo"
+              },
+              {
+                "affiliation": "National Cheng Kung University",
+                "name": "Wu, Chih-Hsing"
+              }
+            ],
+            "description": "Objectives: We investigated whether calcaneal quantitative ultrasound (QUS-C) is a feasible tool for predicting the incidence of falls.\n\nDesign: Prospective epidemiological cohort study.\n\nSetting: Community-dwelling people sampled in central western Taiwan.\n\nParticipants: A cohort of community-dwelling people who were ≥40 years old (men: 524; women: 676) in 2009–2010. Follow-up questionnaires were completed by 186 men and 257 women in 2012.\n\nMethods: Structured questionnaires and broadband ultrasound attenuation (BUA) data were obtained in 2009–2010 using QUS-C, and follow-up surveys were done in a telephone interview in 2012. Using a binary logistic regression model, the risk factors associated with a new fall during follow-up were analysed with all significant variables from the bivariate comparisons and theoretically important variables.\n\nPrimary outcome measures: The incidence of falls was determined when the first new fall occurred during the follow-up period. The mean follow-up time was 2.83 years.\n\nResults: The total incidence of falls was 28.0 per 1000 person-years for the ≥40 year old group (all participants), 23.3 per 1000 person-years for the 40–70 year old group, and 45.6 per 1000 person-years for the ≥70 year old group. Using multiple logistic regression models, the independent factors were current smoking, living alone, psychiatric drug usage and lower BUA (OR 0.93; 95% CI 0.88 to 0.99, p&lt;0.05) in the ≥70 year old group.\n\nConclusions: The incidence of falls was highest in the ≥70 year old group. Using QUS-C-derived BUA is feasible for predicting the incidence of falls in community-dwelling elderly people aged ≥70 years.",
+            "doi": "10.5061/dryad.17tp1",
+            "keywords": [
+              "Falls",
+              "calcaneal quantitative ultrasound",
+              "living alone",
+              "Smoking",
+              "Incidence",
+              "Geriatrics"
+            ],
+            "license": {
+              "id": "cc-zero"
+            },
+            "notes": "<div class=\"o-metadata__file-usage-entry\">BMJopen-Role of Broadband Ultrasound Attenuation Measured by Calcaneal Quantitative Ultrasound in the Fall Incidence in Middle-Aged and Old People<div class=\"o-metadata__file-description\">This data file was the raw data of the article which is submitted to BMJ open journal with the article title named as:Role of Broadband Ultrasound Attenuation Measured by Calcaneal Quantitative Ultrasound in the Fall Incidence in Middle-Aged and Old People. Thanks!</div><div class=\"o-metadata__file-name\"></div></div>",
+            "publication_date": "2016-12-12",
+            "related_identifiers": [
+              {
+                "identifier": "10.1136/bmjopen-2016-013420",
+                "relation": "isCitedBy",
+                "scheme": "doi"
+              }
+            ],
+            "relations": {
+              "version": [
+                {
+                  "index": 0,
+                  "is_last": true,
+                  "parent": {
+                    "pid_type": "recid",
+                    "pid_value": "4992123"
+                  }
+                }
+              ]
+            },
+            "resource_type": {
+              "title": "Dataset",
+              "type": "dataset"
+            },
+            "title": "Data from: Epidemiological survey of the feasibility of broadband ultrasound attenuation measured using calcaneal quantitative ultrasound to predict the incidence of falls in the middle aged and elderly"
+          },
+          "modified": "2022-05-30T11:06:28.613165+00:00",
+          "owners": [
+            {
+              "id": "90070"
+            }
+          ],
+          "recid": "4992124",
+          "revision": 3,
+          "state": "done",
+          "stats": {
+            "downloads": 25,
+            "unique_downloads": 25,
+            "unique_views": 152,
+            "version_downloads": 25,
+            "version_unique_downloads": 25,
+            "version_unique_views": 152,
+            "version_views": 154,
+            "views": 154
+          },
+          "status": "published",
+          "submitted": true,
+          "swh": null,
+          "title": "Data from: Epidemiological survey of the feasibility of broadband ultrasound attenuation measured using calcaneal quantitative ultrasound to predict the incidence of falls in the middle aged and elderly",
+          "updated": "2022-05-30T11:06:28.613165+00:00"
+        },
+        {
+          "conceptdoi": "10.5281/zenodo.11078369",
+          "conceptrecid": "11078369",
+          "created": "2024-04-27T20:05:07.314271+00:00",
+          "doi": "10.5281/zenodo.11078370",
+          "doi_url": "https://doi.org/10.5281/zenodo.11078370",
+          "files": [
+            {
+              "checksum": "md5:1a5c8e12869e8d4bf5373b86b26c8e64",
+              "id": "7d3cbebd-c772-4006-ad66-1373aaf3c4a1",
+              "key": "IJPCR,Vol16,Issue2,Article205.pdf",
+              "links": {
+                "self": "https://zenodo.org/api/records/11078370/files/IJPCR,Vol16,Issue2,Article205.pdf/content"
+              },
+              "size": 407114
+            }
+          ],
+          "id": 11078370,
+          "links": {
+            "access": "https://zenodo.org/api/records/11078370/access",
+            "access_grants": "https://zenodo.org/api/records/11078370/access/grants",
+            "access_links": "https://zenodo.org/api/records/11078370/access/links",
+            "access_request": "https://zenodo.org/api/records/11078370/access/request",
+            "access_users": "https://zenodo.org/api/records/11078370/access/users",
+            "archive": "https://zenodo.org/api/records/11078370/files-archive",
+            "archive_media": "https://zenodo.org/api/records/11078370/media-files-archive",
+            "communities": "https://zenodo.org/api/records/11078370/communities",
+            "communities-suggestions": "https://zenodo.org/api/records/11078370/communities-suggestions",
+            "doi": "https://doi.org/10.5281/zenodo.11078370",
+            "draft": "https://zenodo.org/api/records/11078370/draft",
+            "file_modification": "https://zenodo.org/api/records/11078370/file-modification",
+            "files": "https://zenodo.org/api/records/11078370/files",
+            "latest": "https://zenodo.org/api/records/11078370/versions/latest",
+            "latest_html": "https://zenodo.org/records/11078370/latest",
+            "media_files": "https://zenodo.org/api/records/11078370/media-files",
+            "parent": "https://zenodo.org/api/records/11078369",
+            "parent_doi": "https://doi.org/10.5281/zenodo.11078369",
+            "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.11078369",
+            "parent_html": "https://zenodo.org/records/11078369",
+            "preview_html": "https://zenodo.org/records/11078370?preview=1",
+            "quota_increase": "https://zenodo.org/api/records/11078370/quota-increase",
+            "request_deletion": "https://zenodo.org/api/records/11078370/request-deletion",
+            "requests": "https://zenodo.org/api/records/11078370/requests",
+            "reserve_doi": "https://zenodo.org/api/records/11078370/draft/pids/doi",
+            "self": "https://zenodo.org/api/records/11078370",
+            "self_doi": "https://doi.org/10.5281/zenodo.11078370",
+            "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.11078370",
+            "self_html": "https://zenodo.org/records/11078370",
+            "self_iiif_manifest": "https://zenodo.org/api/iiif/record:11078370/manifest",
+            "self_iiif_sequence": "https://zenodo.org/api/iiif/record:11078370/sequence/default",
+            "thumbnails": {
+              "10": "https://zenodo.org/api/iiif/record:11078370:IJPCR,Vol16,Issue2,Article205.pdf/full/%5E10,/0/default.jpg",
+              "100": "https://zenodo.org/api/iiif/record:11078370:IJPCR,Vol16,Issue2,Article205.pdf/full/%5E100,/0/default.jpg",
+              "1200": "https://zenodo.org/api/iiif/record:11078370:IJPCR,Vol16,Issue2,Article205.pdf/full/%5E1200,/0/default.jpg",
+              "250": "https://zenodo.org/api/iiif/record:11078370:IJPCR,Vol16,Issue2,Article205.pdf/full/%5E250,/0/default.jpg",
+              "50": "https://zenodo.org/api/iiif/record:11078370:IJPCR,Vol16,Issue2,Article205.pdf/full/%5E50,/0/default.jpg",
+              "750": "https://zenodo.org/api/iiif/record:11078370:IJPCR,Vol16,Issue2,Article205.pdf/full/%5E750,/0/default.jpg"
+            },
+            "versions": "https://zenodo.org/api/records/11078370/versions"
+          },
+          "metadata": {
+            "access_right": "open",
+            "alternate_identifiers": [
+              {
+                "identifier": "https://impactfactor.org/PDF/IJPCR/16/IJPCR,Vol16,Issue2,Article205.pdf"
+              }
+            ],
+            "creators": [
+              {
+                "affiliation": "Senior Resident, Department of Radio Diagnosis, GMERS Medical College, Vadnagar, Gujarat, India",
+                "name": "Mahendrasinh I Chauhan"
+              },
+              {
+                "affiliation": "Resident, FNB Arthroplasty, Department of Orthopaedic, Krishna Shalby Hospital, Ahmedabad, Gujarat, India",
+                "name": "Prathit N Patel"
+              },
+              {
+                "affiliation": "Senior Resident, Department of Radio Diagnosis, GMERS Medical College, Vadnagar, Gujarat, India",
+                "name": "Bhagyesh V Prajapati"
+              },
+              {
+                "affiliation": "Assistant Professor, Department of Orthopaedic, Banas Medical College and Research Institute, Palanpur, Gujarat, India",
+                "name": "Parth A Trivedi"
+              }
+            ],
+            "custom": {
+              "code:codeRepository": "https://impactfactor.org/PDF/IJPCR/16/IJPCR,Vol16,Issue2,Article205.pdf",
+              "code:developmentStatus": {
+                "id": "active",
+                "title": {
+                  "en": "Active"
+                }
+              }
+            },
+            "dates": [
+              {
+                "type": "accepted"
+              }
+            ],
+            "description": "<p><strong>Introduction:</strong>&nbsp;Rotator cuff pathologies are a common cause of shoulder pain and disability. Ultrasound and MRI are preferred for diagnosing rotator cuff tears, with MRI offering high sensitivity and specificity but being costly and time-consuming. Ultrasound is a cost-effective alternative, but its accuracy in distinguishing complete and partial tears can vary. This study aimed to compare the accuracy of US and MRI in diagnosing rotator cuff pathologies.&nbsp;<strong>Materials and Methods:</strong>&nbsp;This prospective study enrolled 40 patients who were referred for ultrasound and MRI due to shoulder pain. Radiologists performing the ultrasound and reporting the MRI results were unaware of each other&rsquo;s findings. The study aimed to determine the sensitivity, specificity, and accuracy of ultrasound in diagnosing different musculo-tendinous shoulder pathologies, using MRI as the gold standard.&nbsp;<strong>Results:&nbsp;</strong>Patients with rotator cuff tears had a mean age of 48.5 &plusmn; 10.2 years. Both ultrasound and MRI showed strong agreement (k = 0.80) in diagnosing rotator cuff tears. The supraspinatus tendon (65.4%) was most commonly affected. Ultrasound had high accuracy in diagnosing supraspinatus tears (98.0%), followed by infraspinatus (94.0%) and subscapularis (90.0%). Accuracy was better for larger full-thickness tears (100%) compared to partial thickness tears (85.0) and tendinosis (87.5%).&nbsp;<strong>Conclusion:</strong>&nbsp;Ultrasound and MRI have good agreement in diagnosing rotator cuff pathologies. Ultrasound is the preferred choice due to its availability, affordability, and tolerability, with MRI reserved for uncertain ultrasound results.</p>\n<p>&nbsp;</p>\n<div>&nbsp;</div>",
+            "doi": "10.5281/zenodo.11078370",
+            "journal": {
+              "issue": "2",
+              "pages": "1249-1255",
+              "title": "International Journal of Pharmaceutical and Clinical Research",
+              "volume": "16"
+            },
+            "keywords": [
+              "Accuracy, agreement, magnetic resonance imaging, rotator cuff tear, supraspinatus, ultrasound"
+            ],
+            "language": "eng",
+            "license": {
+              "id": "cc-by-4.0"
+            },
+            "publication_date": "2024-02-28",
+            "references": [
+              "1. Singh A, Thukral CL, Gupta K, Singh MI, Lata S, Arora RK. Role and correlation of high resolution ultrasound and magnetic resonanceimaging in evaluation of patients with shoulder pain. Polish J Radiol 2017 Jul 28;82410-7. 2. Koganti DV, Lamghare P, Parripati VK, Khandelwal R, Reddy AD. Role of magnetic resonance imaging in the evaluation of rotator cuff tears. Cureus 2022 Jan 8;14(1).e21025. 3. Teefey SA, Hasan SA, Middleton WD et al: Ultrasonography of the rotator cuff. J Bone Jt Surg Am, 2000; 82 498–504. 4. De Jesus JO, Parker L, Frangos AJ, Nazarian LN: Accuracy of MRI, MR arthrography, and ultrasound in the diagnosis of rotator cuff tears: a meta-analysis. AJR Am J Roentgenol 2009, 1921701-7. 5. Morag Y, Jacobson JA, Miller B, Maeseneer MD, Girish G, et al. MR Imaging of rotator cuff injury: what the clinician needs to know. Radiogr 2006;261045–65. 6. Kaplan PA, Bryans KC, Davick JP, Otte M, Stinson WW, et al MR imaging of the normal shoulder: variants and pitfalls. Radiol 1992;184(2)519-524. 7. Moosikasuwan JB, Miller TT, Burke BJ. Rotator cuff tears: clinical, radiographic, and US findings. Radiogr 2005 Nov;25(6)1591- 607. 8. Ozaki J, Fujimoto S, Nakagawa Y, et al.: Tears of the rotator cuff of the shoulder associated with pathological changes in the acromion. a study in cadavera. J Bone Jt Surg Am 19881, 701224-30. 9. Milgrom C, Schaffler M, Gilbert S, van Holsbeeck M: Rotator-cuff changes in asymptomatic adults. The effect of age, hand dominance and gender. J Bone Jt Surg 1995; 77(2) 296–98. 10. Bouaziz M, Jabnoun F, Chaabane S, Ladeb MF: Diagnostic accuracy of high resolution ultrasound in communicating rotator cuff tears. Iran J Radiol, 2010; 7(3) 153–60. 11. Walch G, Boulahia A, Calderone S, Robinson AH: The \"dropping\" and \"hornblower's\" signs in evaluation of rotator-cuff tears. J Bone Jt Surg Br 1998, 80624-8. 12. Shruthi GT, Amith R, Chowdhary AS, Sundeep SaC. Role of MRI in rotator cuff injuries. J Evid Based Med Heal 2018;5(32)23 94- 2401. 13. Singh P , Kaur A , Bhagat S , Singh GB , Gupta N. Role of ultrasound and MRI in patients with shoulder pathologies: a correlation study. Eur J Mol Clin Med 2021; 8(3)2890- 9. 14. Bartl C, Senftl M, Eichhorn S, Holzapfel K, Imhoff A, et al. Combined tears of the subscapularis and supraspinatus tendon: clinical outcome, rotator cuff strength and structural integrity following open repair. Arch Orthop Trauma Surg 2012;132(1)41-50. 15. Bhatnagar S, Kuber R, Shah D. The role of ultrasound and magnetic resonance imaging in the evaluation of musculotendinous pathologies of the shoulder joint. West Afr J Radiol 2014;2168-74. 16. Lazaro R. Shoulder impingement syndromes: implications on physical therapy examination and intervention. J Jpn Phys Ther Assoc 2005; 8(1)1-7. 17. Alasaarela E, Tervinene O, Takalo R et al: Ultrasound evaluation of the acromioclavicular joint. J Rheumatol 1997; 24(10) 1959–63. 18. Singisetti K, Hinsche A: Shoulder ultrasonography versus arthroscopy for the detection of rotator cuff tears: Anal errors J Orthop Surg, 2011; 19(1) 76–79. 19. Kamath SU, Chajed PK, Nahar VP: Correlation of clinical finding with ultrasound diagnosis of rotator cuff pathology. Research & Reviews: J Med Heal Sci 2014; 3(2). 20. Fischer CA, Weber MA, Neubecker C et al: Ultrasound vs. MRI in the assessment of rotator cuff structure prior to shoulder arthroplasty. J Orthop 2015; 12(1) 23–30. 21. Saraya S, Bakry RE: Ultrasound: Can it replace MRI in the evaluation of the rotator cuff tears. Egypt J Radiol Nucl Med 2016; 47 193–201. 22. Roy JS, Braën C, Leblond J et al: Diagnostic accuracy of ultrasonography, MRI and MR arthrography in the characterisation of rotator cuff disorders: A meta-analysis. Br J Sport Med, 2015; 49(20) 1316–28. 23. Gupta A, Nayak SR, Bahinipati P. Diagnostic accuracy of ultrasound in rotator cuff and associated non-rotator cuff pathologies of shoulder joint compared to magnetic resonance imaging. J Res Pract Musculoskelet Syst (JRPMS) 2022 Sep 1;6(3)72-82. 24. Malik P, Sen KK, Manoj KG, Mukherjee N, Veerabathini MK, et al. Accuracy of ultrasound compared to MRI in evaluation of rotator cuff tears. Int J Contemp Med Surg Radiol 2020;5(1)A21-A25. 25. Thakker VD, Bhuyan D, Arora M, Bora MI. Rotator cuff injuries: is ultrasound enough? A correlation with MR. Int J Anatomy, Radiol Surg 2017;6(3)1-7"
+            ],
+            "relations": {
+              "version": [
+                {
+                  "index": 0,
+                  "is_last": true,
+                  "parent": {
+                    "pid_type": "recid",
+                    "pid_value": "11078369"
+                  }
+                }
+              ]
+            },
+            "resource_type": {
+              "subtype": "article",
+              "title": "Journal article",
+              "type": "publication"
+            },
+            "title": "Diagnostic Accuracy of Ultrasound for Rotator Cuff Tears of Shoulder Joint Compared to Magnetic Resonance Imaging",
+            "version": "https://impactfactor.org/PDF/IJPCR/16/IJPCR,Vol16,Issue2,Article205.pdf"
+          },
+          "modified": "2024-07-06T04:47:50.185114+00:00",
+          "owners": [
+            {
+              "id": "578652"
+            }
+          ],
+          "recid": "11078370",
+          "revision": 6,
+          "state": "done",
+          "stats": {
+            "downloads": 121,
+            "unique_downloads": 115,
+            "unique_views": 70,
+            "version_downloads": 121,
+            "version_unique_downloads": 115,
+            "version_unique_views": 70,
+            "version_views": 70,
+            "views": 70
+          },
+          "status": "published",
+          "submitted": true,
+          "swh": null,
+          "title": "Diagnostic Accuracy of Ultrasound for Rotator Cuff Tears of Shoulder Joint Compared to Magnetic Resonance Imaging",
+          "updated": "2024-07-06T04:47:50.185114+00:00"
+        },
+        {
+          "conceptrecid": "11518347",
+          "created": "2024-06-07T10:30:46.833094+00:00",
+          "doi": "10.1055/a-1161-8872",
+          "doi_url": "https://doi.org/10.1055/a-1161-8872",
+          "files": [],
+          "id": 11518348,
+          "links": {
+            "access": "https://zenodo.org/api/records/11518348/access",
+            "access_grants": "https://zenodo.org/api/records/11518348/access/grants",
+            "access_links": "https://zenodo.org/api/records/11518348/access/links",
+            "access_request": "https://zenodo.org/api/records/11518348/access/request",
+            "access_users": "https://zenodo.org/api/records/11518348/access/users",
+            "archive": "https://zenodo.org/api/records/11518348/files-archive",
+            "archive_media": "https://zenodo.org/api/records/11518348/media-files-archive",
+            "communities": "https://zenodo.org/api/records/11518348/communities",
+            "communities-suggestions": "https://zenodo.org/api/records/11518348/communities-suggestions",
+            "doi": "https://doi.org/10.1055/a-1161-8872",
+            "draft": "https://zenodo.org/api/records/11518348/draft",
+            "file_modification": "https://zenodo.org/api/records/11518348/file-modification",
+            "files": "https://zenodo.org/api/records/11518348/files",
+            "latest": "https://zenodo.org/api/records/11518348/versions/latest",
+            "latest_html": "https://zenodo.org/records/11518348/latest",
+            "media_files": "https://zenodo.org/api/records/11518348/media-files",
+            "parent": "https://zenodo.org/api/records/11518347",
+            "parent_html": "https://zenodo.org/records/11518347",
+            "preview_html": "https://zenodo.org/records/11518348?preview=1",
+            "quota_increase": "https://zenodo.org/api/records/11518348/quota-increase",
+            "request_deletion": "https://zenodo.org/api/records/11518348/request-deletion",
+            "requests": "https://zenodo.org/api/records/11518348/requests",
+            "reserve_doi": "https://zenodo.org/api/records/11518348/draft/pids/doi",
+            "self": "https://zenodo.org/api/records/11518348",
+            "self_doi": "https://doi.org/10.1055/a-1161-8872",
+            "self_doi_html": "https://zenodo.org/doi/10.1055/a-1161-8872",
+            "self_html": "https://zenodo.org/records/11518348",
+            "self_iiif_manifest": "https://zenodo.org/api/iiif/record:11518348/manifest",
+            "self_iiif_sequence": "https://zenodo.org/api/iiif/record:11518348/sequence/default",
+            "versions": "https://zenodo.org/api/records/11518348/versions"
+          },
+          "metadata": {
+            "access_right": "restricted",
+            "creators": [
+              {
+                "affiliation": "Hospital Universitario Puerta de Hierro Majadahonda",
+                "name": "Alfageme, Dr Fernando",
+                "orcid": "0000-0002-0962-9783"
+              },
+              {
+                "affiliation": "Universidad de Chile",
+                "name": "Wortsman, X"
+              },
+              {
+                "affiliation": "Instituto Pascale, Napoles",
+                "name": "Catalano, O"
+              },
+              {
+                "affiliation": "Hospital Universitario Puerta de Hierro Majadahonda",
+                "name": "ROUSTAN, GASTON",
+                "orcid": "0000-0003-3632-9636"
+              },
+              {
+                "affiliation": "University of Medicine and Pharmacy Iuliu Hatieganu",
+                "name": "Crisan, M"
+              },
+              {
+                "affiliation": "Universitätsklinikum Ulm Klinik für Dermatologie und Allergologie",
+                "name": "Crisan, D"
+              },
+              {
+                "affiliation": "Rambam Medical Center",
+                "name": "Gaitini, DE"
+              },
+              {
+                "affiliation": "Ultrasound, Clinica DKV, Madrid",
+                "name": "Cerezo, E"
+              },
+              {
+                "affiliation": "University of Medicine and Pharmacy, \"Iuliu Hatieganu\", Cluj-Napoca, Romania",
+                "name": "Badea, R"
+              }
+            ],
+            "description": "<p>Dermatologic ultrasound is a recent application of ultrasound for the evaluation of healthy skin and appendages and their diseases. Although the scientific literature regarding this application is still not sufficient for evidence-based guidelines, general recommendations issued by scientific societies are necessary. The EFSUMB (European Federation of Societies for Ultrasound in Medicine and Biology) steering committee for dermatologic ultrasound has developed a series of consensus position statements regarding the main fields of dermatologic ultrasound (technical requirement, normal skin and appendages, inflammatory skin diseases, tumoral skin diseases, aesthetic dermatology and practice-training requirements). This document is the foundation for future evidence-based recommendations and guidelines for dermatologic ultrasound practice.</p>",
+            "doi": "10.1055/a-1161-8872",
+            "journal": {
+              "issue": "1",
+              "pages": "39-47",
+              "title": "Ultraschall Med",
+              "volume": "42"
+            },
+            "keywords": [
+              "Biology",
+              "Humans",
+              "Medicine",
+              "Societies, Medical",
+              "Ultrasonography"
+            ],
+            "language": "eng",
+            "publication_date": "2024-06-07",
+            "relations": {
+              "version": [
+                {
+                  "index": 0,
+                  "is_last": true,
+                  "parent": {
+                    "pid_type": "recid",
+                    "pid_value": "11518347"
+                  }
+                }
+              ]
+            },
+            "resource_type": {
+              "subtype": "article",
+              "title": "Journal article",
+              "type": "publication"
+            },
+            "title": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB) Position Statement on Dermatologic Ultrasound"
+          },
+          "modified": "2024-12-16T13:39:06.833636+00:00",
+          "owners": [
+            {
+              "id": "1044821"
+            }
+          ],
+          "recid": "11518348",
+          "revision": 6,
+          "state": "done",
+          "stats": {
+            "downloads": 3,
+            "unique_downloads": 2,
+            "unique_views": 27,
+            "version_downloads": 3,
+            "version_unique_downloads": 2,
+            "version_unique_views": 27,
+            "version_views": 28,
+            "views": 28
+          },
+          "status": "published",
+          "submitted": true,
+          "swh": null,
+          "title": "European Federation of Societies for Ultrasound in Medicine and Biology (EFSUMB) Position Statement on Dermatologic Ultrasound",
+          "updated": "2024-12-16T13:39:06.833636+00:00"
+        },
+        {
+          "conceptrecid": "1118486",
+          "created": "2017-12-19T13:03:48.059150+00:00",
+          "doi": "10.15557/JoU.2017.0016",
+          "doi_url": "https://doi.org/10.15557/JoU.2017.0016",
+          "files": [
+            {
+              "checksum": "md5:443252350a74a107f36b63d721c760b6",
+              "id": "59356cc0-bdde-4c1c-8c22-95be8e0c1006",
+              "key": "10.15557_JoU.2017.0016.pdf",
+              "links": {
+                "self": "https://zenodo.org/api/records/1118487/files/10.15557_JoU.2017.0016.pdf/content"
+              },
+              "size": 156458
+            }
+          ],
+          "id": 1118487,
+          "links": {
+            "access": "https://zenodo.org/api/records/1118487/access",
+            "access_grants": "https://zenodo.org/api/records/1118487/access/grants",
+            "access_links": "https://zenodo.org/api/records/1118487/access/links",
+            "access_request": "https://zenodo.org/api/records/1118487/access/request",
+            "access_users": "https://zenodo.org/api/records/1118487/access/users",
+            "archive": "https://zenodo.org/api/records/1118487/files-archive",
+            "archive_media": "https://zenodo.org/api/records/1118487/media-files-archive",
+            "communities": "https://zenodo.org/api/records/1118487/communities",
+            "communities-suggestions": "https://zenodo.org/api/records/1118487/communities-suggestions",
+            "doi": "https://doi.org/10.15557/JoU.2017.0016",
+            "draft": "https://zenodo.org/api/records/1118487/draft",
+            "file_modification": "https://zenodo.org/api/records/1118487/file-modification",
+            "files": "https://zenodo.org/api/records/1118487/files",
+            "latest": "https://zenodo.org/api/records/1118487/versions/latest",
+            "latest_html": "https://zenodo.org/records/1118487/latest",
+            "media_files": "https://zenodo.org/api/records/1118487/media-files",
+            "parent": "https://zenodo.org/api/records/1118486",
+            "parent_html": "https://zenodo.org/records/1118486",
+            "preview_html": "https://zenodo.org/records/1118487?preview=1",
+            "quota_increase": "https://zenodo.org/api/records/1118487/quota-increase",
+            "request_deletion": "https://zenodo.org/api/records/1118487/request-deletion",
+            "requests": "https://zenodo.org/api/records/1118487/requests",
+            "reserve_doi": "https://zenodo.org/api/records/1118487/draft/pids/doi",
+            "self": "https://zenodo.org/api/records/1118487",
+            "self_doi": "https://doi.org/10.15557/JoU.2017.0016",
+            "self_doi_html": "https://zenodo.org/doi/10.15557/JoU.2017.0016",
+            "self_html": "https://zenodo.org/records/1118487",
+            "self_iiif_manifest": "https://zenodo.org/api/iiif/record:1118487/manifest",
+            "self_iiif_sequence": "https://zenodo.org/api/iiif/record:1118487/sequence/default",
+            "thumbnails": {
+              "10": "https://zenodo.org/api/iiif/record:1118487:10.15557_JoU.2017.0016.pdf/full/%5E10,/0/default.jpg",
+              "100": "https://zenodo.org/api/iiif/record:1118487:10.15557_JoU.2017.0016.pdf/full/%5E100,/0/default.jpg",
+              "1200": "https://zenodo.org/api/iiif/record:1118487:10.15557_JoU.2017.0016.pdf/full/%5E1200,/0/default.jpg",
+              "250": "https://zenodo.org/api/iiif/record:1118487:10.15557_JoU.2017.0016.pdf/full/%5E250,/0/default.jpg",
+              "50": "https://zenodo.org/api/iiif/record:1118487:10.15557_JoU.2017.0016.pdf/full/%5E50,/0/default.jpg",
+              "750": "https://zenodo.org/api/iiif/record:1118487:10.15557_JoU.2017.0016.pdf/full/%5E750,/0/default.jpg"
+            },
+            "versions": "https://zenodo.org/api/records/1118487/versions"
+          },
+          "metadata": {
+            "access_right": "open",
+            "creators": [
+              {
+                "affiliation": "Department of Genetics and Pathomorphology of the Pomeranian Medical University, Self-Education Ultrasound Study Group, Szczecin, Poland",
+                "name": "Smereczyński, Andrzej"
+              },
+              {
+                "affiliation": "Department of Genetics and Pathomorphology of the Pomeranian Medical University, Self-Education Ultrasound Study Group, Szczecin, Poland",
+                "name": "Kołaczyk, Katarzyna"
+              }
+            ],
+            "description": "An important paper describing the Standards of the Polish Ultrasound Society regarding the assessment of portal and hepatic vasculature was published in the Journal of Ultrasonography. Due to the multiplicity of morphological and hemodynamic data required, the time needed to obtain these data and the legal responsibility of doctors for the results, there seems to be a need to determine a clear range of the assessed parameters depending on the reference level of a given healthcare facility. Therefore, the aim of this paper was to transfer the recommendations of the European Federation of Societies for Ultrasound in Medicine and Biology, which determine the range of the evaluated ultrasonographic parameters in portal hypertension depending on the diagnostic reference level, into Polish reality. European healthcare institutions are characterized by a clear three-level reference network. Due to the lack of a similar division in Poland, we propose our own classification of the competence of medical entities. The first reference level: ultrasound assessments in a primary health care setting (performed by GPs, emergency physicians, non-specialist private practice physicians, non-specialist practice physicians); at least one mid-class ultrasound scanner with pulsed and color Doppler options, equipped with convex 3–5 MHz and linear 7–12 MHz transducers should be available at physician's disposal. The second reference level: ultrasound assessments in the hospital setting and specialist outpatient clinics, performed by specialist private practice physicians, radiologists, gastroenterologists and hepatologists; top class (premium) digital ultrasound scanner should be available at physician's disposal. Third reference level: ultrasound assessments performed in gastroenterology, hepatology and liver surgery departments as well as their specialist outpatient clinics; physicians should use top class digital ultrasound equipment. At every reference level, physicians performing abdominal ultrasound should have the appropriate certification to perform such an assessment or specialize in gastrointestinal diagnosis.",
+            "doi": "10.15557/JoU.2017.0016",
+            "journal": {
+              "issue": "69",
+              "title": "Journal of Ultrasonography",
+              "volume": "17"
+            },
+            "keywords": [
+              "portal hypertension",
+              "liver",
+              "spleen",
+              "morphological parameters",
+              "hemodynamic parameters"
+            ],
+            "license": {
+              "id": "cc-by-4.0"
+            },
+            "publication_date": "2017-06-30",
+            "relations": {
+              "version": [
+                {
+                  "index": 0,
+                  "is_last": true,
+                  "parent": {
+                    "pid_type": "recid",
+                    "pid_value": "1118486"
+                  }
+                }
+              ]
+            },
+            "resource_type": {
+              "subtype": "article",
+              "title": "Journal article",
+              "type": "publication"
+            },
+            "title": "Detailed EFSUM recommendations on the scope of ultrasound assessment in patients with portal hypertension considering the diagnostic reference level"
+          },
+          "modified": "2024-08-02T21:46:29.343188+00:00",
+          "owners": [
+            {
+              "id": "39432"
+            }
+          ],
+          "recid": "1118487",
+          "revision": 8,
+          "state": "done",
+          "stats": {
+            "downloads": 108,
+            "unique_downloads": 107,
+            "unique_views": 590,
+            "version_downloads": 108,
+            "version_unique_downloads": 107,
+            "version_unique_views": 590,
+            "version_views": 669,
+            "views": 669
+          },
+          "status": "published",
+          "submitted": true,
+          "swh": null,
+          "title": "Detailed EFSUM recommendations on the scope of ultrasound assessment in patients with portal hypertension considering the diagnostic reference level",
+          "updated": "2024-08-02T21:46:29.343188+00:00"
+        }
+      ],
+      "total": 10547
+    },
+    "links": {
+      "next": "https://zenodo.org/api/records?page=2&q=%2210.1016/j.brs.2026.103145%22+OR+%22Charlotte+Smets%22+ultrasound&size=20&sort=bestmatch",
+      "self": "https://zenodo.org/api/records?page=1&q=%2210.1016/j.brs.2026.103145%22+OR+%22Charlotte+Smets%22+ultrasound&size=20&sort=bestmatch"
+    }
+  },
+  "response_sha256": "79be6503c35f2ffc088c33bcbb882170bc60aa137faef595c6162e70aee4ed61",
+  "status": "ok",
+  "url": "https://zenodo.org/api/records?q=%2210.1016%2Fj.brs.2026.103145%22+OR+%22Charlotte+Smets%22+ultrasound&size=20"
+}

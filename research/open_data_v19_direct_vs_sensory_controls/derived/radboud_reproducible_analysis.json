@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "dataset": "Radboud Repository 10.34973/jh6z-yh31",
+  "license": "CC BY 4.0",
+  "endpoint": "participant-level median MEP peak-to-peak square-root baseline-corrected percentage",
+  "unit_of_analysis": "human participant, not animal and not DN cell",
+  "experiment_i_participant_count": 12,
+  "experiment_ii_participant_count": 27,
+  "experiment_iv_participant_count": 12,
+  "comparisons": [
+    {
+      "left": "500ms_TUS",
+      "right": "Baseline",
+      "available": true,
+      "n_participants": 12,
+      "metric": "median_p2p_sqrt_baseCor",
+      "mean_difference": -12.13907006889667,
+      "bootstrap_95_ci": [
+        -23.41708870214027,
+        -1.4943300854356074
+      ],
+      "ci_excludes_zero": true
+    },
+    {
+      "left": "500ms_AC",
+      "right": "Baseline",
+      "available": true,
+      "n_participants": 12,
+      "metric": "median_p2p_sqrt_baseCor",
+      "mean_difference": -14.044776247812946,
+      "bootstrap_95_ci": [
+        -25.097665204780018,
+        -3.3431838645358773
+      ],
+      "ci_excludes_zero": true
+    },
+    {
+      "left": "500ms_Sham",
+      "right": "Baseline",
+      "available": true,
+      "n_participants": 12,
+      "metric": "median_p2p_sqrt_baseCor",
+      "mean_difference": -12.550775304405612,
+      "bootstrap_95_ci": [
+        -21.976846814922126,
+        -2.7106787310489575
+      ],
+      "ci_excludes_zero": true
+    },
+    {
+      "left": "500ms_TUS",
+      "right": "500ms_AC",
+      "available": true,
+      "n_participants": 12,
+      "metric": "median_p2p_sqrt_baseCor",
+      "mean_difference": 1.9057061789162748,
+      "bootstrap_95_ci": [
+        -9.883321939215078,
+        14.13259292904674
+      ],
+      "ci_excludes_zero": false
+    },
+    {
+      "left": "500ms_TUS",
+      "right": "500ms_Sham",
+      "available": true,
+      "n_participants": 12,
+      "metric": "median_p2p_sqrt_baseCor",
+      "mean_difference": 0.41170523550894167,
+      "bootstrap_95_ci": [
+        -7.3675895896173405,
+        8.257281644304364
+      ],
+      "ci_excludes_zero": false
+    },
+    {
+      "left": "500ms_TUS_Mask",
+      "right": "500ms_TUS",
+      "available": true,
+      "n_participants": 12,
+      "metric": "median_p2p_sqrt_baseCor",
+      "mean_difference": 2.7755286458593975,
+      "bootstrap_95_ci": [
+        -8.954851450792768,
+        14.175901409789384
+      ],
+      "ci_excludes_zero": false
+    },
+    {
+      "left": "TUS_06W_NM",
+      "right": "AC_06W_NM",
+      "available": true,
+      "n_participants": 27,
+      "metric": "median_p2p_sqrt_baseCor",
+      "mean_difference": 4.334571950495126,
+      "bootstrap_95_ci": [
+        0.5148847251141122,
+        8.396478405615996
+      ],
+      "ci_excludes_zero": true
+    },
+    {
+      "left": "TUS_19W_NM",
+      "right": "AC_19W_NM",
+      "available": true,
+      "n_participants": 27,
+      "metric": "median_p2p_sqrt_baseCor",
+      "mean_difference": -2.978468038719424,
+      "bootstrap_95_ci": [
+        -7.3332196438419786,
+        0.9269897720604665
+      ],
+      "ci_excludes_zero": false
+    },
+    {
+      "left": "TUS_06W_M",
+      "right": "AC_06W_M",
+      "available": true,
+      "n_participants": 27,
+      "metric": "median_p2p_sqrt_baseCor",
+      "mean_difference": -0.1751012497061616,
+      "bootstrap_95_ci": [
+        -3.0714411944969098,
+        2.7506046002261155
+      ],
+      "ci_excludes_zero": false
+    },
+    {
+      "left": "TUS_19W_M",
+      "right": "AC_19W_M",
+      "available": true,
+      "n_participants": 27,
+      "metric": "median_p2p_sqrt_baseCor",
+      "mean_difference": -1.1211249125207539,
+      "bootstrap_95_ci": [
+        -5.246924338711719,
+        3.0294290721557786
+      ],
+      "ci_excludes_zero": false
+    },
+    {
+      "left": "TUS_06W_NM",
+      "right": "Sham",
+      "available": true,
+      "n_participants": 27,
+      "metric": "median_p2p_sqrt_baseCor",
+      "mean_difference": 4.588301479142024,
+      "bootstrap_95_ci": [
+        0.7177777996828735,
+        8.605216656329821
+      ],
+      "ci_excludes_zero": true
+    },
+    {
+      "left": "TUS_19W_NM",
+      "right": "Sham",
+      "available": true,
+      "n_participants": 27,
+      "metric": "median_p2p_sqrt_baseCor",
+      "mean_difference": -0.6221633748409664,
+      "bootstrap_95_ci": [
+        -4.571420670596726,
+        3.2608840755981663
+      ],
+      "ci_excludes_zero": false
+    }
+  ],
+  "trend_interpretation": {
+    "tus_suppressed_against_baseline_in_experiment_i": true,
+    "active_control_also_suppressed_against_baseline": true,
+    "sound_sham_also_suppressed_against_baseline": true,
+    "tus_separable_from_active_control": false,
+    "tus_separable_from_sound_sham": false,
+    "interpretation": "In the downloaded paired human data, the Experiment I TUS effect is directionally similar to active-control and sound-sham effects, while TUS-versus-control contrasts do not exclude zero. This supports an auditory/peripheral-confound concern, not a direct neural or DN mechanism."
+  },
+  "forbidden_inference": [
+    "Do not map human MEP effects to DN_E, DN_I_local or DN_I_NO.",
+    "Do not use participant-level MEP effect sizes to fit ultrasound membrane or network parameters.",
+    "Do not claim somatosensory exclusion because this dataset lacks an isolated somatosensory-only arm."
+  ]
+}

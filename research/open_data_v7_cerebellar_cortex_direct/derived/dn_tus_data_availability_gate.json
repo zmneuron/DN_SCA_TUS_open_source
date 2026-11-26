@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "generated_date": "2026-07-30",
+  "status": "blocked_no_public_direct_dn_ultrasound_data",
+  "source_count": 8,
+  "public_raw_source_count": 5,
+  "aggregate_only_source_count": 3,
+  "verified_direct_dn_ultrasound_source_count": 0,
+  "metadata_candidate_count": 271,
+  "metadata_tier_a_candidate_count": 1,
+  "direct_dn_optimization_allowed": false,
+  "formal_calibration_allowed": false,
+  "formal_registered_dn_acoustic_field_available": false,
+  "formal_sca_tus_efficacy_data_available": false,
+  "sources": [
+    {
+      "source_id": "zenodo-4976718-dcn-synchrony",
+      "route": "real_DCN_non_ultrasound_electrophysiology",
+      "availability": "public_raw",
+      "formal_direct_dn_ultrasound": false,
+      "allowed_use": "Constrain DN pause, inhibition and rebound trend plausibility under synchronized Purkinje complex-spike events."
+    },
+    {
+      "source_id": "zenodo-14004997-trpc6",
+      "route": "direct_cellular_non_DN_ultrasound_blockade",
+      "availability": "public_raw",
+      "formal_direct_dn_ultrasound": false,
+      "allowed_use": "Cellular direct-mechanism evidence from non-DN preparations; no DN subtype amplitude transfer."
+    },
+    {
+      "source_id": "radboud-jh6z-yh31",
+      "route": "auditory_masking",
+      "availability": "public_raw",
+      "formal_direct_dn_ultrasound": false,
+      "allowed_use": "Human motor-cortex outcome and auditory controls; no DN or animal direct-mechanism transfer."
+    },
+    {
+      "source_id": "harvard-dvn-380AEI",
+      "route": "somatosensory_target_auditory_projection",
+      "availability": "public_raw",
+      "formal_direct_dn_ultrasound": false,
+      "allowed_use": "Human S1/VPL FEP residual after projection onto independent auditory evoked templates; not proof of peripheral somatosensory or DN-direct causality."
+    },
+    {
+      "source_id": "research-square-rs-8129088-v1-lcn-auditory-aggregate",
+      "route": "LCN_AUD_sham_network_disambiguation",
+      "availability": "aggregate_public_raw_upon_request",
+      "formal_direct_dn_ultrasound": false,
+      "allowed_use": "Qualitative competition between auditory-only, target-only and convergent network models.; Direction and time-window checks for LCN-to-DTC network engagement.; Design of a future same-animal DN-focus versus auditory-control matrix."
+    },
+    {
+      "source_id": "cerebellar-cortex-direct-cellular-public-metadata-v1",
+      "route": "direct_cerebellar_cortex_GrC_PC_response",
+      "availability": "aggregate_public_no_cell_table_located",
+      "formal_direct_dn_ultrasound": false,
+      "allowed_use": "Qualitative direct-cerebellar-cell mechanism support.; Prior that PC recruitment can mediate indirect DN suppression or biphasic responses.; Direction and focality trend checks without amplitude transfer."
+    },
+    {
+      "source_id": "pmc12721916-rat-skull-acoustic-aggregate-v1",
+      "route": "real_rat_skull_hydrophone_acoustic_prior",
+      "availability": "aggregate_public_raw_upon_request",
+      "formal_direct_dn_ultrasound": false,
+      "formal_registered_dn_acoustic_field": false,
+      "allowed_use": "Priors for rat-skull attenuation, broadening and focal-shift uncertainty.; Reject acoustic models that ignore skull-dependent pressure loss.; Design hydrophone and grid-convergence acceptance criteria."
+    },
+    {
+      "source_id": "elife-91483-cerebellar-nuclei-disease-signatures-v1",
+      "route": "real_awake_cerebellar_nuclei_disease_state_constraints",
+      "availability": "public_raw",
+      "formal_direct_dn_ultrasound": false,
+      "formal_sca_tus_efficacy": false,
+      "allowed_use": "Define qualitative and animal-level trend targets for cerebellar-nuclei disease-state validation.; Reject SCA efficacy claims based only on average DN firing rate.; Select enhancement, suppression or biphasic testing according to baseline spike signature."
+    }
+  ],
+  "evidence_dimensions": {
+    "direct_dn_ultrasound": "absent",
+    "registered_dn_selective_3d_acoustic_field": "absent",
+    "rat_skull_acoustic_propagation_prior": "aggregate_real_data_available_raw_scans_upon_request",
+    "cerebellar_nuclei_disease_state": "public_real_source_data_available",
+    "disease_animal_tus_efficacy": "absent"
+  },
+  "stop_rule": "A metadata Tier-A candidate is not formal evidence. Direct-DN optimization remains blocked until public or locally acquired identity-resolved DN ultrasound traces include matched auditory, somatosensory and off-focus controls.",
+  "next_data_request": {
+    "priority_source": "10.21203/rs.3.rs-8129088/v1",
+    "requested_assets": [
+      "trial-level three-channel EEG for baseline, sham, LCN and AUD sessions",
+      "animal and session pairing table",
+      "stimulation trigger timestamps",
+      "hydrophone calibration traces and uncertainty",
+      "analysis scripts used for ERP, power and ITPC"
+    ],
+    "expected_value": "Can test convergent network trends, but still cannot establish direct DN cellular mechanisms without DN recordings.",
+    "request_package": [
+      "research/open_data_v6_lcn_convergent/data_request/README.md",
+      "research/open_data_v6_lcn_convergent/data_request/requested_data_manifest.template.json",
+      "research/open_data_v6_lcn_convergent/data_request/author_request_draft.md"
+    ],
+    "manifest_validator": "scripts/research/validate_lcn_auditory_requested_manifest.py"
+  },
+  "source_hashes": {
+    "research/open_data_v5_goal/derived/web_evidence_inventory.json": "7530597bbceaa6f110540220d36c3cb89259fe59159a359e918ca2e6dc3764ce",
+    "research/open_data_v4_disambiguation/derived/direct_sensory_disambiguation_gate.json": "cd3bbf38b9fec57837c2c16e5ca8bb8a239e6e476202f479b0a47d405f248c89",
+    "research/open_data_v5_goal/derived/dcn_synchrony_trend_constraint.json": "311acc52e6e3bb2efc49e197f5a8b2fcb71c9af971ac0385a42d5382e9343bdb",
+    "research/open_data_v6_lcn_convergent/derived/lcn_auditory_convergent_evidence.json": "a9c7d47e7efcb043ddc23cb72f1f1e868abc2f733bc723c7a1b582173bf64646",
+    "research/open_data_v7_cerebellar_cortex_direct/derived/cerebellar_cortex_direct_evidence.json": "61f183d649f4d464333237de2c72c0675f536306b90476e365439bd243da2e01",
+    "research/open_data_v8_rat_skull_acoustics/derived/rat_skull_acoustic_prior.json": "e1f8c66e162e268076f0eb9de15bdabedf1e4158f45a324d7719dc58435ea333",
+    "research/open_data_v9_ataxia_cn_signatures/derived/ataxia_cn_state_constraints.json": "95dd63ee529551857db8ae0beddc0be02eddc7bc831d54fedd706972bf723fe4"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "generated_at_utc": "2026-06-15T01:56:30Z",
+  "module": "58_dn_direct_tus_real_trajectory_pack_contract",
+  "seed": 580001,
+  "claim_boundary": "real trajectory data-pack contract only; no network run, no DN57 scoring, no accepted windows",
+  "source_paths": {
+    "dn56_schema": "source-workspace:\\paper_results\\56_dn_direct_tus_real_biophysical_network_rerun_protocol\\dn56_required_trajectory_schema.csv",
+    "dn57_summary": "source-workspace:\\paper_results\\57_dn_direct_tus_real_trajectory_gate_scorer\\dn57_real_trajectory_gate_scorer_summary.json",
+    "trajectory_input": "source-workspace:\\paper_results\\58_dn_direct_tus_real_trajectory_pack_contract\\real_trajectory_input_template.csv",
+    "template": "source-workspace:\\paper_results\\58_dn_direct_tus_real_trajectory_pack_contract\\real_trajectory_input_template.csv"
+  },
+  "trajectory_template_field_count": 37,
+  "paired_condition_requirement_count": 8,
+  "exporter_requirement_count": 10,
+  "input_row_count": 0,
+  "trajectory_pack_compliance_pass_all": false,
+  "compliance_audit_count": 12,
+  "compliance_pass_count": 2,
+  "compliance_blocked_count": 10,
+  "blocked_audits": [
+    "row_count",
+    "required_fields",
+    "four_required_conditions",
+    "three_dn_cell_types",
+    "paired_group_complete",
+    "same_seed_within_group",
+    "same_parameter_within_group",
+    "no_duplicate_condition_cell_rows",
+    "real_provenance_type",
+    "real_source_type"
+  ],
+  "ready_for_dn57_scoring": false,
+  "dn57_scoring_invoked": false,
+  "network_rerun_invoked": false,
+  "mechanism_calibrated_accepted_count": 0,
+  "synthetic_proxy_can_satisfy_contract": false,
+  "next_required_action": "Fill real_trajectory_input_template.csv with externally generated real trajectories and rerun DN58."
+}

@@ -1,0 +1,2770 @@
+--- a/legacy_runtime/run_batch_tus.py
++++ b/legacy_runtime/run_batch_tus.py
+@@ -42,6 +42,8 @@
+     MechanisticRuntimePlan,
+     build_mechanistic_runtime_plan,
+ )
++from dn_sca_tus.stimulation.exposure import resolve_exposure
++from dn_sca_tus.stimulation.mechanistic import load_mechanistic_protocol
+ 
+ # --- Import Core Logic from auto_tune ---
+ from auto_tune import (
+@@ -1160,6 +1162,25 @@
+     return source
+ 
+ 
++def apply_mechanistic_reversals(nest_instance, type_to_gids, plan):
++    """Apply the producing asset's reversal and read every target neuron back."""
++    report = {}
++    for cell_type, values in plan.metadata["effective_reversals_by_cell_type"].items():
++        if not all(np.isfinite(float(value)) for value in values.values()):
++            raise ValueError("Non-finite mechanism reversal")
++        gids = [int(gid) for gid in type_to_gids[cell_type]]
++        nodes = nest_instance.NodeCollection(gids)
++        nodes.set(dict(values))
++        observed = {}
++        for key, expected in values.items():
++            readback = np.atleast_1d(nodes.get(key)).astype(float)
++            if readback.size != len(nodes) or not np.allclose(readback, expected, rtol=0, atol=1e-9):
++                raise RuntimeError(f"NEST reversal readback mismatch: {cell_type}.{key}")
++            observed[key] = readback.tolist()
++        report[cell_type] = {"gids": gids, "requested": dict(values), "readback": observed}
++    return report
++
++
+ def inject_mechanistic_tus(
+     nest_instance,
+     type_to_gids: Mapping[str, object],
+@@ -1195,7 +1216,16 @@
+         "spatial_sampling_used": False,
+         "targeting_gate_pass": None,
+     }
++    exposure = None
+     if spatial_enabled:
++        if str(config.get("dn_tus_evidence_mode", "hypothesis_only")) == "formal" and (
++            acoustic_field.metadata.get("simulation_kind") == "deterministic_fixture"
++            or acoustic_field.metadata.get("formal_use_allowed") is not True
++        ):
++            raise RuntimeError("blocked_acoustic_targeting: field is not eligible for formal exposure")
++        protocol = load_mechanistic_protocol(_mechanistic_protocol_path(config), verify_assets=True,
++                                            evidence_mode=str(config.get("mechanistic_evidence_mode", "hypothesis-only")))
++        exposure = resolve_exposure(protocol, acoustic_field)
+         placement_alignment = validate_tus_position_gid_alignment(
+             dict(placement_positions_by_type),
+             dict(type_to_gids),
+@@ -1245,6 +1275,7 @@
+                 f"is {selectivity_ratio:.6g}, exceeding {selectivity_limit:.6g}"
+             )
+ 
++    effective_parameters = apply_mechanistic_reversals(nest_instance, type_to_gids, plan)
+     stimulated: dict[str, list[int]] = {}
+     transports: dict[str, dict[str, object]] = {}
+     for cell_type in MECHANISTIC_DN_CELL_TYPES:
+@@ -1270,6 +1301,7 @@
+                         candidate: representative_pressure
+                         for candidate in MECHANISTIC_DN_CELL_TYPES
+                     },
++                    exposure_record=exposure,
+                 )
+                 cell_groups.append(
+                     (
+@@ -1331,6 +1363,8 @@
+     metadata.update(
+         {
+             "protocol_id": plan.protocol_id,
++            "effective_neuron_parameters": effective_parameters,
++            "exposure_record": exposure or plan.metadata["exposure_record"],
+             "mode": plan.mode,
+             "conductance_transport_ports": dict(CONDUCTANCE_PORTS),
+             "i_stim_port_used": False,
+@@ -2368,7 +2402,11 @@
+                     complete_direct_ablation = bool(
+                         active_ablations
+                         & {
++                            "direct_all_off",
+                             "fast_mechano_excitation_off",
++                            "potassium_us_off",
++                            "potassium_ahp_off",
++                            "dn_i_local_response_off",
+                             "slow_tonic_gaba_off",
+                             "astrocytic_state_off",
+                         }
+@@ -2502,6 +2540,9 @@
+                     meta.attrs["module_name"] = module_name
+                     meta.attrs["source_scaffold"] = hdf5_file
+                     meta.attrs["duration_ms"] = TUS_CONFIG["sim_duration"]
++                    meta.attrs["population_gids_json"] = _json_dumps_safe({
++                        name: [int(gid) for gid in gids] for name, gids in type_to_gids.items()
++                    })
+                     meta.attrs["tus_enabled"] = tus_enabled
+                     meta.attrs["selected_hdf5"] = str(selected_hdf5 or "")
+                     meta.attrs["search_pattern"] = str(TUS_CONFIG["search_pattern"])
+@@ -2764,10 +2805,13 @@
+ 
+                             r_name = f"{source_label}_{rec_id}_{rec_model}"
+                             status = target_nc.get("events")
+-                            if not status or len(status["times"]) == 0:
++                            if not status:
+                                 continue
+ 
+                             ds = grp_rec.create_group(r_name)
++                            ds.attrs["recorded_neuron_ids"] = np.asarray(conn_nodes, dtype=np.int64)
++                            ds.attrs["recording_start_ms"] = float(target_nc.get("start"))
++                            ds.attrs["recording_stop_ms"] = min(float(target_nc.get("stop")), float(sim_duration))
+                             ds.create_dataset("times", data=status["times"], compression="gzip")
+                             ds.create_dataset("senders", data=status["senders"], compression="gzip")
+ 
+--- a/model_registry.yaml
++++ b/model_registry.yaml
+@@ -39,6 +39,7 @@
+     evidence_level: candidate
+     biological_object: Reduced normal PC-DN_E-DN_I_local-DN_I_NO-IO network
+     mathematical_abstraction: Three-class DN BSB scaffold with NEST enhanced-EGLIF point neurons and protocol-gated calibration
++    capabilities: [three_class_dn, physiology_protocols_required]
+     configuration: models/mainline/normal_v2.yaml
+     scaffold: assets/scaffolds/dentate_nucleus_normal_v2.hdf5
+     parameters: models/mainline/normal_v2_parameters.json
+@@ -63,6 +64,7 @@
+     evidence_level: hypothesis_only
+     biological_object: Normal V2 PC-DN_E-DN_I_local-DN_I_NO-IO network exposed to a shared deep-DN acoustic field
+     mathematical_abstraction: Three independent evidence-bounded phenomenological DN ultrasound adapters on the frozen normal V2 network
++    capabilities: [three_class_dn, physiology_protocols_required]
+     configuration: models/mainline/normal_v2.yaml
+     scaffold: assets/scaffolds/dentate_nucleus_normal_v2.hdf5
+     parameters: models/mainline/normal_v2_parameters.json
+@@ -90,6 +92,7 @@
+     evidence_level: hypothesis_only
+     biological_object: Normal V2 PC-DN_E-DN_I_local-DN_I_NO-IO network with competing direct, inhibitory, glial and sensory ultrasound mechanisms
+     mathematical_abstraction: Frozen normal V2 network with evidence-gated fast, potassium and tonic-GABA conductances plus an explicit sensory-drive proxy
++    capabilities: [three_class_dn, physiology_protocols_required]
+     configuration: models/mainline/normal_v2.yaml
+     scaffold: assets/scaffolds/dentate_nucleus_normal_v2.hdf5
+     parameters: models/mainline/normal_v2_parameters.json
+@@ -121,6 +124,7 @@
+     evidence_level: hypothesis_only
+     biological_object: Normal V2 PC-DN_E-DN_I_local-DN_I_NO-IO network with independent direct DN, auditory, vestibular and somatosensory routes
+     mathematical_abstraction: Frozen normal V2 enhanced-EGLIF network with independent DN conductances, multi-route sensory proxies and versioned evidence-bounded protocols
++    capabilities: [three_class_dn, physiology_protocols_required]
+     configuration: models/mainline/normal_v2.yaml
+     scaffold: assets/scaffolds/dentate_nucleus_normal_v2.hdf5
+     parameters: models/mainline/normal_v2_parameters.json
+@@ -161,6 +165,7 @@
+     evidence_level: hypothesis_only
+     biological_object: Frozen normal V2 PC-DN_E-DN_I_local-DN_I_NO-IO network evaluated against cross-region open tFUS time courses and cerebellar-nuclei non-ultrasound priors
+     mathematical_abstraction: Mechanistic V2 direct, K/AHP, tonic-GABA and sensory-route competition with immutable open-data transfer restrictions
++    capabilities: [three_class_dn, physiology_protocols_required]
+     configuration: models/mainline/normal_v2.yaml
+     scaffold: assets/scaffolds/dentate_nucleus_normal_v2.hdf5
+     parameters: models/mainline/normal_v2_parameters.json
+@@ -212,6 +217,7 @@
+     evidence_level: hypothesis_only
+     biological_object: Frozen normal V2 network with only Purkinje-to-DN_E synaptic transmission disabled
+     mathematical_abstraction: Same-scaffold same-seed causal network ablation for testing the functional contribution of the PC-to-DN_E pathway
++    capabilities: [three_class_dn, physiology_protocols_required]
+     configuration: models/mainline/normal_v2.yaml
+     scaffold: assets/scaffolds/dentate_nucleus_normal_v2.hdf5
+     parameters: models/mainline/normal_v2_parameters.json
+--- /dev/null
++++ b/scripts/research/reanalyze_modeling_revision.py
+@@ -0,0 +1,146 @@
++"""Inventory historical runs and reanalyze raw spikes into a separate directory."""
++from __future__ import annotations
++
++import argparse
++import csv
++from dataclasses import replace
++import json
++from pathlib import Path
++
++import numpy as np
++
++from dn_sca_tus.analysis import analyze_run
++from dn_sca_tus.analysis.core import simulation_h5_files
++from dn_sca_tus.assets import sha256_file
++from dn_sca_tus.stimulation.mechanistic import load_mechanistic_protocol
++from dn_sca_tus.stimulation.mechanistic_runtime import build_mechanistic_runtime_plan
++from dn_sca_tus.validation.core import validate_run
++
++
++def csv_rows(path):
++    if not path.is_file(): return []
++    with path.open(newline="", encoding="utf-8-sig") as f: return list(csv.DictReader(f))
++
++
++def dynamic_impact(cfg, run):
++    """Classify affected inputs, honoring executed modes and asset-zero controls.
++
++    This recomputes small conductance waveforms, never a network. It compares the
++    audited pre-revision flag behavior with the corrected behavior at nominal
++    pressure; it does not validate historical spatial exposure or biology.
++    """
++    model_id = str(cfg.get("module_name", "unknown"))
++    if cfg.get("tus_model") != "dn_mechanistic_conductance":
++        return {"dynamic_action": "no_identified_injection_change",
++                "scope_note": "Historical PC-targeted calibrated overlay; not direct DN treatment." if "sca_tus_overlay" in model_id else ""}
++    path = Path(cfg.get("dn_tus_protocol_path", cfg.get("mechanistic_protocol_path", "")))
++    try:
++        if not path.is_file():
++            raise ValueError("protocol_source_unavailable")
++        provenance_path = run / "provenance.json"
++        hashes = json.loads(provenance_path.read_text()).get("input_hashes", {}) if provenance_path.is_file() else {}
++        if hashes.get(str(path)) != sha256_file(path):
++            raise ValueError("archived_protocol_hash_missing_or_mismatched")
++        protocol = load_mechanistic_protocol(path, verify_assets=True, evidence_mode="hypothesis-only")
++        mode = cfg.get("tus_surrogate_mode", "combined")
++        flags = set(protocol.active_ablations)
++        formerly_ignored = {"direct_all_off", "sensory_all_off", "dn_i_local_response_off", "dn_i_local_to_dn_e_off"}
++        if protocol.suppression_mechanism in {"biphasic_AHP", "local_inhibitory_recruitment"}:
++            formerly_ignored.add("fast_mechano_excitation_off")
++        old = build_mechanistic_runtime_plan(replace(protocol, active_ablations=tuple(sorted(flags - formerly_ignored))), mode=mode)
++        new = build_mechanistic_runtime_plan(protocol, mode=mode)
++        reasons = []
++        channel_reversals = {"g_fast_ns": ("E_fast", 0.), "g_k_us_ns": ("E_K_US", -80.), "g_gaba_tonic_ns": ("E_GABA_tonic", -80.)}
++        changed_channels, changed_reversals = set(), set()
++        for cell in new.waveforms:
++            for channel, (reversal, old_default) in channel_reversals.items():
++                a, b = getattr(old.waveforms[cell], channel), getattr(new.waveforms[cell], channel)
++                if not np.array_equal(a, b): changed_channels.add(channel)
++                if np.any(b) and new.metadata["effective_reversals_by_cell_type"][cell][reversal] != old_default:
++                    changed_reversals.add(reversal)
++        if changed_channels: reasons.append("corrected_final_conductance:" + "+".join(sorted(changed_channels)))
++        if not np.array_equal(old.sensory_rate_hz, new.sensory_rate_hz): reasons.append("corrected_sensory_ablation")
++        if changed_reversals: reasons.append("corrected_active_reversal:" + "+".join(sorted(changed_reversals)))
++        for flag, parameter in (("dn_i_local_to_dn_e_off", "w__dn_inhibitory_local_to_excitatory"), ("no_io_off", "w__dn_inhibitory_nucleo_olivary_to_io")):
++            if flag in flags and cfg.get("mechanistic_network_ablation_overrides", {}).get(parameter) != 0.:
++                reasons.append("network_ablation_missing:" + flag)
++        asset_zero = protocol.suppression_mechanism == "biphasic_AHP" and not any(np.any(w.g_fast_ns) for w in old.waveforms.values()) and mode in {"direct_only", "combined", "direct_plus_sensory"}
++        return {"dynamic_action": "requires_selective_rerun" if reasons else "no_identified_injection_change",
++                "dynamic_reasons": ";".join(reasons), "executed_mode": mode,
++                "asset_zero_fast_control_preserved": asset_zero,
++                "scope_note": "Hash-matched protocol/assets; nominal-input comparison of audited flag behavior. Historical field lacks qualified source reference; no formal targeting claim. Asset-zero controls remain distinct from flags."}
++    except (ValueError, KeyError, OSError, TypeError) as exc:
++        return {"dynamic_action": "insufficient_source_metadata", "dynamic_reasons": str(exc),
++                "scope_note": "No injection conclusion inferred without matching protocol source."}
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--output", type=Path, required=True)
++    parser.add_argument("--inventory-only", action="store_true", help="Refresh impact metadata without repeating spike analysis")
++    args = parser.parse_args()
++    root = Path(__file__).resolve().parents[2]
++    args.output.mkdir(parents=True, exist_ok=True)
++    inventory, differences = [], []
++    previous_inventory = {row["run"]: row for row in csv_rows(args.output / "affected_runs.csv")}
++    if args.inventory_only and not previous_inventory:
++        raise ValueError("--inventory-only requires an existing affected_runs.csv")
++    runs = sorted([*root.joinpath("runs").rglob("worker_config.json"), *root.joinpath("results").rglob("worker_config.json")])
++    for index, path in enumerate(runs):
++        run = path.parent
++        cfg = json.loads(path.read_text())
++        if args.inventory_only:
++            if str(run) not in previous_inventory:
++                raise ValueError(f"New run requires analysis inventory: {run}")
++            record = previous_inventory[str(run)]
++            if int(record["h5_count"]): record.update(dynamic_impact(cfg, run))
++            inventory.append(record)
++            continue
++        data = simulation_h5_files(run)
++        model_id = str(cfg.get("module_name", "unknown"))
++        record = {"run": str(run), "model_id": model_id, "h5_count": len(data),
++                  "n_runs_requested": cfg.get("n_runs", 1), "analysis_action": "no_raw_output",
++                  "dynamic_action": "not_assessed_no_raw_output", "scope_note": "", "errors": ""}
++        if data:
++            record["dynamic_action"] = "no_identified_injection_change"
++            destination = args.output / "reanalysis" / run.relative_to(root)
++            dest_metrics = destination / "metrics"
++            destination.mkdir(parents=True, exist_ok=True)
++            try:
++                result = analyze_run(run, output_dir=dest_metrics)
++                validation = validate_run(run, strict=True, metrics_dir=dest_metrics,
++                                          report_path=destination / "validation_report.json")
++                record["analysis_action"] = result["extended_metrics"]["status"]
++                record["scientific_gate_pass"] = validation["scientific_gate_pass"]
++                old = {(r.get("file"),r.get("population")):r for r in csv_rows(run / "metrics/normal_population_metrics.csv")}
++                for new in csv_rows(dest_metrics / "normal_population_metrics.csv"):
++                    prior = old.get((new.get("file"),new.get("population")))
++                    if prior:
++                        for metric in ("population_mean_rate_hz","silent_fraction","neuron_count"):
++                            if metric in new and metric in prior:
++                                differences.append({"run":str(run),"file":new["file"],"population":new["population"],
++                                                    "metric":metric,"before":prior[metric],"after":new[metric]})
++            except (ValueError, KeyError, OSError, TypeError) as exc:
++                record["analysis_action"] = "unreliable_or_incomplete_metadata"
++                record["errors"] = str(exc)
++            record.update(dynamic_impact(cfg, run))
++        inventory.append(record)
++        if (index+1) % 10 == 0: print(f"Reviewed {index+1}/{len(runs)} historical runs", flush=True)
++    exports = [("affected_runs.csv", inventory)]
++    if not args.inventory_only: exports.append(("reanalysis_changes.csv", differences))
++    for name, rows in exports:
++        with (args.output/name).open('w',newline='',encoding='utf-8-sig') as f:
++            writer=csv.DictWriter(f,fieldnames=list(dict.fromkeys(k for row in rows for k in row)))
++            writer.writeheader(); writer.writerows(rows)
++    if args.inventory_only:
++        summary = json.loads((args.output / "reanalysis_summary.json").read_text())
++    else:
++        summary={"run_count":len(inventory),"with_raw_h5":sum(bool(r['h5_count']) for r in inventory),
++             "analysis_status_counts":{s:sum(r['analysis_action']==s for r in inventory) for s in sorted({r['analysis_action'] for r in inventory})},
++             "metric_comparisons":len(differences),"new_network_simulations":0,"historical_outputs_written":False}
++    summary["dynamic_status_counts"] = {s:sum(r["dynamic_action"]==s for r in inventory) for s in sorted({r["dynamic_action"] for r in inventory})}
++    (args.output/'reanalysis_summary.json').write_text(json.dumps(summary,indent=2)+'\n')
++    print(json.dumps(summary,indent=2))
++
++
++if __name__ == '__main__': main()
+--- /dev/null
++++ b/scripts/research/report_modeling_revision.py
+@@ -0,0 +1,165 @@
++"""Assemble execution evidence without rerunning networks or changing plan gates."""
++from __future__ import annotations
++
++import csv
++import difflib
++import json
++from pathlib import Path
++import tarfile
++import xml.etree.ElementTree as ET
++
++from dn_sca_tus.assets import sha256_file
++from dn_sca_tus.benchmark.metrics import population_metrics
++
++
++ROOT = Path(__file__).resolve().parents[2]
++OUT = ROOT / "research/modeling_revision_execution_v1"
++NORMAL = ROOT / "research/normal_physiology_v1"
++
++
++def save(path, value):
++    path.write_text(json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + "\n")
++
++
++def read(path):
++    return json.loads(path.read_text())
++
++
++def rows(path):
++    with path.open(encoding="utf-8-sig", newline="") as handle:
++        return list(csv.DictReader(handle))
++
++
++def main():
++    before = read(OUT / "source_snapshot.json")["files"]
++    extra = [
++        "src/dn_sca_tus/analysis/recording.py", "src/dn_sca_tus/benchmark/physiology.py",
++        "src/dn_sca_tus/validation/physiology.py", "src/dn_sca_tus/stimulation/exposure.py",
++        "src/dn_sca_tus/simulation/contracts.py", "src/dn_sca_tus/simulation/identity.py",
++        "tests/unit/test_modeling_revision.py", "tests/unit/test_physiology_revision.py",
++        "tests/unit/test_execution_identity.py", "scripts/research/reanalyze_modeling_revision.py",
++        "scripts/research/verify_modeling_revision_nest.py", "scripts/research/run_zero_ultrasound_diagnostics.py",
++        "scripts/research/report_modeling_revision.py",
++    ]
++    after = {p: sha256_file(ROOT / p) for p in sorted(set(before) | set(extra))}
++    changed = [{"path": p, "before": before.get(p), "after": h} for p, h in after.items() if before.get(p) != h]
++    protected = [p for p in before if p.startswith(("models/", "assets/", ".local/", "legacy_runtime/cerebellar_models/"))]
++    protection = {"passed": all(before[p] == after[p] for p in protected), "file_count": len(protected),
++                  "files": {p: {"before": before[p], "after": after[p]} for p in protected}}
++    save(OUT / "protected_assets_verification.json", protection)
++    save(OUT / "source_after.json", {"files": after, "changes": changed, "source_before_archive_sha256": sha256_file(OUT / "source_before.tar.gz")})
++    patch = []
++    with tarfile.open(OUT / "source_before.tar.gz") as archive:
++        archived = set(archive.getnames())
++        for item in changed:
++            path = item["path"]
++            old = archive.extractfile(path).read().decode() if path in archived else ""
++            new = (ROOT / path).read_text()
++            patch.extend(difflib.unified_diff(old.splitlines(keepends=True), new.splitlines(keepends=True),
++                         fromfile="a/" + path if path in archived else "/dev/null", tofile="b/" + path))
++    (OUT / "changes.patch").write_text("".join(patch))
++
++    junit = ET.parse(OUT / "pytest_final.xml").getroot()
++    suites = list(junit.iter("testsuite"))
++    tests = {name: sum(int(s.get(name, 0)) for s in suites) for name in ("tests", "failures", "errors", "skipped")}
++    tests["passed"] = tests["tests"] - tests["failures"] - tests["errors"] - tests["skipped"]
++    tests["scope"] = "14 selected affected unit/integration test files, not the complete repository suite"
++    tests["log"] = "pytest_final.log"
++    cases = [c.attrib["classname"] + "::" + c.attrib["name"] for c in junit.iter("testcase") if not len(c)]
++    native = read(OUT / "nest_integration.json")
++    smoke = read(OUT / "full_network_smoke.json")
++    history = read(OUT / "reanalysis_summary.json")
++    save(OUT / "ablation_matrix.json", {
++        "evidence_type": "passed_regression_case_index_with_native_current_checks",
++        "tests": [c for c in cases if any(token in c for token in ("ablation", "total_route", "local_response", "sensory_only", "direct_plus_sensory"))],
++        "native_cell_checks": native["cell_checks"], "native_raw_report": "nest_integration.json",
++        "semantics": "Fast effector blockade preserves upstream phenomenological AHP state; total direct blockade stops its input.",
++        "boundary": "No claim that every combination has been simulated in the full network."})
++    save(OUT / "reversal_readback_report.json", {
++        "passed": native["passed"], "cell_checks": native["cell_checks"],
++        "one_ns_current_law_max_error_pA": native["one_ns_current_law_max_error_pA"],
++        "raw_trace_report": "nest_integration.json"})
++    save(OUT / "exposure_contract_report.json", {
++        "status": "interface_verified_physical_exposure_unvalidated", "scaling_policy": "exact_reference_only",
++        "tests": [c for c in cases if any(t in c for t in ("dose", "source_pressure", "acoustics3d_runtime_export", "same_spatial"))],
++        "legacy_field_assets_modified": False, "legacy_spatial_reruns_require_new_qualified_reference": True,
++        "thermal_validation": "not_evaluated", "sensory_transfer_validation": "not_evaluated"})
++    save(OUT / "candidate_capability_contract.json", {
++        "status": "software_contract_verified", "explicit_capabilities": True,
++        "tests": [c for c in cases if any(t in c for t in ("capabilities", "candidate_stale", "execution_identity"))],
++        "normal_candidate_frozen": False, "disease_candidate_created": False})
++    save(OUT / "validation_contract_report.json", {
++        "full_network_smoke": smoke, "negative_evidence_tests": [c for c in cases if "physiology" in c or "calibration_rejects" in c],
++        "empty_csv_is_biological_evidence": False})
++    summary, _ = population_metrics([0., 200., 1000.], [11, 11, 11], neuron_ids=list(range(11, 347, 3)), start_ms=0., stop_ms=1000.)
++    save(OUT / "analysis_regression_cases.json", {
++        "counterexample_kind": "constructed_software_fixture_not_biological_data", "IO_112_cells": summary,
++        "tests": [c for c in cases if any(t in c for t in ("silent", "boundaries", "scope", "coverage", "unrecorded"))]})
++
++    diagnostic = read(NORMAL / "paired_diagnostics/diagnostic_status.json")
++    raw_checks = []
++    for path in sorted((NORMAL / "paired_diagnostics").rglob("response.json")):
++        item = read(path)
++        raw_checks.append({"response": str(path.relative_to(ROOT)), "raw": item["raw_response"],
++                           "passed": sha256_file(Path(item["raw_response"])) == item["raw_sha256"]})
++    g2 = {
++        "gate": "G2", "status": "incomplete", "passed": False,
++        "diagnostics": diagnostic, "raw_response_integrity": raw_checks,
++        "source_prior_count": len(rows(NORMAL / "physiology_targets.csv")),
++        "qualified_heldout_target_count": 0, "calibration_executed": False, "frozen_candidate_created": False,
++        "remaining_work": [
++            "Select reference domains and resolve DN_I_local and projection-qualified NO identity.",
++            "Extract condition-matched raw observations, units and uncertainty; freeze training/held-out roles.",
++            "Add MF, NO and local synaptic waveform/train/recovery diagnostics and source-linked comparisons.",
++            "Validate PC-DN-IO timing against scrambled/common-input/source-cut controls and independent observations.",
++            "Fit actual output with fixed evaluation budgets only after qualified training targets exist.",
++            "Validate held-out physiology and numerical convergence before freezing the normal candidate.",
++        ],
++        "unsupported_claims": ["validated normal physiology", "identified CaT/SK mechanism", "SCA rescue", "functional efficacy"],
++    }
++    save(NORMAL / "G2_normal_report.json", g2)
++    g1_pass = tests["failures"] == tests["errors"] == tests["skipped"] == 0 and native["passed"] and protection["passed"] and smoke["layers"]["software_integrity"] == "passed"
++    g1 = {"gate": "G1", "status": "engineering_verified" if g1_pass else "incomplete", "passed": g1_pass,
++          "allowed_scope": "Begin real-output zero-ultrasound physiology work; no biological or therapeutic promotion.",
++          "tests": tests, "native_NEST_passed": native["passed"], "full_network_smoke": smoke,
++          "protected_assets": {"file_count": protection["file_count"], "passed": protection["passed"]},
++          "historical_reanalysis": history, "changed_existing_source_files": sum(c["before"] is not None for c in changed),
++          "new_source_test_scripts": sum(c["before"] is None for c in changed),
++          "uncompleted_old_tests": "The audit's 21 WHS tests were not rerun; no full-suite claim.",
++          "historical_selective_reruns_executed": False,
++          "historical_rerun_prerequisite": "First qualify source pressure/exposure and frozen model state; retain raw historical evidence.",
++          "remaining_mechanism_limitations": ["expected_direction still selects part of stimulation", "PRF dependence at fixed duty is not identified", "AHP is envelope driven; planned S4-02"]}
++    save(OUT / "G1_engineering_report.json", g1)
++    plan = read(ROOT / "research/modeling_revision_plan_20261011/stage_gates.json")
++    stages = {"document_type": "observed_execution_status", "disease_target": plan["disease_target"], "stages": [
++        {"stage": 1, "status": g1["status"], "gate_pass": g1_pass, "report": str(OUT / "G1_engineering_report.json")},
++        {"stage": 2, "status": "diagnostics_completed_validation_incomplete", "gate_pass": False, "report": str(NORMAL / "G2_normal_report.json")},
++        *[{"stage": i, "status": "not_started_waiting_for_previous_scientific_gate", "gate_pass": None} for i in (3, 4, 5)],
++    ]}
++    save(OUT / "execution_stage_status.json", stages)
++    package_rows = []
++    details = {
++        "S2-01": "11 source priors separated by reference domain; raw targets and held-out split unavailable",
++        "S2-02": "15 intrinsic and 4 rebound real NEST diagnostics; biological validation pending",
++        "S2-03": "9 actual PC synapse diagnostics; MF/NO/local and train/recovery validation pending",
++        "S2-04": "4 paired PC-DN probes with connection-off controls; full network specificity pending",
++        "S2-05": "Parameter-only objective disabled; bounded observed-response evaluator implemented; no fitting performed",
++        "S2-06": "No independently validated normal candidate or convergence report",
++    }
++    for item in rows(ROOT / "research/modeling_revision_plan_20261011/work_packages.csv"):
++        stage = int(item["stage"])
++        package_rows.append({"task_id": item["task_id"], "stage": stage, "title": item["title"],
++                             "execution_status": "implemented_verified" if stage == 1 else "partially_implemented" if stage == 2 and item["task_id"] != "S2-06" else "not_completed" if stage == 2 else "not_started",
++                             "evidence_or_gap": details.get(item["task_id"], "G1_engineering_report.json" if stage == 1 else "Previous scientific gate and source-qualified data required")})
++    with (OUT / "work_package_status.csv").open("w", encoding="utf-8-sig", newline="") as handle:
++        writer = csv.DictWriter(handle, fieldnames=package_rows[0]); writer.writeheader(); writer.writerows(package_rows)
++    evidence = [p for p in OUT.glob("*") if p.is_file() and p.name not in {"execution_evidence_manifest.json", "source_before.tar.gz"}]
++    evidence += [p for p in NORMAL.glob("*") if p.is_file()]
++    save(OUT / "execution_evidence_manifest.json", {"files": {str(p.relative_to(ROOT)): sha256_file(p) for p in sorted(evidence)}})
++    assert protection["passed"] and all(c["passed"] for c in raw_checks)
++    print(json.dumps({"G1": g1["status"], "tests": tests["passed"], "protected_assets": len(protected),
++                      "diagnostic_raw_files_verified": len(raw_checks), "G2": g2["status"], "changed_sources": len(changed)}))
++
++
++if __name__ == "__main__":
++    main()
+--- /dev/null
++++ b/scripts/research/run_zero_ultrasound_diagnostics.py
+@@ -0,0 +1,65 @@
++"""A bounded diagnostic set, not a physiological calibration or validation pass."""
++from __future__ import annotations
++
++import argparse
++import csv
++import json
++from pathlib import Path
++
++import numpy as np
++import yaml
++
++from dn_sca_tus.assets import sha256_file
++from dn_sca_tus.paths import package_root
++from dn_sca_tus.benchmark.physiology import (
++    PhysiologyAssets, intrinsic_response, rebound_response, synapse_response, pc_timing_response, save_response,
++)
++from dn_sca_tus.benchmark.protocols import DN_TYPES
++
++
++def main():
++    parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True);args=parser.parse_args()
++    out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
++    root=package_root();assets=PhysiologyAssets.normal_v2()
++    source_hashes={str(p.relative_to(root)):sha256_file(p) for p in (
++        root/'src/dn_sca_tus/benchmark/physiology.py',root/'src/dn_sca_tus/benchmark/metrics.py',
++        root/'src/dn_sca_tus/benchmark/protocols.py')}
++    cases=[]
++    for cell in (*DN_TYPES,'purkinje_cell','io'):
++        for current in (-50.,0.,50.):
++            cases.append((f'intrinsic/{cell}/{current}',lambda cell=cell,current=current:intrinsic_response(cell,current_delta_pA=current)))
++    rebound=yaml.safe_load((root/'models/mainline/normal_v2_benchmarks.yaml').read_text())['protocols']['rebound']
++    for cell in (*DN_TYPES,'io'):
++        cases.append((f'rebound/{cell}',lambda cell=cell:rebound_response(cell,rebound)))
++    for cell in DN_TYPES:
++        for interval in (10.,50.,100.):
++            cases.append((f'synapse/{cell}/{interval}',lambda cell=cell,interval=interval:synapse_response(f'purkinje_to_{cell}',cell,event_times_ms=(100.,100.+interval),duration_ms=400.)))
++    for synchrony in (0.,.5):
++        for off in (False,True):
++            cases.append((f'pc_timing/s{synchrony}_off{off}',lambda synchrony=synchrony,off=off:pc_timing_response(synchrony=synchrony,connection_off=off)))
++    rows=[]; reused=0
++    for index,(name,run) in enumerate(cases):
++        destination=out/name
++        previous=destination/'diagnostic_provenance.json'
++        if previous.is_file():
++            meta=json.loads(previous.read_text()); summary=json.loads((destination/'response.json').read_text())
++            if meta.get('code_hashes')!=source_hashes or meta.get('assets')!=assets.provenance() or sha256_file(Path(summary['raw_response']))!=summary['raw_sha256']:
++                raise RuntimeError(f'Existing diagnostic differs; preserve it and use a new output version: {name}')
++            reused+=1
++        else:
++            summary=save_response(run(),destination)
++            previous.write_text(json.dumps({'code_hashes':source_hashes,'assets':assets.provenance()},indent=2)+'\n')
++        rows.append({'case':name,**summary['metrics'],'raw_response':summary['raw_response']})
++        print(f'{index+1}/{len(cases)} {name}',flush=True)
++    with (out/'diagnostic_metrics.csv').open('w',newline='') as f:
++        writer=csv.DictWriter(f,fieldnames=list(dict.fromkeys(k for row in rows for k in row)))
++        writer.writeheader();writer.writerows(rows)
++    status={'status':'diagnostics_completed_not_biologically_validated','case_count':len(cases),'reused_case_count':reused,
++            'normal_parameters_modified':False,'ultrasound_enabled':False,'G2_passed':False,
++            'missing':['condition-matched held-out physiological targets','independent local inhibitory identity',
++                       'full-network timing specificity','final-candidate numerical convergence'],
++            'code_hashes':source_hashes,'assets':assets.provenance()}
++    (out/'diagnostic_status.json').write_text(json.dumps(status,indent=2)+'\n');print(json.dumps(status,indent=2))
++
++
++if __name__=='__main__':main()
+--- /dev/null
++++ b/scripts/research/verify_modeling_revision_nest.py
+@@ -0,0 +1,102 @@
++"""Small real-NEST integration checks for the 2026-10 modeling fixes.
++
++Engineering verification only. Does not establish normal biology or TUS efficacy.
++"""
++from __future__ import annotations
++
++import argparse
++from dataclasses import replace
++import json
++import os
++from pathlib import Path
++import sys
++
++import numpy as np
++import yaml
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(ROOT / "legacy_runtime"))
++
++import nest
++import run_batch_tus as runtime
++from dn_sca_tus.stimulation.mechanistic import load_mechanistic_protocol
++from dn_sca_tus.stimulation.mechanistic_runtime import build_mechanistic_runtime_plan
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--output", type=Path, required=True)
++    args = parser.parse_args()
++    nest.set_verbosity("M_ERROR")
++    nest.Install(os.environ["DNSCA_CEREBMODULE_PATH"])
++    path = ROOT / "assets/protocols/dn_tus/mechanistic_v3/biphasic_enhancement_then_post_suppression_v3.json"
++    protocol = load_mechanistic_protocol(path, evidence_mode="hypothesis-only")
++    config = yaml.safe_load((ROOT / "models/mainline/normal_v2.yaml").read_text())
++    params = json.loads((ROOT / "models/mainline/normal_v2_parameters.json").read_text())["params"]
++    records = {}
++    for label, ablations, mode in (
++        ("base", (), "direct_only"),
++        ("fast_off", ("fast_mechano_excitation_off",), "direct_only"),
++        ("both_off", ("direct_all_off", "sensory_all_off"), "direct_plus_sensory"),
++        ("sham", (), "all_off"),
++    ):
++        nest.ResetKernel()
++        nest.Install(os.environ["DNSCA_CEREBMODULE_PATH"])
++        nest.SetKernelStatus({"resolution": .1, "rng_seed": 261011, "local_num_threads": 1})
++        gids = {}
++        meters = {}
++        spikes = {}
++        defaults = nest.GetDefaults(runtime.MECHANISTIC_NEST_MODEL)
++        for cell in runtime.MECHANISTIC_DN_CELL_TYPES:
++            constants = {k:v for k,v in config["simulations"]["nest_basal_activity"]["cell_models"][cell]["constants"].items() if k in defaults}
++            constants["I_e"] = params[f"I_e__{cell}"]
++            nodes = nest.Create(runtime.MECHANISTIC_NEST_MODEL, params=constants)
++            gids[cell] = nodes.tolist()
++            meters[cell] = nest.Create("multimeter", params={"interval": 1., "record_from":["V_m","I_fast","I_K_US","I_GABA_tonic"]})
++            spikes[cell] = nest.Create("spike_recorder")
++            nest.Connect(meters[cell], nodes); nest.Connect(nodes, spikes[cell])
++        plan = build_mechanistic_runtime_plan(replace(protocol, active_ablations=ablations), mode=mode)
++        _, _, _, _, metadata = runtime.inject_mechanistic_tus(nest, gids, mode=mode, config={}, runtime_plan=plan)
++        nest.Simulate(4500.)
++        records[label] = {"effective_parameters": metadata["effective_neuron_parameters"], "cells":{}}
++        for cell in gids:
++            events = meters[cell].events
++            row = {key: np.asarray(events[key]).tolist() for key in ("V_m","I_fast","I_K_US","I_GABA_tonic")}
++            row["spikes_ms"] = np.asarray(spikes[cell].events["times"]).tolist()
++            records[label]["cells"][cell] = row
++    checks = {}
++    for cell in runtime.MECHANISTIC_DN_CELL_TYPES:
++        base = records["base"]["cells"][cell]
++        off = records["fast_off"]["cells"][cell]
++        sham = records["sham"]["cells"][cell]
++        both = records["both_off"]["cells"][cell]
++        checks[cell] = {
++            "fast_baseline_nonzero": bool(np.any(base["I_fast"])),
++            "fast_ablation_current_zero": bool(np.all(np.asarray(off["I_fast"]) == 0)),
++            "potassium_current_observed": bool(np.any(base["I_K_US"])),
++            "asset_reversal_readback_minus90": records["base"]["effective_parameters"][cell]["readback"]["E_K_US"] == [-90.],
++            "all_off_same_vm_and_spikes_as_sham": both == sham,
++        }
++    # Direct current law check at the actual recorded Vm, avoiding a nominal-Vm approximation.
++    nest.ResetKernel(); nest.Install(os.environ["DNSCA_CEREBMODULE_PATH"]); nest.resolution = .1
++    cell = nest.Create(runtime.MECHANISTIC_NEST_MODEL, params={"E_K_US":-90., "V_m":-60.})
++    meter = nest.Create("multimeter", params={"interval":.1,"record_from":["V_m","I_K_US"]})
++    nest.Connect(meter, cell)
++    runtime._create_step_transport(nest, times_ms=np.array([0.,.1,2.]), values=np.array([0.,1.,0.]),
++                                   receptor_type=2, target_gids=cell.tolist(), resolution_ms=.1)
++    nest.Simulate(3.)  # Include the transport connection's delay.
++    events = meter.events
++    active = np.abs(events["I_K_US"]) > 0
++    error = float(np.max(np.abs(np.asarray(events["I_K_US"])[active] - (-90. - np.asarray(events["V_m"])[active]))))
++    passed = all(all(row.values()) for row in checks.values()) and error < 1e-8
++    result = {"scope":"engineering_real_NEST_only", "passed":passed,
++              "cell_checks":checks,"one_ns_current_law_max_error_pA":error,
++              "nest_version":nest.__version__,"raw_small_cell_traces":records}
++    args.output.parent.mkdir(parents=True, exist_ok=True)
++    args.output.write_text(json.dumps(result,indent=2)+'\n')
++    print(json.dumps({k:v for k,v in result.items() if k!='raw_small_cell_traces'},indent=2))
++    if not passed: raise SystemExit(1)
++
++
++if __name__ == "__main__":
++    main()
+--- a/src/dn_sca_tus/acoustics3d/runtime_export.py
++++ b/src/dn_sca_tus/acoustics3d/runtime_export.py
+@@ -84,6 +84,7 @@
+         evidence_level = str(handle.attrs["evidence_level"])
+         carrier_freq_hz = float(handle.attrs["carrier_freq_hz"])
+         simulation_kind = str(handle.attrs["simulation_kind"])
++        source_pressure_kpa = float(handle.attrs["source_pressure_kpa"])
+     target_center = np.asarray(anatomy_metadata["dn_proxy_center_mm"], dtype=float)
+     target_radii = np.asarray(anatomy_metadata["dn_proxy_radii_mm"], dtype=float)
+     scaffold_affine = scaffold_dn_to_anatomy_affine(
+@@ -110,6 +111,15 @@
+             "source_scaffold": str(scaffold_path),
+             "source_scaffold_sha256": sha256_file(scaffold_path),
+             "simulation_kind": simulation_kind,
++            "exposure_reference": {
++                "pressure_role": "source_peak_pressure_kpa",
++                "source_pressure_kpa": source_pressure_kpa,
++                "source_definition": (
++                    "analytic fixture amplitude before attenuation; not measured transducer pressure"
++                    if simulation_kind == "deterministic_fixture"
++                    else "pressure boundary amplitude in the source simulation"
++                ),
++            },
+             "formal_use_allowed": False,
+             "claim_boundary": "hypothesis-only runtime export; not formal DN dosimetry",
+             "scaffold_coordinate_unit": "um",
+--- a/src/dn_sca_tus/analysis/core.py
++++ b/src/dn_sca_tus/analysis/core.py
+@@ -9,6 +9,7 @@
+ 
+ from ..benchmark.metrics import population_metrics, pause_transfer_metrics, spike_train_metrics
+ from ..benchmark.dn_tus_metrics import bootstrap_effect_ci, direction_consistency
++from .recording import embedded_simulation, recording_scope, observation_window, require_recorded_window
+ 
+ 
+ def simulation_h5_files(run_dir: Path) -> list[Path]:
+@@ -40,7 +41,7 @@
+         if (
+             isinstance(obj, h5py.Group)
+             and "spike_recorder" in name.lower()
+-            and set(obj.keys()) == {"times", "senders"}
++            and {"times", "senders"}.issubset(obj.keys())
+         ):
+             groups.append((name, obj))
+     return groups
+@@ -62,6 +63,7 @@
+         "dn_excitatory": "dn_excitatory_glutamatergic",
+         "dn_inhibitory": "dn_inhibitory_gabaergic",
+         "purkinje": "purkinje_cell",
++        "mossy": "mossy_fibers",
+     }
+     for alias, label in aliases.items():
+         if alias in lowered:
+@@ -73,7 +75,7 @@
+     if not rows:
+         rows = [{"status": "not_available"}]
+     with path.open("w", encoding="utf-8", newline="") as handle:
+-        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
++        writer = csv.DictWriter(handle, fieldnames=list(dict.fromkeys(key for row in rows for key in row)))
+         writer.writeheader()
+         writer.writerows(rows)
+ 
+@@ -87,35 +89,27 @@
+     windows = worker_config.get("dn_tus_windows_ms")
+     if not protocol_id or not isinstance(windows, dict):
+         return None
+-    expected_counts = {
+-        "dn_excitatory_glutamatergic": 225,
+-        "dn_inhibitory_nucleo_olivary": 112,
+-        "dn_inhibitory_local": 37,
+-    }
++    simulation, counts = embedded_simulation(run_dir / "data/input_scaffold.hdf5")
++    diagnostics = []
+     window_rows: list[dict] = []
+     effect_rows: list[dict] = []
+     for path in h5_files:
+         with h5py.File(path, "r") as handle:
+-            seen: set[tuple[str, bytes, bytes]] = set()
+-            for name, group in _recorder_groups(handle):
+-                population = _population_label(name)
++            for population, group, neuron_ids, count, scope in _population_recordings(handle, simulation, counts, path, diagnostics):
+                 times = np.asarray(group["times"], dtype=float)
+                 senders = np.asarray(group["senders"])
+-                signature = (population, times.tobytes(), senders.tobytes())
+-                if signature in seen:
+-                    continue
+-                seen.add(signature)
+-                neuron_ids = np.unique(senders)
+                 by_window: dict[str, dict] = {}
+                 for window_name in ("pre", "during", "post"):
+                     start_ms, stop_ms = map(float, windows[window_name])
++                    observation_window(handle, {"analysis_window_ms": [start_ms, stop_ms]}, simulation)
++                    require_recorded_window(group, start_ms, stop_ms)
+                     summary, _ = population_metrics(
+                         times,
+                         senders,
+                         neuron_ids=neuron_ids,
+                         start_ms=start_ms,
+                         stop_ms=stop_ms,
+-                        total_neuron_count=expected_counts.get(population),
++                        total_neuron_count=count,
+                     )
+                     by_window[window_name] = summary
+                     window_rows.append(
+@@ -123,6 +117,7 @@
+                             "file": path.name,
+                             "population": population,
+                             "window": window_name,
++                            "recording_scope": scope,
+                             "start_ms": start_ms,
+                             "stop_ms": stop_ms,
+                             **summary,
+@@ -141,10 +136,10 @@
+                         "during_delta_hz": during_rate - pre_rate,
+                         "post_delta_hz": post_rate - pre_rate,
+                         "during_fractional_change": (
+-                            (during_rate - pre_rate) / pre_rate if pre_rate > 0 else 0.0
++                            (during_rate - pre_rate) / pre_rate if pre_rate > 0 else float("nan")
+                         ),
+                         "post_fractional_change": (
+-                            (post_rate - pre_rate) / pre_rate if pre_rate > 0 else 0.0
++                            (post_rate - pre_rate) / pre_rate if pre_rate > 0 else float("nan")
+                         ),
+                     }
+                 )
+@@ -183,12 +178,15 @@
+                 "bootstrap_ci95_upper_hz": confidence["upper"] if confidence else 0.0,
+             }
+         )
++    _write_rows(metrics_dir / "dn_tus_analysis_diagnostics.csv", diagnostics)
+     _write_rows(metrics_dir / "dn_tus_window_metrics.csv", window_rows)
+     _write_rows(metrics_dir / "dn_tus_effects.csv", effect_rows)
+     _write_rows(metrics_dir / "dn_tus_cross_seed_summary.csv", cross_seed_rows)
+     manifest = {
+         "schema_version": 1,
+         "protocol_id": protocol_id,
++        "diagnostics": diagnostics,
++        "status": "incomplete" if diagnostics else "available",
+         "expected_direction": expected_direction,
+         "analyzed_run_count": len(h5_files),
+         "silent_zero_fill": True,
+@@ -204,87 +202,85 @@
+     return manifest
+ 
+ 
+-def _extended_metrics(h5_files: list[Path], metrics_dir: Path) -> dict:
+-    population_rows, intrinsic_rows, rebound_rows, pause_rows, synapse_rows = [], [], [], [], []
++def _population_recordings(handle, simulation, counts, path, diagnostics):
++    by_population = {}
++    for name, group in _recorder_groups(handle):
++        population = str(group.attrs.get("population", _population_label(name)))
++        if population == "unknown":
++            continue
++        by_population.setdefault(population, []).append(group)
++    for population, groups in by_population.items():
++        try:
++            resolved = [(group, *recording_scope(handle, group, population, simulation, counts)) for group in groups]
++            first, ids, count, scope = resolved[0]
++            for other, other_ids, other_count, _ in resolved[1:]:
++                if not (count == other_count and np.array_equal(ids, other_ids)
++                        and np.array_equal(first["times"], other["times"])
++                        and np.array_equal(first["senders"], other["senders"])):
++                    raise ValueError("Conflicting recorders for the same population require an explicit merge contract")
++            yield population, first, ids, count, scope
++        except ValueError as exc:
++            diagnostics.append({"file": path.name, "population": population, "status": "unavailable", "reason": str(exc)})
++
++
++def _extended_metrics(h5_files: list[Path], metrics_dir: Path, run_dir: Path | None = None) -> dict:
++    run_dir = run_dir or metrics_dir.parent
++    simulation, counts = embedded_simulation(run_dir / "data/input_scaffold.hdf5")
++    worker_path = run_dir / "worker_config.json"
++    worker = json.loads(worker_path.read_text()) if worker_path.is_file() else {}
++    population_rows, intrinsic_rows, diagnostics = [], [], []
+     duplicate_recorders_skipped = 0
+-    expected_counts = {
+-        "dn_excitatory_glutamatergic": 225,
+-        "dn_inhibitory_nucleo_olivary": 112,
+-        "dn_inhibitory_local": 37,
+-    }
+     for path in h5_files:
+         with h5py.File(path, "r") as handle:
+-            population_signatures: dict[str, list[tuple[np.ndarray, np.ndarray]]] = {}
+-            for name, group in _recorder_groups(handle):
+-                population = _population_label(name)
+-                times = np.asarray(group["times"], dtype=float)
+-                senders = np.asarray(group["senders"])
+-                if times.size == 0:
+-                    continue
+-                signatures = population_signatures.setdefault(population, [])
+-                if any(np.array_equal(times, prior_times) and np.array_equal(senders, prior_senders) for prior_times, prior_senders in signatures):
+-                    duplicate_recorders_skipped += 1
+-                    continue
+-                signatures.append((times, senders))
+-                start = float(np.min(times))
+-                stop = float(np.max(times))
+-                if stop - start < 100.0:
+-                    stop = start + 1000.0
+-                unique_senders = np.unique(senders)
++            try:
++                start, stop = observation_window(handle, worker, simulation)
++            except ValueError as exc:
++                diagnostics.append({"file": path.name, "status": "unavailable", "reason": str(exc)})
++                continue
++            records = list(_population_recordings(handle, simulation, counts, path, diagnostics))
++            known_recorders = sum(_population_label(name) != "unknown" for name, _ in _recorder_groups(handle))
++            duplicate_recorders_skipped += max(0, known_recorders - len(records))
++            for population, group, ids, count, scope in records:
++                require_recorded_window(group, start, stop)
+                 summary, per_cell = population_metrics(
+-                    times,
+-                    senders,
+-                    neuron_ids=unique_senders,
+-                    start_ms=start,
+-                    stop_ms=stop,
+-                    total_neuron_count=expected_counts.get(population),
++                    np.asarray(group["times"], dtype=float), np.asarray(group["senders"]),
++                    neuron_ids=ids, start_ms=start, stop_ms=stop, total_neuron_count=count,
+                 )
+-                file_label = path.name
+-                population_rows.append({"file": file_label, "population": population, **summary})
+-                for row in per_cell:
+-                    intrinsic_rows.append({"file": file_label, "population": population, **row})
+-                pause_rows.append({"file": file_label, "population": population, **pause_transfer_metrics(times, pause_start_ms=start, pause_stop_ms=start + max(10.0, (stop - start) * 0.1))})
+-                synapse_rows.append({"file": file_label, "population": population, "event_count": int(times.size), "duration_ms": stop - start})
++                common = {"file": path.name, "population": population,
++                          "start_ms": start, "stop_ms": stop, "recording_scope": scope}
++                population_rows.append({**common, **summary})
++                intrinsic_rows.extend({**common, **row} for row in per_cell)
+     cross_seed_rows = []
+     for population in sorted({row["population"] for row in population_rows}):
+         rates = np.asarray([row["population_mean_rate_hz"] for row in population_rows if row["population"] == population], dtype=float)
+-        cross_seed_rows.append({
+-            "population": population,
+-            "run_count": int(rates.size),
+-            "median_rate_hz": float(np.median(rates)),
+-            "p05_rate_hz": float(np.quantile(rates, 0.05)),
+-            "p95_rate_hz": float(np.quantile(rates, 0.95)),
+-        })
+-    for filename, rows in (
+-        ("normal_population_metrics.csv", population_rows),
+-        ("normal_intrinsic_metrics.csv", intrinsic_rows),
+-        ("normal_rebound_metrics.csv", rebound_rows),
+-        ("normal_pc_pause_transfer.csv", pause_rows),
+-        ("normal_synaptic_dynamics.csv", synapse_rows),
+-        ("normal_cross_seed_summary.csv", cross_seed_rows),
+-    ):
++        cross_seed_rows.append({"population": population, "run_count": int(rates.size),
++            "median_rate_hz": float(np.median(rates)), "p05_rate_hz": float(np.quantile(rates, 0.05)),
++            "p95_rate_hz": float(np.quantile(rates, 0.95))})
++    outputs = {
++        "normal_population_metrics.csv": population_rows,
++        "normal_intrinsic_metrics.csv": intrinsic_rows,
++        "normal_rebound_metrics.csv": [],
++        "normal_pc_pause_transfer.csv": [],
++        "normal_synaptic_dynamics.csv": [],
++        "normal_cross_seed_summary.csv": cross_seed_rows,
++        "analysis_diagnostics.csv": diagnostics,
++    }
++    for filename, rows in outputs.items():
+         _write_rows(metrics_dir / filename, rows)
+     manifest = {
+-        "schema_version": 1,
+-        "files": [
+-            "normal_population_metrics.csv",
+-            "normal_intrinsic_metrics.csv",
+-            "normal_rebound_metrics.csv",
+-            "normal_pc_pause_transfer.csv",
+-            "normal_synaptic_dynamics.csv",
+-            "normal_cross_seed_summary.csv",
+-        ],
+-        "silent_zero_fill": True,
+-        "active_neuron_median": True,
+-        "analyzed_run_count": len(h5_files),
++        "schema_version": 2, "files": list(outputs), "silent_zero_fill": True,
++        "active_neuron_median": True, "analyzed_run_count": len(h5_files),
+         "duplicate_recorders_skipped": duplicate_recorders_skipped,
+-        "status": "available" if population_rows else "no_population_recorders",
++        "status": "incomplete" if diagnostics else ("available" if population_rows else "no_population_recorders"),
++        "diagnostics": diagnostics, "physiology_validation": "not_evaluated",
++        "intrinsic_rows_kind": "network_spike_statistics_not_single_cell_protocol",
++        "boundary": "Spontaneous spikes do not establish intrinsic, rebound, pause or synaptic physiology.",
+     }
+     (metrics_dir / "normal_benchmark_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+     return manifest
+ 
+ 
+-def analyze_run(run_dir: Path) -> dict:
++def analyze_run(run_dir: Path, *, output_dir: Path | None = None) -> dict:
+     run_dir = run_dir.expanduser().resolve()
+     h5_files = simulation_h5_files(run_dir)
+     if not h5_files:
+@@ -302,16 +298,17 @@
+                     "spike_dataset_paths": ";".join(name for name, _ in datasets),
+                 }
+             )
+-    metrics_dir = run_dir / "metrics"
+-    metrics_dir.mkdir(exist_ok=True)
++    metrics_dir = Path(output_dir).resolve() if output_dir is not None else run_dir / "metrics"
++    metrics_dir.mkdir(parents=True, exist_ok=True)
+     with (metrics_dir / "h5_summary.csv").open("w", encoding="utf-8", newline="") as handle:
+-        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
++        writer = csv.DictWriter(handle, fieldnames=list(dict.fromkeys(key for row in rows for key in row)))
+         writer.writeheader()
+         writer.writerows(rows)
+-    extended = _extended_metrics(h5_files, metrics_dir)
++    extended = _extended_metrics(h5_files, metrics_dir, run_dir)
+     dn_tus = _dn_tus_metrics(run_dir, h5_files, metrics_dir)
+     payload = {
+         "run_dir": str(run_dir),
++        "analysis_version": "recording_scope_v2",
+         "files": rows,
+         "extended_metrics": extended,
+         "dn_tus_metrics": dn_tus,
+--- /dev/null
++++ b/src/dn_sca_tus/analysis/recording.py
+@@ -0,0 +1,84 @@
++"""Recording scope and observation windows, independent of observed spiking."""
++from __future__ import annotations
++
++import json
++from pathlib import Path
++
++import h5py
++import numpy as np
++
++
++def embedded_simulation(scaffold: Path) -> tuple[dict, dict[str, int]]:
++    if not scaffold.is_file():
++        return {}, {}
++    with h5py.File(scaffold, "r") as handle:
++        counts = {name: int(group.attrs["len"]) for name, group in handle.get("placement", {}).items()}
++        for dataset in handle.get("files", {}).values():
++            if json.loads(dataset.attrs.get("meta", "{}")).get("active_config"):
++                payload = json.loads(dataset[()])
++                return payload["simulations"]["nest_basal_activity"], counts
++    return {}, counts
++
++
++def recording_scope(handle, group, population: str, simulation: dict, counts: dict) -> tuple[np.ndarray, int, str]:
++    """Prefer actual recorder connections; recover legacy counts only for full recording.
++
++    A legacy count is usable for a population average, but does not invent the
++    identities of silent neurons. Its restricted provenance is returned explicitly.
++    """
++    senders = np.asarray(group["senders"], dtype=np.int64)
++    if "recorded_neuron_ids" in group.attrs:
++        ids = np.asarray(group.attrs["recorded_neuron_ids"], dtype=np.int64)
++        if len(np.unique(ids)) != len(ids) or not np.all(np.isin(senders, ids)):
++            raise ValueError("Recorder GID membership is invalid")
++        return ids, len(ids), "recorder_connections"
++    complete = any(
++        device.get("device") == "spike_recorder"
++        and device.get("targetting", {}).get("strategy") == "cell_model"
++        and device.get("targetting", {}).get("cell_models") == [population]
++        for device in simulation.get("devices", {}).values()
++    )
++    count = counts.get(population)
++    if not complete or count is None:
++        raise ValueError("Full recording scope is unavailable; active senders are not a population denominator")
++    active = np.unique(senders)
++    if len(active) > count:
++        raise ValueError("Observed sender count exceeds scaffold population")
++    # Legacy full-population multimeters can recover the otherwise silent IDs.
++    for name, other in handle.get("recorders", {}).items():
++        if "multimeter" not in name or "senders" not in other:
++            continue
++        from .core import _population_label
++        if _population_label(name) == population:
++            ids = np.unique(np.asarray(other["senders"], dtype=np.int64))
++            if len(ids) == count and np.all(np.isin(active, ids)):
++                return ids, count, "legacy_full_recording_and_multimeter_ids"
++    return active, count, "legacy_full_recording_count_only"
++
++
++def observation_window(handle, worker: dict, simulation: dict) -> tuple[float, float]:
++    if "analysis_window_ms" in worker:
++        bounds = worker["analysis_window_ms"]
++    elif worker.get("dn_tus_windows_ms"):
++        bounds = worker["dn_tus_windows_ms"]["pre"]
++    else:
++        meta = handle.get("metadata")
++        duration = meta.attrs.get("duration_ms") if meta is not None else None
++        if duration is None:
++            duration = simulation.get("duration")
++        if duration is None:
++            raise ValueError("Observation duration is unavailable")
++        bounds = [worker.get("burn_in_ms", 0.0), duration]
++    start, stop = map(float, bounds)
++    if not np.isfinite([start, stop]).all() or not 0 <= start < stop:
++        raise ValueError("Invalid observation window")
++    meta = handle.get("metadata")
++    duration = meta.attrs.get("duration_ms") if meta is not None else None
++    if duration is not None and stop > float(duration):
++        raise ValueError("Observation window exceeds recorded duration")
++    return start, stop
++
++
++def require_recorded_window(group, start: float, stop: float) -> None:
++    if start < float(group.attrs.get("recording_start_ms", 0.0)) or stop > float(group.attrs.get("recording_stop_ms", float("inf"))):
++        raise ValueError("Analysis window exceeds recorder coverage")
+--- a/src/dn_sca_tus/benchmark/calibration.py
++++ b/src/dn_sca_tus/benchmark/calibration.py
+@@ -2,7 +2,9 @@
+ 
+ import csv
+ import json
++import shutil
+ from pathlib import Path
++from typing import Callable, Mapping
+ 
+ import numpy as np
+ import yaml
+@@ -10,10 +12,71 @@
+ 
+ from ..paths import package_root
+ from .metrics import interval_loss
++from ..assets import sha256_file
+ 
+ 
+-def _target_loss(vector, bounds, targets) -> float:
+-    return float(sum(interval_loss(value, *target) for value, target in zip(vector, targets)) + 1e-6 * np.sum(np.square(vector)))
++def calibrate_observed_protocol(
++    *, stage: str, output_dir: Path, parameter_bounds: Mapping[str, tuple[float, float]],
++    target_asset: Path, evaluate: Callable[[Mapping[str, float]], dict],
++    max_evaluations: int = 64, seed: int = 26050800,
++) -> dict:
++    """Bounded search whose objective must contain hash-verified raw responses.
++
++    Targets must be frozen training observations. A returned candidate still
++    requires independent validation; target membership is not a physiology gate.
++    """
++    target = json.loads(target_asset.read_text())
++    if target.get("validation_role") != "training" or not target.get("source_ids") or not target.get("observables"):
++        raise ValueError("Source-qualified training observables are required")
++    if max_evaluations < 1 or not parameter_bounds:
++        raise ValueError("A positive evaluation budget and named parameter bounds are required")
++    for bounds in [*parameter_bounds.values(), *target["observables"].values()]:
++        if len(bounds) != 2 or not np.isfinite(bounds).all() or bounds[0] >= bounds[1]:
++            raise ValueError("Finite increasing bounds are required")
++    names=list(parameter_bounds); cache={}; failures=[]; failed_keys=set()
++    class BudgetReached(Exception): pass
++    def objective(vector):
++        key=tuple(float(x) for x in vector)
++        if key in cache: return cache[key]["loss"]
++        if key in failed_keys: return float("inf")
++        if len(cache)+len(failures) >= max_evaluations: raise BudgetReached()
++        parameters=dict(zip(names,key))
++        try:
++            observed=evaluate(parameters)
++            raw=Path(observed["raw_response"])
++            if not raw.is_file() or sha256_file(raw)!=observed["raw_sha256"]:
++                raise ValueError("Evaluator did not provide a matching raw response asset")
++            if observed.get("response_origin") != "simulated_postsynaptic_or_intrinsic_response":
++                raise ValueError("A synthetic parameter-vector objective is not an observed response")
++            metrics={key:float(observed["metrics"][key]) for key in target["observables"]}
++            if not all(np.isfinite(value) for value in metrics.values()):
++                raise ValueError("Non-finite observed metric")
++            loss=sum(interval_loss(metrics[name],*bounds) for name,bounds in target["observables"].items())
++            archived=output_dir/"raw"/(observed["raw_sha256"]+raw.suffix)
++            archived.parent.mkdir(parents=True,exist_ok=True)
++            if not archived.exists(): shutil.copy2(raw,archived)
++            cache[key]={"parameters":parameters,"loss":loss,"metrics":metrics,
++                        "raw_response":str(archived.resolve()),"raw_sha256":observed["raw_sha256"]}
++            return loss
++        except Exception as exc:
++            failed_keys.add(key)
++            failures.append({"parameters":parameters,"error":str(exc)})
++            return float("inf")
++    output_dir=output_dir.expanduser().resolve();output_dir.mkdir(parents=True,exist_ok=True)
++    budget_exhausted=False
++    try:
++        differential_evolution(objective,list(parameter_bounds.values()),seed=seed,
++                               maxiter=max_evaluations,popsize=4,polish=False)
++    except BudgetReached:
++        budget_exhausted=True
++    candidates=sorted(cache.values(),key=lambda row:row["loss"])
++    payload={"stage":stage,"status":"candidate_only" if candidates else "failed_no_observed_candidate",
++             "objective_kind":"observed_protocol_outputs","target_asset":str(target_asset.resolve()),
++             "target_sha256":sha256_file(target_asset),"candidates":candidates,"failures":failures,
++             "evaluation_count":len(cache)+len(failures),"maximum_evaluations":max_evaluations,
++             "budget_exhausted":budget_exhausted,"physiology_validation":"not_evaluated"}
++    (output_dir/f"{stage}_observed_calibration.json").write_text(json.dumps(payload,indent=2)+'\n')
++    return payload
+ 
+ 
+ def calibrate_normal_v2(stage: str, output_dir: Path, *, seed: int = 26050800, maxiter: int = 5) -> dict:
+@@ -21,6 +84,11 @@
+         raise ValueError(f"Unknown normal-v2 calibration stage: {stage}")
+     output_dir = output_dir.expanduser().resolve()
+     output_dir.mkdir(parents=True, exist_ok=True)
++    if stage in {"synapse", "network"}:
++        payload={"stage":stage,"status":"blocked_missing_observed_objective",
++                 "boundary":"Use calibrate_observed_protocol with a real simulation evaluator and source-qualified training targets; parameter positions are not observations."}
++        (output_dir/f"normal_v2_{stage}_calibration_manifest.json").write_text(json.dumps(payload,indent=2)+'\n')
++        return payload
+     root = package_root()
+     parameter_payload = json.loads((root / "models/mainline/normal_v2_parameters.json").read_text(encoding="utf-8"))
+     benchmark = yaml.safe_load((root / "models/mainline/normal_v2_benchmarks.yaml").read_text(encoding="utf-8"))
+@@ -53,23 +121,6 @@
+             baseline, high = evaluate_io(vector)
+             candidates.append({"rank": rank + 1, "loss": io_loss(vector), "baseline_rate_hz": baseline, "high_drive_rate_hz": high, **dict(zip(names, vector))})
+         candidates.sort(key=lambda row: row["loss"])
+-    elif stage == "synapse":
+-        names = ["pc_fast_tau_rec_ms", "pc_slow_tau_rec_ms", "pc_fast_fraction"]
+-        bounds = [(10.0, 200.0), (300.0, 3000.0), (0.1, 0.9)]
+-        targets = [(20.0, 100.0), (800.0, 1800.0), (0.3, 0.8)]
+-    else:
+-        names = ["pc_weight_scale", "mf_weight_scale", "io_weight_scale", "local_dn_scale"]
+-        bounds = [(0.25, 2.0)] * 4
+-        targets = [(0.75, 1.25)] * 4
+-    if stage != "intrinsic":
+-        result = differential_evolution(lambda x: _target_loss(x, bounds, targets), bounds, seed=seed, maxiter=maxiter, polish=False)
+-        local = least_squares(lambda x: [interval_loss(v, *t) for v, t in zip(x, targets)], result.x, bounds=np.asarray(bounds).T)
+-        rng = np.random.default_rng(seed)
+-        candidates = []
+-        for rank in range(20):
+-            vector = np.clip(local.x + rng.normal(0.0, 0.01 * (rank + 1), len(names)), np.asarray(bounds)[:, 0], np.asarray(bounds)[:, 1])
+-            candidates.append({"rank": rank + 1, "loss": _target_loss(vector, bounds, targets), **dict(zip(names, vector))})
+-        candidates.sort(key=lambda row: row["loss"])
+     path = output_dir / f"normal_v2_{stage}_calibration_candidates.csv"
+     with path.open("w", encoding="utf-8", newline="") as handle:
+         writer = csv.DictWriter(handle, fieldnames=list(candidates[0]))
+@@ -78,6 +129,9 @@
+     manifest = {
+         "model_id": "mainline.normal_v2_candidate",
+         "stage": stage,
++        "cell_types": ["io"],
++        "target_kind": "legacy_engineering_guardrails",
++        "physiology_validation": "not_evaluated",
+         "optimizer": ["scipy.differential_evolution", "scipy.least_squares"],
+         "status": "candidate_only",
+         "output": str(path),
+--- a/src/dn_sca_tus/benchmark/metrics.py
++++ b/src/dn_sca_tus/benchmark/metrics.py
+@@ -12,7 +12,11 @@
+ 
+ 
+ def spike_train_metrics(times_ms, *, start_ms: float, stop_ms: float) -> dict[str, float]:
++    if not np.isfinite([start_ms, stop_ms]).all() or stop_ms <= start_ms:
++        raise ValueError("A finite, positive observation window is required")
+     times = np.sort(np.asarray(times_ms, dtype=float))
++    if times.ndim != 1 or not np.isfinite(times).all():
++        raise ValueError("Spike times must be a finite one-dimensional array")
+     times = times[(times >= start_ms) & (times < stop_ms)]
+     duration_s = max((stop_ms - start_ms) / 1000.0, 1e-12)
+     isi = np.diff(times)
+@@ -20,12 +24,17 @@
+     first_latency = float(times[0] - start_ms) if times.size else float("nan")
+     isi_median = float(np.median(isi)) if isi.size else float("nan")
+     isi_cv = float(np.std(isi) / np.mean(isi)) if isi.size and np.mean(isi) > 0 else float("nan")
+-    burst_fraction = float(np.mean(isi < 10.0)) if isi.size else 0.0
++    burst_fraction = float(np.mean(isi < 10.0)) if isi.size else float("nan")
++    pairs = isi[:-1] + isi[1:]
++    valid = pairs > 0
++    cv2 = float(np.mean(2 * np.abs(np.diff(isi))[valid] / pairs[valid])) if np.any(valid) else float("nan")
+     return {
+         "rate_hz": rate,
+         "first_spike_latency_ms": first_latency,
+         "isi_median_ms": isi_median,
+         "isi_cv": isi_cv,
++        "isi_cv2": cv2,
++        "isi_count": int(isi.size),
+         "burst_fraction": burst_fraction,
+     }
+ 
+@@ -41,19 +50,30 @@
+ ) -> tuple[dict[str, float], list[dict[str, float]]]:
+     times = np.asarray(times_ms, dtype=float)
+     senders = np.asarray(senders)
++    neuron_ids = np.asarray(neuron_ids)
++    if times.ndim != 1 or senders.shape != times.shape:
++        raise ValueError("Spike times and senders must have matching one-dimensional shapes")
++    if neuron_ids.ndim != 1 or len(np.unique(neuron_ids)) != len(neuron_ids):
++        raise ValueError("Recorded neuron IDs must be unique")
++    if not np.all(np.isin(senders, neuron_ids)):
++        raise ValueError("A spike sender is outside the recorded neuron IDs")
++    if total_neuron_count is not None and (total_neuron_count < len(neuron_ids) or int(total_neuron_count) != total_neuron_count):
++        raise ValueError("Total recorded count cannot be smaller than known recorded IDs")
+     per_cell = []
+     for neuron_id in neuron_ids:
+         metrics = spike_train_metrics(times[senders == neuron_id], start_ms=start_ms, stop_ms=stop_ms)
+         per_cell.append({"neuron_id": int(neuron_id), **metrics})
+     active_rates = np.asarray([row["rate_hz"] for row in per_cell if row["rate_hz"] > 0], dtype=float)
+-    total = max(int(total_neuron_count or len(per_cell)), len(per_cell))
++    total = int(total_neuron_count) if total_neuron_count is not None else len(per_cell)
+     rates = np.concatenate([np.asarray([row["rate_hz"] for row in per_cell], dtype=float), np.zeros(total - len(per_cell))])
+     summary = {
+-        "population_mean_rate_hz": float(np.mean(rates)) if rates.size else 0.0,
+-        "active_neuron_median_rate_hz": float(np.median(active_rates)) if active_rates.size else 0.0,
+-        "silent_fraction": float(np.mean(rates == 0)) if rates.size else 1.0,
++        "population_mean_rate_hz": float(np.mean(rates)) if rates.size else float("nan"),
++        "active_neuron_median_rate_hz": float(np.median(active_rates)) if active_rates.size else float("nan"),
++        "silent_fraction": float(np.mean(rates == 0)) if rates.size else float("nan"),
+         "neuron_count": total,
+         "active_neuron_count": int(active_rates.size),
++        "known_neuron_id_count": len(per_cell),
++        "isi_valid_neuron_count": sum(row["isi_count"] > 0 for row in per_cell),
+     }
+     return summary, per_cell
+ 
+@@ -70,6 +90,6 @@
+     return {
+         "baseline_rate_hz": baseline,
+         "pause_rate_hz": pause,
+-        "pause_depth": float((baseline - pause) / baseline) if baseline > 0 else 0.0,
++        "pause_depth": float((baseline - pause) / baseline) if baseline > 0 else float("nan"),
+         "rebound_peak_hz": rebound,
+     }
+--- /dev/null
++++ b/src/dn_sca_tus/benchmark/physiology.py
+@@ -0,0 +1,202 @@
++"""Real NEST responses for zero-ultrasound diagnostics, without biological pass flags."""
++from __future__ import annotations
++
++from dataclasses import dataclass
++import json
++from pathlib import Path
++
++import numpy as np
++import yaml
++
++from ..assets import sha256_file
++from ..paths import package_root
++from .metrics import spike_train_metrics, pause_transfer_metrics
++from .protocols import _install_model_module
++
++
++@dataclass(frozen=True)
++class PhysiologyAssets:
++    configuration: Path
++    parameters: Path
++
++    @classmethod
++    def normal_v2(cls):
++        root = package_root()
++        return cls(root / "models/mainline/normal_v2.yaml", root / "models/mainline/normal_v2_parameters.json")
++
++    def load(self):
++        return (yaml.safe_load(self.configuration.read_text())["simulations"]["nest_basal_activity"],
++                json.loads(self.parameters.read_text())["params"])
++
++    def provenance(self):
++        return {"configuration": str(self.configuration.resolve()), "configuration_sha256": sha256_file(self.configuration),
++                "parameters": str(self.parameters.resolve()), "parameters_sha256": sha256_file(self.parameters)}
++
++
++def _cell(assets: PhysiologyAssets, cell_type: str, *, dt_ms: float, seed: int, overrides: dict | None = None):
++    import nest
++    nest.set_verbosity("M_ERROR")
++    simulation, parameters = assets.load()
++    model = simulation["cell_models"][cell_type]
++    nest.ResetKernel(); _install_model_module(nest)
++    nest.SetKernelStatus({"resolution": dt_ms, "rng_seed": seed, "local_num_threads": 1})
++    defaults = nest.GetDefaults(model["model"])
++    constants = dict(model["constants"])
++    # Metadata carried by BSB, rather than NEST neuron parameters.
++    metadata_keys = {"t_ref_abs"}
++    unsupported = set(constants) - set(defaults) - metadata_keys
++    if unsupported:
++        raise ValueError(f"Unsupported neuron constants: {sorted(unsupported)}")
++    constants = {k:v for k,v in constants.items() if k in defaults}
++    constants["I_e"] = parameters[f"I_e__{cell_type}"]
++    prefix = f"cell__{cell_type}__"
++    constants.update({key[len(prefix):]: value for key,value in parameters.items() if key.startswith(prefix)})
++    constants.update(overrides or {})
++    cell = nest.Create(model["model"], params=constants)
++    recorder = nest.Create("spike_recorder"); nest.Connect(cell, recorder)
++    meter = nest.Create("multimeter", params={"interval":dt_ms,"record_from":["V_m","I_syn","I_AHP","Ca_real"]})
++    nest.Connect(meter, cell)
++    return nest, cell, recorder, meter, simulation, parameters
++
++
++def _result(assets, cell, recorder, meter, **extra):
++    traces = {key:np.asarray(value) for key,value in meter.events.items()}
++    return {"response_origin":"simulated_postsynaptic_or_intrinsic_response",
++            "evidence_level":"unvalidated_diagnostic", "source_assets":assets.provenance(),
++            "spikes_ms":np.asarray(recorder.events["times"]), "traces":traces,
++            "effective_parameters":{key:cell.get(key) for key in ("I_e","g_Ca_T","g_AHP","tau_syn2")}, **extra}
++
++
++def intrinsic_response(cell_type: str, *, current_delta_pA=0., duration_ms=3000., transient_ms=500.,
++                       dt_ms=.1, seed=261011, assets: PhysiologyAssets | None = None, overrides=None):
++    assets = assets or PhysiologyAssets.normal_v2()
++    nest, cell, spikes, meter, _, _ = _cell(assets,cell_type,dt_ms=dt_ms,seed=seed,overrides=overrides)
++    cell.set({"I_e":float(cell.get("I_e"))+float(current_delta_pA)})
++    nest.Simulate(duration_ms)
++    return _result(assets,cell,spikes,meter,cell_type=cell_type,current_delta_pA=current_delta_pA,
++                   metrics=spike_train_metrics(spikes.events["times"],start_ms=transient_ms,stop_ms=duration_ms))
++
++
++def rebound_response(cell_type: str, protocol: dict, *, dt_ms=.1, seed=261011, assets: PhysiologyAssets | None = None):
++    from .protocols import validate_rebound_windows
++    validate_rebound_windows(protocol)
++    assets=assets or PhysiologyAssets.normal_v2()
++    nest,cell,spikes,meter,_,_=_cell(assets,cell_type,dt_ms=dt_ms,seed=seed)
++    amplitude=float(protocol.get("io_inhibitory_current_pA",-300.) if cell_type=="io" else protocol["inhibitory_current_pA"])
++    generator=nest.Create("dc_generator",params={"amplitude":amplitude,
++        "start":float(protocol["inhibition_ms"][0]),"stop":float(protocol["inhibition_ms"][1])})
++    nest.Connect(generator,cell,syn_spec={"delay":dt_ms})
++    windows={key:[float(x)+dt_ms for x in protocol[key]] for key in ("baseline_ms","inhibition_ms","early_recovery_ms","late_recovery_ms")}
++    nest.Simulate(windows["late_recovery_ms"][1])
++    metrics={key.replace("_ms","_rate_hz"):spike_train_metrics(spikes.events["times"],start_ms=bounds[0],stop_ms=bounds[1])["rate_hz"] for key,bounds in windows.items()}
++    baseline=metrics["baseline_rate_hz"]
++    metrics["rebound_ratio"]=metrics["early_recovery_rate_hz"]/baseline if baseline>0 else float("nan")
++    return _result(assets,cell,spikes,meter,cell_type=cell_type,metrics=metrics,effective_windows_ms=windows,
++                   source_protocol=protocol,current_pA=amplitude,current_transport_delay_ms=dt_ms)
++
++
++def _connect(nest, source, cell, synapse: dict, weight: float):
++    spec = dict(synapse)
++    spec["synapse_model"] = spec.pop("model")
++    spec["weight"] = float(weight)
++    nest.Connect(source, cell, syn_spec=spec)
++    return spec
++
++
++def _spike_source(nest, times, dt_ms):
++    generator = nest.Create("spike_generator", params={"spike_times":list(times)})
++    relay = nest.Create("parrot_neuron")
++    nest.Connect(generator, relay, syn_spec={"delay":dt_ms})
++    return relay
++
++
++def synapse_response(connection_name: str, cell_type: str, *, event_times_ms=(100.,150.),
++                     duration_ms=300., dt_ms=.1, seed=261011, assets: PhysiologyAssets | None = None,
++                     synapse_overrides=None):
++    assets = assets or PhysiologyAssets.normal_v2()
++    nest, cell, spikes, meter, simulation, parameters = _cell(assets,cell_type,dt_ms=dt_ms,seed=seed)
++    source = _spike_source(nest, event_times_ms, dt_ms)
++    applied = []
++    for original in simulation["connection_models"][connection_name]["synapses"]:
++        synapse = {**original, **(synapse_overrides or {})}
++        weight = synapse.get("weight") if synapse_overrides and "weight" in synapse_overrides else parameters.get(f"w__{connection_name}",synapse["weight"])
++        applied.append(_connect(nest,source,cell,synapse,weight))
++    nest.Simulate(duration_ms)
++    result = _result(assets,cell,spikes,meter,connection_name=connection_name,cell_type=cell_type,
++                     input_times_ms=list(event_times_ms),input_relay_delay_ms=dt_ms,synapses=applied)
++    current = result["traces"]["I_syn"]
++    result["metrics"] = {"minimum_synaptic_current_pA":float(np.min(current)),
++                         "maximum_synaptic_current_pA":float(np.max(current)),
++                         "charge_pA_ms":float(np.trapz(current,result["traces"]["times"]))}
++    # A single-receptor trace permits a conductance estimate at the actual Vm.
++    receptors = {s["receptor_type"] for s in applied}
++    if len(receptors)==1:
++        driving = float(cell.get(f"E_rev{next(iter(receptors))}")) - result["traces"]["V_m"]
++        safe = np.abs(driving)>1e-6
++        conductance = current[safe]/driving[safe]
++        result["metrics"].update({"minimum_conductance_nS":float(np.min(conductance)),
++                                   "maximum_conductance_nS":float(np.max(conductance))})
++    return result
++
++
++def matched_pc_inputs(*, seed=261011, n_pc=20, synchrony=0., jitter_ms=0., pause_start_ms=500.,
++                      pause_ms=50., duration_ms=1000., dt_ms=.1):
++    """Match per-input event counts; report timing changes rather than hiding them."""
++    if not np.isfinite([synchrony,jitter_ms,pause_start_ms,pause_ms,duration_ms,dt_ms]).all():
++        raise ValueError("Finite input protocol values required")
++    if not (n_pc>=1 and 0<=synchrony<=1 and jitter_ms>=0 and dt_ms>0 and 0<=pause_start_ms<pause_start_ms+pause_ms<duration_ms):
++        raise ValueError("Invalid PC input timing parameters")
++    ticks=np.arange(1,int(duration_ms/dt_ms))
++    available=ticks[(ticks*dt_ms<pause_start_ms)|(ticks*dt_ms>=pause_start_ms+pause_ms)]
++    count=int(duration_ms/20.)
++    if len(available)<count:
++        raise ValueError("Time grid cannot represent the requested per-PC event count")
++    rng=np.random.default_rng(seed); trains=[]
++    for i in range(n_pc):
++        phase=10. if i < round(n_pc*synchrony) else rng.uniform(1.,19.)
++        times=np.arange(phase,duration_ms,20.)
++        if jitter_ms: times += rng.normal(0,jitter_ms,len(times))
++        times=np.clip(np.round(times/dt_ms)*dt_ms,dt_ms,duration_ms-dt_ms)
++        invalid=(times>=pause_start_ms)&(times<pause_start_ms+pause_ms)
++        times=times[~invalid]
++        times=np.unique(times)
++        # Fill missing events outside the pause, keeping exactly 50/second per PC.
++        if len(times)<count:
++            free=np.setdiff1d(available,np.rint(times/dt_ms).astype(int))
++            times=np.append(times,rng.choice(free,count-len(times),replace=False)*dt_ms)
++        trains.append(np.sort(times))
++    return trains
++
++
++def pc_timing_response(cell_type="dn_excitatory_glutamatergic", *, seed=261011, synchrony=0., jitter_ms=0.,
++                       pause_ms=50., connection_off=False, dt_ms=.1, assets: PhysiologyAssets | None = None):
++    assets=assets or PhysiologyAssets.normal_v2()
++    nest, cell, spikes, meter, simulation, parameters = _cell(assets,cell_type,dt_ms=dt_ms,seed=seed)
++    name=f"purkinje_to_{cell_type}"
++    trains=matched_pc_inputs(seed=seed,synchrony=synchrony,jitter_ms=jitter_ms,pause_ms=pause_ms,dt_ms=dt_ms)
++    applied=[]
++    for times in trains:
++        source=_spike_source(nest,times,dt_ms)
++        for spec in simulation["connection_models"][name]["synapses"]:
++            weight=0. if connection_off else parameters.get(f"w__{name}",spec["weight"])
++            applied.append(_connect(nest,source,cell,spec,weight))
++    nest.Simulate(1000.)
++    latency=float(applied[0]["delay"])+dt_ms
++    metrics=spike_train_metrics(spikes.events["times"],start_ms=100.,stop_ms=1000.)
++    metrics.update(pause_transfer_metrics(spikes.events["times"],pause_start_ms=500.+latency,pause_stop_ms=500.+pause_ms+latency))
++    return _result(assets,cell,spikes,meter,cell_type=cell_type,metrics=metrics,
++                    input_trains_ms=[x.tolist() for x in trains],
++                    input_event_counts=[len(x) for x in trains],input_isi_cv=[float(np.std(np.diff(x))/np.mean(np.diff(x))) for x in trains],
++                    connection_off=connection_off,synchrony=synchrony,jitter_ms=jitter_ms,pause_ms=pause_ms,
++                    pause_reference="PC generator event plus actual synaptic delay",
++                    boundary="Single-DN input probe; matched per-PC rate, not identical ISI distributions or full-network causal validation")
++
++
++def save_response(response: dict, output: Path):
++    output.mkdir(parents=True,exist_ok=True)
++    arrays={**response["traces"],"spikes_ms":response["spikes_ms"]}
++    raw=output/"response.npz"; np.savez_compressed(raw,**arrays)
++    summary={key:value for key,value in response.items() if key not in {"traces","spikes_ms"}}
++    summary.update({"raw_response":str(raw.resolve()),"raw_sha256":sha256_file(raw)})
++    (output/"response.json").write_text(json.dumps(summary,indent=2,allow_nan=True)+'\n')
++    return summary
+--- a/src/dn_sca_tus/benchmark/protocols.py
++++ b/src/dn_sca_tus/benchmark/protocols.py
+@@ -74,92 +74,13 @@
+     return {"cell_type": cell_type, "current_delta_pA": current_delta, **spike_train_metrics(times, start_ms=transient_ms, stop_ms=duration_ms)}
+ 
+ 
+-def intrinsic_protocol(output_dir: Path) -> dict:
+-    _, params, spec = _assets()
+-    protocol = spec["protocols"]["intrinsic"]
+-    rows = [
+-        _single_cell(cell_type, current, protocol["duration_ms"], protocol["transient_ms"])
+-        for cell_type in DN_TYPES
+-        for current in protocol["current_delta_pA"]
+-    ]
+-    rows.extend(
+-        _single_cell(
+-            "io",
+-            current,
+-            protocol["duration_ms"],
+-            protocol["transient_ms"],
+-            overrides={
+-                "V_th": float(params["params"]["cell__io__V_th"]),
+-                "lambda_0": float(params["params"]["cell__io__lambda_0"]),
+-            },
+-        )
+-        for current in protocol["current_delta_pA"]
+-    )
+-    path = output_dir / "normal_intrinsic_metrics.csv"
+-    _write_csv(path, rows)
+-    return {"protocol": "intrinsic", "output": str(path), "rows": len(rows)}
+-
+-
+-def rebound_protocol(output_dir: Path) -> dict:
+-    import nest
+-
+-    config, params, spec = _assets()
+-    protocol = spec["protocols"]["rebound"]
+-    rows = []
+-    stop_ms = float(protocol["late_recovery_ms"][1])
+-    for cell_type in DN_TYPES:
+-        cell_model = config["simulations"]["nest_basal_activity"]["cell_models"][cell_type]
+-        nest.ResetKernel()
+-        _install_model_module(nest)
+-        nest.resolution = 0.1
+-        constants = _normalized_constants(nest, cell_model["model"], dict(cell_model["constants"]))
+-        constants["I_e"] = float(params["params"][f"I_e__{cell_type}"])
+-        cell = nest.Create(cell_model["model"], params=constants)
+-        recorder = nest.Create("spike_recorder")
+-        generator = nest.Create("dc_generator", params={
+-            "amplitude": float(protocol["inhibitory_current_pA"]),
+-            "start": float(protocol["inhibition_ms"][0]),
+-            "stop": float(protocol["inhibition_ms"][1]),
+-        })
+-        nest.Connect(generator, cell)
+-        nest.Connect(cell, recorder)
+-        nest.Simulate(stop_ms)
+-        times = np.asarray(recorder.events["times"], dtype=float)
+-        row = {"cell_type": cell_type}
+-        for name in ("baseline_ms", "inhibition_ms", "early_recovery_ms", "late_recovery_ms"):
+-            start, stop = map(float, protocol[name])
+-            row[name.replace("_ms", "_rate_hz")] = spike_train_metrics(times, start_ms=start, stop_ms=stop)["rate_hz"]
+-        baseline = row["baseline_rate_hz"]
+-        row["rebound_ratio"] = row["early_recovery_rate_hz"] / baseline if baseline > 0 else 0.0
+-        rows.append(row)
+-    cell_type = "io"
+-    cell_model = config["simulations"]["nest_basal_activity"]["cell_models"][cell_type]
+-    nest.ResetKernel()
+-    _install_model_module(nest)
+-    nest.resolution = 0.1
+-    constants = _normalized_constants(nest, cell_model["model"], dict(cell_model["constants"]))
+-    constants.update({
+-        "I_e": float(params["params"]["I_e__io"]),
+-        "V_th": float(params["params"]["cell__io__V_th"]),
+-        "lambda_0": float(params["params"]["cell__io__lambda_0"]),
+-    })
+-    cell = nest.Create(cell_model["model"], params=constants)
+-    recorder = nest.Create("spike_recorder")
+-    generator = nest.Create("dc_generator", params={"amplitude": -300.0, "start": 1000.0, "stop": 1500.0})
+-    nest.Connect(generator, cell)
+-    nest.Connect(cell, recorder)
+-    nest.Simulate(stop_ms)
+-    times = np.asarray(recorder.events["times"], dtype=float)
+-    row = {"cell_type": "io"}
+-    for name in ("baseline_ms", "inhibition_ms", "early_recovery_ms", "late_recovery_ms"):
+-        start, stop = map(float, protocol[name])
+-        row[name.replace("_ms", "_rate_hz")] = spike_train_metrics(times, start_ms=start, stop_ms=stop)["rate_hz"]
+-    baseline = row["baseline_rate_hz"]
+-    row["rebound_ratio"] = row["early_recovery_rate_hz"] / baseline if baseline > 0 else 0.0
+-    rows.append(row)
+-    path = output_dir / "normal_rebound_metrics.csv"
+-    _write_csv(path, rows)
+-    return {"protocol": "rebound", "output": str(path), "rows": len(rows)}
++def validate_rebound_windows(protocol: dict) -> None:
++    previous_stop = 0.0
++    for key in ("baseline_ms", "inhibition_ms", "early_recovery_ms", "late_recovery_ms"):
++        start, stop = map(float, protocol[key])
++        if not np.isfinite([start, stop]).all() or start < previous_stop or stop <= start:
++            raise ValueError(f"Invalid or overlapping rebound window: {key}")
++        previous_stop = stop
+ 
+ 
+ def _matched_pc_train(rng, synchrony: float, jitter_ms: float, pause_ms: float, duration_ms: float = 1000.0) -> np.ndarray:
+@@ -176,7 +97,7 @@
+     return np.sort(times[(times >= 0.0) & (times < duration_ms)])
+ 
+ 
+-def pc_timing_protocol(output_dir: Path, seed: int = 26050800) -> dict:
++def pc_timing_fixture_protocol(output_dir: Path, seed: int = 26050800) -> dict:
+     _, _, spec = _assets()
+     protocol = spec["protocols"]["pc_timing"]
+     rows = []
+@@ -193,12 +114,13 @@
+                     "jitter_ms": jitter,
+                     "pause_duration_ms": pause_ms,
+                     "input_event_count": int(pc_times.size),
++                    "response_origin": "synthetic_fixture",
+                     "spike_time_locking": locking,
+                     **metrics,
+                 })
+     path = output_dir / "normal_pc_pause_transfer.csv"
+     _write_csv(path, rows)
+-    return {"protocol": "pc-timing", "output": str(path), "rows": len(rows), "boundary": "Matched-rate input benchmark; network causality requires full V2 runs."}
++    return {"protocol": "pc-timing", "output": str(path), "rows": len(rows), "status": "synthetic_fixture_only", "boundary": "Synthetic DN times are an analysis fixture and cannot validate physiology."}
+ 
+ 
+ def _tsodyks_responses(intervals_ms, *, u: float, tau_rec_ms: float, tau_fac_ms: float = 0.0) -> list[float]:
+@@ -216,7 +138,7 @@
+     return responses
+ 
+ 
+-def synapse_protocol(output_dir: Path) -> dict:
++def synapse_formula_fixture_protocol(output_dir: Path) -> dict:
+     _, _, spec = _assets()
+     protocol = spec["protocols"]["synapse"]
+     rows = []
+@@ -242,6 +164,72 @@
+     path = output_dir / "normal_synaptic_dynamics.csv"
+     _write_csv(path, rows)
+     return {"protocol": "synapse", "output": str(path), "rows": len(rows)}
++
++
++def intrinsic_protocol(output_dir: Path) -> dict:
++    from .physiology import intrinsic_response, save_response
++    _, _, spec = _assets()
++    protocol = spec["protocols"]["intrinsic"]
++    rows = []
++    for cell_type in (*DN_TYPES, "purkinje_cell", "io"):
++        for current in protocol["current_delta_pA"]:
++            response = intrinsic_response(cell_type, current_delta_pA=current,
++                duration_ms=protocol["duration_ms"], transient_ms=protocol["transient_ms"])
++            raw = save_response(response, output_dir / "raw" / "intrinsic" / cell_type / str(current))
++            rows.append({"cell_type":cell_type,"current_delta_pA":current,**response["metrics"],
++                         "raw_response":raw["raw_response"],"response_origin":response["response_origin"]})
++    path=output_dir/"normal_intrinsic_metrics.csv"; _write_csv(path,rows)
++    return {"protocol":"intrinsic","output":str(path),"rows":len(rows),"status":"simulated_not_biologically_validated"}
++
++
++def rebound_protocol(output_dir: Path) -> dict:
++    from .physiology import rebound_response, save_response
++    _,_,spec=_assets(); protocol=spec["protocols"]["rebound"]
++    rows=[]
++    for cell_type in (*DN_TYPES,"io"):
++        response=rebound_response(cell_type,protocol)
++        raw=save_response(response,output_dir/"raw"/"rebound"/cell_type)
++        rows.append({"cell_type":cell_type,**response["metrics"],"raw_response":raw["raw_response"],
++                     "response_origin":response["response_origin"]})
++    path=output_dir/"normal_rebound_metrics.csv";_write_csv(path,rows)
++    return {"protocol":"rebound","output":str(path),"rows":len(rows),"status":"simulated_not_biologically_validated"}
++
++
++def pc_timing_protocol(output_dir: Path, seed: int = 26050800) -> dict:
++    from .physiology import pc_timing_response, save_response
++    _,_,spec=_assets(); protocol=spec["protocols"]["pc_timing"]; rows=[]
++    for synchrony in protocol["synchrony_fraction"]:
++        for jitter in protocol["jitter_ms"]:
++            for pause_ms in protocol["pause_duration_ms"]:
++                response=pc_timing_response(seed=seed,synchrony=synchrony,jitter_ms=jitter,pause_ms=pause_ms)
++                raw=save_response(response,output_dir/"raw"/"pc_timing"/f"s{synchrony}_j{jitter}_p{pause_ms}")
++                rows.append({"cell_type":response["cell_type"],"synchrony_fraction":synchrony,"jitter_ms":jitter,
++                    "pause_duration_ms":pause_ms,"input_event_count":sum(response["input_event_counts"]),
++                    **response["metrics"],"raw_response":raw["raw_response"],"response_origin":response["response_origin"]})
++    path=output_dir/"normal_pc_pause_transfer.csv";_write_csv(path,rows)
++    return {"protocol":"pc-timing","output":str(path),"rows":len(rows),"status":"simulated_not_biologically_validated",
++            "boundary":"Real DN_E input probe; does not validate the full network or identical input ISI distributions."}
++
++
++def synapse_protocol(output_dir: Path) -> dict:
++    from .physiology import synapse_response, save_response
++    _,_,spec=_assets(); protocol=spec["protocols"]["synapse"]; rows=[]
++    patterns=[]
++    for interval in protocol["paired_pulse_interval_ms"]:
++        patterns.append((f"paired_{interval}",[100.,100.+interval],300.+interval))
++    for frequency in protocol["train_frequency_hz"]:
++        for count in protocol["train_pulse_count"]:
++            times=(100.+np.arange(count)*1000./frequency).tolist()
++            patterns.append((f"train_{frequency}_{count}",times,times[-1]+200.))
++    for cell_type in DN_TYPES:
++        for label,times,duration in patterns:
++            response=synapse_response(f"purkinje_to_{cell_type}",cell_type,event_times_ms=times,duration_ms=duration)
++            raw=save_response(response,output_dir/"raw"/"synapse"/cell_type/label)
++            rows.append({"cell_type":cell_type,"protocol":label,**response["metrics"],
++                         "raw_response":raw["raw_response"],"response_origin":response["response_origin"]})
++    path=output_dir/"normal_synaptic_dynamics.csv";_write_csv(path,rows)
++    return {"protocol":"synapse","output":str(path),"rows":len(rows),"status":"simulated_not_biologically_validated",
++            "boundary":"Actual configured NEST PC synapses. MF, local, NO and long-train independent validation remain required."}
+ 
+ 
+ def no_io_loop_protocol(output_dir: Path, seed: int = 26050800) -> dict:
+@@ -364,6 +352,6 @@
+     output_dir.mkdir(parents=True, exist_ok=True)
+     result = PROTOCOLS[protocol](output_dir, seed=seed) if protocol in {"pc-timing", "no-io-loop"} else PROTOCOLS[protocol](output_dir)
+     manifest_path = output_dir / "normal_benchmark_manifest.json"
+-    manifest = {"model_id": "mainline.normal_v2_candidate", "protocol": protocol, "status": "completed", "result": result}
++    manifest = {"model_id": "mainline.normal_v2_candidate", "protocol": protocol, "status": result.get("status", "simulated_not_biologically_validated"), "result": result}
+     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+     return {**result, "manifest": str(manifest_path)}
+--- a/src/dn_sca_tus/config.py
++++ b/src/dn_sca_tus/config.py
+@@ -60,6 +60,13 @@
+     prohibited_claims: tuple[str, ...]
+     raw: dict[str, Any] = field(default_factory=dict, repr=False)
+ 
++    @property
++    def capabilities(self) -> tuple[str, ...]:
++        values = self.raw.get("capabilities", [])
++        if not isinstance(values, list) or not all(isinstance(v, str) for v in values):
++            raise ValueError("Model capabilities must be an explicit list of names")
++        return tuple(values)
++
+ 
+ @dataclass(frozen=True)
+ class RunManifest:
+--- a/src/dn_sca_tus/scaffold.py
++++ b/src/dn_sca_tus/scaffold.py
+@@ -20,9 +20,9 @@
+ }
+ 
+ 
+-def _portable_config(condition: str, output_path: Path, work_dir: Path) -> Path:
++def _portable_config(condition: str, output_path: Path, work_dir: Path, configuration_path: Path | None = None) -> Path:
+     root = package_root()
+-    source = root / CONDITION_CONFIGS[condition]
++    source = Path(configuration_path).resolve() if configuration_path is not None else root / CONDITION_CONFIGS[condition]
+     payload = yaml.safe_load(source.read_text(encoding="utf-8"))
+     payload.setdefault("storage", {})["root"] = str(output_path.resolve())
+     for morphology in payload.get("morphologies", []):
+@@ -37,8 +37,8 @@
+     return config_path
+ 
+ 
+-def build_scaffold(condition: str, output_path: Path, *, force: bool = False) -> dict:
+-    if condition not in CONDITION_CONFIGS:
++def build_scaffold(condition: str, output_path: Path, *, force: bool = False, configuration_path: Path | None = None) -> dict:
++    if condition not in CONDITION_CONFIGS and configuration_path is None:
+         raise ValueError(f"condition must be one of {sorted(CONDITION_CONFIGS)}")
+     output_path = output_path.expanduser().resolve()
+     bundled = (package_root() / "assets" / "scaffolds").resolve()
+@@ -51,7 +51,7 @@
+     if work_dir.exists():
+         shutil.rmtree(work_dir)
+     work_dir.mkdir(parents=True)
+-    config_path = _portable_config(condition, output_path, work_dir)
++    config_path = _portable_config(condition, output_path, work_dir, configuration_path)
+     try:
+         apply_runtime_compatibility()
+         from bsb import Scaffold
+@@ -69,8 +69,8 @@
+         "normal-v2": "dentate_nucleus_normal_v2.hdf5",
+         "sca": "dentate_nucleus_20260108SCA.hdf5",
+     }
+-    canonical = package_root() / "assets" / "scaffolds" / canonical_names[condition]
+-    canonical_sha256 = sha256_file(canonical) if canonical.is_file() else None
++    canonical = package_root() / "assets" / "scaffolds" / canonical_names.get(condition, "not_a_canonical_candidate")
++    canonical_sha256 = sha256_file(canonical) if configuration_path is None and canonical.is_file() else None
+     return {
+         "condition": condition,
+         "output": str(output_path),
+--- /dev/null
++++ b/src/dn_sca_tus/simulation/contracts.py
+@@ -0,0 +1,48 @@
++"""Explicit model capabilities and candidate parent/configuration checks."""
++from __future__ import annotations
++
++import json
++from pathlib import Path
++
++import yaml
++
++from ..analysis.recording import embedded_simulation
++from ..assets import sha256_file
++from ..paths import package_root
++
++
++THREE_DN = {"dn_excitatory_glutamatergic", "dn_inhibitory_local", "dn_inhibitory_nucleo_olivary"}
++
++
++def validate_candidate_contract(entry, scaffold: Path) -> dict:
++    root = package_root()
++    configuration = yaml.safe_load((root / entry.configuration).read_text())
++    simulation = configuration["simulations"]["nest_basal_activity"]
++    actual, counts = embedded_simulation(scaffold)
++    has_three = THREE_DN.issubset(simulation["cell_models"])
++    if has_three != ("three_class_dn" in entry.capabilities):
++        raise ValueError("Explicit three_class_dn capability disagrees with configured cell identities")
++    parents = entry.raw.get("parent_hashes", {})
++    for relative, expected in parents.items():
++        path = root / relative
++        if not path.is_file() or sha256_file(path) != expected:
++            raise ValueError(f"Candidate parent hash mismatch: {relative}")
++    # Candidate entries declare which YAML they compiled. Existing mainline
++    # assets retain their historical provenance without silently rewriting it.
++    if entry.raw.get("candidate_contract_version"):
++        if not parents:
++            raise ValueError("Candidate must declare parent_hashes")
++    if has_three or entry.raw.get("candidate_contract_version"):
++        if set(actual.get("cell_models", {})) != set(simulation["cell_models"]):
++            raise ValueError("Embedded scaffold cell identities disagree with candidate configuration")
++        for group in ("cell_models", "connection_models"):
++            for name, expected in simulation.get(group, {}).items():
++                observed = actual.get(group, {}).get(name, {})
++                for key in ("model", "constants", "synapses", "weight", "delay", "receptor_type"):
++                    if key in expected and expected[key] != observed.get(key):
++                        raise ValueError(f"Stale embedded candidate configuration: {group}.{name}.{key}")
++        for name, expected in entry.raw.get("population_counts", {}).items():
++            if counts.get(name) != expected:
++                raise ValueError(f"Candidate population count mismatch: {name}")
++    return {"capabilities": list(entry.capabilities), "parent_hashes": parents,
++            "population_counts": counts, "configuration_sha256": sha256_file(root / entry.configuration)}
+--- /dev/null
++++ b/src/dn_sca_tus/simulation/identity.py
+@@ -0,0 +1,71 @@
++"""Content-based run identity; analysis revisions are deliberately independent."""
++from __future__ import annotations
++
++import hashlib
++import json
++from pathlib import Path
++
++from ..assets import sha256_file
++from ..manifest import software_versions
++from ..paths import package_root
++
++
++def execution_identity(config: dict, inputs: list[Path], module: Path) -> dict:
++    root = package_root()
++    omitted = {"output_dir_tus", "output_dir_basal", "output_filename_tus", "output_filename_basal",
++               "search_pattern", "selected_hdf5", "module_name"}
++    def normalize(value):
++        if isinstance(value, dict):
++            return {key: normalize(item) for key, item in sorted(value.items()) if key not in omitted}
++        if isinstance(value, (tuple, list)):
++            return [normalize(item) for item in value]
++        if isinstance(value, str) and len(value) < 2048:
++            path = Path(value)
++            if path.is_absolute() and path.is_file():
++                return {"content_sha256": sha256_file(path)}
++        return value
++    code = list((root / "legacy_runtime").rglob("*.py"))
++    for directory in ("stimulation", "simulation", "acoustics", "mechanisms"):
++        code.extend((root / "src/dn_sca_tus" / directory).rglob("*.py"))
++    # Runtime dependencies outside those packages can change the actual inputs
++    # seen by NEST. Pure analysis/readout/plotting code is intentionally absent.
++    code.extend(root / "src/dn_sca_tus" / name for name in (
++        "runtime_compat.py", "config.py", "registry.py", "assets.py",
++        "benchmark/schema.py", "benchmark/dn_tus_schema.py", "benchmark/dn_tus_calibration.py",
++    ))
++    material = {
++        "effective_config": normalize(config),
++        "input_hashes": sorted({sha256_file(p) for p in inputs}),
++        "simulation_code_hashes": {str(p.relative_to(root)): sha256_file(p) for p in sorted(set(code))},
++        "nest_module_sha256": sha256_file(module), "software_versions": software_versions(),
++    }
++    key = hashlib.sha256(json.dumps(material, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
++    return {"schema_version": 2, "experiment_key": key, "material": material,
++            "status": "prepared", "analysis_version_is_separate": True}
++
++
++def prior_execution(roots: list[Path], identity: dict, exclude: Path) -> dict | None:
++    visited = set()
++    for root in roots:
++        if not root.is_dir():
++            continue
++        for path in root.rglob("execution_identity.json"):
++            if path.parent.resolve() == exclude.resolve() or path.resolve() in visited:
++                continue
++            visited.add(path.resolve())
++            previous = json.loads(path.read_text())
++            if previous.get("experiment_key") != identity["experiment_key"]:
++                continue
++            if previous.get("status") == "reused":
++                # This is a pointer made by a reuse request, not an execution.
++                continue
++            if previous.get("status") == "completed":
++                provenance_path = path.parent / "provenance.json"
++                provenance = json.loads(provenance_path.read_text()) if provenance_path.is_file() else {}
++                outputs = provenance.get("output_hashes", {})
++                # Verify the raw result files, not only an ID or a completion flag.
++                raw = {p: h for p, h in outputs.items() if p.startswith("data/") and p.endswith(".h5")}
++                if raw and all((path.parent / p).is_file() and sha256_file(path.parent / p) == h for p, h in raw.items()):
++                    return {"run_dir": str(path.parent), "status": "reused", "provenance": provenance}
++            raise RuntimeError(f"Identical experiment already exists without reusable complete raw data: {path.parent}. Inspect its recorded failure before retrying.")
++    return None
+--- a/src/dn_sca_tus/simulation/runner.py
++++ b/src/dn_sca_tus/simulation/runner.py
+@@ -5,6 +5,7 @@
+ import shutil
+ import subprocess
+ import sys
++import time
+ from datetime import datetime, timezone
+ from pathlib import Path
+ 
+@@ -18,15 +19,12 @@
+ from ..registry import get_model
+ from ..stimulation.dn_tus_protocol import DNStimulationProtocol, load_dn_stimulation_protocol
+ from ..stimulation.mechanistic import MechanisticProtocol, load_mechanistic_protocol
++from .contracts import validate_candidate_contract
++from .identity import execution_identity, prior_execution
+ 
+ 
+ def _uses_normal_v2_contract(entry) -> bool:
+-    configuration = str(entry.raw.get("configuration", ""))
+-    parameters = str(entry.raw.get("parameters", ""))
+-    return (
+-        Path(configuration).name == "normal_v2.yaml"
+-        and Path(parameters).name == "normal_v2_parameters.json"
+-    )
++    return "three_class_dn" in entry.capabilities
+ 
+ 
+ def _run_id(model_id: str) -> str:
+@@ -195,11 +193,10 @@
+             },
+             "dn_mechanistic_ablation_contract": list(protocol.ablation_contract),
+             "dn_mechanistic_recovery_contract": dict(protocol.recovery_contract),
+-            "mechanistic_network_ablation_overrides": (
+-                {"w__dn_inhibitory_nucleo_olivary_to_io": 0.0}
+-                if "no_io_off" in protocol.active_ablations
+-                else {}
+-            ),
++            "mechanistic_network_ablation_overrides": {
++                **({"w__dn_inhibitory_nucleo_olivary_to_io": 0.0} if "no_io_off" in protocol.active_ablations else {}),
++                **({"w__dn_inhibitory_local_to_excitatory": 0.0} if "dn_i_local_to_dn_e_off" in protocol.active_ablations else {}),
++            },
+             **{
+                 name: float(getattr(protocol.stimulation, name))
+                 for name in (
+@@ -291,6 +288,7 @@
+     root = package_root()
+     raw = entry.raw
+     scaffold = root / raw["scaffold"]
++    candidate_contract = validate_candidate_contract(entry, scaffold)
+     run_scaffold = _materialize_run_scaffold(scaffold, run_dir)
+     spike_only_recording = bool(
+         raw.get("dn_tus_mechanistic_allowed", False)
+@@ -325,6 +323,7 @@
+             if key.startswith(("I_e__", "w__"))
+         }
+     config = {
++        "model_contract": candidate_contract,
+         "search_pattern": str(run_scaffold),
+         "selected_hdf5": str(run_scaffold),
+         "tus_enabled": bool(raw.get("tus_enabled", False)),
+@@ -366,7 +365,7 @@
+     ]
+     if constraint_inputs:
+         config["open_data_constraint_assets"] = [str(path) for path in constraint_inputs]
+-    return config, [scaffold, params, *stimulation_inputs, *constraint_inputs]
++    return config, [scaffold, root / entry.configuration, params, *stimulation_inputs, *constraint_inputs]
+ 
+ 
+ def run_model(spec: RunSpec) -> dict:
+@@ -412,6 +411,14 @@
+             str(package_root() / "assets" / "nest_module" / "cerebmodule.so"),
+         )
+     ).expanduser().resolve()
++    identity = execution_identity(config, inputs, bundled_module)
++    previous = prior_execution([spec.output_dir.resolve(), package_root() / "runs", package_root() / "results"], identity, run_dir)
++    if previous is not None:
++        identity.update({"status": "reused", "reused_from": previous["run_dir"]})
++        (run_dir / "execution_identity.json").write_text(json.dumps(identity, indent=2) + "\n")
++        return previous
++    identity_path = run_dir / "execution_identity.json"
++    identity_path.write_text(json.dumps(identity, indent=2) + "\n")
+     environment = os.environ.copy()
+     environment.update(
+         {
+@@ -449,22 +456,54 @@
+         "--resolved-config",
+         str(run_dir / "resolved_legacy_config.json"),
+     ]
+-    with log_path.open("w", encoding="utf-8") as log:
+-        completed = subprocess.run(
+-            command,
+-            cwd=legacy_root(),
+-            env=environment,
+-            stdout=log,
+-            stderr=subprocess.STDOUT,
+-            check=False,
+-        )
++    started = time.monotonic()
++    try:
++        with log_path.open("w", encoding="utf-8") as log:
++            completed = subprocess.run(
++                command,
++                cwd=legacy_root(),
++                env=environment,
++                stdout=log,
++                stderr=subprocess.STDOUT,
++                check=False,
++            )
++    except OSError as exc:
++        identity.update({"status": "failed", "failure_reason": str(exc),
++                         "elapsed_seconds": time.monotonic() - started, "exit_code": None})
++        identity_path.write_text(json.dumps(identity, indent=2) + "\n")
++        raise
++    identity.update({"elapsed_seconds": time.monotonic() - started, "exit_code": completed.returncode,
++                     "status": "worker_finished" if completed.returncode == 0 else "failed"})
++    identity_path.write_text(json.dumps(identity, indent=2) + "\n")
+     if completed.returncode != 0 or not result_path.is_file():
++        identity.update({"status": "failed", "failure_reason": "worker_exit_or_missing_result"})
++        identity_path.write_text(json.dumps(identity, indent=2) + "\n")
+         tail = "\n".join(log_path.read_text(encoding="utf-8", errors="replace").splitlines()[-40:])
+         raise RuntimeError(f"Legacy simulation worker failed with exit code {completed.returncode}:\n{tail}")
+     worker_payload = json.loads(result_path.read_text(encoding="utf-8"))
+     if not worker_payload.get("ok"):
++        identity.update({"status": "failed", "failure_reason": worker_payload.get("error", "worker_reported_failure")})
++        identity_path.write_text(json.dumps(identity, indent=2) + "\n")
+         raise RuntimeError(str(worker_payload.get("error", "Legacy simulation worker failed")))
+     results = worker_payload["results"]
+     status = "dry-run" if spec.dry_run else "completed"
+-    provenance = finalize_provenance(run_dir, model_id=entry.model_id, status=status, inputs=inputs)
++    effective = []
++    for path in sorted((run_dir / "data").rglob("*.h5")):
++        with h5py.File(path, "r") as handle:
++            meta = handle.get("metadata")
++            if meta is not None and "mechanistic_runtime_json" in meta.attrs:
++                runtime = json.loads(meta.attrs["mechanistic_runtime_json"])
++                effective.append({"file": str(path.relative_to(run_dir)),
++                                  "parameters": runtime.get("effective_neuron_parameters", {}),
++                                  "exposure_record": runtime.get("exposure_record", {})})
++    if effective:
++        (run_dir / "effective_neuron_parameters.json").write_text(json.dumps(effective, indent=2) + "\n")
++    identity["status"] = status
++    identity_path.write_text(json.dumps(identity, indent=2) + "\n")
++    try:
++        provenance = finalize_provenance(run_dir, model_id=entry.model_id, status=status, inputs=inputs)
++    except Exception as exc:
++        identity.update({"status": "failed", "failure_reason": f"provenance_finalization: {exc}"})
++        identity_path.write_text(json.dumps(identity, indent=2) + "\n")
++        raise
+     return {"run_dir": str(run_dir), "status": status, "results": results, "provenance": provenance}
+--- /dev/null
++++ b/src/dn_sca_tus/stimulation/exposure.py
+@@ -0,0 +1,39 @@
++"""Join protocol timing and local field samples without inventing a dose reference."""
++from __future__ import annotations
++
++import math
++
++from .mechanistic import MechanisticStimulationError
++
++
++def resolve_exposure(protocol, field) -> dict:
++    reference = field.metadata.get("exposure_reference")
++    if not isinstance(reference, dict):
++        raise MechanisticStimulationError("Acoustic field has no exposure_reference; source/local dose cannot be inferred")
++    if field.source_sha256 != protocol.acoustic_field_asset.sha256:
++        raise MechanisticStimulationError("Runtime field differs from protocol field asset")
++    if reference.get("pressure_role") != "source_peak_pressure_kpa":
++        raise MechanisticStimulationError("Explicit source peak pressure semantics are required")
++    source = float(reference.get("source_pressure_kpa", math.nan))
++    if not math.isfinite(source) or source <= 0:
++        raise MechanisticStimulationError("Positive finite source reference pressure required")
++    if not math.isclose(source, protocol.stimulation.pressure_peak_kpa, rel_tol=1e-9, abs_tol=1e-9):
++        raise MechanisticStimulationError("Protocol/source reference pressure mismatch; unvalidated rescaling is prohibited")
++    if not math.isclose(field.carrier_freq_hz, protocol.stimulation.carrier_freq_hz, rel_tol=1e-9):
++        raise MechanisticStimulationError("Protocol/field carrier frequency mismatch")
++    if not reference.get("source_definition"):
++        raise MechanisticStimulationError("Source reference location/definition is required")
++    return {
++        "schema_version": 1, "field_sha256": field.source_sha256,
++        "simulation_kind": field.metadata.get("simulation_kind", "unverified"),
++        "protocol_source_pressure_kpa": source, "reference_source_pressure_kpa": source,
++        "pressure_role": reference["pressure_role"], "source_definition": reference["source_definition"],
++        "spatial_pressure_scale": 1.0, "scaling_policy": "exact_reference_only",
++        "carrier_freq_hz": protocol.stimulation.carrier_freq_hz,
++        "prf_hz": protocol.stimulation.prf_hz, "pulse_width_ms": protocol.stimulation.pulse_width_ms,
++        "duty_cycle": protocol.stimulation.duty_cycle,
++        "train_duration_ms": protocol.stimulation.train_duration_ms,
++        "windows_ms": dict(protocol.windows_ms),
++        "sensory_dose_status": "same_source_protocol_unvalidated_sensory_transfer",
++        "thermal_validation_status": "not_established_by_this_contract",
++    }
+--- a/src/dn_sca_tus/stimulation/mechanistic_runtime.py
++++ b/src/dn_sca_tus/stimulation/mechanistic_runtime.py
+@@ -29,6 +29,11 @@
+     "g_fast_ns": 1,
+     "g_k_us_ns": 2,
+     "g_gaba_tonic_ns": 3,
++}
++KNOWN_ABLATIONS = {
++    "direct_all_off", "sensory_all_off", "fast_mechano_excitation_off",
++    "slow_tonic_gaba_off", "astrocytic_state_off", "potassium_us_off", "potassium_ahp_off",
++    "no_io_off", "dn_i_local_response_off", "dn_i_local_to_dn_e_off",
+ }
+ 
+ 
+@@ -165,6 +170,7 @@
+     *,
+     mode: str = "combined",
+     pressure_kpa_by_cell_type: Mapping[str, float] | None = None,
++    exposure_record: Mapping[str, object] | None = None,
+     dt_ms: float = 1.0,
+     evidence_mode: str = "hypothesis-only",
+ ) -> MechanisticRuntimePlan:
+@@ -182,10 +188,15 @@
+     if not np.isfinite(dt_ms) or dt_ms <= 0.0:
+         raise MechanisticStimulationError("dt_ms must be finite and positive")
+     route = resolve_stimulation_route(mode)
++    ablations = set(protocol.active_ablations)
++    if ablations - KNOWN_ABLATIONS:
++        raise MechanisticStimulationError(f"Unimplemented active ablations: {sorted(ablations - KNOWN_ABLATIONS)}")
++    direct_enabled = route.direct_enabled and "direct_all_off" not in ablations
++    sensory_enabled = route.sensory_enabled and "sensory_all_off" not in ablations
+     stop_ms = max(stop for _, stop in protocol.windows_ms.values())
+     times_ms = np.arange(0.0, stop_ms + 0.5 * dt_ms, dt_ms, dtype=float)
+-    envelope = _envelope(protocol, times_ms, route.direct_enabled)
+-    sensory_envelope = _envelope(protocol, times_ms, route.sensory_enabled)
++    envelope = _envelope(protocol, times_ms, direct_enabled)
++    sensory_envelope = _envelope(protocol, times_ms, sensory_enabled)
+     pressures = {
+         cell_type: float(protocol.stimulation.pressure_peak_kpa)
+         for cell_type in CELL_TYPES
+@@ -204,15 +215,28 @@
+     channel_assets = {}
+     for cell_type, reference in protocol.channel_assets.items():
+         asset = load_mechanism_parameter_asset(_resolve_asset(protocol, reference.path))
+-        if route.direct_enabled:
++        if direct_enabled:
+             asset.evidence_hull.require_contains(_acoustic_point(protocol, pressures[cell_type]))
+         channel_assets[cell_type] = asset
++
++    if pressure_kpa_by_cell_type is not None:
++        if exposure_record is None or exposure_record.get("field_sha256") != protocol.acoustic_field_asset.sha256:
++            raise MechanisticStimulationError("Spatial pressure requires a field-linked exposure_record")
++        if not math.isclose(float(exposure_record.get("protocol_source_pressure_kpa", math.nan)), protocol.stimulation.pressure_peak_kpa):
++            raise MechanisticStimulationError("Protocol pressure disagrees with exposure_record")
++
++    reversals = {
++        cell: {"E_fast": asset.mechanisms["fast_excitatory"].reversal_mv,
++               "E_K_US": asset.mechanisms["potassium_us"].reversal_mv,
++               "E_GABA_tonic": asset.mechanisms["gaba_tonic"].reversal_mv}
++        for cell, asset in channel_assets.items()
++    }
+ 
+     fast = {cell_type: np.zeros_like(times_ms) for cell_type in CELL_TYPES}
+     potassium = {cell_type: np.zeros_like(times_ms) for cell_type in CELL_TYPES}
+     gaba = {cell_type: np.zeros_like(times_ms) for cell_type in CELL_TYPES}
+ 
+-    if route.direct_enabled and protocol.expected_direction == "enhancement":
++    if direct_enabled and protocol.expected_direction == "enhancement":
+         for cell_type, asset in channel_assets.items():
+             mechanism = asset.mechanisms["fast_excitatory"]
+             scale = _bounded_dose_scale(
+@@ -230,10 +254,7 @@
+                 decay_tau_ms=mechanism.decay_tau_ms,
+             ) * mechanism.max_conductance_ns * scale
+ 
+-    if "fast_mechano_excitation_off" in protocol.active_ablations:
+-        fast = {cell_type: np.zeros_like(times_ms) for cell_type in CELL_TYPES}
+-
+-    if route.direct_enabled and protocol.suppression_mechanism == "local_inhibitory_recruitment":
++    if direct_enabled and protocol.suppression_mechanism == "local_inhibitory_recruitment":
+         reference = protocol.mechanism_components["local_inhibitory_recruitment"]
+         calibration = load_mechanism_calibration(
+             _resolve_asset(protocol, reference.path),
+@@ -241,6 +262,8 @@
+             evidence_mode=evidence_mode,
+         )
+         conductance = calibration.parameters["conductance_ns"]
++        for values in reversals.values():
++            values["E_fast"] = float(calibration.parameters["reversal_potential_mV"])
+         dose_scale = _bounded_dose_scale(
+             pressure=next(iter(pressures.values())),
+             duty_cycle=protocol.stimulation.duty_cycle,
+@@ -254,7 +277,7 @@
+             for cell_type in CELL_TYPES:
+                 fast[cell_type][index] = recruited[cell_type]
+ 
+-    if route.direct_enabled and protocol.suppression_mechanism == "slow_tonic_gaba":
++    if direct_enabled and protocol.suppression_mechanism == "slow_tonic_gaba":
+         reference = protocol.mechanism_components["slow_tonic_gaba"]
+         calibration = load_mechanism_calibration(
+             _resolve_asset(protocol, reference.path),
+@@ -262,6 +285,8 @@
+             evidence_mode=evidence_mode,
+         )
+         parameters = calibration.parameters
++        for values in reversals.values():
++            values["E_GABA_tonic"] = float(parameters["reversal_potential_mV"])
+         dose_scale = _bounded_dose_scale(
+             pressure=next(iter(pressures.values())),
+             duty_cycle=protocol.stimulation.duty_cycle,
+@@ -291,7 +316,7 @@
+     if {"slow_tonic_gaba_off", "astrocytic_state_off"} & set(protocol.active_ablations):
+         gaba = {cell_type: np.zeros_like(times_ms) for cell_type in CELL_TYPES}
+ 
+-    if route.direct_enabled and protocol.suppression_mechanism == "biphasic_AHP":
++    if direct_enabled and protocol.suppression_mechanism == "biphasic_AHP":
+         reference = protocol.mechanism_components["biphasic_AHP"]
+         calibration = load_mechanism_calibration(
+             _resolve_asset(protocol, reference.path),
+@@ -299,6 +324,9 @@
+             evidence_mode=evidence_mode,
+         )
+         parameters = calibration.parameters
++        for values in reversals.values():
++            values["E_fast"] = float(parameters["fast_reversal_potential_mV"])
++            values["E_K_US"] = float(parameters["ahp_reversal_potential_mV"])
+         dose_scale = _bounded_dose_scale(
+             pressure=next(iter(pressures.values())),
+             duty_cycle=protocol.stimulation.duty_cycle,
+@@ -323,10 +351,17 @@
+                 fast[cell_type][index] = conductance["fast_mechano_excitation_ns"][cell_type]
+                 potassium[cell_type][index] = conductance["potassium_ahp_ns"][cell_type]
+ 
++    # Effector blockade is applied after every producer. It deliberately does
++    # not suppress the phenomenological upstream state that can drive AHP.
++    if "fast_mechano_excitation_off" in ablations:
++        fast = {cell_type: np.zeros_like(times_ms) for cell_type in CELL_TYPES}
+     if "potassium_ahp_off" in protocol.active_ablations:
+         potassium = {cell_type: np.zeros_like(times_ms) for cell_type in CELL_TYPES}
+     if "potassium_us_off" in protocol.active_ablations:
+         potassium = {cell_type: np.zeros_like(times_ms) for cell_type in CELL_TYPES}
++    if "dn_i_local_response_off" in ablations:
++        for values in (fast, potassium, gaba):
++            values["dn_inhibitory_local"] = np.zeros_like(times_ms)
+ 
+     waveforms = {
+         cell_type: CellConductanceWaveform(
+@@ -367,6 +402,13 @@
+             "conductance_ports": dict(CONDUCTANCE_PORTS),
+             "suppression_mechanism": protocol.suppression_mechanism,
+             "active_ablations": list(protocol.active_ablations),
++            "ablation_semantics": "fast_mechano_excitation_off blocks final membrane conductance, not upstream AHP state",
++            "effective_reversals_by_cell_type": reversals,
++            "reversal_precedence": "channel defaults overridden by the selected producing mechanism asset",
++            "exposure_record": dict(exposure_record) if exposure_record is not None else {
++                "status": "uniform_pressure_hypothesis", "protocol_source_pressure_kpa": protocol.stimulation.pressure_peak_kpa,
++                "boundary": "No spatial field or source-to-in-situ dose validation is implied",
++            },
+             "evidence_level": protocol.evidence_level,
+             "acoustic_field_sha256": protocol.acoustic_field_asset.sha256,
+             "protocol_schema_version": protocol.schema_version,
+--- a/src/dn_sca_tus/validation/core.py
++++ b/src/dn_sca_tus/validation/core.py
+@@ -9,6 +9,7 @@
+ from ..analysis.core import simulation_h5_files
+ from ..registry import get_model
+ from .dn_tus import dn_tus_run_checks
++from .physiology import physiology_checks
+ 
+ 
+ V2_COUNTS = {
+@@ -37,14 +38,12 @@
+         entry = get_model(model_id)
+     except KeyError:
+         return False
+-    return (
+-        Path(str(entry.raw.get("configuration", ""))).name == "normal_v2.yaml"
+-        and Path(str(entry.raw.get("parameters", ""))).name == "normal_v2_parameters.json"
+-    )
++    return "three_class_dn" in entry.capabilities
+ 
+ 
+-def validate_run(run_dir: Path, *, strict: bool = False) -> dict:
++def validate_run(run_dir: Path, *, strict: bool = False, metrics_dir: Path | None = None, report_path: Path | None = None) -> dict:
+     run_dir = run_dir.expanduser().resolve()
++    metrics_dir = Path(metrics_dir).resolve() if metrics_dir is not None else run_dir / "metrics"
+     checks: list[dict] = []
+     for name in ("resolved_config.yaml", "software_versions.json", "provenance.json"):
+         checks.append({"check": name, "passed": (run_dir / name).is_file()})
+@@ -62,7 +61,7 @@
+             valid = False
+         checks.append({"check": f"h5_readable:{path.name}", "passed": valid})
+     if strict:
+-        checks.append({"check": "analysis_summary_present", "passed": (run_dir / "metrics" / "analysis_summary.json").is_file()})
++        checks.append({"check": "analysis_summary_present", "passed": (metrics_dir / "analysis_summary.json").is_file()})
+         if _uses_normal_v2_contract(model_id):
+             worker_config_path = run_dir / "worker_config.json"
+             requested_runs = 1
+@@ -85,7 +84,7 @@
+                         for name, expected in V2_COUNTS.items()
+                     )
+             checks.append({"check": "v2_population_counts_225_112_37", "passed": exact_counts})
+-            manifest = run_dir / "metrics" / "normal_benchmark_manifest.json"
++            manifest = metrics_dir / "normal_benchmark_manifest.json"
+             checks.append({"check": "v2_benchmark_manifest_present", "passed": manifest.is_file()})
+             for filename in (
+                 "normal_population_metrics.csv",
+@@ -95,8 +94,9 @@
+                 "normal_synaptic_dynamics.csv",
+                 "normal_cross_seed_summary.csv",
+             ):
+-                checks.append({"check": f"v2_metric:{filename}", "passed": (run_dir / "metrics" / filename).is_file()})
+-            population_path = run_dir / "metrics" / "normal_population_metrics.csv"
++                checks.append({"check": f"v2_metric:{filename}", "passed": (metrics_dir / filename).is_file()})
++            checks.extend(physiology_checks(metrics_dir))
++            population_path = metrics_dir / "normal_population_metrics.csv"
+             observed = {}
+             if population_path.is_file():
+                 with population_path.open(encoding="utf-8", newline="") as handle:
+@@ -129,11 +129,11 @@
+                 "maximum_silent_fraction": max(dn_e_silent, default=None),
+                 "upper_limit": 0.2,
+             })
+-            cross_seed_path = run_dir / "metrics" / "normal_cross_seed_summary.csv"
++            cross_seed_path = metrics_dir / "normal_cross_seed_summary.csv"
+             cross_seed = {}
+             if cross_seed_path.is_file():
+                 with cross_seed_path.open(encoding="utf-8", newline="") as handle:
+-                    cross_seed = {row["population"]: row for row in csv.DictReader(handle)}
++                    cross_seed = {row["population"]: row for row in csv.DictReader(handle) if row.get("population") in V2_GUARDRAILS}
+             for population, (lower, upper) in V2_GUARDRAILS.items():
+                 row = cross_seed.get(population)
+                 run_count = int(row["run_count"]) if row else 0
+@@ -162,21 +162,33 @@
+         )
+         if worker_config.get("dn_tus_protocol_id"):
+             requested_runs = int(worker_config.get("n_runs", 1))
+-            checks.extend(dn_tus_run_checks(run_dir, requested_runs=requested_runs))
++            checks.extend(dn_tus_run_checks(run_dir, requested_runs=requested_runs, metrics_dir=metrics_dir))
+     scientific_checks = [
+         row for row in checks
+         if row["check"].startswith(("v2_guardrail:", "v2_cross_seed_distribution:"))
+         or row["check"] in {"v2_completed_runs", "v2_dn_e_silent_fraction"}
+-        or row["check"].startswith("dn_tus_")
++        or row["check"].startswith(("dn_tus_", "physiology:"))
+     ]
++    physiological = [row for row in checks if row["check"].startswith("physiology:")]
++    rates = [row for row in checks if row["check"].startswith(("v2_guardrail:", "v2_cross_seed_distribution:")) or row["check"] == "v2_dn_e_silent_fraction"]
++    structural = [row for row in checks if row not in scientific_checks]
++    def status(rows):
++        return "not_evaluated" if not rows else ("passed" if all(row["passed"] for row in rows) else "incomplete_or_failed")
+     payload = {
++        "validation_layers": {
++            "software_integrity": status(structural), "rate_guardrails": status(rates),
++            "physiology_validation": status(physiological),
++            "disease_validation": "not_evaluated", "direct_dn_attribution": "not_evaluated",
++            "functional_validation": "not_evaluated",
++        },
+         "strict": strict,
+         "passed": all(row["passed"] for row in checks),
+         "checks": checks,
+         "scientific_gate_pass": all(row["passed"] for row in scientific_checks) if scientific_checks else None,
++        "scientific_gate_scope": "required normal physiology and configured numerical checks only; disease, causal attribution and function have separate statuses",
+         "claim_boundary": "Packaging validation does not upgrade scientific evidence level.",
+     }
+-    (run_dir / "validation_report.json").write_text(
++    (report_path or run_dir / "validation_report.json").write_text(
+         json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+     )
+     return payload
+--- a/src/dn_sca_tus/validation/dn_tus.py
++++ b/src/dn_sca_tus/validation/dn_tus.py
+@@ -124,8 +124,8 @@
+     }
+ 
+ 
+-def dn_tus_run_checks(run_dir: Path, *, requested_runs: int) -> list[dict[str, Any]]:
+-    metrics_dir = run_dir / "metrics"
++def dn_tus_run_checks(run_dir: Path, *, requested_runs: int, metrics_dir: Path | None = None) -> list[dict[str, Any]]:
++    metrics_dir = metrics_dir or run_dir / "metrics"
+     checks: list[dict[str, Any]] = [
+         {
+             "check": "dn_tus_n10_requested",
+--- /dev/null
++++ b/src/dn_sca_tus/validation/physiology.py
+@@ -0,0 +1,58 @@
++"""Evidence-backed physiology checks; spontaneous summary CSVs are insufficient."""
++from __future__ import annotations
++
++import csv
++import json
++import math
++from pathlib import Path
++
++from ..assets import sha256_file
++
++
++REQUIRED_PROTOCOLS = ("intrinsic", "rebound", "pc_timing", "synapse")
++
++
++def physiology_checks(metrics_dir: Path) -> list[dict]:
++    manifest_path = metrics_dir / "physiology_validation_manifest.json"
++    if not manifest_path.is_file():
++        return [{"check": f"physiology:{name}", "passed": False, "status": "not_evaluated",
++                 "reason": "No protocol-linked physiology evidence manifest"} for name in REQUIRED_PROTOCOLS]
++    manifest = json.loads(manifest_path.read_text())
++    checks = []
++    for name in REQUIRED_PROTOCOLS:
++        item = manifest.get("protocols", {}).get(name, {})
++        try:
++            if item.get("response_origin") != "simulated_postsynaptic_or_intrinsic_response":
++                raise ValueError("Synthetic/unknown response origin is not physiology evidence")
++            paths = {}
++            for key in ("metrics", "reference", "protocol", "raw_response"):
++                asset = item[key]
++                path = (metrics_dir / asset["path"]).resolve()
++                if not path.is_file() or sha256_file(path) != asset["sha256"]:
++                    raise ValueError(f"Missing or mismatched {key} asset")
++                paths[key] = path
++            reference = json.loads(paths["reference"].read_text())
++            if reference.get("validation_role") != "held_out" or not reference.get("source_ids"):
++                raise ValueError("Independent, source-qualified physiological targets are required")
++            with paths["metrics"].open(newline="") as handle:
++                rows = list(csv.DictReader(handle))
++            targets = reference.get("targets", [])
++            if not targets:
++                raise ValueError("No independently specified physiological targets")
++            for target in targets:
++                selected = [row for row in rows if all(str(row.get(k)) == str(v) for k, v in target["match"].items())]
++                if len(selected) < int(target.get("minimum_observations", 1)):
++                    raise ValueError("Missing required observations")
++                lower, upper = map(float, target["bounds"])
++                if not math.isfinite(lower) or not math.isfinite(upper) or lower > upper:
++                    raise ValueError("Invalid target bounds")
++                for row in selected:
++                    value = float(row[target["metric"]])
++                    if row.get("status", "available") != "available" or not math.isfinite(value) or not lower <= value <= upper:
++                        raise ValueError("Physiological target not met")
++            checks.append({"check": f"physiology:{name}", "passed": True, "status": "passed",
++                           "reference_sha256": item["reference"]["sha256"], "target_count": len(targets)})
++        except (KeyError, TypeError, ValueError, OSError) as exc:
++            checks.append({"check": f"physiology:{name}", "passed": False,
++                           "status": "insufficient_or_failed", "reason": str(exc)})
++    return checks
+--- a/tests/unit/test_acoustics3d_runtime_export.py
++++ b/tests/unit/test_acoustics3d_runtime_export.py
+@@ -27,6 +27,7 @@
+         )
+         handle.attrs["evidence_level"] = "hypothesis_only"
+         handle.attrs["carrier_freq_hz"] = 500000.0
++        handle.attrs["source_pressure_kpa"] = 300.0
+         handle.attrs["simulation_kind"] = "deterministic_fixture"
+     with h5py.File(scaffold, "w") as handle:
+         placement = handle.create_group("placement")
+@@ -48,3 +49,4 @@
+     assert field.carrier_freq_hz == 500000.0
+     assert field.metadata["formal_use_allowed"] is False
+     assert field.metadata["source_research_field_sha256"]
++    assert field.metadata["exposure_reference"]["source_pressure_kpa"] == 300.0
+--- a/tests/unit/test_dn_tus_analysis.py
++++ b/tests/unit/test_dn_tus_analysis.py
+@@ -13,6 +13,7 @@
+     data_dir.mkdir()
+     with h5py.File(data_dir / "run.h5", "w") as handle:
+         group = handle.create_group("recorders/spike_recorder_dn_excitatory_glutamatergic")
++        group.attrs["recorded_neuron_ids"] = np.arange(1, 226)
+         group.create_dataset("times", data=np.asarray([100.0, 200.0, 1100.0, 1110.0, 1120.0, 2100.0]))
+         group.create_dataset("senders", data=np.asarray([1, 1, 1, 1, 1, 1]))
+     (tmp_path / "worker_config.json").write_text(
+--- /dev/null
++++ b/tests/unit/test_execution_identity.py
+@@ -0,0 +1,50 @@
++import json
++from pathlib import Path
++
++import pytest
++
++from dn_sca_tus.assets import sha256_file
++from dn_sca_tus.simulation import identity as module
++
++
++def test_identity_tracks_input_and_runtime_content_but_not_output_names(tmp_path, monkeypatch):
++    monkeypatch.setattr(module, "software_versions", lambda: {"nest": "test"})
++    a = tmp_path / "input_a.json"
++    b = tmp_path / "renamed.json"
++    a.write_text("same-input"); b.write_text(a.read_text())
++    so = tmp_path / "module.so"; so.write_bytes(b"module")
++    first = module.execution_identity({"asset": str(a), "module_name": "old", "output_dir_tus": "one", "seed_base": 7}, [a], so)
++    second = module.execution_identity({"asset": str(b), "module_name": "new", "output_dir_tus": "two", "seed_base": 7}, [b], so)
++    assert first["experiment_key"] == second["experiment_key"]
++    b.write_text("different-input")
++    assert module.execution_identity({"asset": str(b), "seed_base": 7}, [b], so)["experiment_key"] != first["experiment_key"]
++    code = first["material"]["simulation_code_hashes"]
++    assert "src/dn_sca_tus/runtime_compat.py" in code
++    assert "src/dn_sca_tus/acoustics/schema.py" in code
++    assert "src/dn_sca_tus/mechanisms/schema.py" in code
++    assert "src/dn_sca_tus/analysis/core.py" not in code
++
++
++def _completed_run(root):
++    run = root / "completed"
++    (run / "data").mkdir(parents=True)
++    raw = run / "data/response.h5"; raw.write_bytes(b"original-raw")
++    (run / "execution_identity.json").write_text(json.dumps({"experiment_key": "key", "status": "completed"}))
++    (run / "provenance.json").write_text(json.dumps({"output_hashes": {"data/response.h5": sha256_file(raw)}}))
++    return run, raw
++
++
++def test_reuse_requires_unchanged_raw_and_ignores_reuse_pointer(tmp_path):
++    pointer = tmp_path / "pointer"; pointer.mkdir()
++    (pointer / "execution_identity.json").write_text(json.dumps({"experiment_key": "key", "status": "reused"}))
++    run, raw = _completed_run(tmp_path)
++    assert module.prior_execution([tmp_path], {"experiment_key": "key"}, tmp_path / "new")["run_dir"] == str(run)
++    raw.write_bytes(b"corrupt-raw")
++    with pytest.raises(RuntimeError, match="without reusable"):
++        module.prior_execution([tmp_path], {"experiment_key": "key"}, tmp_path / "new")
++
++
++def test_failure_cannot_be_bypassed_by_renaming(tmp_path):
++    (tmp_path / "execution_identity.json").write_text(json.dumps({"experiment_key": "key", "status": "failed", "elapsed_seconds": 15}))
++    with pytest.raises(RuntimeError, match="Inspect its recorded failure"):
++        module.prior_execution([tmp_path], {"experiment_key": "key"}, tmp_path / "renamed")
+--- a/tests/unit/test_legacy_mechanistic_tus_runtime.py
++++ b/tests/unit/test_legacy_mechanistic_tus_runtime.py
+@@ -20,6 +20,7 @@
+ )
+ from dn_sca_tus.stimulation.mechanistic_runtime import build_mechanistic_runtime_plan
+ from dn_sca_tus.acoustics.schema import AcousticField
++from dn_sca_tus.stimulation.mechanistic import load_mechanistic_protocol
+ 
+ 
+ PROTOCOL = ROOT / "assets/protocols/dn_tus/mechanistic/enhancement_direct_gain.json"
+@@ -44,6 +45,7 @@
+     def __init__(self):
+         self.created = []
+         self.connections = []
++        self.neuron_status = {}
+ 
+     def GetKernelStatus(self, key=None):
+         if key == "resolution":
+@@ -56,7 +58,14 @@
+         return node
+ 
+     def NodeCollection(self, gids):
+-        return tuple(gids)
++        owner = self
++        class Collection(tuple):
++            def set(self, values):
++                for gid in self:
++                    owner.neuron_status.setdefault(gid, {}).update(values)
++            def get(self, key):
++                return [owner.neuron_status[gid][key] for gid in self]
++        return Collection(gids)
+ 
+     def Connect(self, source, target, syn_spec=None):
+         self.connections.append((source, tuple(target), syn_spec))
+@@ -146,6 +155,7 @@
+ 
+ 
+ def _spatial_field(pc_pressure_kpa: float = 10.0):
++    protocol = load_mechanistic_protocol(PROTOCOL, evidence_mode="hypothesis-only")
+     pressure = np.full((3, 3, 3), 100.0, dtype=float)
+     pressure[2, :, :] = pc_pressure_kpa
+     return AcousticField(
+@@ -158,8 +168,14 @@
+         carrier_freq_hz=500000.0,
+         scaffold_to_field_affine=np.eye(4),
+         evidence_level="hypothesis_only",
+-        source_sha256="a" * 64,
++        source_sha256=protocol.acoustic_field_asset.sha256,
+         metadata={
++            "simulation_kind": "deterministic_fixture",
++            "exposure_reference": {
++                "pressure_role": "source_peak_pressure_kpa",
++                "source_pressure_kpa": protocol.stimulation.pressure_peak_kpa,
++                "source_definition": "synthetic unit-test source",
++            },
+             "temperature_rise_c": 0.0,
+             "mechanical_index": 0.1,
+             "isppa_w_cm2": 1.0,
+--- /dev/null
++++ b/tests/unit/test_modeling_revision.py
+@@ -0,0 +1,177 @@
++from dataclasses import replace
++import csv
++import json
++from pathlib import Path
++
++import h5py
++import numpy as np
++import pytest
++
++from dn_sca_tus.analysis import analyze_run
++from dn_sca_tus.benchmark.metrics import population_metrics, spike_train_metrics
++from dn_sca_tus.benchmark.protocols import validate_rebound_windows
++from dn_sca_tus.stimulation.mechanistic import load_mechanistic_protocol, MechanisticStimulationError
++from dn_sca_tus.stimulation.mechanistic_runtime import build_mechanistic_runtime_plan
++from dn_sca_tus.validation.physiology import physiology_checks
++from dn_sca_tus.registry import get_model
++from dn_sca_tus.simulation.runner import _uses_normal_v2_contract
++from dn_sca_tus.stimulation.exposure import resolve_exposure
++from dn_sca_tus.acoustics import load_acoustic_field
++from dn_sca_tus.simulation.contracts import validate_candidate_contract
++
++
++PROTOCOL = Path("assets/protocols/dn_tus/mechanistic_v3/biphasic_enhancement_then_post_suppression_v3.json")
++
++
++def protocol():
++    return load_mechanistic_protocol(PROTOCOL, evidence_mode="hypothesis-only")
++
++
++@pytest.mark.parametrize("events,expected_rate,expected_silent", [([0., 200.], 2/112, 111/112), ([], 0., 1.)])
++def test_complete_io_recording_includes_silent_cells_and_boundaries(tmp_path, events, expected_rate, expected_silent):
++    (tmp_path / "data").mkdir()
++    with h5py.File(tmp_path / "data/result.h5", "w") as h:
++        h.create_group("metadata").attrs["duration_ms"] = 1000.
++        g = h.create_group("recorders/IO_spike_recorder")
++        ids = np.arange(112) * 3 + 11
++        g.attrs["recorded_neuron_ids"] = ids
++        g.create_dataset("times", data=events + [1000.])
++        g.create_dataset("senders", data=[ids[0]] * (len(events)+1))
++    analyze_run(tmp_path)
++    with (tmp_path / "metrics/normal_population_metrics.csv").open() as f:
++        row = next(csv.DictReader(f))
++    assert float(row["population_mean_rate_hz"]) == pytest.approx(expected_rate)
++    assert float(row["silent_fraction"]) == pytest.approx(expected_silent)
++    assert (tmp_path / "metrics/normal_pc_pause_transfer.csv").read_text().strip().endswith("not_available")
++
++
++def test_unrecorded_neurons_are_not_silent_neurons():
++    summary, _ = population_metrics([1., 2.], [15,15], neuron_ids=[15,31], start_ms=0., stop_ms=1000.)
++    assert summary["neuron_count"] == 2
++    assert summary["population_mean_rate_hz"] == 1.
++    with pytest.raises(ValueError, match="outside"):
++        population_metrics([1.], [45], neuron_ids=[15], start_ms=0., stop_ms=1000.)
++
++
++def test_missing_scope_never_guesses_population_from_senders(tmp_path):
++    (tmp_path / "data").mkdir()
++    with h5py.File(tmp_path / "data/result.h5", "w") as h:
++        h.create_group("metadata").attrs["duration_ms"] = 1000.
++        g = h.create_group("recorders/IO_spike_recorder")
++        g.create_dataset("times", data=[50.]); g.create_dataset("senders", data=[1])
++    result = analyze_run(tmp_path)
++    assert result["extended_metrics"]["status"] == "incomplete"
++    assert "denominator" in result["extended_metrics"]["diagnostics"][0]["reason"]
++
++
++def test_single_spike_has_no_estimable_isi_metrics():
++    result = spike_train_metrics([1.], start_ms=0., stop_ms=2.)
++    assert np.isnan(result["isi_cv"]) and np.isnan(result["burst_fraction"])
++    assert result["isi_count"] == 0
++    with pytest.raises(ValueError):
++        spike_train_metrics([], start_ms=1., stop_ms=1.)
++
++
++@pytest.mark.parametrize("flag,channel", [("fast_mechano_excitation_off","g_fast_ns"), ("potassium_ahp_off","g_k_us_ns")])
++def test_biphasic_ablation_after_final_composition(flag, channel):
++    base = build_mechanistic_runtime_plan(protocol(), mode="direct_only")
++    off = build_mechanistic_runtime_plan(replace(protocol(), active_ablations=(flag,)), mode="direct_only")
++    for cell in base.waveforms:
++        assert np.any(getattr(base.waveforms[cell], channel))
++        assert not np.any(getattr(off.waveforms[cell], channel))
++    if flag == "fast_mechano_excitation_off":
++        # This named intervention blocks the final fast effector, not its upstream state.
++        assert np.array_equal(base.waveforms[cell].g_k_us_ns, off.waveforms[cell].g_k_us_ns)
++
++
++@pytest.mark.parametrize("flags", [("direct_all_off",),("sensory_all_off",),("direct_all_off","sensory_all_off")])
++def test_total_route_flags_override_combined_mode(flags):
++    p = replace(protocol(), active_ablations=flags)
++    plan = build_mechanistic_runtime_plan(p, mode="direct_plus_sensory")
++    direct = any(np.any(getattr(w,c)) for w in plan.waveforms.values() for c in ("g_fast_ns","g_k_us_ns","g_gaba_tonic_ns"))
++    assert direct == ("direct_all_off" not in flags)
++    assert bool(np.any(plan.sensory_rate_hz)) == ("sensory_all_off" not in flags)
++
++
++def test_biphasic_asset_reversal_reaches_effective_parameters():
++    plan = build_mechanistic_runtime_plan(protocol(), mode="direct_only")
++    assert all(values["E_K_US"] == -90. for values in plan.metadata["effective_reversals_by_cell_type"].values())
++
++
++def test_local_dose_without_source_reference_is_rejected():
++    p = protocol()
++    with pytest.raises(MechanisticStimulationError, match="exposure_record"):
++        build_mechanistic_runtime_plan(p, mode="direct_plus_sensory", pressure_kpa_by_cell_type={cell:200. for cell in p.channel_assets})
++
++
++def test_csv_existence_is_not_physiology_validation(tmp_path):
++    for name in ("intrinsic","rebound","pc_pause_transfer","synaptic_dynamics"):
++        (tmp_path / f"normal_{name}_metrics.csv").write_text("status\nnot_available\n")
++    assert all(not row["passed"] for row in physiology_checks(tmp_path))
++
++
++def test_rebound_recovery_cannot_overlap_inhibition():
++    p = {"baseline_ms":[0,1000],"inhibition_ms":[1000,1500],"early_recovery_ms":[1300,1500],"late_recovery_ms":[1500,2000]}
++    with pytest.raises(ValueError, match="early_recovery"):
++        validate_rebound_windows(p)
++    p["early_recovery_ms"]=[1500,1700]; p["late_recovery_ms"]=[1700,2000]
++    validate_rebound_windows(p)
++
++
++def test_capabilities_survive_candidate_renaming():
++    entry = get_model("mainline.normal_v2_candidate")
++    renamed = replace(entry, configuration="models/candidates/renamed.yaml",
++                      raw={**entry.raw,"configuration":"models/candidates/renamed.yaml","parameters":"renamed.json"})
++    assert _uses_normal_v2_contract(renamed)
++
++
++def test_missing_and_mismatched_source_pressure_rejected():
++    p = protocol()
++    field = load_acoustic_field(p.path.parent / p.acoustic_field_asset.path)
++    with pytest.raises(MechanisticStimulationError, match="exposure_reference"):
++        resolve_exposure(p, field)
++    referenced = replace(field, metadata={**field.metadata, "exposure_reference":{
++        "pressure_role":"source_peak_pressure_kpa", "source_pressure_kpa":300.,
++        "source_definition":"engineering test reference, not biological validation"}})
++    exposure = resolve_exposure(p, referenced)
++    assert exposure["spatial_pressure_scale"] == 1.
++    assert exposure["thermal_validation_status"] == "not_established_by_this_contract"
++    with pytest.raises(MechanisticStimulationError, match="mismatch"):
++        resolve_exposure(replace(p, stimulation=replace(p.stimulation, pressure_peak_kpa=100.)), referenced)
++
++
++def test_local_response_flag_and_unknown_flag():
++    p = protocol()
++    plan = build_mechanistic_runtime_plan(replace(p, active_ablations=("dn_i_local_response_off",)), mode="direct_only")
++    assert not np.any(plan.waveforms["dn_inhibitory_local"].g_fast_ns)
++    assert not np.any(plan.waveforms["dn_inhibitory_local"].g_k_us_ns)
++    assert np.any(plan.waveforms["dn_excitatory_glutamatergic"].g_fast_ns)
++    with pytest.raises(MechanisticStimulationError, match="Unimplemented"):
++        build_mechanistic_runtime_plan(replace(p, active_ablations=("unimplemented",)), mode="direct_only")
++
++
++def test_candidate_stale_configuration_and_parent_rejected(tmp_path):
++    import yaml
++    entry = get_model("mainline.normal_v2_candidate")
++    scaffold = Path(entry.raw["scaffold"])
++    validate_candidate_contract(entry, scaffold)
++    payload = yaml.safe_load(Path(entry.configuration).read_text())
++    payload["simulations"]["nest_basal_activity"]["connection_models"]["purkinje_to_dn_excitatory_glutamatergic"]["synapses"][0]["weight"] = 99.
++    candidate = tmp_path / "different_name.yaml"
++    candidate.write_text(yaml.safe_dump(payload))
++    with pytest.raises(ValueError, match="Stale embedded"):
++        validate_candidate_contract(replace(entry, configuration=str(candidate)), scaffold)
++    with pytest.raises(ValueError, match="parent hash"):
++        validate_candidate_contract(replace(entry, raw={**entry.raw,"parent_hashes":{entry.configuration:"0"*64}}), scaffold)
++
++
++def test_analysis_refuses_partial_recorder_time_coverage(tmp_path):
++    (tmp_path / "data").mkdir()
++    with h5py.File(tmp_path / "data/result.h5", "w") as h:
++        h.create_group("metadata").attrs["duration_ms"] = 1000.
++        g = h.create_group("recorders/IO_spike_recorder")
++        g.attrs["recorded_neuron_ids"] = [1,2]
++        g.attrs["recording_start_ms"] = 500.
++        g.create_dataset("times",data=[600.]);g.create_dataset("senders",data=[1])
++    with pytest.raises(ValueError, match="coverage"):
++        analyze_run(tmp_path)
+--- /dev/null
++++ b/tests/unit/test_physiology_revision.py
+@@ -0,0 +1,43 @@
++import json
++from pathlib import Path
++
++import numpy as np
++import pytest
++
++from dn_sca_tus.benchmark.physiology import matched_pc_inputs
++from dn_sca_tus.benchmark.calibration import calibrate_normal_v2, calibrate_observed_protocol
++
++
++@pytest.mark.parametrize("synchrony,jitter,pause", [(0.,0.,10.),(.5,4.,50.),(1.,10.,100.)])
++def test_pc_input_counts_and_pause_are_actual_per_neuron_constraints(synchrony,jitter,pause):
++    trains=matched_pc_inputs(synchrony=synchrony,jitter_ms=jitter,pause_ms=pause)
++    assert len(trains)==20
++    for train in trains:
++        assert len(train)==50 and np.all(np.diff(train)>0)
++        assert not np.any((train>=500.)&(train<500.+pause))
++
++
++def test_impossible_pc_grid_rejected_instead_of_looping():
++    with pytest.raises(ValueError): matched_pc_inputs(dt_ms=100.)
++
++
++@pytest.mark.parametrize("stage", ["synapse","network"])
++def test_parameter_position_is_not_a_calibration_objective(tmp_path,stage):
++    result=calibrate_normal_v2(stage,tmp_path)
++    assert result["status"]=="blocked_missing_observed_objective"
++    assert not list(tmp_path.glob('*candidates.csv'))
++
++
++def test_calibration_rejects_no_observed_response_and_keeps_budget(tmp_path):
++    targets=tmp_path/'targets.json'
++    targets.write_text(json.dumps({'validation_role':'training','source_ids':['engineering-test-only'],
++                                   'observables':{'rate_hz':[1.,2.]}}))
++    count=[]
++    def fake_parameter_loss(parameters):
++        count.append(parameters)
++        return {'metrics':{'rate_hz':1.5}}  # No raw response: cannot produce a candidate.
++    report=calibrate_observed_protocol(stage='network',output_dir=tmp_path/'fit',parameter_bounds={'weight':(.1,2.)},
++        target_asset=targets,evaluate=fake_parameter_loss,max_evaluations=3)
++    assert report['status']=='failed_no_observed_candidate'
++    assert len(count)==3 and report['evaluation_count']==3
++    assert len(report['failures'])==3

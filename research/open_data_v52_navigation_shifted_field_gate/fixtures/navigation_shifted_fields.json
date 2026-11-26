@@ -1,0 +1,324 @@
+{
+  "anatomy_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "coordinate_frame": "ratlas-mm",
+  "material_map_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "measured_navigation_error_mm": 0.8,
+  "navigation_evidence_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "nominal_field_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "protocol_id": "dn-enhancement-v1",
+  "registration_method": "image_guided_stereotaxy",
+  "schema_version": 1,
+  "shifted_fields": [
+    {
+      "direction": "x_plus",
+      "metrics": {
+        "dn_coverage_fraction": 1.0,
+        "dn_p50_kpa": 100.0,
+        "focus_centroid_mm": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mechanical_index": 0.1414213562373095,
+        "pc_p95_kpa": 10.0,
+        "pc_p95_to_dn_p50_ratio": 0.1,
+        "temperature_rise_c": 0.4
+      },
+      "offset_mm": 1.0,
+      "offset_vector_mm": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "path": "shift_1mm_x_plus.h5",
+      "sha256": "579ee65563d1c90f33c7e77861ac3929f68483187d8f9712053ac332e0bf26e7",
+      "solver_run_manifest_path": "solver_1mm_x_plus.json"
+    },
+    {
+      "direction": "x_minus",
+      "metrics": {
+        "dn_coverage_fraction": 1.0,
+        "dn_p50_kpa": 100.0,
+        "focus_centroid_mm": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mechanical_index": 0.1414213562373095,
+        "pc_p95_kpa": 10.0,
+        "pc_p95_to_dn_p50_ratio": 0.1,
+        "temperature_rise_c": 0.4
+      },
+      "offset_mm": 1.0,
+      "offset_vector_mm": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "path": "shift_1mm_x_minus.h5",
+      "sha256": "d8fef3ea9ae2ce837ed0422c15406c6393f0802dd2a6b1855bb218cd619215ff",
+      "solver_run_manifest_path": "solver_1mm_x_minus.json"
+    },
+    {
+      "direction": "y_plus",
+      "metrics": {
+        "dn_coverage_fraction": 1.0,
+        "dn_p50_kpa": 100.0,
+        "focus_centroid_mm": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mechanical_index": 0.1414213562373095,
+        "pc_p95_kpa": 10.0,
+        "pc_p95_to_dn_p50_ratio": 0.1,
+        "temperature_rise_c": 0.4
+      },
+      "offset_mm": 1.0,
+      "offset_vector_mm": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "path": "shift_1mm_y_plus.h5",
+      "sha256": "79806136be767a4de099feb35f5685d64e3bb9cec048b40fd1bc2a3a99d2db0a",
+      "solver_run_manifest_path": "solver_1mm_y_plus.json"
+    },
+    {
+      "direction": "y_minus",
+      "metrics": {
+        "dn_coverage_fraction": 1.0,
+        "dn_p50_kpa": 100.0,
+        "focus_centroid_mm": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mechanical_index": 0.1414213562373095,
+        "pc_p95_kpa": 10.0,
+        "pc_p95_to_dn_p50_ratio": 0.1,
+        "temperature_rise_c": 0.4
+      },
+      "offset_mm": 1.0,
+      "offset_vector_mm": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "path": "shift_1mm_y_minus.h5",
+      "sha256": "3d44045b6dd8bb1030897fba6fe8d766e81605dcee6543d31ed6ce15758ea358",
+      "solver_run_manifest_path": "solver_1mm_y_minus.json"
+    },
+    {
+      "direction": "z_plus",
+      "metrics": {
+        "dn_coverage_fraction": 1.0,
+        "dn_p50_kpa": 100.0,
+        "focus_centroid_mm": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mechanical_index": 0.1414213562373095,
+        "pc_p95_kpa": 10.0,
+        "pc_p95_to_dn_p50_ratio": 0.1,
+        "temperature_rise_c": 0.4
+      },
+      "offset_mm": 1.0,
+      "offset_vector_mm": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "path": "shift_1mm_z_plus.h5",
+      "sha256": "b4473080e363cc60413dc5b053b18024571ef1cfa0b9f8d714e545244591d66d",
+      "solver_run_manifest_path": "solver_1mm_z_plus.json"
+    },
+    {
+      "direction": "z_minus",
+      "metrics": {
+        "dn_coverage_fraction": 1.0,
+        "dn_p50_kpa": 100.0,
+        "focus_centroid_mm": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mechanical_index": 0.1414213562373095,
+        "pc_p95_kpa": 10.0,
+        "pc_p95_to_dn_p50_ratio": 0.1,
+        "temperature_rise_c": 0.4
+      },
+      "offset_mm": 1.0,
+      "offset_vector_mm": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "path": "shift_1mm_z_minus.h5",
+      "sha256": "152881b1ef1f970c38121b89dca77c102822eae621953734d5c90693d95c68b9",
+      "solver_run_manifest_path": "solver_1mm_z_minus.json"
+    },
+    {
+      "direction": "x_plus",
+      "metrics": {
+        "dn_coverage_fraction": 0.0,
+        "dn_p50_kpa": 50.0,
+        "focus_centroid_mm": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mechanical_index": 0.07071067811865475,
+        "pc_p95_kpa": 10.0,
+        "pc_p95_to_dn_p50_ratio": 0.2,
+        "temperature_rise_c": 0.4
+      },
+      "offset_mm": 3.0,
+      "offset_vector_mm": [
+        3.0,
+        0.0,
+        0.0
+      ],
+      "path": "shift_3mm_x_plus.h5",
+      "sha256": "b75ff03547261d00ea7adc56e8ff83874cfd7e4dcbf9121a5c98bed9e405abc2",
+      "solver_run_manifest_path": "solver_3mm_x_plus.json"
+    },
+    {
+      "direction": "x_minus",
+      "metrics": {
+        "dn_coverage_fraction": 0.0,
+        "dn_p50_kpa": 50.0,
+        "focus_centroid_mm": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mechanical_index": 0.07071067811865475,
+        "pc_p95_kpa": 10.0,
+        "pc_p95_to_dn_p50_ratio": 0.2,
+        "temperature_rise_c": 0.4
+      },
+      "offset_mm": 3.0,
+      "offset_vector_mm": [
+        -3.0,
+        0.0,
+        0.0
+      ],
+      "path": "shift_3mm_x_minus.h5",
+      "sha256": "52bb2705e0e9ad24d65c5d9921bc1a50c4f17184a42bb3d741e7b53c98c92b61",
+      "solver_run_manifest_path": "solver_3mm_x_minus.json"
+    },
+    {
+      "direction": "y_plus",
+      "metrics": {
+        "dn_coverage_fraction": 0.0,
+        "dn_p50_kpa": 50.0,
+        "focus_centroid_mm": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mechanical_index": 0.07071067811865475,
+        "pc_p95_kpa": 10.0,
+        "pc_p95_to_dn_p50_ratio": 0.2,
+        "temperature_rise_c": 0.4
+      },
+      "offset_mm": 3.0,
+      "offset_vector_mm": [
+        0.0,
+        3.0,
+        0.0
+      ],
+      "path": "shift_3mm_y_plus.h5",
+      "sha256": "d7ab0f7f09c01f62fb64e6e32a66a83633d5cecfcb7561ad41e569966b6f966c",
+      "solver_run_manifest_path": "solver_3mm_y_plus.json"
+    },
+    {
+      "direction": "y_minus",
+      "metrics": {
+        "dn_coverage_fraction": 0.0,
+        "dn_p50_kpa": 50.0,
+        "focus_centroid_mm": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mechanical_index": 0.07071067811865475,
+        "pc_p95_kpa": 10.0,
+        "pc_p95_to_dn_p50_ratio": 0.2,
+        "temperature_rise_c": 0.4
+      },
+      "offset_mm": 3.0,
+      "offset_vector_mm": [
+        0.0,
+        -3.0,
+        0.0
+      ],
+      "path": "shift_3mm_y_minus.h5",
+      "sha256": "f688f2d781d64b69398922559203b69d0294d456224c8fe73adfff714266687f",
+      "solver_run_manifest_path": "solver_3mm_y_minus.json"
+    },
+    {
+      "direction": "z_plus",
+      "metrics": {
+        "dn_coverage_fraction": 0.0,
+        "dn_p50_kpa": 50.0,
+        "focus_centroid_mm": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mechanical_index": 0.07071067811865475,
+        "pc_p95_kpa": 10.0,
+        "pc_p95_to_dn_p50_ratio": 0.2,
+        "temperature_rise_c": 0.4
+      },
+      "offset_mm": 3.0,
+      "offset_vector_mm": [
+        0.0,
+        0.0,
+        3.0
+      ],
+      "path": "shift_3mm_z_plus.h5",
+      "sha256": "4b003819c5869bb33cb414d243a7c722b238d591f29a6555dcf61c373ba787a3",
+      "solver_run_manifest_path": "solver_3mm_z_plus.json"
+    },
+    {
+      "direction": "z_minus",
+      "metrics": {
+        "dn_coverage_fraction": 0.0,
+        "dn_p50_kpa": 50.0,
+        "focus_centroid_mm": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mechanical_index": 0.07071067811865475,
+        "pc_p95_kpa": 10.0,
+        "pc_p95_to_dn_p50_ratio": 0.2,
+        "temperature_rise_c": 0.4
+      },
+      "offset_mm": 3.0,
+      "offset_vector_mm": [
+        0.0,
+        0.0,
+        -3.0
+      ],
+      "path": "shift_3mm_z_minus.h5",
+      "sha256": "fe6c583bfbe6c71cd518afb1c6419d20ec49ca4aaedcf01c6a8342d55c701d09",
+      "solver_run_manifest_path": "solver_3mm_z_minus.json"
+    }
+  ],
+  "three_mm_failed_directions": [
+    "x_minus",
+    "x_plus",
+    "y_minus",
+    "y_plus",
+    "z_minus",
+    "z_plus"
+  ],
+  "three_mm_failure_mode_characterized": true,
+  "three_mm_stop_or_reposition_rule": "Stop sonication and repeat image-guided registration before repositioning.",
+  "transducer_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+}

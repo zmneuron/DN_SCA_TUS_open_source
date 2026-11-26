@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "audit_role": "independent_validator_no_fitting_no_runtime_edits",
+  "as_of_date": "2026-07-17",
+  "model_id": "research.normal_v2_dn_tus_mechanistic",
+  "overall_conclusion": "research_model_runnable_formal_candidate_blocked",
+  "software_execution_pass": true,
+  "research_level_paired_n1_bidirectionality_observed": true,
+  "formal_biological_validation_pass": false,
+  "formal_candidate_ready": false,
+  "canonical_freeze": {
+    "passed": true,
+    "scaffold": {
+      "path": "assets/scaffolds/dentate_nucleus_normal_v2.hdf5",
+      "sha256": "a9278cba20d120111c9caa5badb98257f9e3b899da37d92482e6218a52f66b6d"
+    },
+    "configuration": {
+      "path": "models/mainline/normal_v2.yaml",
+      "sha256": "f1e4ad9bc228985efa35425da51b0a2c2b214ba75a12bd921468eefcd426363e"
+    },
+    "parameters": {
+      "path": "models/mainline/normal_v2_parameters.json",
+      "sha256": "c818cff72990a022f19215ad3536e780de73a3973f13b269c88ca8492938910e"
+    },
+    "benchmarks": {
+      "path": "models/mainline/normal_v2_benchmarks.yaml",
+      "sha256": "d1b29ee0c1818c6a1cbe6a03371999a1a70ef4e19467c8726054919373fd4700"
+    },
+    "evidence": "Current hashes match the frozen gate and n=1 provenance; mechanistic runtime mutates only copied run scaffolds."
+  },
+  "registry_audit": {
+    "passed": true,
+    "mechanistic_research_model_present": true,
+    "formal_tus_candidate_present": false,
+    "formal_candidate_id": "mainline.normal_v2_dn_tus_candidate",
+    "clarification": "The registry also retains the pre-existing research.normal_v2_dn_tus_hypothesis model and mainline.normal_v2_candidate; no formal DN-TUS candidate is registered and no canonical pointer was changed."
+  },
+  "protocol_contract_audit": {
+    "passed": true,
+    "schema_version": 2,
+    "i_stim_forbidden": true,
+    "phenomenological_i_stim_forbidden": true,
+    "arbitrary_current_override_forbidden": true,
+    "shared_cell_type_gain_forbidden": true,
+    "shared_parameter_family_rejected": true,
+    "out_of_hull_rejected": true,
+    "asset_hash_verification_present": true,
+    "formal_mode_rejects_hypothesis_only_assets": true
+  },
+  "cell_and_parameter_selectivity": {
+    "three_dn_parameter_assets_independent": true,
+    "parameter_family_ids_unique": true,
+    "same_protocol_acoustic_field_reference_shared": true,
+    "cell_type_specific_response_observed": true,
+    "same_cell_parameter_dependent_response_observed": true,
+    "examples": {
+      "dn_e_low_dose_peak_fast_ns": 0.2666666666666659,
+      "dn_i_local_low_dose_peak_fast_ns": 0.1166666666249983,
+      "dn_i_no_low_dose_peak_fast_ns": 0.09999999677006223,
+      "same_dn_e_low_dose_k_channel_peak_ns": 0.0,
+      "same_dn_e_biphasic_k_channel": "greater_than_zero"
+    },
+    "important_limitations": [
+      "All three channel assets are hypothesis_only and have zero qualifying Tier-A subtype ultrasound points.",
+      "Runtime dose amplitude currently depends explicitly on pressure and duty cycle; carrier frequency, PRF, pulse width and train duration are hull-gated and affect windows/mechanism selection, but do not yet form a fully fitted multidimensional response surface.",
+      "build_mechanistic_runtime_plan exposes pressure_kpa_by_cell_type; formal protocols share one field, but this optional API does not itself enforce equal pressure for different cell types at the same spatial location."
+    ]
+  },
+  "paired_n1_audit": {
+    "execution_status": "completed_for_research_conditions",
+    "all_runs_used_seed_base": 26071700,
+    "paired_control_required": true,
+    "reason": "All-off runs show strong pre/during/post non-stationarity, so raw within-run deltas are not causal ultrasound effects.",
+    "dn_e_paired_effects_hz": {
+      "enhancement_direct_during": 3.075555555555553,
+      "sensory_only_during": 5.795555555555552,
+      "enhancement_combined_during": 11.25333333333333,
+      "local_inhibitory_direct_during": 6.776296296296302,
+      "tonic_gaba_direct_during": -2.971851851851852,
+      "biphasic_direct_during": 11.235555555555564,
+      "biphasic_direct_post": -2.211111111111112
+    },
+    "mechanism_conclusions": {
+      "direct_fast_enhancement": "research_n1_direction_consistent",
+      "local_inhibitory_recruitment": "failed_to_suppress_dn_e_in_n1",
+      "slow_tonic_gaba": "research_n1_suppression_direction_consistent",
+      "biphasic_ahp": "research_n1_enhancement_then_post_suppression_direction_consistent"
+    },
+    "confound_conclusion": "Sensory-only DN_E enhancement exceeds direct-only enhancement in the available paired n=1 comparison; therefore auditory/sensory confounding is not excluded.",
+    "statistical_limit": "n=1 cannot establish 9/10 seed consistency, bootstrap confidence intervals, parameter identifiability or formal mechanism selection."
+  },
+  "readiness_audit": {
+    "status": "blocked",
+    "honest_fail_closed": true,
+    "normal_v2_frozen_pass": true,
+    "formal_acoustic_field_pass": false,
+    "tier_a_dn_e_pass": false,
+    "tier_a_dn_i_local_pass": false,
+    "tier_a_dn_i_no_pass": false,
+    "enhancement_mechanism_pass": false,
+    "suppression_mechanism_pass": false,
+    "sensory_confound_pass": false,
+    "off_focus_pass": false,
+    "mechanism_ablations_pass": false,
+    "paired_n10_pass": false,
+    "dn54_dn59_pass": false,
+    "independent_validation_pass_before_this_report": false
+  },
+  "blocking_items": [
+    "blocked_acoustic_targeting: no formal registered 3D DN field satisfying DN/PC spatial and convergence gates",
+    "blocked_missing_dn_subtype_ultrasound_data: dn_excitatory_glutamatergic has 0 Tier-A points",
+    "blocked_missing_dn_subtype_ultrasound_data: dn_inhibitory_local has 0 Tier-A points",
+    "blocked_missing_dn_subtype_ultrasound_data: dn_inhibitory_nucleo_olivary has 0 Tier-A points",
+    "blocked_formal_enhancement_mechanism",
+    "blocked_formal_suppression_mechanism",
+    "blocked_sensory_confound_validation",
+    "blocked_off_focus_validation",
+    "blocked_mechanism_ablations",
+    "blocked_paired_n10_mechanistic_matrix",
+    "blocked_dn54_dn59_gate",
+    "runtime_same-location_same-pressure contract is not fully enforced by the optional per-cell-type pressure API",
+    "multidimensional acoustic response is only partially parameterized rather than fitted from subtype-resolved data"
+  ],
+  "focused_tests": {
+    "command": ".venv/bin/python -m pytest -q tests/unit/test_registry.py tests/unit/test_dn_tus_mechanisms.py tests/unit/test_dn_tus_mechanistic_stimulation.py tests/unit/test_dn_tus_mechanistic_runtime.py tests/unit/test_legacy_mechanistic_tus_runtime.py tests/unit/test_dn_tus_mechanistic_validation.py",
+    "passed": 57,
+    "failed": 0,
+    "duration_seconds": 1.16,
+    "strict_validation_command": ".venv/bin/python -m dn_sca_tus.cli validate dn-tus --strict --model research.normal_v2_dn_tus_mechanistic",
+    "strict_validation_exit_code": 1,
+    "strict_validation_interpretation": "Expected fail-closed result; formal_candidate_ready=false."
+  },
+  "final_decision": {
+    "research_model_use": "allowed_with_hypothesis_only_label",
+    "formal_candidate_creation": "not_allowed",
+    "biological_claim": "The current model demonstrates software-level conductance mechanisms and paired n=1 hypothesis-level bidirectionality, not true subtype-resolved biological validation of dentate-nucleus ultrasound."
+  }
+}

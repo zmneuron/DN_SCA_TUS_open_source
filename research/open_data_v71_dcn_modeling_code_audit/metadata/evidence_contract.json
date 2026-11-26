@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "question": "Which biological experiments and public DCN neuron implementations constrain baseline dentate-nucleus mechanisms without identifying a direct ultrasound response?",
+  "search_cutoff": "2026-09-23",
+  "scope": "Targeted PubMed/Crossref, ModelDB, GitHub and Open Source Brain audit; not an exhaustive systematic review.",
+  "rules": {
+    "freeze_mainline": true,
+    "code_availability_is_not_biological_validation": true,
+    "article_license_does_not_license_separate_code": true,
+    "derived_implementations_are_not_independent_replications": true,
+    "gaba_positive_does_not_identify_nucleo_olivary_projection": true,
+    "synaptic_gaba_is_not_extrasynaptic_tonic_gaba": true,
+    "ahp_after_excitation_is_not_post_inhibitory_rebound": true,
+    "alpha_kernel_tau_is_not_exponential_ipsc_decay": true,
+    "current_density_requires_membrane_area_for_total_conductance": true,
+    "ultrasound_parameter_fit_allowed": false,
+    "direct_dn_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  },
+  "models": [
+    {
+      "model_id": "steuber_2011",
+      "title": "Steuber et al. DCN compartmental model",
+      "doi": "10.1007/s10827-010-0282-z",
+      "url": "https://modeldb.science/136175",
+      "repository": "ModelDBRepository/136175",
+      "archive_id": "code_136175",
+      "commit_id": "commit_136175",
+      "framework": "GENESIS 2.3",
+      "lineage": "steuber_dcn_compartmental",
+      "cell_scope": "Generic large DCN neuron fitted to slice recordings; not all three DN subtypes",
+      "license_status": "No explicit license found in inspected archive; public-source inspection only",
+      "code_reuse_license_verified": false,
+      "allowed_use": "Citable passive, channel, synaptic and rebound priors; benchmark design",
+      "prohibited_use": "Automatic code incorporation, DN subtype transfer or ultrasound dose fitting"
+    },
+    {
+      "model_id": "sudhakar_2015",
+      "title": "Sudhakar et al. Purkinje pause/DCN model",
+      "doi": "10.1371/journal.pcbi.1004641",
+      "url": "https://modeldb.science/185513",
+      "repository": "ModelDBRepository/185513",
+      "archive_id": "code_185513",
+      "commit_id": "commit_185513",
+      "framework": "NEURON",
+      "lineage": "steuber_dcn_compartmental",
+      "cell_scope": "DCN output neuron, multiple input-gain conditions; not three biological subtypes",
+      "license_status": "No explicit code license found; CC BY article license is separate",
+      "code_reuse_license_verified": false,
+      "allowed_use": "Inspect active channel code and source-defined PC pause benchmarks",
+      "prohibited_use": "Treat synthetic input spikes as raw biology, copy parameters across subtypes, or fit ultrasound dose"
+    },
+    {
+      "model_id": "geminiani_2019",
+      "title": "Geminiani et al. E-GLIF cerebellar neurons",
+      "doi": "10.3389/fncom.2019.00035",
+      "url": "https://modeldb.science/262456",
+      "repository": "ModelDBRepository/262456",
+      "archive_id": "code_262456",
+      "commit_id": "commit_262456",
+      "framework": "NEST C++ E-GLIF",
+      "lineage": "geminiani_eglif",
+      "cell_scope": "Paper DCNnL = large non-GABAergic; paper DCNp = GAD-positive, not projection-defined NO",
+      "license_status": "GPL-2.0-or-later in C++ source headers; article CC BY",
+      "code_reuse_license_verified": true,
+      "allowed_use": "Literature-constrained reduced-model baseline and E-GLIF parameter comparison under license terms",
+      "prohibited_use": "Interpret fitted adaptation currents as a measured SK/TRAAK/tonic-GABA channel or a DN ultrasound response"
+    },
+    {
+      "model_id": "dbbs_cerebellar_models",
+      "title": "DBBS cerebellar-models NESTML configurations",
+      "doi": "10.3389/fncom.2019.00035",
+      "url": "https://github.com/dbbs-lab/cerebellar-models",
+      "repository": "dbbs-lab/cerebellar-models",
+      "archive_id": "code_dbbs_cerebellum",
+      "commit_id": "commit_dbbs_cerebellum",
+      "framework": "BSB/NESTML E-GLIF",
+      "lineage": "geminiani_eglif",
+      "cell_scope": "dcn_p excitatory output and dcn_i IO-feedback; no independent local inhibitory model",
+      "license_status": "AGPL-3.0 repository LICENSE",
+      "code_reuse_license_verified": true,
+      "allowed_use": "Source-pinned YAML comparison and baseline prior audit under license terms",
+      "prohibited_use": "Blindly import fitted coefficients across different leak equations or infer three-subtype validation"
+    },
+    {
+      "model_id": "osb_dcn",
+      "title": "Open Source Brain CerebellarNucleusNeuron",
+      "doi": "10.1007/s10827-010-0282-z",
+      "url": "https://github.com/OpenSourceBrain/CerebellarNucleusNeuron",
+      "repository": "OpenSourceBrain/CerebellarNucleusNeuron",
+      "archive_id": "code_osb_dcn",
+      "commit_id": "commit_osb_dcn",
+      "framework": "GENESIS/NEURON/NeuroML2",
+      "lineage": "steuber_dcn_compartmental",
+      "cell_scope": "Port of Steuber DCN model, not independent biological evidence",
+      "license_status": "No explicit repository license found; NeuroML2 README marks development/GHK testing",
+      "code_reuse_license_verified": false,
+      "allowed_use": "Portability and equation/unit cross-checks",
+      "prohibited_use": "Count ports as replication or assume unfinished NeuroML2 code is a validated replacement"
+    }
+  ],
+  "biological_evidence": [
+    {
+      "pmid": "11124976",
+      "species_region": "Mouse, isolated cerebellar nuclear neurons",
+      "experiment": "Whole-cell current and voltage clamp without synaptic input",
+      "supports": "Intrinsic spontaneous firing around 20 Hz, bidirectional modulation by current injection, tonic cation and calcium-dependent potassium contributions",
+      "boundary": "Non-ultrasound; DCN pooled and subtype unresolved",
+      "tier": "DCN_direct_non_ultrasound",
+      "ultrasound": false
+    },
+    {
+      "pmid": "18372310",
+      "species_region": "Juvenile rat DCN",
+      "experiment": "Selective calcium and SK channel pharmacology in slices",
+      "supports": "N-type calcium/SK coupling stabilizes spontaneous firing; reduced SK activation promotes bursting",
+      "boundary": "Age- and preparation-dependent; no DN-subtype ultrasound blockade",
+      "tier": "DCN_direct_non_ultrasound",
+      "ultrasound": false
+    },
+    {
+      "pmid": "26902515",
+      "species_region": "Rat DCN across development",
+      "experiment": "Electrophysiology and calcium-channel pharmacology",
+      "supports": "Developmental changes in calcium-channel contribution to pacemaking",
+      "boundary": "Juvenile calcium/SK parameters must not be treated as fixed adult-rat values",
+      "tier": "DCN_direct_non_ultrasound",
+      "ultrasound": false
+    },
+    {
+      "pmid": "18983899",
+      "species_region": "Rat DCN",
+      "experiment": "Rebound current clamp with mibefradil and NNC 55-0396",
+      "supports": "T-type calcium channel contribution to post-inhibitory rebound",
+      "boundary": "Rebound after hyperpolarization is distinct from an AHP after excitation; not an ultrasound mechanism",
+      "tier": "DCN_direct_non_ultrasound",
+      "ultrasound": false
+    },
+    {
+      "pmid": "18820695",
+      "species_region": "Mouse and rat DCN in vitro and in vivo",
+      "experiment": "Physiological stimulation and recording",
+      "supports": "Rebound is not obligatory and was rare under the tested physiological conditions",
+      "boundary": "Negative/limiting evidence must accompany strong-hyperpolarization rebound models",
+      "tier": "DCN_direct_non_ultrasound",
+      "ultrasound": false
+    },
+    {
+      "pmid": "23605187",
+      "species_region": "Cerebellar nuclear neurons",
+      "experiment": "Dynamic clamp plus conductance-based simulations",
+      "supports": "SK conductance changes the gain of responses to synchronized inhibitory input",
+      "boundary": "Experimental and model components of one study are not independent replications; no ultrasound",
+      "tier": "DCN_experiment_and_model",
+      "ultrasound": false
+    },
+    {
+      "pmid": "17093116",
+      "species_region": "Mouse DCN, GAD67-GFP identity",
+      "experiment": "Patch clamp and biocytin morphology",
+      "supports": "GABA-positive cells have slower firing, stronger adaptation and different rebound than large GABA-negative cells",
+      "boundary": "GAD positivity alone does not distinguish DN_I_NO from DN_I_local",
+      "tier": "DCN_identity_resolved_non_ultrasound",
+      "ultrasound": false
+    },
+    {
+      "pmid": "25589749",
+      "species_region": "Weanling mouse lateral/interpositus nuclei, IO-retrogradely labeled cells",
+      "experiment": "Projection-identified recordings and electrical/optogenetic Purkinje activation",
+      "supports": "NO cells: approximately 70 spikes/s maximum and 25 ms IPSC decay; large output cells: approximately 400 spikes/s and 2 ms decay",
+      "boundary": "Supports a distinct NO synaptic benchmark; measured IPSC decay cannot directly replace an alpha-kernel time constant",
+      "tier": "NO_projection_resolved_non_ultrasound",
+      "ultrasound": false
+    },
+    {
+      "pmid": "18755250",
+      "species_region": "Mouse DCN, GAD-defined groups",
+      "experiment": "Spontaneous GABAergic currents and TTX perturbation",
+      "supports": "Cell-type-dependent inhibitory kinetics; weak/sparse functional local GABA connectivity under tested conditions",
+      "boundary": "Does not validate strong local-DN-I suppression or extrasynaptic tonic GABA",
+      "tier": "DCN_identity_resolved_non_ultrasound",
+      "ultrasound": false
+    },
+    {
+      "pmid": "19826891",
+      "species_region": "Mouse lateral cerebellar nucleus, GlyT2-eGFP",
+      "experiment": "Identity-resolved electrophysiology and morphology",
+      "supports": "Multiple inhibitory phenotypes, including intrinsically silent projecting glycinergic cells",
+      "boundary": "Local inhibitory cells cannot be defined simply as all GAD/GlyT2 cells without an IO label",
+      "tier": "LCN_identity_resolved_non_ultrasound",
+      "ultrasound": false
+    },
+    {
+      "pmid": "28513836",
+      "species_region": "Weanling mouse large cerebellar nuclear projection neurons",
+      "experiment": "Synaptic measurements and dynamic clamp",
+      "supports": "AMPA approximately 1 nS/1 ms, NMDA approximately 0.6 nS/7 ms; inhibitory synchrony can facilitate mossy-fiber-driven firing",
+      "boundary": "PC input timing can enhance or suppress output without direct DN ultrasound; no fixed sign for synchrony",
+      "tier": "DCN_direct_non_ultrasound",
+      "ultrasound": false
+    },
+    {
+      "pmid": "35078979",
+      "species_region": "Primary murine cortical neurons in culture",
+      "experiment": "Ultrasound with calcium imaging, pharmacological/genetic channel perturbations",
+      "supports": "Mechanical calcium entry and channel amplification can produce ultrasound excitation without a sensory organ",
+      "boundary": "Not DN; gradual calcium build-up does not identify the kinetics of the project's fast conductance term",
+      "tier": "non_DN_direct_ultrasound",
+      "ultrasound": true
+    },
+    {
+      "pmid": "27112990",
+      "species_region": "Xenopus oocytes expressing selected channels",
+      "experiment": "10 MHz ultrasound, current recordings and channel blockers",
+      "supports": "Ultrasound modulates K2P and sodium channel currents",
+      "boundary": "Heterologous system and different acoustic regime; no DN pressure-response calibration",
+      "tier": "heterologous_channel_ultrasound",
+      "ultrasound": true
+    },
+    {
+      "pmid": "33542098",
+      "species_region": "TRAAK channel preparations and neurons expressing TRAAK",
+      "experiment": "Single-channel and membrane-mediated ultrasound activation",
+      "supports": "Direct ultrasound activation of a potassium channel, including submillisecond kinetics",
+      "boundary": "TRAAK/K2P is not SK/AHP and this is not native DN; add a competing direct-K hypothesis rather than validate tonic GABA",
+      "tier": "non_DN_channel_ultrasound",
+      "ultrasound": true
+    },
+    {
+      "pmid": "38605031",
+      "species_region": "Mechanosensitive channel preparations",
+      "experiment": "Patch clamp/imaging of tension gating and ultrasound activation",
+      "supports": "TRAAK, TREK-1 and TREK-2 have distinct tension sensitivity; ultrasound raises tension and activates TRAAK/MscS",
+      "boundary": "A membrane-tension curve is not a DN pressure-dose curve; native expression and coupling remain unmeasured",
+      "tier": "non_DN_channel_ultrasound",
+      "ultrasound": true
+    }
+  ],
+  "excluded_hits": [
+    {"pmid": "12367600", "reason": "Ectopic alpha6 and increased tonic inhibition measured in hippocampal CA1; DCN expression mentioned but not a native-DN tonic-current experiment"},
+    {"pmid": "40625347", "reason": "GABAergic inputs to mesopontine anesthesia area, not DN extrasynaptic tonic inhibition"},
+    {"pmid": "2016644", "reason": "Pallidal inactivation study with dentate muscimol comparison; not native DN tonic-GABA or ultrasound proof"},
+    {"pmid": "42003738", "reason": "Focused-ultrasound/microbubble blood-brain-barrier opening for gene delivery; not membrane neuromodulation"},
+    {"pmid": "32746292", "reason": "LCN-targeted downstream EEG, not direct DN cellular recording; retained separately in v70"},
+    {"pmid": "30157709", "reason": "LCN-targeted downstream MEP/plasticity, not direct DN subtype recording; retained separately in v70"}
+  ]
+}

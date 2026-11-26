@@ -1,0 +1,41 @@
+{
+  "generated_at_utc": "2026-06-14T18:37:04Z",
+  "module": "51_dn_direct_tus_real_input_pack_ingest_dryrun",
+  "seed": 520001,
+  "data_pack_dir": "source-workspace:\\paper_results\\52_dn_direct_tus_validated_input_pack_examples\\software_path_example_pack",
+  "claim_boundary": "real-input pack ingest dryrun only; no network rerun and no mechanism pass",
+  "dn50_template_count": 7,
+  "block_count": 7,
+  "gate_count": 5,
+  "empty_block_count": 0,
+  "real_block_pass_count": 0,
+  "software_block_pass_count": 7,
+  "synthetic_rows_detected": true,
+  "all_real_dryrun_gates_pass": false,
+  "all_software_path_gates_pass": true,
+  "ready_for_real_biophysical_network_rerun": false,
+  "network_rerun_invoked": false,
+  "mechanism_calibrated_accepted_count": 0,
+  "dryrun_pass_counted_as_real_evidence": false,
+  "blocked_blocks": [
+    "acoustic_dose",
+    "safety",
+    "mechanosensitive_channel",
+    "cell_type_response",
+    "subtype_ratio",
+    "pc_dn_io_loop",
+    "confound_healthy_cost"
+  ],
+  "blocked_gates": [
+    "acoustic_safety_context",
+    "mechanosensitive_channel_current",
+    "cell_type_response_bridge",
+    "subtype_loop_evidence",
+    "confound_and_healthy_cost_controls"
+  ],
+  "next_required_action": [
+    "Fill DN50 templates with real or validated high-fidelity rows.",
+    "Rerun DN45/DN46, DN47, DN42/DN48, DN43, and DN49 after real rows are supplied.",
+    "Keep software-path dryruns separate from real mechanism evidence."
+  ]
+}

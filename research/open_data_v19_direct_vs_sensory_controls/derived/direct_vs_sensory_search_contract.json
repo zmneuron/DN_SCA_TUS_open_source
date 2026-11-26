@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "contract_id": "dn-tus-direct-vs-sensory-open-data-v1",
+  "frozen_date": "2026-07-31",
+  "status": "frozen_before_candidate_scoring",
+  "scientific_question": "Can an openly downloadable animal-level dataset distinguish local direct ultrasound effects from auditory and somatosensory pathways without treating non-DN observations as direct DN evidence?",
+  "required_arms_for_full_disambiguation": [
+    "sham_or_zero_output",
+    "brain_targeted_ultrasound",
+    "auditory_abolished_or_auditory_matched_control",
+    "somatosensory_abolished_or_somatosensory_matched_control",
+    "local_target_readout",
+    "off_target_readout"
+  ],
+  "minimum_raw_data_fields": [
+    "animal_id",
+    "trial_id",
+    "condition",
+    "target_location",
+    "ultrasound_frequency_hz",
+    "pressure_pa",
+    "pulse_duration_s",
+    "duty_cycle",
+    "prf_hz",
+    "raw_time_series_or_event_times",
+    "auditory_status_or_control",
+    "somatosensory_status_or_control",
+    "license",
+    "sha256"
+  ],
+  "evidence_classes": {
+    "A": "Open raw animal/trial-level data with direct, auditory and somatosensory disambiguation arms.",
+    "B": "Open raw animal/trial-level data resolving one sensory route but not the other.",
+    "C": "Aggregate experimental evidence with route-specific controls but no downloadable raw data.",
+    "D": "Model, review, metadata-only or sensory evidence without a local neural readout."
+  },
+  "decision_rules": {
+    "direct_dn_evidence_requires_dn_recording": true,
+    "non_dn_local_readout_may_constrain_route_direction_only": true,
+    "aggregate_values_may_fit_dn_parameters": false,
+    "figure_digitization_may_fit_dn_parameters": false,
+    "single_sensory_route_exclusion_unlocks_direct_optimization": false,
+    "full_disambiguation_outside_dn_unlocks_direct_dn_optimization": false,
+    "parameter_retuning_during_search": false
+  },
+  "formal_unlock_requirements": [
+    "Direct DN_E, DN_I_local and DN_I_NO recordings under ultrasound.",
+    "Animal-paired auditory-only and somatosensory-only controls.",
+    "DN-focus and off-focus spatial controls.",
+    "Complete raw traces, provenance, license and animal-level split."
+  ]
+}

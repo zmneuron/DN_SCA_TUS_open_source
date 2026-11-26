@@ -1,0 +1,33 @@
+name: dn-sca-tus
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.10.12
+  - cmake=3.28
+  - make
+  - gcc_linux-64=12
+  - gxx_linux-64=12
+  - openmpi=4.1
+  - hdf5=1.14
+  - libboost-devel=1.88
+  - nest-simulator=3.9.0
+  - numpy=1.26.4
+  - scipy=1.13.1
+  - h5py=3.16.0
+  - pandas=2.2.2
+  - pip=24.3
+  - setuptools=80.9.0
+  - conda-pack=0.8.1
+  - pip:
+      - matplotlib==3.8.4
+      - nibabel==5.3.2
+      - PyYAML==6.0.3
+      - bsb==7.3.1
+      - bsb-core==7.3.1
+      - bsb-hdf5==7.3.1
+      - bsb-json==7.3.1
+      - bsb-nest==7.3.1
+      - bsb-yaml==7.3.1
+      - NESTML==8.2.0
+      - pytest==8.3.5

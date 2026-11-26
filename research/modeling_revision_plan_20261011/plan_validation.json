@@ -1,0 +1,26 @@
+{
+  "validation_scope": "plan_structure_and_source_integrity_only",
+  "document_status": "plan_only",
+  "task_count": 24,
+  "stage_count": 5,
+  "task_counts_by_stage": {
+    "1": 8,
+    "2": 6,
+    "3": 3,
+    "4": 4,
+    "5": 3
+  },
+  "task_dependencies_acyclic": true,
+  "ordered_dependencies_consistent": true,
+  "twelve_audit_findings_mapped": true,
+  "all_declared_existing_paths_exist": true,
+  "local_markdown_links_checked": 45,
+  "disease_target_remains_undecided": true,
+  "all_scientific_gates_not_evaluated": true,
+  "no_observed_gate_results_in_plan": true,
+  "plan_source_hashes_verified": 61,
+  "audit_cited_source_hashes_unchanged": 24,
+  "new_model_simulations_this_planning_turn": 0,
+  "model_tests_run_this_planning_turn": 0,
+  "note": "检查仅验证计划文件、依赖、引用和源文件 hash；不代表任何修复、模型生理或疗效通过。"
+}

@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dn_tus_stimulation.schema.json",
+  "title": "Discrete dentate nucleus ultrasound stimulation protocol",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "protocol_type",
+    "protocol_id",
+    "status",
+    "expected_direction",
+    "stimulation",
+    "baseline_state_id",
+    "windows_ms",
+    "field_asset",
+    "response_surfaces",
+    "adapters",
+    "controls",
+    "evidence_ids"
+  ],
+  "properties": {
+    "schema_version": {"enum": [1, 2]},
+    "protocol_type": {"const": "dn_tus_discrete"},
+    "protocol_id": {"type": "string", "minLength": 1},
+    "status": {
+      "enum": [
+        "blocked_missing_dn_cell_data",
+        "blocked_hypothesis_only",
+        "blocked_missing_bidirectional_protocol",
+        "candidate_ready",
+        "validated"
+      ]
+    },
+    "expected_direction": {
+      "enum": [
+        "enhancement",
+        "suppression",
+        "biphasic_enhancement_then_suppression"
+      ]
+    },
+    "baseline_state_id": {"type": "string", "minLength": 1},
+    "stimulation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pressure_peak_kpa", "carrier_freq_hz", "prf_hz", "duty_cycle", "pulse_width_ms", "train_duration_ms", "inter_train_interval_ms", "phase_rad"],
+      "properties": {
+        "pressure_peak_kpa": {"type": "number", "minimum": 0},
+        "carrier_freq_hz": {"type": "number", "exclusiveMinimum": 0},
+        "prf_hz": {"type": "number", "minimum": 0},
+        "duty_cycle": {"type": "number", "minimum": 0, "maximum": 1},
+        "pulse_width_ms": {"type": "number", "minimum": 0},
+        "train_duration_ms": {"type": "number", "minimum": 0},
+        "inter_train_interval_ms": {"type": "number", "minimum": 0},
+        "phase_rad": {"type": "number"}
+      }
+    },
+    "windows_ms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pre", "during", "post"],
+      "properties": {
+        "pre": {"$ref": "#/$defs/window"},
+        "during": {"$ref": "#/$defs/window"},
+        "post": {"$ref": "#/$defs/window"}
+      }
+    },
+    "field_asset": {"$ref": "#/$defs/assetReference"},
+    "response_surfaces": {"$ref": "#/$defs/cellTypeAssets"},
+    "adapters": {"$ref": "#/$defs/cellTypeAssets"},
+    "controls": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string"}
+    },
+    "evidence_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string"}
+    },
+    "formal_evidence_pack": {"$ref": "#/$defs/assetReference"},
+    "mechanism_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary_mechanism", "minimum_ablation_reduction_fraction"],
+      "properties": {
+        "primary_mechanism": {
+          "enum": [
+            "direct_fast_excitation",
+            "slow_tonic_gaba",
+            "potassium_ahp_adaptation"
+          ]
+        },
+        "minimum_ablation_reduction_fraction": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 1
+        }
+      }
+    },
+    "local_dose_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minimum_dn_coverage_fraction",
+        "maximum_pc_p95_to_dn_p50_ratio",
+        "maximum_temperature_rise_c",
+        "maximum_mechanical_index"
+      ],
+      "properties": {
+        "minimum_dn_coverage_fraction": {"type": "number", "minimum": 0, "maximum": 1},
+        "maximum_pc_p95_to_dn_p50_ratio": {"type": "number", "minimum": 0, "maximum": 1},
+        "maximum_temperature_rise_c": {"type": "number", "minimum": 0, "maximum": 1},
+        "maximum_mechanical_index": {"type": "number", "minimum": 0, "maximum": 1.9}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"schema_version": {"const": 2}}},
+      "then": {
+        "required": [
+          "formal_evidence_pack",
+          "mechanism_identity",
+          "local_dose_contract"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "window": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {"type": "number"}
+    },
+    "assetReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "evidence_level"],
+      "properties": {
+        "path": {"type": ["string", "null"]},
+        "sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "evidence_level": {"enum": ["direct_experimental", "hypothesis_only", "not_applicable"]}
+      }
+    },
+    "cellTypeAssets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dn_excitatory_glutamatergic", "dn_inhibitory_local", "dn_inhibitory_nucleo_olivary"],
+      "properties": {
+        "dn_excitatory_glutamatergic": {"$ref": "#/$defs/assetReference"},
+        "dn_inhibitory_local": {"$ref": "#/$defs/assetReference"},
+        "dn_inhibitory_nucleo_olivary": {"$ref": "#/$defs/assetReference"}
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "response_origin": "simulated_postsynaptic_or_intrinsic_response",
+  "evidence_level": "unvalidated_diagnostic",
+  "source_assets": {
+    "configuration": "/root/work/DN_SCA_TUS_open_source/models/mainline/normal_v2.yaml",
+    "configuration_sha256": "f1e4ad9bc228985efa35425da51b0a2c2b214ba75a12bd921468eefcd426363e",
+    "parameters": "/root/work/DN_SCA_TUS_open_source/models/mainline/normal_v2_parameters.json",
+    "parameters_sha256": "c818cff72990a022f19215ad3536e780de73a3973f13b269c88ca8492938910e"
+  },
+  "effective_parameters": {
+    "I_e": 70.0,
+    "g_Ca_T": 0.0,
+    "g_AHP": 2.0,
+    "tau_syn2": 25.0
+  },
+  "cell_type": "dn_inhibitory_local",
+  "current_delta_pA": 0.0,
+  "metrics": {
+    "rate_hz": 9.6,
+    "first_spike_latency_ms": 136.10000000000002,
+    "isi_median_ms": 74.59999999999991,
+    "isi_cv": 0.6947073141207387,
+    "isi_cv2": 0.6660616637207873,
+    "isi_count": 23,
+    "burst_fraction": 0.0
+  },
+  "raw_response": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v1/paired_diagnostics/intrinsic/dn_inhibitory_local/0.0/response.npz",
+  "raw_sha256": "9bead998fe0fdfc20cca487feb7054a8360bc188b674dfc0455078dabd912bf1"
+}

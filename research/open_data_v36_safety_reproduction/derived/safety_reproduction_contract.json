@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "frozen_date": "2026-08-01",
+  "status": "frozen_before_safety_reproduction",
+  "source_evidence": "research/open_data_v35_rat_skull_sonogenetic_acoustics/derived/rat_skull_sonogenetic_acoustic_evidence.json",
+  "acceptance_rules": {
+    "maximum_MI_absolute_error": 1e-12,
+    "maximum_zero_intercept_Ispta_temperature_relative_error": 0.02,
+    "candidate_MI_limit": 1.9,
+    "candidate_temperature_limit_C": 1.0
+  },
+  "interpretation_rules": {
+    "MI_screening_pass_equals_formal_safety_pass": false,
+    "relative_exposure_index_equals_temperature_prediction": false,
+    "water_tank_temperature_equals_in_situ_temperature": false,
+    "one_MHz_temperature_coefficients_transfer_to_500_kHz": false,
+    "unknown_candidate_temperature_fails_closed": true
+  }
+}

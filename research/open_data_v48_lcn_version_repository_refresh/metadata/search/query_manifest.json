@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-08-01",
+  "target_title": "Deep cerebellar tFUS engages cortical circuits via convergent local and sensory-driven mechanisms",
+  "known_dois": [
+    "10.1101/2025.11.15.688639",
+    "10.21203/rs.3.rs-8129088/v1"
+  ],
+  "queries": [
+    {
+      "source": "bioRxiv API",
+      "asset": "metadata/api/biorxiv_details.json",
+      "purpose": "verify bioRxiv version, publication relation, authorship and license"
+    },
+    {
+      "source": "Crossref",
+      "asset": "metadata/api/crossref_biorxiv.json",
+      "purpose": "verify bioRxiv DOI work type and relation fields"
+    },
+    {
+      "source": "Crossref",
+      "asset": "metadata/api/crossref_researchsquare.json",
+      "purpose": "verify Research Square DOI work type and relation fields"
+    },
+    {
+      "source": "Crossref title search",
+      "asset": "metadata/api/crossref_title.json",
+      "purpose": "search for an exact-title formal journal publication"
+    },
+    {
+      "source": "Europe PMC",
+      "asset": "metadata/api/europepmc_biorxiv.json",
+      "purpose": "check full text, supplement and database cross-references"
+    },
+    {
+      "source": "OpenAlex",
+      "asset": "metadata/api/openalex_biorxiv.json",
+      "purpose": "check publication type and linked datasets"
+    },
+    {
+      "source": "DataCite",
+      "asset": "metadata/api/datacite_title.json",
+      "purpose": "search exact-title registered datasets"
+    },
+    {
+      "source": "DANDI",
+      "asset": "metadata/api/dandi_title.json",
+      "purpose": "search exact-title neurophysiology datasets"
+    },
+    {
+      "source": "Dryad",
+      "asset": "metadata/api/dryad_title.json",
+      "purpose": "search exact-title datasets"
+    },
+    {
+      "source": "GitHub repository search",
+      "asset": "metadata/api/github_title_repos.json",
+      "purpose": "search exact-title public repositories"
+    },
+    {
+      "source": "GitHub issue search",
+      "asset": "metadata/api/github_biorxiv_issues.json",
+      "purpose": "search bioRxiv DOI references that could identify a repository"
+    },
+    {
+      "source": "Zenodo",
+      "asset": "metadata/api/zenodo_title.json",
+      "purpose": "search exact-title records",
+      "result_policy": "HTTP 400 validation response is an audit error, not a verified zero result"
+    },
+    {
+      "source": "Figshare",
+      "asset": "metadata/api/figshare_title.json",
+      "purpose": "search exact-title records",
+      "result_policy": "HTTP 403 HTML response is an audit error, not a verified zero result"
+    }
+  ]
+}

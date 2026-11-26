@@ -1,0 +1,789 @@
+Experimental Investigation of Focused Ultrasound Transmission 
+through Rat Skulls
+Saira Hussain1,†, Hyeonu Heo1,2,†,*, Yushun Zeng3, Qifa Zhou3, Yun Jing1,*
+1Graduate Program in Acoustics, The Pennsylvania State University, University Park, PA 16802, 
+USA.
+2Department of Mechanical Engineering, The University of Akron, Akron, OH 44325, USA.
+3Alfred E. Mann Department of Biomedical Engineering, University of Southern California, Los 
+Angeles, CA 90089, USA.
+Abstract
+Transcranial focused ultrasound (tFUS) is an emerging, non-invasive therapeutic approach for 
+neurological conditions. However, its development is hindered by the skull, which serves as a 
+significant acoustic barrier. Although small animal models have been used extensively to study 
+tFUS, the impact of the skull in these models remains poorly understood. To address this 
+knowledge gap, this study experimentally examined the attenuation and defocusing effects of two 
+ex vivo rat skulls on acoustic pressure fields at therapeutically relevant frequencies. Using three 
+focused ultrasound transducers operating between 1 and 2.25 MHz, we evaluated the impact of 
+rat skull characteristics, location of the focus, and frequency on ultrasound transmission loss, full 
+width at half maximum (FWHM), and focal location. The results demonstrated that skull thickness 
+and morphology substantially influence attenuation and defocusing. Higher frequencies, while 
+offering sharper focus, also led to increased attenuation and defocusing. Furthermore, the position 
+of the focus relative to the skull had a minimal effect on the outcomes. Overall, the presence of the 
+rat skull resulted in a 50 - 88% reduction in focal intensity, a focal broadening of 1 - 53%, and a 
+focal shift of −1.6 - 2.1 mm. These findings provide critical insights that can enhance the precision 
+and efficacy of tFUS in preclinical applications using rats as a small animal model.
+1 Introduction
+Neurological disorders affect millions of people around the world and have a significant 
+impact on daily life [1]. The urgent need for safe and effective treatments is hampered 
+by the slow progression of therapies for these disorders. A major constraint is the blood-
+brain barrier (BBB), which severely restricts treatment options for central nervous system 
+*Address correspondence to: hheo@uakron.edu and yqj5201@psu.edu.†These authors contributed equally to this work.
+Author Contributions
+H. Heo and Y . Jing conceived the idea and designed the experiments. S. Hussain conducted the experiments, processed the data, and 
+wrote the original draft. Y . Zeng and Q. Zhou fabricated and provided a 1 MHz immersion transducer. H. Heo reviewed and edited the 
+draft, while Y . Jing supervised and made additional edits. All authors contributed to the writing and revision of the manuscript.
+Conflicts of Interest
+The authors declare that there is no conflict of interest regarding the publication of this article.
+HHS Public Access
+Author manuscript
+Adv Devices Instrum. Author manuscript; available in PMC 2025 December 23.
+Published in final edited form as:
+Adv Devices Instrum. 2025 ; 6: . doi:10.34133/adi.0122.
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+
+conditions [2], including Alzheimer’s, Parkinson’s, dementia, brain malignancies, and other 
+neurodivergent conditions [3]. Existing therapies often involve invasive procedures, such as 
+open surgery or brain implants, which carry inherent operative risks [4, 5].
+To address this matter, an emerging alternative is focused ultrasound technology (FUS), 
+which has been proven to be non-invasive and safe, while still showing the potential for 
+high accuracy, fine resolution, and deep penetration [6]. In FUS, ultrasound waves are 
+emitted as mechanical waves from transducers, propagate through the acoustic media, and 
+are focused in a small region to target specific areas. The beam focusing can be done by 
+using either curved transducers or phased arrays, where the focus can be electronically 
+steered. Various biological effects can be induced by FUS depending on the ultrasound 
+parameters used, mainly including heating and cavitation [7]. When targeting the brain, FUS 
+is more specifically known as transcranial focused ultrasound (tFUS). It has been found 
+that when combined with microbubbles, tFUS can temporarily open the BBB, enabling drug 
+delivery into the central nervous system. Beyond BBB disruption for drug delivery, tFUS 
+is also being used or researched for various clinical applications, including thermoablation, 
+sonothrombolysis, neuromodulation, and sonogenetics [8-13].
+Although tFUS appears to be a promising treatment method, a significant challenge that 
+must be addressed is the presence of skull bone between the soft tissues of the scalp and the 
+brain. The skull acts as a considerable acoustic barrier for the propagation of high-frequency 
+ultrasound waves. Reflection occurs due to impedance mismatch, attenuation due to the 
+porous nature of the trabecular bone, and defocus of ultrasound beams due to the speed 
+of sound difference. Both attenuation and defocusing are highly dependent on ultrasound 
+frequency, with higher frequencies typically resulting in more pronounced attenuation and 
+defocusing effects.
+While using a lower frequency ultrasound is the only viable approach to non-invasively 
+reduce acoustic attenuation through the skull, the issue of beam defocusing can be addressed 
+with phased arrays [14, 15]. In a clinical setup, a CT scan of the patient’s head is obtained 
+prior to tFUS. The acoustical properties of the skull are extracted from the scan and used 
+to compute the necessary phase corrections. These phase corrections are then applied as 
+appropriate time delays to the phased array elements, resulting in accurate beam focusing 
+[16]. Despite its benefits, this phase correction technique is rarely used on small animals 
+in preclinical tFUS studies due to its complexity and the high cost of phased arrays [17]. 
+However, small animals, such as rats [18-23], serve as important models for understanding 
+and optimizing tFUS for various applications. Therefore, it is crucial to understand the 
+effect of the skull on the transmission of FUS in small animals when using a single-element 
+transducer.
+This current study focuses on the rat skull, whereas FUS through mouse skulls has been 
+extensively studied [24-26]. In the most relevant study [27], the sound transmission factor 
+through the rat skull was examined as a function of body mass, frequency, and position, 
+but the beam defocusing effect was not studied. In addition, the transmission loss cannot 
+be fully described by the transmission factor calculated by pressures measured at single 
+points. In a separate study, researchers analyzed 88 locations of 22 ex vivo rat skullcaps to 
+Hussain et al. Page 2
+Adv Devices Instrum. Author manuscript; available in PMC 2025 December 23.
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+
+compute the transmission rate based on the pressure measured at the focal point, focusing 
+on differences in skull thickness [28]. However, this study did not address variations in 
+beamwidth or focal position. In addition, similar to [27], the transmission loss through the 
+skull was not accurately characterized. In another study, ultrasound transmission through 
+the rat skull was studied, including the distortion of the intensity profile; however, only one 
+skull was considered [29]. In the current study, extensive experiments were conducted to 
+examine the attenuation and defocusing effects in acoustic pressure fields resulted from the 
+presence of two rat skulls at therapeutically relevant frequencies (1 MHz, 1.5 MHz, and 2.25 
+MHz), transmitted by three distinct single-element focused transducers. This investigation 
+contributes to our understanding of the impact of the skull on tFUS, exploring variations in 
+frequency, skull thickness, and location of the focus relative to the skull.
+2 Materials and Methods
+2.1 Experimental Design and Setup
+To understand the effects of ultrasound waves with the presence of a skull, ultrasound 
+transmission through two ex vivo rat skulls (Skulls Unlimited International Inc., Oklahoma 
+City, OK, USA) was measured and analyzed (Fig. 1A). Skull 1 had a skullcap thickness of 
+0.65 mm, characterized by a bregma to lambda, a center line of a parietal bone, length of 
+7.5 mm and a parietal bone width of 12.5 mm with curved edges. Skull 2 had a thickness 
+of 0.98 mm, with a bregma to lambda length of 7.5 mm and a parietal width of 10.0 mm, 
+making its skullcap thicker than Skull 1. These variations in form lead to differing effects 
+on the ultrasound transmission. Both skulls were placed in open-top containers of degassed 
+deionized water and degassed in a vacuum chamber prior to experimentation. This process 
+was done to eliminate any air bubbles trapped within the porous trabecular bone, which 
+could cause additional acoustic scattering [30].
+The pressure fields were generated using three different focused transducers with 
+fundamental frequencies of 1 MHz (University of Southern California, Los Angeles, CA, 
+USA), 1.5 MHz (Blatek Industries Inc., Boalsburg, PA, USA), and 2.25 MHz (Olympus, 
+Tokyo, Japan), respectively (Fig. 1B). The first and third transducers are single-element, 
+spherically focused bowl transducers, while the second transducer has a flat surface and 
+focuses ultrasound through a convex-concave lens. The 1 MHz transducer has a bandwidth 
+of 11.6%, a diameter of 24.5 mm, a geometric focal length of 25 mm, and an f-number of 
+1.02. The 1.5 MHz transducer has a bandwidth of 22%, a diameter of 38 mm, a geometric 
+focal length of 30 mm, and an f-number of 0.79; the lower f-number indicates a stronger 
+focusing. The 2.25 MHz transducer has a bandwidth of 50%, a diameter of 13 mm, a 
+geometric focal length of 23 mm, and an f-number of 1.77.
+Figure 1E illustrates the experimental setup. A tank filled about halfway with deionized 
+water was used for the background medium. The water was degassed for about 40 minutes 
+to remove any present bubbles that would cause additional unwanted acoustic scattering. 
+A large acoustic absorber panel, Aptflex F28 (Precision Acoustics, Dorchester, UK), was 
+placed at the back of the container, and additional pieces were placed around the hydrophone 
+holder to absorb any unwanted reflections in the environment.
+Hussain et al. Page 3
+Adv Devices Instrum. Author manuscript; available in PMC 2025 December 23.
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+
+An ultrasound transducer, the source, was then placed in a 3D-printed holder and securely 
+mounted onto a black plate, carefully adjusted to face parallel to the back of the tank. The 
+transducer was driven by a waveform generator (Agilent Technologies, Santa Clara, CA, 
+USA) set to an amplitude of 20 mV. An E&I 240L linear RF Power Amplifier, 50 dB 
+(Electronics & Innovation Ltd., Rochester, NY , USA), was used to power the transducer. The 
+waveform generator was set to Burst Mode, with 8 cycles in a burst and a burst period of 
+1 ms. The number of cycles was chosen to prevent the formation of standing waves, which 
+can occur when the distance between the source and receiver is short and the burst period is 
+long, leading to interaction between the reflected and incident waves. At the same time, the 
+chosen settings allow the waveform to reach steady state.
+A needle hydrophone, the receiver, was attached perpendicularly to a 3-axes linear stage 
+and controller (Newmark Systems Inc., Rancho Santa Margarita, CA, USA) with a small 
+absorber panel around it. The hydrophone used was an HNR 0500 needle hydrophone (Onda 
+Corporation, Sunnyvale, CA, USA), having a face diameter of 2.5 mm and a frequency 
+range of 0.25 – 10 MHz. With a computer and Newmark NSC-G motion controller 
+(Newmark Systems Inc., CA, USA), the 3-axes positioning system was positioned in front 
+of the transducer in the water medium. The needle hydrophone was connected to a 20 dB 
+preamplifier, which increased the measured amplitude for better analysis, before connecting 
+to a Tektronix MDO3024 oscilloscope (Tektronix, Beaverton, OR, USA). The oscilloscope 
+digitized the voltage signals, displayed the waveforms at each coordinate, and collected all 
+the measurement data. The oscilloscope was also connected to the waveform generator to 
+sync the waveform.
+When introducing each skull, a 3D-printed skull holder was attached to a micrometer stage, 
+securing the skull in place with nuts and bolts. In this setup, the skull was positioned 
+between the transducer and hydrophone, with the skullcap approximately parallel to the 
+transducer face, creating an acoustic barrier in the medium. A raster scan to measure the 
+pressure field was implemented with the specified spatial resolution for each axis and the 
+sweep time. The rat skull was positioned in the focal zone, offset by 3 to 7 mm from the 
+geometric focus, with each transducer aligned to the center of the skullcap. The skullcap 
+provided a relatively flat area exceeding 10 × 10 mm, which is comparable to or larger than 
+the smallest transducer diameter (13 mm) and significantly larger than the acoustic beam 
+width at the focus. As evidenced by the pressure map without a skull (presented in Fig. 2J, 
+3J, and 4J), the full width at half maximum (FWHM) of the acoustic pressure was less than 
+3 mm for all frequencies tested. Given that the beam width is substantially smaller than the 
+skullcap dimensions and the transducer diameters, edge effects and measurement distortions 
+are minimized.
+2.2 Methods
+Before performing the experiments with the skulls, proper alignments of the transducer and 
+hydrophone had to be ensured. The hydrophone was positioned at the focal point, F, of the 
+transducer with the help of a laser (Fig. 1E inset). To ensure the hydrophone was centered at 
+the focal point of the transducer, line scans were run along the x-, y-, and z-axes, ensuring 
+the maximum amplitude was measured at the origin point with a spatial resolution of ±0.2 
+Hussain et al. Page 4
+Adv Devices Instrum. Author manuscript; available in PMC 2025 December 23.
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+
+mm. An additional x-axis line scan, 5 mm beyond the focal point, verified the proper parallel 
+alignment of the transducer to ensure the beam was not tilted.
+Sets of six raster scans were conducted on each of the skullcaps for three frequency 
+conditions. All conditions were measured with a spatial resolution of 0.4 mm and a sweep 
+time of 2 seconds for relocation and data acquisition. Table 1 presents the design of the 
+experiments for each scan. The frequency conditions were 1 MHz, 1.5 MHz, and 2.25 MHz.
+The first two scans consisted of a 20 × 35 mm axial plane scan and a 10 × 10 mm 
+lateral plane scan in a water-only condition to view the entire focal region and focal 
+point, respectively. They also serve as the control, being compared to the subsequent scans 
+conducted in the presence of a skull. Then, three 10 × 10 mm lateral scans were performed 
+with the presence of skull at three different distances from the focal point (Fig. 1C). Finally, 
+a 10 × 20 mm axial scan was done with the presence of a skull at one of the distances. 
+The scans were repeated with the second skull. The data of each of the experiments were 
+collected, processed, and plotted through MATLAB.
+The three lateral plane scans have skulls at three different distances, denoted as ‘d’, from 
+the focal point ‘F’, measured in the water-only condition, to the hydrophone, the point 
+of measurement. The three distances are 3 mm, 5 mm, and 7 mm (Fig. 1D). Since FUS 
+has the ability to penetrate deep into the brain to target specific locations, it is necessary 
+to understand the beam’s characteristics when targeting deeper regions (e.g., subcortical 
+region) as compared to regions closer to the surface (e.g., cortex). Given that adult rat brains 
+have an average coronal plane height of about 9 – 10 mm [31], the following measurement 
+locations were estimated: d= 3 mm for the cortical and hippocampal brain regions, d= 5
+mm for the thalamus, and d= 7 mm for the striatopallidal and midbrain dopaminergic 
+regions, which are involved in motor control [32]. The distances were adjusted using the 
+micrometer to which the skull holder was attached. Since the skull is placed between the 
+hydrophone and transducer, as d increases, the distance to the transducer F−d decreases. 
+This difference in distance can alter effects as there would be changes in the angle and 
+location of the transmitted beam reaching the skull. Additionally, since characteristics of the 
+skull can differ along the surface of the skull, it is necessary to remain consistent in the scan 
+location. The lateral scan was measured approximately with the center of the skull’s sagittal 
+suture as its origin.
+2.3 Data Analysis
+After collecting all the experimental data, the waveforms for each dataset were processed 
+by extracting the absolute maximum of the signals in MATLAB. Ideally, we would use 
+a long burst pulse (e.g., over 100 cycles) and extract the peak pressure from the steady-
+state portion. However, while this is feasible in simulations [33], it is not practical in our 
+experiments due to unwanted reflections. The data from all the waveforms of a scan were 
+compiled into a matrix to generate their pressure field profiles. The pressure fields of each 
+scan were further processed to understand the attenuation and defocusing effects caused by 
+the presence of the skulls under various conditions.
+Hussain et al. Page 5
+Adv Devices Instrum. Author manuscript; available in PMC 2025 December 23.
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+
+The attenuation and defocusing, and therefore the efficiency of the process, can generally 
+be evaluated by analyzing the ultrasound beam’s transmission loss, change in the full-width-
+half-maximum (FWHM) value, and change in the focal point location along the path of the 
+beam [34, 35]. The change in the focal point location can be estimated by the Snell’s Law 
+[34], but discrepancies may occur experimentally due to the curvature of the skull.
+To quantify the attenuation when introducing the skull, the percentage of transmission loss 
+was calculated,
+TL( % ) =1 −∫ (pws
+2 dS)
+∫ (po
+2dS) × 100
+(1)
+where the variable pws stands for the pressure values with the skull, the po stands for the 
+reference pressure values, i.e., the pressure values in the water-only condition, and the S
+is the area of the lateral scan. While the transmission loss can be measured in the lateral 
+plane, the pressure ratio of the water-only condition to the skull-present condition was also 
+calculated using the equation below for both the axial and lateral planes to complement the 
+quantification of the loss induced by skulls,
+PR =
+pws, max
+po, max
+(2)
+where the maximum pressure values measured on the same scan plane for the water-only 
+condition, po,max and the skull-present condition, pws,max, were used. Bar plots were created 
+to visualize and compare the amount of transmission loss for each case.
+To understand the defocusing effects of the focal point, the FWHM values from the lateral 
+plots were analyzed and compared. This was done by extracting the beamwidth over the 
+x-axis and y-axis across the focal point for each case. The data was then normalized and 
+interpolated and the width of the beam at half-maximum for each case was obtained. These 
+were compared with the water-only condition to understand the widening and alteration of 
+the focus due to the presence of the skull.
+Shifts in the focal region can be perceived through scanning along the z-axis. According to 
+the Snell’s Law, the skull should cause the focal point to shift closer to the transducer as the 
+angle widens. To better understand the shift, line scans along the z-axis were performed for 
+both skulls at each frequency condition. The scans started 2 mm from the inner surface of 
+the skull and extended up to 16 mm away, with the skull positioned 5 mm from the focal 
+point towards the transducer. The line scans were normalized and plotted for comparison.
+3 Results
+A total of 30 raster scans of the acoustic pressure fields were measured and plotted for 
+analysis. A water-only scan of the full axial plane and lateral plane were done for each 
+Hussain et al. Page 6
+Adv Devices Instrum. Author manuscript; available in PMC 2025 December 23.
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+
+of three frequency conditions (1 MHz, 1.5 MHz, and 2.25 MHz), and four scans were 
+performed for each of two skulls in each of those conditions. The water-only scans were 
+compared with the scans having skulls present. The attenuation and defocusing effects for 
+each of the skulls at three separate distances were compared.
+3.1 Attenuation - transmission loss and pressure ratio
+Acoustic pressure field profiles were generated from compiling the absolute maximum 
+values from each waveform scan into matrices. Each lateral scan created a 26 × 26 point 
+grid with measurement intervals of 0.4 mm. The full axial scan, which was performed with 
+water only, was cropped at the focal point for comparison with the axial scans that included 
+skulls. All axial scans with skulls were formatted into a 51 × 26 grid, using the same spatial 
+intervals as the lateral scans.
+1 MHz transducer: An axial scan of the full focal region was performed using the 1 
+MHz transducer at its center frequency in the water-only condition. The focal point, where 
+the amplitude is highest, is situated at a focal length of 25 mm for this frequency, with a 
+maximum value of 0.39 V. Figure 2A shows the lateral scan measured at the focal length, 
+highlighting the focal point. Skulls were then introduced to the medium. Figures 2B-D 
+display the results with Skull 1 at distances of d= 3 mm, 5 mm, and 7 mm, respectively, 
+while Figs. 2F-H present that with Skull 2.
+Compared to the water-only field, there is a noticeable decrease in amplitude, which reflects 
+the transmitted pressure, at the focal point. The maximum amplitude reduced from 0.39 V
+to an average of 0.25 V with Skull 1 and 0.24 V with Skull 2 (Figs. 2A, 2B-D, and 2F-H). 
+To quantify this reduction in amplitude the percentage of transmission loss was calculated 
+and plotted for each case (Fig. 2E). According to the charts, there is minimal variation 
+in transmission loss with changes in distances, but Skull 2 shows a higher percentage of 
+transmission loss than Skull 1, with an average difference of 8.70%. Specifically, Skull 
+1 appears to reduce transmission loss with increasing distance, whereas Skull 2 seems to 
+increase it. This variation may be attributed to the geometric properties of the skulls, which 
+influence the transmission of the acoustic beam.
+Axial plots with the skull present at d= 5 mm were also analyzed (Fig. 2J-L). It is evident 
+that the presence of the skull significantly reduced the pressure amplitudes. In addition to the 
+decreased pressure transmission, a beam shift can be detected with a change in the location 
+of the maximum transmission. The percentage of the pressure ratio between the maximum 
+pressure of skull 1 or 2 and water-only was calculated for both lateral and axial scans (Fig. 
+2I). Consistent with the transmission loss results from the lateral scans, Skull 2 showed a 
+lower pressure ratio compared to Skull 1, except at dL= 5, where the difference was 1.5%.
+1.5 MHz transducer: The pressure fields were measured using the 1.5 MHz transducer 
+operating at its center frequency. In the water medium, this transducer had a focal length of 
+approximately 30 mm and a maximum amplitude of 0.81 V, obatined from the axial scan. 
+Because this is a high-intensity focused ultrasound (HIFU) transducer, it produced a larger 
+pressure amplitude. Lateral scans were taken where the maximum amplitude was found to 
+Hussain et al. Page 7
+Adv Devices Instrum. Author manuscript; available in PMC 2025 December 23.
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+
+be 0.78 V, suggesting potential discrepancies due to external factors, such as the condition of 
+the water medium, since the axial and lateral scans were conducted at a different times for 
+this set. Regardless, the maximum amplitude observed is notably high compared to the other 
+conditions.
+Skulls were then introduced under these conditions, and raster scans were performed at the 
+three distances, d= 3, 5, and 7 mm. The lateral scans presented in Figs. 3A, 3B-D, and 3F-H 
+indicate that the transmitted pressure was significantly attenuated by the presence of the 
+skulls, with Skull 2 causing the greatest reduction. Compared to the water-only medium, the 
+maximum amplitude decreased from 0.78 V to an average of 0.49 V with Skull 1 and 0.32 V
+with Skull 2.
+The lateral scans revealed that Skull 2 exhibited substantial attenuation, with a transmission 
+loss of 78.85% at d= 5 mm. This significant attenuation is attributed to the increased 
+frequency. On average, Skull 2 showed a 19.12% higher transmission loss compared to Skull 
+1. Axial scans beyond the focal point were measured and compared, as shown in Figs. 
+3J-L. The percentage of the pressure ratio between the maximum pressure of skull 1 or 
+2 and water-only is evident in both scans with the presence of the skulls. The calculated 
+pressure ratios indicate that Skull 2 experienced a 21.50% greater loss in maximum pressure 
+compared to Skull 1.
+Figure 4J-L present the axial scans beyond the focal point, comparing the water-only 
+medium with the mediums containing both skull barriers. The beam shown in the axial 
+plot is tilted by approximately 2.5° due to slight misalignment in the experiment, which 
+was caused by the smaller aperture size and elongated shape. However, the position was 
+consistently secured with or without skulls to ensure reliable measurements. The percentage 
+of the pressure ratio between the maximum pressure of skull 1 or 2 and water-only were 
+calculated and plotted, as shown in Fig. 4I. When comparing the propagation effects of both 
+skulls on propagation, Skull 2 resulted in 25.25% greater loss in maximum pressure than 
+Skull 1.
+2.25 MHz transducer: For the last set of measurements, the 2.25 MHz transducer was 
+operated at its center frequency. The focal length was measured to be 23 mm, with a 
+maximum amplitude of 0.50 V. As observed in the previous experiments, Fig. 4 shows a 
+small difference in maximum amplitudes between the axial and lateral water-only scans, 
+likely due to the scans being conducted at different times. Nevertheless, the results can 
+still be compared with their corresponding dimensional scans. Subsequently, the skulls were 
+then introduced as acoustic barriers in the medium, and they were positioned relative to the 
+hydrophone for each of their designated measurements.
+The lateral scans of the pressure fields from Figs. 4A, 4B-D, and 4F-H clearly show that 
+the introduction of skulls led to significant attenuation, with a reduction in amplitude at the 
+focal point. The maximum amplitude decreased from 0.46 V to an average of 0.26 V with 
+Skull 1 and 0.14 V with Skull 2. As this is the highest frequency tested, it resulted in the 
+greatest transmission loss, with Skull 2 causing an 88.05% transmission loss at d = 5 mm. 
+While there was no consistent trend in transmission loss with varying skull distances from 
+Hussain et al. Page 8
+Adv Devices Instrum. Author manuscript; available in PMC 2025 December 23.
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+
+the transducer’s focal point, the thicker skull (Skull 2) caused more attenuation, resulting in 
+26.13% greater transmission loss compared to Skull 1.
+To complement the experimental transmission loss, we estimated the intensity transmission 
+coefficient (TI) through the skull (water-skull-water) using acoustic impedance and 
+attenuation [36]. With Z1 = Z3 = 1.482 × 106 kgm−2s−1 (water), Z2 = 5.249 × 106 kgm−2s−1
+(skull), L= 1 mm, and β = 83Np ∕ m at 1MHz, TI ≈ 0.314 (31.4%). Using a linear 
+frequency dependence (β(f) ∝f) to estimate attenuation at higher frequencies, we obtained 
+β ≈ 124.5Np ∕ m at 1.5 MHz (TI ≈ 0.631) and β ≈ 186.8Np ∕ m at 2.25 MHz (TI ≈ 0.223). 
+The high TI at 1.5 MHz results from a resonance effect, as the 1 mm skull thickness 
+corresponds to a resonance frequency of approximately 1.45 MHz. Experimentally, the 
+transmission loss ranged from 52% to 85%, corresponding to a transmitted intensity of 48% 
+to 15%. The theoretical TI values at 1 MHz and 2.25 MHZ fall within this experimental 
+range, while the 1.5 MHz value is higher due to resonance effects. Additional factors like 
+scattering and non-normal incidence may contribute to the observed variability.
+3.2 Defocusing effects (FWHM and focal length)
+The defocusing effects of the transmitted waves due to the presence of a skull barrier can be 
+better understood by analyzing the change in the focal beam width. Comparing the FWHM 
+values will show how much the focal zone broadened, or in some cases, narrowed, from 
+the presence of the skull. Scatter plots (Figs. 5A and 5C) of the FWHM evaluated along 
+the x-axis and y-axis of the focal points for all frequency conditions were generated for 
+comparison with the water-only cases. In these plots, water-only conditions are represented 
+by blue circles, Skull 1 by squares, and Skull 2 by triangles. For varying distances, purple, 
+red, and green are used for distances of at d= 3, 5, and 7 mm, respectively. According to 
+the scatter plots presented in Figs. 5A and 5C, the FWHM values evaluated across the x-axis 
+and y-axis for the water-only condition generally decreased with increasing frequency, as 
+anticipated. Although the 2.25 MHz transducer had a larger f-number, increasing the FWHM 
+values, the trend of decreasing FWHM with increasing frequency remains apparent when 
+comparing 1 MHz and 2.25 MHz.
+The bar graph of the FWHM across the x-axis in the presence of the skull indicates that, 
+generally, the increase of the FWHM increases with frequency for most cases, suggesting a 
+stronger defocusing effect when comparing 1 MHz and 2.25 MHz. The 1.5 MHz transducer 
+showed a smaller increase in FWHM along the x-axis, except with skull 2 at d= 3 mm, 
+which may be due to its relatively smaller f-number compared to the other two transducers. 
+The variability observed at 1.5 MHz in Figure 5B may reflect sample-specific properties, 
+such as differences in skull structure, rather than a broadly generalizable trend, given 
+the limited sample size of two skulls. This small sample size constrains our ability to 
+differentiate between sample-specific effects and universal patterns, underscoring the need 
+for future studies with more skulls to validate the consistency of these observations.
+The focal zones from 2.25 MHz had the greatest increase of FWHM, with cases of Skull 2 at 
+d= 5 and 7 mm reaching about a 69% increase from the water-only condition. For Skull 1, 
+Hussain et al. Page 9
+Adv Devices Instrum. Author manuscript; available in PMC 2025 December 23.
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+
+FWHM values generally decrease with increasing distance, except at 2.25 MHz. Conversely, 
+for Skull 2, the FWHM values at d= 7 mm show the percent decrease, with the exception 
+of 2.25 MHz. Additionally, with Skull 2, a few cases exhibit a “better” focusing effect in 
+the x-direction, where the beamwidth decreases, as indicated by negative values. This effect 
+is most pronounced at d= 7 mm, where the focus has the greatest distance from the skull. 
+These variations in data are likely due to the specific geometry of the skull and the spatial 
+alignment of the beam relative to the transducer.
+The bar graph of the FWHM along the y-axis shows considerably less variation compared 
+to the x-axis. The presence of skulls generally causes a slight increase in FWHM, with most 
+cases exhibiting less than a 20% increase in focal width in this direction. For Skull 2, the 
+increase in FWHM rises with the increase of d at 1 and 2.25 MHz. However, this trend is 
+reversed at 1.5 MHz. The only case that showed a decrease in FWHM along the y-axis is for 
+Skull 1 at d= 3 mm and 1 MHz. Another method to quantify changes in beam focusing is 
+to analyze shifts in the focal region. It is anticipated that introducing a skull would shift the 
+focal point closer to the transducer. However, due to the heterogeneity of the skull, variations 
+in the focal shift are observed, as reported similarly in a study involving human skulls [28]. 
+The focal shifts were measured and included in Tables 2 and 3.
+3.3 Data comparison and interpretation
+The results from the various experimental conditions were compared to understand how 
+different parametric factors affect attenuation and defocusing effects when presenting a skull 
+barrier. Factors analyzed include the comparison of the two different skulls, the distance of 
+the skulls from the focal point, and the frequencies. The evaluation covered transmission 
+loss in the lateral direction, pressure ratio in both lateral and axial directions, focal point 
+shifts in the z-direction, and percent increases in FWHM across the x- and y-axes. For 
+these comparisons, the results were averaged for each condition, and the standard deviations 
+were calculated. Additionally, statistical analyses, including two-sample t-tests and one-way 
+ANOV A, were conducted to determine whether the observed differences were due to actual 
+variations or merely random chance. A small p-value (typically less than 0.05) suggests 
+that the difference between the groups is unlikely to have occurred by chance, indicating a 
+statistically significant difference. Conversely, a large p-value suggests that any differences 
+could be due to random variation.
+Table 2 contains the results comparing skull thicknesses and the distance d from the focus 
+to the skull. The thicker skull, Skull 2, resulted in significantly higher transmission loss in 
+lateral plane and lower pressure ratio in both lateral and axial planes. While the position 
+of the focus relative to the skull also affected transmission loss, the difference was far 
+less pronounced, especially between d= 5 mm and d= 7 mm, where the skull was closer 
+to the transducer. Skull 1, the thinner skull, exhibited a lower average percent increase in 
+FWHM over the x-axis, while Skull 2 showed a higher average percent increase as well as 
+greater variation. Skull 2, which is more elongated, resulted in a slightly greater average 
+percent increase in FWHM across the x- and y-axes. This highlights how skull geometry 
+and curvature significantly influence the acoustic beam path, particularly affecting focal 
+region size. Regarding the distance d, the FWHM over the x-axis showed the highest percent 
+Hussain et al. Page 10
+Adv Devices Instrum. Author manuscript; available in PMC 2025 December 23.
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+
+increase when the skulls were placed at d= 5 mm, which is expected as phase aberrations 
+generally increase with distance from the skull [37]. However, it must also be noted that the 
+variations were quite large at both d= 5 mm and d= 7 mm. Although the highest percent 
+increase occurred at d= 5 mm, the increases at d= 5 mm and d= 7 mm were close when 
+considering the variations of FWHM along the x-axis. The FWHM over the y-axis had 
+the greatest increase at d= 7 mm. In terms of the focal shift, overall differences between 
+the skulls were not substantial. The focal shifts were only measured with d= 5 mm to 
+complement the axial scan measurements. Based on the p-values (<0.05), the difference in 
+skull thickness has a significant effect on transmission loss. However, it does not affect the 
+FWHM or focal shift, as the p-values for these metrics are greater than 0.05. Furthermore, 
+there is no significant effect on transmission loss, pressure ratios, or changes in FWHM due 
+to the varied position of the skull, d, as the p-values are much larger than 0.05.
+Differences in attenuation and defocusing effects caused by the presence of the skull were 
+analyzed at various frequencies in Table 3.
+It is well established that transmission loss increases with frequency, as demonstrated by the 
+data from the lateral plane, while transmitted pressure decreases with increasing frequency 
+in both the lateral and axial planes. As indicated by the p-value (<0.05), frequency has a 
+significant effect on these metrics, except for the axial pressure ratio, where the effect is 
+not significant. When comparing the beam widths for impact on resolution and distortions, 
+the 1.5 MHz transducer exhibited the highest increase in FWHM across x- and y-axes. 
+This is likely because this transducer has the smaller f-number, produces the most focused 
+beam, therefore resulting in greatest defocusing from the skull. Based on the p-values, 
+frequency significantly affects FWHM but not the focal point shift. Future studies could 
+consider repeating this investigation using transducers specifically designed to operate at 
+these frequencies but with the same geometry. When studying the effect of frequency, it 
+is ideal to keep the transducer geometry the same, as the f-number could also play a role 
+in acoustic attenuation and defocusing. Regarding the focal point shift along the z-axis, no 
+clear trend was observed, further justified with the relatively large standard deviation. This 
+lack of a clear trend may be due to the focal point shift being influenced primarily by the 
+angle of the transmitted beam from the geometry of the skull.
+4 Conclusions
+In conclusion, this study has confirmed that the thickness and curvature of the skull are 
+critical factors influencing ultrasound attenuation and defocusing. The results revealed 
+that thicker skulls lead to greater transmission loss, and the presence of a skull generally 
+increases the FWHM. These findings underscore the importance of tailoring acoustic 
+parameters to match specific skull characteristics to optimize transmission while ensuring 
+safety from exposure. Overall, the skull can reduce ultrasound power by 50 to 88% in the 
+low MHz frequency range, highlighting the significance of attenuation posed by a porous 
+acoustic barrier. In contrast, the defocusing effect is less pronounced, with the FWHM 
+changes averaging between 1 to 53%. The shift in the focal point along the z-axis is also 
+dependent on skull characteristics, averaging a shift of approximately −1.6 to 2.1 mm. 
+While the acoustic properties of the skull may shift the focus closer to the transducer its 
+Hussain et al. Page 11
+Adv Devices Instrum. Author manuscript; available in PMC 2025 December 23.
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+
+geometrical characteristics can influence the direction of the beam. Nonetheless, both effects 
+are crucial and should be considered when designing ultrasound experiments using rats. The 
+findings of this work will contribute to refining estimates of acoustic parameter, ultimately 
+leading to more effective preclinical studies.
+However, this study has several limitations that warrant consideration. First, using only two 
+skulls restricts the generalizability of the findings, as variations in skull density, thickness, 
+and structure may significantly affect ultrasound transmission. Second, the limited range of 
+transducer types and parameters—specifically, 1 MHz (f-number 1.02), 1.5 MHz (f-number 
+0.79), and 2.25 MHz (f-number 1.77)—may not fully represent the diversity relevant to 
+broader applications. Third, while the experimental environment was tightly controlled (e.g., 
+temperature at 20°C ± 1°C, deionized degassed water, and acoustic absorbers to reduce 
+noise and reflections), ultrasound-induced thermal effects were not evaluated, potentially 
+overlooking critical safety and efficacy factors. Additionally, transmission loss and pressure 
+ratio data were derived from single measurements per condition rather than repeated trials, 
+precluding statistical variability (e.g., standard deviation) for error bars. Typical ultrasound 
+experiments suggest an uncertainty of approximately 10% [38], which provides context 
+for interpreting our results. Future studies with larger sample sizes, a wider variety of 
+transducers, and assessments of thermal effects will improve the applicability of these 
+findings. A broader range of data could be collected and analyzed. Furthermore, it would 
+be beneficial to validate the experimental data with simulations [39], such as using k-Wave 
+[40] or mSOUND [41], given the inherent uncertainties in experiments (e.g., uncertainty in 
+hydrophone measurements and the alignment of the transducer relative to the skull).
+Funding
+Y .J. acknowledges the support provided by NIH (Award No. 1R01EB031629).
+Data Availability
+Available upon request.
+References
+1. Feigin VL, Abajobir AA, Abate KH, et al. Global, regional, and national burden of neurological 
+disorders during 1990–2015: a systematic analysis for the Global Burden of Disease Study 2015. 
+The Lancet Neurology 2017;16:877–97. [PubMed: 28931491] 
+2. Aryal M, Arvanitis CD, Alexander PM, and McDannold N. Ultrasound-mediated blood–brain 
+barrier disruption for targeted drug delivery in the central nervous system. Advanced drug delivery 
+reviews 2014;72:94–109. [PubMed: 24462453] 
+3. Gandhi K, Barzegar-Fallah A, Banstola A, Rizwan SB, and Reynolds JN. Ultrasound-mediated 
+blood-brain barrier disruption for drug delivery: a systematic review of protocols, efficacy, and 
+safety outcomes from preclinical and clinical studies. Pharmaceutics 2022;14:833. [PubMed: 
+35456667] 
+4. Lozano AM, Fosdick L, Chakravarty MM, et al. A phase II study of fornix deep brain stimulation in 
+mild Alzheimer’s disease. Journal of Alzheimer’s Disease 2016;54:777–87.
+5. Rahimpour S, Kiyani M, Hodges SE, and Turner DA. Deep brain stimulation and electromagnetic 
+interference. Clinical neurology and neurosurgery 2021;203:106577. [PubMed: 33662743] 
+Hussain et al. Page 12
+Adv Devices Instrum. Author manuscript; available in PMC 2025 December 23.
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+
+6. Izadifar Z, Izadifar Z, Chapman D, and Babyn P. An introduction to high intensity focused 
+ultrasound: systematic review on principles, devices, and clinical applications. Journal of clinical 
+medicine 2020;9:460. [PubMed: 32046072] 
+7. Bachu VS, Kedda J, Suk I, Green JJ, and Tyler B. High-intensity focused ultrasound: a review 
+of mechanisms and clinical applications. Annals of biomedical engineering 2021;49:1975–91. 
+[PubMed: 34374945] 
+8. Krishna V , Fishman PS, Eisenberg HM, et al. Trial of globus pallidus focused ultrasound ablation in 
+Parkinson’s disease. New England Journal of Medicine 2023;388:683–93. [PubMed: 36812432] 
+9. Gionso M, Raspagliesi L, Yuan L, et al. Focused Ultrasound for Brain Diseases: A Review of 
+Current Applications and Future Perspectives. IRBM 2023;44:100790.
+10. Meng Y , Hynynen K, and Lipsman N. Applications of focused ultrasound in the brain: from 
+thermoablation to drug delivery. Nature Reviews Neurology 2021;17:7–22. [PubMed: 33106619] 
+11. Liu T, Choi MH, Zhu J, et al. Sonogenetics: recent advances and future directions. Brain 
+Stimulation 2022;15:1308–17. [PubMed: 36130679] 
+12. Bell K, Heo H, and Jing Y . Sonogenetics: a mini review. Frontiers in Acoustics 2023;1:1269867.
+13. Qiu W, Bouakaz A, Konofagou EE, and Zheng H. Ultrasound for the brain: a review of phys-
+ical and engineering principles, and clinical applications. IEEE Transactions on Ultrasonics, 
+Ferroelectrics, and Frequency Control 2020;68:6–20. [PubMed: 32866096] 
+14. Jing Y , Meral FC, and Clement GT. Time-reversal transcranial ultrasound beam focusing using a 
+k-space method. Physics in Medicine & Biology 2012;57:901. [PubMed: 22290477] 
+15. Clement GT and Hynynen K. A non-invasive method for focusing ultrasound through the human 
+skull. Physics in medicine & biology 2002;47:1219. [PubMed: 12030552] 
+16. McDannold N, Clement GT, Black P, Jolesz F, and Hynynen K. Transcranial magnetic resonance 
+imaging-guided focused ultrasound surgery of brain tumors: initial findings in 3 patients. 
+Neurosurgery 2010;66:323–32. [PubMed: 20087132] 
+17. Rahimi S, Jones RM, and Hynynen K. A high-frequency phased array system for transcranial 
+ultrasound delivery in small animals. IEEE transactions on ultrasonics, ferroelectrics, and 
+frequency control 2020;68:127–35. [PubMed: 32746231] 
+18. Treat LH, McDannold N, Vykhodtseva N, Zhang Y , Tam K, and Hynynen K. Targeted delivery 
+of doxorubicin to the rat brain at therapeutic levels using MRI-guided focused ultrasound. 
+International journal of cancer 2007;121:901–7. [PubMed: 17437269] 
+19. Treat LH, McDannold N, Zhang Y , Vykhodtseva N, and Hynynen K. Improved anti-tumor 
+effect of liposomal doxorubicin after targeted blood-brain barrier disruption by MRI-guided 
+focused ultrasound in rat glioma. Ultrasound in medicine & biology 2012;38:1716–25. [PubMed: 
+22818878] 
+20. Niu X, Yu K, and He B. Transcranial focused ultrasound induces sustained synaptic plasticity in rat 
+hippocampus. Brain Stimulation 2022;15:352–9. [PubMed: 35104664] 
+21. Cotero V , Graf J, Miwa H, et al. Stimulation of the hepatoportal nerve plexus with focused 
+ultrasound restores glucose homoeostasis in diabetic mice, rats and swine. Nature Biomedical 
+Engineering 2022;6:683–705.
+22. Yu K, Niu X, Krook-Magnuson E, and He B. Intrinsic functional neuron-type selectivity of 
+transcranial focused ultrasound neuromodulation. Nature communications 2021;12:2519.
+23. Di Ianni T, Morrison KP, Yu B, Murphy KR, de Lecea L, and Airan RD. High-throughput 
+ultrasound neuromodulation in awake and freely behaving rats. Brain stimulation 2023;16:1743–
+52. [PubMed: 38052373] 
+24. Estrada H, Rebling J, Turner J, and Razansky D. Broadband acoustic properties of a murine skull. 
+Physics in Medicine & Biology 2016;61:1932. [PubMed: 26878583] 
+25. Li GF, Zhao HX, Zhou H, et al. Improved anatomical specificity of non-invasive neuro-stimulation 
+by high frequency (5 MHz) ultrasound. Scientific reports 2016;6:24738. [PubMed: 27093909] 
+26. Liang B, Liu W, Zhan Q, et al. Impacts of the murine skull on high-frequency transcranial 
+photoacoustic brain imaging. Journal of biophotonics 2019;12:e201800466. [PubMed: 30843372] 
+27. Gerstenmayer M, Fellah B, Magnin R, Selingue E, and Larrat B. Acoustic transmission factor 
+through the rat skull as a function of body mass, frequency and position. Ultrasound in medicine & 
+biology 2018;44:2336–44. [PubMed: 30076032] 
+Hussain et al. Page 13
+Adv Devices Instrum. Author manuscript; available in PMC 2025 December 23.
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+
+28. Gimeno LA, Martin E, Wright O, and Treeby BE. Experimental assessment of skull aberration and 
+transmission loss at 270 kHz for focused ultrasound stimulation of the primary visual cortex. 
+In: 2019 IEEE international ultrasonics symposium (IUS). IEEE. 2019:556–9. DOI: 10.1109/
+ULTSYM.2019.8926097.
+29. Tsai PC, Gougheri HS, and Kiani M. Skull impact on the ultrasound beam profile of transcranial 
+focused ultrasound stimulation. In: 2019 41st Annual International Conference of the IEEE 
+Engineering in Medicine and Biology Society (EMBC). IEEE. 2019:5188–91. DOI: 10.1109/
+EMBC.2019.8857269.
+30. Riis TS, Webb TD, and Kubanek J. Acoustic properties across the human skull. Ultrasonics 
+2022;119:106591. [PubMed: 34717144] 
+31. Paxinos G and Watson C. The rat brain in stereotaxic coordinates: hard cover edition. Elsevier, 
+2006.
+32. Kleven H, Bjerke IE, Clascá F, Groenewegen HJ, Bjaalie JG, and Leergaard TB. Waxholm 
+Space atlas of the rat brain: A 3D atlas supporting data analysis and integration. Nature methods 
+2023;20:1822–9. [PubMed: 37783883] 
+33. Aubry JF, Bates O, Boehm C, et al. Benchmark problems for transcranial ultrasound simulation: 
+Intercomparison of compressional wave models. The Journal of the Acoustical Society of America 
+2022;152:1003–19. [PubMed: 36050189] 
+34. Szabo TL. Diagnostic ultrasound imaging: inside out. Academic press, 2013.
+35. Kumar Reddy AN and Sagar DK. Half-width at half-maximum, full-width at half-maximum 
+analysis for resolution of asymmetrically apodized optical systems with slit apertures. Pramana 
+2015;84:117–26.
+36. Attali D, Tiennot T, Schafer M, et al. Three-layer model with absorption for conservative 
+estimation of the maximum acoustic transmission coefficient through the human skull for 
+transcranial ultrasound stimulation. Brain stimulation 2023;16:48–55. [PubMed: 36549480] 
+37. O’Reilly MA, Muller A, and Hynynen K. Ultrasound insertion loss of rat parietal bone appears to 
+be proportional to animal mass at submegahertz frequencies. Ultrasound in medicine & biology 
+2011;37:1930–7. [PubMed: 21925788] 
+38. Martin E, Jaros J, and Treeby BE. Experimental validation of k-wave: Nonlinear wave propagation 
+in layered, absorbing fluid media. IEEE transactions on ultrasonics, ferroelectrics, and frequency 
+control 2019;67:81–91. [PubMed: 31535990] 
+39. Robertson J, Martin E, Cox B, and Treeby BE. Sensitivity of simulated transcranial ultrasound 
+fields to acoustic medium property maps. Physics in Medicine & Biology 2017;62:2559. 
+[PubMed: 28165334] 
+40. Treeby BE and Cox BT. k-Wave: MATLAB toolbox for the simulation and reconstruction of 
+photoacoustic wave fields. Journal of biomedical optics 2010;15:21314–14.
+41. Gu J and Jing Y . mSOUND: An open source toolbox for modeling acoustic wave propagation 
+in heterogeneous media. IEEE transactions on ultrasonics, ferroelectrics, and frequency control 
+2021;68:1476–86. [PubMed: 33444136] 
+Hussain et al. Page 14
+Adv Devices Instrum. Author manuscript; available in PMC 2025 December 23.
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+
+Figure 1: 
+A) The two rat skulls used for the experiments. B) The transducers with central frequencies 
+of 1 MHz, 1.5 MHz, and 2.25 MHz, respectively. C) The 10mm × 10mm scans were 
+conducted around the sagittal suture of the skull. D) The skulls were positioned at a distance 
+d from the hydrophone, which was located at the focus of the transducer measured in free 
+space, and at a distance F−d from the transducer. E) Schematic diagram of the experimental 
+setup shows the hydrophone, transducer, and skull properly aligned. The inset illustrates the 
+alignment process using a laser.
+Hussain et al. Page 15
+Adv Devices Instrum. Author manuscript; available in PMC 2025 December 23.
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+
+Figure 2: 
+A) Lateral pressure plot at the focal point for the 1MHz transducer in water only. B-D) 
+Lateral pressure plots for Skull 1 at distances of d= 3 mm, 5mm, and 7 mm, respectively. 
+F-H) Lateral pressure plots for Skull 2 at distances of d= 3 mm, 5 mm, and 7 mm, 
+respectively. E) Bar chart showing the percentage of transmission loss from lateral scans. 
+I) Bar chart illustrating the percentage of pressure ratio for the maximum pressure values 
+of Skull 1 and Skull 2 compared to water-only conditions, based on lateral and axial scans. 
+The terms dL and dA denote the distance from the focal point for lateral and axial scans, 
+respectively. J) Axial pressure plot at the focal point for the 1 MHz transducer in water only. 
+K) Axial pressure plots for Skull 1 at a distance of 5 mm. L) Axial pressure plot for Skull 2 
+at distance d= 5 mm.
+Hussain et al. Page 16
+Adv Devices Instrum. Author manuscript; available in PMC 2025 December 23.
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+
+Figure 3: 
+A) Lateral pressure plot at the focal point for the 1.5 MHz transducer in water only. B-D) 
+Lateral pressure plots for Skull 1 at distances of d= 3 mm, 5 mm, and 7 mm, respectively. 
+F-H) Lateral pressure plots for Skull 2 at distances of d= 3 mm, 5 mm, and 7 mm, 
+respectively. E) Bar chart showing the percentage of transmission loss from lateral scans. I) 
+I) Bar chart illustrating the percentage of pressure ratio for the maximum pressure values 
+of Skull 1 and Skull 2 compared to water-only conditions, based on lateral and axial scans. 
+The terms dL and dA denote the distance from the focal point for lateral and axial scans, 
+respectively. J) Axial pressure plot at the focal point for the 1.5 MHz transducer in water 
+only. K) Axial pressure plots for Skull 1 at a distance of 5 mm. L) Axial pressure plot for 
+Skull 2 at distance d= 5 mm.
+Hussain et al. Page 17
+Adv Devices Instrum. Author manuscript; available in PMC 2025 December 23.
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+
+Figure 4: 
+A) Lateral pressure plot at the focal point for the 2.25 MHz transducer in water only. B-D) 
+Lateral pressure plots for Skull 1 at distances of d= 3 mm, 5 mm, and 7 mm, respectively. 
+F-H) Lateral pressure plots for Skull 2 at distances of d= 3, 5mm, and 7 mm, respectively. 
+E) Bar chart showing the percentage of transmission loss from lateral scans. I) I) Bar chart 
+illustrating the percentage of pressure ratio for the maximum pressure values of Skull 1 and 
+Skull 2 compared to water-only conditions, based on lateral and axial scans. The terms dL
+and dA denote the distance from the focal point for lateral and axial scans, respectively. J) 
+Axial pressure plot at the focal point for the 2.25 MHz transducer in water only. K) Axial 
+pressure plot for Skull 1 at a distance of 5 mm. L) Axial pressure plot for Skull 2 at distance 
+d= 5 mm.
+Hussain et al. Page 18
+Adv Devices Instrum. Author manuscript; available in PMC 2025 December 23.
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+
+Figure 5: 
+Trends in FWHM. A) Scatter plot of FWHMs of lateral scans over x-axis. B) Percent 
+increase of FWHM over x-axis compared to water-only condition. C) Scatter plot of 
+FWHMs over y-axis. D) Percent increase of FWHM over y-axis compared to water-only 
+condition.
+Hussain et al. Page 19
+Adv Devices Instrum. Author manuscript; available in PMC 2025 December 23.
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+Hussain et al. Page 20
+Table 1:
+Design of experiments for each skull with frequencies ranging from 1 to 2.25 MHz.
+1 2 3 4 5 6
+SCAN Axial plane (x-z 
+plane) without 
+skull
+Lateral plane (x-
+y plane) without 
+skull
+Lateral plane with 
+skull 3 mm from 
+focal point
+Lateral plane 
+with skull 5mm 
+from focal point
+Lateral plane 
+with skull 7mm 
+from focal point
+Axial plane with 
+skull 5mm from 
+focal point
+DIMENSION 
+(mm)
+20 × 35 10 × 10 10 × 10 10 × 10 10 × 10 10 × 20
+PURPOSE Identify focal 
+region
+Identify focal 
+region
+Skull presence Skull presence Skull presence Skull presence
+Adv Devices Instrum. Author manuscript; available in PMC 2025 December 23.
+
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+Hussain et al. Page 21
+Table 2:
+Comparison of skull thickness and distance d with respect to transmission loss, pressure ratios, changes in 
+FWHM, and focal shifts.
+Skulls
+Skull Thickness TLlateral
+(%)
+PRlateral
+(%)
+PRaxial
+(%)
+FWHMx
+increase
+(%)
+FWHMy
+increase
+(%)
+Shift in
+focal point
+(mm )
+Skull 1 0.65 mm 57.11±4.58 60.50±3.78 59.18±5.04 12.63±8.93 4.69±3.60 0±1.6
+Skull 2 0.98 mm 75.09±12.03 44.11±14.59 43.50±15.78 22.34±30.73 6.25±3.06 0±2.08
+p-value 6.90e-4 4.9e-3 1.76e-1 3.77e-1 3.38e-1 1
+Location of the focus relative to the skull
+Distance, dTLlateral (%) PRlateral (%) FWHMx increase (%) FWHMy increase (%)
+d= 3mm 65.95±13.23 52.19±0.14 17.34±14.94 3.16±2.62
+d= 5mm 66.31±14.00 51.35±0.15 19.78±25.85 5.95±3.33
+d= 7mm 66.04±13.60 53.39±0.14 15.34±28.64 7.30±3.04
+p-value 9.99e-1 9.69e-1 9.50e-1 0.84e-1
+Adv Devices Instrum. Author manuscript; available in PMC 2025 December 23.
+
+Author Manuscript Author Manuscript Author Manuscript Author Manuscript
+Hussain et al. Page 22
+Table 3:
+Comparison of frequencies based on f-number, transmission loss, pressure ratios, changes in FWHM, and 
+focal shifts due to the introduction of skull models.
+Transducer f-number TLlateral (%) PRlateral (%) PRaxial (%) FWHMx
+increase
+(%)
+FWHMy
+increase
+(%)
+Shift in
+focal point
+(mm )
+1 MHz 1.02 55.67±4.93 62.88±1.32 61.67±1.59 4.64±8.43 2.58±2.68 0.20±1.98
+1.5 MHz 0.79 68.49±10.49 51.30±12.37 50.96±14.69 10.73±18.08 6.08±2.30 −0.60±0.85
+2.25 MHz 1.77 74.14±14.38 42.75±14.35 41.40±17.00 37.07±24.75 7.76±2.95 0.40±2.83
+p-value 2.57e-2 2.05e-2 0.41 1.83e-3 1.26e-2 0.88
+Adv Devices Instrum. Author manuscript; available in PMC 2025 December 23.

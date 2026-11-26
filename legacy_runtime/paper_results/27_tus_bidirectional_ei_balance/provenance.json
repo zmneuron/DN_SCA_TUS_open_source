@@ -1,0 +1,50 @@
+{
+  "generated_at_utc": "2026-06-14T04:41:03Z",
+  "module": "27_tus_bidirectional_ei_balance",
+  "seed": 270001,
+  "inputs": [
+    "pc_bidirectional_surrogate.py",
+    "PySONIC/sensitivity_sonic_results.csv"
+  ],
+  "outputs": {
+    "parameter_polarity_map": "source-workspace:\\paper_results\\27_tus_bidirectional_ei_balance\\parameter_polarity_map.csv",
+    "ei_balance_summary": "source-workspace:\\paper_results\\27_tus_bidirectional_ei_balance\\ei_balance_summary.csv",
+    "ei_balance_timeseries": "source-workspace:\\paper_results\\27_tus_bidirectional_ei_balance\\ei_balance_timeseries.csv",
+    "mechanism_evidence_matrix": "source-workspace:\\paper_results\\27_tus_bidirectional_ei_balance\\mechanism_evidence_matrix.csv",
+    "mechanism_review": "source-workspace:\\paper_results\\27_tus_bidirectional_ei_balance\\tus_bidirectional_mechanism_review_zh.md",
+    "report": "source-workspace:\\paper_results\\27_tus_bidirectional_ei_balance\\tus_bidirectional_ei_balance_report_zh.md",
+    "provenance": "source-workspace:\\paper_results\\27_tus_bidirectional_ei_balance\\provenance.json",
+    "validation_summary": "source-workspace:\\paper_results\\27_tus_bidirectional_ei_balance\\validation_summary.json"
+  },
+  "network_config": {
+    "normal": {
+      "pc_hz": 50.0,
+      "dn_e_hz": 45.0,
+      "dn_i_hz": 10.0
+    },
+    "sca": {
+      "pc_hz": 25.0,
+      "dn_e_hz": 62.0,
+      "dn_i_hz": 12.0
+    },
+    "pc_tau_ms": 35.0,
+    "dn_e_tau_ms": 45.0,
+    "dn_i_tau_ms": 50.0,
+    "pc_current_to_hz": 0.03,
+    "pc_entrainment_current_to_hz": 0.012,
+    "pc_max_facilitation_hz": 28.0,
+    "pc_max_suppression_hz": -24.0,
+    "pc_to_dn_e_inhibition": 0.55,
+    "pc_to_dn_i_inhibition": 0.06,
+    "dn_i_to_dn_e_inhibition": 0.45,
+    "dn_e_to_dn_i_excitation": 0.05,
+    "dn_e_recurrent_gain": 0.04,
+    "baseline_noise_hz": 0.08,
+    "stress_pc_adaptation_hz": -10.0,
+    "stress_dn_e_bias_hz": 8.0,
+    "stress_noise_multiplier": 1.8,
+    "dn_i_guardrail_hz": 2.5,
+    "direct_dn_gain_pA_per_kpa": 0.0
+  },
+  "claim_boundary": "construction-level exploratory E-I balance assay; no treatment or canonical replacement claim"
+}

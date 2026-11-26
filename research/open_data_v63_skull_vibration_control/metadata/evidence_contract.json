@@ -1,0 +1,39 @@
+{
+  "contract_version": "v63.1",
+  "status": "frozen_before_group_level_control_extraction",
+  "frozen_date": "2026-08-02",
+  "question": "Does an open animal experiment provide a mechanical skull-vibration control that helps distinguish focused-ultrasound motor effects from vibration-mediated sensory effects?",
+  "primary_study": {
+    "doi": "10.1088/1361-6560/acda0c",
+    "pmid": "37254870",
+    "title": "Investigating the impact of skull vibrations on motor responses to focused ultrasound neuromodulation in small rodents and methods to mitigate them",
+    "species": "C57BL/6 mouse",
+    "license": "CC BY 4.0",
+    "control_conditions": [
+      "fixed 1.5 kHz PRF FUS",
+      "random-PRF FUS",
+      "air-puff",
+      "sham",
+      "piezoelectric actuator vibration at PRF",
+      "piezoelectric actuator vibration at third harmonic"
+    ]
+  },
+  "pre_registered_decision_rules": {
+    "actuator_effect_may_be_called_mechanical_vibration_control": true,
+    "actuator_effect_may_be_called_somatosensory_matched": false,
+    "actuator_effect_may_be_called_auditory_matched": false,
+    "fus_greater_than_actuator_supports_direct_neural_causality": false,
+    "aggregate_summary_may_be_treated_as_animal_level_raw_data": false,
+    "mouse_motor_cortex_result_may_transfer_to_rat_DN_subtypes": false,
+    "absence_of_repository_search_hits_proves_no_repository_exists": false
+  },
+  "formal_upgrade_requirements": [
+    "animal-level paired records",
+    "protocol-matched skull or scalp vibration waveform",
+    "auditory readout or hearing-ablation arm",
+    "peripheral nerve or DRG readout",
+    "DN-focus and off-focus conditions",
+    "DN_E, DN_I_local and DN_I_NO recording",
+    "local acoustic dose and safety measurements"
+  ]
+}

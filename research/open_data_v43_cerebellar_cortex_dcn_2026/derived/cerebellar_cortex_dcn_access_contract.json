@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "frozen_date": "2026-08-01",
+  "status": "frozen_before_readiness_integration",
+  "source": {
+    "title": "Cerebellar focused ultrasound stimulation modulates neural response at hippocampus and suppresses epileptiform activity",
+    "doi": "10.1016/j.brs.2026.103097",
+    "pmid": "41962834",
+    "journal": "Brain Stimulation",
+    "license": "CC BY-NC-ND 4.0"
+  },
+  "allowed_use": [
+    "non-DN cerebellar cortex versus DCN pathway competition",
+    "PRF-dependent remote hippocampal response trend",
+    "mechanosensitive-blocker and sham-artifact experimental design prior",
+    "required-control and next-experiment specification"
+  ],
+  "prohibited_use": [
+    "native DN subtype response-surface fitting",
+    "direct DN enhancement or suppression parameter calibration",
+    "auditory or somatosensory confound exclusion",
+    "SCA efficacy inference",
+    "formal reusable evidence-pack promotion"
+  ],
+  "rejection_rule": "Remote hippocampal inhibition, aggregate cFos, target-region GsMTx4 intervention and figure-only unit examples must not be represented as direct DN cellular ultrasound response or a formal DN suppression window."
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "generated_on": "2026-08-02",
+  "status": "frozen_before_v56_fischer_to_whs_registration_audit",
+  "fit_inputs": {
+    "moving": "TemplateFlow Fischer344 whole-brain binary mask",
+    "fixed": "WHS SD v4.01 nonzero anatomical atlas support"
+  },
+  "held_out_inputs": {
+    "moving_dn_labels": [197, 198],
+    "fixed_molecular_cerebellar_layer_label": 4,
+    "fixed_unspecified_deeper_cerebellum_label": 5
+  },
+  "protocol": {
+    "transform": "9-parameter affine with translation, XYZ rotation and independent axis scale",
+    "objective": "maximize binary whole-brain mask Dice only",
+    "optimizer": "scipy Powell deterministic",
+    "coarse_factors": {"moving": 10, "fixed": 8},
+    "fine_factors": {"moving": 5, "fixed": 4},
+    "brain_dice_feasibility_minimum": 0.90,
+    "dn_inside_brain_fraction_minimum": 0.95,
+    "dn_molecular_layer_overlap_maximum_for_research_spatial_separation": 0.25
+  },
+  "anti_overfit": [
+    "Fischer DN labels are not used during transform fitting",
+    "WHS cerebellar labels 4 and 5 are not used during transform fitting",
+    "No transform selection based on DN-molecular-layer overlap is permitted",
+    "All failed held-out results must be retained"
+  ],
+  "claim_boundary": [
+    "WHS label 4 is a molecular-cell-layer region, not a Purkinje-cell-layer mask",
+    "WHS label 5 is unspecified cerebellum and does not identify dentate, interposed or fastigial nuclei",
+    "Cross-atlas affine transfer is research-only and is not subject-specific registration",
+    "Research spatial separation cannot unlock formal acoustic readiness or direct-DN parameter optimization"
+  ]
+}

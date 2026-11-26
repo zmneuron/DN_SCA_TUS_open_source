@@ -1,0 +1,256 @@
+{
+  "claim_boundary": [
+    "WHS label 4 is a molecular-cell-layer region, not a Purkinje-cell-layer mask",
+    "WHS label 5 is unspecified cerebellum and does not identify dentate, interposed or fastigial nuclei",
+    "Cross-atlas affine transfer is research-only and is not subject-specific registration",
+    "Research spatial separation cannot unlock formal acoustic readiness or direct-DN parameter optimization"
+  ],
+  "contract": {
+    "anti_overfit": [
+      "Fischer DN labels are not used during transform fitting",
+      "WHS cerebellar labels 4 and 5 are not used during transform fitting",
+      "No transform selection based on DN-molecular-layer overlap is permitted",
+      "All failed held-out results must be retained"
+    ],
+    "claim_boundary": [
+      "WHS label 4 is a molecular-cell-layer region, not a Purkinje-cell-layer mask",
+      "WHS label 5 is unspecified cerebellum and does not identify dentate, interposed or fastigial nuclei",
+      "Cross-atlas affine transfer is research-only and is not subject-specific registration",
+      "Research spatial separation cannot unlock formal acoustic readiness or direct-DN parameter optimization"
+    ],
+    "fit_inputs": {
+      "fixed": "WHS SD v4.01 nonzero anatomical atlas support",
+      "moving": "TemplateFlow Fischer344 whole-brain binary mask"
+    },
+    "generated_on": "2026-08-02",
+    "held_out_inputs": {
+      "fixed_molecular_cerebellar_layer_label": 4,
+      "fixed_unspecified_deeper_cerebellum_label": 5,
+      "moving_dn_labels": [
+        197,
+        198
+      ]
+    },
+    "protocol": {
+      "brain_dice_feasibility_minimum": 0.9,
+      "coarse_factors": {
+        "fixed": 8,
+        "moving": 10
+      },
+      "dn_inside_brain_fraction_minimum": 0.95,
+      "dn_molecular_layer_overlap_maximum_for_research_spatial_separation": 0.25,
+      "fine_factors": {
+        "fixed": 4,
+        "moving": 5
+      },
+      "objective": "maximize binary whole-brain mask Dice only",
+      "optimizer": "scipy Powell deterministic",
+      "transform": "9-parameter affine with translation, XYZ rotation and independent axis scale"
+    },
+    "schema_version": 1,
+    "status": "frozen_before_v56_fischer_to_whs_registration_audit"
+  },
+  "derived_hashes": {
+    "research/open_data_v56_purkinje_spatial_assets/derived/Fischer344_dentate_in_WHS_SD_v4_research_only.nii.gz": "b3e446d2c279a92149ef3e66ebda2999c0b585fe1dfe65b360256f3572b86160",
+    "research/open_data_v56_purkinje_spatial_assets/derived/Fischer344_to_WHS_SD_v4_affine_research_only.json": "4a7f2f38b07cc467ee4e4e20bb93181aff80e320a52b1b318bb8e681770df8f1",
+    "research/open_data_v56_purkinje_spatial_assets/derived/WHS_SD_v4_molecular_cerebellar_layer_proxy.nii.gz": "dea0463775a9a376ed5ad8083aa3aed730ae6eafcc42d0ec07b58ac7ce110e18"
+  },
+  "failures": [],
+  "gates": {
+    "direct_DN_parameter_optimization_allowed": false,
+    "explicit_purkinje_cell_layer_mask_available": false,
+    "explicit_whs_dn_mask_available": false,
+    "formal_candidate_promotion_allowed": false,
+    "formal_registered_dn_pc_masks_available": false,
+    "held_out_dn_inside_whs_brain": true,
+    "research_dn_molecular_layer_spatial_separation_passed": true,
+    "research_pc_offtarget_region_proxy_available": true,
+    "subject_specific_registration_available": false,
+    "whole_brain_affine_registration_feasible": true,
+    "whs_atlas_hash_and_label_integrity_verified": true,
+    "whs_open_license_verified": true
+  },
+  "generated_on": "2026-08-02",
+  "held_out_dn_transfer": {
+    "transferred_dn_path": "research/open_data_v56_purkinje_spatial_assets/derived/Fischer344_dentate_in_WHS_SD_v4_research_only.nii.gz",
+    "transferred_dn_sha256": "b3e446d2c279a92149ef3e66ebda2999c0b585fe1dfe65b360256f3572b86160",
+    "variants": {
+      "coarse_brain_fit": {
+        "197": {
+          "in_bounds_fraction": 1.0,
+          "inside_whs_brain_fraction": 1.0,
+          "source_voxel_count": 4705,
+          "transformed_centroid_mm": [
+            -3.7425320813504817,
+            -10.949849957241979,
+            2.2630306507104203
+          ],
+          "whs_molecular_layer_overlap_fraction": 0.0461211477151966,
+          "whs_unspecified_deep_cerebellum_overlap_fraction": 0.9538788522848034
+        },
+        "198": {
+          "in_bounds_fraction": 1.0,
+          "inside_whs_brain_fraction": 1.0,
+          "source_voxel_count": 4491,
+          "transformed_centroid_mm": [
+            3.679805354342197,
+            -10.933490123327307,
+            2.419899155492411
+          ],
+          "whs_molecular_layer_overlap_fraction": 0.06279225116900468,
+          "whs_unspecified_deep_cerebellum_overlap_fraction": 0.9372077488309953
+        }
+      },
+      "fine_brain_fit": {
+        "197": {
+          "in_bounds_fraction": 1.0,
+          "inside_whs_brain_fraction": 1.0,
+          "source_voxel_count": 4705,
+          "transformed_centroid_mm": [
+            -3.613224802738185,
+            -11.017759895843877,
+            2.2996213447293528
+          ],
+          "whs_molecular_layer_overlap_fraction": 0.02146652497343252,
+          "whs_unspecified_deep_cerebellum_overlap_fraction": 0.9785334750265675
+        },
+        "198": {
+          "in_bounds_fraction": 1.0,
+          "inside_whs_brain_fraction": 1.0,
+          "source_voxel_count": 4491,
+          "transformed_centroid_mm": [
+            3.654544150438248,
+            -11.006167979096054,
+            2.3700885744425073
+          ],
+          "whs_molecular_layer_overlap_fraction": 0.05722556223558228,
+          "whs_unspecified_deep_cerebellum_overlap_fraction": 0.9427744377644177
+        }
+      },
+      "moment_only": {
+        "197": {
+          "in_bounds_fraction": 1.0,
+          "inside_whs_brain_fraction": 0.993836344314559,
+          "source_voxel_count": 4705,
+          "transformed_centroid_mm": [
+            -3.6673088628673307,
+            -12.132662676344037,
+            0.8721608020378209
+          ],
+          "whs_molecular_layer_overlap_fraction": 0.179596174282678,
+          "whs_unspecified_deep_cerebellum_overlap_fraction": 0.3139213602550478
+        },
+        "198": {
+          "in_bounds_fraction": 1.0,
+          "inside_whs_brain_fraction": 0.9870852816744601,
+          "source_voxel_count": 4491,
+          "transformed_centroid_mm": [
+            3.582775313477964,
+            -12.194804706697138,
+            1.0393645765332191
+          ],
+          "whs_molecular_layer_overlap_fraction": 0.27187708750835005,
+          "whs_unspecified_deep_cerebellum_overlap_fraction": 0.3293253173012692
+        }
+      }
+    }
+  },
+  "license": {
+    "id": "CC-BY-4.0",
+    "verified_from_zenodo_and_nitrc": true
+  },
+  "next_required_assets": [
+    "A histology-derived Purkinje soma layer or calibrated PC-density map in the WHS coordinate frame.",
+    "An explicit WHS dentate/interposed/fastigial segmentation or independently validated cross-atlas transform.",
+    "Subject-level paired skull CT and MRI for acoustic registration."
+  ],
+  "open_stereology_dataset": {
+    "contains_3d_spatial_images_or_masks": false,
+    "contains_layer_volumes_and_purkinje_cell_counts": true,
+    "doi": "10.6084/m9.figshare.29236664",
+    "license": "cc-by-4.0",
+    "size_bytes_declared": [
+      "22134 Bytes"
+    ],
+    "use_allowed": "quantitative_anatomy_trend_only"
+  },
+  "registration": {
+    "coarse_brain_mask_dice": 0.8943661971830986,
+    "coarse_optimizer_evaluations": 454,
+    "fine_brain_mask_dice": 0.9029389438865769,
+    "fine_optimizer_evaluations": 451,
+    "fine_world_transform": [
+      [
+        0.985222699124237,
+        -0.00795377736960069,
+        0.01255546654888636,
+        0.45559318863935616
+      ],
+      [
+        0.006142358199566303,
+        1.003088301368889,
+        0.13946061988049605,
+        -0.4479413336341409
+      ],
+      [
+        -0.012588652481756906,
+        -0.13304953472472703,
+        1.0506722417879886,
+        -4.85974675038095
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "transform_path": "research/open_data_v56_purkinje_spatial_assets/derived/Fischer344_to_WHS_SD_v4_affine_research_only.json"
+  },
+  "schema_version": 1,
+  "source_hashes": {
+    "research/open_data_v55_fischer_ratlas_registration/raw/tpl-Fischer344_atlas-v4_dseg.nii.gz": "e03ba1ba080f4b29d35733257a6fb2095fe701ac39496c001e0289e5d6ec7a41",
+    "research/open_data_v55_fischer_ratlas_registration/raw/tpl-Fischer344_desc-brain_mask.nii.gz": "a1ac2f6b697ea0cd5524fd950e54982d4e12b98f2c2313d97e78e8ba76309731",
+    "research/open_data_v56_purkinje_spatial_assets/metadata/datacite_figshare_29236664.json": "0f83550fa8b088b737044b36710037a3167c42b3532a11858f3415b56bea4ce8",
+    "research/open_data_v56_purkinje_spatial_assets/metadata/nitrc_whs_downloads_snapshot.html": "a30adf8775131342892393b8bd75151b7f4b3fa253de9610e0b93287e608eba6",
+    "research/open_data_v56_purkinje_spatial_assets/metadata/nitrc_whs_license_gate_snapshot.html": "9bac1bb575660f5abc2c014ee5bab9b3357c466e509b7f5490457c937814b310",
+    "research/open_data_v56_purkinje_spatial_assets/metadata/registration_contract.json": "8d1943b6bcf93a7b03686210c383f7a22cc6dce04ace844f26a0e708d3536b98",
+    "research/open_data_v56_purkinje_spatial_assets/metadata/zenodo_8092060_api.json": "abb01d77f1bea4008acbec02e5d2f3b5761654926e51c0f5f3c05912caac5581",
+    "research/open_data_v56_purkinje_spatial_assets/raw/WHS_SD_rat_atlas_v4.01.label": "e30991cfce0ff03d1aba6bc10f2863fbe78087b7e380e7ecb508fcbd235839e7",
+    "research/open_data_v56_purkinje_spatial_assets/raw/WHS_SD_rat_atlas_v4.01.nii.gz": "40d45344e9b5ef6b2c22ad9c834d69f34ed2a57b4e4300b6570813769c694cde",
+    "research/open_data_v56_purkinje_spatial_assets/raw/WHS_SD_rat_atlas_v4_labels.ilf": "a56c79bd279ef687bd73caf49a7b9153c046cdc7755cdb9807a9f6eaa04cd4fe",
+    "research/open_data_v56_purkinje_spatial_assets/raw/WHS_SD_rat_atlas_v4p2.xml": "f77751a47e1ced211c9887f8596d80e759c61773f8e2dfb91ff008a589f2a490"
+  },
+  "status": "whs_molecular_layer_research_proxy_spatially_separates_transferred_dn_but_is_not_purkinje_layer",
+  "whs_atlas": {
+    "explicit_deep_cerebellar_nucleus_labels_available": false,
+    "explicit_purkinje_cell_layer_label_available": false,
+    "molecular_layer": {
+      "evidence_class": "molecular_cerebellar_layer_proxy_not_purkinje_cell_layer",
+      "ilf_label_name": "Molecular cell layer of the cerebellum",
+      "label_id": 4,
+      "label_name": "Molecular cell layer of the cerebellum",
+      "path": "research/open_data_v56_purkinje_spatial_assets/derived/WHS_SD_v4_molecular_cerebellar_layer_proxy.nii.gz",
+      "sha256": "dea0463775a9a376ed5ad8083aa3aed730ae6eafcc42d0ec07b58ac7ce110e18",
+      "volume_mm3": 165.52776098251343,
+      "voxel_count": 2777095
+    },
+    "shape": [
+      512,
+      1024,
+      512
+    ],
+    "unique_label_count": 225,
+    "unspecified_deeper_cerebellum": {
+      "label_id": 5,
+      "label_name": "Cerebellum, unspecified",
+      "volume_mm3": 166.30864143371582,
+      "voxel_count": 2790196
+    },
+    "voxel_size_mm": [
+      0.0390625,
+      0.0390625,
+      0.0390625
+    ]
+  }
+}

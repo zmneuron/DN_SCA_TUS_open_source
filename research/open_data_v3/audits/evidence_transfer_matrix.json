@@ -1,0 +1,97 @@
+[
+  {
+    "dataset_id": "dandi-000173-tfus-s1",
+    "evidence_tier": "Tier-C",
+    "permitted_uses": [
+      "cortical in-vivo spike-response analysis pipeline",
+      "long-timescale pre/post tFUS plasticity prior",
+      "sham/off-target sensitivity analysis after label resolution"
+    ],
+    "blocked_uses": [
+      "direct DN calibration",
+      "DN subtype response fitting",
+      "direct-only versus sensory-only decomposition"
+    ],
+    "limitation": "S1 rather than DN; local identifiers all contain sham and do not resolve the repository description's true/sham conditions.",
+    "formal_parameter_transfer": false
+  },
+  {
+    "dataset_id": "dandi-000955-tfus-camkii-s1",
+    "evidence_tier": "Tier-C",
+    "permitted_uses": [
+      "PRF and pulse-duration response-shape prior",
+      "awake cortical tFUS spike-analysis pipeline",
+      "hypothesis generation for cell-selective ultrasound effects"
+    ],
+    "blocked_uses": [
+      "DN subtype response fitting",
+      "per-unit CaMKII/PV calibration",
+      "formal mechanism acceptance"
+    ],
+    "limitation": "One S1 animal; downloaded NWB unit tables contain no per-unit subtype column or optotag classification.",
+    "formal_parameter_transfer": false
+  },
+  {
+    "dataset_id": "dandi-001200-tfus-camkii-pv-s1-pom",
+    "evidence_tier": "Tier-C",
+    "permitted_uses": [
+      "S1-versus-POm regional response prior",
+      "PRF, pulse-duration, and drive-voltage response-shape prior",
+      "session-level CaMKII/PV viral-condition sensitivity analysis"
+    ],
+    "blocked_uses": [
+      "per-unit excitatory/inhibitory subtype fitting",
+      "DN_E, DN_I_local, or DN_I_NO calibration",
+      "formal mechanism acceptance"
+    ],
+    "limitation": "Two animals outside DN; celltype_label contains recording-region labels and viral identity is session-level metadata, not a per-unit functional subtype label.",
+    "formal_parameter_transfer": false
+  },
+  {
+    "dataset_id": "geo-gse184385-counts",
+    "evidence_tier": "Tier-B-prior",
+    "permitted_uses": [
+      "mouse excitatory cerebellar-nuclei channel-expression prior",
+      "ranking K/AHP and GABA-related candidate mechanisms"
+    ],
+    "blocked_uses": [
+      "ultrasound response fitting",
+      "inhibitory DN subtype parameterization",
+      "causal mechanism acceptance"
+    ],
+    "limitation": "Transcript counts are not functional ultrasound responses and cover a VGLUT2-related mouse population.",
+    "formal_parameter_transfer": false
+  },
+  {
+    "dataset_id": "dandi-000945-awake-s1-tfus",
+    "evidence_tier": "Tier-C",
+    "permitted_uses": [
+      "awake S1 RSU-versus-FSU response-shape prior",
+      "animal-level PRF sensitivity analysis",
+      "artifact and anesthesia sensitivity analysis"
+    ],
+    "blocked_uses": [
+      "RSU/FSU to DN subtype identity transfer",
+      "absolute current transfer into DN",
+      "formal mechanism acceptance"
+    ],
+    "limitation": "Ten S1 animals with putative waveform classes, not dentate-nucleus cell identities.",
+    "formal_parameter_transfer": false
+  },
+  {
+    "dataset_id": "dandi-001199-s1-pom-tfus",
+    "evidence_tier": "Tier-C",
+    "permitted_uses": [
+      "S1/POm pathway and target-location response prior",
+      "PRF, pulse-duration and drive-voltage sensitivity analysis",
+      "sham/control pipeline development where labels resolve"
+    ],
+    "blocked_uses": [
+      "DN subtype response fitting",
+      "unknown label coercion to RSU/FSU",
+      "formal mechanism acceptance"
+    ],
+    "limitation": "Thirteen non-DN animals; local celltype labels are predominantly unknown or region labels.",
+    "formal_parameter_transfer": false
+  }
+]

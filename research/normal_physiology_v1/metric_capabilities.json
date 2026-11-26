@@ -1,0 +1,30 @@
+{
+  "status": "diagnostic_candidate_only",
+  "normal_parameters_modified": false,
+  "species_selection": "not_yet_selected",
+  "reference_domains_merged": false,
+  "point_neuron_supported": [
+    "spike_rate",
+    "ISI_CV",
+    "ISI_CV2",
+    "pause_response",
+    "conditional_rebound",
+    "model_Vm_and_adaptation_states"
+  ],
+  "point_neuron_unsupported": [
+    "biological_action_potential_width",
+    "absolute_intracellular_calcium",
+    "identified_SK_or_CaT_current_from_state_name_alone"
+  ],
+  "cell_identity_gaps": [
+    "DN_I_local requires independent identity/physiology",
+    "DN_I_NO needs projection-qualified reference rather than generic GAD mapping"
+  ],
+  "missing_before_G2": [
+    "condition-matched raw validation targets",
+    "preassigned independent fit/heldout groups",
+    "full-network timing and connection-specificity validation",
+    "numerical convergence on frozen final candidate"
+  ],
+  "calibration_policy": "No fitting against intended therapeutic improvement; synapse/network parameter-only objectives disabled"
+}

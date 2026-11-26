@@ -1,0 +1,282 @@
+{
+  "claim_boundary": "The bundled HDF5 volumes are deterministic synthetic validation fixtures. They test fail-closed software behavior only and are not rat, DN, experimental, calibrated, registered, or formal acoustic evidence.",
+  "contract": {
+    "anti_fabrication": {
+      "array_roll_or_translation_proxy_forbidden": true,
+      "field_file_sha256_required": true,
+      "full_physics_resimulation_required": true,
+      "solver_run_manifest_file_and_sha256_required": true,
+      "summary_metrics_recomputed_from_hdf5": true,
+      "unique_solver_run_manifest_per_shift": true
+    },
+    "claim_boundary": "The bundled HDF5 volumes are deterministic synthetic validation fixtures. They test fail-closed software behavior only and are not rat, DN, experimental, calibrated, registered, or formal acoustic evidence.",
+    "current_real_rat_dn_asset_available": false,
+    "generated_on": "2026-08-02",
+    "one_mm_gates": {
+      "dn_coverage_fraction_minimum": 0.9,
+      "mechanical_index_limit_exclusive": 1.9,
+      "pc_p95_to_dn_p50_ratio_maximum": 0.25,
+      "temperature_rise_c_maximum": 1.0
+    },
+    "required_directions": [
+      "x_plus",
+      "x_minus",
+      "y_plus",
+      "y_minus",
+      "z_plus",
+      "z_minus"
+    ],
+    "required_offsets_mm": [
+      1.0,
+      3.0
+    ],
+    "schema_version": 1,
+    "status": "frozen_before_navigation_shifted_field_file_gate_audit",
+    "three_mm_policy": {
+      "all_directions_must_be_audited": true,
+      "all_directions_must_pass": false,
+      "failed_directions_must_match_recalculation": true,
+      "stop_or_reposition_rule_required": true
+    }
+  },
+  "gates": {
+    "array_roll_proxy_rejected": true,
+    "complete_file_backed_fixture_structure_accepted": true,
+    "current_real_rat_DN_shifted_field_manifest_available": false,
+    "direct_DN_parameter_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false,
+    "formal_registered_DN_acoustic_field_available": false,
+    "missing_manifest_rejected": true,
+    "navigation_shifted_field_gate_fail_closed": true,
+    "tampered_summary_rejected": true
+  },
+  "generated_on": "2026-08-02",
+  "negative_controls": {
+    "array_roll_proxy_failures": [
+      "formal_navigation_full_physics_resimulation_required"
+    ],
+    "missing_manifest_failures": [
+      "formal_navigation_shifted_field_manifest_file_required"
+    ],
+    "tampered_summary_failures": [
+      "formal_navigation_shifted_field_summary_metric_mismatch"
+    ]
+  },
+  "required_real_assets": [
+    "Licensed animal-specific registered rat DN and PC masks in the nominal field coordinate frame.",
+    "Twelve or more protocol-matched full-physics shifted-field solver runs covering all preregistered 1 mm and 3 mm directions.",
+    "File-backed solver-run manifests, calibrated pressure, validated temperature, and navigation-error evidence with SHA-256 provenance.",
+    "A preregistered stop or reposition rule linked to the recalculated 3 mm failed directions."
+  ],
+  "schema_version": 1,
+  "source_hashes": {
+    "models/acoustic/rodent_dn_mechanistic_field.yaml": "e5dc8e2e11ce191053c59a3f893d7cdf9da6955c8c742a1a16974ed55069ba03",
+    "models/schemas/dn_tus_navigation_shifted_fields.schema.json": "444e9dcc1904c7ad0f3df3fe7c65beb5b56e1b6fccacbf617f9bbe5968685f11",
+    "research/open_data_v52_navigation_shifted_field_gate/derived/navigation_shifted_field_contract.json": "be5e48f3deb7d8d3506c6708f0a405b7030bcf30f4a9d51c353f483d3a0de4f4",
+    "research/open_data_v52_navigation_shifted_field_gate/fixtures/navigation_shifted_fields.json": "8ebbcd91960fc05a27194e90c2d90a1bf082735b8a3dab0876ee7ba16d6d6ee1",
+    "src/dn_sca_tus/acoustics3d/navigation.py": "3744b8208f90323801faeb452e808c91de8d59d200b04d92961d4dbffa08b7ab"
+  },
+  "status": "formal_navigation_shifted_field_file_hash_recompute_and_solver_provenance_gate_enforced",
+  "synthetic_validation_fixture": {
+    "audit_passed": true,
+    "failures": [],
+    "formal_evidence": false,
+    "manifest": "research/open_data_v52_navigation_shifted_field_gate/fixtures/navigation_shifted_fields.json",
+    "manifest_sha256": "8ebbcd91960fc05a27194e90c2d90a1bf082735b8a3dab0876ee7ba16d6d6ee1",
+    "recalculated_metrics": {
+      "manifest_sha256": "8ebbcd91960fc05a27194e90c2d90a1bf082735b8a3dab0876ee7ba16d6d6ee1",
+      "recalculated_fields": [
+        {
+          "direction": "x_plus",
+          "dn_coverage_fraction": 1.0,
+          "dn_p50_kpa": 100.0,
+          "focus_centroid_mm": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mechanical_index": 0.1414213562373095,
+          "offset_mm": 1.0,
+          "pc_p95_kpa": 10.0,
+          "pc_p95_to_dn_p50_ratio": 0.1,
+          "temperature_rise_c": 0.4
+        },
+        {
+          "direction": "x_minus",
+          "dn_coverage_fraction": 1.0,
+          "dn_p50_kpa": 100.0,
+          "focus_centroid_mm": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mechanical_index": 0.1414213562373095,
+          "offset_mm": 1.0,
+          "pc_p95_kpa": 10.0,
+          "pc_p95_to_dn_p50_ratio": 0.1,
+          "temperature_rise_c": 0.4
+        },
+        {
+          "direction": "y_plus",
+          "dn_coverage_fraction": 1.0,
+          "dn_p50_kpa": 100.0,
+          "focus_centroid_mm": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mechanical_index": 0.1414213562373095,
+          "offset_mm": 1.0,
+          "pc_p95_kpa": 10.0,
+          "pc_p95_to_dn_p50_ratio": 0.1,
+          "temperature_rise_c": 0.4
+        },
+        {
+          "direction": "y_minus",
+          "dn_coverage_fraction": 1.0,
+          "dn_p50_kpa": 100.0,
+          "focus_centroid_mm": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mechanical_index": 0.1414213562373095,
+          "offset_mm": 1.0,
+          "pc_p95_kpa": 10.0,
+          "pc_p95_to_dn_p50_ratio": 0.1,
+          "temperature_rise_c": 0.4
+        },
+        {
+          "direction": "z_plus",
+          "dn_coverage_fraction": 1.0,
+          "dn_p50_kpa": 100.0,
+          "focus_centroid_mm": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mechanical_index": 0.1414213562373095,
+          "offset_mm": 1.0,
+          "pc_p95_kpa": 10.0,
+          "pc_p95_to_dn_p50_ratio": 0.1,
+          "temperature_rise_c": 0.4
+        },
+        {
+          "direction": "z_minus",
+          "dn_coverage_fraction": 1.0,
+          "dn_p50_kpa": 100.0,
+          "focus_centroid_mm": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mechanical_index": 0.1414213562373095,
+          "offset_mm": 1.0,
+          "pc_p95_kpa": 10.0,
+          "pc_p95_to_dn_p50_ratio": 0.1,
+          "temperature_rise_c": 0.4
+        },
+        {
+          "direction": "x_plus",
+          "dn_coverage_fraction": 0.0,
+          "dn_p50_kpa": 50.0,
+          "focus_centroid_mm": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mechanical_index": 0.07071067811865475,
+          "offset_mm": 3.0,
+          "pc_p95_kpa": 10.0,
+          "pc_p95_to_dn_p50_ratio": 0.2,
+          "temperature_rise_c": 0.4
+        },
+        {
+          "direction": "x_minus",
+          "dn_coverage_fraction": 0.0,
+          "dn_p50_kpa": 50.0,
+          "focus_centroid_mm": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mechanical_index": 0.07071067811865475,
+          "offset_mm": 3.0,
+          "pc_p95_kpa": 10.0,
+          "pc_p95_to_dn_p50_ratio": 0.2,
+          "temperature_rise_c": 0.4
+        },
+        {
+          "direction": "y_plus",
+          "dn_coverage_fraction": 0.0,
+          "dn_p50_kpa": 50.0,
+          "focus_centroid_mm": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mechanical_index": 0.07071067811865475,
+          "offset_mm": 3.0,
+          "pc_p95_kpa": 10.0,
+          "pc_p95_to_dn_p50_ratio": 0.2,
+          "temperature_rise_c": 0.4
+        },
+        {
+          "direction": "y_minus",
+          "dn_coverage_fraction": 0.0,
+          "dn_p50_kpa": 50.0,
+          "focus_centroid_mm": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mechanical_index": 0.07071067811865475,
+          "offset_mm": 3.0,
+          "pc_p95_kpa": 10.0,
+          "pc_p95_to_dn_p50_ratio": 0.2,
+          "temperature_rise_c": 0.4
+        },
+        {
+          "direction": "z_plus",
+          "dn_coverage_fraction": 0.0,
+          "dn_p50_kpa": 50.0,
+          "focus_centroid_mm": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mechanical_index": 0.07071067811865475,
+          "offset_mm": 3.0,
+          "pc_p95_kpa": 10.0,
+          "pc_p95_to_dn_p50_ratio": 0.2,
+          "temperature_rise_c": 0.4
+        },
+        {
+          "direction": "z_minus",
+          "dn_coverage_fraction": 0.0,
+          "dn_p50_kpa": 50.0,
+          "focus_centroid_mm": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mechanical_index": 0.07071067811865475,
+          "offset_mm": 3.0,
+          "pc_p95_kpa": 10.0,
+          "pc_p95_to_dn_p50_ratio": 0.2,
+          "temperature_rise_c": 0.4
+        }
+      ],
+      "three_mm_failed_directions": [
+        "x_minus",
+        "x_plus",
+        "y_minus",
+        "y_plus",
+        "z_minus",
+        "z_plus"
+      ],
+      "worst_case_1mm_dn_coverage_fraction": 1.0,
+      "worst_case_1mm_pc_p95_to_dn_p50_ratio": 0.1
+    }
+  }
+}

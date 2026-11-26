@@ -1,0 +1,244 @@
+{
+  "contract": {
+    "anti_overfit": [
+      "DN labels are not used during transform fitting",
+      "Ratlas PC-region labels are not used during transform fitting",
+      "No transform selection based on DN-PC overlap is permitted",
+      "All failed held-out spatial-identifiability results must be retained"
+    ],
+    "fit_inputs": {
+      "fixed": "Ratlas-LH nonzero brain template mask",
+      "moving": "TemplateFlow Fischer344 whole-brain binary mask"
+    },
+    "formal_exclusions": [
+      "No anatomical landmark error audit",
+      "No subject-level paired CT/MRI validation",
+      "No independently provided Fischer-to-Ratlas transform",
+      "Affine mask registration is not formal subject-specific registration"
+    ],
+    "generated_on": "2026-08-02",
+    "held_out_inputs": {
+      "fixed_atlas_support": "nonzero Ratlas-LH atlas",
+      "fixed_pc_region_labels": [
+        4,
+        5
+      ],
+      "moving_dn_labels": [
+        197,
+        198
+      ]
+    },
+    "protocol": {
+      "atlas_support_dice_feasibility_minimum": 0.85,
+      "brain_dice_feasibility_minimum": 0.9,
+      "coarse_factors": {
+        "fixed": 8,
+        "moving": 10
+      },
+      "coarse_rotation_bounds_rad": 0.2,
+      "coarse_scale_bounds_fraction": 0.25,
+      "dn_inside_brain_fraction_minimum": 0.95,
+      "dn_pc_region_overlap_maximum_for_spatial_identifiability": 0.25,
+      "fine_factors": {
+        "fixed": 4,
+        "moving": 5
+      },
+      "fine_rotation_radius_rad": 0.05,
+      "fine_scale_radius_fraction": 0.05,
+      "fine_translation_radius_mm": 0.35,
+      "objective": "maximize binary brain-mask Dice only",
+      "optimizer": "scipy Powell deterministic",
+      "transform": "9-parameter affine with translation, XYZ rotation and independent axis scale",
+      "translation_bounds_mm": 2.0
+    },
+    "schema_version": 1,
+    "status": "frozen_after_exploratory_code_debug_before_v55_formal_audit_generation"
+  },
+  "derived_hashes": {
+    "research/open_data_v55_fischer_ratlas_registration/derived/Fischer344_dentate_in_RatlasLH_research_only.nii.gz": "f98e7cdf913e516cb6dce100471010032a8d606bde6e309965651dc63a18f315",
+    "research/open_data_v55_fischer_ratlas_registration/derived/Fischer344_to_RatlasLH_affine_research_only.json": "2d9c0fdd974024d90a4ee2318aa817202ec63063ba750520f73bd67f84ee9c7f"
+  },
+  "failures": [
+    "transferred_dn_overlaps_broad_ratlas_pc_region_proxy"
+  ],
+  "gates": {
+    "brain_mask_affine_registration_feasible": true,
+    "direct_DN_parameter_optimization_allowed": false,
+    "dn_pc_region_spatial_identifiability_passed": false,
+    "formal_candidate_promotion_allowed": false,
+    "formal_fischer_to_ratlas_transform_available": false,
+    "formal_registered_dn_pc_masks_available": false,
+    "held_out_dn_inside_ratlas_brain": true,
+    "independent_landmark_validation_available": false,
+    "license_reuse_terms_unambiguous": false,
+    "research_transferred_dn_prior_available": true,
+    "subject_specific_registration_available": false
+  },
+  "generated_on": "2026-08-02",
+  "held_out_dn_transfer": {
+    "transferred_dn_path": "research/open_data_v55_fischer_ratlas_registration/derived/Fischer344_dentate_in_RatlasLH_research_only.nii.gz",
+    "transferred_dn_sha256": "f98e7cdf913e516cb6dce100471010032a8d606bde6e309965651dc63a18f315",
+    "uncertainty": {
+      "197": {
+        "maximum_centroid_spread_mm": 0.39729799824375317,
+        "pc_region_overlap_fraction_range": [
+          0.8514346439957492,
+          0.9995749202975558
+        ]
+      },
+      "198": {
+        "maximum_centroid_spread_mm": 0.3215113222839854,
+        "pc_region_overlap_fraction_range": [
+          0.9260743709641506,
+          0.9991093297706524
+        ]
+      }
+    },
+    "variants": {
+      "coarse_brain_fit": {
+        "197": {
+          "in_bounds_fraction": 1.0,
+          "inside_ratlas_brain_fraction": 1.0,
+          "ratlas_pc_region_overlap_fraction": 0.9623804463336876,
+          "source_voxel_count": 4705,
+          "transformed_centroid_mm": [
+            -3.315453081117867,
+            -10.64536678299882,
+            -5.705664009791973
+          ]
+        },
+        "198": {
+          "in_bounds_fraction": 1.0,
+          "inside_ratlas_brain_fraction": 1.0,
+          "ratlas_pc_region_overlap_fraction": 0.9991093297706524,
+          "source_voxel_count": 4491,
+          "transformed_centroid_mm": [
+            3.388568469173342,
+            -10.57538561457397,
+            -5.558691708548692
+          ]
+        }
+      },
+      "fine_brain_fit": {
+        "197": {
+          "in_bounds_fraction": 1.0,
+          "inside_ratlas_brain_fraction": 1.0,
+          "ratlas_pc_region_overlap_fraction": 0.9995749202975558,
+          "source_voxel_count": 4705,
+          "transformed_centroid_mm": [
+            -3.3591079337982244,
+            -10.757477464106596,
+            -5.529454737235767
+          ]
+        },
+        "198": {
+          "in_bounds_fraction": 1.0,
+          "inside_ratlas_brain_fraction": 1.0,
+          "ratlas_pc_region_overlap_fraction": 0.9988866622133156,
+          "source_voxel_count": 4491,
+          "transformed_centroid_mm": [
+            3.3017204428541906,
+            -10.751519036434635,
+            -5.554474117401587
+          ]
+        }
+      },
+      "moment_only": {
+        "197": {
+          "in_bounds_fraction": 1.0,
+          "inside_ratlas_brain_fraction": 1.0,
+          "ratlas_pc_region_overlap_fraction": 0.8514346439957492,
+          "source_voxel_count": 4705,
+          "transformed_centroid_mm": [
+            -3.3754713133877488,
+            -10.694334585871578,
+            -5.921361506946498
+          ]
+        },
+        "198": {
+          "in_bounds_fraction": 1.0,
+          "inside_ratlas_brain_fraction": 1.0,
+          "ratlas_pc_region_overlap_fraction": 0.9260743709641506,
+          "source_voxel_count": 4491,
+          "transformed_centroid_mm": [
+            3.2240639121959895,
+            -10.746779750121716,
+            -5.775329266211998
+          ]
+        }
+      }
+    }
+  },
+  "interpretation": [
+    "Whole-brain affine alignment is technically feasible without using DN or PC labels during fitting.",
+    "The held-out transferred DN labels fall almost entirely inside Ratlas labels 4/5, so those labels cannot identify PC exposure separately from DN exposure in the deep cerebellar region.",
+    "No transform tuning based on DN-PC overlap is permitted; the failed spatial-identifiability result is retained."
+  ],
+  "license_audit": {
+    "formal_reuse_terms_unambiguous": false,
+    "license_metadata_conflict": true,
+    "templateflow_license": "CC-by-nc-sa-4.0 International",
+    "zenodo_license": "cc-by-4.0"
+  },
+  "next_required_assets": [
+    "A histology- or MRI-derived Purkinje-cell-layer mask that excludes the deep cerebellar nuclei.",
+    "Independent anatomical landmarks or subject-level paired data for transform error measurement.",
+    "A released nonlinear Fischer-to-Ratlas or Fischer-to-WHS-to-Ratlas transform chain with provenance."
+  ],
+  "registration": {
+    "atlas_support_dice": 0.9243473628129995,
+    "coarse_brain_mask_dice": 0.9495453537369705,
+    "coarse_optimizer_evaluations": 456,
+    "fine_brain_mask_dice": 0.9541980474198047,
+    "fine_optimizer_evaluations": 477,
+    "fine_parameters": [
+      0.002630785339585573,
+      -0.032102037208941225,
+      0.10796802695887438,
+      -0.02972434878769985,
+      0.02592247549936906,
+      0.008098771914255933,
+      0.9029923490115742,
+      0.9649326928760774,
+      0.9837347146477444
+    ],
+    "fine_world_transform": [
+      [
+        0.9026593684068408,
+        -0.008554523560507293,
+        0.02524910623072556,
+        0.2811045081698359
+      ],
+      [
+        0.007310592175865407,
+        0.96446879669065,
+        0.029442018128726852,
+        -0.029994024685866982
+      ],
+      [
+        -0.023405175556743953,
+        -0.028668137676182783,
+        0.9829698057448848,
+        -11.19922126874404
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "transform_path": "research/open_data_v55_fischer_ratlas_registration/derived/Fischer344_to_RatlasLH_affine_research_only.json"
+  },
+  "schema_version": 1,
+  "source_hashes": {
+    "research/open_data_v55_fischer_ratlas_registration/metadata/registration_contract.json": "447f0d5dd78b3a3edd89e4da950e9d058f93dfac9fd4a993e9cdadf5701ada39",
+    "research/open_data_v55_fischer_ratlas_registration/metadata/templateflow_template_description.json": "e8e18c2e37fa57a64de4e9dbf703d9628d55d74ac28c35b2d3b01946895a486d",
+    "research/open_data_v55_fischer_ratlas_registration/metadata/zenodo_3555555_api_snapshot.json": "4ead40dd25d8fa2d2a116ea19120591c1fc027065511883c05e0dca1f5c58530",
+    "research/open_data_v55_fischer_ratlas_registration/raw/tpl-Fischer344_atlas-v4_dseg.nii.gz": "e03ba1ba080f4b29d35733257a6fb2095fe701ac39496c001e0289e5d6ec7a41",
+    "research/open_data_v55_fischer_ratlas_registration/raw/tpl-Fischer344_desc-brain_mask.nii.gz": "a1ac2f6b697ea0cd5524fd950e54982d4e12b98f2c2313d97e78e8ba76309731",
+    "research/open_rodent_anatomy/downloads/Ratlas-LH_Atlas.nii.gz": "e45cfdf7fd8b7a57d47930c6a3e55860b79f76c9f506d2c6d18a42217205f8f6",
+    "research/open_rodent_anatomy/downloads/Ratlas-LH_Brain.nii.gz": "4a1b9614800ba00588970d42a0118028cbdb6f0d0ef316b6e5db7338e04bd4cf"
+  },
+  "status": "fischer_to_ratlas_mask_affine_feasible_but_dn_pc_spatial_identifiability_failed"
+}

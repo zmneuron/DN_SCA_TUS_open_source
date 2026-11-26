@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "contract_id": "s1-pom-bidirectional-access-v1",
+  "frozen_date": "2026-08-01",
+  "status": "frozen_before_repository_scoring",
+  "scientific_question": "Does the 2026 S1-POm bidirectional tFUS study provide open animal-level data that can distinguish cell-type-specific ultrasound effects from auditory and somatosensory routes?",
+  "required_checks": [
+    "DANDI_001877_asset_count",
+    "DANDI_001877_validation_status",
+    "DANDI_001877_license",
+    "tFUS_without_tactile_arm_declared",
+    "tFUS_with_tactile_arm_declared",
+    "auditory_control_declared",
+    "per_unit_optotag_identity_available",
+    "S1_and_POm_recordings_declared",
+    "DN_recording_present",
+    "legacy_DANDI_001200_overlap"
+  ],
+  "decision_rules": {
+    "empty_repository_counts_as_open_raw_data": false,
+    "repository_description_counts_as_trial_data": false,
+    "tactile_input_arm_equals_ultrasound_somatosensory_confound_control": false,
+    "session_level_virus_label_equals_per_unit_identity": false,
+    "inconsistent_unit_column_description_is_resolved_by_declared_metadata": false,
+    "non_DN_S1_POm_data_unlocks_direct_DN_optimization": false
+  },
+  "formal_unlock_requirements": [
+    "DANDI 001877 or an equivalent repository contains downloadable animal-level raw traces.",
+    "Per-unit CaMKII, PV and SST identities are linked to ultrasound trials.",
+    "Auditory-only or auditory-abolished controls are paired within animals.",
+    "Peripheral somatosensory-only or somatosensory-abolished controls are paired within animals.",
+    "DN-focus and off-focus DN recordings are available."
+  ]
+}

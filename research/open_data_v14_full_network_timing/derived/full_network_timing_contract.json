@@ -1,0 +1,56 @@
+{
+  "contract_id": "open_data_v14_full_network_timing",
+  "status": "frozen_before_analysis",
+  "purpose": "Test whether the frozen normal network contains an event-locked PC-to-DN_E timing signature using the recorded all-off spike trains, without changing model parameters.",
+  "evidence_boundary": {
+    "direct_dn_ultrasound": false,
+    "auditory_or_somatosensory_pathway": false,
+    "normal_network_timing_constraint_only": true,
+    "formal_candidate_eligible": false
+  },
+  "model_id": "research.open_data_dn_tus_hypothesis_v1",
+  "condition": "all-off",
+  "scaffold_relative_path": "results/open_data_dn_tus_hypothesis_v1/n10_paired/runs/enhancement/all-off/20260728T162528Z-research-open_data_dn_tus_hypothesis_v1/data/input_scaffold.hdf5",
+  "repeat_glob": "results/open_data_dn_tus_hypothesis_v1/n10_paired/runs/enhancement/all-off/20260728T162528Z-research-open_data_dn_tus_hypothesis_v1/data/repeats/open_data_dn_tus_hypothesis_v1__run*.h5",
+  "populations": {
+    "purkinje": {"recorder_prefix": "Purkinje_", "gid_start": 213, "gid_stop": 572, "count": 360},
+    "dn_e": {"recorder_prefix": "dn_excitatory_glutamatergic_", "gid_start": 573, "gid_stop": 797, "count": 225}
+  },
+  "connectivity": {
+    "tag": "purkinje_to_dn_excitatory_glutamatergic",
+    "hdf5_direction": "out",
+    "source_chunk_ids": ["0", "281470681743360"],
+    "source_chunk_sizes": {"0": 213, "281470681743360": 147},
+    "pair_definition": "Each out/<source_chunk>/global_locs row is DN_E local index and the corresponding local_locs row is PC local index within that source chunk.",
+    "expected_indegree": 50,
+    "expected_connection_count": 11250
+  },
+  "analysis": {
+    "time_resolution_ms": 1.0,
+    "event_window_ms": 10.0,
+    "minimum_connected_pc_fraction": 0.25,
+    "minimum_connected_pc_count": 13,
+    "anchor_rule": "For each DN_E, a 1-ms bin is an event anchor when at least 13 distinct connected PCs spike in [anchor, anchor+10) ms; overlapping qualifying bins are collapsed to the earliest bin until the 10-ms event window ends.",
+    "source_window_ms": [0.0, 5.0],
+    "primary_response_window_ms": [2.0, 5.0],
+    "baseline_window_ms": [-20.0, -5.0],
+    "minimum_event_count_per_dn": 3,
+    "minimum_event_count_for_gate": 20,
+    "primary_unit": "animal-equivalent seed",
+    "seed_sets": {"analysis": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]},
+    "bootstrap": {"replicates": 10000, "seed": 26073114, "ci": 0.95}
+  },
+  "gates": {
+    "mapping_complete": "All expected source and target GIDs occur in the scaffold mapping and recorded spike trains are in range.",
+    "event_informative": "At least 20 qualifying events occur in every analyzed seed and at least 80 percent of DN_E targets have three or more events.",
+    "dynamic_timing": "The paired seed-level 2-5-ms response-minus-baseline effect has a 95 percent bootstrap CI excluding zero and at least 7 of 10 seed effects share its sign.",
+    "interpretation": "A passed dynamic timing gate only establishes a normal PC-to-DN_E network timing constraint; it does not establish direct DN ultrasound or disease efficacy."
+  },
+  "prohibitions": [
+    "No parameter retuning",
+    "No delay, weight, threshold, or time-window search",
+    "No use of ultrasound-on, sensory-matched, off-focus, or SCA runs in the primary analysis",
+    "No conversion of a rate-only or proxy result into direct-DN evidence",
+    "No candidate registry creation"
+  ]
+}

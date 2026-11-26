@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "generated_date": "2026-07-28",
+  "model_id": "research.open_data_dn_tus_hypothesis_v1",
+  "status": "hypothesis_only",
+  "supported_response_class_counts": {
+    "enhancement_supported": 11,
+    "uncertain": 28,
+    "enhancement_descriptive_only": 15,
+    "biphasic_descriptive_only": 6,
+    "suppression_descriptive_only": 7,
+    "no_change_descriptive_only": 3,
+    "suppression_supported": 5
+  },
+  "mechanisms": [
+    {
+      "mechanism_id": "direct_fast_excitation",
+      "open_data_support": "weak_cross_region_only",
+      "supporting_observation": "Cortical/thalamic datasets contain descriptive enhancement windows, but DN expression prior is sparse for Piezo1/Piezo2/TRPC6.",
+      "required_ablation": "fast_mechano_excitation_off",
+      "decision": "retain_for_sensitivity_only"
+    },
+    {
+      "mechanism_id": "potassium_ahp_adaptation",
+      "open_data_support": "moderate_prior_only",
+      "supporting_observation": "Kcnn2 nonzero fraction=0.808333; Kcnk10=0.458333; biphasic groups remain descriptive.",
+      "required_ablation": "potassium_us_off",
+      "decision": "retain_as_leading_biphasic_hypothesis"
+    },
+    {
+      "mechanism_id": "slow_tonic_gaba",
+      "open_data_support": "moderate_expression_prior_only",
+      "supporting_observation": "Gabra1 nonzero fraction=0.881250; Gabra2=0.702083; no DN ultrasound blockade data.",
+      "required_ablation": "tonic_gaba_off",
+      "decision": "retain_as_suppression_competitor"
+    },
+    {
+      "mechanism_id": "sensory_mediated_modulation",
+      "open_data_support": "required_confound_branch",
+      "supporting_observation": "Auditory-confound literature and low-PRF sensitivity require an explicit parallel route; linked OSF raw data remains inaccessible to automated retrieval.",
+      "required_ablation": "sensory_all_off",
+      "decision": "retain_as_mandatory_competing_explanation"
+    }
+  ],
+  "preflight_contracts": [
+    {
+      "schema_version": 1,
+      "request_type": "dn_tus_mechanistic_benchmark",
+      "protocol": "mechanism-ablation",
+      "protocol_id": "dn_tus_mechanistic_biphasic_ahp_v3",
+      "protocol_schema_version": 3,
+      "stimulation_config": "/root/work/DN_SCA_TUS_open_source/assets/protocols/dn_tus/mechanistic_v3/biphasic_enhancement_then_post_suppression_v3.json",
+      "evidence_status": "blocked_hypothesis_only",
+      "status": "preflight_passed_research_only",
+      "passed": true,
+      "formal_result_allowed": false,
+      "normal_v2_mutation_allowed": false,
+      "claim_boundary": "A successful preflight is not a completed simulation or scientific validation.",
+      "path": "results/open_data_dn_tus_hypothesis_v1/preflight/biphasic_enhancement_then_post_suppression_v3_mechanism-ablation/dn_tus_benchmark_preflight.json"
+    },
+    {
+      "schema_version": 1,
+      "request_type": "dn_tus_mechanistic_benchmark",
+      "protocol": "sensory-decomposition",
+      "protocol_id": "dn_tus_mechanistic_biphasic_ahp_v3",
+      "protocol_schema_version": 3,
+      "stimulation_config": "/root/work/DN_SCA_TUS_open_source/assets/protocols/dn_tus/mechanistic_v3/biphasic_enhancement_then_post_suppression_v3.json",
+      "evidence_status": "blocked_hypothesis_only",
+      "status": "preflight_passed_research_only",
+      "passed": true,
+      "formal_result_allowed": false,
+      "normal_v2_mutation_allowed": false,
+      "claim_boundary": "A successful preflight is not a completed simulation or scientific validation.",
+      "path": "results/open_data_dn_tus_hypothesis_v1/preflight/biphasic_enhancement_then_post_suppression_v3_sensory-decomposition/dn_tus_benchmark_preflight.json"
+    },
+    {
+      "schema_version": 1,
+      "request_type": "dn_tus_mechanistic_benchmark",
+      "protocol": "mechanism-ablation",
+      "protocol_id": "dn_tus_mechanistic_enhancement_direct_gain_v3",
+      "protocol_schema_version": 3,
+      "stimulation_config": "/root/work/DN_SCA_TUS_open_source/assets/protocols/dn_tus/mechanistic_v3/enhancement_direct_fast_v3.json",
+      "evidence_status": "blocked_hypothesis_only",
+      "status": "preflight_passed_research_only",
+      "passed": true,
+      "formal_result_allowed": false,
+      "normal_v2_mutation_allowed": false,
+      "claim_boundary": "A successful preflight is not a completed simulation or scientific validation.",
+      "path": "results/open_data_dn_tus_hypothesis_v1/preflight/enhancement_direct_fast_v3_mechanism-ablation/dn_tus_benchmark_preflight.json"
+    },
+    {
+      "schema_version": 1,
+      "request_type": "dn_tus_mechanistic_benchmark",
+      "protocol": "sensory-decomposition",
+      "protocol_id": "dn_tus_mechanistic_enhancement_direct_gain_v3",
+      "protocol_schema_version": 3,
+      "stimulation_config": "/root/work/DN_SCA_TUS_open_source/assets/protocols/dn_tus/mechanistic_v3/enhancement_direct_fast_v3.json",
+      "evidence_status": "blocked_hypothesis_only",
+      "status": "preflight_passed_research_only",
+      "passed": true,
+      "formal_result_allowed": false,
+      "normal_v2_mutation_allowed": false,
+      "claim_boundary": "A successful preflight is not a completed simulation or scientific validation.",
+      "path": "results/open_data_dn_tus_hypothesis_v1/preflight/enhancement_direct_fast_v3_sensory-decomposition/dn_tus_benchmark_preflight.json"
+    },
+    {
+      "schema_version": 1,
+      "request_type": "dn_tus_mechanistic_benchmark",
+      "protocol": "mechanism-ablation",
+      "protocol_id": "dn_tus_mechanistic_slow_tonic_gaba_v3",
+      "protocol_schema_version": 3,
+      "stimulation_config": "/root/work/DN_SCA_TUS_open_source/assets/protocols/dn_tus/mechanistic_v3/suppression_local_or_tonic_v3.json",
+      "evidence_status": "blocked_hypothesis_only",
+      "status": "preflight_passed_research_only",
+      "passed": true,
+      "formal_result_allowed": false,
+      "normal_v2_mutation_allowed": false,
+      "claim_boundary": "A successful preflight is not a completed simulation or scientific validation.",
+      "path": "results/open_data_dn_tus_hypothesis_v1/preflight/suppression_local_or_tonic_v3_mechanism-ablation/dn_tus_benchmark_preflight.json"
+    },
+    {
+      "schema_version": 1,
+      "request_type": "dn_tus_mechanistic_benchmark",
+      "protocol": "sensory-decomposition",
+      "protocol_id": "dn_tus_mechanistic_slow_tonic_gaba_v3",
+      "protocol_schema_version": 3,
+      "stimulation_config": "/root/work/DN_SCA_TUS_open_source/assets/protocols/dn_tus/mechanistic_v3/suppression_local_or_tonic_v3.json",
+      "evidence_status": "blocked_hypothesis_only",
+      "status": "preflight_passed_research_only",
+      "passed": true,
+      "formal_result_allowed": false,
+      "normal_v2_mutation_allowed": false,
+      "claim_boundary": "A successful preflight is not a completed simulation or scientific validation.",
+      "path": "results/open_data_dn_tus_hypothesis_v1/preflight/suppression_local_or_tonic_v3_sensory-decomposition/dn_tus_benchmark_preflight.json"
+    }
+  ],
+  "all_preflight_contracts_passed": true,
+  "selection_rule": "Retain only mechanisms with a traceable open-data prior and an executable ablation; no mechanism is accepted as identified.",
+  "formal_candidate_ready": false,
+  "blockers": [
+    "zero direct DN_E ultrasound observations",
+    "zero direct DN_I_local ultrasound observations",
+    "zero direct DN_I_NO ultrasound observations",
+    "no matched DN direct/sensory/off-focus experiment",
+    "no DN mechanism-specific blockade"
+  ]
+}

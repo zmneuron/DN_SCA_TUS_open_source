@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "protocol_type": "dn_tus_discrete",
+  "protocol_id": "dn_tus_hypothesis_suppression_v1",
+  "status": "blocked_hypothesis_only",
+  "evidence_level": "hypothesis_only",
+  "expected_direction": "suppression",
+  "stimulation": {"pressure_peak_kpa":300.0,"carrier_freq_hz":500000.0,"prf_hz":100.0,"duty_cycle":0.5,"pulse_width_ms":5.0,"train_duration_ms":1000.0,"inter_train_interval_ms":2000.0,"phase_rad":0.0},
+  "baseline_state_id": "normal_v2_locked_hypothesis_suppression",
+  "windows_ms": {"pre":[0.0,1000.0],"during":[1000.0,2000.0],"post":[2000.0,3500.0]},
+  "field_asset": {"path":"../../../acoustic/dn_target_field_3d_hypothesis.h5","sha256":"22e5dbde7c09b7733aee0eee25569aab6ac0a7d48f7d6013fed7d26457a9eae1","evidence_level":"hypothesis_only"},
+  "response_surfaces": {
+    "dn_excitatory_glutamatergic": {"path":"../../../calibration/dn_tus/hypothesis/dn_excitatory_glutamatergic_suppression_response_surface.csv","sha256":"78e9f9f54128b2a4d581f78d6a368236a0e3bef4eecea023df6092d8efe46f42","evidence_level":"hypothesis_only"},
+    "dn_inhibitory_local": {"path":"../../../calibration/dn_tus/hypothesis/dn_inhibitory_local_suppression_response_surface.csv","sha256":"9dc08e1e3dd4de507fb5015988ed838028879630d9f8356d6562d452075dfff8","evidence_level":"hypothesis_only"},
+    "dn_inhibitory_nucleo_olivary": {"path":"../../../calibration/dn_tus/hypothesis/dn_inhibitory_nucleo_olivary_suppression_response_surface.csv","sha256":"7b2d620b15e0ff04352fcf6fdabf14371575f388683d023bb764191e6c9a8408","evidence_level":"hypothesis_only"}
+  },
+  "adapters": {
+    "dn_excitatory_glutamatergic": {"path":"../../../calibration/dn_tus/hypothesis/dn_excitatory_glutamatergic_suppression_adapter.json","sha256":"ee6b1216239fab77df647b15f1c531a68c45c54f8d0b09421e519c9c82b76721","evidence_level":"hypothesis_only"},
+    "dn_inhibitory_local": {"path":"../../../calibration/dn_tus/hypothesis/dn_inhibitory_local_suppression_adapter.json","sha256":"f096d87ad917f8055a67ef2ceae7a5e2dfba3da8fb940a782be21ef549d03f1c","evidence_level":"hypothesis_only"},
+    "dn_inhibitory_nucleo_olivary": {"path":"../../../calibration/dn_tus/hypothesis/dn_inhibitory_nucleo_olivary_suppression_adapter.json","sha256":"1c0b2440e19c9572e98a81caddbf6fd640e5d463cf29518ceddb1078610cb5ae","evidence_level":"hypothesis_only"}
+  },
+  "controls": ["sham","off_focus","dn_e_direct_ablation","dn_i_local_ablation","dn_i_no_no_io_ablation"],
+  "evidence_ids": ["PMID:32746292","PMID:34585122","PMID:27851801","PMID:25009273","PMID:25589749"],
+  "claim_boundary": "Open-data-constrained hypothesis protocol; not a validated DN subtype ultrasound protocol",
+  "candidate_registry_use_allowed": false
+}

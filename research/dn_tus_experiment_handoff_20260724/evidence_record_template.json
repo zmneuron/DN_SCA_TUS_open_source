@@ -1,0 +1,51 @@
+{
+  "record_id": "REPLACE_RECORD_ID",
+  "animal_id": "REPLACE_ANIMAL_ID",
+  "session_id": "REPLACE_SESSION_ID",
+  "cell_id": "REPLACE_CELL_ID",
+  "cell_type": "dn_excitatory_glutamatergic",
+  "identity_method": "REPLACE_IDENTITY_METHOD",
+  "network_state": "normal",
+  "condition": "dn_focus_direct",
+  "parameter_set_id": "enhancement_sentinel",
+  "paired_group_id": "REPLACE_PAIRED_GROUP_ID",
+  "split": "discovery",
+  "provenance_type": "direct_experimental",
+  "trace_path": "REPLACE_RELATIVE_RAW_TRACE_PATH",
+  "trace_sha256": "REPLACE_WITH_64_LOWERCASE_HEX_SHA256",
+  "exporter_id": "REPLACE_EXPORTER_ID",
+  "stimulation": {
+    "pressure_peak_kpa": 100.0,
+    "carrier_freq_hz": 500000.0,
+    "prf_hz": 500.0,
+    "duty_cycle": 0.1,
+    "pulse_width_ms": 0.2,
+    "train_duration_ms": 250.0
+  },
+  "local_dose": {
+    "pressure_kpa": 0.0,
+    "temperature_rise_c": 0.0,
+    "mechanical_index": 0.0,
+    "provider": "REPLACE_HYDROPHONE_OR_VALIDATED_FIELD_PROVIDER",
+    "evidence_level": "direct_experimental"
+  },
+  "windows_ms": {
+    "pre": [0.0, 500.0],
+    "during": [500.0, 750.0],
+    "post": [750.0, 1250.0]
+  },
+  "metrics": {
+    "pre_rate_hz": 0.0,
+    "during_rate_hz": 0.0,
+    "post_rate_hz": 0.0,
+    "burst_index": 0.0,
+    "rebound_peak_hz": 0.0,
+    "recovery_time_ms": 0.0
+  },
+  "mechanism_ids": ["not_assigned"],
+  "license": {
+    "identifier": "REPLACE_LICENSE_IDENTIFIER",
+    "redistribution_allowed": false,
+    "terms_uri": "https://REPLACE_WITH_REAL_TERMS_URI"
+  }
+}

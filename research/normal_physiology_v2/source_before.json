@@ -1,0 +1,43 @@
+{
+  "files": {
+    "src/dn_sca_tus/benchmark/physiology.py": "8932f103a8304f7c48f1dc6c1354c5290278f6d7dbc0fbed0f78025b451a46ba",
+    "src/dn_sca_tus/benchmark/metrics.py": "72befe00413d595f358890d962bffa64aea102bdf3b8becb096f0b3a9863b4a0",
+    "src/dn_sca_tus/benchmark/protocols.py": "0cb235699fa80ca97c3c9af064ecbb0c5abe01cea4c80216503bc505f185147e",
+    "scripts/research/run_zero_ultrasound_diagnostics.py": "a4c9c9ae870ca1e7ff486cc53ed2f1fb1be71eee9814c8c47346c05f057a6a72",
+    "research/normal_physiology_v1/README.md": "723d70bd3b1fc4b535854f281a2c29adfe9cc757419d386fa5c4651e26878e5e"
+  },
+  "protected_files": {
+    ".local/nest_module/cerebmodule.so": "74a459e8e6d38d61d826177f985aa9d2725d23a8aa01098333a5ade3b9434e3d",
+    "assets/acoustic/dn_target_field_3d_hypothesis.h5": "22e5dbde7c09b7733aee0eee25569aab6ac0a7d48f7d6013fed7d26457a9eae1",
+    "assets/scaffolds/dentate_nucleus_20260107.hdf5": "43efbcae525f4a5cd5181494116a161fc0f56eb5151d24774e0f4116035dd3c3",
+    "assets/scaffolds/dentate_nucleus_20260108SCA.hdf5": "4e6859e43755d7cc1fd4c6b272b76595d0009b8cf7a41d43171678d8181d07c5",
+    "assets/scaffolds/dentate_nucleus_normal_v2.hdf5": "a9278cba20d120111c9caa5badb98257f9e3b899da37d92482e6218a52f66b6d",
+    "legacy_runtime/cerebellar_models/nest_models/__init__.py": "0953ff777a179985eda86c3c16b28e0d2bdc554c74f742aaa5c917842482a5af",
+    "legacy_runtime/cerebellar_models/nest_models/build_models.py": "a635b0771e9105d63782ba7cbd11e17ad0572a2665bacd1145b3365460faf20f",
+    "legacy_runtime/cerebellar_models/nest_models/eglif_cond_alpha_multisyn.nestml": "059600b6ed3f3e94287d2ed934b50baf108aa7557df44a5b1332f235a7164a27",
+    "legacy_runtime/cerebellar_models/nest_models/eglif_cond_alpha_multisyn_ca.nestml": "394cf9c8134ed6680e8dffa890863d25f03c39635db81b13db513807caf3642f",
+    "legacy_runtime/cerebellar_models/nest_models/eglif_cond_alpha_multisyn_ca_dn_tus.nestml": "0b993ee18ba3b4efd1fa066e59fa1ca12a892474b012b9f232887d205def1beb",
+    "models/acoustic/parameterized_phantom.yaml": "c148c8cedaa9ba8e076e76fdd471595c6356226cd88546b944cd0e280280b615",
+    "models/acoustic/ratlas_lh_hypothesis_3d.yaml": "b1fabcc160bee3ca578716634b099b754152d4d894a38b6fd95269d1374caba3",
+    "models/acoustic/ratlas_lh_research_3d.yaml": "38a542a9c16bc0e71233ac7eab16c72bb66394b9899ea81710ff55674576fb27",
+    "models/acoustic/rodent_dn_anatomy.yaml": "99d924fc8fcfc5948e47480ea4997f96576c66431e9dded920a61dd16cf44478",
+    "models/acoustic/rodent_dn_anatomy_resolved.yaml": "8fcee95d536c369621692154922b86c6e30a020b4a9f9bb56f11c2a3ad188b80",
+    "models/acoustic/rodent_dn_mechanistic_field.yaml": "e5dc8e2e11ce191053c59a3f893d7cdf9da6955c8c742a1a16974ed55069ba03",
+    "models/acoustic/rodent_dn_transducer.yaml": "fcbe8881d856a44cbe3016f06f898fea3e2a6886d66e54bc5aa686a29bdfb5e0",
+    "models/dn_direct/dn27_dn30.yaml": "d98dcd36aa93fbed572d445bf6112c44eec81f064bca920ea4ebebe53b6124da",
+    "models/dn_direct/dn31_dn59.yaml": "1a2a3cccef1623270d7800ffd2f12432869e10a015044f63b2f60c45d9c3eb08",
+    "models/mainline/frozen_parameters.json": "9b0a9d5d1b4aa9b86065b7aee10cc6018c0a8b3444f58ab3173b0e30fa620cdd",
+    "models/mainline/normal.yaml": "ffe1710345280e4c1d3f3b7e487a2222740ae89b7e0b9954508cdaa701889d31",
+    "models/mainline/normal_v2.yaml": "f1e4ad9bc228985efa35425da51b0a2c2b214ba75a12bd921468eefcd426363e",
+    "models/mainline/normal_v2_benchmarks.yaml": "d1b29ee0c1818c6a1cbe6a03371999a1a70ef4e19467c8726054919373fd4700",
+    "models/mainline/normal_v2_parameters.json": "c818cff72990a022f19215ad3536e780de73a3973f13b269c88ca8492938910e",
+    "models/mainline/normal_v2_refined_benchmarks.yaml": "bac086be37fef2a27c8d561b61b1568e09e6d2aec044d9931245350c25fd387d",
+    "models/mainline/sca.yaml": "3656b54f3f8e9c0c359fb6b8dc34ac294d7d42464a62fabd19d0b6606b008f86",
+    "models/schemas/dn_tus_evidence_pack_v2.schema.json": "05374fa80f300942d2c6477a77766f6a604cdc8d7e113007c072333df8e5dfb1",
+    "models/schemas/dn_tus_navigation_shifted_fields.schema.json": "444e9dcc1904c7ad0f3df3fe7c65beb5b56e1b6fccacbf617f9bbe5968685f11",
+    "models/schemas/dn_tus_stimulation.schema.json": "0e7539c1278539c60e6ff8d8e75437d8438fa87ac02e8c0c428f5be598a2fdab",
+    "models/stim_only/dn25.yaml": "6fd4250cba73852990f3ae361053684f800f9d9232305f2b972ff7c78c2b0498",
+    "models/stim_only/dn26.yaml": "be65b647851393e8b27aa258d8d833b7d8026c6cebf449709b227dccbac1ca0d"
+  },
+  "source_v1_report_sha256": "1327cbd6f65c7f2d4756e3931b005d2affe9162fbb734b26ca4570ee1e0570d6"
+}

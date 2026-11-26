@@ -1,0 +1,57 @@
+{
+  "generated_at_utc": "2026-06-14T04:41:03Z",
+  "module": "27_tus_bidirectional_ei_balance",
+  "seed": 270001,
+  "canonical_overwrite": false,
+  "direct_dn_gain_pA_per_kpa": 0.0,
+  "dn_direct_ultrasound_drive_any": false,
+  "pressure_prf_duty_windows": [
+    {
+      "scenario_id": "sca_no_tus",
+      "pressure_kpa": 0.0,
+      "prf_hz": 0.0,
+      "duty_cycle": 0.0,
+      "polarity_label": "no-tus"
+    },
+    {
+      "scenario_id": "sca_entrainment_low_duty",
+      "pressure_kpa": 100.0,
+      "prf_hz": 300.0,
+      "duty_cycle": 0.1,
+      "polarity_label": "entrainment"
+    },
+    {
+      "scenario_id": "sca_facilitatory_mid_duty",
+      "pressure_kpa": 100.0,
+      "prf_hz": 700.0,
+      "duty_cycle": 0.3,
+      "polarity_label": "facilitatory"
+    },
+    {
+      "scenario_id": "sca_suppressive_candidate_high_duty",
+      "pressure_kpa": 100.0,
+      "prf_hz": 1000.0,
+      "duty_cycle": 0.9,
+      "polarity_label": "suppressive-candidate"
+    },
+    {
+      "scenario_id": "sca_stress_only_high_prf_duty",
+      "pressure_kpa": 100.0,
+      "prf_hz": 1800.0,
+      "duty_cycle": 0.92,
+      "polarity_label": "stress-only"
+    }
+  ],
+  "polarity_labels_observed": [
+    "entrainment",
+    "facilitatory",
+    "no-tus",
+    "stress-only",
+    "suppressive-candidate"
+  ],
+  "required_labels_present": true,
+  "dn_e_toward_normal_count": 2,
+  "dn_e_worsened_count": 2,
+  "dn_i_guardrail_all": true,
+  "interpretation": "independent reduced E-I exploration; not canonical replacement"
+}

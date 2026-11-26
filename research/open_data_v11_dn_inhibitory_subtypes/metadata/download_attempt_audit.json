@@ -1,0 +1,55 @@
+{
+  "attempts": [
+    {
+      "asset": "GSM4873765_mouse_data.RData.gz",
+      "expected_size_bytes": 538095480,
+      "local_complete_file_present": true,
+      "local_size_bytes": 538095480,
+      "remote_availability_confirmed": true,
+      "repository": "NCBI GEO",
+      "result": "download_complete_nested_gzip_verified",
+      "scientific_use": "prespecified_normal_mouse_inhibitory_cell_identity_audit",
+      "sha256": "d0d84eb6bb120bdffcf0f0e8ef25613f4d43782533ad034e50f4a119fbbc787e"
+    },
+    {
+      "asset": "GSM4873765_mouse_data.RData",
+      "expected_size_bytes": 1322179188,
+      "local_complete_file_present": true,
+      "local_size_bytes": 1322179188,
+      "repository": "local_decompression_of_official_GEO_asset",
+      "result": "RDX3_object_loaded_with_R_and_Seurat",
+      "scientific_use": "prespecified_normal_mouse_inhibitory_cell_identity_audit",
+      "sha256": "10f1d2c1ad3f8438452bfafed82bb64347342f53480b1f08cd19e4e84dcd7fc3"
+    },
+    {
+      "asset": "CELLxGENE Census query environment",
+      "local_complete_file_present": false,
+      "remote_metadata_page_present": true,
+      "repository": "CELLxGENE Discover",
+      "result": "failed_dependency_install_due_to_network_timeouts",
+      "scientific_use": "metadata_only_no_census_cell_query"
+    },
+    {
+      "asset": "Zenodo record 4124155 archive",
+      "local_complete_file_present": false,
+      "remote_metadata_present": true,
+      "repository": "Zenodo",
+      "result": "failed_stream_interruption",
+      "scientific_use": "fixed_commit_minimal_code_archive_only"
+    },
+    {
+      "asset": "PMC open-access package",
+      "local_complete_file_present": false,
+      "remote_metadata_present": true,
+      "repository": "NCBI PMC",
+      "result": "not_open_access_via_pmc_oa_package_api",
+      "scientific_use": "article_html_metadata_and_short_factual_extraction_only"
+    }
+  ],
+  "cell_level_parameter_estimation_allowed": false,
+  "generated_date": "2026-07-31",
+  "partial_files_retained": [],
+  "raw_cell_matrix_analysis_performed": true,
+  "schema_version": 1,
+  "status": "official_mouse_cell_matrix_downloaded_and_prespecified_identity_audit_completed"
+}

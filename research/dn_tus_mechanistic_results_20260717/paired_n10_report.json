@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "as_of_date": "2026-07-17",
+  "status": "passed",
+  "passed": true,
+  "paired_n10_complete": true,
+  "burn_in_ms": 1000.0,
+  "baseline_sources_extended_to_protocol_end": true,
+  "recording_mode": "spike_only",
+  "conditions": [
+    {
+      "condition": "enhancement_direct",
+      "window": "during",
+      "run_count": 10,
+      "mean_effect_hz": 4.698666666666668,
+      "median_effect_hz": 4.542222222222215,
+      "ci95_lower_hz": 4.120888888888892,
+      "ci95_upper_hz": 5.3191111111111145,
+      "direction_consistent_runs": 10,
+      "direction_consistency_fraction": 1.0,
+      "direction_gate_pass": true,
+      "ci_gate_pass": true
+    },
+    {
+      "condition": "sensory_only",
+      "window": "during",
+      "run_count": 10,
+      "mean_effect_hz": 6.723555555555555,
+      "median_effect_hz": 6.728888888888889,
+      "ci95_lower_hz": 6.286222222222224,
+      "ci95_upper_hz": 7.167999999999997,
+      "direction_consistent_runs": 10,
+      "direction_consistency_fraction": 1.0,
+      "direction_gate_pass": true,
+      "ci_gate_pass": true
+    },
+    {
+      "condition": "enhancement_combined",
+      "window": "during",
+      "run_count": 10,
+      "mean_effect_hz": 10.88711111111111,
+      "median_effect_hz": 11.05777777777778,
+      "ci95_lower_hz": 10.403555555555556,
+      "ci95_upper_hz": 11.304888888888891,
+      "direction_consistent_runs": 10,
+      "direction_consistency_fraction": 1.0,
+      "direction_gate_pass": true,
+      "ci_gate_pass": true
+    },
+    {
+      "condition": "suppression_tonic_gaba_direct",
+      "window": "during",
+      "run_count": 10,
+      "mean_effect_hz": -2.7543703703703715,
+      "median_effect_hz": -2.730370370370359,
+      "ci95_lower_hz": -2.9576296296296305,
+      "ci95_upper_hz": -2.530066666666667,
+      "direction_consistent_runs": 10,
+      "direction_consistency_fraction": 1.0,
+      "direction_gate_pass": true,
+      "ci_gate_pass": true
+    },
+    {
+      "condition": "biphasic_direct_during",
+      "window": "during",
+      "run_count": 10,
+      "mean_effect_hz": 5.75111111111111,
+      "median_effect_hz": 5.902222222222221,
+      "ci95_lower_hz": 5.239111111111113,
+      "ci95_upper_hz": 6.170688888888888,
+      "direction_consistent_runs": 10,
+      "direction_consistency_fraction": 1.0,
+      "direction_gate_pass": true,
+      "ci_gate_pass": true
+    },
+    {
+      "condition": "biphasic_direct_post",
+      "window": "post",
+      "run_count": 10,
+      "mean_effect_hz": -0.9426666666666677,
+      "median_effect_hz": -0.9788888888888891,
+      "ci95_lower_hz": -1.1208888888888893,
+      "ci95_upper_hz": -0.7639944444444464,
+      "direction_consistent_runs": 10,
+      "direction_consistency_fraction": 1.0,
+      "direction_gate_pass": true,
+      "ci_gate_pass": true
+    }
+  ]
+}

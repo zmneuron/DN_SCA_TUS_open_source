@@ -1,0 +1,94 @@
+{
+  "contract_id": "open_data_v17_pc_dn_source_silencing",
+  "status": "frozen_before_intervention_execution",
+  "generated_date": "2026-07-31",
+  "purpose": "Test the causal contribution of the frozen model PC-to-DN_E synapse using a same-seed zero-ultrasound source-silencing intervention.",
+  "evidence_boundary": {
+    "model_causality_only": true,
+    "experimental_purkinje_intervention": false,
+    "direct_dn_ultrasound": false,
+    "sensory_pathway_exclusion": false,
+    "sca_efficacy": false,
+    "formal_candidate_eligible": false
+  },
+  "paired_conditions": {
+    "baseline": {
+      "model_id": "research.open_data_dn_tus_hypothesis_v1",
+      "existing_run": "results/open_data_dn_tus_hypothesis_v1/n10_paired/runs/enhancement/all-off/20260728T162528Z-research-open_data_dn_tus_hypothesis_v1",
+      "pc_to_dn_e_weight": -0.8
+    },
+    "source_silenced": {
+      "model_id": "research.open_data_pc_dn_source_silenced_v1",
+      "output_root": "results/pc_dn_source_silencing_v1",
+      "pc_to_dn_e_weight": 0.0,
+      "only_allowed_sim_param_override": "w__purkinje_to_dn_excitatory_glutamatergic"
+    }
+  },
+  "execution": {
+    "stimulation_config": "research/open_data_v3/derived/open_data_hypothesis_v1_protocol_matrix_frozen_runtime/enhancement/all-off.json",
+    "seed_base": 26072800,
+    "paired_seed_count": 10,
+    "simulation_duration_ms": 4250.0,
+    "recording_mode": "spike_only",
+    "ultrasound_output": "all mechanisms and sensory routes off"
+  },
+  "source_hashes": {
+    "model_registry.yaml": "798d4e21d58e6e29e52d7df9a38c6c527524f5fefb216d1a78681380ab203062",
+    "models/mainline/normal_v2_parameters.json": "c818cff72990a022f19215ad3536e780de73a3973f13b269c88ca8492938910e",
+    "models/mainline/normal_v2.yaml": "f1e4ad9bc228985efa35425da51b0a2c2b214ba75a12bd921468eefcd426363e",
+    "assets/scaffolds/dentate_nucleus_normal_v2.hdf5": "a9278cba20d120111c9caa5badb98257f9e3b899da37d92482e6218a52f66b6d",
+    "research/open_data_v3/derived/open_data_hypothesis_v1_protocol_matrix_frozen_runtime/enhancement/all-off.json": "df6037c5e420b82d2dd2973a1d30fc62168bc3183af93b00203574a20e1b8ffb",
+    "research/open_data_v16_pc_dn_common_input_controls_corrected/derived/common_input_control_audit.json": "103ae0a2e3853b5aa3e06087213a75128f7f95335ed0c3c74e3f1ee75823f97c"
+  },
+  "analysis": {
+    "active_window_ms": [500.0, 4000.0],
+    "cell_metrics": {
+      "rate_hz": "spike count divided by 3.5 seconds",
+      "cv2": "mean 2*abs(ISI[n+1]-ISI[n])/(ISI[n+1]+ISI[n])",
+      "burst_fraction": "fraction of ISIs below 10 ms",
+      "pause_fraction": "fraction of ISIs above 100 ms"
+    },
+    "aggregation": "Compute each metric per DN_E cell, take the within-seed cell median, then use the ten paired seeds as the statistical units.",
+    "pc_pause_rebound": {
+      "pc_population_bin_ms": 10.0,
+      "pause_threshold": "baseline PC population count at or below its within-seed fifth percentile",
+      "required_precondition": "preceding 50 ms PC population count at or above its within-seed median",
+      "anchor_refractory_ms": 100.0,
+      "valid_anchor_interval_ms": [600.0, 4100.0],
+      "dn_baseline_window_ms": [-100.0, -20.0],
+      "dn_pause_window_ms": [0.0, 50.0],
+      "dn_rebound_window_ms": [50.0, 150.0],
+      "anchors_defined_from": "baseline condition only and reused for the paired source-silenced condition"
+    },
+    "bootstrap": {
+      "replicates": 10000,
+      "random_seed": 26073121,
+      "confidence": 0.95
+    }
+  },
+  "primary_causal_gate": {
+    "metric": "paired source_silenced minus baseline DN_E median cell rate_hz",
+    "expected_direction": "positive",
+    "requirements": [
+      "The 95 percent paired-seed bootstrap CI is entirely above zero.",
+      "At least 7 of 10 paired seeds have a positive rate effect.",
+      "Worker readback confirms PC-to-DN_E weight equals 0.0 and all other sim_param_overrides are absent.",
+      "Seed, duration, scaffold, protocol and parameter hashes match the frozen contract."
+    ]
+  },
+  "secondary_metrics": {
+    "cv2": "direction reported without a pass threshold",
+    "burst_fraction": "direction reported without a pass threshold",
+    "pause_fraction": "direction reported without a pass threshold",
+    "pc_pause_rate": "paired change reported without a pass threshold",
+    "pc_pause_rebound": "paired change reported without a pass threshold"
+  },
+  "prohibitions": [
+    "No change to any parameter other than PC-to-DN_E weight",
+    "No ultrasound-on, sensory, off-focus or SCA condition",
+    "No threshold, window or metric search after execution",
+    "No use of secondary endpoints to rescue a failed primary gate",
+    "No inference of experimental or ultrasound causality",
+    "No direct-DN optimization or formal candidate promotion"
+  ]
+}

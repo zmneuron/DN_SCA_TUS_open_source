@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "generated_on": "2026-08-02",
+  "status": "frozen_before_v57_parvalbumin_histology_audit",
+  "primary_question": "Can open rat histology provide a Purkinje-soma-resolved off-target mask in the same WHS v4 coordinate frame as the v56 research anatomy?",
+  "included_animals": ["25203", "25204", "25205", "25206"],
+  "allowed_uses": [
+    "verify that animal-level whole-brain rat parvalbumin histology exists",
+    "measure animal-level object-count trends assigned to WHS v2 cerebellar labels 4 and 5",
+    "verify that reusable WHS v4 VisuAlign anchoring files exist for the same four animals",
+    "define the exact reprocessing requirement for a future WHS v4 cell-coordinate asset"
+  ],
+  "forbidden_inferences": [
+    "parvalbumin-positive objects are not automatically Purkinje cells",
+    "WHS v2 object tables must not be interpreted as WHS v4 coordinates",
+    "region assignment does not provide a Purkinje soma-layer mask",
+    "the v4 anchoring JSON does not prove that the published v2 object tables were recomputed in v4",
+    "no result from this pack may unlock direct DN parameter optimization or formal promotion"
+  ],
+  "pass_rules": {
+    "animal_count_minimum": 4,
+    "all_animal_object_tables_required": true,
+    "all_animal_v4_anchoring_files_required": true,
+    "published_quantification_atlas_version_must_be_recorded": true,
+    "purkinje_specificity_requires_marker_or_morphology_validation": true,
+    "formal_use_requires_subject_specific_skull_ct_mri_histology_registration": true
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "validation_layers": {
+    "software_integrity": "passed",
+    "rate_guardrails": "not_evaluated",
+    "physiology_validation": "not_evaluated",
+    "disease_validation": "not_evaluated",
+    "direct_dn_attribution": "not_evaluated",
+    "functional_validation": "not_evaluated"
+  },
+  "strict": true,
+  "passed": true,
+  "checks": [
+    {
+      "check": "resolved_config.yaml",
+      "passed": true
+    },
+    {
+      "check": "software_versions.json",
+      "passed": true
+    },
+    {
+      "check": "provenance.json",
+      "passed": true
+    },
+    {
+      "check": "simulation_h5_present",
+      "passed": true
+    },
+    {
+      "check": "h5_readable:normal__run001.h5",
+      "passed": true
+    },
+    {
+      "check": "h5_readable:normal__run002.h5",
+      "passed": true
+    },
+    {
+      "check": "h5_readable:normal__run003.h5",
+      "passed": true
+    },
+    {
+      "check": "h5_readable:normal__run004.h5",
+      "passed": true
+    },
+    {
+      "check": "h5_readable:normal__run005.h5",
+      "passed": true
+    },
+    {
+      "check": "analysis_summary_present",
+      "passed": true
+    }
+  ],
+  "scientific_gate_pass": null,
+  "scientific_gate_scope": "required normal physiology and configured numerical checks only; disease, causal attribution and function have separate statuses",
+  "claim_boundary": "Packaging validation does not upgrade scientific evidence level."
+}

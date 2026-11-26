@@ -1,0 +1,116 @@
+{
+  "contract_version": "v61.1",
+  "status": "frozen_before_purkinje_identity_candidate_scoring",
+  "frozen_date": "2026-08-02",
+  "question": "Is there legally reusable open adult-rat Purkinje-specific soma or soma-layer ground truth that can replace the PV proxy for PC off-target auditing?",
+  "searched_sources": [
+    "PubMed and PMC",
+    "Crossref and OpenAlex",
+    "EBRAINS file inventories",
+    "Dryad and Zenodo web discovery",
+    "NeuroMorpho.Org API",
+    "Cell Image Library web discovery",
+    "GitHub repository search"
+  ],
+  "required_upgrade_fields": {
+    "species": "rat",
+    "age": "adult",
+    "cerebellar_purkinje_identity": "calbindin-D28k, PCP2/L7, or independently validated Purkinje morphology",
+    "spatial_scope": "multiple somata or an explicit soma-layer annotation in tissue coordinates",
+    "file_level_access": true,
+    "license_allows_reuse_and_derivative_analysis": true,
+    "raw_image_or_machine_readable_annotation": true,
+    "animal_or_section_identity": true
+  },
+  "candidate_decision_rules": {
+    "paper_figure_only_may_define_pc_layer_truth": false,
+    "data_available_on_request_counts_as_open": false,
+    "single_cell_swc_may_define_pc_layer_truth": false,
+    "single_cell_swc_may_support_morphology_prior": true,
+    "non_rat_data_may_replace_adult_rat_truth": false,
+    "parvalbumin_alone_is_purkinje_specific": false,
+    "absence_of_open_truth_must_keep_formal_gates_closed": true
+  },
+  "candidate_assets": {
+    "aged_rat_calbindin_study": {
+      "doi": "10.1002/cne.25610",
+      "pmcid": "PMC11027960",
+      "identity_marker": "calbindin-D28k and PCP2 biochemical support",
+      "species": "rat",
+      "age": "young and aged adult",
+      "license": "CC BY-NC-ND 4.0 version-of-record; PMC author manuscript is text-mining/fair-use only",
+      "open_raw_images": false,
+      "open_soma_annotations": false,
+      "upgrade_eligible": false
+    },
+    "vpa_rat_calbindin_study": {
+      "doi": "10.1038/s41598-019-45667-1",
+      "pmcid": "PMC6592903",
+      "identity_marker": "calbindin-D28k immunoreactive Purkinje morphology",
+      "species": "rat",
+      "age": "adult",
+      "license": "CC BY 4.0",
+      "open_representative_figure": true,
+      "full_dataset_availability": "corresponding author on reasonable request",
+      "open_raw_images": false,
+      "open_soma_annotations": false,
+      "upgrade_eligible": false
+    },
+    "pv_purkinje_subtype_study": {
+      "doi": "10.1016/j.mcn.2021.103650",
+      "species": "mouse",
+      "key_constraint": "parvalbumin labels high- and low-expression Purkinje subpopulations rather than serving as an identity-complete Purkinje marker",
+      "open_machine_readable_rat_truth": false,
+      "upgrade_eligible": false
+    },
+    "neuromorpho_adult_rat_purkinje": {
+      "neuron_id": 861,
+      "neuron_name": "alxP",
+      "archive": "Martone",
+      "species": "rat",
+      "strain": "Sprague-Dawley",
+      "age_classification": "adult",
+      "stain": "lucifer yellow",
+      "domain": "Dendrites, Soma, No Axon",
+      "attributes": "Diameter, 3D, Angles",
+      "license": "CC BY 4.0",
+      "open_swc": true,
+      "cell_count": 1,
+      "morphology_prior_allowed": true,
+      "soma_layer_truth_allowed": false,
+      "upgrade_eligible": false
+    },
+    "cell_image_library_rat_purkinje": {
+      "image_id": 39010,
+      "species": "rat",
+      "age": "postnatal day 9",
+      "cell_count": 1,
+      "access_status_on_2026_08_02": "TLS certificate expired on 2026-08-01; verified download not performed",
+      "adult_rat_truth": false,
+      "upgrade_eligible": false
+    }
+  },
+  "input_sha256": {
+    "PMC11027960_oa_file.xml": "ceb59286612aeb9ba55ef0a644aa3fe5c71485d15c5dcf8196e36b6d8cc1ac53",
+    "PMC11027960_bioc.json": "632691a715efd2f2b68060513ba00a02ae49d59c94b1515d0e890abcc197eccd",
+    "PMC6592903_oa_file.xml": "f353c50b88d947ea44e759d1afc9ea16866c68da9c6ceb1e2b6ca17523ec6604",
+    "PMC6592903_bioc.json": "5595a29fcf2202c71ba2e55e1da453b7b7089cd980d537fbefaa2b2b54d00e7e",
+    "crossref_10.1002_cne.25610.json": "8e0a00b82e09daa2ca4dba9abcd30d3d0fd1ad79fb3912c24a4b0f7c6589edef",
+    "neuromorpho_rat_purkinje_api.json": "b0f145e6e3c630992c1a79dce355b6ed3d7bc1d7e46dd779c2313f0643ef5b47",
+    "neuromorpho_neuron_861.json": "66699b2a141448f7ed82b35b1718d98ab24d53555f1333ffb30e9e4c5662f37b",
+    "neuromorpho_terms.html": "f824cb1e216b14b16b3a94899c9af9d4ced2b8bd11800aab73ec178d0520905f",
+    "pubmed_pv_subtypes.xml": "af62e4535c78f79705ad89534865b94b58a5d17d0a17fcccca2700216d0f984f",
+    "PMC6592903_Fig4.jpg": "745d8b30633e927d5192dbfdfab029d5ebe45727840eead5e6a08b420e4d0330",
+    "alxP.CNG.swc": "02ed5bbb15e9fa88873a029c3d967512208e5da331efb23c9254f5601c022f5d",
+    "alxP.png": "b973807d3e212461924b85ceda8d7dd94c81bfdb4bad90b42fc144760262f601"
+    ,"cil_39010_tls_audit.txt": "35e89f6ef878a9365eb7cb8e0545080e71ae8299b84d04be496c3a8960df0f61"
+  },
+  "prohibited_claims": {
+    "adult_rat_purkinje_soma_ground_truth_available": true,
+    "pv_objects_can_be_reclassified_as_purkinje_from_this_search": true,
+    "single_swc_can_train_a_population_classifier": true,
+    "purkinje_soma_layer_mask_available": true,
+    "direct_DN_parameter_optimization_allowed": true,
+    "formal_candidate_promotion_allowed": true
+  }
+}

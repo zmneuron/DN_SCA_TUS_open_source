@@ -1,0 +1,15 @@
+field_name,unit,required,purpose,acceptance_criterion
+pressure_map_path,file path,true,voxelwise local pressure input,file exists and shape is recorded
+pressure_unit,kPa or Pa,true,unit conversion into kPa,explicit unit; no unitless pressure
+voxel_spacing_mm,mm,true,spatial scaling for DN/off-target masks,three positive spacings
+carrier_frequency_hz,Hz,true,acoustic and channel response context,positive value
+prf_hz,Hz,true,pulse repetition frequency,positive value
+duty_cycle,fraction,true,time-averaged exposure,0 < duty <= 1
+sonication_duration_ms,ms,true,stimulation duration,positive value
+dn_mask_path,file path,true,target mask,non-empty DN mask
+pc_offtarget_mask_path,file path,true,PC/off-target exposure control,non-empty off-target mask
+skull_model_source,text/metadata,true,skull-aware propagation provenance,not synthetic/demo if calibrated gate is requested
+temperature_rise_c,degC,true,thermal safety gate,finite value below selected safety threshold
+mechanical_index,MI,true,cavitation-related safety gate,finite value below selected safety threshold
+focus_overlap_fraction,fraction,true,DN targeting quality,reported and above target threshold
+off_target_pc_exposure_ratio,ratio,true,PC comparator/off-target exclusion,reported and below off-target threshold

@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "evidence_id": "s1_pom_final_access_v47",
+  "status": "final_S1_POm_bidirectional_tactile_study_with_official_supplement_but_invalid_empty_DANDI",
+  "publication": {
+    "title": "Cell-type-specific bidirectional modulation of the cortico-thalamo-cortical sensory pathway by transcranial focused ultrasound (tFUS)",
+    "doi": "10.1016/j.brs.2026.103151",
+    "pmid": "42362146",
+    "pmcid": "PMC13401079",
+    "electronic_publication_date": "2026-06-26",
+    "journal_issue": "July-August 2026",
+    "license": "CC BY-NC-ND 4.0",
+    "preprint_doi": "10.1101/2024.10.10.617091"
+  },
+  "experimental_design": {
+    "species": "rat",
+    "sex": "male",
+    "recording_regions": [
+      "S1",
+      "POm"
+    ],
+    "sensory_input": "hindpaw vibration-tactile stimulation",
+    "conditions_declared": [
+      "tactile-only",
+      "tFUS-only",
+      "tactile-plus-tFUS"
+    ],
+    "S1_optotagged_types": [
+      "CaMKII-positive",
+      "PV-positive",
+      "SST-positive"
+    ],
+    "POm_waveform_types": [
+      "regular-spiking unit",
+      "fast-spiking unit"
+    ],
+    "reported_direction": {
+      "high_PRF_high_duty_high_pressure": "excitatory sensory-pathway modulation",
+      "low_PRF_low_duty_low_pressure": "inhibitory sensory-pathway modulation"
+    }
+  },
+  "official_supplement_audit": {
+    "asset": "mmc1.pdf",
+    "page_count": 8,
+    "contains_machine_readable_raw_data": false,
+    "contains_parameter_equations": true,
+    "contains_temperature_measurement_description": true,
+    "temperature_rat_count": 3,
+    "reported_temperature_table_present_in_downloaded_pdf": false,
+    "contains_dead_rat_vibration_control": true,
+    "dead_rat_count": 1,
+    "artifact_band_hz": [
+      3,
+      10
+    ],
+    "artifact_filter_hz": [
+      10,
+      300
+    ],
+    "contains_unit_latency_summary": true,
+    "contains_optotag_and_histology_figures": true,
+    "contains_trial_level_spike_tables": false,
+    "sha256": "0637656477d8bfe845868e7f90d47c309eb5f346aa94b414b4db07b49a61ae72",
+    "data_class": "figure_and_method_level_supplement_without_raw_trial_tables"
+  },
+  "repository_snapshot": {
+    "repository": "DANDI",
+    "identifier": "001877",
+    "created": "2026-06-24T23:11:43.137495Z",
+    "last_modified": "2026-06-26T18:02:20.890605Z",
+    "draft_status": "Invalid",
+    "asset_count": 0,
+    "active_uploads": 0,
+    "published_version": null,
+    "observed_draft": {
+      "id": "DANDI:001877/draft",
+      "url": "https://dandiarchive.org/dandiset/001877/draft",
+      "name": "Cell-Type-Specific Bidirectional Modulation of the Cortico–Thalamo–Cortical Sensory Pathway by Transcranial Focused Ultrasound (tFUS)",
+      "about": [],
+      "access": [
+        {
+          "status": "dandi:OpenAccess",
+          "schemaKey": "AccessRequirements"
+        }
+      ],
+      "license": [
+        "spdx:CC-BY-4.0"
+      ],
+      "version": "draft",
+      "@context": "https://raw.githubusercontent.com/dandi/schema/master/releases/0.7.0/context.json",
+      "citation": "Gao, Huan; Ramachandran, Sandhya; Lee, Keunhyung; Frake, Annabel; Torregrossa, Mary M; He, Bin (2026) Cell-Type-Specific Bidirectional Modulation of the Cortico–Thalamo–Cortical Sensory Pathway by Transcranial Focused Ultrasound (tFUS) (Version draft) [Data set]. DANDI Archive. https://dandiarchive.org/dandiset/001877/draft",
+      "schemaKey": "Dandiset",
+      "identifier": "DANDI:001877",
+      "repository": "https://dandiarchive.org",
+      "contributor": [
+        {
+          "name": "Gao, Huan",
+          "email": "huangao@andrew.cmu.edu",
+          "roleName": [
+            "dcite:ContactPerson"
+          ],
+          "schemaKey": "Person",
+          "affiliation": [],
+          "includeInCitation": true
+        },
+        {
+          "name": "Ramachandran, Sandhya",
+          "roleName": [
+            "dcite:Author"
+          ],
+          "schemaKey": "Person",
+          "includeInCitation": true
+        },
+        {
+          "name": "Lee, Keunhyung",
+          "roleName": [
+            "dcite:Author"
+          ],
+          "schemaKey": "Person",
+          "includeInCitation": true
+        },
+        {
+          "name": "Frake, Annabel",
+          "roleName": [
+            "dcite:Author"
+          ],
+          "schemaKey": "Person",
+          "includeInCitation": true
+        },
+        {
+          "name": "Torregrossa, Mary M",
+          "roleName": [
+            "dcite:Author"
+          ],
+          "schemaKey": "Person",
+          "includeInCitation": true
+        },
+        {
+          "name": "He, Bin",
+          "roleName": [
+            "dcite:Author"
+          ],
+          "schemaKey": "Person",
+          "includeInCitation": true
+        },
+        {
+          "name": "Carnegie Mellon University",
+          "roleName": [
+            "dcite:Affiliation"
+          ],
+          "schemaKey": "Organization"
+        },
+        {
+          "name": "NIH NS124564",
+          "roleName": [
+            "dcite:Funder"
+          ],
+          "schemaKey": "Organization"
+        },
+        {
+          "name": "NIH NS131069",
+          "roleName": [
+            "dcite:Funder"
+          ],
+          "schemaKey": "Organization"
+        }
+      ],
+      "dateCreated": "2026-06-24T23:11:43.137495+00:00",
+      "description": "In this dataset, we recorded neuronal activities from cortical-thalamocortical (CTC) pathway, including the somatosensory cortex (S1) and posterior medial thalamic nucleus (POm). Neuronal responses and vibration-tactile stimulation evoked potentials (TEPs) were recorded during transcranial focused ultrasound stimulation (tFUS) delivered to S1 using a 128-element ultrasound transducer under various stimulation parameters, including different pulse repetition frequencies (PRFs), pulse durations (PDs), and pressure levels, with or without concurrent tactile stimulation of the hindpaw. Optogenetic tagging was used to identify CaMKII-positive excitatory pyramidal neurons, as well as PV-positive and SST-positive inhibitory interneurons by viral injection into S1. Optogenetic stimulation of S1 was alternated with ultrasound stimulation to classify neuronal subtypes while assessing their responses to tactile stimulation and tFUS parameters. In the POm, waveform features were used to classify putative excitatory neurons (i.e., regular-spiking units, RSUs) and inhibitory neurons (i.e., fast-spiking units, FSUs). Electrophysiological recordings were obtained using a 64-channel NeuroNexus optrode implanted in S1 and a 32-channel NeuroNexus silicon electrode implanted in the POm. Detailed description of this dataset can be found in the following publication. Please cite the paper if you would use a portion of the dataset. Gao H, Ramachandran S, Lee K, Frake A, Torregrossa MM & He B. \"Cell-Type-Specific Bidirectional Modulation of the Cortico–Thalamo–Cortical Sensory Pathway by Transcranial Focused Ultrasound (tFUS)\", in Brain Stimulation, 103151, 2026, doi: 10.1016/j.brs.2026.103151",
+      "assetsSummary": {
+        "schemaKey": "AssetsSummary",
+        "numberOfBytes": 0,
+        "numberOfFiles": 0
+      },
+      "schemaVersion": "0.7.0",
+      "ethicsApproval": [],
+      "wasGeneratedBy": [],
+      "relatedResource": [],
+      "manifestLocation": [
+        "https://api.dandiarchive.org/api/dandisets/001877/versions/draft/assets/"
+      ]
+    },
+    "observed_version_count": 1
+  },
+  "PMC_access_audit": {
+    "assigned_identifier": "PMC13401079",
+    "OA_API_error_code": "idIsNotOpenAccess",
+    "OA_API_message": "identifier 'PMC13401079' is not Open Access",
+    "Europe_PMC_fulltext_available": false,
+    "interpretation": "A PMCID assignment is not treated as an open full-text or raw-data grant."
+  },
+  "gates": {
+    "final_publication_metadata_verified": true,
+    "CC_BY_NC_ND_4_0_license_verified": true,
+    "PMC_identifier_assigned": true,
+    "PMC_open_access_package_available": false,
+    "official_supplement_downloaded_and_hashed": true,
+    "tactile_only_tFUS_only_combined_design_declared": true,
+    "cell_type_bidirectional_direction_available": true,
+    "measured_temperature_method_available": true,
+    "reported_temperature_table_values_available": false,
+    "dead_rat_vibration_recording_artifact_control_available": true,
+    "biological_vibration_route_excluded": false,
+    "auditory_route_excluded": false,
+    "tFUS_generated_somatosensory_route_isolated": false,
+    "DANDI_001877_valid_nonzero_assets_available": false,
+    "animal_level_raw_records_available": false,
+    "trial_level_spike_traces_available": false,
+    "direct_DN_subtype_response_available": false,
+    "parameter_transfer_to_DN_protocol_allowed": false,
+    "direct_DN_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  },
+  "mechanism_decision": {
+    "supported": [
+      "parameter_dependent_bidirectional_modulation_of_a_tactile_S1_POm_pathway",
+      "CaMKII_positive_S1_neurons_as_an_aggregate_directional_competitor",
+      "low_frequency_LFP_vibration_recording_artifact"
+    ],
+    "not_identified": [
+      "tFUS_evoked_peripheral_somatosensory_contribution",
+      "auditory_contribution",
+      "biological_vibration_pathway_after_recording_filter",
+      "direct_DN_subtype_response"
+    ],
+    "claim_boundary": "The final study establishes tactile-pathway interaction and a parameter-dependent bidirectional trend, while the dead-rat control characterizes a recording artifact. Filtering a dead-rat artifact does not exclude living peripheral mechanoreceptor or auditory pathways."
+  },
+  "required_next_actions": [
+    "Monitor DANDI 001877 until a nonzero valid version is published and then freeze new file hashes.",
+    "Request the omitted animal/trial-level S1 and POm spike data plus the temperature table values.",
+    "Add auditory-abolished and ultrasound-matched peripheral somatosensory-only controls.",
+    "Repeat the tactile-only, tFUS-only and combined design during DN subtype recording.",
+    "Do not transfer S1 or POm amplitudes into DN response surfaces."
+  ],
+  "source_hashes": {
+    "research/open_data_v47_s1_pom_final_access/derived/s1_pom_final_access_contract.json": "4f08a4e5f80729c3a2ebf206edf1a71be3a3bc867768bfa0bb2893dbf760a61e",
+    "research/open_data_v47_s1_pom_final_access/metadata/pubmed.xml": "9e0fc9fc28712ca4ea96cf0b66445e37e698ce1489761c5872e2c9621885b240",
+    "research/open_data_v47_s1_pom_final_access/metadata/crossref.json": "35f3163c7c7f42eb1513d15b47d9ccc592f05d4f822486a20296edf8b0c29572",
+    "research/open_data_v47_s1_pom_final_access/metadata/oa_package.xml": "db5d6eb5f4b0f27ef9606a79dcc200edc7150e7946fc7894e0c08922f83dffc2",
+    "research/open_data_v47_s1_pom_final_access/metadata/openalex.json": "66321ee38b513960b92ef3b2f74843de921a82bf0b0f713cea988b78520f5576",
+    "research/open_data_v47_s1_pom_final_access/metadata/sciencedirect_article.html": "68f57ff8a4f6843a503997ab362a79ff64605a1a159bfd1fc11195c482fadbcd",
+    "research/open_data_v47_s1_pom_final_access/metadata/dandi_001877_info.json": "c9e7d46d39c1747e5f173fbc614973b3aa5d80ecfee272bfee7b6f46a9611cef",
+    "research/open_data_v47_s1_pom_final_access/metadata/dandi_001877_draft.json": "4fdd6168d1613e34d882fb08e608e63544d7e21b27febb4af7254a1097c8127a",
+    "research/open_data_v47_s1_pom_final_access/metadata/dandi_001877_draft_assets.json": "0595424161ea863805d9b92c0e52d7aa1e3c46ec58cd8f0d6933759006a5fb74",
+    "research/open_data_v47_s1_pom_final_access/metadata/dandi_001877_versions.json": "289c7ad69bc2caeb0d343bf87d325874a37d3eb8bdc708f973581c80211dc870",
+    "research/open_data_v47_s1_pom_final_access/raw/mmc1.pdf": "0637656477d8bfe845868e7f90d47c309eb5f346aa94b414b4db07b49a61ae72",
+    "research/open_data_v47_s1_pom_final_access/raw/mmc1.txt": "c23ab15556fa304fe660cffa74ddf883fb4f44f8e90471e5ccac1e5572442107"
+  }
+}

@@ -1,0 +1,24 @@
+.....................................................F.................. [ 82%]
+...............                                                          [100%]
+=================================== FAILURES ===================================
+____________________ test_export_research_field_for_runtime ____________________
+tests/unit/test_acoustics3d_runtime_export.py:45: in test_export_research_field_for_runtime
+    export_research_field_for_runtime(source, scaffold, output)
+src/dn_sca_tus/acoustics3d/runtime_export.py:87: in export_research_field_for_runtime
+    source_pressure_kpa = float(handle.attrs["source_pressure_kpa"])
+h5py/_objects.pyx:54: in h5py._objects.with_phil.wrapper
+    ???
+h5py/_objects.pyx:55: in h5py._objects.with_phil.wrapper
+    ???
+/root/.cache/dn-sca-tus-arm64/lib/python3.10/site-packages/h5py/_hl/attrs.py:55: in __getitem__
+    attr = h5a.open(self._id, self._e(name))
+h5py/_objects.pyx:54: in h5py._objects.with_phil.wrapper
+    ???
+h5py/_objects.pyx:55: in h5py._objects.with_phil.wrapper
+    ???
+h5py/h5a.pyx:79: in h5py.h5a.open
+    ???
+E   KeyError: "Unable to synchronously open attribute (can't locate attribute: 'source_pressure_kpa')"
+=========================== short test summary info ============================
+FAILED tests/unit/test_acoustics3d_runtime_export.py::test_export_research_field_for_runtime
+1 failed, 86 passed, 12 warnings in 8.98s

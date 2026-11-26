@@ -1,0 +1,109 @@
+{
+  "model_contract": {
+    "capabilities": [
+      "three_class_dn",
+      "physiology_protocols_required"
+    ],
+    "parent_hashes": {},
+    "population_counts": {
+      "dn_excitatory_glutamatergic": 225,
+      "dn_inhibitory_local": 37,
+      "dn_inhibitory_nucleo_olivary": 112,
+      "io": 112,
+      "mossy_fibers": 100,
+      "purkinje_cell": 360
+    },
+    "configuration_sha256": "f1e4ad9bc228985efa35425da51b0a2c2b214ba75a12bd921468eefcd426363e"
+  },
+  "search_pattern": "/root/work/DN_SCA_TUS_open_source/research/modeling_revision_execution_v1/full_network_smoke/20261011T084316Z-mainline-normal_v2_candidate/data/input_scaffold.hdf5",
+  "selected_hdf5": "/root/work/DN_SCA_TUS_open_source/research/modeling_revision_execution_v1/full_network_smoke/20261011T084316Z-mainline-normal_v2_candidate/data/input_scaffold.hdf5",
+  "tus_enabled": false,
+  "params_json_path": "/root/work/DN_SCA_TUS_open_source/models/mainline/normal_v2_parameters.json",
+  "output_dir_tus": "/root/work/DN_SCA_TUS_open_source/research/modeling_revision_execution_v1/full_network_smoke/20261011T084316Z-mainline-normal_v2_candidate/data",
+  "output_filename_tus": "normal_v2.h5",
+  "output_dir_basal": "/root/work/DN_SCA_TUS_open_source/research/modeling_revision_execution_v1/full_network_smoke/20261011T084316Z-mainline-normal_v2_candidate/data",
+  "output_filename_basal": "normal_v2.h5",
+  "n_runs": 1,
+  "seed_base": 26101101,
+  "dry_run": false,
+  "module_name": "mainline.normal_v2_candidate",
+  "condition_scope": "normal",
+  "sim_param_overrides": {},
+  "base_pathology_overrides": {},
+  "base_pathology_label": "",
+  "readback_validate_overrides": true,
+  "readback_validation_targets": {
+    "I_e__dn_excitatory_glutamatergic": {
+      "tolerance": 1e-06
+    },
+    "I_e__dn_inhibitory_nucleo_olivary": {
+      "tolerance": 1e-06
+    },
+    "I_e__dn_inhibitory_local": {
+      "tolerance": 1e-06
+    },
+    "I_e__purkinje_cell": {
+      "tolerance": 1e-06
+    },
+    "I_e__io": {
+      "tolerance": 1e-06
+    },
+    "w__mossy_fibers_to_dn_excitatory_glutamatergic": {
+      "tolerance": 1e-06
+    },
+    "w__mossy_fibers_to_dn_inhibitory_nucleo_olivary": {
+      "tolerance": 1e-06
+    },
+    "w__mossy_fibers_to_dn_inhibitory_local": {
+      "tolerance": 1e-06
+    },
+    "w__mossy_fibers_to_purkinje": {
+      "tolerance": 1e-06
+    },
+    "w__io_to_purkinje": {
+      "tolerance": 1e-06
+    },
+    "w__purkinje_to_dn_excitatory_glutamatergic": {
+      "tolerance": 1e-06
+    },
+    "w__purkinje_to_dn_inhibitory_nucleo_olivary": {
+      "tolerance": 1e-06
+    },
+    "w__purkinje_to_dn_inhibitory_local": {
+      "tolerance": 1e-06
+    },
+    "w__dn_excitatory_to_inhibitory_local": {
+      "tolerance": 1e-06
+    },
+    "w__dn_excitatory_to_inhibitory_nucleo_olivary": {
+      "tolerance": 1e-06
+    },
+    "w__dn_inhibitory_local_to_excitatory": {
+      "tolerance": 1e-06
+    },
+    "w__dn_inhibitory_local_to_local": {
+      "tolerance": 1e-06
+    },
+    "w__dn_inhibitory_local_to_nucleo_olivary": {
+      "tolerance": 1e-06
+    },
+    "w__dn_rim_excitatory_to_excitatory": {
+      "tolerance": 1e-06
+    },
+    "w__io_to_dn_excitatory_glutamatergic": {
+      "tolerance": 1e-06
+    },
+    "w__io_to_dn_inhibitory_nucleo_olivary": {
+      "tolerance": 1e-06
+    },
+    "w__io_to_dn_inhibitory_local": {
+      "tolerance": 1e-06
+    },
+    "w__dn_inhibitory_nucleo_olivary_to_io": {
+      "tolerance": 1e-06
+    }
+  },
+  "readback_validation_require_clean": true,
+  "recording_mode": "full",
+  "removed_multimeter_count": 0
+}

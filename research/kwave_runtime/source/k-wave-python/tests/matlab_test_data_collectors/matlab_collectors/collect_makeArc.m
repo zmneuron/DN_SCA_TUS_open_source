@@ -1,0 +1,36 @@
+% makeArc([40, 40], [10, 10], 20, 39, [1, 30], 'Plot', true);
+% makeArc([40, 30], [10, 10], 20, 39, [1, 30], 'Plot', true);
+% makeArc([40, 30], [20, 15], 20, 39, [37, 12], 'Plot', true);
+% makeArc([40, 30], [20, 15], 20, 3, [37, 12], 'Plot', true);
+% makeArc([40, 30], [20, 15], 21, 21, [24, 24], 'Plot', true);
+
+
+all_params = { ...
+    {[40, 40], [10, 10], 20, 39, [1, 30]}, ...
+    {[40, 30], [10, 10], 20, 39, [1, 30]}, ...
+    {[40, 30], [20, 15], 20, 39, [37, 12]}, ...
+    {[40, 30], [20, 15], 20, 3, [37, 12]}, ...
+    {[40, 30], [20, 15], 21, 21, [24, 24]}, ...
+    {[40, 40], [10, 10], inf, 39, [1, 30]}, ...
+    {[40, 30], [10, 10], inf, 39, [1, 30]}, ...
+    {[40, 30], [20, 15], inf, 39, [37, 12]}, ...
+    {[40, 30], [20, 15], inf, 3, [37, 12]}, ...
+    {[40, 30], [20, 15], inf, 21, [24, 24]}, ...
+}; 
+
+recorder = utils.TestRecorder('collectedValues/makeArc.mat');
+for idx=1:length(all_params)
+    disp(idx);
+
+    params = all_params{idx};
+
+    recorder.recordVariable('params', params);
+    
+    arc = makeArc(params{:});
+
+    recorder.recordVariable('arc', arc);
+    
+    recorder.increment()
+end
+
+recorder.saveRecordsToDisk();

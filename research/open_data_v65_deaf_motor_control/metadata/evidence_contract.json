@@ -1,0 +1,64 @@
+{
+  "contract_version": "v65.1",
+  "status": "frozen_before_deaf_motor_control_extraction",
+  "frozen_date": "2026-08-02",
+  "question": "Does a file-backed animal hearing-ablation study show that ultrasound-evoked motor responses persist when peripheral auditory activation is removed?",
+  "publication": {
+    "doi": "10.1016/j.brs.2019.03.005",
+    "pmid": "30880027",
+    "pmcid": "PMC6592746",
+    "biostudies_accession": "S-EPMC6592746",
+    "title": "Elimination of peripheral auditory pathway activation does not affect motor responses from ultrasound neuromodulation",
+    "species": "mouse",
+    "article_access": "PMC author manuscript; OA API reports idIsNotOpenAccess",
+    "supplement_access": "publicly downloadable from BioStudies",
+    "supplement_reuse_license": null
+  },
+  "published_design": {
+    "total_animals": 32,
+    "normal_hearing_wt": 21,
+    "deaf_triobp": 7,
+    "deaf_samba_loxhd1": 4,
+    "sex": "female",
+    "age_weeks": "8-12",
+    "center_frequency_hz": 500000,
+    "comparison_arms": [
+      "normal hearing WT",
+      "TRIOBP genetically deaf",
+      "Samba LOXHD1 genetically deaf",
+      "rectangular-envelope ultrasound",
+      "smoothed-envelope ultrasound",
+      "pulsed 1.5 kHz PRF ultrasound",
+      "pulsed 8.0 kHz PRF ultrasound",
+      "auditory click",
+      "sham"
+    ],
+    "readouts": [
+      "auditory brainstem response",
+      "forelimb electromyography success rate",
+      "EMG latency",
+      "EMG duration",
+      "hydrophone field and envelope waveform"
+    ]
+  },
+  "pre_registered_decision_rules": {
+    "motor_response_persistence_in_deaf_mice_excludes_peripheral_auditory_necessity_for_reported_motor_effect": true,
+    "motor_response_persistence_identifies_direct_neural_target": false,
+    "motor_response_persistence_excludes_somatosensory_or_vestibular_routes": false,
+    "group_mean_and_sem_figures_are_animal_level_raw_data": false,
+    "figure_digitization_may_create_formal_response_surface": false,
+    "public_download_without_license_allows_derivative_training": false,
+    "mouse_motor_result_may_transfer_to_rat_DN_subtypes": false
+  },
+  "formal_upgrade_requirements": [
+    "animal-level EMG traces and trial identifiers",
+    "animal-level ABR traces and hearing thresholds",
+    "WT and both deaf-genotype pairing metadata",
+    "stimulus TTL and exact waveform per trial",
+    "local pressure and skull-coupled field per animal",
+    "somatosensory and vestibular matched controls",
+    "off-focus and sham pairing",
+    "reusable raw-data license",
+    "rat DN_E, DN_I_local and DN_I_NO recordings"
+  ]
+}

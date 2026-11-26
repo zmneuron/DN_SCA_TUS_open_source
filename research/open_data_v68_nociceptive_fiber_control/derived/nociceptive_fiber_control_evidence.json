@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "evidence_id": "open_data_v68_nociceptive_fiber_control",
+  "status": "abstract_level_nociceptive_fiber_selectivity_reported_without_full_methods_raw_data_or_dn_transfer",
+  "publication": {
+    "doi": "10.64898/2026.05.21.727004",
+    "pmid": "42244643",
+    "pmcid": "PMC13232150",
+    "version": 2,
+    "version_date": "2026-07-22",
+    "license": "CC BY-NC-ND 4.0"
+  },
+  "abstract_audit": {
+    "rat_hindpaw_incision_model_reported": true,
+    "sciatic_nerve_target_reported": true,
+    "parameters_iteratively_adjusted_reported": true,
+    "six_randomized_groups_reported": true,
+    "nociceptive_behavior_inhibition_reported": true,
+    "motor_and_nonpain_sparing_reported": true,
+    "full_text_pdf_only_notice_present": true
+  },
+  "access_audit": {
+    "pmc_oa_listing_declares_pdf_and_tgz": true,
+    "pmc_pdf_status_codes": [
+      200
+    ],
+    "pmc_pdf_response_is_pdf": false,
+    "oa_pdf_https_status_codes": [
+      404
+    ],
+    "oa_pdf_response_is_pdf": false,
+    "oa_package_https_status_codes": [
+      404
+    ],
+    "oa_package_response_is_gzip": false,
+    "biorxiv_pdf_status_codes": [
+      403
+    ],
+    "biorxiv_response_is_pdf": false,
+    "highwire_status_codes": [
+      403
+    ],
+    "complete_full_text_retrieved": false
+  },
+  "repository_audit": {
+    "biostudies_result_count": 0,
+    "zenodo_result_count": 0,
+    "github_repository_result_count": 0,
+    "animal_level_raw_repository_verified": false
+  },
+  "gates": {
+    "publication_identity_verified": true,
+    "abstract_level_selective_nociceptive_inhibition_reported": true,
+    "motor_and_nonpain_behavior_sparing_reported": true,
+    "parameters_iteratively_adjusted": true,
+    "preregistered_parameter_window_verified": false,
+    "complete_methods_retrieved": false,
+    "animal_level_raw_records_available": false,
+    "protocol_matched_somatosensory_only_control_available": false,
+    "all_somatosensory_routes_excluded": false,
+    "direct_neural_route_identified": false,
+    "direct_DN_subtype_response_available": false,
+    "parameter_transfer_to_DN_protocol_allowed": false,
+    "direct_DN_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  },
+  "mechanism_competition": {
+    "retained_constraint": "Somatosensory confounding must be decomposed by fiber class; A-delta/C nociceptive, A-beta non-nociceptive and A-alpha motor pathways cannot be represented as one interchangeable sensory scalar.",
+    "identified_mechanisms": [],
+    "claim_boundary": "The preprint abstract reports selective behavioral inhibition of peripheral nociceptive fibers while sparing motor and non-pain sensory behaviors, but parameters were iteratively adjusted. Complete methods, exact waveform values, animal-level raw records and a protocol-matched DN experiment were not retrieved, so the result is a control-design prior only."
+  },
+  "required_next_actions": [
+    "complete methods and exact waveform parameters",
+    "animal_id and trial_id",
+    "raw thermal, mechanical, flexion and extension measurements",
+    "prespecified pilot-versus-validation split",
+    "local nerve pressure and temperature measurements",
+    "histology and nerve injury assessment",
+    "reusable raw-data license and SHA-256",
+    "protocol-matched application during DN recording"
+  ],
+  "source_hashes": {
+    "research/open_data_v68_nociceptive_fiber_control/metadata/evidence_contract.json": "0a4019a35251600f66dca99d73fbd2e3231e761e5bc19cf8b6e3a3d843c09b3a",
+    "research/open_data_v68_nociceptive_fiber_control/metadata/pubmed_42244643.xml": "18221e4914d157b8603d38147e63bbf02946c0654699303ee5d0b2ce44dae686",
+    "research/open_data_v68_nociceptive_fiber_control/metadata/europepmc_42244643_core.json": "30a558ee9d540654ba5d0ea70e7445c5e5ec259c57a623f14f26a00db61d726f",
+    "research/open_data_v68_nociceptive_fiber_control/metadata/PMC13232150_article.html": "0d50d689c7bc39200a9426e84d79376c99c903eb494a74a2435799c4abe5786a",
+    "research/open_data_v68_nociceptive_fiber_control/metadata/PMC13232150_oa_file.xml": "61b60d5560061d09b53881c1519c8f3f04173b875364337b835c9a17290cbc09",
+    "research/open_data_v68_nociceptive_fiber_control/metadata/crossref_10.64898_2026.05.21.727004.json": "e0bb9b629ca3dea30e596ca4abeda76fc4ddb2dda3c1325f2417bf044dc82669",
+    "research/open_data_v68_nociceptive_fiber_control/metadata/openalex_10.64898_2026.05.21.727004.json": "8d756bc3d36dd9bc02cf37c43af3a3373107b5289946b486ead3556a5ce22302",
+    "research/open_data_v68_nociceptive_fiber_control/metadata/search/biostudies.json": "6222154f7254e43495f787267c79ece0fede12232145f0651a21e58dbe8c7909",
+    "research/open_data_v68_nociceptive_fiber_control/metadata/search/zenodo.json": "a54bb473b28f232c0832673ee1ba0acd30228354761693e87406a05bc4f4be30",
+    "research/open_data_v68_nociceptive_fiber_control/metadata/search/github.json": "08c082fdf7ca87ba911a2aabb0f0cf2d3e482a6feeaac9713e4578c20b2600b2",
+    "research/open_data_v68_nociceptive_fiber_control/metadata/access_probes/pmc_pdf.headers": "5e89a232c4b9958f9145ff531f0f8f2ef3061a74e803398fed4c2f3a9999073a",
+    "research/open_data_v68_nociceptive_fiber_control/metadata/access_probes/pmc_pdf.body.html": "1e2f39d3b3c55af7a230e07162e70a4afcc59c67055ac5c9f03df48d463c036d",
+    "research/open_data_v68_nociceptive_fiber_control/metadata/access_probes/oa_pdf_https.headers": "a592d1f0ad8002e37b3fc8a54a03b69e804d938272f91bed6e2549356cdfec81",
+    "research/open_data_v68_nociceptive_fiber_control/metadata/access_probes/oa_pdf_https.body": "04b10f58e3f1340fc897c7057a0001c82ebd216d8ced1a96a2f05676b5d22494",
+    "research/open_data_v68_nociceptive_fiber_control/metadata/access_probes/oa_package_https.headers": "7b24687d116e29373982aa78a3d385b5cd2e90b16485619c55ba6a9b865a5dfa",
+    "research/open_data_v68_nociceptive_fiber_control/metadata/access_probes/oa_package_https.body": "04b10f58e3f1340fc897c7057a0001c82ebd216d8ced1a96a2f05676b5d22494",
+    "research/open_data_v68_nociceptive_fiber_control/metadata/access_probes/biorxiv_pdf.headers": "bf7fe3035ef07b5e1bfdb5ed0efc4481fbc4fffdffadf6bfde02f2ded1713354",
+    "research/open_data_v68_nociceptive_fiber_control/metadata/access_probes/biorxiv_pdf.body.html": "f6d4c981ee26783086a1d39b119b408b0a3c3735f3e10aaf7c15d23520376a3e",
+    "research/open_data_v68_nociceptive_fiber_control/metadata/access_probes/highwire.headers": "4249c13f313a6b4b7f779e0a825e82c87a26eaf121988eea919833dd9b9c116d",
+    "research/open_data_v68_nociceptive_fiber_control/metadata/access_probes/highwire.body.json": "7e5cbe9ff3179341c529736edf57766f0d9d323dee2103d53e92f4d24bcac468"
+  }
+}

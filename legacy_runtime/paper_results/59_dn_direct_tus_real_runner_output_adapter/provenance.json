@@ -1,0 +1,23 @@
+{
+  "generated_at_utc": "2026-06-15T03:43:49Z",
+  "module": "59_dn_direct_tus_real_runner_output_adapter",
+  "seed": 590001,
+  "outputs": {
+    "mapping_contract": "source-workspace:\\paper_results\\59_dn_direct_tus_real_runner_output_adapter\\dn59_mapping_contract.csv",
+    "adapted_trajectory": "source-workspace:\\paper_results\\59_dn_direct_tus_real_runner_output_adapter\\real_trajectory_input_adapted.csv",
+    "adapter_audit": "source-workspace:\\paper_results\\59_dn_direct_tus_real_runner_output_adapter\\dn59_adapter_audit.csv",
+    "hash_audit": "source-workspace:\\paper_results\\59_dn_direct_tus_real_runner_output_adapter\\dn59_trajectory_hash_audit.csv",
+    "unit_audit": "source-workspace:\\paper_results\\59_dn_direct_tus_real_runner_output_adapter\\dn59_unit_audit.csv",
+    "paired_group_audit": "source-workspace:\\paper_results\\59_dn_direct_tus_real_runner_output_adapter\\dn59_paired_group_audit.csv",
+    "summary": "source-workspace:\\paper_results\\59_dn_direct_tus_real_runner_output_adapter\\dn59_real_runner_output_adapter_summary.json",
+    "report": "source-workspace:\\paper_results\\59_dn_direct_tus_real_runner_output_adapter\\dn59_real_runner_output_adapter_report_zh.md",
+    "boundary": "source-workspace:\\paper_results\\59_dn_direct_tus_real_runner_output_adapter\\dn59_real_runner_output_adapter_boundary_zh.md",
+    "provenance": "source-workspace:\\paper_results\\59_dn_direct_tus_real_runner_output_adapter\\provenance.json"
+  },
+  "source_paths": {
+    "raw_input": "source-workspace:\\paper_results\\59_dn_direct_tus_real_runner_output_adapter\\real_runner_raw_output.csv",
+    "dn58_field_contract": "source-workspace:\\paper_results\\58_dn_direct_tus_real_trajectory_pack_contract\\dn58_real_trajectory_field_contract.csv",
+    "dn58_template": "source-workspace:\\paper_results\\58_dn_direct_tus_real_trajectory_pack_contract\\real_trajectory_input_template.csv"
+  },
+  "claim_boundary": "real runner output adapter only; no network run, no DN58/DN57 scoring, no accepted windows"
+}

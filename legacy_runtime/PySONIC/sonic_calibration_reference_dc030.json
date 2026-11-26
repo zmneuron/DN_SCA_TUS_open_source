@@ -1,0 +1,107 @@
+{
+  "generated_at_utc": "2026-04-11T10:48:36Z",
+  "calibration_source": "PySONIC sensitivity_sonic_results.csv + equivalent_current_mapping.csv (duty-scaled whole-cell back-fit; local electrical reference)",
+  "target_duty_cycle": 0.3,
+  "reference_duty_cycle_for_current_mapping": 1.0,
+  "reference_carrier_hz": 500000.0,
+  "sonophore_radius_nm": 32.0,
+  "reference_files": {
+    "sensitivity_sonic_results_csv": "source-workspace:/PySONIC/sensitivity_sonic_results.csv",
+    "equivalent_current_mapping_csv": "source-workspace:/PySONIC/equivalent_current_mapping.csv"
+  },
+  "families": {
+    "purkinje_cell": {
+      "family": "purkinje_cell",
+      "pysonic_reference": "PurkinjeNew",
+      "polarity": "depolarizing",
+      "gain_pA_per_kpa": 12.878369905956113,
+      "bias_pA": 0.0,
+      "c_m_pF": 334.0,
+      "cm0_f_per_m2": 0.0116,
+      "equivalent_area_m2": 2.8793103448275864e-08,
+      "target_duty_cycle": 0.3,
+      "duty_scale_vs_reference": 0.28873239436619713,
+      "last_zero_pressure_kpa": 50.0,
+      "first_positive_pressure_kpa": 100.0,
+      "response_span_hz": 204.99999999999997,
+      "fit_rmse_pA": 1203.4467556526306,
+      "fit_points": [
+        {
+          "pressure_kpa": 100.0,
+          "eq_current_density_ref_mA_per_m2": 360.0,
+          "eq_current_density_target_mA_per_m2": 103.94366197183096,
+          "eq_current_pA": 2992.860611947547
+        },
+        {
+          "pressure_kpa": 200.0,
+          "eq_current_density_ref_mA_per_m2": 490.00000000000006,
+          "eq_current_density_target_mA_per_m2": 141.4788732394366,
+          "eq_current_pA": 4073.615832928607
+        },
+        {
+          "pressure_kpa": 300.0,
+          "eq_current_density_ref_mA_per_m2": 553.3333333333333,
+          "eq_current_density_target_mA_per_m2": 159.7652582159624,
+          "eq_current_pA": 4600.137607252711
+        },
+        {
+          "pressure_kpa": 400.0,
+          "eq_current_density_ref_mA_per_m2": 596.6666666666667,
+          "eq_current_density_target_mA_per_m2": 172.27699530516432,
+          "eq_current_pA": 4960.389347579732
+        },
+        {
+          "pressure_kpa": 500.0,
+          "eq_current_density_ref_mA_per_m2": 626.6666666666667,
+          "eq_current_density_target_mA_per_m2": 180.9389671361502,
+          "eq_current_pA": 5209.79439857536
+        }
+      ],
+      "calibration_note": "Purkinje gain was obtained by duty-scaling the local PySONIC equivalent-current mapping with PurkinjeNew recruitment tables, then converting current density to whole-cell current using NEST C_m and literature Cm0. The equivalent-current table is a local electrical back-fit reference rather than a direct Purkinje current recording."
+    },
+    "dn_excitatory_glutamatergic": {
+      "family": "dn_excitatory_glutamatergic",
+      "pysonic_reference": "DCN_Proj",
+      "polarity": "hyperpolarizing",
+      "gain_pA_per_kpa": 0.0,
+      "bias_pA": 0.0,
+      "c_m_pF": 142.0,
+      "cm0_f_per_m2": 0.01,
+      "equivalent_area_m2": 1.42e-08,
+      "target_duty_cycle": 0.3,
+      "duty_scale_vs_reference": 1.0,
+      "last_zero_pressure_kpa": null,
+      "first_positive_pressure_kpa": null,
+      "response_span_hz": 0.0,
+      "fit_rmse_pA": 0.0,
+      "fit_points": [],
+      "calibration_note": "Direct dentate surrogate gain is constrained to zero because the local PySONIC DCN_Proj/DCN_Int recruitment tables are pressure-flat across the scanned 50-500 kPa range."
+    },
+    "dn_inhibitory_gabaergic": {
+      "family": "dn_inhibitory_gabaergic",
+      "pysonic_reference": "DCN_Int",
+      "polarity": "hyperpolarizing",
+      "gain_pA_per_kpa": 0.0,
+      "bias_pA": 0.0,
+      "c_m_pF": 45.0,
+      "cm0_f_per_m2": 0.01,
+      "equivalent_area_m2": 4.5e-09,
+      "target_duty_cycle": 0.3,
+      "duty_scale_vs_reference": 1.0,
+      "last_zero_pressure_kpa": null,
+      "first_positive_pressure_kpa": null,
+      "response_span_hz": 0.0,
+      "fit_rmse_pA": 0.0,
+      "fit_points": [],
+      "calibration_note": "Direct dentate surrogate gain is constrained to zero because the local PySONIC DCN_Proj/DCN_Int recruitment tables are pressure-flat across the scanned 50-500 kPa range."
+    }
+  },
+  "suggested_config": {
+    "sonic_pc_gain_pA_per_kpa": 12.878369905956113,
+    "sonic_dn_gain_pA_per_kpa": 0.0,
+    "sonic_pc_bias_pA": 0.0,
+    "sonic_dn_bias_pA": 0.0,
+    "sonic_calibration_source": "PySONIC sensitivity_sonic_results.csv + equivalent_current_mapping.csv (duty-scaled whole-cell back-fit; local electrical reference); duty_cycle=0.300; pc_scale=0.2887"
+  },
+  "method_note": "Phase-3 keeps the surrogate current architecture but replaces handwritten gains with a PySONIC-derived coefficient. Purkinje gain is non-zero; dentate direct gain remains zero until a pressure-dependent DCN PySONIC current map is available."
+}

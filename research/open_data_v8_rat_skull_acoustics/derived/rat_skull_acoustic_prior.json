@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "generated_date": "2026-07-30",
+  "dataset_id": "pmc12721916-rat-skull-acoustic-aggregate-v1",
+  "source_doi": "10.34133/adi.0122",
+  "source_pmid": "41438632",
+  "source_pmcid": "PMC12721916",
+  "source_status": "NIH_public_access_author_manuscript",
+  "reuse_status": "local_research_analysis_only_license_not_asserted",
+  "evidence_status": "real_ex_vivo_rat_skull_hydrophone_aggregate_raw_scans_upon_request",
+  "data_availability": {
+    "public_author_manuscript_pdf": true,
+    "public_raw_pressure_scans": false,
+    "statement": "Available upon request.",
+    "scan_count_reported": 30
+  },
+  "experiment": {
+    "skull_count": 2,
+    "state": "ex_vivo_rat_skullcaps_in_water",
+    "frequency_hz": [
+      1000000.0,
+      1500000.0,
+      2250000.0
+    ],
+    "focus_offsets_from_skull_m": [
+      0.003,
+      0.005,
+      0.007
+    ],
+    "hydrophone": "ONDA HNR-0500 needle hydrophone",
+    "hydrophone_frequency_range_hz": [
+      250000.0,
+      10000000.0
+    ],
+    "measurement": "3D-stage raster scans of lateral and axial acoustic pressure fields",
+    "single_measurement_per_condition": true,
+    "typical_measurement_uncertainty_fraction": 0.1,
+    "thermal_effects_evaluated": false
+  },
+  "skull_aggregate": [
+    {
+      "skull_id": "Skull_1",
+      "thickness_mm": 0.65,
+      "lateral_transmission_loss_percent_mean": 57.11,
+      "lateral_transmission_loss_percent_sd": 4.58,
+      "lateral_pressure_ratio_percent_mean": 60.5,
+      "axial_pressure_ratio_percent_mean": 59.18,
+      "fwhm_x_increase_percent_mean": 12.63,
+      "fwhm_y_increase_percent_mean": 4.69,
+      "focal_shift_mm_mean": 0.0,
+      "focal_shift_mm_sd": 1.6
+    },
+    {
+      "skull_id": "Skull_2",
+      "thickness_mm": 0.98,
+      "lateral_transmission_loss_percent_mean": 75.09,
+      "lateral_transmission_loss_percent_sd": 12.03,
+      "lateral_pressure_ratio_percent_mean": 44.11,
+      "axial_pressure_ratio_percent_mean": 43.5,
+      "fwhm_x_increase_percent_mean": 22.34,
+      "fwhm_y_increase_percent_mean": 6.25,
+      "focal_shift_mm_mean": 0.0,
+      "focal_shift_mm_sd": 2.08
+    }
+  ],
+  "frequency_aggregate": [
+    {
+      "frequency_hz": 1000000.0,
+      "f_number": 1.02,
+      "lateral_transmission_loss_percent_mean": 55.67,
+      "lateral_pressure_ratio_percent_mean": 62.88,
+      "axial_pressure_ratio_percent_mean": 61.67,
+      "fwhm_x_increase_percent_mean": 4.64,
+      "fwhm_y_increase_percent_mean": 2.58,
+      "focal_shift_mm_mean": 0.2
+    },
+    {
+      "frequency_hz": 1500000.0,
+      "f_number": 0.79,
+      "lateral_transmission_loss_percent_mean": 68.49,
+      "lateral_pressure_ratio_percent_mean": 51.3,
+      "axial_pressure_ratio_percent_mean": 50.96,
+      "fwhm_x_increase_percent_mean": 10.73,
+      "fwhm_y_increase_percent_mean": 6.08,
+      "focal_shift_mm_mean": -0.6
+    },
+    {
+      "frequency_hz": 2250000.0,
+      "f_number": 1.77,
+      "lateral_transmission_loss_percent_mean": 74.14,
+      "lateral_pressure_ratio_percent_mean": 42.75,
+      "axial_pressure_ratio_percent_mean": 41.4,
+      "fwhm_x_increase_percent_mean": 37.07,
+      "fwhm_y_increase_percent_mean": 7.76,
+      "focal_shift_mm_mean": 0.4
+    }
+  ],
+  "constraints": [
+    "Rat skull transmission cannot be represented by a fixed free-field pressure scaling.",
+    "Skull thickness and morphology require subject-specific uncertainty or calibration.",
+    "Frequency-dependent attenuation and beam broadening must be represented in acoustic sensitivity analyses.",
+    "A focal-position uncertainty envelope of at least the observed millimeter-scale shift is required for research simulations."
+  ],
+  "allowed_uses": [
+    "Priors for rat-skull attenuation, broadening and focal-shift uncertainty.",
+    "Reject acoustic models that ignore skull-dependent pressure loss.",
+    "Design hydrophone and grid-convergence acceptance criteria."
+  ],
+  "forbidden_uses": [
+    "Declare a registered DN-selective 3D acoustic field.",
+    "Infer PC P95 to DN P50 selectivity from aggregate skull transmission.",
+    "Extrapolate the 1-2.25 MHz table quantitatively to 350 or 500 kHz without a validated model.",
+    "Pass thermal or mechanical-index safety gates.",
+    "Promote a formal DN-TUS candidate."
+  ],
+  "source_hashes": {
+    "research/open_data_v8_rat_skull_acoustics/raw/PMC12721916.pdf": "0ad3911d463c74b4055354023c44d2bf221436867c8b888ff55c408c87d3777a",
+    "research/open_data_v8_rat_skull_acoustics/metadata/PMC12721916_text.txt": "bc0c110ea6a2fd96316b78903ac25fb1c925502b311d24a940d88c2edb742705",
+    "research/open_data_v8_rat_skull_acoustics/metadata/europepmc_search.json": "efb21046793000ad3f2f8a44151cdea17117148886c0b5824d5803196148670d"
+  }
+}

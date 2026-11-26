@@ -1,0 +1,92 @@
+/root/.cache/dn-sca-tus-arm64/lib/python3.10/site-packages/bsb/_package_spec.py:54: PackageRequirementWarning:Installed version of 'cerebellar-models' (0.12.0) does not match requirements: 'cerebellar-models~=0.7.0'. You may experience errors or differences in results.
+/root/.cache/dn-sca-tus-arm64/lib/python3.10/site-packages/bsb/_package_spec.py:54: PackageRequirementWarning:Installed version of 'bsb' (7.3.1) does not match requirements: 'bsb~=6.0'. You may experience errors or differences in results.
+/root/.cache/dn-sca-tus-arm64/lib/python3.10/site-packages/bsb/_package_spec.py:54: PackageRequirementWarning:Installed version of 'bsb-nest' (7.3.1) does not match requirements: 'bsb-nest~=6.0'. You may experience errors or differences in results.
+
+Oct 11 08:43:19 Install [Info]: 
+    loaded module 
+    /root/work/DN_SCA_TUS_open_source/.local/nest_module/cerebmodule.so
+/root/.cache/dn-sca-tus-arm64/lib64/python3.10/site-packages/nest/lib/hl_api_helper.py:114: UserWarning:
+Models is deprecated and will be removed in a future version of NEST.
+Please use nest.node_models or nest.synapse_models instead!
+
+Oct 11 08:43:19 eglif_cond_alpha_multisyn_ca [Warning]: 
+    Simulation resolution has changed. Internal state and parameters of the 
+    model have been reset!
+
+Oct 11 08:43:19 eglif_cond_alpha_multisyn_ca_dn_tus [Warning]: 
+    Simulation resolution has changed. Internal state and parameters of the 
+    model have been reset!
+
+Oct 11 08:43:19 eglif_cond_alpha_multisyn [Warning]: 
+    Simulation resolution has changed. Internal state and parameters of the 
+    model have been reset!
+
+Oct 11 08:43:19 SimulationManager::set_status [Info]: 
+    Temporal resolution changed from 0.1 to 0.1 ms.
+🚀 Processing: /root/work/DN_SCA_TUS_open_source/research/modeling_revision_execution_v1/full_network_smoke/20261011T084316Z-mainline-normal_v2_candidate/data/input_scaffold.hdf5 [run 1/1, seed_python=26101101, seed_nest=26101102]
+1. Loading Scaffold...
+   [Seed] kernel_rng_seed=26101102, sim_config.seed=26101102, applied=True
+   [Duration] Extended simulation and baseline sources to 1500.0 ms (3 source devices).
+2. Preparing NEST Network (adapter.prepare)...
+   ✅ NEST Network Created.
+3. Mapping GIDs by signature...
+[08:43:20] [NEST38_ROBUST] Scanning 968 nodes via batch extraction...
+[08:43:24] [NEST38_ROBUST] Non-EGLIF node models: {'parrot_neuron': 100, 'poisson_generator': 3, 'spike_recorder': 9, 'multimeter': 10}
+[08:43:24] [NEST38_ROBUST] Found 846 eglif models.
+[08:43:24] [NEST38_ROBUST]   Mapped dn_inhibitory_nucleo_olivary: 112 gids
+[08:43:24] [NEST38_ROBUST]   Mapped dn_inhibitory_local: 37 gids
+[08:43:24] [NEST38_ROBUST]   Mapped dn_excitatory_glutamatergic: 225 gids
+[08:43:24] [NEST38_ROBUST]   Mapped io: 112 gids
+[08:43:24] [NEST38_ROBUST]   Mapped purkinje_cell: 360 gids
+[08:43:24] [NEST38_ROBUST]   Mapped mossy_fibers: 100 gids
+   ✅ [TUS] Signature-mapped dn_inhibitory_nucleo_olivary: 112 gids
+   ✅ [TUS] Signature-mapped dn_inhibitory_local: 37 gids
+   ✅ [TUS] Signature-mapped dn_excitatory_glutamatergic: 225 gids
+   ✅ [TUS] Signature-mapped io: 112 gids
+   ✅ [TUS] Signature-mapped purkinje_cell: 360 gids
+   ✅ [TUS] Signature-mapped mossy_fibers: 100 gids
+   🔧 [HOTFIX] Manually attaching spike_recorder to 112 IO neurons...
+4. Loading optimized parameters...
+   ✅ Loaded 28 optimized parameters from normal_v2_parameters.json
+   [BasePathology] Applied paired baseline overrides: 
+   [Canonical] Applied explicit simulation parameter overrides: 
+5. [BASAL] TUS disabled: using basal activity (clean tuning).
+6. Applying parameter overrides...
+[08:43:24] [NEST38_ROBUST] --- Applying Overrides ---
+[08:43:24] [NEST38_ROBUST]   [Override] Setting I_e for dn_excitatory_glutamatergic to 183.0
+[08:43:24] [NEST38_ROBUST]   [Override] Setting I_e for dn_inhibitory_nucleo_olivary to -9.0
+[08:43:24] [NEST38_ROBUST]   [Override] Setting I_e for dn_inhibitory_local to 70.0
+[08:43:24] [NEST38_ROBUST]   [Override] Setting I_e for purkinje_cell to 710.0
+[08:43:24] [NEST38_ROBUST]   [Override] Setting I_e for io to 590.4
+[08:43:24] [NEST38_ROBUST]   [Override] Setting V_th for io to -39.9
+[08:43:24] [NEST38_ROBUST]   [Override] Setting lambda_0 for io to 0.21
+[08:43:25] [NEST38_ROBUST]   [Override] Setting rate for background_noise_full to 15.0
+[08:43:25] [NEST38_ROBUST]   [Override] Setting rate for dn_e_poisson_excitation_full to 18.0
+[08:43:25] [NEST38_ROBUST]   [Override] Setting rate for io_poisson_input_full to 0.1
+[08:43:25] [NEST38_ROBUST]   [Readback] Validation summary: pass=23, warn=0, missing=0
+[08:43:25] [NEST38_ROBUST]   ✅ Applied: 5 I_e, 18 Weights, 3 Rates.
+   ✅ Parameter overrides applied successfully.
+   [Readback] pass=23, warn=0, missing=0
+7. Simulating for 1500.0ms...
+8. Writing labeled results to: /root/work/DN_SCA_TUS_open_source/research/modeling_revision_execution_v1/full_network_smoke/20261011T084316Z-mainline-normal_v2_candidate/data/normal_v2.h5
+   💾 [Spikes] Saved unknown_948_spike_recorder (20 evts)
+   💾 [Spikes] Saved unknown_950_spike_recorder (31 evts)
+   💾 [Spikes] Saved unknown_952_spike_recorder (0 evts)
+   💾 [Spikes] Saved Mossy_953_spike_recorder (2246 evts)
+   💾 [Spikes] Saved dn_excitatory_glutamatergic_954_spike_recorder (22193 evts)
+   💾 [Analog] Saved dn_excitatory_glutamatergic_955_multimeter (3374775 pts)
+   💾 [Analog] Saved dn_excitatory_glutamatergic_956_multimeter (3374775 pts)
+   💾 [Spikes] Saved IO_957_spike_recorder (222 evts)
+   💾 [Analog] Saved IO_958_multimeter (1679888 pts)
+   💾 [Analog] Saved IO_959_multimeter (1679888 pts)
+   💾 [Spikes] Saved Purkinje_960_spike_recorder (31593 evts)
+   💾 [Analog] Saved Purkinje_961_multimeter (5399640 pts)
+   💾 [Analog] Saved Purkinje_962_multimeter (5399640 pts)
+   💾 [Spikes] Saved dn_inhibitory_nucleo_olivary_963_spike_recorder (4995 evts)
+   💾 [Analog] Saved dn_inhibitory_nucleo_olivary_964_multimeter (1679888 pts)
+   💾 [Analog] Saved dn_inhibitory_nucleo_olivary_965_multimeter (1679888 pts)
+   💾 [Spikes] Saved dn_inhibitory_local_966_spike_recorder (757 evts)
+   💾 [Analog] Saved dn_inhibitory_local_967_multimeter (554963 pts)
+   💾 [Analog] Saved dn_inhibitory_local_968_multimeter (554963 pts)
+   💾 [Spikes] Saved IO_969_spike_recorder (222 evts)
+✅ Done.

@@ -1,0 +1,50 @@
+block,criterion,pass_status,observed,expected,rejection_reason
+acoustic_dose,row_count,false,0,>=15,minimum_real_rows_not_met
+acoustic_dose,required_fields,false,missing_rows,all template fields present and non-empty,missing_rows
+acoustic_dose,units,false,missing_rows,"kPa, Hz, fraction, ms, mm, voxel index, mask fraction",missing_rows
+acoustic_dose,provenance,false,missing_rows,skull_aware_simulation;atlas_skull_aware_simulation;experimentally_measured_field,missing_rows
+acoustic_dose,parameter_coverage,false,missing_rows,pressure=25;50;75;100;150; PRF=100;300;700;1000;1800; duty=0.05;0.10;0.30;0.50;0.90; duration=100;500;1000,pressure=25;50;75;100;150; PRF=100;300;700;1000;1800; duty=0.05;0.10;0.30;0.50;0.90; duration=100;500;1000
+acoustic_dose,negative_controls,false,,"sham field, off-target PC mask, focus shifted outside DN, free-field versus skull-aware comparison",missing_controls:sham field|off-target PC mask|focus shifted outside DN|free-field versus skull-aware comparison
+acoustic_dose,heldout_split,false,missing_rows,train and heldout split locked before model fit,missing_rows
+safety,row_count,false,0,>=15,minimum_real_rows_not_met
+safety,required_fields,false,missing_rows,all template fields present and non-empty,missing_rows
+safety,units,false,missing_rows,"degC, MI, TI, W/cm2, ms, CEM43 if available",missing_rows
+safety,provenance,false,missing_rows,thermal_simulation;experimentally_measured_temperature;validated_safety_model,missing_rows
+safety,parameter_coverage,false,missing_rows,pressure=25;50;75;100;150; PRF=100;300;700;1000;1800; duty=0.05;0.10;0.30;0.50;0.90; duration=100;500;1000,pressure=25;50;75;100;150; PRF=100;300;700;1000;1800; duty=0.05;0.10;0.30;0.50;0.90; duration=100;500;1000
+safety,negative_controls,false,,"zero-output transducer, sham exposure, high-duty rejected sentinel, off-target thermal hotspot audit",missing_controls:zero-output transducer|sham exposure|high-duty rejected sentinel|off-target thermal hotspot audit
+safety,heldout_split,false,missing_rows,train and heldout split locked before model fit,missing_rows
+mechanosensitive_channel,row_count,false,0,>=30,minimum_real_rows_not_met
+mechanosensitive_channel,required_fields,false,missing_rows,all template fields present and non-empty,missing_rows
+mechanosensitive_channel,units,false,missing_rows,"S/m2, um2, mV, pA, kPa, ms, fraction, DeltaF/F or concentration unit",missing_rows
+mechanosensitive_channel,provenance,false,missing_rows,experimental_fit;validated_high_fidelity_model,missing_rows
+mechanosensitive_channel,parameter_coverage,false,missing_rows,pressure=25;50;75;100;150; PRF=100;300;700;1000;1800; duty=0.05;0.10;0.30;0.50;0.90; duration=100;500;1000,pressure=25;50;75;100;150; PRF=100;300;700;1000;1800; duty=0.05;0.10;0.30;0.50;0.90; duration=100;500;1000
+mechanosensitive_channel,negative_controls,false,,"channel blocker/knockdown or null model, zero pressure, out-of-range pressure rejection, cell-type label shuffle",missing_controls:channel blocker/knockdown or null model|zero pressure|out-of-range pressure rejection|cell-type label shuffle
+mechanosensitive_channel,heldout_split,false,missing_rows,train and heldout split locked before model fit,missing_rows
+cell_type_response,row_count,false,0,>=45,minimum_real_rows_not_met
+cell_type_response,required_fields,false,missing_rows,all template fields present and non-empty,missing_rows
+cell_type_response,units,false,missing_rows,"Hz, spikes/s, ISI CV, unitless burst index, rebound index, DeltaF/F or concentration unit, kPa, Hz, fraction, ms",missing_rows
+cell_type_response,provenance,false,missing_rows,experimental_fit;validated_high_fidelity_model,missing_rows
+cell_type_response,parameter_coverage,false,missing_rows,pressure=25;50;75;100;150; PRF=100;300;700;1000;1800; duty=0.05;0.10;0.30;0.50;0.90; duration=100;500;1000,pressure=25;50;75;100;150; PRF=100;300;700;1000;1800; duty=0.05;0.10;0.30;0.50;0.90; duration=100;500;1000
+cell_type_response,negative_controls,false,,"sham, auditory matched, somatosensory matched, off-target focus, Normal+TUS healthy-cost control, label-shuffle control",missing_controls:sham|auditory matched|somatosensory matched|off-target focus|Normal+TUS healthy-cost control|label-shuffle control
+cell_type_response,heldout_split,false,missing_rows,train and heldout split locked before model fit,missing_rows
+subtype_ratio,row_count,false,0,>=3,minimum_real_rows_not_met
+subtype_ratio,required_fields,false,missing_rows,all template fields present and non-empty,missing_rows
+subtype_ratio,units,false,missing_rows,"fraction, count, confidence interval, region label",missing_rows
+subtype_ratio,provenance,false,missing_rows,literature_curated;experimental_tracing;anatomical_dataset;validated_atlas_model,missing_rows
+subtype_ratio,parameter_coverage,false,missing_rows,pressure=not applicable; PRF=not applicable; duty=not applicable; duration=not applicable,pressure=not applicable; PRF=not applicable; duty=not applicable; duration=not applicable
+subtype_ratio,negative_controls,false,,"DN_I_local/DN_I_NO aggregation check, species mismatch flag, shuffled subtype identity",missing_controls:DN_I_local/DN_I_NO aggregation check|species mismatch flag|shuffled subtype identity
+subtype_ratio,heldout_split,false,missing_rows,train and heldout split locked before model fit,missing_rows
+pc_dn_io_loop,row_count,false,0,>=4,minimum_real_rows_not_met
+pc_dn_io_loop,required_fields,false,missing_rows,all template fields present and non-empty,missing_rows
+pc_dn_io_loop,units,false,missing_rows,"probability, nS or pA, ms, receptor label, microzone id",missing_rows
+pc_dn_io_loop,provenance,false,missing_rows,literature_curated;experimental_tracing;anatomical_dataset;validated_high_fidelity_model,missing_rows
+pc_dn_io_loop,parameter_coverage,false,missing_rows,pressure=not applicable; PRF=not applicable; duty=not applicable; duration=not applicable,pressure=not applicable; PRF=not applicable; duty=not applicable; duration=not applicable
+pc_dn_io_loop,negative_controls,false,,"shuffled edge, wrong-direction edge, PC direct TUS gain = 0 comparator, off-target PC exposure audit",missing_controls:shuffled edge|wrong-direction edge|PC direct TUS gain = 0 comparator|off-target PC exposure audit
+pc_dn_io_loop,heldout_split,false,missing_rows,train and heldout split locked before model fit,missing_rows
+confound_healthy_cost,row_count,false,0,>=30,minimum_real_rows_not_met
+confound_healthy_cost,required_fields,false,missing_rows,all template fields present and non-empty,missing_rows
+confound_healthy_cost,units,false,missing_rows,"unitless score, Hz, burst index, rebound index, kPa, control labels",missing_rows
+confound_healthy_cost,provenance,false,missing_rows,experimental_fit;validated_high_fidelity_model,missing_rows
+confound_healthy_cost,parameter_coverage,false,missing_rows,pressure=25;50;75;100;150; PRF=100;300;700;1000;1800; duty=0.05;0.10;0.30;0.50;0.90; duration=100;500;1000,pressure=25;50;75;100;150; PRF=100;300;700;1000;1800; duty=0.05;0.10;0.30;0.50;0.90; duration=100;500;1000
+confound_healthy_cost,negative_controls,false,,"sham, auditory matched, somatosensory matched, off-target, Normal+TUS, parameter-permuted control",missing_controls:sham|auditory matched|somatosensory matched|off-target|Normal+TUS|parameter-permuted control
+confound_healthy_cost,heldout_split,false,missing_rows,train and heldout split locked before model fit,missing_rows

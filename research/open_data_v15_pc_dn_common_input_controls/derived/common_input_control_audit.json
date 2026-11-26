@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "generated_date": "2026-07-31",
+  "status": "invalid_control_duration_mismatch",
+  "source_hashes": {
+    "research/open_data_v15_pc_dn_common_input_controls/derived/common_input_control_contract.json": "596f3f42f2d6642e7cc790c06ea130b4163dcc3a630aa0900131aa845bd20297",
+    "results/pc_dn_common_input_controls_v1/common_input_control_result.json": "3aacbd5d71a0273f0f2a95abf923fbb94d264a89c000d8b6e06fe19cf52df769",
+    "results/pc_dn_common_input_controls_v1/seed_control_metrics.csv": "38ef905163a61d4ee9121eacd89eaf191772229583daa821df93c85a3100c10d",
+    "results/pc_dn_common_input_controls_v1/null_permutation_metrics.csv": "ac9c225e6b2075e0564015fe5361fa3c319cc1af89be53830e5a7ff3706a4c5c",
+    "results/open_data_dn_tus_hypothesis_v1/n10_paired/runs/enhancement/all-off/20260728T162528Z-research-open_data_dn_tus_hypothesis_v1/worker_config.json": "d882d589129db2ddbad0c10469ec38de6a63665a866f7f396558121e2d4a2600"
+  },
+  "input_validity": {
+    "contracted_duration_ms": 5000.0,
+    "actual_worker_duration_ms": 4250.0,
+    "duration_matches": false,
+    "valid_for_scientific_inference": false,
+    "reason": "Circular shifts over 5000 ms introduce a 750 ms artificial silent interval because the recorded network simulation lasted 4250 ms."
+  },
+  "frozen_gate_result": {
+    "observed_signed_negative": false,
+    "time_shift_specific_negative": false,
+    "topology_specific_negative": false,
+    "all_signed_requirements_pass": false
+  },
+  "failure_characterization": {
+    "observed_bootstrap_95_ci_hz": [
+      -0.02486822519920647,
+      0.32914806059012885
+    ],
+    "observed_negative_seed_count": 2,
+    "observed_minus_time_shift_bootstrap_95_ci_hz": [
+      0.2747214727057883,
+      0.33620637439286255
+    ],
+    "independent_timing_null_rejected_in_positive_direction": true,
+    "observed_minus_topology_bootstrap_95_ci_hz": [
+      -0.00830049908064091,
+      0.024586288416075658
+    ],
+    "actual_topology_indistinguishable_from_permuted_topology": true,
+    "interpretation": "The association is not a signed inhibitory response. It exceeds independently time-shifted PC trains in the positive direction, but the actual PC-DN_E connectivity is indistinguishable from degree-matched PC identity permutations. This is compatible with broad network-state or common-drive selection rather than an identified PC-to-DN_E inhibitory mechanism."
+  },
+  "model_decision": {
+    "normal_pc_dn_signed_timing_mechanism_identified": false,
+    "connection_specific_pc_dn_effect_demonstrated": false,
+    "common_network_state_confound_excluded": false,
+    "direct_dn_ultrasound_demonstrated": false,
+    "auditory_somatosensory_pathway_excluded": false,
+    "direct_dn_optimization_allowed": false,
+    "state_dependent_tus_testing_allowed": false,
+    "formal_candidate_promotion_allowed": false,
+    "parameter_retuning_allowed": false
+  },
+  "required_next_validation": [
+    "Freeze and rerun both negative controls using the actual 4250 ms worker duration before interpreting the v15 control contrasts.",
+    "Only after the corrected control audit, freeze a zero-ultrasound paired full-network intervention that disables only PC-to-DN_E synaptic transmission while preserving seeds and all other parameters.",
+    "Measure whether the event-locked positive association persists and separately quantify the causal change in DN_E rate, burst and rebound.",
+    "Do not change PC-to-DN_E weight, delay, event threshold or analysis windows in response to this failed result.",
+    "Even a source-silencing effect would establish only a normal model intervention, not direct DN ultrasound, sensory exclusion or SCA efficacy."
+  ]
+}

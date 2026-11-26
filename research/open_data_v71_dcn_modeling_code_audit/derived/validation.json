@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "evidence_sha256": "ad740f34c1d4185fa8cc67d43444668e2f20308e5f4398bbe394855719adece6",
+  "targeted_tests": {
+    "passed": 24,
+    "failed": 0,
+    "command": ".venv/bin/python -m pytest -q tests/unit/test_dcn_modeling_code_evidence.py tests/regression/test_dcn_modeling_code_readiness.py tests/unit/test_dn_tus_mechanism_identifiability.py tests/unit/test_lcn_author_data_request_cli.py tests/regression/test_lcn_author_data_request_readiness.py tests/unit/test_direct_dn_repository_cli.py tests/regression/test_direct_dn_repository_readiness.py tests/unit/test_dn_tus_hypothesis.py"
+  },
+  "frozen_files_unchanged": {
+    "models/mainline/normal_v2.yaml": true,
+    "models/mainline/normal_v2_parameters.json": true,
+    "assets/scaffolds/dentate_nucleus_normal_v2.hdf5": true,
+    "legacy_runtime/cerebellar_models/nest_models/eglif_cond_alpha_multisyn_ca.nestml": true,
+    "src/dn_sca_tus/mechanisms/equations.py": true,
+    "src/dn_sca_tus/stimulation/mechanistic_runtime.py": true
+  },
+  "full_test_suite_run": false,
+  "third_party_model_runtime_reproduction": false,
+  "direct_dn_ultrasound_identification": false,
+  "readiness_status": "blocked"
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "generated_date": "2026-07-28",
+  "registry_id": "dn_nontus_prior_registry_v1",
+  "statistical_unit_policy": "animal; cells and spikes are nested observations",
+  "priors": [
+    {
+      "prior_id": "dn_e_channel_expression",
+      "target": "DN_E",
+      "source": "GEO:GSE184385",
+      "evidence_tier": "Tier-B-prior",
+      "supported": {
+        "Kcnn2": {
+          "nonzero_cells": 388,
+          "nonzero_fraction": 0.8083333333333333,
+          "mean_expression": 2.28435389006825,
+          "max_expression": 19.8652215457474
+        },
+        "Kcnk10": {
+          "nonzero_cells": 220,
+          "nonzero_fraction": 0.4583333333333333,
+          "mean_expression": 0.7819286443476233,
+          "max_expression": 8.33361246064132
+        },
+        "Gabra1": {
+          "nonzero_cells": 423,
+          "nonzero_fraction": 0.88125,
+          "mean_expression": 3.474222429436687,
+          "max_expression": 18.4512373666771
+        },
+        "Gabra2": {
+          "nonzero_cells": 337,
+          "nonzero_fraction": 0.7020833333333333,
+          "mean_expression": 1.81565939540576,
+          "max_expression": 18.8509062791621
+        },
+        "Piezo1": {
+          "nonzero_cells": 4,
+          "nonzero_fraction": 0.008333333333333333,
+          "mean_expression": 0.007369911692431135,
+          "max_expression": 0.968970249714461
+        },
+        "Piezo2": {
+          "nonzero_cells": 13,
+          "nonzero_fraction": 0.027083333333333334,
+          "mean_expression": 0.027319322815550925,
+          "max_expression": 2.85310473741729
+        },
+        "Trpc6": {
+          "nonzero_cells": 22,
+          "nonzero_fraction": 0.04583333333333333,
+          "mean_expression": 0.04654063999687828,
+          "max_expression": 2.93759617277195
+        }
+      },
+      "allowed_use": "candidate mechanism ranking only",
+      "formal_parameter_transfer": false
+    },
+    {
+      "prior_id": "dn_three_subtype_baseline_and_circuit",
+      "target": [
+        "DN_E",
+        "DN_I_local",
+        "DN_I_NO"
+      ],
+      "source": "research/dn_tus_real_evidence_20260717",
+      "evidence_tier": "Tier-B-circuit-no-ultrasound",
+      "allowed_use": "baseline firing and circuit topology constraints",
+      "formal_parameter_transfer": false
+    },
+    {
+      "prior_id": "cross_region_tfus_timecourse",
+      "target": "response shape only",
+      "source": [
+        "DANDI:000955",
+        "DANDI:001200",
+        "DANDI:000945",
+        "DANDI:001199"
+      ],
+      "evidence_tier": "Tier-C-cross-region",
+      "allowed_use": "direction, time-window, PRF and pulse-duration sensitivity analysis",
+      "forbidden_use": "absolute current, DN subtype gain or formal response-surface calibration",
+      "formal_parameter_transfer": false
+    }
+  ],
+  "formal_dn_subtype_ultrasound_counts": {
+    "DN_E": 0,
+    "DN_I_local": 0,
+    "DN_I_NO": 0
+  }
+}

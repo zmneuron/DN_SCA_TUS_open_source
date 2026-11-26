@@ -1,0 +1,38 @@
+{
+  "http_status": 200,
+  "method": "GET",
+  "payload": {
+    "aggregations": {
+      "access_status": {
+        "buckets": [],
+        "label": "Access status"
+      },
+      "file_type": {
+        "buckets": [],
+        "label": "File type"
+      },
+      "publication_date": {
+        "buckets": [],
+        "label": "Publication date"
+      },
+      "resource_type": {
+        "buckets": [],
+        "label": "Resource types"
+      },
+      "subject": {
+        "buckets": [],
+        "label": "Subjects"
+      }
+    },
+    "hits": {
+      "hits": [],
+      "total": 0
+    },
+    "links": {
+      "self": "https://zenodo.org/api/records?page=1&q=doi:%2210.7150/thno.119770%22&size=20&sort=bestmatch"
+    }
+  },
+  "response_sha256": "8714a90fe1c96b20343de930fa3d5563848145f7c0aa96a70f7f400a9c8367da",
+  "status": "ok",
+  "url": "https://zenodo.org/api/records?q=doi%3A%2210.7150%2Fthno.119770%22&size=20"
+}

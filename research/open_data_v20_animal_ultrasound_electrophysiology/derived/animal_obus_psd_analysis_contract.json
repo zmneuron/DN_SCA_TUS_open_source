@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "contract_id": "animal-obus-open-psd-trend-v1",
+  "frozen_date": "2026-07-31",
+  "status": "frozen_before_formal_psd_analysis",
+  "dataset_doi": "10.5061/dryad.zgmsbccr0",
+  "publication_doi": "10.1126/sciadv.adz7708",
+  "scope": "Open mouse cortical OBUS pre/during/post PSD trend analysis; not DN and not a direct membrane-response fit.",
+  "primary_endpoint": {
+    "frequency_hz": 43.0,
+    "frequency_selection": "closest available frequency bin",
+    "comparisons": [
+      "during_over_before",
+      "after_over_before"
+    ],
+    "analysis_unit": "complete recording triplet",
+    "uncertainty": "bootstrap 95 percent confidence interval over recording triplets"
+  },
+  "secondary_endpoint": {
+    "band_hz": [10.0, 50.0],
+    "metric": "trapezoidal integrated PSD ratio relative to before",
+    "comparisons": [
+      "during_over_before",
+      "after_over_before"
+    ]
+  },
+  "pressure_groups_mpa": [
+    2.8,
+    3.7,
+    4.1
+  ],
+  "predeclared_quality_checks": [
+    "All eight Dryad files must match repository SHA-256 digests.",
+    "Every included recording must have Before, During and After files.",
+    "Frequency vectors must match within every triplet.",
+    "The nearest frequency bin to 43 Hz must be within 1 Hz.",
+    "File-derived subject identifiers must be audited against the paper-reported N=4 rather than silently treated as animal identity."
+  ],
+  "evidence_limits": [
+    "PSD files are processed spectra, not raw LFP time series.",
+    "Dryad does not include the zero-output, contralateral-S1 or light-leak control recordings described in the paper.",
+    "No somatosensory-only matched control is available.",
+    "No DN_E, DN_I_local or DN_I_NO recording is available.",
+    "No absolute DN or membrane parameter may be fit.",
+    "No direct-DN optimization, SCA efficacy test or formal promotion may be unlocked."
+  ]
+}

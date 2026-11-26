@@ -1,0 +1,44 @@
+{
+  "document_type": "observed_execution_status",
+  "disease_target": {
+    "selection_status": "undecided_by_user",
+    "selection_stage": 3,
+    "subtype": null,
+    "species": null,
+    "strain": null,
+    "genotype": null,
+    "age": null,
+    "disease_stage": null,
+    "sca1_is_selected": false,
+    "basis": "用户明确选择先设计通用步骤，第三阶段定型"
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "status": "engineering_verified",
+      "gate_pass": true,
+      "report": "/root/work/DN_SCA_TUS_open_source/research/modeling_revision_execution_v1/G1_engineering_report.json"
+    },
+    {
+      "stage": 2,
+      "status": "diagnostics_completed_validation_incomplete",
+      "gate_pass": false,
+      "report": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v1/G2_normal_report.json"
+    },
+    {
+      "stage": 3,
+      "status": "not_started_waiting_for_previous_scientific_gate",
+      "gate_pass": null
+    },
+    {
+      "stage": 4,
+      "status": "not_started_waiting_for_previous_scientific_gate",
+      "gate_pass": null
+    },
+    {
+      "stage": 5,
+      "status": "not_started_waiting_for_previous_scientific_gate",
+      "gate_pass": null
+    }
+  ]
+}

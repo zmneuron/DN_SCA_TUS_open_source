@@ -1,0 +1,33 @@
+{
+  "generated_at_utc": "2026-06-14T18:47:03Z",
+  "module": "53_dn_direct_tus_real_data_acquisition_protocol",
+  "seed": 530001,
+  "claim_boundary": "real-data acquisition protocol only; protocol is not evidence, no network rerun, no mechanism pass",
+  "protocol_block_count": 7,
+  "manifest_block_count": 7,
+  "negative_control_count": 31,
+  "validation_split_count": 7,
+  "literature_support_count": 13,
+  "required_blocks_covered": [
+    "acoustic_dose",
+    "cell_type_response",
+    "confound_healthy_cost",
+    "mechanosensitive_channel",
+    "pc_dn_io_loop",
+    "safety",
+    "subtype_ratio"
+  ],
+  "all_required_blocks_covered": true,
+  "example_rows_generated": false,
+  "protocol_counted_as_real_evidence": false,
+  "ready_for_real_biophysical_network_rerun": false,
+  "network_rerun_invoked": false,
+  "mechanism_calibrated_accepted_count": 0,
+  "next_required_action": [
+    "Collect or simulate skull-aware acoustic and safety rows, then rerun DN45/DN46.",
+    "Acquire DN_E/DN_I_local/DN_I_NO channel and cell-response calibration data, then rerun DN47 and DN42/DN48.",
+    "Curate subtype and PC-DN-IO loop evidence, then rerun DN43.",
+    "Acquire paired sham/auditory/somatosensory/off-target/Normal+TUS controls, then rerun DN49.",
+    "Only after all upstream gates pass should DN44 allow a real-biophysical network rerun."
+  ]
+}

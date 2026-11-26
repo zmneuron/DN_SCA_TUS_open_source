@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "generated_on": "2026-08-02",
+  "status": "frozen_before_ratlas_crossmodal_and_pc_proxy_audit",
+  "dataset": "Ratlas-LH v1.00",
+  "article_doi": "10.1007/s12021-021-09518-x",
+  "pmcid": "PMC8370892",
+  "nitrc_group_id": 1531,
+  "nitrc_release_id": 4485,
+  "license_id": "CC-BY-NC-SA-4.0",
+  "source_files": {
+    "fused_head": "research/open_rodent_anatomy/downloads/Ratlas-LH.nii.gz",
+    "brain": "research/open_rodent_anatomy/downloads/Ratlas-LH_Brain.nii.gz",
+    "atlas": "research/open_rodent_anatomy/downloads/Ratlas-LH_Atlas.nii.gz",
+    "labels": "research/open_rodent_anatomy/downloads/Ratlas-LH_delineations.label"
+  },
+  "pc_region_proxy_labels": {
+    "4": "molecular layer of the cerebellum",
+    "5": "granule cell level of the cerebellum"
+  },
+  "claim_boundary": "Ratlas-LH is a population-average MRI/micro-CT fused template. Labels 4 and 5 form a conservative cerebellar cortical off-target region proxy, not a Purkinje-cell-layer mask. No HU calibration phantom was used, no subject-level paired CT/MRI files are distributed, and the atlas has no explicit dentate, interposed or fastigial label."
+}

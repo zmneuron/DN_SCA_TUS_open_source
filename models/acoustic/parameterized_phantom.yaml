@@ -1,0 +1,13 @@
+schema_version: 1
+status: engineering_proxy_only
+build_mode: parameterized_phantom
+phantom:
+  shape_xyz: [81, 81, 81]
+  spacing_mm: [0.1, 0.1, 0.1]
+  origin_mm: [-4.0, -4.0, -4.0]
+  focus_mm: [0.0, 0.0, 0.0]
+  peak_pressure_kpa: 300.0
+  fwhm_lateral_mm: 1.0
+  fwhm_axial_mm: 4.0
+  carrier_freq_hz: 500000.0
+  axis_order: xyz

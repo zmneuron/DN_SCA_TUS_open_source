@@ -1,0 +1,30 @@
+{
+  "manifest_version": "v70.1",
+  "request_status": "not_received",
+  "source_contact": {
+    "name": "Hyungmin Kim",
+    "email": "hk@kist.re.kr"
+  },
+  "license": {
+    "identifier": null,
+    "text_path": null,
+    "research_reuse_allowed": false
+  },
+  "studies": [
+    {
+      "doi": "10.1177/1545968318790022",
+      "records": []
+    },
+    {
+      "doi": "10.1109/TNSRE.2020.3002207",
+      "records": []
+    }
+  ],
+  "record_schema": {
+    "required": [
+      "relative_path", "sha256", "study_doi", "animal_id", "trial_id",
+      "condition", "session", "signal_type", "sampling_rate_hz",
+      "stimulus_ttl_path", "waveform_parameters", "license"
+    ]
+  }
+}

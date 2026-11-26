@@ -1,0 +1,24 @@
+{
+  "generated_at_utc": "2026-06-14T17:52:16Z",
+  "module": "45_dn_direct_tus_acoustic_safety_real_input_import",
+  "seed": 450001,
+  "acoustic_input_path": "source-workspace:\\paper_results\\45_dn_direct_tus_acoustic_safety_real_input_import\\dn_acoustic_real_input.csv",
+  "safety_input_path": "source-workspace:\\paper_results\\45_dn_direct_tus_acoustic_safety_real_input_import\\dn_safety_real_input.csv",
+  "claim_boundary": "acoustic/safety import only; no DN40 real-input pass unless acoustic and safety gates pass",
+  "dn40_all_real_input_blocks_pass": false,
+  "dn44_ready_for_integrated_rerun": false,
+  "acoustic_import_gate_pass": false,
+  "safety_import_gate_pass": false,
+  "acoustic_safety_import_pass": false,
+  "may_update_dn40_acoustic_safety_blocks": false,
+  "mechanism_calibrated_accepted_count": 0,
+  "rejection_reasons": {
+    "acoustic": "missing_rows;missing_required_fields;missing_real_acoustic_source;missing_pressure_map_path;missing_masks;skull_model_missing;invalid_dose_values;off_target_exposure_fail",
+    "safety": "missing_rows;missing_required_fields;missing_real_safety_source;temperature_rise_fail;mechanical_index_fail;thermal_index_fail;cavitation_risk_fail;derated_intensity_missing"
+  },
+  "next_required_data": [
+    "Skull-aware pressure map with DN and PC/off-target masks",
+    "Temperature rise, MI, TI, derated intensity, cavitation risk and threshold provenance",
+    "Then rerun DN40 package audit using imported acoustic/safety rows"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "contract_version": "v70.1",
+  "status": "frozen_joint_lcn_mep_eeg_author_request_package",
+  "frozen_date": "2026-08-02",
+  "question": "Can a single verified-author request recover animal- and trial-level LCN-targeted ultrasound MEP, qEEG and acoustic-field records from the 2018 and 2020 mouse studies?",
+  "publications": [
+    {
+      "doi": "10.1177/1545968318790022",
+      "pmid": "30157709",
+      "year": 2018,
+      "requested_primary_records": ["bilateral forelimb raw EMG/MEP", "stimulus TTL", "hydrophone field scan"]
+    },
+    {
+      "doi": "10.1109/TNSRE.2020.3002207",
+      "pmid": "32746292",
+      "year": 2020,
+      "requested_primary_records": ["epidural raw EEG", "pdBSI inputs", "delta-power inputs", "stimulus TTL", "hydrophone field scan"]
+    }
+  ],
+  "verified_contact": {
+    "name": "Hyungmin Kim",
+    "email": "hk@kist.re.kr",
+    "verification_basis": "2018 publisher-version corresponding-author block",
+    "automatic_contact_allowed": false,
+    "request_status": "not_sent"
+  },
+  "decision_rules": {
+    "draft_request_counts_as_sent": false,
+    "institutional_metadata_record_counts_as_raw_data": false,
+    "downstream_MEP_or_qEEG_counts_as_direct_LCN_neuron_recording": false,
+    "received_files_are_reusable_without_license_verification": false,
+    "same_team_and_protocol_similarity_permits_cross-study_record_merging": false
+  },
+  "formal_acceptance_requirements": [
+    "file-level reusable license",
+    "animal_id and trial_id",
+    "condition, session, hemisphere and stroke status",
+    "raw synchronized MEP or EEG traces",
+    "stimulus TTL and exact waveform parameters",
+    "raw hydrophone pressure or intensity matrices and coordinate axes",
+    "transducer geometry and calibration metadata",
+    "sham and baseline pairing",
+    "exclusion logs and analysis code",
+    "SHA-256 for every received file"
+  ]
+}

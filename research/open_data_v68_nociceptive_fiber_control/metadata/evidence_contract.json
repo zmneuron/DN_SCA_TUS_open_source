@@ -1,0 +1,31 @@
+{
+  "contract_version": "v68.1",
+  "status": "frozen_abstract_level_nociceptive_fiber_control_audit",
+  "frozen_date": "2026-08-02",
+  "question": "Can the 2026 peripheral nociceptive-fiber FUS preprint supply a protocol-matched somatosensory control or blockade for direct-DN identifiability?",
+  "publication": {
+    "doi": "10.64898/2026.05.21.727004",
+    "pmid": "42244643",
+    "pmcid": "PMC13232150",
+    "version": 2,
+    "version_date": "2026-07-22",
+    "license": "CC BY-NC-ND 4.0"
+  },
+  "decision_rules": {
+    "abstract_only_results_count_as_raw_data": false,
+    "iteratively_adjusted_parameters_count_as_preregistered_window": false,
+    "peripheral_sciatic_nerve_parameters_transfer_to_rat_DN": false,
+    "nociceptive_sparing_of_motor_and_nonpain_behavior_excludes_all_somatosensory_routes": false,
+    "OA_listing_counts_as_successful_PDF_or_package_download": false
+  },
+  "formal_upgrade_requirements": [
+    "complete methods and exact waveform parameters",
+    "animal_id and trial_id",
+    "raw thermal, mechanical, flexion and extension measurements",
+    "prespecified pilot-versus-validation split",
+    "local nerve pressure and temperature measurements",
+    "histology and nerve injury assessment",
+    "reusable raw-data license and SHA-256",
+    "protocol-matched application during DN recording"
+  ]
+}

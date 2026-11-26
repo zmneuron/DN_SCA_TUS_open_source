@@ -1,0 +1,32 @@
+{
+  "generated_at_utc": "2026-06-14T17:41:29Z",
+  "module": "43_dn_direct_tus_subtype_loop_evidence_ingest",
+  "seed": 430001,
+  "subtype_input_path": "source-workspace:\\paper_results\\43_dn_direct_tus_subtype_loop_evidence_ingest\\dn_subtype_ratio_evidence.csv",
+  "loop_input_path": "source-workspace:\\paper_results\\43_dn_direct_tus_subtype_loop_evidence_ingest\\dn_pc_dn_io_loop_evidence.csv",
+  "claim_boundary": "subtype/loop evidence ingest only; no real DN loop calibration unless provenance and canonical edges pass",
+  "dn38_all_constraint_gates_pass": false,
+  "dn42_response_real_evidence_pass_all_cell_types": false,
+  "subtype_block_pass": false,
+  "loop_block_pass": false,
+  "all_evidence_blocks_pass": false,
+  "ready_for_DN44_integrated_rerun": false,
+  "mechanism_calibrated_accepted_count": 0,
+  "passed_subtype_populations": [],
+  "passed_loop_edges": [],
+  "blocked_subtype_populations": [
+    "DN_E",
+    "DN_I_local",
+    "DN_I_NO"
+  ],
+  "blocked_loop_edges": [
+    "PC->DN_E:GABA_A",
+    "DN_I_NO->IO:GABA_A",
+    "IO->PC:AMPA"
+  ],
+  "next_required_data": [
+    "Real subtype-ratio evidence for DN_E / DN_I_local / DN_I_NO with provenance and quantitative fractions",
+    "Real PC-DN-IO loop connectivity evidence with canonical edges and negative control",
+    "Species-tagged anatomical or traced datasets; synthetic only for software tests"
+  ]
+}

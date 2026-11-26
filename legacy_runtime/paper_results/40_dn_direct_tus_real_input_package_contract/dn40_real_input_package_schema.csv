@@ -1,0 +1,39 @@
+block,field_name,unit,required,biological_role,acceptance_criterion,literature_anchor
+acoustic_dose,acoustic_solver,category,true,solver provenance,BabelBrain/k-Wave/OpenLIFU or equivalent recorded,BabelBrain; k-Wave; OpenLIFU
+acoustic_dose,subject_or_atlas_id,text,true,anatomical context,non-empty and traceable,BabelBrain; k-Wave; OpenLIFU
+acoustic_dose,voxel_spacing_mm,mm,true,dose-map geometry,three positive values,BabelBrain; k-Wave; OpenLIFU
+acoustic_dose,carrier_frequency_hz,Hz,true,ultrasound carrier frequency,positive,BabelBrain; k-Wave; OpenLIFU
+acoustic_dose,pressure_map_path,path,true,local pressure field,exists and unit declared,BabelBrain; k-Wave; OpenLIFU
+acoustic_dose,pressure_unit,category,true,pressure unit,Pa or kPa explicitly recorded,BabelBrain; k-Wave; OpenLIFU
+acoustic_dose,dn_mask_path,path,true,DN target mask,exists and aligns with pressure map,BabelBrain; k-Wave; OpenLIFU
+acoustic_dose,pc_offtarget_mask_path,path,true,PC/off-target mask,exists and aligns with pressure map,BabelBrain; k-Wave; OpenLIFU
+acoustic_dose,dn_mean_pressure_kpa,kPa,true,DN local dose summary,finite,BabelBrain; k-Wave; OpenLIFU
+acoustic_dose,dn_p95_pressure_kpa,kPa,true,DN high-dose summary,finite,BabelBrain; k-Wave; OpenLIFU
+acoustic_dose,pc_offtarget_ratio,fraction,true,off-target exposure,finite and below frozen threshold,BabelBrain; k-Wave; OpenLIFU
+acoustic_dose,skull_model_present,boolean,true,skull-aware propagation,true,BabelBrain; k-Wave; OpenLIFU
+acoustic_dose,tissue_property_source,citation/path,true,acoustic medium parameters,non-empty,BabelBrain; k-Wave; OpenLIFU
+safety,temperature_rise_c,degC,true,thermal safety,finite and below threshold,k-Wave heating; BabelBrain thermal modeling
+safety,mechanical_index,MI,true,mechanical safety,finite and below threshold,k-Wave heating; BabelBrain thermal modeling
+safety,thermal_index,TI,true,thermal index,finite and below threshold,k-Wave heating; BabelBrain thermal modeling
+safety,derated_intensity_w_cm2,W/cm2,true,derated exposure,finite,k-Wave heating; BabelBrain thermal modeling
+safety,cavitation_risk,category/probability,true,cavitation boundary,low or quantified,k-Wave heating; BabelBrain thermal modeling
+safety,exposure_duration_ms,ms,true,sonication duration,positive,k-Wave heating; BabelBrain thermal modeling
+safety,safety_threshold_source,citation/path,true,threshold provenance,non-empty,k-Wave heating; BabelBrain thermal modeling
+cell_type_response,cell_type,category,true,DN_E/DN_I_local/DN_I_NO identity,all three cell types present,Yu 2021; Yoo 2022; Zadeh 2024
+cell_type_response,network_state,category,true,Normal/SCA baseline,explicitly recorded,Yu 2021; Yoo 2022; Zadeh 2024
+cell_type_response,local_pressure_kpa,kPa,true,matched acoustic dose,from acoustic_dose block,Yu 2021; Yoo 2022; Zadeh 2024
+cell_type_response,prf_hz,Hz,true,pulse repetition frequency,positive,Yu 2021; Yoo 2022; Zadeh 2024
+cell_type_response,duty_cycle,fraction,true,duty cycle,0 < duty <= 1,Yu 2021; Yoo 2022; Zadeh 2024
+cell_type_response,baseline_rate_hz,Hz,true,pre-TUS firing,measured,Yu 2021; Yoo 2022; Zadeh 2024
+cell_type_response,stim_rate_hz,Hz,true,during-stim firing,measured,Yu 2021; Yoo 2022; Zadeh 2024
+cell_type_response,post_rate_hz,Hz,true,post-stim firing,measured,Yu 2021; Yoo 2022; Zadeh 2024
+cell_type_response,delta_rate_hz,Hz,true,cell response target,present,Yu 2021; Yoo 2022; Zadeh 2024
+cell_type_response,ca_response,DeltaF/F or concentration,true,Ca bridge,present and unit declared,Yu 2021; Yoo 2022; Zadeh 2024
+cell_type_response,rebound_index,unitless,true,post-stim rebound,present,Yu 2021; Yoo 2022; Zadeh 2024
+cell_type_response,burstiness,unitless,true,pattern risk,present,Yu 2021; Yoo 2022; Zadeh 2024
+cell_type_response,split,train/heldout,true,validation split,heldout rows present,Yu 2021; Yoo 2022; Zadeh 2024
+confound_controls,sham_matched,boolean,true,zero-dose control,true,Braun 2024; Kosnoff 2026
+confound_controls,auditory_control_matched,boolean,true,auditory confound control,true,Braun 2024; Kosnoff 2026
+confound_controls,sound_masking_or_recording,text,true,auditory control provenance,non-empty,Braun 2024; Kosnoff 2026
+confound_controls,offtarget_stimulation_control,boolean,true,target specificity,true or justified,Braun 2024; Kosnoff 2026
+confound_controls,control_session_id,text,true,paired control traceability,non-empty,Braun 2024; Kosnoff 2026

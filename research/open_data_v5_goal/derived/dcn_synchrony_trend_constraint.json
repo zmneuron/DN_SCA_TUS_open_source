@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "status": "non_ultrasound_dn_trend_prior",
+  "dataset_id": "zenodo-4976718-dcn-synchrony",
+  "source_doi": "10.5281/zenodo.4976718",
+  "license": "CC0-1.0",
+  "session_count": 4,
+  "dcn_baseline_rate_hz": {
+    "median": 34.2751873438801,
+    "minimum": 26.786844296419652,
+    "maximum": 41.419650291423814
+  },
+  "trend_summary": [
+    {
+      "metric": "early_delta_hz",
+      "session_count": 4,
+      "median_spearman_rho": -0.6254206452602122,
+      "positive_sessions": 1,
+      "negative_sessions": 3
+    },
+    {
+      "metric": "late_delta_hz",
+      "session_count": 4,
+      "median_spearman_rho": -0.8477152804277714,
+      "positive_sessions": 0,
+      "negative_sessions": 4
+    },
+    {
+      "metric": "median_next_spike_latency_ms",
+      "session_count": 4,
+      "median_spearman_rho": 0.6711208506443358,
+      "positive_sessions": 3,
+      "negative_sessions": 1
+    },
+    {
+      "metric": "pause_probability_20ms",
+      "session_count": 4,
+      "median_spearman_rho": -0.22944558737380752,
+      "positive_sessions": 1,
+      "negative_sessions": 3
+    }
+  ],
+  "source_hashes": {
+    "research/open_data_v5_goal/raw/zenodo-dcn-synchrony/Ex050725bO.txt": "7dcc587ab331ee49e1df00499f3a8d512dd101271185da484f1e84b1ac23ba96",
+    "research/open_data_v5_goal/raw/zenodo-dcn-synchrony/Ex050913f1.txt": "5c103b3c977165ee6e19558cbf7244bf0c583b88d5a51312ffc8356c07793cbf",
+    "research/open_data_v5_goal/raw/zenodo-dcn-synchrony/Ex050913g.txt": "b328a1075bfaae673b07d6bb257f43d0dae34a3d6ac4bedfab60dd3d91dd27a1",
+    "research/open_data_v5_goal/raw/zenodo-dcn-synchrony/Ex060705b.txt": "bef378a2ebb25c8b57e424a0cb6732390275241cefa215f0d4e2505ff876e526"
+  },
+  "allowed_use": "Constrain DN pause, inhibition and rebound trend plausibility under synchronized Purkinje complex-spike events.",
+  "forbidden_use": "This dataset contains no ultrasound and cannot fit ultrasound conductance amplitudes or establish bidirectional DN ultrasound control."
+}

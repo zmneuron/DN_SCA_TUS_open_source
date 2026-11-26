@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "status": "human_template_DCN_targeting_and_EEG_artifact_constraints_without_open_acoustic_fields",
+  "generated_on": "2026-08-02",
+  "analysis_class": "retrospective_method_and_provenance_audit",
+  "publication": {
+    "title": "Neuromodulation of Deep Cerebellar Nuclei: principles for Focused Ultrasound stimulation and EEG monitoring",
+    "doi": "10.21203/rs.3.rs-9650438/v1",
+    "publication_type": "preprint",
+    "posted_date": "2026-05-11",
+    "license": "CC BY 4.0",
+    "manuscript_page_count": 27,
+    "official_file_count": 8
+  },
+  "simulation_design": {
+    "species": "human template",
+    "anatomy": "MNI152 T1-weighted template",
+    "segmentation": "SimNIBS Charm v4.5",
+    "trajectory_planner": "PlanTUS",
+    "acoustic_solver": "BabelBrain v8.0 viscoelastic propagation and bioheat",
+    "target_MNI_mm": {
+      "x": -16.0,
+      "y": -54.0,
+      "z": -37.0
+    },
+    "target_description": "anterior-inferior-lateral dentate nucleus",
+    "skin_to_target_depth_mm": 57.5,
+    "modeled_transducer_offset_from_scalp_mm": 5.0,
+    "nominal_focal_depth_mm": 58.0,
+    "pulse_duration_s": 0.01,
+    "pulse_repetition_frequency_hz": 10.0,
+    "duty_cycle_fraction": 0.1,
+    "train_duration_s": 5.0,
+    "in_situ_derated_Isppa_W_cm2": 10.0
+  },
+  "transducer_comparison": {
+    "transducers": [
+      {
+        "transducer": "CTX250",
+        "design": "two-element annular array",
+        "frequency_hz": 250000.0,
+        "aperture_mm": 64.0,
+        "maximum_focal_depth_mm": 60.0,
+        "figure_level_tradeoff": "lowest target overlap, largest focus-target distance and largest focal volume among the displayed comparisons"
+      },
+      {
+        "transducer": "CTX500",
+        "design": "four-element annular array",
+        "frequency_hz": 500000.0,
+        "aperture_mm": 64.0,
+        "maximum_focal_depth_mm": 63.2,
+        "figure_level_tradeoff": "moderate target overlap and focal volume with a visibly nonzero focus-target distance"
+      },
+      {
+        "transducer": "Pulse80mm",
+        "design": "single element",
+        "frequency_hz": 650000.0,
+        "aperture_mm": 61.0,
+        "maximum_focal_depth_mm": 80.0,
+        "figure_level_tradeoff": "smallest displayed focal volume and high overlap, with residual offset from the fixed focal depth"
+      },
+      {
+        "transducer": "H317",
+        "design": "128-element phased array",
+        "frequency_hz": 250000.0,
+        "aperture_mm": 135.0,
+        "maximum_focal_depth_mm": 133.0,
+        "figure_level_tradeoff": "high displayed overlap and low focus-target distance with a larger focal volume than Pulse80mm or DPX500"
+      },
+      {
+        "transducer": "DPX500",
+        "design": "four-element annular array",
+        "frequency_hz": 500000.0,
+        "aperture_mm": 64.0,
+        "maximum_focal_depth_mm": 150.0,
+        "figure_level_tradeoff": "high displayed overlap and minimal focus-target distance with a small-to-moderate focal volume"
+      }
+    ],
+    "metric_definitions": [
+      "fractional overlap between the -1 dB focal region and target volume",
+      "Euclidean focus-target distance",
+      "-3 dB focal volume",
+      "maximum focal depth"
+    ],
+    "machine_readable_absolute_values_available": false,
+    "formal_digitization_allowed": false,
+    "claim_boundary": "Only hardware specifications and qualitative figure-level trade-offs are retained; plotted bar heights are not treated as source data."
+  },
+  "navigation_constraints": {
+    "simulated_transducer_shifts_mm": [
+      1.0,
+      3.0
+    ],
+    "directions": [
+      "X",
+      "Y",
+      "X_plus_Y"
+    ],
+    "one_mm_shift_effect": "direction-dependent material loss of target overlap in the displayed simulation",
+    "three_mm_shift_effect": "critical targeting impairment with minimal target overlap",
+    "one_degree_tilt_at_sixty_mm_depth": "approximately one millimetre lateral focal displacement",
+    "three_degree_tilt_at_sixty_mm_depth": "approximately three millimetres lateral focal displacement",
+    "formal_gate_extension_recommended": "Future formal fields should report navigation uncertainty and include preregistered plus/minus 1 mm and plus/minus 3 mm sensitivity fields."
+  },
+  "EEG_artifact_constraints": {
+    "observed_pulse_edge_artifact_duration_ms": [
+      1.0,
+      1.5
+    ],
+    "artifact_repeats_at_PRF": true,
+    "artifact_can_bias_spectral_power_at_PRF": true,
+    "example_interpolation_window_ms": [
+      -1.5,
+      1.5
+    ],
+    "example_bandpass_hz": [
+      0.2,
+      500.0
+    ],
+    "code_repository": "https://github.com/XavierCorominas/SAFE-FUS",
+    "repository_commit_from_archive": "956c09e981112778f39df8e5394e9bf2575b9897",
+    "repository_license_declared": false,
+    "raw_EEG_available": false,
+    "acoustic_simulation_code_available": false,
+    "use_boundary": "The scripts may inform artifact-control design, but the unlicensed repository is not redistributed as a formal reusable software dependency and contains no raw EEG or acoustic field generator."
+  },
+  "gates": {
+    "preprint_metadata_verified": true,
+    "CC_BY_4_0_verified": true,
+    "official_manuscript_supplement_and_figures_retained": true,
+    "human_MNI152_skull_aware_simulation_declared": true,
+    "five_transducer_comparison_declared": true,
+    "navigation_misalignment_sensitivity_declared": true,
+    "figure_level_transducer_metrics_available": true,
+    "machine_readable_transducer_metric_table_available": false,
+    "raw_3d_acoustic_field_available": false,
+    "raw_anatomy_or_skull_model_available": false,
+    "raw_DN_mask_available": false,
+    "PC_mask_or_DN_PC_selectivity_available": false,
+    "hydrophone_calibration_available": false,
+    "grid_convergence_audit_available": false,
+    "numeric_temperature_field_available": false,
+    "individual_subject_anatomy_available": false,
+    "rat_anatomy_compatibility_available": false,
+    "open_repository_linked_by_DataCite": false,
+    "open_repository_linked_by_Zenodo": false,
+    "open_repository_linked_by_DANDI": false,
+    "openalex_dataset_link_available": false,
+    "SAFE_FUS_EEG_code_available": true,
+    "SAFE_FUS_repository_license_declared": false,
+    "SAFE_FUS_release_available": false,
+    "SAFE_FUS_contains_acoustic_simulation_code": false,
+    "SAFE_FUS_contains_raw_EEG_data": false,
+    "formal_rat_DN_acoustic_use_allowed": false,
+    "parameter_transfer_to_rat_DN_protocol_allowed": false,
+    "direct_DN_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  },
+  "formal_acoustic_gap": {
+    "current_decision": "methodological_design_prior_only",
+    "missing_components": [
+      "individual rat CT or validated pseudo-CT anatomy",
+      "rat DN, PC, brainstem and cochlear masks",
+      "machine-readable raw 3D pressure and temperature fields",
+      "protocol-matched hydrophone calibration",
+      "three-level convergence audit",
+      "navigation uncertainty and shifted-field assets",
+      "DN coverage and PC-P95 to DN-P50 selectivity metrics"
+    ]
+  },
+  "allowed_uses": [
+    "Define transducer-selection and individualized-anatomy requirements for future formal DN fields.",
+    "Require explicit navigation-error sensitivity at one and three millimetres.",
+    "Design EEG pulse-edge artifact controls and avoid interpreting PRF-locked spectral peaks as neural entrainment."
+  ],
+  "forbidden_uses": [
+    "Treat MNI-template figures as a formal skull-aware rat DN acoustic field.",
+    "Digitize figure bars into formal pressure, overlap, focal-volume or temperature values.",
+    "Claim DN-versus-PC selectivity, hydrophone agreement or thermal safety.",
+    "Use SAFE-FUS as a licensed acoustic simulation dependency.",
+    "Transfer human transducer rankings or 10 W/cm² settings into a rat DN protocol.",
+    "Open direct DN optimization or formal candidate promotion."
+  ],
+  "source_hashes": {
+    "research/open_data_v50_human_dcn_targeting_design/derived/human_dcn_targeting_design_contract.json": "e1728f45b099326493d855c02db551c645512612de488026ed2796f19d595f98",
+    "research/open_data_v50_human_dcn_targeting_design/metadata/crossref.json": "6e3209ad02147c1229858ef4f04307ea9cc8bd19332367817d7b781791d7e8a5",
+    "research/open_data_v50_human_dcn_targeting_design/metadata/article.html": "fc36d8398c7dc46ed8fadd43017b64e4a93d5eb3b52c3d0f95463a5778a9cc46",
+    "research/open_data_v50_human_dcn_targeting_design/metadata/next_data.json": "eeb210170d1427d3891172597a797c1d4841802e8092aa8dd5cc41087ade2217",
+    "research/open_data_v50_human_dcn_targeting_design/metadata/api/github_repo.json": "9061871ef162cbca9396bca6f5d1680ab43c3d73db951969f5da4bd66db77e20",
+    "research/open_data_v50_human_dcn_targeting_design/metadata/api/github_contents.json": "3235974ec2dc6468224bbc6570cf9427c49d6aa3db0e4bd6e554997e06aa908e",
+    "research/open_data_v50_human_dcn_targeting_design/metadata/api/github_releases.json": "2ba33ca0557f1bb5b7ba88d67f9d0093c7185a36ec51fe2b7bd9372d3e001d6d",
+    "research/open_data_v50_human_dcn_targeting_design/metadata/api/openalex.json": "79bb22cd4ffe33eaac8100885f90a79dd1caa3005855fe942c09c8e86bc467d1",
+    "research/open_data_v50_human_dcn_targeting_design/metadata/api/datacite_related.json": "0d03a830b43fe7032067502fed895670ec389aef3da50596aa876543ba07634a",
+    "research/open_data_v50_human_dcn_targeting_design/metadata/api/zenodo_title.json": "650bc8cea5e8fc18721fa41014beb3c396c95633041b15a9bae9190f3cecc84a",
+    "research/open_data_v50_human_dcn_targeting_design/metadata/api/dandi_title.json": "0595424161ea863805d9b92c0e52d7aa1e3c46ec58cd8f0d6933759006a5fb74",
+    "research/open_data_v50_human_dcn_targeting_design/raw/publication/manuscript.pdf": "f36b0a1a91b609e0a10f0d9d98cc2f0196ecd3f3a918ff7311c701fb8078cc9f",
+    "research/open_data_v50_human_dcn_targeting_design/raw/publication/manuscript.txt": "7da9c0c0455d00625554d0bb4eb685add4beb0f37c313fbaa4c8f30419947872",
+    "research/open_data_v50_human_dcn_targeting_design/raw/publication/SupplementaryMaterials.docx": "76f0246a2c922b57b797a693130ff75624818ee11dcb8b37f3764078ce9e888b",
+    "research/open_data_v50_human_dcn_targeting_design/raw/publication/SupplementaryMaterials.txt": "1db70b5e39ffbb538ab5d9d795e0d47cfa2a98e5735631b41513771aa9889779",
+    "research/open_data_v50_human_dcn_targeting_design/raw/publication/1.png": "c49d041fd07e337d0e13bd7784431fb92d900afd351a9ed9f0c91121d190a41e",
+    "research/open_data_v50_human_dcn_targeting_design/raw/publication/2.png": "9fbfe66c1339e38841c8c60ed2aba68f06de80a3afd80bf2e6dcc56c4662ea21",
+    "research/open_data_v50_human_dcn_targeting_design/raw/publication/3.png": "31c246554567b74c5b4f84a949265da3eed08551954a38fd257003626be14a25",
+    "research/open_data_v50_human_dcn_targeting_design/raw/publication/4.png": "b758c830d8eb17b4da98b860e399be9a0c96a894c1a4b866c1d849fcb418b626",
+    "research/open_data_v50_human_dcn_targeting_design/raw/publication/5.png": "8445802dd08f7421554a185218e9395d8d200ec15da65dd13217d4f393474c3d",
+    "research/open_data_v50_human_dcn_targeting_design/raw/publication/6.png": "5bda78f3f678cf4813047f07304fd53d8deadcb9f3d8244961542b5a02655a4b",
+    "research/open_data_v50_human_dcn_targeting_design/raw/code/SAFE-FUS.zip": "bf14b005fa3e8116c23b13cc3a8eb337996d38883d8124723b57dc64f2e3c51a",
+    "research/open_data_v50_human_dcn_targeting_design/raw/code/SAFE-FUS-956c09e/README.md": "e562135432e366b072939b44933fe9d0c407af7d8bc5559a54a73a248d4c564e",
+    "research/open_data_v50_human_dcn_targeting_design/raw/code/SAFE-FUS-956c09e/eeg_processing_code.m": "5dc4db9708833c612e6b580108478e4806ef7150a0b239dea4ecadac37486d54",
+    "research/open_data_v50_human_dcn_targeting_design/raw/code/SAFE-FUS-956c09e/custom_tesa_functions/pop_tesa_interpdata.m": "fd60b5c9aeb5c8a8f04ba76377ae331435522c8b53fb8f9af64ff208291aff5e",
+    "research/open_data_v50_human_dcn_targeting_design/raw/code/SAFE-FUS-956c09e/custom_tesa_functions/tesa_interpdata.m": "f79a299da44ca092f2549d7395274d9a9ec07cca676159ebf80216b29b6225e2"
+  }
+}

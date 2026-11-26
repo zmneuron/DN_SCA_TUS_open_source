@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "contract_id": "purkinje_author_data_request_v1",
+  "frozen_on": "2026-08-02",
+  "purpose": "Request adult-rat Purkinje-specific raw histology and animal-level annotations without treating availability-on-request as open evidence.",
+  "request_policy": {
+    "automatic_contact_allowed": false,
+    "request_status": "not_sent",
+    "available_on_request_counts_as_open_data": false,
+    "paper_figures_may_train_formal_classifier": false,
+    "single_cell_morphology_may_train_population_classifier": false
+  },
+  "studies": [
+    {
+      "study_id": "aged_rat_calbindin_cne_25610",
+      "doi": "10.1002/cne.25610",
+      "pmcid": "PMC11027960",
+      "title": "Cerebellum Purkinje Cell Vulnerability in Aged Rats with Memory Impairment",
+      "corresponding_author": "Peter R. Rapp",
+      "institution": "Laboratory of Behavioral Neuroscience, National Institute on Aging",
+      "email": "rappp@mail.nih.gov",
+      "contact_identity_verified": true,
+      "email_verified": true,
+      "request_status": "not_sent"
+    },
+    {
+      "study_id": "vpa_rat_calbindin_srep_45667",
+      "doi": "10.1038/s41598-019-45667-1",
+      "pmcid": "PMC6592903",
+      "title": "Purkinje cell number-correlated cerebrocerebellar circuit anomaly in the valproate model of autism",
+      "corresponding_author": "András Czurkó",
+      "institution": "Pharmacology and Drug Safety Research, Gedeon Richter Plc.",
+      "email": null,
+      "contact_identity_verified": true,
+      "email_verified": false,
+      "request_status": "not_sent"
+    }
+  ],
+  "requested_assets": [
+    "raw calbindin-D28k cerebellar images",
+    "animal_id and section_id",
+    "age, sex, strain, and experimental group",
+    "section thickness and section spacing",
+    "lobule identity and tissue orientation",
+    "microscope, objective, pixel size, and acquisition settings",
+    "Purkinje soma center coordinates",
+    "Purkinje soma instance masks",
+    "negative and background annotations",
+    "manual counting and annotation protocol",
+    "inter-rater annotations and adjudication records",
+    "cell and animal exclusion log",
+    "atlas registration, landmarks, or section-level transforms",
+    "animal-level aggregate count tables",
+    "analysis and annotation code",
+    "data dictionary and reusable license"
+  ],
+  "license_terms_requested": [
+    "research reuse",
+    "derivative annotation and model analysis",
+    "public or controlled sharing of normalized coordinates and labels",
+    "retention of file hashes and provenance metadata"
+  ],
+  "acceptance_policy": {
+    "raw_files_received": false,
+    "all_files_sha256_verified": false,
+    "raw_files_read_only": false,
+    "reusable_license_verified": false,
+    "animal_section_pairing_verified": false,
+    "raw_image_annotation_pairing_verified": false,
+    "physical_units_verified": false,
+    "minimum_independent_adult_rats": 2,
+    "negative_samples_required": true,
+    "purkinje_classifier_training_allowed": false,
+    "direct_DN_parameter_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  }
+}

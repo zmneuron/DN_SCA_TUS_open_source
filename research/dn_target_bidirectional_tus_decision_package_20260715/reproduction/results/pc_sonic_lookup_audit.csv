@@ -1,0 +1,13 @@
+row_id,pressure_kpa,carrier_freq_hz,prf_hz,duty_cycle,duration_ms,response_window,polarity,equivalent_current_pA,evidence_class,dn_transfer_allowed
+pcbio_low_proxy_100kpa_500khz_100hz_dc005,100.0,500000.0,100.0,0.05,400.0,low_duty_suppressive_proxy,network_inhibitory_proxy,120.0,Kim 2015 and Yoo 2011 low-duty visual suppression plus NICE T-type-Ca network-inhibitory proxy,False
+pcbio_low_proxy_100kpa_500khz_300hz_dc010,100.0,500000.0,300.0,0.1,400.0,low_duty_suppressive_proxy,network_inhibitory_proxy,130.0,Plaksin NICE low-duty pulse train and T-type-Ca inhibitory recruitment proxy,False
+pcbio_ent_100kpa_500khz_300hz_dc020,100.0,500000.0,300.0,0.2,400.0,entrainment,phase_locked_depolarizing,110.0,PySONIC PurkinjeNew timing response plus PC simple-spike entrainment literature,False
+pcbio_fac_100kpa_500khz_500hz_dc030,100.0,500000.0,500.0,0.3,400.0,facilitatory,depolarizing,210.0,PySONIC PurkinjeNew SONIC lookup plus Purkinje activation literature,False
+pcbio_fac_100kpa_500khz_700hz_dc030,100.0,500000.0,700.0,0.3,400.0,facilitatory,depolarizing,260.0,PySONIC PurkinjeNew SONIC lookup plus Purkinje activation literature,False
+pcbio_high_adapt_candidate_100kpa_500khz_1000hz_dc090,100.0,500000.0,1000.0,0.9,400.0,suppressive_validated,hyperpolarizing_candidate,180.0,High duty PC adaptation hypothesis without sufficient Ca/KCa validation,False
+pcbio_low_proxy_200kpa_500khz_100hz_dc005,200.0,500000.0,100.0,0.05,400.0,low_duty_suppressive_proxy,network_inhibitory_proxy,160.0,Kim 2015 and Yoo 2011 low-duty visual suppression plus NICE T-type-Ca network-inhibitory proxy,False
+pcbio_low_proxy_200kpa_500khz_300hz_dc010,200.0,500000.0,300.0,0.1,400.0,low_duty_suppressive_proxy,network_inhibitory_proxy,170.0,Plaksin NICE low-duty pulse train and T-type-Ca inhibitory recruitment proxy,False
+pcbio_ent_200kpa_500khz_300hz_dc020,200.0,500000.0,300.0,0.2,400.0,entrainment,phase_locked_depolarizing,150.0,PySONIC PurkinjeNew timing response plus PC simple-spike entrainment literature,False
+pcbio_fac_200kpa_500khz_500hz_dc030,200.0,500000.0,500.0,0.3,400.0,facilitatory,depolarizing,300.0,PySONIC PurkinjeNew SONIC lookup plus Purkinje activation literature,False
+pcbio_fac_200kpa_500khz_700hz_dc030,200.0,500000.0,700.0,0.3,400.0,facilitatory,depolarizing,360.0,PySONIC PurkinjeNew SONIC lookup plus Purkinje activation literature,False
+pcbio_high_adapt_valid_200kpa_500khz_1000hz_dc090,200.0,500000.0,1000.0,0.9,400.0,suppressive_validated,hyperpolarizing_validated,260.0,Mechanosensitive Ca/KCa extension constrained by SONIC pressure and Ca-channel amplification literature,False

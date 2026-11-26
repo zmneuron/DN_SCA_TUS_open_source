@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/root/work/DN_SCA_TUS_open_source/scripts/research/verify_modeling_revision_nest.py", line 102, in <module>
+    main()
+  File "/root/work/DN_SCA_TUS_open_source/scripts/research/verify_modeling_revision_nest.py", line 90, in main
+    error = float(np.max(np.abs(np.asarray(events["I_K_US"])[active] - (-90. - np.asarray(events["V_m"])[active]))))
+  File "/root/.cache/dn-sca-tus-arm64/lib/python3.10/site-packages/numpy/core/fromnumeric.py", line 2810, in max
+    return _wrapreduction(a, np.maximum, 'max', axis, None, out,
+  File "/root/.cache/dn-sca-tus-arm64/lib/python3.10/site-packages/numpy/core/fromnumeric.py", line 88, in _wrapreduction
+    return ufunc.reduce(obj, axis, dtype, out, **passkwargs)
+ValueError: zero-size array to reduction operation maximum which has no identity

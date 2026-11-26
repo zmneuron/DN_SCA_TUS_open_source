@@ -1,0 +1,19 @@
+{
+  "generated_at_utc": "2026-06-14T17:00:20Z",
+  "module": "36_dn_direct_tus_cell_type_response_contract",
+  "seed": 360001,
+  "claim_boundary": "cell-type response contract only; no DN response surface fitted without data",
+  "fit_gate_pass_all_cell_types": false,
+  "passed_cell_types": [],
+  "blocked_cell_types": [
+    "DN_E",
+    "DN_I_local",
+    "DN_I_NO"
+  ],
+  "rejection_by_cell_type": {
+    "DN_E": "insufficient_rows;insufficient_parameter_grid;missing_sham_control;missing_auditory_control;missing_heldout_split;missing_delta_rate;missing_ca_response;missing_rebound_readout",
+    "DN_I_local": "insufficient_rows;insufficient_parameter_grid;missing_sham_control;missing_auditory_control;missing_heldout_split;missing_delta_rate;missing_ca_response;missing_rebound_readout",
+    "DN_I_NO": "insufficient_rows;insufficient_parameter_grid;missing_sham_control;missing_auditory_control;missing_heldout_split;missing_delta_rate;missing_ca_response;missing_rebound_readout"
+  },
+  "next_required_data": "DN_E/DN_I_local/DN_I_NO calcium or ephys table across pressure x PRF x duty with sham, auditory control, and heldout split"
+}

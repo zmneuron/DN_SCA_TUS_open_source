@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "generated_date": "2026-07-31",
+  "status": "passed_model_rate_causality_with_burst_destabilization_and_unidentified_timing",
+  "source_hashes": {
+    "research/open_data_v17_pc_dn_source_silencing/derived/source_silencing_contract.json": "9a4f40c5661df66d7c7299209413900c39eb416c4fb6b323394af4263aaf003a",
+    "results/pc_dn_source_silencing_v1/source_silencing_run_manifest.json": "d726d61e515d4ce140015436757575f18e9cd69ddb12595d59412f030a79a8e4",
+    "results/pc_dn_source_silencing_v1/analysis/source_silencing_result.json": "8655920e9e059360097d60d7eb0b0168df608f72802ae9d6eacb11ed238c004d",
+    "results/pc_dn_source_silencing_v1/analysis/source_silencing_seed_metrics.csv": "7691c5996de69870d2114dbdb3a7a7387a04b581837c3b5f307d2bdc2e3ecfc7"
+  },
+  "execution_validity": {
+    "paired_seed_count": 10,
+    "all_worker_readback_checks_pass": true,
+    "sim_param_overrides": {
+      "w__purkinje_to_dn_excitatory_glutamatergic": 0.0
+    },
+    "zero_ultrasound_all_off": true,
+    "valid_for_model_causality_inference": true
+  },
+  "primary_causal_result": {
+    "metric": "source_silenced minus baseline DN_E median cell rate_hz",
+    "mean": 24.514285714285712,
+    "median": 24.57142857142857,
+    "bootstrap_95_ci": [
+      24.4,
+      24.628571428571426
+    ],
+    "positive_seed_count": 10,
+    "negative_seed_count": 0,
+    "passed": true
+  },
+  "secondary_results": {
+    "cv2": {
+      "mean": -0.04237727318096733,
+      "median": -0.042473736717030156,
+      "bootstrap_95_ci": [
+        -0.042804857401109286,
+        -0.041924141326469204
+      ],
+      "positive_seed_count": 0,
+      "negative_seed_count": 10
+    },
+    "burst_fraction": {
+      "mean": 0.4397603762609551,
+      "median": 0.4386784812874186,
+      "bootstrap_95_ci": [
+        0.43818219214482773,
+        0.44161635939282134
+      ],
+      "positive_seed_count": 10,
+      "negative_seed_count": 0
+    },
+    "pause_fraction": {
+      "mean": 0.0,
+      "median": 0.0,
+      "bootstrap_95_ci": [
+        0.0,
+        0.0
+      ],
+      "positive_seed_count": 0,
+      "negative_seed_count": 0
+    },
+    "pc_pause_absolute_rate": {
+      "mean": 24.754814814814814,
+      "median": 23.962962962962962,
+      "bootstrap_95_ci": [
+        23.80444444444444,
+        25.708888888888886
+      ],
+      "positive_seed_count": 10,
+      "negative_seed_count": 0
+    },
+    "pc_pause_absolute_rebound_rate": {
+      "mean": 24.641185185185186,
+      "median": 24.94444444444445,
+      "bootstrap_95_ci": [
+        23.98673888888889,
+        25.242222222222225
+      ],
+      "positive_seed_count": 10,
+      "negative_seed_count": 0
+    },
+    "pc_pause_relative_modulation": {
+      "mean": 0.10361111111110688,
+      "median": -0.22962962962964184,
+      "bootstrap_95_ci": [
+        -0.7777962962963042,
+        0.9364861111111129
+      ],
+      "positive_seed_count": 4,
+      "negative_seed_count": 6
+    },
+    "pc_pause_rebound_relative_modulation": {
+      "mean": -0.010018518518515407,
+      "median": -0.04305555555554719,
+      "bootstrap_95_ci": [
+        -0.3595583333333313,
+        0.35351851851852556
+      ],
+      "positive_seed_count": 5,
+      "negative_seed_count": 5
+    }
+  },
+  "mechanistic_interpretation": {
+    "gross_inhibitory_rate_causality_supported": true,
+    "source_silencing_rate_increase_hz": 24.514285714285712,
+    "burst_destabilization_detected": true,
+    "source_silencing_burst_fraction_increase": 0.4397603762609551,
+    "pc_pause_timing_modulation_identified": false,
+    "pc_pause_rebound_modulation_identified": false,
+    "interpretation": "The frozen model PC-to-DN_E pathway causally suppresses DN_E gross firing rate and limits short-ISI bursting. However, source silencing does not identify a connection-specific PC-pause or rebound timing transfer, consistent with the corrected v16 null-control failure."
+  },
+  "model_decision": {
+    "frozen_model_pc_to_dn_e_inhibitory_rate_causality_demonstrated": true,
+    "frozen_model_pc_to_dn_e_burst_stabilization_supported": true,
+    "millisecond_signed_timing_identified": false,
+    "experimental_pc_dn_causality_demonstrated": false,
+    "direct_dn_ultrasound_demonstrated": false,
+    "auditory_somatosensory_pathway_excluded": false,
+    "direct_dn_optimization_allowed": false,
+    "state_dependent_tus_testing_allowed": false,
+    "formal_candidate_promotion_allowed": false,
+    "parameter_retuning_allowed": false
+  },
+  "required_next_validation": [
+    "Obtain an experimental PC-pathway intervention with direct DN recording and stable animal identity to test rate and burst causality outside the model.",
+    "Use controlled PC stimulation or silencing timestamps to test millisecond DN inhibition and rebound rather than spontaneous population-event selection.",
+    "Retain rate, CV2, burst, pause and rebound jointly; do not optimize only mean firing rate.",
+    "Keep direct-DN ultrasound optimization, SCA efficacy and candidate promotion blocked."
+  ]
+}

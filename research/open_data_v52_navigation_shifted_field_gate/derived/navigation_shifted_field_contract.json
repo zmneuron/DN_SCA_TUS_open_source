@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "generated_on": "2026-08-02",
+  "status": "frozen_before_navigation_shifted_field_file_gate_audit",
+  "claim_boundary": "The bundled HDF5 volumes are deterministic synthetic validation fixtures. They test fail-closed software behavior only and are not rat, DN, experimental, calibrated, registered, or formal acoustic evidence.",
+  "required_offsets_mm": [1.0, 3.0],
+  "required_directions": ["x_plus", "x_minus", "y_plus", "y_minus", "z_plus", "z_minus"],
+  "one_mm_gates": {
+    "dn_coverage_fraction_minimum": 0.90,
+    "pc_p95_to_dn_p50_ratio_maximum": 0.25,
+    "temperature_rise_c_maximum": 1.0,
+    "mechanical_index_limit_exclusive": 1.9
+  },
+  "three_mm_policy": {
+    "all_directions_must_be_audited": true,
+    "all_directions_must_pass": false,
+    "failed_directions_must_match_recalculation": true,
+    "stop_or_reposition_rule_required": true
+  },
+  "anti_fabrication": {
+    "field_file_sha256_required": true,
+    "solver_run_manifest_file_and_sha256_required": true,
+    "unique_solver_run_manifest_per_shift": true,
+    "full_physics_resimulation_required": true,
+    "array_roll_or_translation_proxy_forbidden": true,
+    "summary_metrics_recomputed_from_hdf5": true
+  },
+  "current_real_rat_dn_asset_available": false
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "contract_id": "drg_somatosensory_mechanism_v1",
+  "frozen_on": "2026-08-02",
+  "analysis_class": "retrospective_provenance_audit_and_descriptive_source_data_reproduction",
+  "publication": {
+    "title": "Molecular and biophysical characterization of cultured DRG neurons in response to focused ultrasound",
+    "doi": "10.1038/s41598-025-34579-y",
+    "pmid": "41507368",
+    "pmcid": "PMC12868760",
+    "publication_date": "2026-01-08",
+    "journal": "Scientific Reports",
+    "license": "CC BY-NC-ND 4.0",
+    "preprint_doi": "10.21203/rs.3.rs-6049101/v1"
+  },
+  "fixed_audits": [
+    "Verify the final publication and six official supplementary files.",
+    "Test whether the article-declared GEO accession GSE27564 belongs to this DRG-FUS study.",
+    "Verify the corrected accession GSE275643 by title, design, sample count and exact NWSN sample identity.",
+    "Verify that the GEO TMM and TPM matrices contain the same 57 cells and quantify any gene-identifier mismatch between matrices.",
+    "Reproduce descriptive responder, kinetic-class and Sharma-subtype counts from the official cell table.",
+    "Join GEO sex, age and library metadata one-to-one without treating cells as independent animals."
+  ],
+  "statistical_policy": {
+    "primary_unit_for_descriptive_tables": "cell",
+    "animal_level_inference_allowed": false,
+    "reason": "The public cell metadata do not provide an animal identifier for each sequenced cell.",
+    "confirmatory_effect_claim_allowed": false,
+    "cell_level_fisher_test_role": "exploratory consistency check only"
+  },
+  "interpretation_policy": {
+    "direct_peripheral_sensory_cell_mechanism_supported": true,
+    "auditory_route_required_in_culture": false,
+    "in_vivo_somatosensory_confound_excluded": false,
+    "direct_DN_subtype_response_available": false,
+    "transcranial_protocol_match": false,
+    "parameter_transfer_to_DN_protocol_allowed": false,
+    "direct_DN_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  }
+}

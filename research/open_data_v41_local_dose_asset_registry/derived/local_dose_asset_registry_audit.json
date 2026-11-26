@@ -1,0 +1,50 @@
+{
+  "complete_registry_structure_case": {
+    "accepted": true,
+    "asset_count": 8,
+    "record_count": 120
+  },
+  "contract": {
+    "frozen_date": "2026-08-01",
+    "rejection_rule": "Opaque hashes, self-declared provider strings, unregistered assets, protocol-mismatched assets, and acoustic audits with closed gates must fail before DN54 input is produced.",
+    "required_formal_bindings": [
+      "record pressure evidence asset ID to manifest asset",
+      "record temperature evidence asset ID to manifest asset",
+      "record evidence SHA-256 equal to manifest asset SHA-256",
+      "record parameter-set ID equal to asset protocol ID",
+      "record evidence method compatible with asset type",
+      "asset license explicitly reusable",
+      "formal acoustic field asset linked to a hashed acoustic audit",
+      "formal acoustic audit has all provenance and registered-field gates open"
+    ],
+    "schema_version": 1,
+    "status": "frozen_before_readiness_integration"
+  },
+  "current_v38_acoustic_audit_import_rejection": "Formal acoustic audit for current-v38-field has closed gates: current_formal_DN_acoustic_provenance_available, formal_registered_DN_acoustic_field_available",
+  "gates": {
+    "closed_formal_acoustic_audit_rejected_by_importer": true,
+    "complete_registry_structure_accepted": true,
+    "current_verified_formal_local_dose_asset_registry_available": false,
+    "direct_DN_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false,
+    "formal_dn54_input_allowed": false,
+    "unregistered_mismatched_or_nonreusable_assets_rejected": true
+  },
+  "generated_date": "2026-08-01",
+  "rejection_cases": {
+    "asset_hash_mismatch": "Formal record cell-dn_excitatory_glutamatergic-0-all_off-all-off pressure evidence hash does not match registered asset",
+    "asset_license_not_reusable": "Formal record cell-dn_excitatory_glutamatergic-0-all_off-all-off pressure asset license is not reusable",
+    "asset_protocol_mismatch": "Formal record cell-dn_excitatory_glutamatergic-0-all_off-all-off pressure asset protocol does not match parameter_set_id",
+    "asset_type_method_mismatch": "local_dose_assets[0].formal_acoustic_audit_path is required for formal_acoustic_field",
+    "unknown_asset_id": "Formal record cell-dn_excitatory_glutamatergic-0-all_off-all-off references unknown pressure evidence asset"
+  },
+  "schema_version": 1,
+  "source_hashes": {
+    "models/schemas/dn_tus_evidence_pack_v2.schema.json": "05374fa80f300942d2c6477a77766f6a604cdc8d7e113007c072333df8e5dfb1",
+    "research/open_data_v38_formal_acoustic_provenance/derived/formal_acoustic_provenance_audit.json": "e5e0f490c265741a38b02823202bb0b8579b9f3fe06cbfa2be3a982eabbfc078",
+    "research/open_data_v41_local_dose_asset_registry/derived/local_dose_asset_registry_contract.json": "88b0a79e9000b585368e30f5b9c80018ad6a6bdc3d6ba85ba04145a796d41b06",
+    "src/dn_sca_tus/evidence_pack/schema.py": "2f291c5458f6875112e1102b5bc0beff3bc2611f0e9b16cb2e634261a631cd76",
+    "src/dn_sca_tus/evidence_pack/service.py": "1ab63ea1196982a1ed2187fa2fecaad8b77927b9165aa178f3116d929664c60c"
+  },
+  "status": "formal_local_dose_asset_registry_and_acoustic_audit_binding_enforced"
+}

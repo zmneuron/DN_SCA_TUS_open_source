@@ -1,0 +1,36 @@
+{
+  "synapses/purkinje_to_dn_excitatory_glutamatergic/paired_50ms": {
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/pilots/conditioned_kernel/response.json",
+    "summary_sha256": "0ef0c74c304ca9dc7308d406c69a78e204f27e8f70a88cd98b2a2365b75733f0",
+    "kwargs": {
+      "connection_name": "purkinje_to_dn_excitatory_glutamatergic",
+      "pattern": "paired_50ms",
+      "dt_ms": 0.1,
+      "seed": 26101101
+    },
+    "source_hashes": {
+      "/root/work/DN_SCA_TUS_open_source/src/dn_sca_tus/benchmark/physiology.py": "2b32097b0b8acd4b55e320e51f49ebe1716ab08f46bbfa22bfd15b43d5d2bc4c",
+      "/root/work/DN_SCA_TUS_open_source/src/dn_sca_tus/benchmark/physiology_controls.py": "23c27f9bd3bd7ce509a540350b4184d271e43d33034e2d2b30a210c393fa21fc",
+      "/root/work/DN_SCA_TUS_open_source/src/dn_sca_tus/benchmark/metrics.py": "72befe00413d595f358890d962bffa64aea102bdf3b8becb096f0b3a9863b4a0",
+      "/root/work/DN_SCA_TUS_open_source/src/dn_sca_tus/benchmark/protocols.py": "0cb235699fa80ca97c3c9af064ecbb0c5abe01cea4c80216503bc505f185147e"
+    },
+    "basis": "Same-session pilot with identical effective inputs; code unchanged since pilot execution."
+  },
+  "timing/26101101/mf0/shared_pause_off0": {
+    "summary_path": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v2/pilots/paired_pc/response.json",
+    "summary_sha256": "ad4b8717ac42c3ab190ea3ad9daf511c87e87ce4ee3674843dfb17b977fcff75",
+    "kwargs": {
+      "seed": 26101101,
+      "condition": "shared_pause",
+      "connection_off": false,
+      "common_mf": false
+    },
+    "source_hashes": {
+      "/root/work/DN_SCA_TUS_open_source/src/dn_sca_tus/benchmark/physiology.py": "2b32097b0b8acd4b55e320e51f49ebe1716ab08f46bbfa22bfd15b43d5d2bc4c",
+      "/root/work/DN_SCA_TUS_open_source/src/dn_sca_tus/benchmark/physiology_controls.py": "23c27f9bd3bd7ce509a540350b4184d271e43d33034e2d2b30a210c393fa21fc",
+      "/root/work/DN_SCA_TUS_open_source/src/dn_sca_tus/benchmark/metrics.py": "72befe00413d595f358890d962bffa64aea102bdf3b8becb096f0b3a9863b4a0",
+      "/root/work/DN_SCA_TUS_open_source/src/dn_sca_tus/benchmark/protocols.py": "0cb235699fa80ca97c3c9af064ecbb0c5abe01cea4c80216503bc505f185147e"
+    },
+    "basis": "Same-session pilot with identical effective inputs; code unchanged since pilot execution."
+  }
+}

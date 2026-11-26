@@ -1,0 +1,284 @@
+{
+  "contract": {
+    "frozen_date": "2026-08-01",
+    "predeclared_interpretation_rules": {
+      "conference_abstract_is_raw_data": false,
+      "electrode_bar_or_earbar_response_supports_mechanical_artifact_competitor": true,
+      "non_DN_cortical_effect_can_fit_DN_subtype_parameters": false,
+      "repository_search_hit_without_downloadable_traces_is_formal_evidence": false,
+      "sound_response_supports_auditory_or_vibrational_competitor": true,
+      "tail_negative_result_excludes_all_somatosensory_routes": false,
+      "visual_cortex_control_is_off_focus_DN_control": false
+    },
+    "raw_repository_acceptance_requirements": [
+      "Downloadable trial-level extracellular traces or NWB files",
+      "Animal and session identity",
+      "Target S1 or motor-cortex trials paired with visual, bar or earbar, sound and tail controls",
+      "Ultrasound timing and complete local dose metadata",
+      "License permitting research reuse",
+      "File-level SHA-256"
+    ],
+    "schema_version": 1,
+    "scientific_question": "Do the rat S1 and motor-cortex control studies distinguish target-local ultrasound neuromodulation from auditory, vibration and peripheral somatosensory routes, and is public animal-level raw data available?",
+    "status": "frozen_before_raw_repository_acceptance"
+  },
+  "evidence_gates": {
+    "auditory_route_excluded": false,
+    "direct_DN_optimization_allowed": false,
+    "direct_DN_response_identified": false,
+    "formal_candidate_promotion_allowed": false,
+    "formal_raw_parameter_fit_allowed": false,
+    "open_trial_level_artifact_control_data_available": false,
+    "somatosensory_route_excluded": false,
+    "state_dependent_TUS_mechanism_matrix_allowed": false
+  },
+  "fens_2026_S1_control_study": {
+    "accessed_date": "2026-08-01",
+    "authors": [
+      "Charlotte Smets",
+      "Haorun Huang",
+      "Jyh-Jang Sun",
+      "Myles Mc Laughlin"
+    ],
+    "code_link_declared": false,
+    "declared_design": {
+      "anesthesia": true,
+      "earbar_control": true,
+      "forepaw_SSEP_alternating_TUS": true,
+      "frequency_kHz": 500,
+      "pressure_MPa": 1.5,
+      "recording": "32-channel silicon probe",
+      "sound_control": true,
+      "species": "rat",
+      "tail_control": true,
+      "target": "somatosensory cortex",
+      "visual_cortex_control": true
+    },
+    "declared_results": {
+      "TUS_evoked_potential_peak_ms": 6,
+      "authors_interpretation": "non-specific vibrational origin suggested; origin remained unclear",
+      "clear_SSEP_modulation": false,
+      "clear_current_source_density_modulation": false,
+      "similar_EP_earbar": true,
+      "similar_EP_sound": true,
+      "similar_EP_tail": false,
+      "similar_EP_visual_cortex": true
+    },
+    "meeting": "15th FENS Forum of Neuroscience",
+    "poster_id": "PS02-07PM-592",
+    "raw_data_link_declared": false,
+    "rights_status": "No reusable raw-data license identified",
+    "schema_version": 1,
+    "source_type": "conference_abstract_index",
+    "source_url": "https://world-wide.org/fens-26/disentangling-neuromodulation-artefacts-ae3b3f1c",
+    "title": "Disentangling neuromodulation and artefacts induced by transcranial ultrasound stimulation: limited electrophysiological evidence for neuromodulation in the somatosensory cortex of anesthetized rats"
+  },
+  "generated_date": "2026-08-01",
+  "mechanism_competition": {
+    "auditory_route_isolated": false,
+    "bone_conduction_isolated": false,
+    "generic_tail_somatosensory_route_supported": false,
+    "non_specific_vibration_or_auditory_route_supported": true,
+    "reason": "A 6-ms evoked potential reproduced during visual-cortex, earbar and sound controls but not tail stimulation. This is strong evidence for a non-target vibration or auditory competitor, but the controls do not uniquely separate cochlear, bone-conducted and local mechanoreceptive pathways.",
+    "scalp_or_peripheral_mechanoreceptor_route_isolated": false,
+    "target_local_neuromodulation_supported_by_S1_study": false
+  },
+  "mendeley_access_audit": {
+    "doi_query": {
+      "bytes": 173069,
+      "interpretation": "The public HTML shell did not expose a query-resolved, auditable result list; no Mendeley record is accepted as a repository hit.",
+      "query_parameter_present": true,
+      "response_sha256": "b349e6a34d4f427b7e028c9144d95dcb8446f037701b3b721a3e4ab3a3063595",
+      "server_returned_query_text": true,
+      "usable_exact_result_count": null
+    },
+    "title_query": {
+      "bytes": 173250,
+      "interpretation": "The public HTML shell did not expose a query-resolved, auditable result list; no Mendeley record is accepted as a repository hit.",
+      "query_parameter_present": true,
+      "response_sha256": "58ae16bdc2ae3a1564cb6aaa9f0801ab7c298a824118e5ce81ee932c407a2d8e",
+      "server_returned_query_text": true,
+      "usable_exact_result_count": null
+    }
+  },
+  "peer_reviewed_2026_motor_cortex_control_study": {
+    "DN_recording": false,
+    "abstract_sections": {
+      "BACKGROUND": "Transcranial focused ultrasound stimulation (TUS) has emerged as a promising tool for noninvasive neuromodulation. However, the specific effects of stimulation parameters on neural activity remain incompletely understood.",
+      "CONCLUSION": "These findings offer direct single-unit evidence that TUS can modify spike rate and is associated with subtle shifts in EAP waveform features in a parameter-dependent and region-specific manner. Optimizing PRF and PD is essential for reproducible neuromodulation and for moving TUS toward translational applications.",
+      "METHODS": "In vivo extracellular recordings were performed in anesthetized rats using 32-channel silicon probes while TUS was applied over the motor cortex. We systematically varied PRF (25, 50, 500 and 2000 Hz) and PD (50, 100, 200, 400 and 800 μs) and quantified changes in spike rate and extracellular action potential (EAP) shape. Control experiments included sonication of the visual cortex (V1) and the electrode holding bar. Effects were analyzed using linear mixed-effects models with Bonferroni-corrected post hoc testing.",
+      "OBJECTIVE": "This study investigates how variations in TUS pulse repetition frequency (PRF) and pulse duration (PD) influence neural activity in the rat motor cortex.",
+      "RESULTS": "TUS caused a significant increase in spike rate at 500 Hz PRF when the PD was set at 200 μs. When PRF was set at 50 Hz, spike rate increase at 800 μs was significantly higher than at 50 μs and 100 μs. Analysis of the EAP revealed small but significant parameter-dependent changes in action potential shape. When the most effective excitatory parameters (500 Hz PRF, 800 μs PD) were combined, a larger spike rate increase was observed in the motor cortex, compared with the other tested PRF-PD combinations and a significant change in EAP shape. The same parameters applied in the control conditions caused a smaller spike rate increase in V1 but no significant effect with the bar control, and no EAP changes were detected."
+    },
+    "auditory_matched_or_abolished_control": false,
+    "bar_control_no_significant_effect": true,
+    "doi": "10.1016/j.brs.2026.103145",
+    "electrode_holding_bar_control_declared": true,
+    "peripheral_somatosensory_matched_or_abolished_control": false,
+    "pmid": "42341923",
+    "raw_data_repository_declared_in_pubmed_record": false,
+    "species": "rat",
+    "title": "Parameter specific modulation of neuronal firing and extracellular action potential dynamics by transcranial focused ultrasound stimulation in rat motor cortex.",
+    "visual_cortex_control_declared": true
+  },
+  "publisher_access_audit": {
+    "2025_s1": {
+      "data_availability_statement_retrieved": false,
+      "doi": "10.1016/j.brs.2024.12.947",
+      "license": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "links": [
+        {
+          "href": "https://api.elsevier.com/content/article/pii/S1935861X24011422",
+          "rel": "self"
+        },
+        {
+          "href": "https://www.sciencedirect.com/science/article/pii/S1935861X24011422",
+          "rel": "scidir"
+        }
+      ],
+      "open_access": true,
+      "open_access_article": true,
+      "open_access_type": "Full",
+      "payload_scope": "publisher coredata only; full article and supplementary files were not returned by this API response",
+      "raw_trace_link_declared": false,
+      "title": "Electrophysiological effects of transcranial focused ultrasound stimulation on rat somatosensory cortex"
+    },
+    "2026_motor": {
+      "data_availability_statement_retrieved": false,
+      "doi": "10.1016/j.brs.2026.103145",
+      "license": "http://creativecommons.org/licenses/by-nc/4.0/",
+      "links": [
+        {
+          "href": "https://api.elsevier.com/content/article/pii/S1935861X26001221",
+          "rel": "self"
+        },
+        {
+          "href": "https://www.sciencedirect.com/science/article/pii/S1935861X26001221",
+          "rel": "scidir"
+        }
+      ],
+      "open_access": true,
+      "open_access_article": true,
+      "open_access_type": "Full",
+      "payload_scope": "publisher coredata only; full article and supplementary files were not returned by this API response",
+      "raw_trace_link_declared": false,
+      "title": "Parameter specific modulation of neuronal firing and extracellular action potential dynamics by transcranial focused ultrasound stimulation in rat motor cortex"
+    }
+  },
+  "repository_access_audit": {
+    "figshare_access_failure_is_not_evidence_of_absence": true,
+    "nonzero_exact_search_count": 0,
+    "public_trial_level_raw_data_available": false,
+    "searches": [
+      {
+        "error": null,
+        "http_status": 200,
+        "response_sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+        "result_count": 0,
+        "source_file": "github_exact_doi.json",
+        "status": "ok",
+        "verified_target_raw_repository": false
+      },
+      {
+        "error": null,
+        "http_status": 200,
+        "response_sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+        "result_count": 0,
+        "source_file": "github_exact_title.json",
+        "status": "ok",
+        "verified_target_raw_repository": false
+      },
+      {
+        "error": null,
+        "http_status": 200,
+        "response_sha256": "c4f33db9defccaf9ff184af2d601c654b3e7b1dd184813fe3bd2c9b2534bcb84",
+        "result_count": 0,
+        "source_file": "zenodo_exact_doi.json",
+        "status": "ok",
+        "verified_target_raw_repository": false
+      },
+      {
+        "error": null,
+        "http_status": 200,
+        "response_sha256": "b81ecddba5155e0db2c558ec1f253451b6589d5e7eca98d8f527f53c3a426795",
+        "result_count": 0,
+        "source_file": "zenodo_exact_title.json",
+        "status": "ok",
+        "verified_target_raw_repository": false
+      },
+      {
+        "error": null,
+        "http_status": 200,
+        "response_sha256": "b4ebf432486bb549eeb7b588200966a8f79d44392a1a903edc51ce8a2cddaa03",
+        "result_count": 0,
+        "source_file": "osf_exact_title.json",
+        "status": "ok",
+        "verified_target_raw_repository": false
+      },
+      {
+        "error": null,
+        "http_status": 200,
+        "response_sha256": "dccd88cf67117ffac9d6fa528616c2f76db228091951a18e312633a531d1b1a9",
+        "result_count": 0,
+        "source_file": "datacite_exact_doi_relation.json",
+        "status": "ok",
+        "verified_target_raw_repository": false
+      },
+      {
+        "error": null,
+        "http_status": 200,
+        "response_sha256": "84030cf78ca621111310c070ca5c16c9e7e067ecc60fd5bbc184951befed87e3",
+        "result_count": 0,
+        "source_file": "datacite_exact_title.json",
+        "status": "ok",
+        "verified_target_raw_repository": false
+      },
+      {
+        "error": null,
+        "http_status": 200,
+        "response_sha256": "0595424161ea863805d9b92c0e52d7aa1e3c46ec58cd8f0d6933759006a5fb74",
+        "result_count": 0,
+        "source_file": "dandi_search.json",
+        "status": "ok",
+        "verified_target_raw_repository": false
+      },
+      {
+        "error": "HTTPError: HTTP Error 403: Forbidden",
+        "http_status": null,
+        "response_sha256": null,
+        "result_count": null,
+        "source_file": "figshare_articles.json",
+        "status": "error",
+        "verified_target_raw_repository": false
+      }
+    ],
+    "successful_exact_search_count": 8,
+    "verified_target_raw_repository_count": 0
+  },
+  "required_next_actions": [
+    "Obtain animal-level S1 traces for target, visual cortex, earbar, sound and tail conditions.",
+    "Add deafened or cochlea-ablated and ultrasound-matched scalp or peripheral controls to separate auditory, bone-conducted and mechanoreceptive routes.",
+    "Apply the same controls during DN recording before interpreting any DN-focus effect as direct.",
+    "Do not transfer cortical amplitudes, latencies or pressure-response coefficients to DN subtypes."
+  ],
+  "schema_version": 1,
+  "source_hashes": {
+    "research/open_data_v34_s1_artifact_controls/derived/s1_artifact_control_access_contract.json": "dfe0bff3f767d0cf5c990eafb70038cb261b1e42c9795b5617ad650a33cd01d4",
+    "research/open_data_v34_s1_artifact_controls/metadata/api/dandi_search.json": "780ab121d1102262f113b9d697730756f0e4bb79ac02eee8b94475c2b231e7ef",
+    "research/open_data_v34_s1_artifact_controls/metadata/api/datacite_exact_doi_relation.json": "9b25556f35d687bfa517b0c9c5e7f5dbd9bcf6fc89484386f7fab8465fdb871a",
+    "research/open_data_v34_s1_artifact_controls/metadata/api/datacite_exact_title.json": "972f724ebff0a3bfdb38767d585690301b495034df0307fd73ecf451ffe34332",
+    "research/open_data_v34_s1_artifact_controls/metadata/api/figshare_articles.json": "7e396128c426a56e254e12ecdd3f67c3011f4561314aa01b13a41bcc593130c3",
+    "research/open_data_v34_s1_artifact_controls/metadata/api/github_exact_doi.json": "2f1d81e9cac465e416a5f274011139ae8d176cdfd3d583f998fd4e013da0d674",
+    "research/open_data_v34_s1_artifact_controls/metadata/api/github_exact_title.json": "3b34345ad71dd5e4efaa71faed0f87ef725ac981aaea8ec80d085730091583ae",
+    "research/open_data_v34_s1_artifact_controls/metadata/api/osf_exact_title.json": "57eb4c3bd9c2ef2e10dfe22ece8da9fcba1bc03a5be26a2ff2887b9a7f480c5b",
+    "research/open_data_v34_s1_artifact_controls/metadata/api/pubmed_2026_motor_full.xml": "77db7b71ee39f2be1c1a826007c32e188e3f088126d86193284a15698f07d332",
+    "research/open_data_v34_s1_artifact_controls/metadata/api/zenodo_exact_doi.json": "878a39cc6555a66ad3f3d2b26de3cf14a7df3d5f3197b6d26b059c8a72432a1e",
+    "research/open_data_v34_s1_artifact_controls/metadata/api/zenodo_exact_title.json": "3f4bf3186621e7450cafec9786f328f22a882e3b2780c482a2310366f542f6ae",
+    "research/open_data_v34_s1_artifact_controls/metadata/fens_2026_source_record.json": "d87aec986b42ac21a1a0447fe00e7714ca3b46438aa4acd03c22d4e16b03f4d4",
+    "research/open_data_v34_s1_artifact_controls/metadata/fulltext/elsevier_2025_s1.xml": "6c7e9c7c1604d242fdc8df8e635d27f23ee5bfb2d0816ccab2a8431d942080da",
+    "research/open_data_v34_s1_artifact_controls/metadata/fulltext/elsevier_2026_motor.xml": "c12fad1bdf6aa1ea56026d863f226f989a900f3077253745317a9702336472eb",
+    "research/open_data_v34_s1_artifact_controls/metadata/repository_checks/mendeley_doi.html": "b349e6a34d4f427b7e028c9144d95dcb8446f037701b3b721a3e4ab3a3063595",
+    "research/open_data_v34_s1_artifact_controls/metadata/repository_checks/mendeley_title.html": "58ae16bdc2ae3a1564cb6aaa9f0801ab7c298a824118e5ce81ee932c407a2d8e"
+  },
+  "status": "strong_non_specific_vibration_competitor_without_open_raw_data_or_DN_recording"
+}

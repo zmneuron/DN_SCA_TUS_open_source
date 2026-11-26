@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "contract_id": "sca1-dcn-coarse-transcript-identity-v1",
+  "status": "disease_dcn_coarse_transcript_identity_available_without_projection_defined_subtypes",
+  "quality_audit": {
+    "dcn_nucleus_count": 2513,
+    "animal_count": 30,
+    "missing_marker_genes": [],
+    "category_counts": {
+      "coarse_excitatory_compatible": 941,
+      "coarse_inhibitory_compatible": 673,
+      "marker_undetected": 620,
+      "mixed_marker": 279
+    },
+    "pan_neuronal_positive_fraction": 1.0,
+    "glycinergic_positive_fraction": 0.055312375646637484
+  },
+  "analysis": {
+    "animal_outcome_rows": 540,
+    "comparison_rows": 75,
+    "bh_q_le_0_05_count": 0,
+    "significant_outcomes": []
+  },
+  "identifiability": {
+    "coarse_glutamatergic_compatible_group_available": true,
+    "coarse_gabaergic_compatible_group_available": true,
+    "glycinergic_inhibitory_compatible_group_available": true,
+    "non_glycinergic_inhibitory_compatible_group_available": true,
+    "projection_verified_dn_e_available": false,
+    "projection_verified_dn_i_local_available": false,
+    "projection_verified_dn_i_no_available": false,
+    "three_model_subtype_mapping_identified": false,
+    "dropout_prevents_negative_marker_identity": true
+  },
+  "mechanism_decision": {
+    "disease_coarse_marker_trends_available": true,
+    "disease_dn_e_parameter_fit_allowed": false,
+    "disease_dn_i_local_parameter_fit_allowed": false,
+    "disease_dn_i_no_parameter_fit_allowed": false,
+    "functional_current_change_identified": false,
+    "direct_dn_ultrasound_response_identified": false,
+    "state_dependent_tus_mechanism_matrix_allowed": false,
+    "sca_tus_efficacy_testing_allowed": false,
+    "direct_dn_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  },
+  "formal_boundary": {
+    "coarse_excitatory_marker_group_equals_dn_e": false,
+    "non_glycinergic_inhibitory_group_equals_dn_i_no": false,
+    "glycinergic_inhibitory_group_equals_dn_i_local": false,
+    "absence_of_slc6a5_proves_no_projection": false,
+    "disease_subtype_parameter_fit_allowed": false,
+    "functional_current_change_identified": false,
+    "direct_dn_ultrasound_response_identified": false,
+    "state_dependent_tus_mechanism_matrix_allowed": false,
+    "sca_tus_efficacy_testing_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  }
+}

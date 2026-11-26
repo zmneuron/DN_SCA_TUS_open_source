@@ -1,0 +1,287 @@
+{
+  "status": "diagnostics_completed_not_biologically_validated",
+  "G2_passed": false,
+  "completed_case_count": 64,
+  "synaptic_case_count": 36,
+  "timing_case_count": 24,
+  "kernel_numerical_case_count": 4,
+  "execution_status_counts": {
+    "adopted_pilot": 2,
+    "completed": 62
+  },
+  "engineering_checks": {
+    "passed": true,
+    "event_law_max_error_nS": 3.0991875732411245e-13,
+    "kernel_max_relative_residual": 2.8094836566428517e-13,
+    "current_law_max_error_pA": 5.684341886080802e-14
+  },
+  "normal_parameters_modified": false,
+  "ultrasound_enabled": false,
+  "calibration_executed": false,
+  "qualified_heldout_target_count": 0,
+  "remaining_gaps": [
+    "condition-matched independent physiology",
+    "local inhibitory and NO identity",
+    "full PC-DN-IO circuit specificity",
+    "final-candidate neuron/network numerical convergence"
+  ],
+  "statistical_boundary": "Three fixed computational seeds; six events per seed are repeated observations, not independent animals.",
+  "current_reconstruction_checks": [
+    {
+      "case_id": "synapses/purkinje_to_dn_excitatory_glutamatergic/single",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/purkinje_to_dn_excitatory_glutamatergic/paired_50ms",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/purkinje_to_dn_excitatory_glutamatergic/train_recovery",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/purkinje_to_dn_inhibitory_nucleo_olivary/single",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/purkinje_to_dn_inhibitory_nucleo_olivary/paired_50ms",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/purkinje_to_dn_inhibitory_nucleo_olivary/train_recovery",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/purkinje_to_dn_inhibitory_local/single",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/purkinje_to_dn_inhibitory_local/paired_50ms",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/purkinje_to_dn_inhibitory_local/train_recovery",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/mossy_fibers_to_dn_excitatory_glutamatergic/single",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/mossy_fibers_to_dn_excitatory_glutamatergic/paired_50ms",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/mossy_fibers_to_dn_excitatory_glutamatergic/train_recovery",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/mossy_fibers_to_dn_excitatory_glutamatergic_slow/single",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/mossy_fibers_to_dn_excitatory_glutamatergic_slow/paired_50ms",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/mossy_fibers_to_dn_excitatory_glutamatergic_slow/train_recovery",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/mossy_fibers_to_dn_inhibitory_nucleo_olivary/single",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/mossy_fibers_to_dn_inhibitory_nucleo_olivary/paired_50ms",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/mossy_fibers_to_dn_inhibitory_nucleo_olivary/train_recovery",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/mossy_fibers_to_dn_inhibitory_local/single",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/mossy_fibers_to_dn_inhibitory_local/paired_50ms",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/mossy_fibers_to_dn_inhibitory_local/train_recovery",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/dn_inhibitory_local_to_excitatory/single",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/dn_inhibitory_local_to_excitatory/paired_50ms",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/dn_inhibitory_local_to_excitatory/train_recovery",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/dn_inhibitory_local_to_local/single",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/dn_inhibitory_local_to_local/paired_50ms",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/dn_inhibitory_local_to_local/train_recovery",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/dn_inhibitory_local_to_nucleo_olivary/single",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/dn_inhibitory_local_to_nucleo_olivary/paired_50ms",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/dn_inhibitory_local_to_nucleo_olivary/train_recovery",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/dn_inhibitory_nucleo_olivary_to_io/single",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/dn_inhibitory_nucleo_olivary_to_io/paired_50ms",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/dn_inhibitory_nucleo_olivary_to_io/train_recovery",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/purkinje_to_dn_excitatory_glutamatergic/startup_single",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/mossy_fibers_to_dn_excitatory_glutamatergic/startup_single",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "synapses/mossy_fibers_to_dn_excitatory_glutamatergic_slow/startup_single",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "timing/26101101/mf0/no_pause_off0",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "timing/26101101/mf0/shared_pause_off0",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "timing/26101101/mf0/time_shuffled_off0",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "timing/26101101/mf0/shared_pause_off1",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "timing/26101101/mf1/no_pause_off0",
+      "current_law_max_error_pA": 5.684341886080802e-14
+    },
+    {
+      "case_id": "timing/26101101/mf1/shared_pause_off0",
+      "current_law_max_error_pA": 5.684341886080802e-14
+    },
+    {
+      "case_id": "timing/26101101/mf1/time_shuffled_off0",
+      "current_law_max_error_pA": 5.684341886080802e-14
+    },
+    {
+      "case_id": "timing/26101101/mf1/shared_pause_off1",
+      "current_law_max_error_pA": 5.684341886080802e-14
+    },
+    {
+      "case_id": "timing/26101102/mf0/no_pause_off0",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "timing/26101102/mf0/shared_pause_off0",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "timing/26101102/mf0/time_shuffled_off0",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "timing/26101102/mf0/shared_pause_off1",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "timing/26101102/mf1/no_pause_off0",
+      "current_law_max_error_pA": 5.684341886080802e-14
+    },
+    {
+      "case_id": "timing/26101102/mf1/shared_pause_off0",
+      "current_law_max_error_pA": 5.684341886080802e-14
+    },
+    {
+      "case_id": "timing/26101102/mf1/time_shuffled_off0",
+      "current_law_max_error_pA": 5.684341886080802e-14
+    },
+    {
+      "case_id": "timing/26101102/mf1/shared_pause_off1",
+      "current_law_max_error_pA": 5.684341886080802e-14
+    },
+    {
+      "case_id": "timing/26101103/mf0/no_pause_off0",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "timing/26101103/mf0/shared_pause_off0",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "timing/26101103/mf0/time_shuffled_off0",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "timing/26101103/mf0/shared_pause_off1",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "timing/26101103/mf1/no_pause_off0",
+      "current_law_max_error_pA": 5.684341886080802e-14
+    },
+    {
+      "case_id": "timing/26101103/mf1/shared_pause_off0",
+      "current_law_max_error_pA": 5.684341886080802e-14
+    },
+    {
+      "case_id": "timing/26101103/mf1/time_shuffled_off0",
+      "current_law_max_error_pA": 5.684341886080802e-14
+    },
+    {
+      "case_id": "timing/26101103/mf1/shared_pause_off1",
+      "current_law_max_error_pA": 5.684341886080802e-14
+    },
+    {
+      "case_id": "numerical/purkinje_to_dn_excitatory_glutamatergic/single_dt005",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "numerical/purkinje_to_dn_inhibitory_nucleo_olivary/single_dt005",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "numerical/purkinje_to_dn_inhibitory_local/single_dt005",
+      "current_law_max_error_pA": 0.0
+    },
+    {
+      "case_id": "numerical/mossy_fibers_to_dn_excitatory_glutamatergic_slow/single_dt005",
+      "current_law_max_error_pA": 0.0
+    }
+  ]
+}

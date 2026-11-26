@@ -1,0 +1,73 @@
+schema_version: 1
+model_id: mainline.normal_v2_candidate
+scope: normal rodent dentate nucleus core only
+populations:
+  dn_excitatory_glutamatergic:
+    isolated_rate_hz: [50.0, 100.0]
+    network_rate_hz: [30.0, 80.0]
+    network_silent_fraction_max: 0.20
+  dn_inhibitory_nucleo_olivary:
+    isolated_rate_hz: [10.0, 30.0]
+    network_rate_hz: [5.0, 30.0]
+  dn_inhibitory_local:
+    isolated_rate_hz: [7.0, 15.0]
+    network_rate_hz: [5.0, 25.0]
+  purkinje_cell:
+    network_rate_hz: [40.0, 80.0]
+  io:
+    isolated_rate_hz: [0.1, 3.0]
+    network_rate_hz: [0.1, 3.0]
+protocols:
+  intrinsic:
+    current_delta_pA: [-100, -50, -25, 0, 25, 50, 100, 150]
+    duration_ms: 3000.0
+    transient_ms: 500.0
+    metrics: [rate_hz, first_spike_latency_ms, isi_median_ms, isi_cv, burst_fraction]
+  rebound:
+    inhibitory_current_pA: -150.0
+    baseline_ms: [500.0, 1000.0]
+    inhibition_ms: [1000.0, 1300.0]
+    early_recovery_ms: [1300.0, 1500.0]
+    late_recovery_ms: [1700.0, 2200.0]
+  pc_timing:
+    synchrony_fraction: [0.0, 0.10, 0.25, 0.50]
+    jitter_ms: [0.0, 2.0, 4.0, 10.0]
+    pause_duration_ms: [10.0, 25.0, 50.0, 100.0]
+    matched_mean_rate: true
+    metrics: [spike_time_locking, pause_depth, rebound_peak_hz, mean_rate_hz, mf_gain]
+  synapse:
+    paired_pulse_interval_ms: [10.0, 20.0, 50.0, 100.0, 200.0]
+    train_frequency_hz: [20.0, 50.0, 100.0]
+    train_pulse_count: [10, 20, 50]
+    long_train_ms: 5000.0
+    recovery_ms: 5000.0
+  no_io_loop:
+    seeds: 10
+    minimum_direction_runs: 9
+    duration_ms: 10000.0
+    no_to_io_weight: [0.0, -0.02, -0.045, -0.08, -0.15]
+    delay_ms: 3.0
+    open_loop_rate_hz: [0.1, 3.0]
+    closed_loop_rate_hz: [0.1, 3.0]
+    require_inhibitory_direction: true
+  network:
+    seeds: 10
+    minimum_guardrail_runs: 9
+    bootstrap_confidence: 0.95
+    weight_cv_candidates: [0.0, 0.25, 0.5, 1.0]
+promotion:
+  require_all_single_cell_protocols: true
+  require_pc_timing_direction_consistency: true
+  require_all_network_runs_completed: true
+  prohibit_silent_neuron_filtering: true
+sources:
+  - PMID:21052805
+  - PMID:21116763
+  - PMID:21552556
+  - PMID:22198670
+  - PMID:25009273
+  - PMID:25589749
+  - PMID:26630202
+  - PMID:27851801
+  - PMID:28513836
+  - PMID:32554551

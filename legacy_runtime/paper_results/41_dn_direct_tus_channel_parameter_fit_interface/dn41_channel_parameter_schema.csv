@@ -1,0 +1,23 @@
+channel,field_name,unit,required,equation_role,acceptance_criterion,literature_anchor
+TRPC6,channel_density,S/m2 or channels/um2,true,sets g_max,positive with cell-type provenance,Matsushita_2024_PNAS_TRPC6
+TRPC6,membrane_area_um2,um2,true,converts density to whole-cell conductance,positive and source-traceable,Matsushita_2024_PNAS_TRPC6
+TRPC6,reversal_potential_mV,mV,true,sets current direction,finite,Matsushita_2024_PNAS_TRPC6
+TRPC6,ca_permeability_fraction,fraction,true,links current to Ca state,0 <= value <= 1,Matsushita_2024_PNAS_TRPC6
+TRPC6,pressure_half_activation_kpa,kPa,true,Popen half activation,positive,Matsushita_2024_PNAS_TRPC6
+TRPC6,pressure_slope_kpa,kPa,true,Popen slope,positive,Matsushita_2024_PNAS_TRPC6
+TRPC6,activation_tau_ms,ms,true,activation kinetics,positive,Matsushita_2024_PNAS_TRPC6
+TRPC6,inactivation_tau_ms,ms,true,inactivation/desensitization kinetics,positive,Matsushita_2024_PNAS_TRPC6
+TRPC6,max_open_probability,fraction,true,upper bound for Popen,0 < value <= 1,Matsushita_2024_PNAS_TRPC6
+TRPC6,fit_uncertainty,unitless/CI,true,fit reliability,finite or confidence interval,Matsushita_2024_PNAS_TRPC6
+TRPC6,provenance,citation/path,true,evidence source,non-empty,Matsushita_2024_PNAS_TRPC6
+Piezo1,channel_density,S/m2 or channels/um2,true,sets g_max,positive with cell-type provenance,Zhu_2023_PNAS_Piezo1
+Piezo1,membrane_area_um2,um2,true,converts density to whole-cell conductance,positive and source-traceable,Zhu_2023_PNAS_Piezo1
+Piezo1,reversal_potential_mV,mV,true,sets current direction,finite,Zhu_2023_PNAS_Piezo1
+Piezo1,ca_permeability_fraction,fraction,true,links current to Ca state,0 <= value <= 1,Zhu_2023_PNAS_Piezo1
+Piezo1,pressure_half_activation_kpa,kPa,true,Popen half activation,positive,Zhu_2023_PNAS_Piezo1
+Piezo1,pressure_slope_kpa,kPa,true,Popen slope,positive,Zhu_2023_PNAS_Piezo1
+Piezo1,activation_tau_ms,ms,true,activation kinetics,positive,Zhu_2023_PNAS_Piezo1
+Piezo1,inactivation_tau_ms,ms,true,inactivation/desensitization kinetics,positive,Zhu_2023_PNAS_Piezo1
+Piezo1,max_open_probability,fraction,true,upper bound for Popen,0 < value <= 1,Zhu_2023_PNAS_Piezo1
+Piezo1,fit_uncertainty,unitless/CI,true,fit reliability,finite or confidence interval,Zhu_2023_PNAS_Piezo1
+Piezo1,provenance,citation/path,true,evidence source,non-empty,Zhu_2023_PNAS_Piezo1

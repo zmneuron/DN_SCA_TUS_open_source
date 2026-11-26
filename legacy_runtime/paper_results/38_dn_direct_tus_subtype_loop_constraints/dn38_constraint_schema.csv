@@ -1,0 +1,14 @@
+constraint_table,field_name,unit,required,role,acceptance_criterion
+dn_subtype_ratio_constraints,population,category,true,DN_E/DN_I_local/DN_I_NO/PC/IO identity,non-empty and source-traceable
+dn_subtype_ratio_constraints,count_or_fraction,count or fraction,true,cell-type proportion,non-empty and source-traceable
+dn_subtype_ratio_constraints,evidence_source,citation/path,true,provenance for cell fraction,non-empty and source-traceable
+dn_subtype_ratio_constraints,species_context,text,true,species and anatomical context,non-empty and source-traceable
+dn_subtype_ratio_constraints,validation_status,category,true,fixed/literature/calibrated/proxy,non-empty and source-traceable
+pc_dn_io_loop_constraints,source_population,category,true,presynaptic population,non-empty and source-traceable
+pc_dn_io_loop_constraints,target_population,category,true,postsynaptic population,non-empty and source-traceable
+pc_dn_io_loop_constraints,connection_probability,fraction,true,connection density,non-empty and source-traceable
+pc_dn_io_loop_constraints,weight_nS,nS,true,synaptic strength,non-empty and source-traceable
+pc_dn_io_loop_constraints,delay_ms,ms,true,loop timing,non-empty and source-traceable
+pc_dn_io_loop_constraints,synapse_type,category,true,AMPA/NMDA/GABA/etc.,non-empty and source-traceable
+pc_dn_io_loop_constraints,evidence_source,citation/path,true,provenance for connection,non-empty and source-traceable
+pc_dn_io_loop_constraints,negative_control,text/boolean,true,shuffle/off-target/control evidence,non-empty and source-traceable

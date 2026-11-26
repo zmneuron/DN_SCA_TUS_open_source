@@ -1,0 +1,57 @@
+{
+  "generated_at_utc": "2026-06-14T16:49:45Z",
+  "module": "32_dn_direct_tus_true_biophysics_roadmap",
+  "seed": 320001,
+  "claim_boundary": "roadmap for true biophysics; no calibrated DN direct TUS accepted window",
+  "dn31_available": true,
+  "dn31_mechanism_calibrated_accepted_count": 0,
+  "required_parameter_count": 29,
+  "evidence_record_count": 10,
+  "implementation_step_count": 5,
+  "gate_parameter_summary": {
+    "TRPC6_Piezo_DN_pressure_to_current": {
+      "required_parameter_count": 18,
+      "priority_min": 1,
+      "missing_count": 18
+    },
+    "DN_E_DN_I_cell_type_TUS_response": {
+      "required_parameter_count": 6,
+      "priority_min": 1,
+      "missing_count": 6
+    },
+    "skull_cerebellum_DN_acoustic_propagation": {
+      "required_parameter_count": 1,
+      "priority_min": 1,
+      "missing_count": 1
+    },
+    "thermal_cavitation_safety_boundary": {
+      "required_parameter_count": 1,
+      "priority_min": 1,
+      "missing_count": 1
+    },
+    "DN_I_local_DN_I_NO_cell_ratio": {
+      "required_parameter_count": 1,
+      "priority_min": 2,
+      "missing_count": 1
+    },
+    "PC_DN_IO_full_loop": {
+      "required_parameter_count": 1,
+      "priority_min": 2,
+      "missing_count": 1
+    },
+    "Normal_TUS_true_physiology_validation": {
+      "required_parameter_count": 1,
+      "priority_min": 1,
+      "missing_count": 1
+    }
+  },
+  "highest_priority_gates": [
+    "DN_E_DN_I_cell_type_TUS_response",
+    "Normal_TUS_true_physiology_validation",
+    "TRPC6_Piezo_DN_pressure_to_current",
+    "skull_cerebellum_DN_acoustic_propagation",
+    "thermal_cavitation_safety_boundary"
+  ],
+  "next_executable_step": "DN32A_acoustic_dose_solver_interface and DN32B_mechanosensitive_channel_spec",
+  "interpretation": "The shortest route to true biophysics is not another parameter scan. It is to replace nominal/local pressure and surrogate polarity with a skull-aware acoustic dose map and no-current-by-default TRPC6/Piezo channel specs, then fit DN_E/DN_I response surfaces."
+}

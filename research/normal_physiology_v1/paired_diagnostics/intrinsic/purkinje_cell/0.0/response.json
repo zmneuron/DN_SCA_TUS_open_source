@@ -1,0 +1,29 @@
+{
+  "response_origin": "simulated_postsynaptic_or_intrinsic_response",
+  "evidence_level": "unvalidated_diagnostic",
+  "source_assets": {
+    "configuration": "/root/work/DN_SCA_TUS_open_source/models/mainline/normal_v2.yaml",
+    "configuration_sha256": "f1e4ad9bc228985efa35425da51b0a2c2b214ba75a12bd921468eefcd426363e",
+    "parameters": "/root/work/DN_SCA_TUS_open_source/models/mainline/normal_v2_parameters.json",
+    "parameters_sha256": "c818cff72990a022f19215ad3536e780de73a3973f13b269c88ca8492938910e"
+  },
+  "effective_parameters": {
+    "I_e": 710.0,
+    "g_Ca_T": 0.0,
+    "g_AHP": 3.0,
+    "tau_syn2": 2.8
+  },
+  "cell_type": "purkinje_cell",
+  "current_delta_pA": 0.0,
+  "metrics": {
+    "rate_hz": 57.2,
+    "first_spike_latency_ms": 5.800000000000011,
+    "isi_median_ms": 17.850000000000136,
+    "isi_cv": 0.15968430976990933,
+    "isi_cv2": 0.20538904489603618,
+    "isi_count": 142,
+    "burst_fraction": 0.02112676056338028
+  },
+  "raw_response": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v1/paired_diagnostics/intrinsic/purkinje_cell/0.0/response.npz",
+  "raw_sha256": "098c569dc9b6c5f724702ee474e0825f1a84cd9f2f00a3a8cf3fa8b1bcbb62e2"
+}

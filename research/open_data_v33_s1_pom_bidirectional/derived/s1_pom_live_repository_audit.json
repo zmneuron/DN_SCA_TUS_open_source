@@ -1,0 +1,138 @@
+{
+  "confirmed_raw_repository_found": false,
+  "dandi_001877_live_gate": {
+    "asset_count": 0,
+    "contact_person": "Gao, Huan",
+    "identifier": "001877",
+    "nonempty_validated_assets": false,
+    "size_bytes": 0,
+    "status": "Invalid"
+  },
+  "direct_dn_optimization_allowed": false,
+  "fail_closed_reason": "No repository discovery result is accepted as formal evidence without non-empty raw traces, animal-level provenance, per-unit identity, and auditory/somatosensory controls.",
+  "formal_raw_parameter_fit_allowed": false,
+  "generated_at_utc": "2026-08-01T08:12:19.314068+00:00",
+  "query": {
+    "doi": "10.1016/j.brs.2026.103151",
+    "title": "Cell-Type-Specific Bidirectional Modulation of the Cortico–Thalamo–Cortical Sensory Pathway by Transcranial Focused Ultrasound"
+  },
+  "repository_searches": [
+    {
+      "actionable_for_formal_fit": false,
+      "contains_target_terms": true,
+      "error": null,
+      "name": "dandi_001877_draft_info",
+      "raw_trace_verified": false,
+      "reason": "Discovery metadata only; raw trial traces and control completeness remain unverified.",
+      "result_count": null,
+      "sha256": "bad74a501f43cef98b6df1f481914c332b6549e17a446d1ac64347fa04374302",
+      "status": "ok",
+      "url": "https://api.dandiarchive.org/api/dandisets/001877/versions/draft/info/"
+    },
+    {
+      "actionable_for_formal_fit": false,
+      "contains_target_terms": false,
+      "error": null,
+      "name": "dandi_001877_draft_assets_sample",
+      "raw_trace_verified": false,
+      "reason": "Discovery metadata only; raw trial traces and control completeness remain unverified.",
+      "result_count": 0,
+      "sha256": "0595424161ea863805d9b92c0e52d7aa1e3c46ec58cd8f0d6933759006a5fb74",
+      "status": "ok",
+      "url": "https://api.dandiarchive.org/api/dandisets/001877/versions/draft/assets/?page_size=5"
+    },
+    {
+      "actionable_for_formal_fit": false,
+      "contains_target_terms": false,
+      "error": null,
+      "name": "crossref_doi",
+      "raw_trace_verified": false,
+      "reason": "Discovery metadata only; raw trial traces and control completeness remain unverified.",
+      "result_count": null,
+      "sha256": "35f3163c7c7f42eb1513d15b47d9ccc592f05d4f822486a20296edf8b0c29572",
+      "status": "ok",
+      "url": "https://api.crossref.org/works/10.1016/j.brs.2026.103151"
+    },
+    {
+      "actionable_for_formal_fit": false,
+      "contains_target_terms": true,
+      "error": null,
+      "name": "openalex_doi",
+      "raw_trace_verified": false,
+      "reason": "Discovery metadata only; raw trial traces and control completeness remain unverified.",
+      "result_count": null,
+      "sha256": "e75752260980bb4af11cc2358cd448cc5aa0157a94d49d68e05f1bdd36a60d22",
+      "status": "ok",
+      "url": "https://api.openalex.org/works/https://doi.org/10.1016/j.brs.2026.103151"
+    },
+    {
+      "actionable_for_formal_fit": false,
+      "contains_target_terms": false,
+      "error": null,
+      "name": "github_repository_search",
+      "raw_trace_verified": false,
+      "reason": "Discovery metadata only; raw trial traces and control completeness remain unverified.",
+      "result_count": 0,
+      "sha256": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+      "status": "ok",
+      "url": "https://api.github.com/search/repositories?q=%2210.1016/j.brs.2026.103151%22%20OR%20%22Cell-Type-Specific%20Bidirectional%20Modulation%22&per_page=10"
+    },
+    {
+      "actionable_for_formal_fit": false,
+      "contains_target_terms": false,
+      "error": null,
+      "name": "zenodo_search",
+      "raw_trace_verified": false,
+      "reason": "Discovery metadata only; raw trial traces and control completeness remain unverified.",
+      "result_count": 0,
+      "sha256": "2a4f46223793c9466a697d8f067b3c9fbc907dfb7274fe2234eda52548c63f63",
+      "status": "ok",
+      "url": "https://zenodo.org/api/records?q=%2210.1016%2Fj.brs.2026.103151%22+OR+%22Cell-Type-Specific+Bidirectional+Modulation+of+the+Cortico%E2%80%93Thalamo%E2%80%93Cortical+Sensory+Pathway+by+Transcranial+Focused+Ultrasound%22&size=10"
+    },
+    {
+      "actionable_for_formal_fit": false,
+      "contains_target_terms": false,
+      "error": null,
+      "name": "osf_search",
+      "raw_trace_verified": false,
+      "reason": "Discovery metadata only; raw trial traces and control completeness remain unverified.",
+      "result_count": 10,
+      "sha256": "2173db063de5b70d4a61d807ca235c8fc62a8bc6b0fef959842c72a6b12c4b1c",
+      "status": "ok",
+      "url": "https://api.osf.io/v2/nodes/?q=Cell-Type-Specific+Bidirectional+Modulation+of+the+Cortico%E2%80%93Thalamo%E2%80%93Cortical+Sensory+Pathway+by+Transcranial+Focused+Ultrasound&page%5Bsize%5D=10"
+    },
+    {
+      "actionable_for_formal_fit": false,
+      "contains_target_terms": false,
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "name": "figshare_search",
+      "raw_trace_verified": false,
+      "reason": "Discovery metadata only; raw trial traces and control completeness remain unverified.",
+      "result_count": null,
+      "sha256": null,
+      "status": "error",
+      "url": "https://api.figshare.com/v2/articles/search"
+    },
+    {
+      "actionable_for_formal_fit": false,
+      "contains_target_terms": false,
+      "error": null,
+      "name": "dandi_title_search",
+      "raw_trace_verified": false,
+      "reason": "Discovery metadata only; raw trial traces and control completeness remain unverified.",
+      "result_count": 1,
+      "sha256": "7013858c76724258f687e07342fb9d12d17d7ca662fb682ec61d97e6c81ea976",
+      "status": "ok",
+      "url": "https://api.dandiarchive.org/api/dandisets/?search=Cell-Type-Specific%20Bidirectional%20Modulation%20of%20the%20Cortico%E2%80%93Thalamo%E2%80%93Cortical%20Sensory%20Pathway%20by%20Transcranial%20Focused%20Ultrasound&page_size=20"
+    }
+  ],
+  "required_manual_checks": [
+    "Download a small NWB/trace sample only after a repository reports non-empty valid assets.",
+    "Verify per-unit cell identity and animal/session identifiers.",
+    "Verify tFUS-only, auditory-matched or auditory-abolished, somatosensory-matched or abolished, sham, and off-focus conditions.",
+    "Verify local pressure, frequency, duty, pulse duration, temperature, MI, and trace timing.",
+    "Keep S1/POm results as pathway evidence; never transfer them to DN subtype parameters."
+  ],
+  "schema_version": 1,
+  "targeted_search_hit_count": 2
+}

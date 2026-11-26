@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "dataset_id": "clean_mouse_fus_REQUIRED",
+  "received_on": "REQUIRED_ISO_DATE",
+  "repository_or_transfer_record": "REQUIRED",
+  "license": {
+    "document_path": "REQUIRED_PATH",
+    "license_name": "REQUIRED",
+    "research_reuse_allowed": false,
+    "derivative_analysis_allowed": false,
+    "normalized_result_sharing_allowed": false
+  },
+  "animals": [
+    {
+      "animal_id": "REQUIRED",
+      "genotype": "REQUIRED",
+      "adult": true,
+      "sex": "REQUIRED",
+      "hearing_group": "normal_hearing|deafened",
+      "treatment": "DT|saline|other",
+      "ABR_record_path": "REQUIRED",
+      "ABR_threshold_db": "REQUIRED"
+    }
+  ],
+  "trials": [
+    {
+      "animal_id": "REQUIRED",
+      "trial_id": "REQUIRED",
+      "condition": "sham|ultrasound|sound|light|other",
+      "center_frequency_hz": "REQUIRED_FOR_ULTRASOUND",
+      "peak_negative_pressure_pa": "REQUIRED_FOR_ULTRASOUND",
+      "pulse_duration_s": "REQUIRED_FOR_ULTRASOUND",
+      "prf_hz": "REQUIRED_FOR_ULTRASOUND",
+      "duty_cycle_fraction": "REQUIRED_FOR_ULTRASOUND",
+      "stimulus_ttl_path": "REQUIRED",
+      "raw_image_trace_path": "REQUIRED",
+      "roi_trace_path": "REQUIRED",
+      "temperature_trace_path": "REQUIRED_IF_MEASURED",
+      "motor_observation_path": "REQUIRED_IF_MEASURED",
+      "histology_damage_label": "REQUIRED",
+      "sha256": "REQUIRED_64_HEX"
+    }
+  ],
+  "analysis_code_path": "REQUIRED",
+  "environment_record_path": "REQUIRED",
+  "exclusion_log_path": "REQUIRED",
+  "data_dictionary_path": "REQUIRED"
+}

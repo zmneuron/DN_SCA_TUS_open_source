@@ -1,0 +1,22 @@
+{
+  "generated_at_utc": "2026-06-14T16:58:04Z",
+  "module": "35_dn_direct_tus_safety_contract",
+  "seed": 350001,
+  "claim_boundary": "safety contract only; no safety pass without thermal and cavitation modeling",
+  "safety_gate_pass": false,
+  "blocking_reasons": [
+    "synthetic_not_skull_aware",
+    "temperature_rise_missing",
+    "mechanical_index_missing",
+    "thermal_index_missing",
+    "cavitation_risk_missing"
+  ],
+  "metric_count": 6,
+  "preliminary_intensity_available": true,
+  "next_required_data": [
+    "carrier frequency and rarefactional pressure for MI",
+    "tissue/skull absorption and thermal model for temperature rise",
+    "derated intensity and exposure duration",
+    "formal safety thresholds matched to species/system"
+  ]
+}

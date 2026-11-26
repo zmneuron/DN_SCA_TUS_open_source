@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "status": "research_only",
+  "eligible_for_formal_use": false,
+  "formal_blockers": [
+    "missing_explicit_file_license",
+    "missing_registered_dn_mask",
+    "missing_registered_pc_mask"
+  ],
+  "backend": "kwave",
+  "downsample_factor": 12,
+  "elapsed_seconds": 6.6470047500915825,
+  "output": "/root/work/DN_SCA_TUS_open_source/research/kwave_runtime/ratlas_lh_3d/ratlas_lh_3d_kwave_factor12_v2.h5",
+  "output_sha256": "b7928361b21fcf461f38db2154938ceddd40117a2e389103eeebe1dff6c93091",
+  "audit": {
+    "passed_research_gates": false,
+    "eligible_for_formal_use": false,
+    "failures": [
+      "focus_peak_outside_dn_proxy",
+      "pc_off_target_ratio_exceeded",
+      "mechanical_index_limit_exceeded"
+    ],
+    "warnings": [
+      "DN and PC masks are anatomical proxies, not registered formal masks",
+      "Safety estimates are screening calculations, not validated dosimetry"
+    ],
+    "metrics": {
+      "dn_pressure_p50_kpa": 183.12725830078125,
+      "dn_pressure_p95_kpa": 392.4661170959472,
+      "pc_pressure_p95_kpa": 305.65292053222646,
+      "pc_p95_to_dn_p50_ratio": 1.6690738635435711,
+      "peak_pressure_kpa": 2095.984130859375,
+      "focus_centroid_error_mm": 35.507254191173416,
+      "minus_6db_volume_mm3": 6.561000782132179,
+      "mechanical_index_screening": 2.095984130859375,
+      "isppa_w_cm2_screening": 137.1487723780697,
+      "ispta_w_cm2_screening": 6.857438618903486,
+      "temperature_rise_c_screening": 0.2
+    }
+  }
+}

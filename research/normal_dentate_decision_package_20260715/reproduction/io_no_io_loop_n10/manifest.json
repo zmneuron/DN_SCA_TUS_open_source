@@ -1,0 +1,14 @@
+{
+  "protocol": "no-io-loop",
+  "seed_count": 10,
+  "selected_no_to_io_weight": -0.045,
+  "open_loop_median_rate_hz": 1.5,
+  "closed_loop_median_rate_hz": 0.6111111111111112,
+  "direction_pass_runs": 10,
+  "open_loop_guardrail_runs": 10,
+  "closed_loop_guardrail_runs": 10,
+  "required_pass_runs": 9,
+  "direction_pass": true,
+  "target_hz": [0.1, 3.0],
+  "source_command": "python -m dn_sca_tus benchmark normal-v2 --protocol no-io-loop --output-dir /tmp/no-io-n10-final"
+}

@@ -1,0 +1,59 @@
+{
+  "complete_structure_case": {
+    "accepted": true,
+    "cell_types": [
+      "dn_excitatory_glutamatergic",
+      "dn_inhibitory_local",
+      "dn_inhibitory_nucleo_olivary"
+    ],
+    "record_count": 120
+  },
+  "contract": {
+    "compatibility_rule": "Legacy local-dose records remain readable in pilot mode but are screening-only and cannot enter formal DN54 or candidate promotion.",
+    "frozen_date": "2026-08-01",
+    "rejection_rule": "A provider string and numeric pressure, temperature and MI values alone must never establish formal local-dose provenance.",
+    "required_formal_components": [
+      "local pressure uncertainty",
+      "pressure evidence method and SHA-256",
+      "protocol-matched pressure evidence",
+      "pressure calibration error at most 10 percent",
+      "explicit reusable pressure calibration license",
+      "hydrophone identity and calibration date for measured pressure",
+      "formal acoustic field asset SHA-256 for modeled pressure",
+      "temperature evidence method and SHA-256",
+      "protocol-matched temperature evidence",
+      "explicit reusable temperature evidence license",
+      "mechanical index consistent with local pressure and carrier frequency"
+    ],
+    "schema_version": 1,
+    "status": "frozen_before_readiness_integration"
+  },
+  "current_evidence_gap": "No current DN evidence pack links record-level local pressure and temperature to protocol-matched, hashed, reusable calibration or field assets.",
+  "gates": {
+    "complete_formal_local_dose_provenance_structure_accepted": true,
+    "current_formal_DN_evidence_pack_local_dose_available": false,
+    "formal_candidate_promotion_allowed": false,
+    "formal_dn54_input_allowed": false,
+    "legacy_pilot_local_dose_remains_screening_only": true,
+    "missing_or_unmatched_local_dose_provenance_rejected": true
+  },
+  "generated_date": "2026-08-01",
+  "rejection_cases": {
+    "calibration_error_above_limit": "Formal record cell-dn_excitatory_glutamatergic-0-all_off-all-off calibration pressure error must be <=10%",
+    "calibration_license_not_reusable": "Formal record cell-dn_excitatory_glutamatergic-0-all_off-all-off requires reusable calibration evidence",
+    "mechanical_index_inconsistent": "Formal record cell-dn_excitatory_glutamatergic-0-all_off-all-off mechanical_index is inconsistent with local pressure and carrier frequency",
+    "missing_pressure_hash": "Formal record cell-dn_excitatory_glutamatergic-0-all_off-all-off local_dose is missing provenance fields: pressure_evidence_sha256",
+    "missing_temperature_hash": "Formal record cell-dn_excitatory_glutamatergic-0-all_off-all-off local_dose is missing provenance fields: temperature_evidence_sha256",
+    "pressure_protocol_mismatch": "Formal record cell-dn_excitatory_glutamatergic-0-all_off-all-off requires pressure_protocol_matched=true",
+    "temperature_license_not_reusable": "Formal record cell-dn_excitatory_glutamatergic-0-all_off-all-off requires reusable temperature evidence",
+    "temperature_protocol_mismatch": "Formal record cell-dn_excitatory_glutamatergic-0-all_off-all-off requires temperature_protocol_matched=true",
+    "unknown_pressure_asset": "Formal record cell-dn_excitatory_glutamatergic-0-all_off-all-off references unknown pressure evidence asset"
+  },
+  "schema_version": 1,
+  "source_hashes": {
+    "models/schemas/dn_tus_evidence_pack_v2.schema.json": "05374fa80f300942d2c6477a77766f6a604cdc8d7e113007c072333df8e5dfb1",
+    "research/open_data_v39_evidence_pack_local_dose_provenance/derived/formal_local_dose_provenance_contract.json": "35e85c3c9a7e2991535e602c48bfa80d95a15c8ee7159ea8879f2bd693f282e7",
+    "src/dn_sca_tus/evidence_pack/schema.py": "2f291c5458f6875112e1102b5bc0beff3bc2611f0e9b16cb2e634261a631cd76"
+  },
+  "status": "formal_evidence_pack_local_dose_provenance_gate_enforced"
+}

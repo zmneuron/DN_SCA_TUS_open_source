@@ -1,0 +1,203 @@
+{
+  "contract": {
+    "allowed_use": [
+      "non-DN cerebellar cortex versus DCN pathway competition",
+      "PRF-dependent remote hippocampal response trend",
+      "mechanosensitive-blocker and sham-artifact experimental design prior",
+      "required-control and next-experiment specification"
+    ],
+    "frozen_date": "2026-08-01",
+    "prohibited_use": [
+      "native DN subtype response-surface fitting",
+      "direct DN enhancement or suppression parameter calibration",
+      "auditory or somatosensory confound exclusion",
+      "SCA efficacy inference",
+      "formal reusable evidence-pack promotion"
+    ],
+    "rejection_rule": "Remote hippocampal inhibition, aggregate cFos, target-region GsMTx4 intervention and figure-only unit examples must not be represented as direct DN cellular ultrasound response or a formal DN suppression window.",
+    "schema_version": 1,
+    "source": {
+      "doi": "10.1016/j.brs.2026.103097",
+      "journal": "Brain Stimulation",
+      "license": "CC BY-NC-ND 4.0",
+      "pmid": "41962834",
+      "title": "Cerebellar focused ultrasound stimulation modulates neural response at hippocampus and suppresses epileptiform activity"
+    },
+    "status": "frozen_before_readiness_integration"
+  },
+  "control_and_mechanism_matrix": {
+    "DN_E_DN_I_local_DN_I_NO_identity": false,
+    "auditory_matched_control": false,
+    "cerebellar_cortex_vs_DCN_target_comparison": true,
+    "deafened_or_cochlear_ablation": false,
+    "electrode_vibration_artifact_assessed": true,
+    "mechanosensitive_blocker_GsMTx4": true,
+    "off_focus_control": false,
+    "sham_ultrasound": true,
+    "somatosensory_matched_control": false
+  },
+  "evidence_classification": {
+    "SCA_state_evidence": "absent",
+    "auditory_somatosensory_disambiguation": "absent",
+    "cerebellar_target_pathway_competition": "Tier_B_aggregate_experimental",
+    "direct_DN_cellular_mechanism": "absent",
+    "formal_response_surface_fit": "prohibited",
+    "mechanosensitive_channel_competitor": "Tier_B_aggregate_blockade_without_raw_data",
+    "remote_PRF_directional_trend": "Tier_B_non_DN_network_trend"
+  },
+  "gates": {
+    "auditory_somatosensory_confound_excluded": false,
+    "cerebellar_cortex_vs_DCN_competition_available": true,
+    "direct_DN_optimization_allowed": false,
+    "direct_DN_subtype_response_available": false,
+    "formal_candidate_promotion_allowed": false,
+    "formal_local_dose_available": false,
+    "mechanosensitive_blockade_direction_available": true,
+    "official_supplement_downloaded_and_hashed": true,
+    "open_trial_or_animal_level_raw_data_available": false,
+    "parameter_transfer_to_DN_protocol_allowed": false
+  },
+  "generated_date": "2026-08-01",
+  "publication": {
+    "authors": [
+      "Yingjian Liu",
+      "King Yi Cho",
+      "Jacky Tin Shing Hung",
+      "Caiyi Zhuo",
+      "Wenxin Shi",
+      "Hei Ming Lai",
+      "Chung Tin"
+    ],
+    "doaj_record_id": "ed259a4cc1cc4c1286371ad954c682ba",
+    "doi": "10.1016/j.brs.2026.103097",
+    "formal_reusable_license": false,
+    "license": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "open_access": true,
+    "pmid": "41962834",
+    "title": "Cerebellar focused ultrasound stimulation modulates neural response at hippocampus and suppresses epileptiform activity"
+  },
+  "reported_biological_system": {
+    "SCA_model": false,
+    "disease_model": "acute_4_AP_seizure",
+    "primary_recording_target": "hippocampus",
+    "species": "rat",
+    "ultrasound_targets": [
+      "cerebellar_cortex",
+      "deep_cerebellar_nuclei"
+    ]
+  },
+  "reported_directional_findings": {
+    "cerebellar_cortex_pathway_stronger_than_DCN_for_remote_hippocampal_effect": true,
+    "claim_boundary": "These are remote hippocampal and aggregate pathway results, not direct DN subtype responses.",
+    "direct_DN_cellular_response_measured": false,
+    "one_khz_remote_hippocampal_inhibition": false,
+    "ten_khz_remote_hippocampal_inhibition": true
+  },
+  "reported_protocol": {
+    "carrier_frequency_hz": 500000,
+    "duty_cycle": 0.5,
+    "interstimulus_interval_s": 10,
+    "local_pressure_kpa": null,
+    "mechanical_index": null,
+    "pressure_calibration_asset": null,
+    "prf_conditions_hz": [
+      1000,
+      10000
+    ],
+    "temperature_rise_c": null,
+    "train_duration_ms": 500
+  },
+  "repository_search_audit": {
+    "raw_repository_verified": false,
+    "sources": {
+      "dandi_title": {
+        "result_count": 0,
+        "sha256": "0595424161ea863805d9b92c0e52d7aa1e3c46ec58cd8f0d6933759006a5fb74",
+        "source_path": "research/open_data_v43_cerebellar_cortex_dcn_2026/metadata/search/dandi_title.json",
+        "status": "ok"
+      },
+      "datacite_relation": {
+        "result_count": 0,
+        "sha256": "cb2d8fddb4cc52e5b01b0fe2bac825c8fbacf7b152d7b9e6c7c420ddde8a5bba",
+        "source_path": "research/open_data_v43_cerebellar_cortex_dcn_2026/metadata/search/datacite_relation.json",
+        "status": "ok"
+      },
+      "datacite_title": {
+        "result_count": 0,
+        "sha256": "1273ba5215fab98de02bf8b0410f6688ae681364295383451eae751f0d40c186",
+        "source_path": "research/open_data_v43_cerebellar_cortex_dcn_2026/metadata/search/datacite_title.json",
+        "status": "ok"
+      },
+      "figshare_search": {
+        "reason": "HTTP 403 response was not valid JSON",
+        "result_count": null,
+        "sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4",
+        "source_path": "research/open_data_v43_cerebellar_cortex_dcn_2026/metadata/search/figshare_search.json",
+        "status": "error"
+      },
+      "github_title": {
+        "result_count": 0,
+        "sha256": "08c082fdf7ca87ba911a2aabb0f0cf2d3e482a6feeaac9713e4578c20b2600b2",
+        "source_path": "research/open_data_v43_cerebellar_cortex_dcn_2026/metadata/search/github_title.json",
+        "status": "ok"
+      },
+      "osf_doi": {
+        "result_count": null,
+        "sha256": "ee43bfeae36936a56a8301706ea4a28d6f5058b339d27f8d3fffde5764f4742c",
+        "source_path": "research/open_data_v43_cerebellar_cortex_dcn_2026/metadata/search/osf_doi.json",
+        "status": "error"
+      },
+      "zenodo_doi": {
+        "result_count": 0,
+        "sha256": "0a69bffc2b92444bd19eb40a4f6c9eb2c8db2c8351df75288d8aa0c20065c933",
+        "source_path": "research/open_data_v43_cerebellar_cortex_dcn_2026/metadata/search/zenodo_doi.json",
+        "status": "ok"
+      },
+      "zenodo_title": {
+        "result_count": 0,
+        "sha256": "37fe243b598827006c18ee104bdb58bf6ac16cc4cb6afb0579c470c29bc1661c",
+        "source_path": "research/open_data_v43_cerebellar_cortex_dcn_2026/metadata/search/zenodo_title.json",
+        "status": "ok"
+      }
+    },
+    "successful_exact_search_count": 6,
+    "verified_raw_repository_count": 0
+  },
+  "required_next_actions": [
+    "Obtain trial-level hippocampal units/LFP, animal identifiers, target labels and GsMTx4 pairing from the authors.",
+    "Add simultaneous DN_E, DN_I_local and DN_I_NO recordings during cortex-targeted and DCN-targeted stimulation.",
+    "Add auditory-matched, deafened or cochlear control, somatosensory-matched and off-focus arms.",
+    "Obtain local pressure, hydrophone calibration, skull-aware field, MI and protocol-matched thermometry.",
+    "Do not transfer the 10-kHz remote hippocampal inhibition result into the DN suppression response surface."
+  ],
+  "schema_version": 1,
+  "source_hashes": {
+    "research/open_data_v43_cerebellar_cortex_dcn_2026/derived/cerebellar_cortex_dcn_access_contract.json": "91eae767e90ea6ecccedc88bbc490b6f84ff5cafa93b9391d9a2d5cbd42af9c2",
+    "research/open_data_v43_cerebellar_cortex_dcn_2026/metadata/api/crossref.body": "978ff7da820c951e5eeb586e9297d639d2796e6f12c484c2af7253e2ccc3593a",
+    "research/open_data_v43_cerebellar_cortex_dcn_2026/metadata/api/doaj_article.json": "4aa37ea321a90e6faaa8cb21a5c4e39edbf3cd3c17155570ca936f27ef098b38",
+    "research/open_data_v43_cerebellar_cortex_dcn_2026/metadata/api/elsevier_pii.body": "74a92115b56c75ba430eeb2af6bf4518f1dcb290964cd19740712b56f413662b",
+    "research/open_data_v43_cerebellar_cortex_dcn_2026/metadata/api/openalex.body": "ae0ad3fe490b3a9cba527bdc388b4d75f3119f6495fef73d4ee4bbe1f66c5f56",
+    "research/open_data_v43_cerebellar_cortex_dcn_2026/metadata/api/pubmed.body": "052a0446f9596063bb5b23b7084d7bd47eb8dd487c5425c6e4e3a160f5488856",
+    "research/open_data_v43_cerebellar_cortex_dcn_2026/raw/S1935861X26000744_mmc1.pdf": "f6b907d0dcd834ce5d9a5d653e0ad752f20c3c9f0aff56e44434757aaa79f2cf",
+    "research/open_data_v43_cerebellar_cortex_dcn_2026/raw/S1935861X26000744_mmc1.txt": "2a4e7626b3482bc216378d8d317931f0a8a80eac36cf4b9a3ad1e4c41cc29f8d"
+  },
+  "status": "target_competition_and_mechanosensitive_prior_without_open_raw_DN_data",
+  "supersedes": {
+    "artifact": "research/open_data_v29_2026_cerebellar_tus_update/derived/cerebellar_tus_2026_update_evidence.json",
+    "current_value": true,
+    "field": "sources.rat_cerebellar_tus_article.public_supplement_found",
+    "previous_value": false,
+    "reason": "Official Elsevier mmc1.pdf was located, downloaded and hashed on 2026-08-01."
+  },
+  "supplementary_material": {
+    "EXC_and_PIR_unit_examples_present": true,
+    "GsMTx4_cerebellar_cortex_and_DCN_injection_sites_present": true,
+    "figure_only_supplement": true,
+    "official_asset": "research/open_data_v43_cerebellar_cortex_dcn_2026/raw/S1935861X26000744_mmc1.pdf",
+    "page_count": 9,
+    "raw_numeric_tables_present": false,
+    "sha256": "f6b907d0dcd834ce5d9a5d653e0ad752f20c3c9f0aff56e44434757aaa79f2cf",
+    "sham_electrode_vibration_artifact_figure": true,
+    "whole_brain_cFos_and_atlas_registration_present": true
+  }
+}

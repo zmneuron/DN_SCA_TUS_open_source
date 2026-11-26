@@ -1,0 +1,43 @@
+
+=== PAGE 1 ===
+ 1 
+Supplementary Materials  Of  Cell-Type-Specific Bidirectional Modulation of the Cortico–Thalamo–Cortical Sensory Pathway by Transcranial Focused Ultrasound (tFUS)    Huan Gao1, Sandhya Ramachandran1, Keunhyung Lee1, Annabel Frake1, Mary M. Torregrossa3, and Bin He1,2*   1. Department of Biomedical Engineering, Carnegie Mellon University 2. Neuroscience Institute, Carnegie Mellon University 3. Department of Psychiatry, Center for Neuroscience, University of Pittsburgh   *Correspondence: e-mail: bhe1@andrew.cmu.edu    
+
+=== PAGE 2 ===
+ 2 
+tFUS Parameter Calculations and Temperature Rise Evaluation Ex-vivo scanning was performed using tFUS parameters of 1500kHz PRF, 30%DC and 67ms UD using a setup that mimicked the in vivo experimental conditions. All other tFUS parameters used in this study were calculated using the equations provided below. The spatial-peak temporal-average intensity (𝐼!"#$) was calculated from the temporal profile of the ultrasound pressure at its spatial maximum, denoted as 𝑃(𝑡). The following equation was used: 𝐼!"#$='𝑃(𝑡)%𝜌×𝑐𝑑𝑡×𝑃𝑅𝐹	 where 𝜌 is the medium density (1028 kg/m3 for brain tissue) and c is the speed of sound in the medium (1515 m/s for brain tissue). The spatial-peak pulse-average intensity (𝐼SPPA) was calculated as: 𝐼!""$=𝐼!"#$𝐷𝐶 The mechanical index (MI) was calculated using:  𝑀𝐼=	𝑃2𝑓& where 𝑃 is the peak pressure (MPa) and 𝑓& is the fundamental frequency (MHz). To evaluate potential ultrasound-induced heating, tissue temperature changes were monitored during tFUS delivery using a fiber-optic temperature probe (PRB-400, OSENSA Innovations) inserted into the S1 region at a location that mimicked the electrode implantation site. The average temperature increase across different stimulation parameters was measured in three rats. Table 1 summarizes the tFUS parameters used in this study, including acoustic pressure, intensity metrics (𝐼SPTA and 𝐼SPPA), mechanical index (MI), and the corresponding temperature increases measured during stimulation. Ultrasound-induced vibration artifacts removal from LFPs Because ultrasound-induced vibration artifacts may also contaminate S1 local field potential (LFP) recordings [1] and consequently affect the measured tactile-evoked potentials (TEPs), we performed an additional control experiment in a dead rat to characterize the artifact. Under this condition, no biological neural activity was expected, and the recorded signals therefore primarily reflected ultrasound-induced mechanical artifacts. The S1 LFPs recorded during H3k tFUS exhibited a clear artifact compared with LFPs acquired without tFUS (Fig. S1A). Spectral analysis revealed that the vibration artifact was predominantly concentrated within the 3–10 Hz 
+
+=== PAGE 3 ===
+ 3 
+frequency range (Fig. S1B). Based on this observation, a 10-300Hz bandpass filter was applied to the recorded signals, which substantially attenuated the vibration artifact (Fig. S1C-D). Histology verification of virus expression After completion of all recording sessions, animals were euthanized with an overdose of isoflurane and transcardially perfused with saline, followed by phosphate-buffered paraformaldehyde (PFA, 1224SK, Electron Microscopy Sciences, Hatfield, PA, USA). Brain tissues were immediately collected and fixed in PFA. Before sectioning, the tissues were cryoprotected in 30% sucrose solution for at least 24 h. Coronal brain sections (50 μm thick) were obtained using a vibratome (Leica). Slices containing the S1 region were collected, mounted onto glass slides, and coverslipped with Fluoroshield mounting medium containing DAPI. Slides were imaged using a Nikon AXR INVERTED confocal microscope to verify virus expression. Co-localization of virally expressed fluorophores (mCherry or mScarlet) with DAPI-stained cell bodies was used to confirm successful viral transduction within the targeted S1 region.  As shown in Fig S4, PV-mCherry, CaMKII-mScarlet, and SST-mCherry expression in S1 showing robust viral labeling around the optrode insertion site. Based on previous reports, pyramidal neurons constitute approximately 80% of cortical neurons, whereas PV and SST neurons account for only about 8% and 6%, respectively [2,3]. Consequently, the CaMKII-labeled sections exhibited stronger fluorescence signals than the PV- and SST-labeled sections, likely reflecting the substantially greater abundance of pyramidal neurons in the cortex rather than differences in viral expression efficiency.   References: [1] Wang X, Yan J, Wang Z, Li X, Yuan Y . Neuromodulation Effects of Ultrasound Stimulation Under Different Parameters on Mouse Motor Cortex. IEEE Trans Biomed Eng 2020; 67:291–7. https://doi.org/10.1109/TBME.2019.2912840. [2] Markram H, Toledo-Rodriguez M, Wang Y , Gupta A, Silberberg G, Wu C. Interneurons of the neocortical inhibitory system. Nat Rev Neurosci 2004; 5. https://doi.org/10.1038/nrn1519. [3] Tremblay R, Lee S, Rudy B. GABAergic Interneurons in the Neocortex: From Cellular Properties to Circuits. Neuron 2016; 91. https://doi.org/10.1016/j.neuron.2016.06.033.   
+
+=== PAGE 4 ===
+ 4 
+Supplementary Figures 
+ 
+ Fig. S1. LFP responses to ultrasound-induced vibration artifacts in a dead rat. (A) LFP signal (3-300Hz) under H3k tFUS (blue) and no tFUS (grey) from brain tissue of one rat that has been dead. Pink bars indicate significant differences between conditions. (B) Power spectra of the LFP signals shown in (A). The inset highlights that the ultrasound-induced vibration artifact was primarily concentrated within the 3–10 Hz frequency range. (C) LFP signals corresponding to those in (A) after application of a 10–300 Hz band-pass filter, demonstrating substantial attenuation of the low-frequency vibration artifact. No significant differences were observed between conditions. (D) Power spectra of the filtered LFP signals shown in (C). The inset shows no significant differences between conditions after filtering. Data are presented as mean ± SEM. 
+
+
+=== PAGE 5 ===
+ 5 
+ 
+ 
+ Fig. S2. Distribution of onset and peak latency of S1 and POm neurons. (Left) Onset latency was defined as the first time point showing a significant increase in spiking rate relative to the 100 ms pre-stimulation baseline period, using a 1 ms bin size. The median onset latency was 8 ms for S1 and 6 ms for POm. (Right) Peak latency was defined as the time point corresponding to the maximum evoked spiking response for each neuron, also using a 1 ms bin size. The median peak latency was 32 ms for S1 and 21 ms for POm. 
+
+
+=== PAGE 6 ===
+ 6 
+  
+ Fig. S3. Representative responses of S1 PV-positive (A), CaMKII-positive (B), and SST-positive (C) neurons to optical stimulation for neuronal identification. Upper panels show raster plots across trials; lower panels show peri-event spike rate histograms, with inset panels displaying the averaged spike waveform. Bin size for PSTH is 5ms. 
+
+
+=== PAGE 7 ===
+ 7 
+  
+ Fig. S4. Histological characterization of PV-mCherry, CaMKII-mScarlet, and SST-mCherry expression in S1. (A–C) Low- (left) and high-magnification (right) confocal images of PV-, CaMKII-, and SST-targeted neurons, respectively. High-magnification images correspond to the boxed regions in the low-magnification views. Sections were co-stained with DAPI (blue) and show reporter fluorescence (green for mCherry and red for mScarlet). Representative co-labeled neurons are indicated by white arrows. Localized cortical tissue damage corresponding to the optrode insertion site is visible in the low-magnification images, indicating the recording location. Labeled neurons were observed surrounding the insertion area, confirming viral expression within the recorded region.  
+
+
+=== PAGE 8 ===
+ 8 
+  
+ Fig. S5. S1 CaMKII-positive neuronal responses to low-pressure tFUS under different stimulation parameters. (A) 3000 Hz PRF with 60% duty cycle, (B) 30 Hz PRF with 60% duty cycle, and (C) 3000 Hz PRF with 0.6% duty cycle. Yellow * (pointed by yellow arrow) indicates a significant decrease in normalized firing rate compared to the 100 ms pre-stimulation baseline, whereas black * indicates significant increases relative to baseline (p < 0.05). Bin size was 25 ms. Red bars denote bin windows during the stimulation period. 

@@ -1,0 +1,1626 @@
+{
+  "metadata": {
+    "repository": "DANDI",
+    "identifier": "DANDI:001199",
+    "version": "0.250829.1250",
+    "doi": "10.48324/dandi.001199/0.250829.1250",
+    "title": "Neural Pathways Modulation in the Anesthetized Rat Elicited by Trials of Transcranial Focused Ultrasound Stimulation",
+    "license": [
+      "spdx:CC-BY-4.0"
+    ],
+    "access": [
+      {
+        "status": "dandi:OpenAccess",
+        "schemaKey": "AccessRequirements"
+      }
+    ],
+    "description": "In these recordings, we recorded neuronal activities from cortical-thalamocortical (CTC) pathway, including the somatosensory cortex (S1) and posteromedial complex (POm) of the thalamus responded to different Pulse Repetition Frequencies (PRFs ) or Pulse Durations (PDs) and Pressure Levels of transcranial ultrasound focused stimulation (tFUS) using a 128-element transducer to stimulate either at S1or PoM.  Recordings for S1 are taken using 64-channel Cambridge or Neuronexus electrodes and recordings for POm are taken using 32-channel Nueronexus electrodes. Ultrasound stimulation is delivered every 2.5 seconds and each recording has 500 trials. The Ultrasound Duration (UD) and pressure level used in each recording is 67ms. The PRFs, PDs and pressure levels for each recording can be found in the identifier field. For example, in BH596_3000_200_67_10, the PRF is 3000Hz, PD is 200us and pressure level is 10V.  Detailed description about this dataset can be found in the following publication. Please cite the paper if you would use a portion of the dataset. Gao, H., Ramachandran, S., Yu, K., & He, B. (2025). Transcranial Focused Ultrasound Modulates Feedforward and Feedback Cortico-Thalamo-Cortical Pathways by Selectively Activating Excitatory Neurons. The Journal of Neuroscience, 45(23), e2218242025. https://doi.org/10.1523/JNEUROSCI.2218-24.2025",
+    "asset_count": 229,
+    "storage_size": 317011048
+  },
+  "specs": [
+    {
+      "relative_path": "sub-BH594/sub-BH594_ses-20240814T163400_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/ce8/040/ce804054-107c-4458-8a30-7a328f24f18f",
+      "size": 795608,
+      "sha256": "c226bf6daa8df37449ce9c21a099d0702b3c1d8420bf829bd1b6b755a4f06324",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH594/sub-BH594_ses-20240814T172400_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/491/05e/49105eda-a5b5-41c5-abe5-ed4094737228",
+      "size": 1108400,
+      "sha256": "3a4c01b05e075c36b1db255299d52a5ecd1532a33c59d9b60c1cc98318671be8",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH594/sub-BH594_ses-20240814T154700_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/47c/721/47c72154-2da2-4830-ab03-4f97b9dc73e1",
+      "size": 996256,
+      "sha256": "231bdb311b033b74dfe2496bf9d2d7e585641f03ecedd2b84e204ce2f3b72048",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH594/sub-BH594_ses-20240814T161300_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/af1/718/af171897-3d62-4afd-a76d-1940b5bf0c04",
+      "size": 987968,
+      "sha256": "859351fe486deaa44d6763333ada026a356140eca3f576bf71c1a60eaae6cae3",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH594/sub-BH594_ses-20240814T165600_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/c45/b5e/c45b5ecf-2196-4a27-9d3d-08d9b4c574c5",
+      "size": 886744,
+      "sha256": "28805421f30322994a4e42f2ab463f049544b45a4f5b863190060acb0adffae4",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH594/sub-BH594_ses-20240814T182300_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/ec9/dfe/ec9dfe39-10ad-4c0a-9faa-84a1f687a7ed",
+      "size": 889520,
+      "sha256": "2af5f3d668d59617d7d821bb2e8a345d0c93fcd2faaba3502f80afc7e8ed0208",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH594/sub-BH594_ses-20240814T175600_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/b6d/24b/b6d24bcf-f2c1-4e61-9950-bba78bc272ed",
+      "size": 735408,
+      "sha256": "e89d847a3ab979cfed400494419071034fb6345e0eae230feef9347e4ac02e6b",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH594/sub-BH594_ses-20240814T184500_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/86d/824/86d824fd-76a8-43c0-b29f-75e27b71e4a1",
+      "size": 965872,
+      "sha256": "603e7d5b24e2c6c3dc008b8f2f191b80b386cd78eb1fdd46ab83f50aa36f848b",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH594/sub-BH594_ses-20240814T192800_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/d16/077/d1607769-9df4-4716-b34a-99c1d5845acc",
+      "size": 1058096,
+      "sha256": "dd4bba438978b1b3c961976c67bd613d196d239bcb7798c3ba51885b9a17301c",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH594/sub-BH594_ses-20240814T190700_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/7cf/6b0/7cf6b0af-295a-4c90-8428-7ca25fd85d34",
+      "size": 823320,
+      "sha256": "61add319d0b6ad2c703c82fb7242d40077e7ddc6412fa63399db220eb5e539f2",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH594/sub-BH594_ses-20240814T195400_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/aae/54a/aae54a6a-4b00-4934-80b9-31c7329acdf0",
+      "size": 697432,
+      "sha256": "84611a2547c5164cf36fdb4e3d90d2dae1d45e4cf361f700b6c213ec8e46ce93",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH594/sub-BH594_ses-20240814T205300_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/9b5/295/9b529543-08c9-44f4-bb5e-c82a333fe4a6",
+      "size": 899816,
+      "sha256": "0aac136503a784a4cfc28e7fffc511594d92c6a735bbed510ba2c700b0908111",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH594/sub-BH594_ses-20240814T201000_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/a38/865/a3886507-96e8-4301-af94-1211d5a7bb53",
+      "size": 1158688,
+      "sha256": "c9266ef6e4804fe45d9681c71f4963988781f0f687cd850c9944e233e65fe29c",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH594/sub-BH594_ses-20240814T211500_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/6e2/782/6e2782ec-32d7-4e02-860c-be43b0aa54c8",
+      "size": 1046904,
+      "sha256": "d5d268d8b11408585a72f03165ff9e0f72461b77e362653b7979a5d5917cd903",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH594/sub-BH594_ses-20240814T203200_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/920/d46/920d4652-f688-41ee-b4bc-8c8a1ef82d28",
+      "size": 1257384,
+      "sha256": "caa0c65862f3f190bce95965a83db6f4ff1d454b19ff925a94bb7dbb1bfa6816",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH594/sub-BH594_ses-20240814T213600_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/ea5/aff/ea5aff5a-1b4c-46ca-8b32-25750bd5d043",
+      "size": 849304,
+      "sha256": "ba37616ebe746189e498ee00ddf9cecf5204345beae7152a489cdcb7a2742821",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH594/sub-BH594_ses-20240814T222900_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/e40/919/e4091943-8748-4233-a49c-4aa0a1c6ad23",
+      "size": 4724520,
+      "sha256": "230bc08e238f0b4786a6daaf622593c220ea93c0502c058c836e1e6ee4d2f873",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH594/sub-BH594_ses-20240814T234500_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/8a6/603/8a6603e6-b208-4686-a2e8-afd9f9ac0492",
+      "size": 6235088,
+      "sha256": "4999d6edc972d886eef2f8f8e3fe11bb33725ea849796fef400b10bdbac82ff3",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH594/sub-BH594_ses-20240814T232400_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/b7f/706/b7f706e4-c940-4540-83bf-659a8f8b598d",
+      "size": 7009952,
+      "sha256": "a4b03e3de3bad35f41f1d6068ffe8752a997128b17893c2e77e09ae819dcf789",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH594/sub-BH594_ses-20240814T230200_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/8db/273/8db273dc-e11e-4ebf-b599-75a61a4cb60e",
+      "size": 5991720,
+      "sha256": "612d0d3697879e4b4acb80e1effa53a73189e10172f1f99b62e2621ee9cd8969",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH594/sub-BH594_ses-20240815T000600_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/a7f/97d/a7f97ddf-0443-4a59-b797-5acef3e095bf",
+      "size": 7704472,
+      "sha256": "2efa0d062b358b68ad789fa1a5d2102c60c099b982d82dfb841b2327975318e6",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH594/sub-BH594_ses-20240815T005000_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/311/d57/311d5773-dcac-4213-bf9b-10718ce5c603",
+      "size": 7166152,
+      "sha256": "6ebe422f3737241e937d056351bcc713127ae72d6e9e8e7384852d484b0b488b",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH594/sub-BH594_ses-20240815T014200_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/3ac/5c8/3ac5c818-a074-40e9-9f8f-c8b7c1811eec",
+      "size": 6175096,
+      "sha256": "40bb97ed01decf2b40c7424ffeed199cca5d750a926e9790a9978ac9e3e9f04b",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH594/sub-BH594_ses-20240815T002800_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/184/f53/184f53b4-30f3-4085-abe2-41b2e770688e",
+      "size": 7211560,
+      "sha256": "1e41c81ebad110e09ffca441ace223fce56a6b848cac5fcbce27d81b93786df6",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH594/sub-BH594_ses-20240815T011600_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/db5/6ac/db56ac88-a9c9-45e7-b490-ab3c6758ce27",
+      "size": 6471752,
+      "sha256": "1ca14e979d4392aae185721c130e11caa64a38525d939b12ca3ce6bdd0750477",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH594/sub-BH594_ses-20240815T021700_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/d4a/acd/d4aacd6d-e584-419c-bee3-e4965d5f161d",
+      "size": 5797448,
+      "sha256": "09cdfe3afd35589adc3e9cb052ed3deee1a2e17adcc9b2e9e074932270def10d",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH594/sub-BH594_ses-20240815T020100_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/61e/19e/61e19e8d-6683-44da-9bbb-0db110e2acc3",
+      "size": 4060192,
+      "sha256": "4c4cba0f590f7f5535c6508c20829e7e348b3687d531e02aaef7dc8f19bde17d",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH594/sub-BH594_ses-20240815T023200_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/f8d/dda/f8ddda74-b158-4a5c-8cc8-fc8943b378b3",
+      "size": 5492688,
+      "sha256": "8593960dbb0c7e182e8d41349e534323236b338e7b8725ad18861caf45e5e55a",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH590/sub-BH590_ses-20240816T165400_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/adb/828/adb82882-2813-4ef8-bbe1-6e5b3d6c2f48",
+      "size": 847832,
+      "sha256": "8a2746a2860404a652901a0780c8aadd519f2360d3a025a5b183e53198651119",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH590/sub-BH590_ses-20240816T183500_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/a69/3a1/a693a102-ff01-4ec0-9789-9f006512bd7a",
+      "size": 1263056,
+      "sha256": "e51499868accd9548d5d671baa7158f1458f8981bd09be67dcf1c2f80245cba0",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH590/sub-BH590_ses-20240816T173100_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/99e/e3d/99ee3d45-c6b4-47da-89ff-610303e90843",
+      "size": 850576,
+      "sha256": "346db47186e1554726b3f2d1c62e6d23cbfb826a8db8b6582c2a64da4c3c171c",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH590/sub-BH590_ses-20240816T181300_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/496/331/4963316a-839a-42fe-89ae-fa2fab64ab14",
+      "size": 1022904,
+      "sha256": "9a1056138ba4833c562815edcd83f24f54082385cc5a2a8ac2d320a4db98cf21",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH590/sub-BH590_ses-20240816T175200_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/559/8be/5598be69-3547-4bad-b768-5ba42520c4d0",
+      "size": 854608,
+      "sha256": "a07ca42fe513cb5d2d1c2397fabd71a38c96952570ab9c0fd6e64e0fd29277d3",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH590/sub-BH590_ses-20240816T202300_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/b6d/c53/b6dc536e-2a43-4fe9-828b-c9ab0b0890f4",
+      "size": 785424,
+      "sha256": "bee0e2ffaeca510fdef80c9e243454011afde277863f25c19ce26a7adb3b2e0d",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH590/sub-BH590_ses-20240816T185700_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/028/24b/02824bdd-446c-4ed9-bd3c-a3a17c926ca0",
+      "size": 1138832,
+      "sha256": "ce48759015bf0e6877b5a13d2f0aefc3ebea4122914ee42fb423813620291019",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH590/sub-BH590_ses-20240816T194000_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/940/7bf/9407bf82-b988-42f0-bd90-b4575345d3ad",
+      "size": 1069944,
+      "sha256": "5fb7d4889218a574a8abfb7d2e93b13a42b463a1222c1ce10b3b666f38a446a3",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH590/sub-BH590_ses-20240816T200200_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/3fb/2c8/3fb2c8b9-26db-47c0-86c2-9594678a8263",
+      "size": 393784,
+      "sha256": "6598027c9a72da02b281c214123e308309d6427ceb48962e0bba64eb8cc539d3",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH590/sub-BH590_ses-20240816T191800_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/466/88c/46688ce8-4aef-4398-8d1c-c020c4cb01b4",
+      "size": 1530048,
+      "sha256": "82288129889c810b5db6060db4aa910491d502606ab8f34ba7e8c65a9e5984dc",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH590/sub-BH590_ses-20240816T204500_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/54c/cd3/54ccd33b-bd79-4da3-a94e-dd9547e01e22",
+      "size": 709008,
+      "sha256": "86927ee0f01b36158e700f9667a83b4c89951b568155409bfceb243f3f27185a",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH590/sub-BH590_ses-20240816T212700_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/89e/45b/89e45bed-9c27-45f6-a33d-ddb4ca7c184b",
+      "size": 550288,
+      "sha256": "5fe47fe80446f53a089e25f27f3776e577a97581d0b133b5519d8aede42c6e9b",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH590/sub-BH590_ses-20240816T214900_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/637/b16/637b1601-ad37-4604-922c-b477154a61df",
+      "size": 703592,
+      "sha256": "ba3d7bd98dc1009fa34d8da118fcce6688d8555c27f6f60ddb8f033876fdeac7",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH590/sub-BH590_ses-20240816T210600_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/8c7/14c/8c714c0c-4beb-4c7c-b4b5-eede3a8470be",
+      "size": 504296,
+      "sha256": "fcb3a60cc211dab70b50e9363012d36116a5d0d35375b44ec851c758b7e13d40",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH590/sub-BH590_ses-20240816T221100_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/6da/a17/6daa1719-39e7-4e20-9c78-8a75a32c4c64",
+      "size": 589832,
+      "sha256": "0516d2d97448a914ef35db150f17fba184b7104f586e65ae5ebef499103f255d",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH590/sub-BH590_ses-20240816T223300_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/d9c/c82/d9cc8224-60c5-42d8-8850-acef263611f9",
+      "size": 332496,
+      "sha256": "37639272dc7cbd74e4bc301bfdc2e6815041507d038eaa345cdd0ba2441821a5",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH590/sub-BH590_ses-20240816T225500_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/046/fff/046fffa9-e562-45d0-a331-afbac46cc07f",
+      "size": 267488,
+      "sha256": "c9250ad3d761462bf19cc0e70b3574f9050ea0cfb0f9729bf0843b608131ee08",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH590/sub-BH590_ses-20240817T000400_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/d7c/16c/d7c16c14-5506-450d-85b7-82cb1045005e",
+      "size": 281992,
+      "sha256": "157004abfe447153b12e071b381b2159901b5e34db49ac2d47eba3f005c9f29b",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH590/sub-BH590_ses-20240816T234200_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/31d/02a/31d02a2d-b5ea-40f2-80f3-a6d1c7bc70cf",
+      "size": 264728,
+      "sha256": "36a9690fa8838d037ba6bd5d913b6d72b8deb521f158e9a5b416e279c471d446",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH590/sub-BH590_ses-20240817T002600_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/310/b5b/310b5b2d-7e74-4a99-8a84-6f690a290efb",
+      "size": 241896,
+      "sha256": "fffd46a4ac90af5cd92ecd194ac7adc34e55a6ba50e81d6fc7fe152c51389705",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH590/sub-BH590_ses-20240817T004800_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/f38/f8f/f38f8f88-2c95-46e8-88e3-4c3b68e85415",
+      "size": 254560,
+      "sha256": "e8c36becf19159ed8768619e4b9cbbc80a3514f895effafff12321757ae8ef97",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH596/sub-BH596_ses-20240823T184200_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/055/561/055561d0-2178-4976-ad61-5439d915cd42",
+      "size": 2001464,
+      "sha256": "b55a2512df75145401bc644ceafee64b7d08901c56d26a50622822a4f6b50303",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH596/sub-BH596_ses-20240823T183700_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/f75/421/f7542139-3eb0-478d-a3db-452128d8bdc9",
+      "size": 583440,
+      "sha256": "ae9c1ff09e39ce88b0f26cf862702b7939ea27ac0470e89156c8305590fb6e62",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH596/sub-BH596_ses-20240823T181500_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/8d9/38b/8d938b6c-c921-443c-aa33-f08e59513445",
+      "size": 867592,
+      "sha256": "278ba196b164a9544e8a119ffda77d0d555343afe3158af8c6b790cfe6c7ddef",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH596/sub-BH596_ses-20240823T175300_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/0a8/ebe/0a8ebe27-8f18-4d3d-9263-222774482f9d",
+      "size": 600968,
+      "sha256": "fe6e0706d25c5058fa5207ed60759be168c64696031185ae884db9c81c853ae4",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH596/sub-BH596_ses-20240823T173100_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/4d7/f77/4d7f77c0-9c1a-4494-bf02-75250896ce56",
+      "size": 515320,
+      "sha256": "7a148aa0ddca1eb877a6423b1840edafb7988b42ce5e06455b38a40f54a8c186",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH596/sub-BH596_ses-20240823T190400_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/d52/03a/d5203a24-248e-40cb-b1f2-593cd39f1035",
+      "size": 1751560,
+      "sha256": "7a572e9d1261de31452c50a71cc330a216410ad10ac658df9eee64401d93cf33",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH596/sub-BH596_ses-20240823T200900_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/4cb/c87/4cbc87e5-ce0b-4849-a564-8f4f3695fd70",
+      "size": 958664,
+      "sha256": "fea8bb9a44e3a655719487c0580358c1d25f4fe1254a0b9635ab777952381ac1",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH596/sub-BH596_ses-20240823T194700_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/8a9/b2e/8a9b2e08-f05f-41f4-970d-4389ca225eba",
+      "size": 670784,
+      "sha256": "fe7b670eb987d5847bf942c62aca955825610c1ecbf48b4fa213af922b892720",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH596/sub-BH596_ses-20240823T203100_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/744/35b/74435beb-a290-428f-b222-945524df4662",
+      "size": 1625272,
+      "sha256": "a439be3a438f570c0d2e1ede90c77c1971979592c3ead8bc0525f8a6c92b642a",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH596/sub-BH596_ses-20240823T192600_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/cf8/a6b/cf8a6b43-4abd-4246-a828-c6f3a9123f17",
+      "size": 433680,
+      "sha256": "87c0e27a62553a96a3484a14c5800e41809a61935ef7ee7fb67aa2b99645129e",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH596/sub-BH596_ses-20240823T211600_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/9e6/c63/9e6c6303-f679-48d0-a647-bdf8417277f7",
+      "size": 1346872,
+      "sha256": "17f542d06a7d193bbfe0f0daaa44b7b40a1d4e16c47994253add0e89834624d7",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH596/sub-BH596_ses-20240823T215900_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/364/629/36462979-0478-43fd-8a09-7fb219212d41",
+      "size": 1414008,
+      "sha256": "709d16262692b3b2b443b0eedf075b0b2391447af3c5ef5bd7c40ec3160edad1",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH596/sub-BH596_ses-20240823T205300_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/abe/344/abe344f8-0a1f-47bf-80c3-0dc419cd819d",
+      "size": 1192880,
+      "sha256": "f05c0ee81c2a2a89525ed6b9438fcdbc176ee20939300ab4390dba404856d701",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH596/sub-BH596_ses-20240823T222000_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/2a7/0ac/2a70ac44-ad68-4a72-94a0-9abf9e93daf0",
+      "size": 1120248,
+      "sha256": "cf38752dad2dca62fb8fa37b9f7c4eab63566b025dbb033b9f4e5768e26b1dd1",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH596/sub-BH596_ses-20240823T213800_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/45e/4ef/45e4ef71-9c74-4748-aa78-4d0a241d9162",
+      "size": 1360024,
+      "sha256": "257a6a722e48752f00194748cdfdff584c361cb79aba0e74a7e3f079b30070d5",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH596/sub-BH596_ses-20240823T224200_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/4ec/4fa/4ec4facd-483c-46b5-b509-3dfc51f7625a",
+      "size": 1131192,
+      "sha256": "4bfe1fde0c449bc082fd136161f06f3b885d026f03e494503799d9b3a15004cf",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH596/sub-BH596_ses-20240823T230400_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/3b4/f83/3b4f8306-7b78-40e7-b22e-1bc6ef74b24b",
+      "size": 1775440,
+      "sha256": "99442fd133a9e3820de5cd3c854d07656b4890c232eee17a6aa175270d7252f5",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH596/sub-BH596_ses-20240823T234700_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/e89/415/e894158e-21b7-4382-bead-007754ee1c6d",
+      "size": 1106352,
+      "sha256": "60536692d663d4b39494671656471e87b969e5c1d45869e8da8ec36faf17e442",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH596/sub-BH596_ses-20240824T001400_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/8f2/abd/8f2abdb1-b362-4678-bf52-1f540dd06301",
+      "size": 918904,
+      "sha256": "b876259d367e7affe8d34b4010cc123558e44b27ca00c88f5f8df3342af60042",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH596/sub-BH596_ses-20240823T232600_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/22a/a39/22aa390e-de27-4864-8cee-6eb7b7fb3d93",
+      "size": 1053448,
+      "sha256": "f0371e406d090c3dd4615ab9186d7a0dcb0ee3fcd255b901b304b5136562bde9",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH596/sub-BH596_ses-20240824T003500_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/1a2/507/1a2507ea-e839-47c0-b58a-6a811d208945",
+      "size": 673456,
+      "sha256": "86f081961b665baf8e2b52a6126f536f3641f981697d66e335c9bf06f9d45320",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH596/sub-BH596_ses-20240824T011800_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/412/03b/41203bb3-326e-4861-a3cc-4de1130f86ea",
+      "size": 2319528,
+      "sha256": "80b242667019d5112495d58b49df7cf923dd242f7d9ad243201c4dbfc4b1e6f8",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH596/sub-BH596_ses-20240824T005700_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/fce/46e/fce46e66-4468-4303-b233-2d0aa74caeaa",
+      "size": 1267848,
+      "sha256": "571846c313ec7555bf1520832fa6ea504fef968f91875770972ca11bb3aeee33",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH596/sub-BH596_ses-20240824T020200_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/204/8d5/2048d53b-d41a-4761-8425-3fd0c1904f15",
+      "size": 1300976,
+      "sha256": "387331af64807d49db6bda0d2f1695d5ab6f37ae610fdc4646d949b3d77803f5",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH596/sub-BH596_ses-20240824T014000_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/90a/421/90a421c4-ea5c-4c9d-acde-ed3407afcc8c",
+      "size": 1852896,
+      "sha256": "1688c01da8ea78e4c440f20ab35798fa09a0ab8a64010bde8fb403229c226af9",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH615/sub-BH615_ses-20240911T163300_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/f2d/c97/f2dc97ea-082d-4390-9047-1db0bf3b20b6",
+      "size": 1877768,
+      "sha256": "54c8c611783f2a09097d812a7246d9fb6950fb0bb971bb6e544dc4459f9db1ef",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH615/sub-BH615_ses-20240911T172500_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/298/3a7/2983a763-4fe6-45d6-93a7-05b23980ea95",
+      "size": 1579960,
+      "sha256": "071e9f45de6b01307cf47daa8929c2fa175988b22ac2da2841ed31d03a0c01de",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH615/sub-BH615_ses-20240911T174700_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/f11/78c/f1178c9a-ae32-43a3-81d1-ad717f1058d0",
+      "size": 1522696,
+      "sha256": "b2b2017754eaf592f26eb648952ae56580ca3ec37f133b080ad2ea518766ed46",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH615/sub-BH615_ses-20240911T170300_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/c60/0d5/c600d548-9913-4fe5-af0d-3dc62d69da68",
+      "size": 1648576,
+      "sha256": "4d0c256c83357dc2435739cdd1cb6b41019e2f1044a0ff20f928b79c912aa030",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH615/sub-BH615_ses-20240911T191700_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/a14/2cb/a142cb68-59d8-43d9-b1af-99c3360a768d",
+      "size": 1667416,
+      "sha256": "ee124d9d5146701a6843539cff3a2622c7945abf248d7b2218d9b98ccbe748ea",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH615/sub-BH615_ses-20240911T200000_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/f9c/9f1/f9c9f196-84b1-4fcc-81e8-572c3cc5b399",
+      "size": 2178040,
+      "sha256": "e5ded26c42ae43aed5ead39b6f99f02c08a9bb84477cc85f806bea5b949c4045",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH615/sub-BH615_ses-20240911T210600_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/3c1/c9d/3c1c9dfb-6f7c-4414-bbd6-b6907080f4fe",
+      "size": 1934304,
+      "sha256": "c2591f353d609ed6f5311ea05b2af2c6a93674717e6227e65c3090f27f89ca05",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH615/sub-BH615_ses-20240911T193900_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/902/837/902837dd-cbe9-43c1-8391-e66e7a4dd007",
+      "size": 1676320,
+      "sha256": "91c37f5e54734634c5c76535c91de7b2f6022f8ae2351f400813c49c41d5693c",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH615/sub-BH615_ses-20240911T204400_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/496/a83/496a83e3-9cb8-42ea-af3c-7b10a1074e02",
+      "size": 1926752,
+      "sha256": "f9efc26231f3da8b7e09e765b4789a8df3134ed1c81385480d19e1da4c2e4979",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH615/sub-BH615_ses-20240911T202300_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/65d/cdf/65dcdf30-c6c7-4f13-840e-d4cfcaa2ecc2",
+      "size": 2191240,
+      "sha256": "81c559141106f76412024d7ddde3c394538b058869e9e60a3985ca8e9ba12a3d",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH615/sub-BH615_ses-20240911T212700_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/1e9/ebe/1e9ebe2a-4c61-40b4-b776-90848bcaeb73",
+      "size": 2112600,
+      "sha256": "f7396c25b7b789ed9b5fe84d68d4c4bdc34828365714a8ca57ae26f6420656fa",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH615/sub-BH615_ses-20240911T221500_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/829/6d8/8296d8ad-73b9-442b-a5e1-e700293a7739",
+      "size": 2151616,
+      "sha256": "7c96dc29296e385f4e9424f7b1736782096350309e95651b232bc49c1f4f035a",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH615/sub-BH615_ses-20240911T214900_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/266/251/2662515b-3a7f-484a-8836-64af3cea937f",
+      "size": 1788472,
+      "sha256": "deb3d78ce6c469d05fcede4ff322e67ce4680777274ee89526f701b4f606a267",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH615/sub-BH615_ses-20240911T223600_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/b4d/532/b4d53257-55c8-45cd-8b77-39ecb360c0a0",
+      "size": 2653920,
+      "sha256": "638281d4206785343207944f9cd29c830900a56ee501a5ebfee75e186a7c33b1",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH615/sub-BH615_ses-20240911T220200_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/0b6/8ba/0b68ba79-9d50-4d5f-99a0-dd40f18dd83a",
+      "size": 1768800,
+      "sha256": "282504c60788f066002006898c643f27866981a71a9234f63e6d219a81de776f",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH615/sub-BH615_ses-20240911T231300_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/bbd/6e3/bbd6e36e-bcfc-4cd7-8075-e8111137af8a",
+      "size": 3397760,
+      "sha256": "361fe8d38524c66ca82a6c076e61eb3e8fcedbc6458cd9814ac40659ae2f72b4",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH615/sub-BH615_ses-20240911T225800_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/308/dfb/308dfbcb-f098-4a8d-9b09-6c87689ee9ff",
+      "size": 1854160,
+      "sha256": "485e435c6d8cdb591331afda9a24d669c269e5ca64585ad4e63877ffbdec996e",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH615/sub-BH615_ses-20240911T233500_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/bb7/7c0/bb77c00d-4739-4191-83c2-1304d15854aa",
+      "size": 2829392,
+      "sha256": "7eb5efe3f61595df8b08e5c9de972df7e8ee658cf075e97063a505201f11e12f",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH615/sub-BH615_ses-20240912T001800_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/cfc/305/cfc30533-5ee5-4281-8fb7-678383d90c26",
+      "size": 1951648,
+      "sha256": "401cd26f8dac27a47df27f676cf3e64670f7991c4f7d137b82e903e7e9388f0d",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH615/sub-BH615_ses-20240911T235600_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/997/0e3/9970e3e0-dc39-4eba-b738-555ed7754023",
+      "size": 2464688,
+      "sha256": "60c88732b8af92559dec6656201ce9a415fbb0655ed899da4e01751f22a21433",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH615/sub-BH615_ses-20240912T005500_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/b82/412/b82412b0-70d6-4540-80f3-3baecec55d6f",
+      "size": 1640288,
+      "sha256": "14f4b5d912c49ce6c35049485adeb262532b884d736535b2e2a7df6a6fe3ca14",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH615/sub-BH615_ses-20240912T003400_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/a95/db4/a95db4b7-7328-45fc-bdee-896524a251d5",
+      "size": 2532520,
+      "sha256": "9339e23379b8a4238a9b6ba998fdbe47b031051fd2a5d0579baef76c24cc056b",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH646/sub-BH646_ses-None_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/11a/716/11a7161c-dca1-4981-8408-3dbae4cd4771",
+      "size": 1231128,
+      "sha256": "8e12f652bdd41532e2abda498fb63dbc17634f57cca486471a662768571490e2",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH646/sub-BH646_ses-20250308T003900_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/11a/716/11a7161c-dca1-4981-8408-3dbae4cd4771",
+      "size": 1231128,
+      "sha256": "8e12f652bdd41532e2abda498fb63dbc17634f57cca486471a662768571490e2",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH646/sub-BH646_ses-20250308T005100_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/568/520/568520d0-57b9-4b89-8746-3777d944988b",
+      "size": 1256416,
+      "sha256": "effe8032854267c1caea65b57fe1137925d2ce379e181fdf29a94c48e75c0c46",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH646/sub-BH646_ses-20250308T013700_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/510/db2/510db21a-47ab-49b6-bcec-626d6d57ecfc",
+      "size": 1054896,
+      "sha256": "00315eca321b9dec62c39201d9e04097ae3d904081ced1640f3c848b987e8919",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH646/sub-BH646_ses-20250308T020300_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/6aa/c9c/6aac9c17-bbc5-4502-a32d-d2a9473f06f1",
+      "size": 833192,
+      "sha256": "1884f619d8a415e6aed84d0a3b41a10c9c7630dcd3bc275789026cdd07a225a8",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH646/sub-BH646_ses-20250308T021500_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/8c4/4a0/8c44a0f8-bcb3-4213-9ad6-1039696b151c",
+      "size": 1816528,
+      "sha256": "d05fbcd1623405572239c5248919ad6e18bb330e01735395633cbf4e5d079f27",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH646/sub-BH646_ses-20250308T115600_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/36b/e28/36be2874-180a-40c4-8a36-c0a9dac0666f",
+      "size": 1626104,
+      "sha256": "332ee6bc823a56768814fdff5398f0ce94c08bb94e1fc749c76f0d239e2c2025",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH646/sub-BH646_ses-20250308T121300_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/d0d/6cf/d0d6cf5c-8bbd-4691-9c20-8c1cb643cd34",
+      "size": 521824,
+      "sha256": "77cce4fa9a6ba74746b1f8ffdfb4e8824499b5eb1490ef5411fe66f98cd71a1e",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH646/sub-BH646_ses-20250308T122700_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/112/889/112889ef-33e4-4a18-9f0f-dbaab43f6d4f",
+      "size": 1701040,
+      "sha256": "93fdf3d3021d72733085782113f3a68d9c992ee849ddbe118cee94316cacc247",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH646/sub-BH646_ses-20250308T131200_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/94e/a41/94ea410a-3521-4ced-9989-79c2ac9c3db0",
+      "size": 376288,
+      "sha256": "108f4f60180679d7d1cfe5e6478f27dd2adc0d567738861220e4b172ec2d98c8",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH646/sub-BH646_ses-20250308T144800_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/9a1/d29/9a1d2969-1ec9-4836-918b-518dce19e19f",
+      "size": 809640,
+      "sha256": "c6cd36b24fdda8e1b30e20449693dd4ccad2f02daa06323c5f17549bfd0f33ee",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH646/sub-BH646_ses-20250308T153200_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/07c/ec3/07cec34a-c230-4865-bca9-52a6908904cd",
+      "size": 1718840,
+      "sha256": "078abb5ce2b246a557ab41663078880a5803a83d21ff80d2cef970d618fd12ac",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH646/sub-BH646_ses-20250308T161400_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/d5a/805/d5a805f0-aaf9-45db-be40-fced85c97fe4",
+      "size": 581864,
+      "sha256": "d40f5720d050f3ecfe9a4bf0c9b3fd13da42f741e37913eb211b235fa61cf4ea",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH646/sub-BH646_ses-20250308T184400_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/10e/dea/10edea5e-3b6a-4462-99a2-70c210154433",
+      "size": 661200,
+      "sha256": "d31347d4fe757cab22c8366825ef82178ab9176463073b74a88ea47f25c1d45c",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH646/sub-BH646_ses-20250308T193100_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/ef7/4fc/ef74fcaa-b089-4513-9182-8eff35d40a2e",
+      "size": 1670232,
+      "sha256": "fe2e1b808bbb14d4711083a042dfad0390c9284589621eb8a6e4fc1bec366fd9",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH646/sub-BH646_ses-20250308T195000_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/e3a/00b/e3a00b6b-6add-4990-9a8c-ced2f2748e3d",
+      "size": 437720,
+      "sha256": "a376ed68da88fee0ce5ff8b2770495b79c8c6d4c5a7988ff600a11cedd07b51e",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH646/sub-BH646_ses-20250308T200700_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/054/9f1/0549f14c-5252-4c9f-ba51-f95bd719fd77",
+      "size": 1116784,
+      "sha256": "4b68317da7d21783b98ba5670060334d3c7ac98a4fdd0873bd690b4f258f2aa3",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH646/sub-BH646_ses-20250308T203000_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/ffd/5a2/ffd5a2ee-b52a-46ad-9d1d-def24d23e246",
+      "size": 2619344,
+      "sha256": "1d80b9d58420c3cbc605e27eb642f0884cb7d69f2023639e1d0e24e6ab572a75",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH646/sub-BH646_ses-20250308T205000_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/9a0/979/9a0979c8-f6b7-42c4-a2b9-c9db987a3e9b",
+      "size": 1026192,
+      "sha256": "8ff7ca845fce55d57cc77392b2850ca3e51e9f6cfeb4da001c2df376c8646bb3",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH648/sub-BH648_ses-20250306T003000_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/8c7/80e/8c780e4f-0d39-4682-b4df-2e7c4ea83f0e",
+      "size": 504112,
+      "sha256": "83edcd5bcacb5b1d6b58e8ef4d5264d6ab53768f49dd492e3006d78ec5ceca90",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH648/sub-BH648_ses-20250306T005100_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/dae/a08/daea08a0-6904-4f4f-be55-4ec9458eab2e",
+      "size": 3793664,
+      "sha256": "1462a0c0081b466f71f153985d1182dd95c57518f7a81f8c715014d00a16ee91",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH648/sub-BH648_ses-20250307T003900_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/1ff/b8c/1ffb8ced-c13d-4a8b-9ee7-6e8cc27b9b0c",
+      "size": 777256,
+      "sha256": "0c2c55eef85c6d338b728fd062451a375606c4260bb5ff7ea18f56ff7ad03a6b",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH648/sub-BH648_ses-20250307T005400_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/cfa/a03/cfaa034e-590f-437c-9e75-cd51431b42bf",
+      "size": 433784,
+      "sha256": "4d59123ce2fce640947e12d3fc5fa208d1dc04f5b813b9ed900b577754aeee82",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH648/sub-BH648_ses-20250307T011300_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/906/684/90668424-c8b9-4ce4-898e-d8fa06c462b0",
+      "size": 3819952,
+      "sha256": "c3c6f2ddd4bac4e799ea193ff621d297ae9f281584e83d1a98d8cfd8849a400b",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH648/sub-BH648_ses-20250307T014900_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/a49/238/a492387e-5313-4a63-8b5f-676ae526f1b1",
+      "size": 401520,
+      "sha256": "03fe96337104637f7f19cc266912df072da9ab06d5b3a70ea7f547fb88f29c25",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH648/sub-BH648_ses-20250307T021700_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/25c/c11/25cc11fe-1aa8-4504-8a73-cfd219e52550",
+      "size": 362128,
+      "sha256": "577a1528fdad69f76047245b4dc1378de59a700fc41b3079ff15ecf1c4741229",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH648/sub-BH648_ses-20250307T025800_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/f94/033/f940339e-9738-417f-affd-63a7acf4e564",
+      "size": 412944,
+      "sha256": "9f749fd14db5c49e298eb4b096213f92c761520e5826f0458b58fd818f22caab",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH648/sub-BH648_ses-20250307T031000_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/374/e03/374e0396-95eb-4f78-a0c1-b55a49529bdc",
+      "size": 2877552,
+      "sha256": "2b843ef487d23b9feed8675edcb75754b02e5bac4c3fdf440b32898738cd574c",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH648/sub-BH648_ses-20250307T034200_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/1d3/9f8/1d39f8c5-43c7-429e-928a-7f4fbad0eadd",
+      "size": 562240,
+      "sha256": "23dd4c28370876bc2cdb799fc455b620f083114adb1df069d9f0400aa28ff284",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH648/sub-BH648_ses-20250307T040700_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/24d/fb4/24dfb42d-cedc-402a-bd7f-f44f43115f2d",
+      "size": 4229320,
+      "sha256": "2edc0cf8e9584b842c2403853cde29212bed86afbfa2cd553009fba8b5f85e0b",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH648/sub-BH648_ses-20250307T133800_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/0a0/aee/0a0aee14-ed22-4d4d-9828-77f92625eb7c",
+      "size": 410296,
+      "sha256": "31eae7e2558090e00de08d8d6f46d567ae2302dbc69abaa1a4bec19b72fe511b",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH648/sub-BH648_ses-20250307T205000_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/9af/0d8/9af0d879-3b21-46af-b117-e79cf0c582d9",
+      "size": 4392096,
+      "sha256": "48f933e450cd0595a9265ad64d53cec5f93b48a16038a1f209a759efb86b4154",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH648/sub-BH648_ses-20250307T205200_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/216/37e/21637ebd-26e4-4819-ba44-e2e9f1f4045c",
+      "size": 488160,
+      "sha256": "2aac286761897b24f17306e34034ef1e2b2e2ac1ac06c806417d3b56c616b680",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH648/sub-BH648_ses-20250307T222600_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/afd/554/afd55409-752c-4eae-98cb-7fe205be52f5",
+      "size": 484416,
+      "sha256": "efeae4e6e0ec3eb55287382d0b9760158df7d739ee2e2081cae776f3875730a3",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH648/sub-BH648_ses-20250307T223800_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/4a0/e3f/4a0e3f91-450e-4c9b-bf19-db994380dd3f",
+      "size": 291992,
+      "sha256": "a01dc1f1c117475e60c1cedb2008e1cabd0ac0e6b321b113f1e38283a7924ad8",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH648/sub-BH648_ses-20250307T230500_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/8a6/fff/8a6fffd9-7e6e-4da2-b585-bc4b757eb6d8",
+      "size": 553280,
+      "sha256": "03c37a77982177ce252c263e39f68b8d2756460fdbf0af426fda4e408481c0ec",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH648/sub-BH648_ses-20250307T232900_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/ee7/598/ee7598ac-c7fd-4275-95c7-9a2e8b30d33a",
+      "size": 506736,
+      "sha256": "681624673987f8846c755ef731cf75aa9136bc5183354e1c4c5c46c8cfc99a1a",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH650/sub-BH650_ses-20250308T215100_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/237/900/23790028-8cc4-4d15-8c56-dd01defdca87",
+      "size": 1696944,
+      "sha256": "8d88137d169ec88818f926e8c0b506127d4189bd6a0c6fdf3c3bbd855f855fa5",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH650/sub-BH650_ses-20250308T221200_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/a8f/f20/a8ff200c-bf9d-4034-939c-cc51e1c2ffbe",
+      "size": 1255080,
+      "sha256": "b5a15717d1d7b38281a84199f85d4d97a0e8155bb49144d499cee04e98f4b097",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH650/sub-BH650_ses-20250308T224300_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/741/27d/74127dd3-4cbe-47e9-94ea-74cbc31afe92",
+      "size": 659128,
+      "sha256": "b30285ef2879c0cac09ca612b06d1644738fb7a8c61c49b022686dcddb5e2def",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH650/sub-BH650_ses-20250308T231700_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/1b6/2f7/1b62f71e-8e4e-46f4-b4da-c8644d30a192",
+      "size": 432584,
+      "sha256": "6eafef8b33a8e0e5a4d43bffd4ac83b45a090dbad091c46d10a9331327ee9028",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH650/sub-BH650_ses-20250308T233400_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/0cd/d32/0cdd32e2-b4fa-4dc9-842e-cf9a8111d4e0",
+      "size": 714592,
+      "sha256": "e2a77539251f146b556ac49c1db5443ff2537c1a02bba54bd6d4f07a2c6d17fc",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH650/sub-BH650_ses-20250308T234600_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/262/490/262490e8-b656-415a-9a0b-4eafdc0410a8",
+      "size": 7826280,
+      "sha256": "0fcaa242de39b0c34110c94d5f9cf5630e00b94af43022a7bd6464d609f223ce",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH650/sub-BH650_ses-20250309T000900_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/b7b/ea1/b7bea1bd-2064-4455-ae0d-4b43d58e21a9",
+      "size": 457760,
+      "sha256": "62cf0fabb92b942a3b726f10fa80f0fcd35330b77d862d1d0c7c64d64c63a0ec",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH650/sub-BH650_ses-20250309T003300_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/6eb/b5e/6ebb5e6f-8aef-43c0-a293-7f53d612bb21",
+      "size": 588416,
+      "sha256": "88b8d72e5bdf389fd2c4ee415c973b083fe36739622001368193be01ceb5bfaa",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH650/sub-BH650_ses-20250309T005000_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/6d2/11a/6d211a63-7f4c-4ee5-83ee-54fab84e25b9",
+      "size": 1027032,
+      "sha256": "94facaf8b1f1432d57a18a85e9f31706c02538ccd5ad65f94e8f4f418aad5288",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH650/sub-BH650_ses-20250309T014500_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/a36/786/a36786fb-8f78-4145-9571-278967644fa1",
+      "size": 673168,
+      "sha256": "a6a3d6f27d08d6e44024aa71ae24266fb1462658c518b60cf0b1431ecce399f3",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH650/sub-BH650_ses-20250309T031800_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/8d7/59b/8d759bc0-383f-465e-896b-7c7414f7831e",
+      "size": 790136,
+      "sha256": "f4eaa1ea97d8de67d5898abfaae78fafdfd820a4ebe13e5f3951ed1cbed1c8db",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH650/sub-BH650_ses-20250309T040000_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/a33/fbb/a33fbb71-575f-4e21-adf3-83d2fe6d3dec",
+      "size": 4309896,
+      "sha256": "1178e696f2765bd135856c497c318a024bf8b43b4ff29b5372839d07df17c6f3",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH650/sub-BH650_ses-20250309T041200_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/365/8dd/3658ddeb-b34f-44af-8970-e62c72352f96",
+      "size": 513936,
+      "sha256": "6a588a6a36def90134a0a9eb08b59fd58fe77ad01347294be2ffa8ae0b2b068b",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH650/sub-BH650_ses-20250309T042800_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/5c1/b1f/5c1b1ff5-077a-4bdf-99b8-5dbfd5b63c4f",
+      "size": 714696,
+      "sha256": "60dd12937b5e2209b90f8fcae328d0cf71c31378d6463bee13290fbadcc05bca",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH650/sub-BH650_ses-20250309T044900_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/25b/229/25b22942-9759-45e3-8d6d-604894dd507c",
+      "size": 553568,
+      "sha256": "07a1501e4a7306c9b4fbff067fc3b226cdd22c44425b7c26c8cb81e1f47c52c6",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH650/sub-BH650_ses-20250309T050500_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/715/2f6/7152f6f3-c53e-4356-9bbd-23dda320c1f3",
+      "size": 480712,
+      "sha256": "0882794df34e34c78fc3dc8183b5651c23df1ec0486c0dde9b93923727babccc",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH650/sub-BH650_ses-20250309T052000_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/8cf/4bb/8cf4bbf9-e6b9-4f2d-a49b-d552d626b2ce",
+      "size": 2079144,
+      "sha256": "b6e48d6027be7dacd6e113ccd9e88766917701a264f91df2e176bfa3ee29eaba",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH650/sub-BH650_ses-20250309T061700_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/108/ec0/108ec01d-89dd-4c24-a2a7-1ec6f839c855",
+      "size": 1046472,
+      "sha256": "53f00d26edcf8d2d013f6fcf608a3459fd76a28e277faf98d89bff6a63d21947",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH654/sub-BH654_ses-20250226T173900_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/210/87e/21087e70-0382-4cfd-b8f6-7ca88ca2bb33",
+      "size": 410312,
+      "sha256": "aed745313a851b7071ae657d14e61956617c09edce1b8bd94716c766f9aef29e",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH654/sub-BH654_ses-20250226T183400_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/aa9/bde/aa9bdeb5-63e1-4b0e-a66c-47239d2d6d6f",
+      "size": 604800,
+      "sha256": "f905b9c2a1cc497e69bcf7d72feea0f704ee91c1c0f245494f4b64244186fef2",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH654/sub-BH654_ses-20250226T184700_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/1de/cc7/1decc7dd-babc-4909-898f-9d808c08e955",
+      "size": 533464,
+      "sha256": "0cd1d9b553309735614839e9e36752d4b560f7992455bb3121b9c91550eaa835",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH654/sub-BH654_ses-20250226T193200_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/eb7/584/eb758495-d549-4e58-842c-6348ad4468b1",
+      "size": 466872,
+      "sha256": "562dea796aeb9cd92c80a940279b1b48ec69d14709ed560421d1a4ec03319a8f",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH654/sub-BH654_ses-20250226T194500_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/bd6/4ba/bd64ba1e-e634-4232-b0b2-6a6e1a043c87",
+      "size": 325168,
+      "sha256": "efe3d330952304c8823b15c5af76de774d30b24e23f45b37234e47d43a831d71",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH654/sub-BH654_ses-20250226T201400_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/e40/857/e4085746-38d4-4265-ba77-cede4f32112f",
+      "size": 520336,
+      "sha256": "e8b696081f5fb0230cf5b6503c370f91b1dafe8c48786fc8ee96534e6c389086",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH654/sub-BH654_ses-20250226T232300_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/d8d/f8f/d8df8f60-f33c-4584-9f83-e90ce78abb57",
+      "size": 493440,
+      "sha256": "4ad3e40da3817262570fb6a4a302be0d4c03c67099b7efe1ec24fe9ce99d2a79",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH654/sub-BH654_ses-20250226T235400_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/c97/a59/c97a5934-b9ad-4e97-9bb0-a816bbfda11a",
+      "size": 793000,
+      "sha256": "bedfd44c9a50ddaa3e72ce3ad9fd39e77dce1ccce678d33cd8347fdc82941194",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH654/sub-BH654_ses-20250227T000700_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/9e4/93f/9e493f4c-35da-4a65-b914-79bbcd0ff63e",
+      "size": 277960,
+      "sha256": "d79ceb756a0a688d01b8051b4c9ffcdfde57efa5101c71e48ba658babbba746c",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH654/sub-BH654_ses-20250227T001600_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/d9c/a0c/d9ca0c02-6d82-4811-aa65-a36af8ff7f8d",
+      "size": 334456,
+      "sha256": "d16094a57d3fb46c139f5b48378e864addc72967b545a5353db5b7858e6c975e",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH654/sub-BH654_ses-20250227T005400_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/7ca/836/7ca836e6-25c9-4baf-9654-0a03918a6096",
+      "size": 601624,
+      "sha256": "47c87cdaf0407acecce5a396546d7214778412b9f643c696b05874b67e384dc3",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH654/sub-BH654_ses-20250227T010700_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/c00/044/c0004436-4267-4b6e-b801-eb1a2bb94dec",
+      "size": 757120,
+      "sha256": "9ca3e62e472252cb9a22eac9141083aae3a8783c958b9c3e47d5c6f0215b34ba",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH654/sub-BH654_ses-20250227T011900_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/456/267/456267c6-4e26-45dc-8f7b-48a9c4cf6042",
+      "size": 549936,
+      "sha256": "742412769e608b895bcfadeef4c3d91582c34bed0d36ba5aa0eece87f76c9fed",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH655/sub-BH655_ses-20250227T203200_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/445/5ab/4455ab7b-24e2-4d17-a137-38190b8fa344",
+      "size": 696384,
+      "sha256": "1e6fe2b34f09532434e5ca7388d2c4ec7751c8f258c32b4564622d12266d72f1",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH655/sub-BH655_ses-20250227T230500_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/466/037/46603785-6a57-4331-8e3c-d691b62724d6",
+      "size": 714872,
+      "sha256": "a929133ec1aca896118d3ef2d897ff17f9797dda142bc4971bcc6442b1a9ce22",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH655/sub-BH655_ses-20250228T001900_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/7d6/e1d/7d6e1d8f-706e-47d4-aa68-c9ceb43caf26",
+      "size": 451872,
+      "sha256": "e363bf0a69c6af7ebd03d8eba1fcd53a72bb9ef9478ef80338d0562df625e7b2",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH655/sub-BH655_ses-20250303T112000_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/0dd/9b1/0dd9b118-b99d-4c5c-b816-4ae2250a9321",
+      "size": 681128,
+      "sha256": "c79c82d6919ef22763940a31de1dc914d21a5297049ff8e74acde5a74eebb574",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH655/sub-BH655_ses-20250303T113600_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/e62/cb2/e62cb2d7-a07f-47ec-b959-5db8ace60823",
+      "size": 559816,
+      "sha256": "7671f597a541ec93ff91f86397b2a06e53b61b6b4e4a3b5ae1b65d56994a4489",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH655/sub-BH655_ses-20250303T124400_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/7ea/175/7ea17588-bf3f-4c9e-a741-4073cf80fbee",
+      "size": 857960,
+      "sha256": "875217651f0b421a5b380544b7b0543adf70e836918f847019ad3e0286ce3037",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH655/sub-BH655_ses-20250303T125200_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/0e9/439/0e9439e4-e5cc-4950-bdc3-c416bddb4b93",
+      "size": 813152,
+      "sha256": "8cf8e6af7ff7fd9b5a6eca1266a4604b905cc08c1802bd3ff23bc849bf8b12d8",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH655/sub-BH655_ses-20250303T130400_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/7ce/df0/7cedf061-bbdb-4387-8060-3e3ffa03c279",
+      "size": 580008,
+      "sha256": "884f114c3e2d59320d4418bf669e8410b1bd88f1e79eae33dc93a0408ffc9e2a",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH655/sub-BH655_ses-20250303T184800_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/75a/36f/75a36f81-ccae-4356-8c2f-56ef40c37476",
+      "size": 737496,
+      "sha256": "c4aa912679ed674c52b4723f8040a59009907d44314981f04e5c383d0f9bbbf7",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH655/sub-BH655_ses-20250303T194800_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/3cc/ed9/3cced9e5-cbcb-479c-af9a-14126d3054b7",
+      "size": 918568,
+      "sha256": "19c2a4e622792e0d764b051dcd02763b855f3ab525900df0d4eecb69fd5fe50b",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH655/sub-BH655_ses-20250303T200400_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/76f/305/76f30534-3666-4072-83d0-223cd812a526",
+      "size": 770760,
+      "sha256": "3030234600803019e1e133996901137dce01b21d0f72b67503c9285691af53fb",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH655/sub-BH655_ses-20250303T211000_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/968/01c/96801c11-eb67-409c-b20b-4001c5f62399",
+      "size": 592824,
+      "sha256": "aa4c0e79d0514a5e5c6cb2ff08e8cb9b324cc3ac4074ab08ed00c14b8b2be457",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH655/sub-BH655_ses-20250303T220400_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/588/265/58826575-1315-496b-a13d-688f6e396fbb",
+      "size": 814056,
+      "sha256": "d9da77fa8a32dc3e8fcded3e4bb968732a5037dae978a7a610ff727744a208a8",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH655/sub-BH655_ses-20250303T221500_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/a44/7f8/a447f8f1-4eac-484e-9f49-ee776bb9928e",
+      "size": 438312,
+      "sha256": "bedb9c9c277be600a524ec6bbc87cfac0c2ee64ccbf3d0afae8c2460ea9c20f9",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH655/sub-BH655_ses-20250303T222300_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/85c/c7d/85cc7d9d-31f2-42eb-ae99-506bc077e2ba",
+      "size": 414080,
+      "sha256": "ec444e10d76982efeedb5ebecdb30da6c26d0586db41aa5fd05317ee3ea7e669",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH655/sub-BH655_ses-20250303T231900_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/b3b/204/b3b20440-5e75-42ff-a416-40d172605f21",
+      "size": 278400,
+      "sha256": "855e22e95f2c75ccdcf304b2fe7200f43eb9b1d9031bdff2183f53471e694ad9",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH655/sub-BH655_ses-20250303T233700_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/9fc/182/9fc1828c-2952-4ab8-9b76-552789746a7f",
+      "size": 407400,
+      "sha256": "01306cc26dec0647befbe3951a1cde247d2f10769ea69eb8d4ef80080e5dec08",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH655/sub-BH655_ses-20250303T234400_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/968/71b/96871b15-083a-44d9-a313-1ce3f16ba420",
+      "size": 538680,
+      "sha256": "15acc0fc3ed31a20ace096de3bfd79f132c849eab10bac6433b1381cc8cb2bc9",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH656/sub-BH656_ses-20250205T213900_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/0a8/335/0a8335e3-b22d-41ad-81ab-6b84dcdbeab0",
+      "size": 1473808,
+      "sha256": "b6e4c5215430650ed86b573cc7934e76a0cd93faf7dbde394654b3326c3929c9",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH657/sub-BH657_ses-20250304T002600_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/ef9/92c/ef992cb1-897f-4ad8-84c5-3a958f8fec1d",
+      "size": 610840,
+      "sha256": "d2293573495a10aaed7b56d302bc7024525d00001d8e65919d26cbbe0b4f2b1a",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH657/sub-BH657_ses-20250304T003000_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/517/818/51781829-763e-45e1-a8f9-f2937dbb5ba9",
+      "size": 1029216,
+      "sha256": "ff3c4e0e86275b6d2fe9b89ed174c3e6c81cbcb2bc6e5ccd00ff7821c268f1fc",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH657/sub-BH657_ses-20250304T010300_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/3a4/694/3a469460-0798-41f6-9bde-45cdca7a1fd0",
+      "size": 477768,
+      "sha256": "12fea2317107b42c0b23e9d742b2751539dcef32762e0324dffb38629cc2ed96",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH657/sub-BH657_ses-20250304T011700_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/6d7/844/6d784424-7e9d-4856-93ca-8df644e8e401",
+      "size": 403040,
+      "sha256": "2eb6612d1a1200a7c4c82d24615e9406c97f91c644dfce4a5662332e4c809aa1",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH657/sub-BH657_ses-20250304T012300_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/ffa/44b/ffa44bf5-0108-4811-942b-767be0ef7af7",
+      "size": 742576,
+      "sha256": "16395a8e90b9bd884a7fd030b4208cff6f198122cb338a0c42fbfada3ac048c8",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH657/sub-BH657_ses-20250305T141100_obj-16e6vm0_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/d5e/b64/d5eb64da-7c7b-40d9-867f-95c176a31449",
+      "size": 419408,
+      "sha256": "b8bef34a7a5ec01d6601f9b75793326ecf76f95148e6d5a6ef199cdca3d8e286",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH657/sub-BH657_ses-20250305T141100_obj-m9cnbj_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/d28/fdd/d28fdd6c-b167-476c-b7d2-73b3478aa8d9",
+      "size": 621664,
+      "sha256": "8e502b3553eaf88681f553021b5003b14a6a2fb9335e30ec51a6fd497de106f5",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH657/sub-BH657_ses-20250305T142600_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/53a/b2e/53ab2e23-332d-46bf-9d11-2bdd73b9e4c7",
+      "size": 549120,
+      "sha256": "fcff73030616649ad03fa94672b3e10b01d8bbad8ab31c406787e200d280c29e",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH657/sub-BH657_ses-20250305T151600_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/00f/f55/00ff5542-eb6f-49ab-879a-889ca920fb20",
+      "size": 617696,
+      "sha256": "30d8e118ce1b53d79217daf9132ed8abb93da77b7e0a0f6c71bb1a1225ff1792",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH657/sub-BH657_ses-20250305T152100_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/05d/dd5/05ddd569-9eb4-4939-9ba9-e3e526a2aba0",
+      "size": 857376,
+      "sha256": "d36884ab87f738876709f11cf093a5ad16f30258fd7104d7e7259f3f5ddced76",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH657/sub-BH657_ses-20250305T171300_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/d9f/d74/d9fd7451-1f0b-4543-a317-4dc85919b851",
+      "size": 569352,
+      "sha256": "3c08ada62fa010cc577fab370ed50e55b84e2dc92e6bc5cef8614ba5e86c5a94",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH657/sub-BH657_ses-20250305T173700_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/060/40f/06040f49-34dc-473a-ac9a-f926e8ac6d54",
+      "size": 553216,
+      "sha256": "7c42bcf35575481d8a04b1e846f73afe4b8e27128ae37f78c2115def3d539c9a",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH657/sub-BH657_ses-20250305T180100_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/c78/f5e/c78f5eb5-f469-40bb-ac98-57de6415f489",
+      "size": 772648,
+      "sha256": "4d2558acfe6c7eecea566410f45a8f0ef4e1653f32188a24afd37ae72970b23f",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH657/sub-BH657_ses-20250305T215600_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/71d/1c3/71d1c35d-a950-40fc-9751-918cb34df47a",
+      "size": 388000,
+      "sha256": "80cf4ea6251008f77ab3a2445d1b71916dd39cbf45225c8ad0e46f64644dba2f",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH657/sub-BH657_ses-20250305T220600_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/0a7/dc8/0a7dc89c-1423-4b94-8c13-d3b264ad0efa",
+      "size": 481664,
+      "sha256": "e2a383978432da508f502ea5bb37f3a4fba8f594e0e409c3b695e0a5b78b44e8",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH657/sub-BH657_ses-20250305T221800_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/83f/61a/83f61a0c-4538-43f9-94d9-520a85bd4ccd",
+      "size": 401792,
+      "sha256": "28e423886dfd680bb02d026e3a7d1aee1361dc4c96b0524dc03d96df2ed0e0e4",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH657/sub-BH657_ses-20250305T222200_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/98b/9c5/98b9c548-badf-4d7b-aaf7-d3582f8c9d6f",
+      "size": 596808,
+      "sha256": "22c16e3b6a8fece14d199ec11546277487edb139b37c18100568570305af1373",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH658/sub-BH658_ses-20250309T055800_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/3d8/d3b/3d8d3bc3-e096-46aa-8ed1-21fd87c05e62",
+      "size": 2145448,
+      "sha256": "e96c4c1c96853aa569fbb8dd54b7285dfc14bad0256e350ce250f74bfbdbfb7b",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH658/sub-BH658_ses-20250309T220200_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/54d/e2d/54de2d64-4b87-4bbb-ac85-222bf9e55ba1",
+      "size": 1690736,
+      "sha256": "ab7d195914f72f29100f5150542ea1800dee0ee25027bb091342995fedbfd80f",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH658/sub-BH658_ses-20250309T223000_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/b6e/d4f/b6ed4f31-04c3-47a7-97d4-fa779de7db4d",
+      "size": 961304,
+      "sha256": "8544941beb4c5e9155a0d49b1b9914ffafdc12f04d620a1f423f65c3e64f90fa",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH658/sub-BH658_ses-20250309T225300_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/a11/f9b/a11f9b2c-2cbc-4622-99d8-0b4aa774dfc2",
+      "size": 585376,
+      "sha256": "af6d9e38532560638636b51a96a8c75606429781119c93446b53eaf39288ec95",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH658/sub-BH658_ses-20250309T232000_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/00f/750/00f7507d-57fc-40e7-b2c8-5d98a09f4295",
+      "size": 719056,
+      "sha256": "f0b9b8f3c77036082aa8c3155f172d5f402c9e2205ddb6496803dbdef852cebf",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH658/sub-BH658_ses-20250309T232100_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/924/35b/92435b6f-3b7b-4f73-8074-d6f66200d5cd",
+      "size": 1663296,
+      "sha256": "049c7d2617ce2999709286a03fca0638cf0499017217d58b2670cc599d0dd42e",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH658/sub-BH658_ses-20250309T234100_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/165/51c/16551cf5-d6e5-4790-b2f4-b5466888e276",
+      "size": 522512,
+      "sha256": "925a655c005922b40409e7ecdad6802bad906899f66ca8b18fce06abc42a7dc9",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH658/sub-BH658_ses-20250310T000200_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/fd7/354/fd7354fc-4660-4b46-9982-827cb9a8d789",
+      "size": 2456968,
+      "sha256": "f3dc7bade2bc125e8fa9ec574ce58ad40623013b0c5171fd2bc53f54746b3ce4",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH658/sub-BH658_ses-20250310T002500_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/f9c/74f/f9c74f58-a1ed-4a1a-ab4e-b617c1a5bd0d",
+      "size": 3624904,
+      "sha256": "b22329f895df45699e41b3e7238a7ccc59b83d48645a6e1132cdb485e1f65192",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH658/sub-BH658_ses-20250310T011600_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/57d/cd0/57dcd07e-4852-494c-9d1e-a26f2a88cd3f",
+      "size": 1882000,
+      "sha256": "057a56a18caf093dd89876664e4c52d64ef0d877ee4fc049797384bd9c9ebc50",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH658/sub-BH658_ses-20250310T012900_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/9c8/f55/9c8f55a6-9391-454a-af6d-6eb6b8ec7708",
+      "size": 866792,
+      "sha256": "246f9ab6b89d14c2a554ea3a84ff90afdbf2026985ed3a03eaea8b148ac33eca",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH658/sub-BH658_ses-20250310T014000_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/928/e04/928e043c-8802-458d-8440-9c28758298bd",
+      "size": 1979488,
+      "sha256": "83ef892f9cbb5764063be8ead8ae18af2a03ac7ee9cb67a8b29863b2dc5efc12",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH658/sub-BH658_ses-20250310T020800_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/b56/431/b5643118-39aa-4069-8309-f7c22167a2b2",
+      "size": 601760,
+      "sha256": "15d00437cb6b3bc3afaee51d53994bde4cd7b996b653a717406a6d3a030e8c8c",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH658/sub-BH658_ses-20250310T021800_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/3a4/c96/3a4c96c6-cb89-4bf8-ac64-a84c6c91329b",
+      "size": 599576,
+      "sha256": "305fdcc9f1ac90e954294e87a9049512f68bbb7f05abe832f140f6f31b558648",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH658/sub-BH658_ses-20250310T023200_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/2cf/9fc/2cf9fcad-953f-4580-839a-1a40a28c7d62",
+      "size": 408200,
+      "sha256": "a5a75669e3ae7b19cb02b95cd5a9e05b6be6b6df55f69db4527b6f5d9d4f926e",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH658/sub-BH658_ses-20250310T024800_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/9e7/046/9e70468e-1a07-4df4-ac35-a77c7be6cc95",
+      "size": 2692272,
+      "sha256": "1c13e2113606b248905ab2a4285bfb9aa5ee1c91ed015ba7c5551c014659de2c",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH658/sub-BH658_ses-20250310T030300_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/57f/89d/57f89d91-02be-4bf9-97a4-66bacdb29166",
+      "size": 455696,
+      "sha256": "fe03484f0a24fd27ed20c55832dbbc7f0786465e3aa954946294923cde52256a",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH608/sub-BH608_ses-20250206T160300_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/f10/62e/f1062e86-e380-40e7-a7c6-8c457e8bf2c6",
+      "size": 340368,
+      "sha256": "2160cb36328410e35e6ed70a1f30610fe04dd10a38e9367364f48c48f4ac6ee7",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH608/sub-BH608_ses-20250709T121000_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/72a/8f6/72a8f663-4896-4565-b820-e7210e2fc12a",
+      "size": 597800,
+      "sha256": "fb27b4197a9206fcf08fd2637a5e08716d740a766ece1a79aee952aeb276da40",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH608/sub-BH608_ses-20250709T121700_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/0de/01c/0de01cec-125e-4f67-8f64-5f0e9442708b",
+      "size": 2490904,
+      "sha256": "bb35b9933e51bcb654b98099a07ad29a339c1269948060de12f2104e788c1ed0",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH608/sub-BH608_ses-20250709T130900_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/155/be5/155be569-355f-441b-a43a-53875471ed72",
+      "size": 1157448,
+      "sha256": "9b9e854f1d8ff1da16d00369989fdd836471fdf3a48aed50d149baadbeab7d45",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH608/sub-BH608_ses-20250709T142500_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/e14/c85/e14c85b2-4152-4e70-87c4-2b32a01fe32a",
+      "size": 327816,
+      "sha256": "fd6b99d79a56bbf55e71c98c26555c4b7813e6e2270aad114ffabcbf818640ad",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH608/sub-BH608_ses-20250709T144500_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/bc5/186/bc518609-05f0-4d20-b6f6-8d3fe32a7970",
+      "size": 1893184,
+      "sha256": "9b6c9b4ca91085a9cf2da25cbf4ba1c6f9f81d10e15cac2abb37472e07120751",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH608/sub-BH608_ses-20250709T151300_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/5af/130/5af1301e-c410-4528-b491-47afc7d262e2",
+      "size": 614992,
+      "sha256": "4d983b33027bdf374ce2d0d5a320d57c7917b5c5ec3133b4e68505a817932569",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH608/sub-BH608_ses-20250709T181000_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/f40/ae0/f40ae0a8-a06f-4e39-8612-9366919a26ba",
+      "size": 328760,
+      "sha256": "ee93f178823d0cfe5ce7bdecf83b42fea594f2af136361766143a4e5bee74804",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH608/sub-BH608_ses-20250709T181400_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/9f3/54c/9f354c6b-8ab4-45b1-b255-283cb34285b1",
+      "size": 964784,
+      "sha256": "5f3f02fbdbea7535cba7a512dfecb2ebd122a33a3e78b0ddce302ef3c28824b9",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH608/sub-BH608_ses-20250711T144700_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/b44/55d/b4455dd2-90de-412b-b7f2-fcf00fd1070f",
+      "size": 1862896,
+      "sha256": "d4a1d16599abf638a19fadc9653131ab03e93be92716a67fb7ec42f9a885373f",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH608/sub-BH608_ses-20250711T144800_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/0a9/90f/0a990f34-deb1-46ef-94be-54768990a87d",
+      "size": 623856,
+      "sha256": "21d63cb8fc06ad91f3e281dfdd64515f2d3d5efc67236a2fb4401fd8e7bae85a",
+      "md5": null
+    },
+    {
+      "relative_path": "sub-BH608/sub-BH608_ses-20250711T202200_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/84d/a8f/84da8f2d-49af-4f35-b6e5-a8d65a1169a1",
+      "size": 194960,
+      "sha256": "3d6926f38fdde26e85290cffbb71e15831dcf8ba4df4009065d4897941b9601f",
+      "md5": null
+    }
+  ]
+}

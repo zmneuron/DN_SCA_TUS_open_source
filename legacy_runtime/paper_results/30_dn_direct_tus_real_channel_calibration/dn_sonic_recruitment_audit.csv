@@ -1,0 +1,4 @@
+neuron,pressure_min_kpa,pressure_max_kpa,duty_values,firing_rate_min_hz,firing_rate_max_hz,firing_rate_span_hz,pressure_dependent_response_present,direct_tus_current_gate,source_csv,boundary_note
+DCN_Int,50,500,0.10;0.50;0.90;1.00,10,10,0,false,blocked_flat_local_recruitment_table,source-workspace:\PySONIC\sensitivity_sonic_results.csv,Local table is pressure-flat for DCN rows; cannot calibrate DN direct TUS current from it.
+DCN_Proj,50,500,0.10;0.50;0.90;1.00,10,10,0,false,blocked_flat_local_recruitment_table,source-workspace:\PySONIC\sensitivity_sonic_results.csv,Local table is pressure-flat for DCN rows; cannot calibrate DN direct TUS current from it.
+PurkinjeNew,50,500,0.10;0.50;0.90;1.00,0,710,710,true,usable_for_cell_family_surrogate_only,source-workspace:\PySONIC\sensitivity_sonic_results.csv,"Pressure/duty response exists, but this branch does not convert it into DN direct current."

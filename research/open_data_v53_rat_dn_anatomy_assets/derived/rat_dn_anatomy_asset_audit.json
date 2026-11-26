@@ -1,0 +1,172 @@
+{
+  "claim_boundary": "Fischer344 provides an atlas-space deep cerebellar nuclei prior, not subject-specific registration. SIGMA skull is a probabilistic MRI-derived skull prior, not a CT/HU acoustic material map. WHS v4.01 labels do not separately identify dentate, interposed or fastigial nuclei. None of these assets is a formal DN acoustic field.",
+  "derived_hashes": {
+    "derived/Fischer344_deep_cerebellar_nuclei_labels.nii.gz": "725ff0d79aa04424e8486069bd19e82c83accd527f76cbd850bd7f5af7262643",
+    "derived/Fischer344_dentate_nucleus_bilateral_mask.nii.gz": "e44f4e5313535f4537694e8f08d31dec39f2e938355e4d3a989921f34cf92092"
+  },
+  "failures": [],
+  "fischer344_atlas": {
+    "derived_dcn_labels_path": "research/open_data_v53_rat_dn_anatomy_assets/derived/Fischer344_deep_cerebellar_nuclei_labels.nii.gz",
+    "derived_dn_mask_path": "research/open_data_v53_rat_dn_anatomy_assets/derived/Fischer344_dentate_nucleus_bilateral_mask.nii.gz",
+    "hierarchy": {
+      "Dentate Nucleus": [
+        197,
+        198
+      ],
+      "Fastigial Nucleus": [
+        193,
+        194
+      ],
+      "Interposed Nucleus": [
+        195,
+        196
+      ]
+    },
+    "shape": [
+      287,
+      477,
+      211
+    ],
+    "structure_metrics": {
+      "Dentate Nucleus": {
+        "left": {
+          "centroid_mm": [
+            -4.288715553959073,
+            -11.253119459775188,
+            5.337684212100082
+          ],
+          "label": 197,
+          "volume_mm3": 1.016279933246551,
+          "voxel_count": 4705
+        },
+        "right": {
+          "centroid_mm": [
+            3.0857311047180627,
+            -11.30737410742807,
+            5.486239597985226
+          ],
+          "label": 198,
+          "volume_mm3": 0.9700559362827335,
+          "voxel_count": 4491
+        }
+      },
+      "Fastigial Nucleus": {
+        "left": {
+          "centroid_mm": [
+            -1.8218514849005834,
+            -11.557658062218323,
+            5.743936105251312
+          ],
+          "label": 193,
+          "volume_mm3": 1.2419999184203334,
+          "voxel_count": 5750
+        },
+        "right": {
+          "centroid_mm": [
+            0.5524513913892246,
+            -11.536761003362576,
+            5.760385475816395
+          ],
+          "label": 194,
+          "volume_mm3": 1.1949119215132669,
+          "voxel_count": 5532
+        }
+      },
+      "Interposed Nucleus": {
+        "left": {
+          "centroid_mm": [
+            -3.116307015735047,
+            -11.571228972944489,
+            5.668879621915332
+          ],
+          "label": 195,
+          "volume_mm3": 1.2683519166894257,
+          "voxel_count": 5872
+        },
+        "right": {
+          "centroid_mm": [
+            1.9319571318187396,
+            -11.575963928370872,
+            5.765329835120911
+          ],
+          "label": 196,
+          "volume_mm3": 1.3601519106596243,
+          "voxel_count": 6297
+        }
+      }
+    },
+    "voxel_size_mm": [
+      0.05999999865889549,
+      0.05999999865889549,
+      0.05999999865889549
+    ]
+  },
+  "gates": {
+    "bilateral_fastigial_interposed_and_dentate_labels_verified": true,
+    "ct_hu_skull_material_map_available": false,
+    "direct_DN_parameter_optimization_allowed": false,
+    "fischer_dn_and_sigma_skull_same_coordinate_frame": false,
+    "formal_candidate_promotion_allowed": false,
+    "formal_registered_DN_acoustic_field_available": false,
+    "formal_registered_dn_pc_masks_available": false,
+    "purkinje_cell_layer_mask_available": false,
+    "research_dn_atlas_prior_available": true,
+    "selected_member_hash_crc_and_size_verified": true,
+    "source_licenses_verified": true,
+    "subject_specific_ct_mri_registration_available": false
+  },
+  "generated_on": "2026-08-02",
+  "next_required_assets": [
+    "Subject-specific rat CT and MRI from the same animal or a validated cross-modal registration chain.",
+    "A Purkinje-cell-layer or cerebellar-cortex off-target mask registered into the same coordinate frame.",
+    "CT intensity calibration and density, sound-speed and attenuation mappings suitable for acoustic simulation.",
+    "Registration uncertainty and shifted-field sensitivity audits linked to the final transducer protocol."
+  ],
+  "schema_version": 1,
+  "selected_member_integrity_failures": [],
+  "sigma_skull_prior": {
+    "asset_class": "probabilistic_mri_derived_skull_prior",
+    "ct_hounsfield_units_available": false,
+    "density_sound_speed_attenuation_mapping_available": false,
+    "maximum": 1.000000118274329,
+    "minimum": 0.0,
+    "nonzero_voxels": 1926314,
+    "shape": [
+      260,
+      342,
+      184
+    ],
+    "unique_value_count": 2806,
+    "voxel_size_mm": [
+      0.09000000357627869,
+      0.09000000357627869,
+      0.09000000357627869
+    ]
+  },
+  "source_hashes": {
+    "metadata/nitrc_whs_v4_01_license_agreement.html": "9bac1bb575660f5abc2c014ee5bab9b3357c466e509b7f5490457c937814b310",
+    "metadata/search_inventory.json": "1d80ed5c90968e3d7df7e19b0600de3506ea03ce6c9b1652428ca2d28af234b2",
+    "metadata/selected_zip_members.json": "e1cb128533d5725a47a18fc53c9975af31854f79d780ec25e9560fc1a426c0e2",
+    "metadata/source_records.json": "c81f22278c7d86fa865be38dac1766955d6ce2e4217dee4ce68c4cfaf775eca8",
+    "metadata/zenodo_10635831_api_snapshot.json": "3544883d8ae3dc6701ac07d17b8c89930c8c3a929ece6cf38c56247ff6a8f936",
+    "metadata/zenodo_1164088_api_snapshot.json": "cc62a72381767775b064ee592003369b3962023c5a0524890e044140809a8eaf",
+    "metadata/zenodo_3900544_api_snapshot.json": "4ead40dd25d8fa2d2a116ea19120591c1fc027065511883c05e0dca1f5c58530",
+    "raw/Fischer344_Label_Hierarchy.xlsx": "734de3dfe70e9ab0ab2fb160319a9c4bf1e8956aa6a4c2d5de55a5e644907660",
+    "raw/Fischer344_template_labels.nii.gz": "c58af630159598d30884d7e92d91eb7e586369f4090c1e9b5d93b735f9c40c7b",
+    "raw/SIGMA_ExVivo_Anatomical_Brain_skull.nii.gz": "e75cf92865ec058b66691cd38277badba0446a98f675b0bdc44579be707252e0",
+    "raw/WHS_SD_rat_atlas_v4.01.label": "e30991cfce0ff03d1aba6bc10f2863fbe78087b7e380e7ecb508fcbd235839e7"
+  },
+  "source_license_checks": {
+    "fischer_zenodo_cc_by_4_0": true,
+    "raw_skull_zenodo_cc_by_4_0": true,
+    "sigma_zenodo_cc_by_4_0": true,
+    "whs_nitrc_cc_by_4_0_text_present": true
+  },
+  "status": "open_fischer344_deep_cerebellar_nuclei_prior_verified_without_subject_specific_acoustic_registration",
+  "whs_v4_01_resolution": {
+    "cerebellum_unspecified_present": true,
+    "dentate_nucleus_present": false,
+    "fastigial_nucleus_present": false,
+    "interposed_nucleus_present": false
+  }
+}

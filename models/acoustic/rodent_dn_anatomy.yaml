@@ -1,0 +1,14 @@
+schema_version: 1
+status: blocked_missing_anatomical_input
+species: null
+subject_id: null
+ct_path: null
+mri_or_atlas_path: null
+license_id: null
+coordinate_system: null
+registration:
+  dn_dice_minimum: 0.80
+  dn_centroid_error_max_mm: 0.25
+  observed_dn_dice: null
+  observed_dn_centroid_error_mm: null
+required_masks: [skull, brain, csf, soft_tissue, air, dn, purkinje_layer]

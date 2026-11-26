@@ -1,0 +1,21 @@
+{
+  "generated_at_utc": "2026-06-14T17:45:38Z",
+  "module": "44_dn_direct_tus_integrated_true_mechanism_rerun_gate",
+  "seed": 440001,
+  "outputs": {
+    "upstream_gate_audit": "source-workspace:\\paper_results\\44_dn_direct_tus_integrated_true_mechanism_rerun_gate\\dn44_upstream_gate_audit.csv",
+    "rerun_decision": "source-workspace:\\paper_results\\44_dn_direct_tus_integrated_true_mechanism_rerun_gate\\dn44_integrated_rerun_decision.csv",
+    "summary": "source-workspace:\\paper_results\\44_dn_direct_tus_integrated_true_mechanism_rerun_gate\\dn44_integrated_true_mechanism_rerun_gate_summary.json",
+    "report": "source-workspace:\\paper_results\\44_dn_direct_tus_integrated_true_mechanism_rerun_gate\\dn44_integrated_true_mechanism_rerun_gate_report_zh.md",
+    "boundary": "source-workspace:\\paper_results\\44_dn_direct_tus_integrated_true_mechanism_rerun_gate\\dn44_integrated_rerun_boundary_zh.md",
+    "provenance": "source-workspace:\\paper_results\\44_dn_direct_tus_integrated_true_mechanism_rerun_gate\\provenance.json"
+  },
+  "upstream_summaries": {
+    "DN40_real_input_package": "source-workspace:\\paper_results\\40_dn_direct_tus_real_input_package_contract\\dn40_real_input_package_summary.json",
+    "DN41_channel_parameter_fit": "source-workspace:\\paper_results\\41_dn_direct_tus_channel_parameter_fit_interface\\dn41_channel_fit_summary.json",
+    "DN42_cell_type_response_ingest": "source-workspace:\\paper_results\\42_dn_direct_tus_cell_type_response_data_ingest\\dn42_cell_type_response_ingest_summary.json",
+    "DN43_subtype_loop_evidence_ingest": "source-workspace:\\paper_results\\43_dn_direct_tus_subtype_loop_evidence_ingest\\dn43_subtype_loop_evidence_ingest_summary.json"
+  },
+  "dn30_proxy_network_summary": "source-workspace:\\paper_results\\30_dn_direct_tus_spiking_microzone\\dn_full_gate_summary.json",
+  "claim_boundary": "integrated rerun gate only; no real-mechanism network rerun unless all upstream gates pass"
+}

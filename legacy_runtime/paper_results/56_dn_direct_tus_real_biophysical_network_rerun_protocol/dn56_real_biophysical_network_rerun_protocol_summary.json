@@ -1,0 +1,35 @@
+{
+  "generated_at_utc": "2026-06-14T19:13:10Z",
+  "module": "56_dn_direct_tus_real_biophysical_network_rerun_protocol",
+  "seed": 560001,
+  "claim_boundary": "real-biophysical network rerun protocol only; does not run network, does not create accepted windows, does not claim therapy",
+  "source_paths": {
+    "dn55_summary": "source-workspace:\\paper_results\\55_dn_direct_tus_gate_rerun_orchestrator\\dn55_gate_rerun_orchestrator_summary.json",
+    "dn49_summary": "source-workspace:\\paper_results\\49_dn_direct_tus_integrated_preflight_dashboard\\dn49_integrated_preflight_summary.json",
+    "dn44_summary": "source-workspace:\\paper_results\\44_dn_direct_tus_integrated_true_mechanism_rerun_gate\\dn44_integrated_true_mechanism_rerun_gate_summary.json",
+    "dn54_summary": "source-workspace:\\paper_results\\54_dn_direct_tus_real_data_pack_compliance_checker\\dn54_real_data_pack_compliance_summary.json"
+  },
+  "readiness_gate_count": 7,
+  "readiness_pass_count": 2,
+  "readiness_blocked_count": 5,
+  "blocked_readiness_gates": [
+    "dn54_real_data_pack_compliance",
+    "dn55_upstream_gate_rerun",
+    "dn55_shadow_dn49_ready",
+    "dn49_integrated_preflight_ready",
+    "dn44_integrated_rerun_ready"
+  ],
+  "network_rerun_allowed": false,
+  "network_rerun_invoked": false,
+  "mechanism_calibrated_accepted_count": 0,
+  "trajectory_schema_required_field_count": 26,
+  "acceptance_criterion_count": 9,
+  "figure_plan_count": 6,
+  "literature_support_count": 10,
+  "synthetic_proxy_can_satisfy_readiness": false,
+  "next_required_action": [
+    "Supply or repair a real/validated data pack until DN54, DN55, DN49 and DN44 are all ready.",
+    "Only after readiness passes, run the real-biophysical DN network under the DN56 trajectory schema.",
+    "After rerun, apply every DN56 acceptance criterion before reporting any mechanism-calibrated window."
+  ]
+}

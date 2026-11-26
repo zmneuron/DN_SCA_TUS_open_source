@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "contract_id": "sca1-dcn-animal-pseudobulk-v1",
+  "frozen_date": "2026-07-31",
+  "status": "frozen_after_matrix_structure_and_metadata_audit_before_gene_expression_extraction",
+  "scientific_question": "Do animal-level raw-count pseudobulks support the age-dependent directions reported by the publisher DCN cell-distribution tables?",
+  "source": {
+    "accession": "GSE246183",
+    "matrix": "GSE246183_211027_mouse.h5ad",
+    "counts_layer": "raw/X",
+    "cell_label": "obs/sub4 == DCN",
+    "animal_identifier": "obs/batch",
+    "sample_metadata": "GSE246183 Table S1 mouse_tissue_snRNA-seq"
+  },
+  "metadata_mapping": {
+    "primary": "h5ad obs genotype and timepoint because these labels are attached to each nucleus in the deposited analysis object",
+    "sensitivity": "Table S1 genotype and age mapped by batch/sample ID, retained only as an uncorrected provenance comparison",
+    "conflict_policy": "report both mappings; use the author-corrected h5ad mapping for primary inference; never select a mapping based on gene results"
+  },
+  "prespecified_gene_families_source": "research/open_data_v26_sca1_dcn_celltype_trends/derived/sca1_dcn_published_de_contract.json",
+  "analysis": {
+    "statistical_unit": "animal batch",
+    "aggregation": "sum raw counts across DCN nuclei within animal",
+    "normalization": "log2(CPM + 1) using total DCN raw-count library size per animal",
+    "age_stratification_weeks": [5, 12, 18, 24, 30],
+    "effect": "mean SCA1 minus mean WT log2(CPM + 1)",
+    "inference": "exact two-sided genotype-label permutation within each age",
+    "multiple_testing": "Benjamini-Hochberg across all prespecified gene-age tests separately for each metadata mapping",
+    "direction_robustness": "effect sign must remain unchanged across all leave-one-animal-out combinations in both genotype groups",
+    "trend_threshold": "absolute log2 fold-change at least log2(1.5) and leave-one-out direction robust",
+    "minimum_dcn_nuclei_per_animal": 20,
+    "low_nucleus_policy": "retain and flag; sensitivity excludes animals below threshold"
+  },
+  "decision_rules": {
+    "cell_or_nucleus_is_statistical_replication": false,
+    "metadata_conflict_can_be_ignored": false,
+    "expression_proves_functional_current": false,
+    "dcn_cluster_equals_dn_e_or_dn_inhibitory_subtype": false,
+    "absolute_conductance_fit_allowed": false,
+    "ultrasound_parameter_fit_allowed": false,
+    "state_dependent_tus_mechanism_matrix_allowed": false,
+    "sca_tus_efficacy_testing_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  }
+}

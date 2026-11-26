@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "contract_id": "non-dn-direct-cellular-ultrasound-mechanism-v1",
+  "frozen_date": "2026-07-31",
+  "status": "frozen_before_source_data_inspection",
+  "scientific_question": "Do legally reusable direct cellular ultrasound datasets support a mechanosensitive fast-excitation route or a biphasic excitation/post-stimulus suppression trend outside DN?",
+  "candidate_primary_mechanisms": [
+    "Piezo2-dependent mechanosensitive excitation",
+    "non-Piezo2 residual mechanosensitive excitation",
+    "network-mediated post-stimulus suppression"
+  ],
+  "primary_endpoints": [
+    "ultrasound response probability or evoked action-potential measure",
+    "wild-type versus Piezo2 perturbation effect difference",
+    "during versus pre and post versus pre firing change when complete time windows are available"
+  ],
+  "required_quality_fields": [
+    "experimental unit identity",
+    "cell or animal identity when available",
+    "ultrasound parameters",
+    "control or sham condition",
+    "mechanism perturbation identity",
+    "raw or source-data provenance",
+    "license",
+    "sha256"
+  ],
+  "decision_rules": {
+    "non_dn_data_may_support_direction_only": true,
+    "aggregate_source_data_may_fit_dn_parameters": false,
+    "piezo2_support_may_replace_dn_trpc6_prior": false,
+    "mechanism_blockade_direction_required_for_mechanism_support": true,
+    "post_stimulus_suppression_must_be_separate_from_during_suppression": true,
+    "direct_dn_optimization_allowed": false,
+    "parameter_retuning_during_analysis": false
+  },
+  "formal_boundary": [
+    "No non-DN cell or peripheral-neuron result counts as direct DN_E, DN_I_local or DN_I_NO evidence.",
+    "No source-data figure table may calibrate an absolute DN conductance or acoustic dose.",
+    "Sensory-pathway and SCA gates remain independent and closed."
+  ]
+}

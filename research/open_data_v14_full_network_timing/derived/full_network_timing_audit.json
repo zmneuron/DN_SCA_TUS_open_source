@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "generated_date": "2026-07-31",
+  "status": "passed_event_locked_timing_but_signed_pc_dn_incompatible",
+  "contract_sha256": "9dec1479b0d464138c2926f47749c39259b87883a8fa9c5ca8d2948fdf5acd0b",
+  "result_sha256": "0b615b292165cd4c3f088f38a6ea18a6b5bdfb7061ef2ef4779617ad407e9f60",
+  "contract": "research/open_data_v14_full_network_timing/derived/full_network_timing_contract.json",
+  "result": "results/full_network_timing_v1/full_network_timing_result.json",
+  "raw_gates": {
+    "mapping_complete": true,
+    "event_informative": true,
+    "dynamic_timing": true
+  },
+  "signed_pc_dn_gate": {
+    "expected_direction": "negative",
+    "observed_bootstrap_95_ci_hz": [
+      0.0528917889628472,
+      0.41999019284871364
+    ],
+    "same_sign_seed_count": 8,
+    "passed": false,
+    "reason": "The normal network event-triggered response is positive, whereas the source-defined normal PC-to-DCN short-latency constraint is inhibitory/negative."
+  },
+  "model_decision": {
+    "event_locked_normal_network_structure_detected": true,
+    "signed_normal_pc_to_dn_inhibitory_timing_compatible": false,
+    "normal_pc_dcn_mechanism_identified": false,
+    "direct_dn_ultrasound_demonstrated": false,
+    "auditory_somatosensory_pathway_excluded": false,
+    "direct_dn_optimization_allowed": false,
+    "state_dependent_tus_testing_allowed": false,
+    "formal_candidate_promotion_allowed": false,
+    "parameter_retuning_allowed": false
+  },
+  "interpretation": "The frozen full-network analysis is informative but not mechanistically compatible with the signed normal PC-to-DN inhibitory constraint. The positive event-locked effect may reflect common-input or network-state selection; it cannot be used to calibrate direct DN ultrasound or to rescue the failed isolated timing probe.",
+  "required_next_validation": [
+    "Obtain or construct a preregistered event-shuffled and source-silenced control using the same recorded network data.",
+    "Do not tune PC-DN weight, delay, threshold, or windows to reverse the observed sign.",
+    "Keep direct DN, auditory, somatosensory, SCA, and candidate gates blocked until signed timing and pathway separation are demonstrated."
+  ]
+}

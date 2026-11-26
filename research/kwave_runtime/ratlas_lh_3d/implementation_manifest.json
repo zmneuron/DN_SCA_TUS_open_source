@@ -1,0 +1,66 @@
+{
+  "artifacts": {
+    "fixture_factor10_hdf5": {
+      "path": "research/kwave_runtime/ratlas_lh_3d/ratlas_lh_3d_factor10_fixture.h5",
+      "pc_proxy_version": "v54_atlas_labels_4_5",
+      "sha256": "fbe26e48d5df851ecc0b01a34cedfcaa115bc60c3f28131c1d997a34d10c1615"
+    },
+    "fixture_factor12_hdf5": {
+      "path": "research/kwave_runtime/ratlas_lh_3d/ratlas_lh_3d_factor12_fixture.h5",
+      "pc_proxy_version": "v54_atlas_labels_4_5",
+      "sha256": "fb553309ecfdb4b135e882737b64801c7f4a360f8bf34407348331cee2f9cc00"
+    },
+    "fixture_factor8_hdf5": {
+      "path": "research/kwave_runtime/ratlas_lh_3d/ratlas_lh_3d_factor8_fixture.h5",
+      "pc_proxy_version": "v54_atlas_labels_4_5",
+      "sha256": "06fcc8a1c29599b0c9ea8a3161aaf883b425dc2896757d925fb0380d46329c4f"
+    },
+    "ratlas_lh_3d_kwave_factor12.h5": {
+      "path": "research/kwave_runtime/ratlas_lh_3d/ratlas_lh_3d_kwave_factor12.h5",
+      "sha256": "276b8cd98cfdaf6de8a14348c8b4f4f78aa930fb5264baaafdd44a09a6655dfa",
+      "status": "legacy_pre_v54_pc_shell_not_valid_for_current_pc_proxy"
+    },
+    "ratlas_lh_3d_kwave_factor12_v2.h5": {
+      "path": "research/kwave_runtime/ratlas_lh_3d/ratlas_lh_3d_kwave_factor12_v2.h5",
+      "sha256": "b7928361b21fcf461f38db2154938ceddd40117a2e389103eeebe1dff6c93091",
+      "status": "legacy_pre_v54_pc_shell_not_valid_for_current_pc_proxy"
+    }
+  },
+  "claim_boundary": "Research geometry and trend testing only. The PC-region proxy is not a Purkinje-cell-layer mask, CT intensities are not HU calibrated, DN remains a stereotactic ellipsoid proxy, and no existing field is formal.",
+  "completed_on": "2026-07-16",
+  "formal_blockers": [
+    "noncommercial_sharealike_license_requires_distribution_review",
+    "missing_registered_dn_mask",
+    "missing_purkinje_cell_layer_mask",
+    "missing_hu_calibration_and_acoustic_material_mapping",
+    "three_grid_fixture_convergence_failed",
+    "current_kwave_field_not_rerun_with_v54_atlas_pc_region_proxy"
+  ],
+  "formal_use_allowed": false,
+  "goal": "Provide a reproducible Ratlas-LH three-dimensional DN acoustic research workflow with an anatomy-grounded cerebellar cortical off-target proxy while preventing proxy-to-formal promotion.",
+  "pc_offtarget_proxy": {
+    "definition": "Ratlas-LH cerebellar molecular and granule-layer atlas regions",
+    "evidence_class": "atlas_region_proxy_not_purkinje_cell_layer",
+    "source_audit": "research/open_data_v54_ratlas_crossmodal_pc_proxy/derived/ratlas_crossmodal_pc_proxy_audit.json",
+    "source_labels": [
+      4,
+      5
+    ]
+  },
+  "schema_version": 2,
+  "scientific_result": {
+    "fixture_convergence_failures": [
+      "dn_p50_not_converged",
+      "focal_volume_not_converged",
+      "focus_centroid_not_converged"
+    ],
+    "fixture_convergence_passed": false,
+    "kwave_v54_pc_proxy_run_available": false,
+    "legacy_kwave_outputs_status": "pre_v54_pc_shell_outputs_stale_for_current_pc_offtarget_analysis"
+  },
+  "status": "research_only_atlas_pc_region_proxy_integrated_convergence_failed",
+  "pc_proxy_dn_exclusion_source": "stereotactic_dn_proxy_subtraction",
+  "pc_dn_spatial_identifiability_status": "failed_v55_cross_atlas",
+  "pc_dn_spatial_identifiability_note": "The current field fixtures use an engineered ~dn_mask subtraction; Ratlas labels 4/5 do not resolve PC exposure from transferred DN exposure.",
+  "updated_on": "2026-08-02"
+}

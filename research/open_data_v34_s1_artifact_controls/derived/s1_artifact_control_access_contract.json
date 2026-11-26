@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "frozen_date": "2026-08-01",
+  "status": "frozen_before_raw_repository_acceptance",
+  "scientific_question": "Do the rat S1 and motor-cortex control studies distinguish target-local ultrasound neuromodulation from auditory, vibration and peripheral somatosensory routes, and is public animal-level raw data available?",
+  "predeclared_interpretation_rules": {
+    "conference_abstract_is_raw_data": false,
+    "visual_cortex_control_is_off_focus_DN_control": false,
+    "electrode_bar_or_earbar_response_supports_mechanical_artifact_competitor": true,
+    "sound_response_supports_auditory_or_vibrational_competitor": true,
+    "tail_negative_result_excludes_all_somatosensory_routes": false,
+    "non_DN_cortical_effect_can_fit_DN_subtype_parameters": false,
+    "repository_search_hit_without_downloadable_traces_is_formal_evidence": false
+  },
+  "raw_repository_acceptance_requirements": [
+    "Downloadable trial-level extracellular traces or NWB files",
+    "Animal and session identity",
+    "Target S1 or motor-cortex trials paired with visual, bar or earbar, sound and tail controls",
+    "Ultrasound timing and complete local dose metadata",
+    "License permitting research reuse",
+    "File-level SHA-256"
+  ]
+}

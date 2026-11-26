@@ -1,0 +1,11 @@
+mechanism,evidence_pmids,directness,candidate_input,DN_status,decision
+PRF-dependent cell-type selectivity,33947867;32948791,in vivo plus slice,prf_hz,unmeasured,P0: build separate DN-class response protocols
+optimized excitation versus inhibition regimes,39079529;37997163,in vivo,"pressure,PRF,duty,pulse_width,train_duration",unmeasured,P0: reproduce discrete literature points; no sign-flip current
+mechanosensitive calcium and channel amplification,35078979;37098060;27112990,cell and in vivo,pressure and membrane/channel family,channel expression unresolved,P1: sensitivity analysis only
+intramembrane cavitation NICE/SONIC,21300891;30952150;34585122,computational,"pressure,frequency,sonophore_radius",no validated DN model,P1 hypothesis generator; prohibit direct PC lookup transfer
+thermal reversible inhibition,31377096;34098539,in vivo,temperature_time_integral,not modeled,"P0 confound/safety branch, not neural surrogate current"
+auditory/cochlear activation,29804919;33978511;39190585,animal and human,envelope spectrum and skull vibration,external confound,P0 sham and off-focus controls
+skull-vibration PRF dependence,37254870;38557630,measurement and simulation,"PRF,skull transfer",not represented,P0 external pressure-map metadata
+local DN inhibitory recruitment,25009273;21116763,DN physiology,DN_I_local response surface,cell physiology known; ultrasound response unknown,P0 network mechanism candidate
+NO to IO closed-loop modulation,25589749,DN physiology,DN_I_NO response surface,loop implemented; ultrasound response unknown,P0 closed-loop candidate
+stimulus-period adaptation and rebound,27851801,DN in vivo physiology,adaptation and Ca/AHP parameters,normal protocols available,P1 distinguish stimulation and post-stimulation direction

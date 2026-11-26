@@ -1,0 +1,23 @@
+{
+  "contract_version": "v69.1",
+  "status": "frozen_direct_dn_repository_and_lcn_mep_audit",
+  "frozen_date": "2026-08-02",
+  "question": "Does any queried public repository provide animal- or trial-level direct DN/DCN ultrasound recording data, and what is the strongest near-direct LCN evidence?",
+  "decision_rules": {
+    "downstream_MEP_counts_as_direct_LCN_neuron_recording": false,
+    "LCN_targeting_claim_counts_as_histological_cell_identity": false,
+    "figure_time_series_counts_as_trial_level_raw_EMG": false,
+    "Figshare_collection_metadata_counts_as_member_files": false,
+    "repository_API_error_counts_as_zero_results": false,
+    "stroke_mouse_LCN_parameters_transfer_to_normal_rat_DN_subtypes": false
+  },
+  "formal_upgrade_requirements": [
+    "animal_id and trial_id",
+    "raw LCN or DN spike, membrane-potential or calcium traces",
+    "stable DN_E, DN_I_local or DN_I_NO identity",
+    "raw synchronized EMG and stimulus TTL",
+    "local in situ acoustic dose and skull transmission",
+    "sham, sensory and off-focus pairing",
+    "file-level reusable license and SHA-256"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "asset_type": "dn_tus_mechanism_calibration",
+  "mechanism_id": "biphasic_AHP",
+  "status": "blocked_hypothesis_only",
+  "evidence_level": "hypothesis_only",
+  "parameters": {
+    "fast_rise_tau_ms": 8.0,
+    "fast_decay_tau_ms": 60.0,
+    "ahp_accumulation_tau_ms": 180.0,
+    "ahp_recovery_tau_ms": 900.0,
+    "fast_reversal_potential_mV": 0.0,
+    "ahp_reversal_potential_mV": -90.0,
+    "fast_conductance_ns": {
+      "dn_excitatory_glutamatergic": 0.0,
+      "dn_inhibitory_local": 0.0,
+      "dn_inhibitory_nucleo_olivary": 0.0
+    },
+    "ahp_conductance_ns": {
+      "dn_excitatory_glutamatergic": 0.7,
+      "dn_inhibitory_local": 0.25,
+      "dn_inhibitory_nucleo_olivary": 0.3
+    }
+  },
+  "evidence_hull": {
+    "pressure_peak_kpa": [
+      100.0,
+      300.0
+    ],
+    "carrier_freq_hz": [
+      500000.0,
+      500000.0
+    ],
+    "prf_hz": [
+      500.0,
+      1000.0
+    ],
+    "duty_cycle": [
+      0.1,
+      0.3
+    ],
+    "pulse_width_ms": [
+      0.1,
+      0.3
+    ],
+    "train_duration_ms": [
+      250.0,
+      1000.0
+    ],
+    "inter_train_interval_ms": [
+      1000.0,
+      2000.0
+    ],
+    "phase_rad": [
+      0.0,
+      0.0
+    ]
+  },
+  "evidence_ids": [
+    "PMID:33074301",
+    "PMID:31707258"
+  ],
+  "claim_boundary": "State-dependent potassium and mechanosensitive-channel prior transferred from non-DN experiments; no Tier A DN subtype ultrasound data",
+  "candidate_registry_use_allowed": false,
+  "extrapolation_allowed": false
+}

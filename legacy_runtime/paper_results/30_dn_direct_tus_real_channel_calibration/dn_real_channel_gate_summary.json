@@ -1,0 +1,93 @@
+{
+  "generated_at_utc": "2026-06-14T09:29:02Z",
+  "module": "30_dn_direct_tus_real_channel_calibration",
+  "seed": 300001,
+  "claim_boundary": "real-channel calibration audit; construction evidence only; no treatment efficacy claim",
+  "dn_e_gCaTbar_S_per_m2": 10.0,
+  "dn_i_gCaTbar_S_per_m2": 2.0,
+  "dn_e_gCaT_whole_cell_nS": 142.0,
+  "dn_i_gCaT_whole_cell_nS": 9.0,
+  "dn_e_gCaT_greater_than_dn_i": true,
+  "kca_direction_pass": true,
+  "kca_i_ahp_at_ca_0p05_pA": -18.181818181818183,
+  "kca_i_ahp_at_ca_1p00_pA": -133.33333333333331,
+  "rebound_peak_iCaT_inward_pA": {
+    "DN_E": 1920.1667832311934,
+    "DN_I": 121.70071161324462
+  },
+  "equation_level_calibrated_modules": [
+    "T-type Ca",
+    "KCa/AHP"
+  ],
+  "dimensionless_or_partial_modules": [
+    "Ca_real"
+  ],
+  "blocked_missing_parameter_modules": [
+    "TRPC6",
+    "Piezo1",
+    "local DCN pressure-response gain"
+  ],
+  "missing_required_parameter_count": 12,
+  "may_generate_trpc6_piezo_dn_direct_current": false,
+  "full_real_channel_dn_direct_tus_window_count": 0,
+  "real_channel_bidirectional_result_present": false,
+  "branch29_proxy_comparison": {
+    "available": true,
+    "module": "29_dn_direct_tus_biophysical_calibration",
+    "full_gate_accepted_count": 61,
+    "negative_or_stress_count": 720,
+    "bidirectional_result_present": true,
+    "channel_boundary": "TRPC6/Piezo/Ca/KCa/T-type are surrogate states unless independently calibrated"
+  },
+  "gate_records": [
+    {
+      "gate": "T_type_Ca_equation_and_units",
+      "result": "pass_equation_level",
+      "evidence": "PySONIC DCN_Proj/DCN_Int contain iCaT = gCaTbar*s^2*u*(Vm-ECa), with DN_E gCaTbar > DN_I gCaTbar.",
+      "implication_for_dn_direct_tus": "Can model downstream rebound susceptibility, but not the upstream ultrasound transduction by itself."
+    },
+    {
+      "gate": "KCa_AHP_equation_and_direction",
+      "result": "pass_equation_level",
+      "evidence": "NESTML contains I_AHP = g_AHP*Ca/(Ca+Kd)*(E_K-Vm); current becomes more negative as Ca_real increases at Vm=-60 mV.",
+      "implication_for_dn_direct_tus": "Can test Ca-dependent suppression/adaptation direction under an imposed Ca input."
+    },
+    {
+      "gate": "Ca_absolute_concentration",
+      "result": "partial_dimensionless_internal_state",
+      "evidence": "NESTML comments define Ca_real as dimensionless/arbitrary scale.",
+      "implication_for_dn_direct_tus": "Do not report Ca_real as molar Ca concentration without new calibration."
+    },
+    {
+      "gate": "TRPC6_DN_pressure_to_current",
+      "result": "fail_blocked",
+      "evidence": "TRPC6 literature anchor exists, but DN_E/DN_I conductance density and pressure-gating are absent locally.",
+      "implication_for_dn_direct_tus": "TRPC6 cannot generate DN direct current in this branch."
+    },
+    {
+      "gate": "Piezo1_DN_pressure_to_current",
+      "result": "fail_blocked",
+      "evidence": "Piezo1 literature anchor exists, but DN_E/DN_I conductance density, inactivation, and pressure/shear mapping are absent locally.",
+      "implication_for_dn_direct_tus": "Piezo1 cannot generate DN direct current in this branch."
+    },
+    {
+      "gate": "local_DCN_PySONIC_recruitment",
+      "result": "fail_blocked",
+      "evidence": "Local sensitivity_sonic_results.csv has flat 10 Hz DCN_Proj/DCN_Int rows across scanned pressure/duty.",
+      "implication_for_dn_direct_tus": "No pressure-dependent DN direct TUS gain can be fit from the current local table."
+    },
+    {
+      "gate": "full_real_channel_DN_direct_TUS_window",
+      "result": "fail_blocked",
+      "evidence": "Upstream mechanosensitive channel current and local DCN pressure response are not calibrated.",
+      "implication_for_dn_direct_tus": "Branch 30 reports zero full real-channel accepted windows; branch 29 proxy windows remain exploratory only."
+    }
+  ],
+  "reference_urls": {
+    "Steuber_2011_ModelDB": "https://modeldb.science/136175",
+    "Plaksin_2016_eNeuro": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4917736/",
+    "Yoo_2022_NatureCommunications": "https://www.nature.com/articles/s41467-022-28040-1",
+    "Piezo1_2023_PNAS": "https://www.pnas.org/doi/10.1073/pnas.2300291120",
+    "Matsushita_2024_PNAS_TRPC6": "https://www.pnas.org/doi/10.1073/pnas.2404877121"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "dataset_id": "REQUIRED",
+  "study_id": "REQUIRED",
+  "received_on": "REQUIRED_ISO_DATE",
+  "request_correspondence_record": "REQUIRED_PATH",
+  "license": {
+    "document_path": "REQUIRED_PATH",
+    "license_name": "REQUIRED",
+    "research_reuse_allowed": false,
+    "derivative_analysis_allowed": false,
+    "normalized_label_sharing_allowed": false,
+    "provenance_hash_retention_allowed": false
+  },
+  "animals": [
+    {
+      "animal_id": "REQUIRED",
+      "species": "Rattus norvegicus",
+      "adult": true,
+      "age": "REQUIRED",
+      "sex": "REQUIRED",
+      "strain": "REQUIRED",
+      "group": "REQUIRED"
+    }
+  ],
+  "files": [
+    {
+      "path": "REQUIRED_RELATIVE_PATH",
+      "sha256": "REQUIRED_64_HEX",
+      "read_only": true,
+      "animal_id": "REQUIRED",
+      "section_id": "REQUIRED",
+      "asset_class": "raw_image|soma_centers|instance_masks|negative_annotations|count_table|transform|protocol|code",
+      "paired_raw_image": "REQUIRED_FOR_ANNOTATIONS",
+      "physical_units": "REQUIRED",
+      "section_thickness_um": "REQUIRED",
+      "section_spacing_um": "REQUIRED",
+      "pixel_size_um": "REQUIRED",
+      "lobule": "REQUIRED",
+      "identity_method": "REQUIRED",
+      "negative_sample": false
+    }
+  ],
+  "exclusion_log_path": "REQUIRED_PATH",
+  "annotation_protocol_path": "REQUIRED_PATH",
+  "inter_rater_record_path": "REQUIRED_PATH",
+  "data_dictionary_path": "REQUIRED_PATH"
+}

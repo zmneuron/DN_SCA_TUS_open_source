@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "generated_on": "2026-08-02",
+  "status": "frozen_after_exploratory_code_debug_before_v55_formal_audit_generation",
+  "fit_inputs": {
+    "moving": "TemplateFlow Fischer344 whole-brain binary mask",
+    "fixed": "Ratlas-LH nonzero brain template mask"
+  },
+  "held_out_inputs": {
+    "moving_dn_labels": [197, 198],
+    "fixed_pc_region_labels": [4, 5],
+    "fixed_atlas_support": "nonzero Ratlas-LH atlas"
+  },
+  "protocol": {
+    "transform": "9-parameter affine with translation, XYZ rotation and independent axis scale",
+    "objective": "maximize binary brain-mask Dice only",
+    "optimizer": "scipy Powell deterministic",
+    "coarse_factors": {"moving": 10, "fixed": 8},
+    "fine_factors": {"moving": 5, "fixed": 4},
+    "translation_bounds_mm": 2.0,
+    "coarse_rotation_bounds_rad": 0.2,
+    "coarse_scale_bounds_fraction": 0.25,
+    "fine_translation_radius_mm": 0.35,
+    "fine_rotation_radius_rad": 0.05,
+    "fine_scale_radius_fraction": 0.05,
+    "brain_dice_feasibility_minimum": 0.90,
+    "atlas_support_dice_feasibility_minimum": 0.85,
+    "dn_inside_brain_fraction_minimum": 0.95,
+    "dn_pc_region_overlap_maximum_for_spatial_identifiability": 0.25
+  },
+  "anti_overfit": [
+    "DN labels are not used during transform fitting",
+    "Ratlas PC-region labels are not used during transform fitting",
+    "No transform selection based on DN-PC overlap is permitted",
+    "All failed held-out spatial-identifiability results must be retained"
+  ],
+  "formal_exclusions": [
+    "No anatomical landmark error audit",
+    "No subject-level paired CT/MRI validation",
+    "No independently provided Fischer-to-Ratlas transform",
+    "Affine mask registration is not formal subject-specific registration"
+  ]
+}

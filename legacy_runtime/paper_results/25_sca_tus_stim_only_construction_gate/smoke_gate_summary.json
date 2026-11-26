@@ -1,0 +1,36 @@
+{
+  "generated_at_utc": "2026-06-02T09:29:47Z",
+  "module": "25_sca_tus_stim_only_construction_gate",
+  "stage": "smoke",
+  "n_runs": 1,
+  "seed_base": 26062500,
+  "stage_pass": false,
+  "construction_pass": true,
+  "endpoint_pass": false,
+  "canonical_overwrite": false,
+  "tus_intervention_label": "sca_tus_stim_only",
+  "sim_param_overrides": {},
+  "scaffold_scope": {
+    "gate": "matched_or_condition_specific_scaffold_scope",
+    "pass": true,
+    "message": "Paired SCA and SCA+TUS share matched source scaffold dentate_nucleus_20260108SCA.hdf5; Normal reference uses condition-specific scaffold dentate_nucleus_20260107.hdf5.",
+    "normal_scaffold": "dentate_nucleus_20260107.hdf5",
+    "sca_scaffold": "dentate_nucleus_20260108SCA.hdf5",
+    "tus_scaffold": "dentate_nucleus_20260108SCA.hdf5",
+    "sca_vs_tus_scope": "matched_scaffold",
+    "normal_vs_sca_scope": "condition_specific_scaffold_explicitly_marked"
+  },
+  "base_pathology_label": "sca_pc_tonic_plus_pc_dn_e_weight",
+  "base_pathology_overrides": {
+    "w__purkinje_to_dn_excitatory_glutamatergic": -1.2
+  },
+  "baseline_h5s": [
+    "source-workspace:/paper_results/data/sca_tus_stim_only_construction_gate/smoke_n1/sca_baseline/sca_paired_baseline.h5"
+  ],
+  "tus_h5s": [
+    "source-workspace:/paper_results/data/sca_tus_stim_only_construction_gate/smoke_n1/sca_tus_stim_only/sca_tus_stim_only.h5"
+  ],
+  "summary_csv": "source-workspace:/paper_results/25_sca_tus_stim_only_construction_gate/figures/smoke/TUS_STIM_ONLY_SummaryTable_SpikeStats_vs_SCA.csv",
+  "active_summary_csv": "source-workspace:/paper_results/25_sca_tus_stim_only_construction_gate/figures/smoke/TUS_STIM_ONLY_SummaryTable_SpikeStats_vs_SCA_active_window.csv",
+  "dn_i_metric_separation_csv": "source-workspace:/paper_results/25_sca_tus_stim_only_construction_gate/smoke_dn_i_metric_separation.csv"
+}

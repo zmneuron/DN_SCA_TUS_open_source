@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "passed": true,
+  "as_of_date": "2026-07-17",
+  "canonical_scaffold": "assets/scaffolds/dentate_nucleus_normal_v2.hdf5",
+  "canonical_scaffold_sha256": "a9278cba20d120111c9caa5badb98257f9e3b899da37d92482e6218a52f66b6d",
+  "normal_v2_parameters": "models/mainline/normal_v2_parameters.json",
+  "normal_v2_parameters_sha256": "c818cff72990a022f19215ad3536e780de73a3973f13b269c88ca8492938910e",
+  "mutation_allowed": false,
+  "verification": "Canonical hashes were checked before and after mechanistic dry-run and real n=1 conditions. Runtime model substitution is restricted to the copied run scaffold."
+}

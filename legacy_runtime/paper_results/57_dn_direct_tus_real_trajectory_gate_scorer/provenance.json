@@ -1,0 +1,21 @@
+{
+  "generated_at_utc": "2026-06-14T19:23:34Z",
+  "module": "57_dn_direct_tus_real_trajectory_gate_scorer",
+  "seed": 570001,
+  "outputs": {
+    "input_audit": "source-workspace:\\paper_results\\57_dn_direct_tus_real_trajectory_gate_scorer\\dn57_trajectory_input_audit.csv",
+    "gate_scores": "source-workspace:\\paper_results\\57_dn_direct_tus_real_trajectory_gate_scorer\\dn57_gate_scores.csv",
+    "candidate_windows": "source-workspace:\\paper_results\\57_dn_direct_tus_real_trajectory_gate_scorer\\dn57_candidate_windows.csv",
+    "summary": "source-workspace:\\paper_results\\57_dn_direct_tus_real_trajectory_gate_scorer\\dn57_real_trajectory_gate_scorer_summary.json",
+    "report": "source-workspace:\\paper_results\\57_dn_direct_tus_real_trajectory_gate_scorer\\dn57_real_trajectory_gate_scorer_report_zh.md",
+    "boundary": "source-workspace:\\paper_results\\57_dn_direct_tus_real_trajectory_gate_scorer\\dn57_real_trajectory_gate_scorer_boundary_zh.md",
+    "provenance": "source-workspace:\\paper_results\\57_dn_direct_tus_real_trajectory_gate_scorer\\provenance.json"
+  },
+  "source_paths": {
+    "dn56_summary": "source-workspace:\\paper_results\\56_dn_direct_tus_real_biophysical_network_rerun_protocol\\dn56_real_biophysical_network_rerun_protocol_summary.json",
+    "dn56_schema": "source-workspace:\\paper_results\\56_dn_direct_tus_real_biophysical_network_rerun_protocol\\dn56_required_trajectory_schema.csv",
+    "dn56_criteria": "source-workspace:\\paper_results\\56_dn_direct_tus_real_biophysical_network_rerun_protocol\\dn56_acceptance_criteria.csv",
+    "trajectory_input": "source-workspace:\\paper_results\\57_dn_direct_tus_real_trajectory_gate_scorer\\real_trajectory_input.csv"
+  },
+  "claim_boundary": "real trajectory gate scorer only; no network generation, no therapy claim"
+}

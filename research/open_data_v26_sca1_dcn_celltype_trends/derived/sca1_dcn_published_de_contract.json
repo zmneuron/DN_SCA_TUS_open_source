@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "contract_id": "sca1-dcn-published-celltype-de-trend-v1",
+  "frozen_date": "2026-07-31",
+  "status": "frozen_after_file_download_before_sheet_and_gene_result_inspection",
+  "scientific_question": "Do publisher-supplied SCA1 mouse DCN differential-expression tables constrain age-resolved directions for prespecified ultrasound-mechanism gene families while remaining separate from animal-pseudobulk and functional evidence?",
+  "primary_source": {
+    "article_doi": "10.1016/j.neuron.2023.10.039",
+    "publisher_pii": "S0896627323008449",
+    "table": "Table S4 non-imputed differential expression",
+    "license": "CC BY-NC-ND 4.0",
+    "redistribution_in_unrestricted_open_package_allowed": false
+  },
+  "sensitivity_source": {
+    "table": "Table S6 imputed differential expression",
+    "role": "directional sensitivity only; never overrides non-imputed result"
+  },
+  "prespecified_subset": {
+    "species": "mouse",
+    "cell_type": "DCN",
+    "ages_weeks": [5, 12, 18, 24, 30]
+  },
+  "prespecified_gene_families": {
+    "mechanosensitive": ["Piezo1", "Piezo2", "Trpc1", "Trpc3", "Trpc6", "Kcnk2", "Kcnk4", "Kcnk10"],
+    "ahp_adaptation": ["Kcnn1", "Kcnn2", "Kcnn3", "Kcnma1", "Kcnq2", "Kcnq3", "Kcnq5"],
+    "rebound_burst": ["Cacna1g", "Cacna1h", "Cacna1i", "Hcn1", "Hcn2", "Hcn3", "Hcn4"],
+    "tonic_gaba": ["Gabra4", "Gabra5", "Gabra6", "Gabrd", "Gabrb1", "Gabrb2", "Gabrb3"],
+    "glial_gaba": ["Maob", "Abat", "Slc6a1", "Slc6a11", "Best1"]
+  },
+  "decision_rules": {
+    "non_imputed_table_is_primary": true,
+    "imputed_table_is_sensitivity_only": true,
+    "published_cell_distribution_test_is_animal_level_inference": false,
+    "cell_level_pseudoreplication_allowed": false,
+    "missing_gene_is_not_zero": true,
+    "expression_alone_proves_functional_current": false,
+    "dcn_cluster_equals_dn_model_subtype": false,
+    "absolute_conductance_or_tus_parameter_fit_allowed": false,
+    "state_dependent_tus_mechanism_matrix_allowed": false,
+    "sca_tus_efficacy_testing_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  },
+  "formal_boundary": [
+    "This is a published cell-level differential-expression table, not raw animal-pseudobulk counts.",
+    "The CC BY-NC-ND source is retained for non-commercial research audit and is not an unrestricted formal evidence asset.",
+    "No expression direction identifies a functional current or direct ultrasound response.",
+    "No v26 result unlocks SCA TUS efficacy, direct-DN optimization or candidate promotion."
+  ]
+}

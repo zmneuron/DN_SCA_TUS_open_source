@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "experiment_key": "bdf9b8f90eba47eb1ce248f0f36c003f648213bea40cdebfddd90bcd8b17a029",
+  "material": {
+    "effective_config": {
+      "base_pathology_label": "",
+      "base_pathology_overrides": {},
+      "condition_scope": "normal",
+      "dry_run": false,
+      "model_contract": {
+        "capabilities": [
+          "three_class_dn",
+          "physiology_protocols_required"
+        ],
+        "configuration_sha256": "f1e4ad9bc228985efa35425da51b0a2c2b214ba75a12bd921468eefcd426363e",
+        "parent_hashes": {},
+        "population_counts": {
+          "dn_excitatory_glutamatergic": 225,
+          "dn_inhibitory_local": 37,
+          "dn_inhibitory_nucleo_olivary": 112,
+          "io": 112,
+          "mossy_fibers": 100,
+          "purkinje_cell": 360
+        }
+      },
+      "n_runs": 1,
+      "params_json_path": {
+        "content_sha256": "c818cff72990a022f19215ad3536e780de73a3973f13b269c88ca8492938910e"
+      },
+      "readback_validate_overrides": true,
+      "readback_validation_require_clean": true,
+      "readback_validation_targets": {
+        "I_e__dn_excitatory_glutamatergic": {
+          "tolerance": 1e-06
+        },
+        "I_e__dn_inhibitory_local": {
+          "tolerance": 1e-06
+        },
+        "I_e__dn_inhibitory_nucleo_olivary": {
+          "tolerance": 1e-06
+        },
+        "I_e__io": {
+          "tolerance": 1e-06
+        },
+        "I_e__purkinje_cell": {
+          "tolerance": 1e-06
+        },
+        "w__dn_excitatory_to_inhibitory_local": {
+          "tolerance": 1e-06
+        },
+        "w__dn_excitatory_to_inhibitory_nucleo_olivary": {
+          "tolerance": 1e-06
+        },
+        "w__dn_inhibitory_local_to_excitatory": {
+          "tolerance": 1e-06
+        },
+        "w__dn_inhibitory_local_to_local": {
+          "tolerance": 1e-06
+        },
+        "w__dn_inhibitory_local_to_nucleo_olivary": {
+          "tolerance": 1e-06
+        },
+        "w__dn_inhibitory_nucleo_olivary_to_io": {
+          "tolerance": 1e-06
+        },
+        "w__dn_rim_excitatory_to_excitatory": {
+          "tolerance": 1e-06
+        },
+        "w__io_to_dn_excitatory_glutamatergic": {
+          "tolerance": 1e-06
+        },
+        "w__io_to_dn_inhibitory_local": {
+          "tolerance": 1e-06
+        },
+        "w__io_to_dn_inhibitory_nucleo_olivary": {
+          "tolerance": 1e-06
+        },
+        "w__io_to_purkinje": {
+          "tolerance": 1e-06
+        },
+        "w__mossy_fibers_to_dn_excitatory_glutamatergic": {
+          "tolerance": 1e-06
+        },
+        "w__mossy_fibers_to_dn_inhibitory_local": {
+          "tolerance": 1e-06
+        },
+        "w__mossy_fibers_to_dn_inhibitory_nucleo_olivary": {
+          "tolerance": 1e-06
+        },
+        "w__mossy_fibers_to_purkinje": {
+          "tolerance": 1e-06
+        },
+        "w__purkinje_to_dn_excitatory_glutamatergic": {
+          "tolerance": 1e-06
+        },
+        "w__purkinje_to_dn_inhibitory_local": {
+          "tolerance": 1e-06
+        },
+        "w__purkinje_to_dn_inhibitory_nucleo_olivary": {
+          "tolerance": 1e-06
+        }
+      },
+      "recording_mode": "full",
+      "removed_multimeter_count": 0,
+      "seed_base": 26101101,
+      "sim_param_overrides": {},
+      "tus_enabled": false
+    },
+    "input_hashes": [
+      "a9278cba20d120111c9caa5badb98257f9e3b899da37d92482e6218a52f66b6d",
+      "c818cff72990a022f19215ad3536e780de73a3973f13b269c88ca8492938910e",
+      "f1e4ad9bc228985efa35425da51b0a2c2b214ba75a12bd921468eefcd426363e"
+    ],
+    "simulation_code_hashes": {
+      "legacy_runtime/auto_tune.py": "6eb4425c1ed69edf4bf4da08dcae566265cddbe3e021ee9fcf860200690f3eb6",
+      "legacy_runtime/pc_bidirectional_surrogate.py": "dff63b83f364a6d86b612ad8c899b5bb73698a82b3b188e0faa9098fc5138aa8",
+      "legacy_runtime/pc_sonic_biophysical_lookup.py": "51120825d9dd1cc871d41694d4dc590c1c959f7249ecd30a89c40d5fe1db8a71",
+      "legacy_runtime/run_batch_tus.py": "15a0c5c8def3bba9f1e013bf89cb50f5a3a48322d1cdc31501ccacda56b2d38b",
+      "legacy_runtime/sonic_calibration.py": "dbbbaab927ed41d8bd43293626e47c6fa4dd064c4096baf5bd9f3c35a73a7489",
+      "legacy_runtime/tus_mechanisms.py": "ce8c4f19bd979cfa160454d5132fbcec703485216d94658d541225465c57909b",
+      "src/dn_sca_tus/simulation/__init__.py": "b7b9555c8d21808dc1686d4c82a0429cf47fc69f10783be290440c579e810f78",
+      "src/dn_sca_tus/simulation/contracts.py": "7ef7aac6f09e0ef5d5910528a69f59b542d7b1d5be3d7657f8c36a6e8ad104ae",
+      "src/dn_sca_tus/simulation/identity.py": "9702526c087daa0f863189fd3e52419263f8a807a8c36fdf4c8d0590ac5187a1",
+      "src/dn_sca_tus/simulation/legacy_worker.py": "4422274a84bded4cb891af9c22c6b3af8d970e2c1b4f8e270896a089c7e6b782",
+      "src/dn_sca_tus/simulation/runner.py": "ca53cb4cf1e6d6c6d39b0a703e9ac66cc0766c266189b47e8eea5fb4b6bc6c58",
+      "src/dn_sca_tus/stimulation/__init__.py": "b2662d074fda84cd85525dc4ddbb1eeeca2c31a7bbc84e950016be0b4801c0a5",
+      "src/dn_sca_tus/stimulation/dn_tus_protocol.py": "4cda4c9997e3272757f790127bb77c6977c0c37d72222edfec1b0a216e1daf3f",
+      "src/dn_sca_tus/stimulation/exposure.py": "c0d3f548e21d4366a86314c6f7fc40ff6d0be6b0125eaab5dcc43a0676c88d07",
+      "src/dn_sca_tus/stimulation/mechanistic.py": "270ce5ba284165ce30660ba54fd9992467bad8b52e718f55da24142dcffbf740",
+      "src/dn_sca_tus/stimulation/mechanistic_runtime.py": "5d52ec23ab48bab6a79b4dae494a16ca969465705c7c0f90d7560527952f4ce2"
+    },
+    "nest_module_sha256": "74a459e8e6d38d61d826177f985aa9d2725d23a8aa01098333a5ade3b9434e3d",
+    "software_versions": {
+      "python": "3.10.12",
+      "platform": "Linux-5.10.0-216.0.0.115.oe2203sp4.aarch64-aarch64-with-glibc2.34",
+      "dn-sca-tus-model": "1.0.0rc1",
+      "numpy": "1.26.4",
+      "h5py": "3.16.0",
+      "bsb": "7.3.1",
+      "bsb-nest": "7.3.1",
+      "NESTML": "8.2.0",
+      "nest": "3.9.0"
+    }
+  },
+  "status": "completed",
+  "analysis_version_is_separate": true,
+  "elapsed_seconds": 45.4423861700343,
+  "exit_code": 0
+}

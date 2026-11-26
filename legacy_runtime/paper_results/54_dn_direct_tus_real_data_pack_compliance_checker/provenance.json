@@ -1,0 +1,20 @@
+{
+  "generated_at_utc": "2026-06-14T18:55:07Z",
+  "module": "54_dn_direct_tus_real_data_pack_compliance_checker",
+  "seed": 540001,
+  "outputs": {
+    "block_compliance": "source-workspace:\\paper_results\\54_dn_direct_tus_real_data_pack_compliance_checker\\dn54_block_compliance_audit.csv",
+    "criterion_compliance": "source-workspace:\\paper_results\\54_dn_direct_tus_real_data_pack_compliance_checker\\dn54_criterion_compliance_audit.csv",
+    "summary": "source-workspace:\\paper_results\\54_dn_direct_tus_real_data_pack_compliance_checker\\dn54_real_data_pack_compliance_summary.json",
+    "report": "source-workspace:\\paper_results\\54_dn_direct_tus_real_data_pack_compliance_checker\\dn54_real_data_pack_compliance_report_zh.md",
+    "boundary": "source-workspace:\\paper_results\\54_dn_direct_tus_real_data_pack_compliance_checker\\dn54_real_data_pack_compliance_boundary_zh.md",
+    "provenance": "source-workspace:\\paper_results\\54_dn_direct_tus_real_data_pack_compliance_checker\\provenance.json"
+  },
+  "source_files": {
+    "dn53_manifest": "source-workspace:\\paper_results\\53_dn_direct_tus_real_data_acquisition_protocol\\minimum_viable_real_dataset_manifest.csv",
+    "dn53_negative_controls": "source-workspace:\\paper_results\\53_dn_direct_tus_real_data_acquisition_protocol\\dn53_negative_control_plan.csv",
+    "dn53_validation_splits": "source-workspace:\\paper_results\\53_dn_direct_tus_real_data_acquisition_protocol\\dn53_validation_split_plan.csv",
+    "data_pack_dir": "source-workspace:\\paper_results\\50_dn_direct_tus_real_input_data_pack_template"
+  },
+  "claim_boundary": "real-data-pack compliance precheck only; no network rerun, no mechanism pass, no accepted windows"
+}

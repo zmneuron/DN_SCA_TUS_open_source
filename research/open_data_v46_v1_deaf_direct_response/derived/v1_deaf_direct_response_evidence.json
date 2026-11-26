@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "evidence_id": "v1_deaf_direct_response_v46",
+  "status": "auditory_isolated_direct_V1_and_bidirectional_network_trends_without_DN_or_somatosensory_control",
+  "publication": {
+    "title": "Ultrasound Modulation of Visual Circuits in Mice Independent of Auditory Confound",
+    "doi": "10.1002/advs.202515991",
+    "pmid": "41853842",
+    "pmcid": "PMC13159160",
+    "journal": "Advanced Science",
+    "publication_date": "2026-03-19",
+    "license": "CC BY 4.0"
+  },
+  "system": {
+    "species": "mouse",
+    "recording_region": "primary visual cortex V1",
+    "recording_modality": "two-photon GCaMP6s calcium imaging",
+    "auditory_control": "surgical bilateral cochlear removal with ABR validation",
+    "somatosensory_control": null,
+    "DN_recording": false
+  },
+  "protocol": {
+    "carrier_frequency_hz": 1000000,
+    "negative_peak_pressures_kpa": [
+      0,
+      69,
+      178,
+      315,
+      450
+    ],
+    "pulse_duration_ms": 50,
+    "train_duration_ms": 500,
+    "PRF_hz": 10,
+    "stimulation_interval_s": 30,
+    "PRF_sweep_hz": [
+      2.5,
+      10,
+      50,
+      250,
+      500,
+      1000,
+      2000
+    ],
+    "PRF_sweep_pressure_kpa": 315
+  },
+  "aggregate_observations": {
+    "hSyn_deaf_pressure_series": {
+      "animal_count": 7,
+      "neuron_count_per_pressure": 3018,
+      "ultrasound_sensitive_neuron_percent_mean_sem": {
+        "0": [
+          0.0984,
+          0.0467
+        ],
+        "69": [
+          0.4502,
+          0.1459
+        ],
+        "178": [
+          0.1731,
+          0.0999
+        ],
+        "315": [
+          0.6129,
+          0.2145
+        ],
+        "450": [
+          1.144,
+          0.3414
+        ]
+      },
+      "zero_vs_450_kpa_p": 0.0065,
+      "trend_interpretation": "sparse direct excitation with a high-pressure aggregate effect; not monotonic across every pressure step"
+    },
+    "visual_neuron_bidirectionality_in_deaf_mice": {
+      "unchanged_subpopulation": true,
+      "ultrasound_inhibited_subpopulation": true,
+      "ultrasound_excited_subpopulation": true,
+      "interpretation": "network-level bidirectional modulation during combined visual and ultrasound stimulation"
+    },
+    "auditory_cell_type_interaction": {
+      "hSyn_UN_proportion_hearing_vs_deaf_significant": false,
+      "PV_positive_high_pressure_response_reduced_after_deafening": true,
+      "CaMKII_alpha_hearing_vs_deaf_pressure_differences_significant": false,
+      "CaMKII_alpha_PRF_2_5_to_2000_Hz_hearing_vs_deaf_differences_significant": false,
+      "interpretation": "auditory contribution is cell-type dependent and is strongest for inhibitory PV-positive responses"
+    }
+  },
+  "asset_audit": {
+    "OA_package_license": "CC BY",
+    "OA_package_tgz_currently_resolved": false,
+    "OA_package_tgz_error": "NCBI OA API registered URL returned HTTP 404 on 2026-08-01",
+    "Europe_PMC_supplementary_zip_used": true,
+    "supplement_docx_size_bytes": 950118,
+    "supplement_docx_md5": "b7d923e57403e00396aba688cf2e3e6d",
+    "supplement_embedded_media_count": 8,
+    "supplement_word_table_count": 0,
+    "extracted_official_asset_count": 20,
+    "data_availability_statement": "available from the corresponding author upon reasonable request",
+    "raw_data_publicly_available": false,
+    "curve_digitization_allowed": false,
+    "pseudo_animal_reconstruction_allowed": false
+  },
+  "gates": {
+    "CC_BY_4_0_license_verified": true,
+    "official_fulltext_XML_available": true,
+    "official_supplement_downloaded_and_hashed": true,
+    "supplement_MD5_matches_JATS": true,
+    "surgical_deafening_and_ABR_control_available": true,
+    "auditory_confound_excluded_for_reported_V1_design": true,
+    "somatosensory_confound_excluded": false,
+    "direct_V1_cellular_response_supported": true,
+    "sparse_pressure_dependent_UN_trend_available": true,
+    "V1_bidirectional_network_modulation_trend_available": true,
+    "cell_type_dependent_auditory_interaction_available": true,
+    "animal_level_raw_records_available": false,
+    "cell_level_calcium_traces_available": false,
+    "machine_readable_numeric_tables_available": false,
+    "measured_in_vivo_thermometry_available": false,
+    "direct_DN_subtype_response_available": false,
+    "parameter_transfer_to_DN_protocol_allowed": false,
+    "direct_DN_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  },
+  "mechanism_decision": {
+    "supported": [
+      "sparse_direct_cellular_excitation_persists_after_auditory_ablation_in_V1",
+      "ultrasound_can_bidirectionally_modulate_visual_network_responses_in_deaf_mice",
+      "auditory_contribution_is_cell_type_dependent_and_strong_for_PV_positive_responses"
+    ],
+    "not_identified": [
+      "somatosensory_or_peripheral_route_contribution",
+      "direct_DN_E_response",
+      "direct_DN_I_local_response",
+      "direct_DN_I_NO_response",
+      "DN_local_dose_response_surface",
+      "in_vivo_temperature_cost"
+    ],
+    "claim_boundary": "This is strong non-DN evidence that direct cellular effects can persist after surgical auditory ablation and that auditory contamination is cell-type dependent. The open assets contain aggregate statistics and figures, not animal- or cell-level raw traces, and no somatosensory-matched arm is present."
+  },
+  "required_next_actions": [
+    "Request animal-level hearing/deaf pairing and cell-level calcium traces from the corresponding authors.",
+    "Add somatosensory-matched, off-focus and peripheral-mechanoreceptor controls to the same design.",
+    "Repeat the deaf-control design during DN_E, DN_I_local and DN_I_NO recording with protocol-matched local dose.",
+    "Do not transfer 1-MHz V1 calcium-response amplitudes or pressure coefficients into DN models."
+  ],
+  "source_hashes": {
+    "research/open_data_v46_v1_deaf_direct_response/derived/v1_deaf_direct_response_contract.json": "685a68cab18c0f34734870564991c5a9856d425f88fd891bbfee1bd0db6456e1",
+    "research/open_data_v46_v1_deaf_direct_response/metadata/europepmc_fulltext.xml": "e88f5ff5a4c767fbc2cec585cb5707d498ee068b139e8e606e8a56e503555258",
+    "research/open_data_v46_v1_deaf_direct_response/metadata/oa_package.xml": "0dc031a987c5fee1726caae5c655951d22797a9c5b0d542bab6d7d6a38c90eb7",
+    "research/open_data_v46_v1_deaf_direct_response/raw/PMC13159160_supplementaryFiles.zip": "cac08d4bbce24ddcd041eee0fce8164df87d4bff291b51cd15650edaaae1a3f3",
+    "research/open_data_v46_v1_deaf_direct_response/raw/supplementary/ADVS-13-e15991-s001.docx": "c3b3a1a6b3289fb3c0c151fe667af45bb710b25f479e17cfcf34b27d2eaae14a",
+    "research/open_data_v46_v1_deaf_direct_response/raw/ADVS-13-e15991-s001.txt": "3b3d63a080dcc13551abbd1b2299a30224dd15a5cced639d4a79549020da4462",
+    "research/open_data_v46_v1_deaf_direct_response/metadata/pubmed.xml": "e0457c29476a0d46bb14467aa4b042ef786649dd3008d5daba34e1569b948d72",
+    "research/open_data_v46_v1_deaf_direct_response/metadata/crossref.json": "3a1d51dfb2c4905f939a8def90511edab84bc06d81f60cffb8a4fa8d68238d0f",
+    "research/open_data_v46_v1_deaf_direct_response/metadata/openalex.json": "4db5461f937960e7d47fa00857493e1c2ea31b1ceaffeb79c7e02456f495cf39",
+    "research/open_data_v46_v1_deaf_direct_response/raw/supplementary/ADVS-13-e15991-g001.gif": "540001618997225c8ecfd6aaeb71fa91f67677e3c1f8bfdf8e9ba701376f059f",
+    "research/open_data_v46_v1_deaf_direct_response/raw/supplementary/ADVS-13-e15991-g001.jpg": "f0a8fef12ba8b2fa06a828033f3d2b3ec17b720f9a355965983e88531dea00db",
+    "research/open_data_v46_v1_deaf_direct_response/raw/supplementary/ADVS-13-e15991-g002.gif": "592a2db92dffb6ffd359997798e03fa8272336236df15ec6221d132a7fc3526f",
+    "research/open_data_v46_v1_deaf_direct_response/raw/supplementary/ADVS-13-e15991-g002.jpg": "bb3fa1fbc33fa4ab82467b259df041d828dd361f159c0319cfe2baca3bf5b9e1",
+    "research/open_data_v46_v1_deaf_direct_response/raw/supplementary/ADVS-13-e15991-g003.gif": "54e823378e56690e8c8c02844826de65623629960f8fc71ab00380a9adddf4d9",
+    "research/open_data_v46_v1_deaf_direct_response/raw/supplementary/ADVS-13-e15991-g003.jpg": "6c3558aed538e448e3d3a39e5f92397486ebf0fc7cc407113b7fe9e442eb7efd",
+    "research/open_data_v46_v1_deaf_direct_response/raw/supplementary/ADVS-13-e15991-g004.gif": "6d1c7fc6c017230fc2056591c4a580aa115dbb9cfe75018109c9db42007b0200",
+    "research/open_data_v46_v1_deaf_direct_response/raw/supplementary/ADVS-13-e15991-g004.jpg": "85f6d1e627d251c6c2be2e3a98b86d85e0acfe8d1e61810e69bd5f6f3c6119d2",
+    "research/open_data_v46_v1_deaf_direct_response/raw/supplementary/ADVS-13-e15991-g005.gif": "94564e134939b0424a77ade0514b02efa412c5a8c56d8aa586efda446b83ffaa",
+    "research/open_data_v46_v1_deaf_direct_response/raw/supplementary/ADVS-13-e15991-g005.jpg": "2f5abd7a4b8b151cf19ce1756af875e4f9082b0b545c3bb0cdf2023b56d8f8ea",
+    "research/open_data_v46_v1_deaf_direct_response/raw/supplementary/ADVS-13-e15991-g006.jpg": "159a13d1faab7e6c8ae76fc70b925dc11f6e7ac9d736c5c8ed046aa68ad25366",
+    "research/open_data_v46_v1_deaf_direct_response/raw/supplementary/ADVS-13-e15991-g007.gif": "a2ba96696da1a78d2329c8005438c779f1a92253fdacba06dc45a2994e6414d7",
+    "research/open_data_v46_v1_deaf_direct_response/raw/supplementary/ADVS-13-e15991-g007.jpg": "8bd71b0b22023cdcf9de9ded7b9f9955e2c5205522f1d917365d02b325bef073",
+    "research/open_data_v46_v1_deaf_direct_response/raw/supplementary/ADVS-13-e15991-g008.gif": "43b1773ac705b8218671056d4fa7fdb97bfd3615cfc6fbf5b887f07c0dae04fa",
+    "research/open_data_v46_v1_deaf_direct_response/raw/supplementary/ADVS-13-e15991-g008.jpg": "49a4cd281416dbfd2765298d1ced23cdf50cb7eb47f25a0ac125b4324c292b8b",
+    "research/open_data_v46_v1_deaf_direct_response/raw/supplementary/ADVS-13-e15991-g009.gif": "2bcabd492fb3f52df245beb8eac5ff648b2dbed6f606eef4f5d104ec77004b8b",
+    "research/open_data_v46_v1_deaf_direct_response/raw/supplementary/ADVS-13-e15991-g009.jpg": "50cdba8a98d2e8ed8cda95d70077186520f27d05502d64211214efb7bc8f8980",
+    "research/open_data_v46_v1_deaf_direct_response/raw/supplementary/ADVS-13-e15991-g010.gif": "409a1878260303aaa5e2ec5e89c085423645365b03bce1e156a7a5546ec94c2e",
+    "research/open_data_v46_v1_deaf_direct_response/raw/supplementary/ADVS-13-e15991-g010.jpg": "5326f58b6cff55de9fc204fb3061ad39e3c362c23d1089ac76c561003d9f9546"
+  }
+}

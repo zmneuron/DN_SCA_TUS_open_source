@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/root/work/DN_SCA_TUS_open_source/scripts/research/verify_modeling_revision_nest.py", line 101, in <module>
+    main()
+  File "/root/work/DN_SCA_TUS_open_source/scripts/research/verify_modeling_revision_nest.py", line 48, in main
+    defaults = nest.GetDefaults(runtime.MECHANISTIC_NEST_MODEL)
+  File "/root/.cache/dn-sca-tus-arm64/lib64/python3.10/site-packages/nest/ll_api.py", line 216, in stack_checker_func
+    return f(*args, **kwargs)
+  File "/root/.cache/dn-sca-tus-arm64/lib64/python3.10/site-packages/nest/lib/hl_api_models.py", line 182, in GetDefaults
+    sr(cmd)
+  File "/root/.cache/dn-sca-tus-arm64/lib64/python3.10/site-packages/nest/ll_api.py", line 103, in catching_sli_run
+    raise exceptionCls(commandname, message)
+nest.lib.hl_api_exceptions.NESTErrors.UnknownComponent: UnknownComponent in SLI function GetDefaults_l: /eglif_cond_alpha_multisyn_ca_dn_tus is not a known component.

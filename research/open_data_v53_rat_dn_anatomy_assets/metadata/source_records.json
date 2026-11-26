@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "generated_on": "2026-08-02",
+  "sources": [
+    {
+      "source_id": "fischer344_atlas_v4",
+      "title": "An MRI-Derived Neuroanatomical Atlas of the Fischer 344 Rat Brain",
+      "article_doi": "10.1038/s41598-020-63965-x",
+      "pmcid": "PMC7181609",
+      "repository": "Zenodo",
+      "record_id": "3900544",
+      "record_doi": "10.5281/zenodo.3900544",
+      "access_right": "open",
+      "license_id": "CC-BY-4.0",
+      "archive_name": "Fischer344_nii_v4.zip",
+      "archive_size_bytes": 239446729,
+      "archive_md5": "f1a6bb47a9fa99bad454d679d10fde17",
+      "download_mode": "HTTP range extraction of selected ZIP members",
+      "selected_members": [
+        "Fischer344_nii_v4/Fischer344_Label_Hierarchy.xlsx",
+        "Fischer344_nii_v4/Fischer344_template_labels.nii"
+      ]
+    },
+    {
+      "source_id": "sigma_rat_templates_v2",
+      "title": "SIGMA Rat Brain Templates and Atlases Version 2.0",
+      "article_doi": "10.1038/s41467-019-13575-7",
+      "repository": "Zenodo",
+      "record_id": "10635831",
+      "record_doi": "10.5281/zenodo.10635831",
+      "access_right": "open",
+      "license_id": "CC-BY-4.0",
+      "archive_name": "sigma_wistar_rat_brain_templatesandatlases_version_2.0.zip",
+      "archive_size_bytes": 1497600988,
+      "archive_md5": "a47ba53555cb33fed270b94071940f38",
+      "download_mode": "HTTP range extraction of selected ZIP member",
+      "selected_members": [
+        "sigma_wistar_rat_brain_templatesandatlases_version_2.0/SIGMA_Rat_Anatomical_Imaging/SIGMA_Rat_Anatomical_ExVivo_Template/anatomy/SIGMA_ExVivo_Anatomical_Brain_skull.nii.gz"
+      ]
+    },
+    {
+      "source_id": "whs_rat_atlas_v4_01_labels",
+      "title": "WHS rat brain atlas v4.01 label description",
+      "repository": "NITRC",
+      "group_id": "1081",
+      "file_id": "13399",
+      "release_id": "4822",
+      "access_right": "open after click-through attribution agreement",
+      "license_id": "CC-BY-4.0",
+      "selected_members": ["WHS_SD_rat_atlas_v4.01.label"]
+    }
+  ],
+  "claim_boundary": "Fischer344 provides an atlas-space deep cerebellar nuclei prior, not subject-specific registration. SIGMA skull is a probabilistic MRI-derived skull prior, not a CT/HU acoustic material map. WHS v4.01 labels do not separately identify dentate, interposed or fastigial nuclei. None of these assets is a formal DN acoustic field."
+}

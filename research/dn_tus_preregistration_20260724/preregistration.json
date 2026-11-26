@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "preregistration_id": "dn-tus-real-bidirectional-20260724",
+  "registered_at": "2026-07-24",
+  "status": "active_research_preregistration",
+  "starting_model": "research.normal_v2_dn_tus_mechanistic_v2",
+  "candidate_target": "mainline.normal_v2_dn_tus_candidate",
+  "primary_directions": {
+    "enhancement": "paired DN_E during effect > 0 with confidence interval above zero",
+    "suppression": "paired DN_E during effect < 0 with confidence interval below zero and no disqualifying rebound",
+    "biphasic": "paired DN_E during effect > 0 and post effect < 0; reported separately"
+  },
+  "sentinel_protocols": {
+    "enhancement": {
+      "carrier_freq_hz": 500000.0,
+      "pressure_peak_kpa": 100.0,
+      "prf_hz": 500.0,
+      "duty_cycle": 0.1,
+      "train_duration_ms": 250.0
+    },
+    "biphasic": {
+      "carrier_freq_hz": 500000.0,
+      "pressure_peak_kpa": 300.0,
+      "prf_hz": 1000.0,
+      "duty_cycle": 0.1,
+      "train_duration_ms": 500.0
+    },
+    "suppression": {
+      "carrier_freq_hz": 500000.0,
+      "pressure_peak_kpa": 300.0,
+      "prf_hz": 1000.0,
+      "duty_cycle": 0.3,
+      "train_duration_ms": 1500.0
+    }
+  },
+  "split_policy": {
+    "levels": ["discovery", "validation", "independent"],
+    "unit": "animal_id",
+    "cross_split_animals_forbidden": true
+  },
+  "formal_gates": {
+    "minimum_dn_coverage_fraction": 0.9,
+    "maximum_pc_p95_to_dn_p50_ratio": 0.25,
+    "maximum_temperature_rise_c": 1.0,
+    "maximum_mechanical_index": 1.9,
+    "maximum_off_focus_fraction_of_dn_focus": 0.25,
+    "minimum_mechanism_reduction_fraction": 0.5,
+    "minimum_cells_per_dn_subtype": 10,
+    "minimum_animals_per_dn_subtype": 5,
+    "minimum_direct_parameter_sets_per_dn_subtype": 2,
+    "paired_network_runs": 10
+  },
+  "required_in_vivo_conditions": [
+    "all_off",
+    "sham",
+    "dn_focus_direct",
+    "auditory_matched",
+    "somatosensory_matched",
+    "pc_shifted_off_focus",
+    "dn_lateral_off_focus",
+    "direct_plus_sensory",
+    "high_dose_safety_sentinel"
+  ],
+  "mechanism_policy": {
+    "retained_hypotheses": [
+      "direct_fast_excitation",
+      "slow_tonic_gaba",
+      "potassium_ahp_adaptation"
+    ],
+    "failed_competitor": "local_dn_i_recruitment",
+    "formal_retention_rule": "experimental blockade and computational ablation must agree"
+  },
+  "stopping_rules": [
+    "formal acoustic DN/PC selectivity failure blocks in-vivo efficacy claims",
+    "absence of direct ex-vivo DN response blocks direct-mechanism claims",
+    "sensory-only greater than direct-only blocks direct-DN candidate promotion",
+    "suppression with disqualifying rebound, burst or healthy cost is rejected",
+    "real data override frozen hypotheses; network weights cannot conceal mechanism failure"
+  ]
+}

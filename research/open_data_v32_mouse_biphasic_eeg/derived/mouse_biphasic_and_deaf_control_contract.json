@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "contract_id": "mouse-biphasic-and-deaf-auditory-control-v1",
+  "frozen_date": "2026-07-31",
+  "status": "frozen_before_evidence_scoring",
+  "scientific_question": "Can newly located animal evidence validate ultrasound bidirectional timing or exclude auditory mediation without being misclassified as direct DN evidence?",
+  "prespecified_sources": [
+    {
+      "id": "openneuro-ds005688-v1.0.1",
+      "role": "animal_biphasic_timing_trend",
+      "required_checks": [
+        "animal_count",
+        "cohort_structure",
+        "simultaneous_ultrasound_plus_light_enhancement_reported",
+        "post_ultrasound_suppression_reported",
+        "ultrasound_only_during_effect_reported",
+        "auditory_control_present",
+        "somatosensory_control_present",
+        "DN_recording_present",
+        "license_consistency"
+      ]
+    },
+    {
+      "id": "he2026-deaf-v1",
+      "role": "auditory_abolished_direct_cortical_trend",
+      "required_checks": [
+        "deafened_animal_design",
+        "local_V1_readout",
+        "pressure_dependence_reported",
+        "somatosensory_control_present",
+        "DN_recording_present",
+        "open_raw_data_available"
+      ]
+    }
+  ],
+  "decision_rules": {
+    "non_DN_biphasic_data_may_validate_timing_trend_only": true,
+    "deafened_non_DN_data_may_reduce_auditory_competitor_uncertainty_only": true,
+    "absence_of_auditory_route_excludes_somatosensory_route": false,
+    "article_level_or_request_only_data_may_fit_parameters": false,
+    "license_conflict_data_may_enter_formal_pack": false,
+    "non_DN_data_may_unlock_direct_DN_optimization": false
+  },
+  "formal_unlock_requirements": [
+    "Open animal-level DN recordings under ultrasound.",
+    "Auditory-only or auditory-abolished paired condition.",
+    "Somatosensory-only or somatosensory-abolished paired condition.",
+    "DN-focus and off-focus conditions.",
+    "Unambiguous redistributable license and complete raw traces."
+  ]
+}

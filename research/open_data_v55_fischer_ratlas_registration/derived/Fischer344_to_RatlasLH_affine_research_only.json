@@ -1,0 +1,50 @@
+{
+  "atlas_support_dice": 0.9243473628129995,
+  "brain_mask_dice": 0.9541980474198047,
+  "fixed_space": "Ratlas-LH",
+  "moving_space": "TemplateFlow_Fischer344",
+  "parameters": [
+    0.002630785339585573,
+    -0.032102037208941225,
+    0.10796802695887438,
+    -0.02972434878769985,
+    0.02592247549936906,
+    0.008098771914255933,
+    0.9029923490115742,
+    0.9649326928760774,
+    0.9837347146477444
+  ],
+  "schema_version": 1,
+  "source_sha256": {
+    "research/open_data_v55_fischer_ratlas_registration/raw/tpl-Fischer344_atlas-v4_dseg.nii.gz": "e03ba1ba080f4b29d35733257a6fb2095fe701ac39496c001e0289e5d6ec7a41",
+    "research/open_data_v55_fischer_ratlas_registration/raw/tpl-Fischer344_desc-brain_mask.nii.gz": "a1ac2f6b697ea0cd5524fd950e54982d4e12b98f2c2313d97e78e8ba76309731",
+    "research/open_rodent_anatomy/downloads/Ratlas-LH_Brain.nii.gz": "4a1b9614800ba00588970d42a0118028cbdb6f0d0ef316b6e5db7338e04bd4cf"
+  },
+  "status": "research_only_affine_mask_registration_not_formal",
+  "world_transform_fischer_to_ratlas": [
+    [
+      0.9026593684068408,
+      -0.008554523560507293,
+      0.02524910623072556,
+      0.2811045081698359
+    ],
+    [
+      0.007310592175865407,
+      0.96446879669065,
+      0.029442018128726852,
+      -0.029994024685866982
+    ],
+    [
+      -0.023405175556743953,
+      -0.028668137676182783,
+      0.9829698057448848,
+      -11.19922126874404
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ]
+}

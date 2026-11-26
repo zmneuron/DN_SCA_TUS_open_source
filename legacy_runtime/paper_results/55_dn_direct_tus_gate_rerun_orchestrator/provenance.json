@@ -1,0 +1,26 @@
+{
+  "generated_at_utc": "2026-06-14T19:02:49Z",
+  "module": "55_dn_direct_tus_gate_rerun_orchestrator",
+  "seed": 550001,
+  "outputs": {
+    "dn54_shadow_summary": "source-workspace:\\paper_results\\55_dn_direct_tus_gate_rerun_orchestrator\\dn54_shadow\\dn54_real_data_pack_compliance_summary.json",
+    "orchestrated_gate_table": "source-workspace:\\paper_results\\55_dn_direct_tus_gate_rerun_orchestrator\\dn55_orchestrated_gate_table.csv",
+    "upstream_shadow_summaries": "source-workspace:\\paper_results\\55_dn_direct_tus_gate_rerun_orchestrator\\dn55_upstream_shadow_summaries.json",
+    "summary": "source-workspace:\\paper_results\\55_dn_direct_tus_gate_rerun_orchestrator\\dn55_gate_rerun_orchestrator_summary.json",
+    "report": "source-workspace:\\paper_results\\55_dn_direct_tus_gate_rerun_orchestrator\\dn55_gate_rerun_orchestrator_report_zh.md",
+    "boundary": "source-workspace:\\paper_results\\55_dn_direct_tus_gate_rerun_orchestrator\\dn55_gate_rerun_orchestrator_boundary_zh.md",
+    "provenance": "source-workspace:\\paper_results\\55_dn_direct_tus_gate_rerun_orchestrator\\provenance.json"
+  },
+  "data_pack_dir": "source-workspace:\\paper_results\\50_dn_direct_tus_real_input_data_pack_template",
+  "source_modules": {
+    "dn54": "source-workspace:\\paper_results\\54_dn_direct_tus_real_data_pack_compliance_checker\\run.py",
+    "dn45": "source-workspace:\\paper_results\\45_dn_direct_tus_acoustic_safety_real_input_import\\run.py",
+    "dn46": "source-workspace:\\paper_results\\46_dn_direct_tus_dn40_acoustic_safety_reaudit\\run.py",
+    "dn47": "source-workspace:\\paper_results\\47_dn_direct_tus_mechanosensitive_channel_equation_engine\\run.py",
+    "dn42": "source-workspace:\\paper_results\\42_dn_direct_tus_cell_type_response_data_ingest\\run.py",
+    "dn48": "source-workspace:\\paper_results\\48_dn_direct_tus_cell_type_response_real_calibration_bridge\\run.py",
+    "dn43": "source-workspace:\\paper_results\\43_dn_direct_tus_subtype_loop_evidence_ingest\\run.py",
+    "dn49": "source-workspace:\\paper_results\\49_dn_direct_tus_integrated_preflight_dashboard\\run.py"
+  },
+  "claim_boundary": "controlled upstream gate rerun orchestration only; no DN network rerun, no mechanism accepted windows"
+}

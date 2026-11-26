@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "adapter_type": "dn_tus_hypothesis_phenomenological_i_stim",
+  "cell_type": "dn_excitatory_glutamatergic",
+  "protocol_kind": "suppression",
+  "status": "blocked_hypothesis_only",
+  "evidence_level": "hypothesis_only",
+  "baseline_state_id": "normal_v2_locked_hypothesis_suppression",
+  "normal_v2_baseline_I_e_pA": 183.0,
+  "pressure_points_kpa": [100.0, 200.0, 300.0],
+  "during_current_pA": [-12.0, -28.0, -48.0],
+  "post_current_pA": [-8.0, -20.0, -35.0],
+  "post_decay_tau_ms": 300.0,
+  "source_hashes": {"response_surface_sha256":"78e9f9f54128b2a4d581f78d6a368236a0e3bef4eecea023df6092d8efe46f42","normal_v2_parameters_sha256":"c818cff72990a022f19215ad3536e780de73a3973f13b269c88ca8492938910e"},
+  "hypothesis_basis_ids": ["PMID:32746292", "PMID:34585122", "PMID:27851801"],
+  "claim_boundary": "not_a_direct_ultrasound_membrane_current",
+  "candidate_registry_use_allowed": false
+}

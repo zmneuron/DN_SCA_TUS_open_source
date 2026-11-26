@@ -1,0 +1,24 @@
+{
+  "generated_at_utc": "2026-06-14T17:32:31Z",
+  "module": "42_dn_direct_tus_cell_type_response_data_ingest",
+  "seed": 420001,
+  "outputs": {
+    "ingest_audit": "source-workspace:\\paper_results\\42_dn_direct_tus_cell_type_response_data_ingest\\dn42_cell_type_response_ingest_audit.csv",
+    "dataset_provenance": "source-workspace:\\paper_results\\42_dn_direct_tus_cell_type_response_data_ingest\\dn42_dataset_provenance_audit.csv",
+    "fit_summary": "source-workspace:\\paper_results\\42_dn_direct_tus_cell_type_response_data_ingest\\dn42_response_surface_fit_summary.csv",
+    "heldout_predictions": "source-workspace:\\paper_results\\42_dn_direct_tus_cell_type_response_data_ingest\\dn42_heldout_predictions.csv",
+    "model_coefficients": "source-workspace:\\paper_results\\42_dn_direct_tus_cell_type_response_data_ingest\\dn42_model_coefficients.csv",
+    "summary": "source-workspace:\\paper_results\\42_dn_direct_tus_cell_type_response_data_ingest\\dn42_cell_type_response_ingest_summary.json",
+    "report": "source-workspace:\\paper_results\\42_dn_direct_tus_cell_type_response_data_ingest\\dn42_cell_type_response_data_ingest_report_zh.md",
+    "boundary": "source-workspace:\\paper_results\\42_dn_direct_tus_cell_type_response_data_ingest\\dn42_cell_type_response_data_boundary_zh.md",
+    "provenance": "source-workspace:\\paper_results\\42_dn_direct_tus_cell_type_response_data_ingest\\provenance.json"
+  },
+  "input_path": "source-workspace:\\paper_results\\42_dn_direct_tus_cell_type_response_data_ingest\\dn_cell_type_response_data.csv",
+  "source_modules": {
+    "dn36": "source-workspace:\\paper_results\\36_dn_direct_tus_cell_type_response_contract\\run.py",
+    "dn37": "source-workspace:\\paper_results\\37_dn_direct_tus_response_surface_fit_engine\\run.py",
+    "dn40_summary": "source-workspace:\\paper_results\\40_dn_direct_tus_real_input_package_contract\\dn40_real_input_package_summary.json",
+    "dn41_summary": "source-workspace:\\paper_results\\41_dn_direct_tus_channel_parameter_fit_interface\\dn41_channel_fit_summary.json"
+  },
+  "claim_boundary": "cell-type response ingest only; no real DN response surface unless provenance and controls pass"
+}

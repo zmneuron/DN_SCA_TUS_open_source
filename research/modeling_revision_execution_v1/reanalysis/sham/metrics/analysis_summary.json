@@ -1,0 +1,36 @@
+{
+  "run_dir": "/root/work/DN_SCA_TUS_open_source/runs/normal_v2_sham_n1/20260716T181730Z-mainline-normal_v2_candidate",
+  "analysis_version": "recording_scope_v2",
+  "files": [
+    {
+      "file": "normal_v2.h5",
+      "h5_size_bytes": 556478323,
+      "spike_dataset_count": 20,
+      "spike_value_count": 125192,
+      "spike_dataset_paths": "recorders/IO_957_spike_recorder/senders;recorders/IO_957_spike_recorder/times;recorders/IO_969_spike_recorder/senders;recorders/IO_969_spike_recorder/times;recorders/Mossy_953_spike_recorder/senders;recorders/Mossy_953_spike_recorder/times;recorders/Purkinje_960_spike_recorder/senders;recorders/Purkinje_960_spike_recorder/times;recorders/dn_excitatory_glutamatergic_954_spike_recorder/senders;recorders/dn_excitatory_glutamatergic_954_spike_recorder/times;recorders/dn_inhibitory_local_966_spike_recorder/senders;recorders/dn_inhibitory_local_966_spike_recorder/times;recorders/dn_inhibitory_nucleo_olivary_963_spike_recorder/senders;recorders/dn_inhibitory_nucleo_olivary_963_spike_recorder/times;recorders/unknown_948_spike_recorder/senders;recorders/unknown_948_spike_recorder/times;recorders/unknown_950_spike_recorder/senders;recorders/unknown_950_spike_recorder/times;recorders/unknown_952_spike_recorder/senders;recorders/unknown_952_spike_recorder/times"
+    }
+  ],
+  "extended_metrics": {
+    "schema_version": 2,
+    "files": [
+      "normal_population_metrics.csv",
+      "normal_intrinsic_metrics.csv",
+      "normal_rebound_metrics.csv",
+      "normal_pc_pause_transfer.csv",
+      "normal_synaptic_dynamics.csv",
+      "normal_cross_seed_summary.csv",
+      "analysis_diagnostics.csv"
+    ],
+    "silent_zero_fill": true,
+    "active_neuron_median": true,
+    "analyzed_run_count": 1,
+    "duplicate_recorders_skipped": 1,
+    "status": "available",
+    "diagnostics": [],
+    "physiology_validation": "not_evaluated",
+    "intrinsic_rows_kind": "network_spike_statistics_not_single_cell_protocol",
+    "boundary": "Spontaneous spikes do not establish intrinsic, rebound, pause or synaptic physiology."
+  },
+  "dn_tus_metrics": null,
+  "interpretation": "normal-state structural and population metrics; DN-TUS outputs are protocol-window effects and do not by themselves upgrade evidence level"
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "status": "validated_official_python_cpu_backend",
+  "python": "3.10.12",
+  "kwave_repository": "https://github.com/waltsims/k-wave-python",
+  "kwave_commit": "8e738e140b3002a2d97d76c1681490462089f64c",
+  "kwave_version": "0.6.3rc1",
+  "backend": "python",
+  "device": "cpu",
+  "platform_target": "linux-aarch64",
+  "gpu_required": false,
+  "validated_on": "2026-07-16",
+  "smoke_test": {
+    "result": "passed",
+    "command": "scripts/acoustic/kwave_backend/run_python_backend.sh",
+    "output": "research/kwave_runtime/outputs/uniform_medium_python_cpu_pressure.npz",
+    "output_sha256": "5b57021858dbc4efa219f5dc36098119e22168eb225b75b7b37d306f898591f1",
+    "repeated_runs_exact": true
+  },
+  "upstream_import_behavior": {
+    "observed": "The pinned source unconditionally attempted OMP/CUDA executable downloads before importing the Python solver.",
+    "trace": "research/kwave_runtime/logs/05_import_trace.log",
+    "resolution": "Generated local import-only placeholders with upstream-compatible MD5 metadata; no solver source was patched and backend=python was explicitly selected."
+  },
+  "cpp_fallback": {
+    "attempted": false,
+    "reason": "The preferred official Python/NumPy CPU backend passed on ARM64."
+  },
+  "runtime_manifest": "research/kwave_runtime/runtime_manifest.json",
+  "neuroimaging_reader": "nibabel==5.3.2"
+}

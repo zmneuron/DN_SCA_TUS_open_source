@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "passed": true,
+  "conditions": [
+    {
+      "mechanism": "fast_enhancement",
+      "window": "during",
+      "full_mean_effect_hz": 4.698666666666668,
+      "ablated_mean_effect_hz": 0.0,
+      "effect_reduction_fraction": 1.0,
+      "reduction_gate_pass": true,
+      "paired_seed_count": 10
+    },
+    {
+      "mechanism": "tonic_gaba_suppression",
+      "window": "during",
+      "full_mean_effect_hz": -2.7543703703703715,
+      "ablated_mean_effect_hz": 0.0,
+      "effect_reduction_fraction": 1.0,
+      "reduction_gate_pass": true,
+      "paired_seed_count": 10
+    },
+    {
+      "mechanism": "biphasic_post_ahp",
+      "window": "post",
+      "full_mean_effect_hz": -0.9426666666666677,
+      "ablated_mean_effect_hz": -0.02111111111111228,
+      "effect_reduction_fraction": 0.9776049033474764,
+      "reduction_gate_pass": true,
+      "paired_seed_count": 10
+    }
+  ]
+}

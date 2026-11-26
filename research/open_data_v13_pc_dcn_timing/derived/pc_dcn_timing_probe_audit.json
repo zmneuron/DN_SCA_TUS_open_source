@@ -1,0 +1,62 @@
+{
+  "failed_attempts": [
+    "Non-grid spike times were rejected by NEST; input generation was corrected to the fixed 0.1 ms simulation grid without changing scientific settings.",
+    "Direct spike-generator to Tsodyks connection was rejected; a parrot-neuron relay was added to represent a neuronal spike source while preserving the frozen Tsodyks synapse.",
+    "The resulting completed frozen probe failed the event-locked direction and confidence gates."
+  ],
+  "generated_date": "2026-07-31",
+  "model_decision": {
+    "direct_dn_tus_optimization_allowed": false,
+    "dynamic_pc_to_dn_e_0_5ms_compatibility_demonstrated": false,
+    "formal_candidate_promotion_allowed": false,
+    "normal_pc_dcn_timing_mechanism_identified": false,
+    "parameter_retuning_allowed": false,
+    "state_dependent_tus_mechanism_matrix_allowed": false,
+    "static_pc_to_dn_e_sign_and_delay_compatible": true
+  },
+  "post_hoc_failure_characterization": {
+    "asynchronous_primary_window_zero_seed_count": 10,
+    "gross_active_rate_median_sync_minus_async_hz": -0.33333333333333337,
+    "gross_active_rate_negative_seed_count": 10,
+    "interpretation": "The frozen implementation shows coarse mean-rate suppression under synchronous PC input, but the low-spiking isolated DN_E probe does not reproduce the source-defined millisecond event-locked inhibitory signature. The post-hoc mean-rate direction cannot rescue the primary failure.",
+    "primary_delta_values_hz": [
+      0.0,
+      1.4947683109118086,
+      0.0,
+      2.9895366218236172,
+      0.0,
+      1.4947683109118086,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "synchronous_primary_window_zero_seed_count": 7
+  },
+  "primary_gate": {
+    "bootstrap_95_ci_hz": [
+      0.0,
+      1.4947683109118086
+    ],
+    "decision": "failed",
+    "median_hz": 0.0,
+    "metric": "paired synchronous-minus-asynchronous DN_E rate in the frozen 2-5 ms response window",
+    "negative_seed_count": 0,
+    "paired_seed_count": 10
+  },
+  "primary_gate_passed": false,
+  "required_next_validation": [
+    "Pre-register a full-network, zero-ultrasound event-triggered analysis using actual PC and DN_E spike trains and scaffold connectivity.",
+    "Use connected PC-DN pairs or microzone-resolved ensembles rather than population-wide event mixing.",
+    "Preserve the existing model and evaluate the new analysis on held-out seeds; do not tune weights, delays or windows to the current failed result.",
+    "Even a future pass would establish normal network timing compatibility only, not direct ultrasound or SCA efficacy."
+  ],
+  "schema_version": 1,
+  "source_hashes": {
+    "research/open_data_v13_pc_dcn_timing/derived/pc_dcn_timing_probe_contract.json": "254c45e9d6ebf26b0eedfddd27099049ef5d56f6f2a86fddc88b0011dcd504bc",
+    "results/pc_dcn_timing_probe_v1/pc_dcn_timing_condition_metrics.csv": "fa27c7abc0c30697c6f3c88d30a221cc44724b4ae8751562c95b1e1c4785120f",
+    "results/pc_dcn_timing_probe_v1/pc_dcn_timing_paired_metrics.csv": "3c5b466cf5f2b7e1d941ef2cb28c52a259c7250ba7389e169865e4b22dc5b278",
+    "results/pc_dcn_timing_probe_v1/pc_dcn_timing_probe_result.json": "afd5fea10e604965415f0fc9116b5516ff0f26c45c4fead5bf3035dab926568e"
+  },
+  "status": "failed_primary_event_locked_gate_gross_rate_suppression_only"
+}

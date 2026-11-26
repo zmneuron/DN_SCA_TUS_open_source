@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "searched_on": "2026-08-02",
+  "candidates": [
+    {
+      "asset_id": "fischer344_atlas_v4",
+      "decision": "download_selected_members_and_accept_as_research_anatomy_prior",
+      "supports": ["bilateral dentate nucleus mask", "bilateral interposed nucleus mask", "bilateral fastigial nucleus mask"],
+      "does_not_support": ["subject-specific registration", "Purkinje-cell-layer mask", "skull material map", "formal acoustic field"]
+    },
+    {
+      "asset_id": "sigma_rat_templates_v2",
+      "decision": "download_skull_prior_only",
+      "supports": ["MRI-derived probabilistic skull prior in SIGMA atlas space"],
+      "does_not_support": ["CT Hounsfield units", "density-to-sound-speed mapping", "Fischer-to-SIGMA registration", "subject-specific skull"]
+    },
+    {
+      "asset_id": "whs_rat_atlas_v4_01",
+      "decision": "retain_label_table_as_negative_resolution_evidence",
+      "supports": ["broad rat brain atlas labels"],
+      "does_not_support": ["separate dentate nucleus label", "separate interposed nucleus label", "separate fastigial nucleus label"]
+    },
+    {
+      "asset_id": "zenodo_rat_skull_cone_beam_1164088",
+      "decision": "metadata_only_not_downloaded",
+      "supports": ["open CC-BY-4.0 raw cone-beam projection series of one rat skull"],
+      "does_not_support": ["ready reconstructed CT volume", "brain or DN registration", "HU calibration", "acoustic material mapping"],
+      "reason": "The 1.44 GB archive contains approximately 1200 raw TIFF projections and scanner settings, not a ready registered CT volume; it cannot enter the formal field pipeline without reconstruction and cross-modal registration."
+    }
+  ]
+}

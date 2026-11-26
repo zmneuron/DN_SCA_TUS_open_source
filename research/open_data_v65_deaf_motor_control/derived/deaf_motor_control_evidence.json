@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "evidence_id": "open_data_v65_deaf_motor_control",
+  "status": "dual_genetic_deaf_and_smoothed_envelope_motor_trends_available_without_raw_EMG_ABR_or_non_auditory_exclusion",
+  "publication": {
+    "doi": "10.1016/j.brs.2019.03.005",
+    "pmid": "30880027",
+    "pmcid": "PMC6592746",
+    "biostudies_accession": "S-EPMC6592746",
+    "title": "Elimination of peripheral auditory pathway activation does not affect motor responses from ultrasound neuromodulation",
+    "species": "mouse",
+    "article_access": "PMC author manuscript; OA API reports idIsNotOpenAccess",
+    "supplement_access": "publicly downloadable from BioStudies",
+    "supplement_reuse_license": null
+  },
+  "published_design": {
+    "total_animals": 32,
+    "normal_hearing_wt": 21,
+    "deaf_triobp": 7,
+    "deaf_samba_loxhd1": 4,
+    "sex": "female",
+    "age_weeks": "8-12",
+    "center_frequency_hz": 500000,
+    "comparison_arms": [
+      "normal hearing WT",
+      "TRIOBP genetically deaf",
+      "Samba LOXHD1 genetically deaf",
+      "rectangular-envelope ultrasound",
+      "smoothed-envelope ultrasound",
+      "pulsed 1.5 kHz PRF ultrasound",
+      "pulsed 8.0 kHz PRF ultrasound",
+      "auditory click",
+      "sham"
+    ],
+    "readouts": [
+      "auditory brainstem response",
+      "forelimb electromyography success rate",
+      "EMG latency",
+      "EMG duration",
+      "hydrophone field and envelope waveform"
+    ]
+  },
+  "published_statistical_constraints": {
+    "hearing_vs_samba_motor_response_p_value": 0.635,
+    "emg_duration_vs_ultrasound_duration_r_squared": 0.98,
+    "emg_duration_correlation_p_less_than": 0.01,
+    "reported_emg_latency_ms_approx": 80,
+    "typical_startle_latency_ms_upper_bound": 10,
+    "statistical_unit_available_to_this_pack": "published group summaries only"
+  },
+  "figure_data_audit": {
+    "schema_version": 1,
+    "checked_on": "2026-08-02",
+    "figures": {
+      "F1": {
+        "dimensions_px": [
+          761,
+          1050
+        ],
+        "content": "representative ABR traces, group mean hearing thresholds, group mean motor success rates with SEM",
+        "individual_animal_points_visible": false,
+        "formal_digitization_allowed": false
+      },
+      "F2": {
+        "dimensions_px": [
+          800,
+          566
+        ],
+        "content": "representative ABR traces for four ultrasound envelopes",
+        "individual_animal_points_visible": false,
+        "formal_digitization_allowed": false
+      },
+      "F3": {
+        "dimensions_px": [
+          800,
+          695
+        ],
+        "content": "representative ABR traces, group mean ABR power, group mean EMG success rates with SEM",
+        "individual_animal_points_visible": false,
+        "formal_digitization_allowed": false
+      },
+      "F4": {
+        "dimensions_px": [
+          800,
+          678
+        ],
+        "content": "representative EMG traces, group mean EMG duration and latency with SEM",
+        "individual_animal_points_visible": false,
+        "formal_digitization_allowed": false
+      }
+    },
+    "decision": "The figures support group-level directional and statistical statements only. They do not expose animal-level points or trial-level traces and will not be digitized into a formal response surface."
+  },
+  "repository_audit": {
+    "biostudies_accession_verified": true,
+    "official_supplement_file_count": 1,
+    "official_supplement_pdf_downloaded": true,
+    "supplement_contains_waveguide_and_hydrophone_figures": true,
+    "supplement_contains_animal_level_EMG_or_ABR": false,
+    "datacite_exact_doi_result_count": 0,
+    "dryad_title_result_count": 0,
+    "github_repository_result_count": 0,
+    "openalex_linked_dataset_count": 0,
+    "independent_animal_level_raw_repository_verified": false
+  },
+  "contact_audit": {
+    "europepmc_affiliation_email": "mortezmj@stanford.edu",
+    "manuscript_email_strings": [
+      "mortezmi@stanford.edu"
+    ],
+    "email_conflict_present": true,
+    "email_manually_verified": false,
+    "request_sent": false
+  },
+  "gates": {
+    "publication_identity_verified": true,
+    "two_independent_genetic_deaf_models_reported": true,
+    "ABR_and_EMG_control_design_reported": true,
+    "smoothed_envelope_eliminates_reported_ABR_without_reducing_motor_response": true,
+    "deaf_and_hearing_motor_response_reported_not_different": true,
+    "peripheral_auditory_necessity_excluded_for_reported_motor_design": true,
+    "startle_latency_model_weakened": true,
+    "official_supplement_downloaded_and_hashed": true,
+    "animal_level_raw_records_available": false,
+    "trial_level_EMG_traces_available": false,
+    "trial_level_ABR_traces_available": false,
+    "reusable_raw_data_license_verified": false,
+    "corresponding_email_conflict_resolved": false,
+    "somatosensory_route_excluded": false,
+    "vestibular_route_excluded": false,
+    "direct_neural_target_identified": false,
+    "direct_DN_subtype_response_available": false,
+    "parameter_transfer_to_DN_protocol_allowed": false,
+    "direct_DN_optimization_allowed": false,
+    "formal_candidate_promotion_allowed": false
+  },
+  "mechanism_competition": {
+    "weakened_or_rejected_for_reported_design": [
+      "peripheral auditory activation is necessary for the reported motor response",
+      "a brief auditory startle alone explains the reported pulse-duration-dependent EMG response"
+    ],
+    "retained_models": [
+      "direct central motor-circuit activation at an unidentified target",
+      "somatosensory or peripheral mechanoreceptor activation",
+      "vestibular activation",
+      "combined central and non-auditory sensory pathways"
+    ],
+    "identified_mechanisms": [],
+    "claim_boundary": "The group-level study uses two deaf genotypes and an ABR-suppressing smoothed envelope, strongly excluding peripheral auditory necessity for its motor endpoint. It provides no animal-level raw traces, no matched somatosensory or vestibular control, no identified neural target, and no DN recording."
+  },
+  "request_and_acceptance": {
+    "request_status": "not_sent",
+    "request_draft_path": "research/open_data_v65_deaf_motor_control/derived/deaf_motor_raw_data_request_draft.md",
+    "manifest_template_path": "research/open_data_v65_deaf_motor_control/derived/requested_data_manifest.template.json",
+    "formal_upgrade_requirements": [
+      "animal-level EMG traces and trial identifiers",
+      "animal-level ABR traces and hearing thresholds",
+      "WT and both deaf-genotype pairing metadata",
+      "stimulus TTL and exact waveform per trial",
+      "local pressure and skull-coupled field per animal",
+      "somatosensory and vestibular matched controls",
+      "off-focus and sham pairing",
+      "reusable raw-data license",
+      "rat DN_E, DN_I_local and DN_I_NO recordings"
+    ]
+  },
+  "required_next_actions": [
+    "Manually resolve the two public Stanford email spellings before contacting the corresponding author.",
+    "Request animal- and trial-level EMG, ABR, genotype, waveform, TTL and local-dose records with a reusable license.",
+    "Add protocol-matched somatosensory, vestibular, off-focus and sham controls.",
+    "Repeat the hearing-control design during rat DN_E, DN_I_local and DN_I_NO recording before any DN parameter transfer."
+  ],
+  "source_hashes": {
+    "research/open_data_v65_deaf_motor_control/metadata/evidence_contract.json": "c8c7c13658c9ef65382765d520fe9bc20883a16a8079eee43e3764955f4a1538",
+    "research/open_data_v65_deaf_motor_control/metadata/biostudies_S-EPMC6592746.json": "641a7e10dc4d6ae91c9c378eb70ae1ecddc64b97a180ac28271b9d64c4d9e040",
+    "research/open_data_v65_deaf_motor_control/metadata/PMC6592746_bioc.xml": "8b56d0bcde796819a049fe0d1e6ddeb8d0c425e6e5f33d40660e451c55fff4dc",
+    "research/open_data_v65_deaf_motor_control/metadata/pubmed_30880027.xml": "cbdb77f5e92a0c70ee6401bcfddd53e4e92ebd67618478108cf54c4bc410aa91",
+    "research/open_data_v65_deaf_motor_control/metadata/crossref_10.1016_j.brs.2019.03.005.json": "e6b1e5a38f8a59d7f4d34786ac40a5dbac3c147f5d3a845592404e3955449ea2",
+    "research/open_data_v65_deaf_motor_control/metadata/PMC6592746_oa_file.xml": "bfce50a1ae71032ab41d173916e98048d37d727bf4ff61a64904cf73bfc78bf7",
+    "research/open_data_v65_deaf_motor_control/metadata/figure_data_audit.json": "240509bddd29503d20eb804990abf396c28f3b0bd45fcc2b262e064fdc313319",
+    "research/open_data_v65_deaf_motor_control/raw/NIHMS1524057-supplement-1.pdf": "fb8ce497a59b039cef0d9e1f8432ee79b56348460de7c848fb7c9d2927fa54c9",
+    "research/open_data_v65_deaf_motor_control/derived/NIHMS1524057-supplement-1.txt": "8d21309e7846896d970a9bd25eb84c25109a68bbab052c530eb96bea09ebda8f",
+    "research/open_data_v65_deaf_motor_control/derived/deaf_motor_raw_data_request_draft.md": "f8103bdfea91b3598e096a49c55603b2488882e9e5c6a2fcb2b2ea07d226a865",
+    "research/open_data_v65_deaf_motor_control/derived/requested_data_manifest.template.json": "79cba4ae475593eac34b04d4e96be30b03c77598091726fbf7d761ef66d57419",
+    "research/open_data_v65_deaf_motor_control/metadata/search/datacite_doi.json": "a602e139b5541f953ba43008cc7b9fe300b9bca50f436ac18d2346298b01a8e8",
+    "research/open_data_v65_deaf_motor_control/metadata/search/dryad_title.json": "06feafa97f7a2112633bba8c0b375e9c65327bec963b091d2fad716469a469ba",
+    "research/open_data_v65_deaf_motor_control/metadata/search/github_repositories.json": "4af480b8ee5b87b369a76c49bd22c9a783908272ebffbe97898f8ab0f0772a5f",
+    "research/open_data_v65_deaf_motor_control/metadata/search/openalex_doi.json": "cc23be48a6e5c0d0729b943233c8e36bfbb18837c0ccf73e454ddc44311d0c09",
+    "research/open_data_v65_deaf_motor_control/metadata/search/europepmc_doi.json": "7a22b51fd1cf88edb905d865dff61f67b6c7bdb717c99b7fc77cbb05991f8837",
+    "research/open_data_v65_deaf_motor_control/metadata/search/zenodo_access_error.txt": "207bafc5e9e56d3634b3fc8df0096cf49524eeec88ea83bf1f8c3d0a2226aaf3",
+    "research/open_data_v65_deaf_motor_control/metadata/figures/F1.jpg": "4c26e5f85c5f286c63ec621beccccf90f4cf67b34506d04d0fc76d0f3061417f",
+    "research/open_data_v65_deaf_motor_control/metadata/figures/F2.jpg": "d4c005cdfdd095b1f7457e2b4a1dfed25d8206565d980fbf35b1dfc3badb99c0",
+    "research/open_data_v65_deaf_motor_control/metadata/figures/F3.jpg": "46a19c0782ab3c18bf595f13077a79ccd3f55133aa0eb19e2015b2cf310db097",
+    "research/open_data_v65_deaf_motor_control/metadata/figures/F4.jpg": "3a2cd2063d8866b58dc001edb55f6095cebd55fd7e10d75bd09d9f16262f79a5"
+  }
+}

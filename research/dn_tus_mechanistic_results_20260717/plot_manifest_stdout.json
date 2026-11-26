@@ -1,0 +1,78 @@
+{
+  "evidence_status": "hypothesis_only",
+  "protocols": [
+    {
+      "protocol_id": "dn_tus_mechanistic_enhancement_direct_gain_v2",
+      "protocol_path": "/root/work/DN_SCA_TUS_open_source/assets/protocols/dn_tus/mechanistic/enhancement_direct_gain.json",
+      "source_data": "/root/work/DN_SCA_TUS_open_source/research/dn_tus_mechanistic_results_20260717/source_data/enhancement_direct_gain_waveforms.csv",
+      "metadata": {
+        "executor": "conductance_control_transport",
+        "transport_is_membrane_current": false,
+        "i_stim_port_used": false,
+        "conductance_ports": {
+          "g_fast_ns": 1,
+          "g_k_us_ns": 2,
+          "g_gaba_tonic_ns": 3
+        },
+        "suppression_mechanism": "not_applicable",
+        "evidence_level": "hypothesis_only",
+        "acoustic_field_sha256": "22e5dbde7c09b7733aee0eee25569aab6ac0a7d48f7d6013fed7d26457a9eae1"
+      }
+    },
+    {
+      "protocol_id": "dn_tus_mechanistic_local_inhibitory_recruitment_v2",
+      "protocol_path": "/root/work/DN_SCA_TUS_open_source/assets/protocols/dn_tus/mechanistic/suppression_local_inhibitory_recruitment.json",
+      "source_data": "/root/work/DN_SCA_TUS_open_source/research/dn_tus_mechanistic_results_20260717/source_data/suppression_local_inhibitory_recruitment_waveforms.csv",
+      "metadata": {
+        "executor": "conductance_control_transport",
+        "transport_is_membrane_current": false,
+        "i_stim_port_used": false,
+        "conductance_ports": {
+          "g_fast_ns": 1,
+          "g_k_us_ns": 2,
+          "g_gaba_tonic_ns": 3
+        },
+        "suppression_mechanism": "local_inhibitory_recruitment",
+        "evidence_level": "hypothesis_only",
+        "acoustic_field_sha256": "22e5dbde7c09b7733aee0eee25569aab6ac0a7d48f7d6013fed7d26457a9eae1"
+      }
+    },
+    {
+      "protocol_id": "dn_tus_mechanistic_slow_tonic_gaba_v2",
+      "protocol_path": "/root/work/DN_SCA_TUS_open_source/assets/protocols/dn_tus/mechanistic/suppression_slow_tonic_gaba.json",
+      "source_data": "/root/work/DN_SCA_TUS_open_source/research/dn_tus_mechanistic_results_20260717/source_data/suppression_slow_tonic_gaba_waveforms.csv",
+      "metadata": {
+        "executor": "conductance_control_transport",
+        "transport_is_membrane_current": false,
+        "i_stim_port_used": false,
+        "conductance_ports": {
+          "g_fast_ns": 1,
+          "g_k_us_ns": 2,
+          "g_gaba_tonic_ns": 3
+        },
+        "suppression_mechanism": "slow_tonic_gaba",
+        "evidence_level": "hypothesis_only",
+        "acoustic_field_sha256": "22e5dbde7c09b7733aee0eee25569aab6ac0a7d48f7d6013fed7d26457a9eae1"
+      }
+    },
+    {
+      "protocol_id": "dn_tus_mechanistic_biphasic_ahp_v2",
+      "protocol_path": "/root/work/DN_SCA_TUS_open_source/assets/protocols/dn_tus/mechanistic/biphasic_enhancement_post_suppression.json",
+      "source_data": "/root/work/DN_SCA_TUS_open_source/research/dn_tus_mechanistic_results_20260717/source_data/biphasic_enhancement_post_suppression_waveforms.csv",
+      "metadata": {
+        "executor": "conductance_control_transport",
+        "transport_is_membrane_current": false,
+        "i_stim_port_used": false,
+        "conductance_ports": {
+          "g_fast_ns": 1,
+          "g_k_us_ns": 2,
+          "g_gaba_tonic_ns": 3
+        },
+        "suppression_mechanism": "biphasic_AHP",
+        "evidence_level": "hypothesis_only",
+        "acoustic_field_sha256": "22e5dbde7c09b7733aee0eee25569aab6ac0a7d48f7d6013fed7d26457a9eae1"
+      }
+    }
+  ],
+  "figure": "/root/work/DN_SCA_TUS_open_source/research/dn_tus_mechanistic_results_20260717/figures/dn_tus_mechanistic_protocol_overview.png"
+}

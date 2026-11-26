@@ -1,0 +1,15 @@
+name: dn-kwave-cpu
+channels: [conda-forge]
+dependencies:
+  - python=3.10
+  - numpy=1.26.4
+  - scipy=1.13.1
+  - h5py=3.16.0
+  - matplotlib=3.8.4
+  - nibabel=5.2.1
+  - simpleitk=2.4.0
+  - scikit-image=0.24.0
+  - pyyaml=6.0.3
+  - pip
+  - pip:
+      - git+https://github.com/waltsims/k-wave-python.git@8e738e140b3002a2d97d76c1681490462089f64c

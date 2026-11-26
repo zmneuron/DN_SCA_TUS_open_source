@@ -1,0 +1,39 @@
+{
+  "generated_at_utc": "2026-06-14T18:08:13Z",
+  "module": "47_dn_direct_tus_mechanosensitive_channel_equation_engine",
+  "seed": 470001,
+  "parameter_input": "source-workspace:\\paper_results\\47_dn_direct_tus_mechanosensitive_channel_equation_engine\\dn47_channel_fit_parameters.csv",
+  "real_only_trace_mode": true,
+  "claim_boundary": "mechanosensitive channel equation engine only; real DN biophysical mechanism requires real provenance, DN cell-type response validation, acoustic/safety inputs, and integrated DN44 rerun.",
+  "channel_celltype_pair_count": 6,
+  "real_fit_pass_count": 0,
+  "software_path_fit_pass_count": 0,
+  "all_real_channel_fits_pass": false,
+  "nonzero_trace_summary_count": 0,
+  "real_nonzero_trace_summary_count": 0,
+  "all_default_currents_zero": true,
+  "may_update_dn41_real_channel_gate": false,
+  "may_update_dn44_integrated_gate": false,
+  "mechanism_calibrated_accepted_count": 0,
+  "blocked_pairs": [
+    "TRPC6:DN_E",
+    "TRPC6:DN_I_local",
+    "TRPC6:DN_I_NO",
+    "Piezo1:DN_E",
+    "Piezo1:DN_I_local",
+    "Piezo1:DN_I_NO"
+  ],
+  "dn41_prior_all_channel_fits_pass": false,
+  "dn46_prior_all_real_input_blocks_pass": false,
+  "literature_support_boundary": {
+    "TRPC6": "Matsushita et al., PNAS 2024 supports TRPC6 as a mechanosensitive ultrasound neuromodulation candidate, not DN-specific parameter values.",
+    "Piezo1": "Zhu et al., PNAS 2023 supports Piezo1 mechanosensitivity in ultrasound contexts, not DN-specific response calibration.",
+    "Ca_amplification": "Yoo et al., Nature Communications 2022 supports mechanosensitive Ca/channel amplification logic, not a fitted DN model."
+  },
+  "next_required_action": [
+    "Fill DN_E/DN_I_local/DN_I_NO channel-fit CSV with experimental_fit or validated_high_fidelity_model provenance.",
+    "Keep pressure values inside valid_pressure_min/max; reject otherwise.",
+    "Pass DN42 response ingest before using generated currents as network perturbations.",
+    "Run DN44 integrated gate only after DN40/DN41/DN42/DN43 all pass."
+  ]
+}

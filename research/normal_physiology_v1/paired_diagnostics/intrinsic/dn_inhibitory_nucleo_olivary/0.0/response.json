@@ -1,0 +1,29 @@
+{
+  "response_origin": "simulated_postsynaptic_or_intrinsic_response",
+  "evidence_level": "unvalidated_diagnostic",
+  "source_assets": {
+    "configuration": "/root/work/DN_SCA_TUS_open_source/models/mainline/normal_v2.yaml",
+    "configuration_sha256": "f1e4ad9bc228985efa35425da51b0a2c2b214ba75a12bd921468eefcd426363e",
+    "parameters": "/root/work/DN_SCA_TUS_open_source/models/mainline/normal_v2_parameters.json",
+    "parameters_sha256": "c818cff72990a022f19215ad3536e780de73a3973f13b269c88ca8492938910e"
+  },
+  "effective_parameters": {
+    "I_e": -9.0,
+    "g_Ca_T": 0.0,
+    "g_AHP": 1.5,
+    "tau_syn2": 1.14
+  },
+  "cell_type": "dn_inhibitory_nucleo_olivary",
+  "current_delta_pA": 0.0,
+  "metrics": {
+    "rate_hz": 20.0,
+    "first_spike_latency_ms": 44.5,
+    "isi_median_ms": 49.60000000000002,
+    "isi_cv": 0.05792888520111667,
+    "isi_cv2": 0.06552702865149107,
+    "isi_count": 49,
+    "burst_fraction": 0.0
+  },
+  "raw_response": "/root/work/DN_SCA_TUS_open_source/research/normal_physiology_v1/paired_diagnostics/intrinsic/dn_inhibitory_nucleo_olivary/0.0/response.npz",
+  "raw_sha256": "88f18d3d02f5c9cc0d8626de3a45f63b652e066eff289d11e9ad52ffca30858f"
+}

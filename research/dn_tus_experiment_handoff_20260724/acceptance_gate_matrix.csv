@@ -1,0 +1,12 @@
+gate,operator,threshold,unit,blocking_action
+dn_coverage,greater_than_or_equal,0.90,fraction,block_formal_acoustic_field
+pc_p95_to_dn_p50,less_than_or_equal,0.25,ratio,block_dn_specific_claim
+temperature_rise,less_than_or_equal,1.0,degC,stop_parameter_window
+mechanical_index,less_than_or_equal,1.9,index,stop_parameter_window
+off_focus_fraction,less_than_or_equal,0.25,fraction_of_dn_focus,block_spatial_specificity
+mechanism_reduction,greater_than_or_equal,0.50,fraction,drop_mechanism_identity
+cells_per_subtype,greater_than_or_equal,10,count,block_formal_response_surface
+animals_per_subtype,greater_than_or_equal,5,count,block_formal_response_surface
+direct_parameter_sets_per_subtype,greater_than_or_equal,2,count,block_formal_response_surface
+paired_network_runs,equal,10,count,block_paired_n10_gate
+sensory_to_direct,less_than,1.0,ratio,block_direct_dn_candidate

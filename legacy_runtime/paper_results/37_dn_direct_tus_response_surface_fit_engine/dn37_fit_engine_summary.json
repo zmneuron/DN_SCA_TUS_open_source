@@ -1,0 +1,20 @@
+{
+  "generated_at_utc": "2026-06-14T17:05:52Z",
+  "module": "37_dn_direct_tus_response_surface_fit_engine",
+  "seed": 370001,
+  "input_path": "source-workspace:\\paper_results\\37_dn_direct_tus_response_surface_fit_engine\\dn_cell_type_response_data.csv",
+  "input_rows": 0,
+  "claim_boundary": "response-surface fit engine only; fitted result is valid only for DN36-compatible real data",
+  "fit_pass_all_cell_types": false,
+  "fit_status_by_cell_type": {
+    "DN_E": "blocked_contract_failed",
+    "DN_I_local": "blocked_contract_failed",
+    "DN_I_NO": "blocked_contract_failed"
+  },
+  "blocked_or_failed": [
+    "DN_E",
+    "DN_I_local",
+    "DN_I_NO"
+  ],
+  "next_required_data": "Provide DN36-compatible real calcium/ephys response table; do not use DN30 proxy data as real fit input."
+}

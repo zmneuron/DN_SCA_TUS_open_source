@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "as_of_date": "2026-07-17",
+  "passed": true,
+  "formal_candidate_ready": false,
+  "formal_status": "blocked_missing_dn_subtype_ultrasound_data",
+  "checks": {
+    "literature_at_least_60": true,
+    "original_research_at_least_35": true,
+    "years_2024_2026_at_least_10": true,
+    "deep_cerebellar_present": true,
+    "channel_mechanism_present": true,
+    "confound_present": true,
+    "required_literature_fields_present": true,
+    "all_formal_dn_subtype_transfer_blocked": true,
+    "all_channel_priors_fail_closed": true,
+    "three_dn_subtypes_have_zero_qualifying_points": true,
+    "all_required_outputs_present": true
+  },
+  "counts": {
+    "literature": 99,
+    "original_research": 53,
+    "years_2024_2026": 14,
+    "categories": {
+      "channel_mechanism": 12,
+      "confound_acoustics_safety": 16,
+      "deep_cerebellar": 42,
+      "glia_gaba": 1,
+      "normal_dn_or_cerebellar_physiology": 9,
+      "ultrasound_neuromodulation": 19
+    },
+    "qualifying_dn_e_points": 0,
+    "qualifying_dn_i_local_points": 0,
+    "qualifying_dn_i_no_points": 0
+  }
+}

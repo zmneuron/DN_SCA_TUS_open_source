@@ -1,0 +1,76 @@
+{
+  "gate": "G2",
+  "status": "incomplete",
+  "passed": false,
+  "date_Asia_Taipei": "2026-10-11",
+  "revision": "normal_physiology_v2",
+  "completed_diagnostics": {
+    "fixed_conditions": 64,
+    "synaptic": 36,
+    "timing": 24,
+    "kernel_numerical": 4,
+    "main_execution": {
+      "new_simulations": 62,
+      "reused_responses": 2,
+      "case_limit": 64
+    },
+    "additional_early_readout_probe": 1
+  },
+  "tests": {
+    "tests": 44,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "passed": 44
+  },
+  "engineering_checks": {
+    "passed": true,
+    "event_law_max_error_nS": 3.0991875732411245e-13,
+    "kernel_max_relative_residual": 2.8094836566428517e-13,
+    "current_law_max_error_pA": 5.684341886080802e-14
+  },
+  "actual_input_controls_verified": true,
+  "reuse_verified": true,
+  "protected_assets_verified": true,
+  "protected_asset_count": 31,
+  "previous_G2_report_unchanged": true,
+  "physiology_validation": "not_evaluated_against_qualified_heldout_targets",
+  "qualified_heldout_target_count": 0,
+  "calibration_executed": false,
+  "normal_candidate_frozen": false,
+  "normal_parameters_modified": false,
+  "ultrasound_enabled": false,
+  "work_package_progress": {
+    "S2-01": "11 prior sources retained from v1; reference-domain and independent target selection incomplete",
+    "S2-02": "v1 intrinsic/rebound raw responses retained; v2 adds actual synaptic-state recordings",
+    "S2-03": "11 configured pathways, startup controls, paired pulses, train/recovery and NEST event-law checks executed; biological waveform validation pending",
+    "S2-04": "matched PC inputs, no-pause, circular-shuffle, source-cut and common-MF controls executed in one-DN probes; full PC-DN-IO circuit pending",
+    "S2-05": "no parameter fitting without source-qualified training targets",
+    "S2-06": "four kernel step comparisons passed implementation checks; final neuron/network convergence and independent physiology pending"
+  },
+  "findings": [
+    {
+      "id": "startup_x0",
+      "result": "first response zero for PC-DN_E and MF-DN_E fast/slow; conditioning and recovery now explicit",
+      "scope": "actual NEST response"
+    },
+    {
+      "id": "overlap_corrected",
+      "result": "PC PPR about 0.816 across three DN classes at 50 ms despite different kernels",
+      "scope": "measured configured STP; not a biological benchmark"
+    },
+    {
+      "id": "common_input",
+      "result": "MF input with PC disconnected still gives event-window increments of 26.67 to 40 Hz",
+      "scope": "three fixed computational seeds under synthetic input"
+    }
+  ],
+  "next_requirements": [
+    "condition-matched independent physiology",
+    "local inhibitory and NO identity",
+    "full PC-DN-IO circuit specificity",
+    "final-candidate neuron/network numerical convergence"
+  ],
+  "raw_response_index": "execution_ledger.json",
+  "statistics": "Within-seed events and computational seeds are not animal replication"
+}

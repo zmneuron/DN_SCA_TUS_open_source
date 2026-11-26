@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/root/work/DN_SCA_TUS_open_source/scripts/research/verify_modeling_revision_nest.py", line 102, in <module>
+    main()
+  File "/root/work/DN_SCA_TUS_open_source/scripts/research/verify_modeling_revision_nest.py", line 59, in main
+    _, _, _, _, metadata = runtime.inject_mechanistic_tus(nest, gids, mode=mode, config={}, runtime_plan=plan)
+  File "/root/work/DN_SCA_TUS_open_source/legacy_runtime/run_batch_tus.py", line 1277, in inject_mechanistic_tus
+    effective_parameters = apply_mechanistic_reversals(nest_instance, type_to_gids, plan)
+  File "/root/work/DN_SCA_TUS_open_source/legacy_runtime/run_batch_tus.py", line 1171, in apply_mechanistic_reversals
+    nodes = nest_instance.NodeCollection([int(gid) for gid in type_to_gids[cell_type]])
+  File "/root/work/DN_SCA_TUS_open_source/legacy_runtime/run_batch_tus.py", line 1171, in <listcomp>
+    nodes = nest_instance.NodeCollection([int(gid) for gid in type_to_gids[cell_type]])
+TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NodeCollection'

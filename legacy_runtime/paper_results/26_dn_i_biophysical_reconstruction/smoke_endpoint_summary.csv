@@ -1,0 +1,4 @@
+﻿stage,n_runs,cell_type,metric,normal_endpoint_median_hz,sca_endpoint_median_hz,tus_endpoint_median_hz,endpoint_closer_to_normal,normal_population_mean_hz,sca_population_mean_hz,tus_population_mean_hz,normal_active_median_hz,sca_active_median_hz,tus_active_median_hz,normal_active_fraction,sca_active_fraction,tus_active_fraction,endpoint_policy,active_policy
+smoke,1,Purkinje Cell,mfr_hz,57.5,25.0,45.0,True,58.34722222222222,25.77777777777778,45.263888888888886,57.5,25.0,45.0,1.0,1.0,1.0,population_with_silent_zero_fill,active_window_active_only
+smoke,1,DN Excitatory,mfr_hz,47.5,62.5,52.5,True,47.6,60.848214285714285,52.220982142857146,47.5,62.5,52.5,1.0,1.0,1.0,population_with_silent_zero_fill,active_window_active_only
+smoke,1,DN Inhibitory,mfr_hz,2.5,2.5,2.5,True,13.181818181818182,17.29020979020979,16.04895104895105,17.5,20.0,17.5,0.5594405594405595,0.5664335664335665,0.5664335664335665,population_with_silent_zero_fill,active_window_active_only

@@ -1,0 +1,33 @@
+HTTP/1.1 302 Found
+Server: nginx
+Date: Sun, 02 Aug 2026 15:08:24 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 0
+Location: https://api.osf.io/v2/nodes/4qsed/
+Vary: Accept, Cookie, origin
+Allow: GET, HEAD, OPTIONS
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+X-Frame-Options: DENY
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Expires: -1
+Pragma: no-cache
+Via: 1.1 google
+Alt-Svc: h3=":443"; ma=2592000
+
+HTTP/1.1 401 Unauthorized
+Server: nginx
+Date: Sun, 02 Aug 2026 15:08:25 GMT
+Content-Type: application/vnd.api+json; charset=utf-8
+Content-Length: 96
+WWW-Authenticate: Documentation realm="api"
+Vary: Accept, Cookie, origin
+Allow: GET, PUT, PATCH, DELETE, HEAD, OPTIONS
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+X-Frame-Options: DENY
+Via: 1.1 google
+Alt-Svc: h3=":443"; ma=2592000
+

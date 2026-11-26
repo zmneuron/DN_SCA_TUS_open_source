@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "asset_type": "dn_tus_sensory_drive_calibration",
+  "mechanism_id": "ultrasound_sensory_drive",
+  "status": "blocked_hypothesis_only",
+  "evidence_level": "hypothesis_only",
+  "parameters": {
+    "latency_ms": 12.0,
+    "rise_tau_ms": 20.0,
+    "recovery_tau_ms": 180.0,
+    "adaptation_tau_ms": 400.0,
+    "drive_scale": 1.0,
+    "network_entry": "mossy_fiber_brainstem_proxy",
+    "supported_modes": ["direct_only", "sensory_only", "combined", "all_off"]
+  },
+  "evidence_hull": {
+    "pressure_peak_kpa": [100.0, 300.0],
+    "carrier_freq_hz": [500000.0, 500000.0],
+    "prf_hz": [500.0, 1000.0],
+    "duty_cycle": [0.1, 0.3],
+    "pulse_width_ms": [0.1, 0.3],
+    "train_duration_ms": [250.0, 1500.0],
+    "inter_train_interval_ms": [1000.0, 2000.0],
+    "phase_rad": [0.0, 0.0]
+  },
+  "evidence_ids": [
+    "PMID:29804920",
+    "PMID:30880027"
+  ],
+  "claim_boundary": "Auditory and sensory confound timing prior; not a calibrated DN sensory pathway or Tier A DN subtype response",
+  "candidate_registry_use_allowed": false,
+  "extrapolation_allowed": false
+}

@@ -1,0 +1,69 @@
+{
+  "contract_version": "v58.1",
+  "status": "frozen_before_coordinate_reproduction_metrics",
+  "frozen_date": "2026-08-02",
+  "purpose": "Validate a source-faithful implementation of Nutil v2 point-coordinate export before any WHS v4 coordinate reprocessing pilot.",
+  "fixture": {
+    "animal_id": "25205",
+    "section_id": "s026",
+    "atlas_version": "WHS Atlas Rat v2",
+    "input_segmentation": "raw/s026_input_FinalSegmentation.png",
+    "grouped_report_image": "raw/ext-d000008_PVRat_25205_Samp1_resize15__s026_thumbnail_FinalSegmentation.png",
+    "anchoring_xml": "raw/25205_PVRat_attemptArthur_curIEB.xml",
+    "official_point_cloud": "raw/3D_slice__s026.json",
+    "official_object_table": "raw/Rat_25205_quantifier_IEB_Objects__s026.csv"
+  },
+  "fixture_sha256": {
+    "raw/s026_input_FinalSegmentation.png": "09bed46c41f985b467f4e73ca7fad05c5b84e05d31b28f7f7978733fb6869628",
+    "raw/ext-d000008_PVRat_25205_Samp1_resize15__s026_thumbnail_FinalSegmentation.png": "17c7af0e00264f6cf6151b7b102d645dc33b74bd165d4be89f1fa54a87b9ec9f",
+    "raw/25205_PVRat_attemptArthur_curIEB.xml": "a81474c9acc84f312429893c3d02ee8540bb64e9bdf28e33f75a43a262ce80e0",
+    "raw/3D_slice__s026.json": "32f538a52126652d2d672dcf3d0f98d5e3b82067d90b3a8b34cf596dde14fdd1",
+    "raw/Rat_25205_quantifier_IEB_Objects__s026.csv": "4abcdcc85a471d8d490edc51d0c985f07878a4e52949193180b84b7a6d78f752"
+  },
+  "source_snapshots": {
+    "nutil_commit": "a19f3bca40d279a4beb708881ce8a1e724589a86",
+    "quicknii_commit": "ecdba628cc81935b31cd2b27b836c2a9555ce8e0",
+    "visualign_commit": "fee5f3d90fc53f15461aae7682fc041a9df77d1f",
+    "coordinate_transform_sha256": "df90a3181245a8c31ab3c906645b95d5fd7ad6290cd9efd6fb963a29d8e44750",
+    "report_sha256": "5e6b33e85cc30ce47af5ec3ff04d3a6f90f63bc1fafe69f039e4bf8b571549e8",
+    "xmlanchor_sha256": "b2ee71c672c0921b4d7815bf9ccf6ab383d7e336546ad2a850b642ceac9d529b"
+  },
+  "source_faithful_rules": {
+    "component_connectivity": 4,
+    "extraction_rgb": [0, 0, 0],
+    "channel_tolerance": 2,
+    "minimum_object_pixels": 4,
+    "exclude_outer_image_border": true,
+    "retain_only_pixels_assigned_to_report_groups": true,
+    "xml_numeric_parse": "IEEE-754 float32, matching QVariant::toFloat",
+    "projection_arithmetic": "float32 at QVector/QMatrix boundaries",
+    "coordinate_serialization": "Qt QString::number(float) default general format with six significant digits"
+  },
+  "metrics": {
+    "point_count_relative_difference": "absolute(computed_count-official_count)/official_count",
+    "exact_serialized_match_fraction": "multiset intersection of Qt-default serialized XYZ triplets divided by official_count",
+    "nearest_neighbor_distance": "Euclidean distance in WHS atlas voxel-coordinate units from each official point to the computed point set",
+    "coordinate_extent_absolute_difference": "absolute difference between computed and official per-axis minima and maxima"
+  },
+  "pre_registered_thresholds": {
+    "point_count_relative_difference_max": 0.001,
+    "nearest_neighbor_median_atlas_voxels_max": 0.1,
+    "nearest_neighbor_p95_atlas_voxels_max": 0.5,
+    "coordinate_formula_reproduced_requires_all_thresholds": true
+  },
+  "allowed_use": {
+    "v2_coordinate_software_validation": true,
+    "v4_linear_pilot_after_v2_pass": true,
+    "v4_full_reprocessing_requires_nonlinear_marker_transform": true,
+    "pv_spatial_trend_only": true
+  },
+  "prohibited_claims": {
+    "purkinje_cell_identity": true,
+    "purkinje_soma_layer_mask": true,
+    "biological_mechanism_validation": true,
+    "direct_DN_parameter_optimization": true,
+    "formal_candidate_promotion": true,
+    "cross_atlas_version_coordinate_reuse": true,
+    "linear_transform_as_complete_v4_reprocessing": true
+  }
+}
