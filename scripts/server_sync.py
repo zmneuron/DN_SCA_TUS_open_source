@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 import time
@@ -98,7 +99,7 @@ def stable(s):
 
 def eligible(p):
     q = Path(p)
-    return not (q.is_symlink() or any(c in {".git", "__pycache__", ".pytest_cache", ".ssh"} or
+    return not (q.resolve() != Path.cwd() / q or any(c in {".git", "__pycache__", ".pytest_cache", ".ssh"} or
                  c.endswith((".gz.parts", ".egg-info")) or c.startswith(".dnsca-") for c in q.parts)
                 or q.suffix.lower() in {".key", ".pem", ".swp", ".pyc", ".tmp", ".part"}
                 or q.name in {".env", ".netrc", ".git-credentials", "id_rsa", "id_ed25519"}
@@ -126,7 +127,7 @@ def repository_busy(gd):
                                             "rebase-merge", "rebase-apply", "sequencer"))
 
 
-def check_source(changes, removed, head, stamps):
+def check_source(changes, removed, head, stamps, committed):
     """Prepare a separate index, then publish it only while HEAD and the real index are unchanged."""
     gd = Path(os.fsdecode(git("rev-parse", "--absolute-git-dir")).strip())
     if repository_busy(gd):
@@ -143,7 +144,7 @@ def check_source(changes, removed, head, stamps):
         old = git("show", head + ":" + MANIFEST)
         hashes = {n: h for h, n in (line.split("  ", 1) for line in old.decode().splitlines())}
         indexed = set(names(git("ls-files", "-z", env=env)))
-        for p in changes - {MANIFEST}:
+        for p in (changes | committed) - {MANIFEST}:
             if p not in indexed:
                 hashes.pop(p, None)
             else:
@@ -163,15 +164,21 @@ def check_source(changes, removed, head, stamps):
         os.close(fd)
         try:
             current = git("rev-parse", "HEAD").decode().strip()
+            staged = set(names(git("diff", "--cached", "--no-renames", "--name-only", "-z", head)))
             if (current != head or repository_busy(gd) or
                     git("symbolic-ref", "--short", "HEAD").strip() != b"main" or
-                    git("diff", "--cached", "--name-only", "-z", head) or
+                    staged.intersection(changes | {MANIFEST}) or
                     any(stamp(p) != initial for p, initial in stamps.items())):
                 return
             if tree != git("rev-parse", head + "^{tree}").decode().strip():
                 commit = git("commit-tree", tree, "-p", head, "-m", "Sync server project changes").decode().strip()
+                # Apply only the published paths to the real index. Other staged blobs stay staged.
+                merged = Path(work) / "merged-index"
+                shutil.copyfile(gd / "index", merged)
+                git("reset", "-q", commit, "--pathspec-from-file=-", "--pathspec-file-nul",
+                    data=path_list(sorted(changes | {MANIFEST})), env=dict(env, GIT_INDEX_FILE=str(merged)))
                 git("update-ref", "-m", "DN-SCA-TUS server sync", "refs/heads/main", commit, head)
-                os.replace(tmp, gd / "index")
+                os.replace(merged, gd / "index")
             if not Path(MANIFEST).exists() or Path(MANIFEST).read_bytes() != manifest:
                 atomic(Path(MANIFEST), manifest)
         finally:
@@ -183,10 +190,9 @@ def sync_code():
     status = names(git("--no-optional-locks", "status", "--porcelain=v1", "-z", "--no-renames", "-uall"))
     base, live = index()
     changes, removed, stamps = set(), set(), {}
-    staged = any(row[0] not in " ?" for row in status)
     for row in status:
         p = row[3:]
-        if staged or not eligible(p):
+        if row[0] not in " ?" or not eligible(p):
             continue
         s = stamp(p)
         if not stable(s) or (s and not Path(p).is_file()):
@@ -203,8 +209,9 @@ def sync_code():
     if not changes and head == remote:
         return
     ensure_private()
-    if changes:
-        check_source(changes, removed, head, stamps)
+    committed = set(names(git("diff", "--no-renames", "--name-only", "-z", remote, head))) if head != remote else set()
+    if changes or committed:
+        check_source(changes, removed, head, stamps, committed)
     tip = git("rev-parse", "refs/heads/main").decode().strip()
     if tip != remote:
         git("push", "--porcelain", "origin", tip + ":refs/heads/main")
@@ -291,7 +298,9 @@ def upload_bundle(files, metadata):
 
 def sync_data():
     cachepath = STATE / "file-stamps.json"
-    cache = json.loads(cachepath.read_bytes()) if cachepath.exists() else {}
+    catalog_hash = checksum(BASE) + (checksum(LIVE) if LIVE.exists() else "")
+    saved = json.loads(cachepath.read_bytes()) if cachepath.exists() else {}
+    cache = saved.get("files", {}) if saved.get("catalog_hash") == catalog_hash else {}
     base, live = index()
     patches, changed_at, unchanged = {}, {}, {}
     for p in archive_paths(base, live):
@@ -331,7 +340,8 @@ def sync_data():
         cache.update(changed_at)
         print("Indexed", len(patches), "data changes", flush=True)
     if unchanged or patches:
-        write_json(cachepath, cache)
+        write_json(cachepath, {"catalog_hash": checksum(BASE) + (checksum(LIVE) if LIVE.exists() else ""),
+                               "files": cache})
 
 
 def main():
