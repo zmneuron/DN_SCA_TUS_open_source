@@ -38,6 +38,10 @@ trial:
   steady_interval_s: [10, 52]
   ramp_down_s: [52, 55]
   max_perturbations: 1
+  randomization_unit: eligible_detected_TD0_before_command
+  record_delivery: [qualification_time, assignment, command, physical_delivery, technical_missing_reason]
+  primary_risk_denominator: eligible_randomized_trials_with_delivery_failures_retained_and_missingness_reported
+  secondary_per_delivery_analysis: true
   eligibility_history_strides_candidates: [3, 4, 5]
   proposed_pretrigger_speed_tolerance_fraction: 0.10
   pretrigger_eligibility_only: true
@@ -75,7 +79,10 @@ endpoint:
   target_rung_assignment: prev_rung_id_plus_development_frozen_stride_rule
   target_rung_visible_to_scorer_only: true
   geometry_and_events:
-    named_events: [TD_video, TD_load, first_crossing, t_confirm, TD1_method, LO0]
+    named_events: [TD_video, TD_load, t_try, first_crossing, t_touch, t_confirm, TD1, TD1_method, LO0]
+    attempt_rule: frozen_visual_paw_speed_profile_and_paw_rung_geometry
+    first_crossing: optional_downward_paw_crossing_of_rung_top_recorded_separately
+    t_touch: first_actual_contact_including_graze
     main_event_method_locked_before_blind: null
     register_before_outcome: [target_rung_id, target_rule_version, toe_pad_landmark, wheel_local_axis]
     record_actual_rung_and_decomposition: [r_hit, p_pad_m, p_hit_center_m, p_target_center_m, shared_unit_tangent, continuous_error_mm, within_hit_error_mm, hit_to_target_offset_mm]
