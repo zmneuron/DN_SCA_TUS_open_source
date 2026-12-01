@@ -86,8 +86,10 @@ endpoint:
     video_force_event_agreement_ms: null
   no_touchdown: missing_continuous_outcome_with_separate_failure_probability
   tracking_failure: technical_missing
-  key_neural_readout: right_cerebellar_recipient_VL_phase_specific_excess_spike_probability
-  neural_readout_context: [conditional_probability_in_natural_trials, evoked_probability_after_verified_terminal_intervention]
+  key_neural_readout: conditional_VL_spike_probability
+  key_neural_contrast: phase_specific_excess_over_matched_pseudo_events_in_right_cerebellar_recipient_VL
+  experimental_intervention_readout: intervention_evoked_VL_probability
+  intervention_readout_requires: verified_terminal_intervention_with_matched_sham
   core_muscles: [left_biceps_brachii, left_triceps_brachii]
   primary_holdout: both_new_animals_and_new_perturbation_waveform_at_fixed_transition_duration
   same_heldout_animals_known_condition: [minus_2_mm, plus_2_mm, zero, sham]
