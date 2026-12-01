@@ -120,6 +120,41 @@ def snapshot(output, scratch):
         audit["expected_after_fast"] = {"0": {"1.25": int((receptor == 0).sum())}, "2": audit["initial_weights_by_receptor"]["2"]}
         audit["expected_after_slow"] = {"0": {"1.25": int((receptor == 0).sum())}, "2": {"1.75": int((receptor == 2).sum())}}
         audit["independent_override_passed"] = audit["expected_after_fast"] == audit["after_setting_fast_only_1.25"] and audit["expected_after_slow"] == audit["after_setting_slow_only_1.75"]
+        # Proposed repair for the audited backend: single full-length write retaining every non-target weight.
+        # Require exact cardinality before writing; compare raw values afterward.
+        def guarded_port_write(port, new_value, expected_n):
+            current = np.atleast_1d(mf_edges.get("weight")).astype(float)
+            raw_port = np.atleast_1d(mf_edges.get("receptor"))
+            selected = raw_port == port
+            if current.shape != raw_port.shape or expected_n <= 0 or int(selected.sum()) != expected_n:
+                raise ValueError("Unexpected number of connections for requested receptor")
+            requested = np.where(selected, new_value, current)
+            mf_edges.set(weight=requested.tolist())
+            if not np.array_equal(np.atleast_1d(mf_edges.get("weight")), requested):
+                raise RuntimeError("Port-isolated weight write failed readback")
+
+        n_fast = int((receptor == 0).sum())
+        n_slow = int((receptor == 2).sum())
+        # Return the disposable graph to its original values before trying this alternative.
+        mf_edges.set(weight=1.5)
+        guarded_port_write(0, 1.25, n_fast)
+        audit["guarded_after_fast"] = weights()
+        guarded_port_write(2, 1.75, n_slow)
+        audit["guarded_after_slow"] = weights()
+        weights_before_missing = weights()
+        try:
+            guarded_port_write(99, 6.25, 1)
+        except ValueError:
+            audit["absent_port_rejected_without_mutation"] = weights_before_missing == weights()
+        else:
+            raise RuntimeError("Absent receptor was accepted")
+        audit["guarded_write_passed"] = (
+            audit["guarded_after_fast"] == audit["expected_after_fast"]
+            and audit["guarded_after_slow"] == audit["expected_after_slow"]
+            and audit["absent_port_rejected_without_mutation"]
+        )
+        if not audit["guarded_write_passed"]:
+            raise RuntimeError("Guarded write changed an unintended receptor or connection")
         probe["MF_port_counterfactual"] = audit
         output.write_text(json.dumps(probe, ensure_ascii=False, indent=2) + "\n")
         raise SnapshotComplete()
