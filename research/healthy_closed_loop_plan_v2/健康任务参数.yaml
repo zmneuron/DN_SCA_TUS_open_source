@@ -1,0 +1,112 @@
+schema_version: 1
+plan_id: healthy_rung_left_forepaw_v2
+status: design_and_bench_only
+existing_reference_model: mainline.normal_v2_candidate
+# 这是方案输入示例。新增参数不属于现有 dnsca CLI 的配置接口。
+provenance:
+  apparatus: "NB011 Methods, https://doi.org/10.1038/s41467-026-74823-1"
+  derived: "速度、时间、量化和扰动数量级均使用 SI 换算；几何以实测逐档坐标替换。"
+  engineering: "拟定队列、扰动、求解步长、简化规模与开发夹具；锁定前须台架与先导确认。"
+  unresolved: "null 表示必须测量/识别后才可作为生理输入。不得用零值隐式填充。"
+cohort:
+  proposed_age_weeks: [8, 16]
+  proposed_strain: C57BL/6J
+  sex: [female, male]
+  state: awake_head_fixed_trained
+  tracking_paw: left_fore
+  comparison_states: [quiet_awake, steady_walk, unexpected_perturbation]
+  separate_marker_controls: true
+  record: [animal_id, session_id, strain, genotype, sex, age_days, mass_g, training_day, tag_method, histology_id]
+wheel:
+  n_rungs: 48
+  nominal_rung_pitch_mm: 16.5
+  bar_diameter_mm: 3
+  bar_length_mm: 80
+  reported_outer_circumference_mm: 804
+  encoder_reported_pulses_per_turn: 2048
+  effective_counts_per_turn_measured: null
+  measured_rung_centers_file: null
+  base_surface_speed_mm_per_s: 74.9
+  illumination: infrared_in_dark
+  training_reference_habituation_sessions: 4
+  training_reference_habituation_days: 2
+trial:
+  duration_s: 60
+  free_start_s: [0, 6]
+  engagement_s: 6
+  ramp_up_s: [7, 10]
+  steady_interval_s: [10, 52]
+  ramp_down_s: [52, 55]
+  max_perturbations: 1
+  eligibility_history_strides_candidates: [3, 4, 5]
+  proposed_pretrigger_speed_tolerance_fraction: 0.10
+  min_contact_dwell_ms: null
+  washout_and_stability_criterion: null
+perturbation:
+  trigger: online_observed_TD0_left_fore
+  direction_positive: tangent_toward_nose
+  command_shape: quintic_position_step_return_to_base_velocity
+  transition_ms: 100
+  development_displacements_mm: [-2, 0, 2]
+  heldout_novel_displacements_mm: [-3, 3]
+  heldout_reference_displacement_mm: 0
+  physical_onset: encoder_phase_departure_from_loadmatched_control
+  score_before_any_reset: true
+  independent_sham_sound: true
+endpoint:
+  primary: signed_tangential_paw_pad_center_minus_preregistered_rung_center_at_next_same_paw_touchdown_mm
+  target_rung_assignment: prev_rung_id_plus_development_frozen_stride_rule
+  target_rung_visible_to_scorer_only: true
+  no_touchdown: missing_continuous_outcome_with_separate_failure_probability
+  tracking_failure: technical_missing
+  key_neural_readout: right_cerebellar_recipient_VL_phase_specific_evoked_spike_probability
+  core_muscles: [left_biceps_brachii, left_triceps_brachii]
+  primary_holdout: both_new_animals_and_new_displacement_magnitude
+development_network_fixture:
+  scope: synthetic_delivery_and_paired_scaling_only
+  # 以下新增规模/参数为工程夹具，切片或在体数据不能据此宣称已拟合。
+  per_side_additional_cells: {VL_relay: 64, TRN: 16, M1_superficial_E: 64, M1_L5_ET: 32, M1_L6_CT: 32, M1_I: 32}
+  cell_model_new_relay_cortex: iaf_cond_alpha
+  common_fixture: {C_m_pF: 200, g_L_nS: 10, E_L_mV: -70, V_initial_mV: -70, V_th_mV: -50, V_reset_mV: -65, t_ref_ms: 2, E_ex_mV: 0, E_in_mV: -80, tau_ex_ms: 1, tau_in_ms: 3}
+  connection_rule: fixed_indegree_without_autapses_or_duplicate_pairs
+  # source/target/符号/每靶独立来源数/软件延迟ms/单事件开发权重绝对值nS；由适配器按受体和后端符号翻译。
+  # 仅测试连通与极性；未选择的侧支/旁路仍按独立身份登记。
+  example_edges:
+    - [Lat_E_to_VL, contralateral_VL_relay, excitatory, 12, 3.0, 1.0]
+    - [VL_relay, ipsilateral_M1_superficial_E, excitatory, 8, 2.0, 1.0]
+    - [VL_relay, ipsilateral_M1_L5_ET, excitatory, 8, 2.0, 1.0]
+    - [M1_superficial_E, ipsilateral_M1_L5_ET, excitatory, 8, 1.0, 1.0]
+    - [M1_superficial_E, ipsilateral_M1_L6_CT, excitatory, 8, 1.0, 1.0]
+    - [M1_superficial_E, ipsilateral_M1_I, excitatory, 8, 1.0, 1.0]
+    - [M1_I, ipsilateral_M1_L5_ET, inhibitory, 8, 1.0, 1.5]
+    - [M1_L6_CT, ipsilateral_VL_relay, excitatory, 8, 3.0, 0.5]
+    - [M1_L6_CT, ipsilateral_TRN, excitatory, 8, 2.0, 1.0]
+    - [TRN, ipsilateral_VL_relay, inhibitory, 6, 2.0, 1.5]
+  single_joint: {degrees_of_freedom: 1, antagonist_pools: 2, representative_units_per_pool: 8}
+  threshold_and_polarity_test: compare_pulse_vs_no_pulse_at_matched_pretarget_voltage
+  L6_and_Lat_synapse_dynamics_formal: fit_separately_to_appropriate_train_and_recovery_data
+clock:
+  neural_step_ms: 0.1
+  physics_step_ms_development: 0.25
+  exchange_ms_development: 0.5
+  exact_master_tick_ms: 0.05
+  neural_refinement_ms: 0.05
+  physics_refinement_ms: 0.125
+  exchange_refinement_ms: 0.25
+  refined_master_tick_ms: 0.025
+  source_emission_must_be_strictly_future: true
+  events_uniqueness: [source_gid, spike_sequence, target_edge_id]
+  experimental_sample_rates: read_hardware_and_time_axis_per_session
+controls:
+  models: [M0_spinal_body, MR_add_slow_rate, MP_add_phase]
+  nested_synchrony: conditional_on_measured_resolution
+  condition_pairing: [graph, preperturbation_history, body, environment, external_perturbation, random_streams]
+  sensitivity: [shared_MF_source_cut, static_vs_dynamic_transfer, real_vs_yoked_sensation, Lat_to_VL_terminal_cut, IPN_brainstem_control]
+lock_before_blind:
+  actual_apparatus_and_bounds: null
+  parameter_values_with_source_and_units: null
+  independent_mouse_ids_and_exclusions: null
+  phase_and_search_windows: null
+  calibration_error_tolerances_and_meaningful_effects: null
+  trained_controller_and_random_stream_manifest: null
+  planned_checks_and_prediction_file_hash: null
