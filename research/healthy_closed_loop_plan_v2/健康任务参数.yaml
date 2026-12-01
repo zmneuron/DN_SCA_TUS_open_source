@@ -94,6 +94,24 @@ clock:
   physics_refinement_ms: 0.125
   exchange_refinement_ms: 0.25
   refined_master_tick_ms: 0.025
+  # 每行按 [神经步长, 物理步长, 交换间隔, 公共整数时基] 排列，单位均为 ms。
+  # 每一块须包含整数个神经步和物理步；公共小刻度负责对齐，不能代替后端的求解步。
+  convergence_grid_ms:
+    baseline: [0.1, 0.25, 0.5, 0.05]
+    refine_neural_only: [0.05, 0.25, 0.5, 0.05]
+    refine_physics_only: [0.1, 0.125, 0.5, 0.025]
+    exchange_reference: [0.05, 0.125, 0.5, 0.025]
+    refine_exchange_only: [0.05, 0.125, 0.25, 0.025]
+  # 同一对中仅改变待检因素，使用相同输入、物理延迟和初始状态。
+  one_factor_pairs:
+    neural: [baseline, refine_neural_only]
+    physics: [baseline, refine_physics_only]
+    exchange: [exchange_reference, refine_exchange_only]
+  grid_checks:
+    check_at: before_trial_or_probe
+    arithmetic: integer_ticks_or_exact_rational_after_unit_conversion
+    required: [positive_durations, neural_physics_and_exchange_on_master_grid, exchange_divisible_by_neural_step, exchange_divisible_by_physics_step]
+    failure: reject_invalid_grid_before_advancing_either_solver
   source_emission_must_be_strictly_future: true
   events_uniqueness: [source_gid, spike_sequence, target_edge_id]
   experimental_sample_rates: read_hardware_and_time_axis_per_session
