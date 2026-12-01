@@ -1774,6 +1774,28 @@
         "1.75": 1125
       }
     },
-    "independent_override_passed": false
+    "independent_override_passed": false,
+    "expected_counts_from_scaffold": {
+      "0": 1125,
+      "2": 1125
+    },
+    "guarded_after_fast": {
+      "0": {
+        "1.25": 1125
+      },
+      "2": {
+        "1.5": 1125
+      }
+    },
+    "guarded_after_slow": {
+      "0": {
+        "1.25": 1125
+      },
+      "2": {
+        "1.75": 1125
+      }
+    },
+    "absent_port_rejected_without_mutation": true,
+    "guarded_write_passed": true
   }
 }
