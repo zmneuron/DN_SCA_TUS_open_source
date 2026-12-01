@@ -29,6 +29,8 @@
   "modules": [
     {
       "module_id": "protocol",
+      "spec_ref": "方案审查与建模补充.md#module-contracts",
+      "code_refs_status": "proposed_path_only",
       "parameter_ids": [
         "task_cue_ms",
         "apparatus_speed_profile",
@@ -52,13 +54,17 @@
       "states_initialization": "记录基线姿态、是否适应装置、训练阶段、奖励预期、速度及任务时钟。按动物共享参数与同一随机初始状态进行配对。学习任务保留训练历史及明确的休息或遗忘，急性实验冻结训练状态。将设备接触失败与生物学任务失败分开标记。",
       "outputs_connections": "向 motor_cortex 发送当前提示、尝试和目标，向 body_contact 发送装置驱动及外部负载，向 coupling_clock 发送合法切换时刻。将实际阶段、干预分配、终止原因和删失机制交给 observations 与 analysis；隔离评价器的成绩反馈。",
       "timing": "统一记录同钟秒或整数 tick。P1 分开对齐提示与自主运动启动，P2 对齐外加负载与动作，P3 按逐足触地/离地，P4/P5 按装置及终止事件。超时与恢复窗须在看留出数据前定义，另记预运行和多日训练日历。",
-      "code_refs": [],
+      "code_refs": [
+        "src/closed_loop/protocol.py"
+      ],
       "result_refs": [],
       "check_refs": [],
       "status": "planned"
     },
     {
       "module_id": "cerebellar_cortex",
+      "spec_ref": "方案审查与建模补充.md#module-contracts",
+      "code_refs_status": "proposed_path_only",
       "parameter_ids": [
         "pc_simple_rate_hz",
         "pc_complex_probability",
@@ -80,13 +86,17 @@
       "states_initialization": "按细胞和受体初始化膜电位、适应、突触资源、复杂尖峰不应期与暂停计时器。独立保存结构种子、共享 MF 源、独立背景和 CF 随机流。基线预运行后核对简单/复杂尖峰共识别及停顿。学习关闭时权重固定，开启时另行定义资格迹、时窗、LTP/LTD 上下界及初始权重。",
       "outputs_connections": "将具有细胞、微区、类型、侧别和发放时刻的 PC 抑制性轴突事件送往 cerebellar_nuclei。以来源相同的 MF/CF 事件生成必要的核侧支，各边延迟单独登记。将 SS、CS、暂停及相位对齐原始序列交给 observations；有钙成像时另建观测模型。",
       "timing": "突触电流、毫秒级同步、CS 后暂停、步周期调制、试次内学习与跨日保持各设对应窗口。神经步长和抖动精度按可分辨的最短时差做减半试验。按动物划分相位验证，钙瞬变只在该观测方式支持的时间分辨率下比较。",
-      "code_refs": [],
+      "code_refs": [
+        "src/closed_loop/cerebellar_cortex.py"
+      ],
       "result_refs": [],
       "check_refs": [],
       "status": "planned"
     },
     {
       "module_id": "cerebellar_nuclei",
+      "spec_ref": "方案审查与建模补充.md#module-contracts",
+      "code_refs_status": "proposed_path_only",
       "parameter_ids": [
         "pc_nuclear_weight",
         "pc_nuclear_indegree",
@@ -108,13 +118,17 @@
       "states_initialization": "核细胞自发放电、膜电位、门控与突触资源经静息预运行。分别报告初始化后首事件、稳定输出和左右输入平衡。连接拓扑按结构种子冻结。不同条件从同一完整状态分支，并记录删除接触后总输入电荷是否改变。",
       "outputs_connections": "Lat、IP 至对侧 motor_thalamus 按靶区投射发送兴奋事件；IP/FN 至 descending_spinal 的红核、网状或前庭分支单独发送。核橄榄抑制回到 cerebellar_cortex 的 IO，其他回返边有证据才启用。记录整细胞干预与单个末梢支路干预的不同作用范围。",
       "timing": "逐事件记源发放、到达、靶核首反应和暂停解除时间（ms）。同步/诱发反应按短窗，步态按真实周期；同一细胞在不同投射端分配不同延迟。对照同率异时序与相位置换，并检查从毫秒到稳定行为窗口的效应是否可保留。",
-      "code_refs": [],
+      "code_refs": [
+        "src/closed_loop/cerebellar_nuclei.py"
+      ],
       "result_refs": [],
       "check_refs": [],
       "status": "planned"
     },
     {
       "module_id": "motor_thalamus",
+      "spec_ref": "方案审查与建模补充.md#module-contracts",
+      "code_refs_status": "proposed_path_only",
       "parameter_ids": [
         "cerebellothalamic_weight",
         "thalamic_projection_delay_ms",
@@ -135,13 +149,17 @@
       "states_initialization": "记录中继和 TRN 静息电位、基线抑制、突触资源和可选 T 门控的初值。比较安静和任务输入背景，匹配膜电位后分别注入小脑、皮层及联合事件；按动物和记录细胞保留反应、无反应和失败数据。",
       "outputs_connections": "将中继事件（靶区、半球、目标皮层/层型、t）发送至 motor_cortex，TRN 环内保留丘脑侧支。对后期 CL→纹状体等竞争路径只登记已选且有约束的输出；该路径未实例化时将其作为推断范围。逐受区输出诱发电流、首脉冲延迟和放电概率给 observations。",
       "timing": "分别记录 EPSC 上升及衰减、短时程可塑性恢复、脉冲抵达层型、爆发间隔和运动启动时刻（ms）。起动任务区分提示锁定和动作锁定结果。用相同背景和每通道脉冲数检验异时序输入的区分能力，并记录反馈延迟。",
-      "code_refs": [],
+      "code_refs": [
+        "src/closed_loop/motor_thalamus.py"
+      ],
       "result_refs": [],
       "check_refs": [],
       "status": "planned"
     },
     {
       "module_id": "motor_cortex",
+      "spec_ref": "方案审查与建模补充.md#module-contracts",
+      "code_refs_status": "proposed_path_only",
       "parameter_ids": [
         "m1_laminar_target_mask",
         "cortical_gain_by_state",
@@ -162,13 +180,17 @@
       "states_initialization": "初始化膜电位、突触电导、适应、任务准备状态和外源背景。训练/静息状态按试次记录。独立校准健康层型的静息/诱发响应；保留无动作、错误动作和真实成功动作，避免按成功试次单独拟合动作门控。",
       "outputs_connections": "L5 ET 按投射子群向 descending_spinal 的脑干或脊髓中继发放；有依据的脑桥副本返回 cerebellar_cortex。L6 CT 和相关 L5 投射返回 motor_thalamus 与 TRN，逐边记录侧别。供 observations 保存各层单元事件与条件化群体轨迹。",
       "timing": "区分动作准备、执行与感觉回传，按提示、开始移动、接触和干预各自对齐；皮层反馈的形成及传播耗时逐边累加。延迟输入只读取已到达的历史，短窗延迟须超过同步及滤波的不确定性。",
-      "code_refs": [],
+      "code_refs": [
+        "src/closed_loop/motor_cortex.py"
+      ],
       "result_refs": [],
       "check_refs": [],
       "status": "planned"
     },
     {
       "module_id": "descending_spinal",
+      "spec_ref": "方案审查与建模补充.md#module-contracts",
+      "code_refs_status": "proposed_path_only",
       "parameter_ids": [
         "descending_weight",
         "brainstem_feedback_gain",
@@ -192,13 +214,17 @@
       "states_initialization": "单关节初始化屈伸状态、MN 阈值与复位、张力和反射队列；四肢期增加各肢相位、节律群激活和脑干姿态估计。下行和感觉通道从各自延迟队列开始。记录配对初始相位，并检查初始姿势或强制节律对结果的影响。",
       "outputs_connections": "向 motor_units 提供解剖定位的 α-MN/单位 ID 与发放时刻，保留直接皮层调制、中继修正、节律输出及反射贡献。送往感觉系统的脊髓小脑信息以独立来源和真实延迟返回 cerebellar_cortex。将中间驱动与相位重置交给 observations。",
       "timing": "区分皮层/脑干传入、局部反射和经皮层的感觉回返，分别测事件到 MN 的潜伏期。用触地、卸载、短暂外扰测试状态依赖的相位响应；自然步频由数据约束。P2 的单关节任务可离线验证 MN 与力学接口后再开启反馈。",
-      "code_refs": [],
+      "code_refs": [
+        "src/closed_loop/descending_spinal.py"
+      ],
       "result_refs": [],
       "check_refs": [],
       "status": "planned"
     },
     {
       "module_id": "motor_units",
+      "spec_ref": "方案审查与建模补充.md#module-contracts",
+      "code_refs_status": "proposed_path_only",
       "parameter_ids": [
         "motor_unit_twitch_peak_n",
         "motor_unit_twitch_peak_time_ms",
@@ -220,13 +246,17 @@
       "states_initialization": "初始化募集阈值、残余抽搐、饱和状态及基线激活。配对条件共用单位人口、募集顺序和初始负载。若引入疲劳，另登记发生与恢复时常、跨试次传递和独立观测；固定训练状态的首次比较保留静息基线。",
       "outputs_connections": "向 body_contact 提供逐肌激活 a（无量纲）供唯一的力–长、力–速和肌腱计算使用，另输出等长主动目标力（N）用于标定。带单位标记的发放事件送往 observations 的 MUAP 观测支路，EMG 包络由记录端处理。",
       "timing": "分开登记外周神经传导/肌纤维电激发与机械收缩延迟，逐事件触发。抽搐峰时与重叠校验用独立高采样率力脉冲；与真实 EMG 结合时估计电机械延迟，重复保持接近强直速度的动态测试。",
-      "code_refs": [],
+      "code_refs": [
+        "src/closed_loop/motor_units.py"
+      ],
       "result_refs": [],
       "check_refs": [],
       "status": "planned"
     },
     {
       "module_id": "body_contact",
+      "spec_ref": "方案审查与建模补充.md#module-contracts",
+      "code_refs_status": "proposed_path_only",
       "parameter_ids": [
         "body_mass_kg",
         "joint_inertia_kg_m2",
@@ -250,13 +280,17 @@
       "states_initialization": "确定质心、体段姿态（位置/四元数）、关节角与速度、肌腱/纤维状态、四足法向负载、器械转速和初始接触。用实测分布初始化并先静态平衡，记录异常或跌落的原因。P2 的固定关节和头固定公开资料分别标注装置约束，正式自由任务撤除不属于装置的支撑。",
       "outputs_connections": "向 sensory_feedback 输出肌纤维长度/速度（m、m/s）、张力（N）、逐爪接触力、滑移速度、头部角速度（rad/s）与线加速度（m/s²）；向 observations 和 protocol 提供接触、姿态及终止证据。附上装置坐标、力/力矩（N、N·m）和任何外加支撑。",
       "timing": "物理子步 0.5–1 ms 仅为附件候选，需以接触穿透、冲量与步长收敛复核。足底快速接触在物理子步内识别，保留事件时间与输出抽样时间；区分相同实验姿态在不同约束和速度下的运动响应。",
-      "code_refs": [],
+      "code_refs": [
+        "src/closed_loop/body_contact.py"
+      ],
       "result_refs": [],
       "check_refs": [],
       "status": "planned"
     },
     {
       "module_id": "sensory_feedback",
+      "spec_ref": "方案审查与建模补充.md#module-contracts",
+      "code_refs_status": "proposed_path_only",
       "parameter_ids": [
         "spindle_length_gain_hz_m",
         "spindle_velocity_gain_hz_s_m",
@@ -280,13 +314,17 @@
       "states_initialization": "由平衡姿态设置 l₀、预张力、接触与前庭重力参考，初始化感受器滤波器、状态估计、事件计时器和各通路缓冲；预运行消除启动瞬变。记录输入噪声流，比较回放与在线信号时保存同一来源与校准状态。",
       "outputs_connections": "按感觉模态、肢别、节段和抵达时刻把事件或有界率发送给 descending_spinal 的快速反射、脑干/前庭中继、cerebellar_cortex 的相应 MF/IO 路线及 motor_cortex 的 S1 中继。保留进入不同中继的同源事件标识，并保存刺激真值、感觉估计及其时间差供 observations。",
       "timing": "每一路分别定义感受器采样、转导、传导和计算延迟，记录物理事件到首个传入、MN 响应及行为修正的全时序。设置未来样本不可见的在线过滤、抖动和丢包测试；跨日学习按延迟到达的感觉与早先预测配对。",
-      "code_refs": [],
+      "code_refs": [
+        "src/closed_loop/sensory_feedback.py"
+      ],
       "result_refs": [],
       "check_refs": [],
       "status": "planned"
     },
     {
       "module_id": "coupling_clock",
+      "spec_ref": "方案审查与建模补充.md#module-contracts",
+      "code_refs_status": "proposed_path_only",
       "parameter_ids": [
         "neural_dt_ms",
         "physics_dt_ms",
@@ -311,13 +349,17 @@
       "states_initialization": "保存时钟、每个事件队列及游标、未提交/已提交的未来计划、神经和物理所有动态状态以及随机状态。优先用已核实能恢复的完整检查点；后端若不能导出完整状态，改用同版确定性从起点重算并核对前缀，不将部分状态另起步当作同条轨迹。",
       "outputs_connections": "向各动态模块发送已生效的事件、保持值和推进请求；向 observations 写源与靶时间、有效区间、重复/迟到/丢失计数和实际用于求解的值，向 analysis 写边界、终止与恢复标记。单通路回环、同 tick 合法重发、多延迟乱序及连续/分块对照为独立接口检验。",
       "timing": "明确块结束时已经生效的端点事件、物理下一子步的使用边界及可提交的未来窗口。外部采样/记录间隔独立于积分与消息交换。运行前规定预热、短基准、事件峰值负荷和最长试次；记录每模拟秒墙钟、线程、内存及日志增长。",
-      "code_refs": [],
+      "code_refs": [
+        "src/closed_loop/coupling_clock.py"
+      ],
       "result_refs": [],
       "check_refs": [],
       "status": "planned"
     },
     {
       "module_id": "observations",
+      "spec_ref": "方案审查与建模补充.md#module-contracts",
+      "code_refs_status": "proposed_path_only",
       "parameter_ids": [
         "neural_sample_hz",
         "emg_sample_hz",
@@ -342,13 +384,17 @@
       "states_initialization": "载入设备校准、滤波历史、基线荧光/肌电噪声，记录预热样本、同步脉冲和偏移。为每个动物、会话、条件、通道和电极给出身份、时段和缺失原因。刺激伪迹遮罩与检测阈值在盲法或训练集冻结。",
       "outputs_connections": "向 analysis 输出原始电生理/EMG、事件、视频与编码器的对齐时间、单位、分辨率和质量；同时保存观测变换版本、刺激分配和实测时延。离线双向滤波仅用于定义相同的终点比较，在线控制只接收 sensory_feedback 生成的因果信号。",
       "timing": "实验电生理约 20–30 kHz、EMG 约 2–5 kHz、视频通常 100–200 fps 为附件设想，按实测带宽和曝光确认。神经–EMG 同钟与视频帧对齐分别估计误差，不能解析的先后关系标为不可估。校验每通道的滤波延迟和跨会话漂移。",
-      "code_refs": [],
+      "code_refs": [
+        "src/closed_loop/observations.py"
+      ],
       "result_refs": [],
       "check_refs": [],
       "status": "planned"
     },
     {
       "module_id": "analysis",
+      "spec_ref": "方案审查与建模补充.md#module-contracts",
+      "code_refs_status": "proposed_path_only",
       "parameter_ids": [
         "primary_outcome_window_ms",
         "phase_reference_paw",
@@ -373,7 +419,9 @@
       "states_initialization": "先按动物/数据源划分健康拟合与独立留出，另留基因型/病程和未训练任务；同一动物内的单位和步不跨组。保存事先假设、比较对象、训练版本、不可估项和对照干预的随机分配。估计网络与身体参数的可交换解，允许保留多个与训练基线一致的模型。",
       "outputs_connections": "输出动物级配对效应和不确定区间、各中介原始单位、按速度/训练分层的有效样本、估计失败原因及模型支持范围。结果与配置、原始样本、观测版本和随机实例关联。健康或病理的总表现不反写调参；后续诊断修改须重新登记训练与留出。",
       "timing": "跨区以 ms 计；肌电和力学按刺激前基线、扰动及恢复定义窗；步态以个体步周期归一化并保留真实秒数；平衡木按通过/终止，转棒在预设总时长内比较，训练日跨日单列。超过记录长度或时间分辨率的统计量注明不可估。",
-      "code_refs": [],
+      "code_refs": [
+        "src/closed_loop/analysis.py"
+      ],
       "result_refs": [],
       "check_refs": [],
       "status": "planned"
