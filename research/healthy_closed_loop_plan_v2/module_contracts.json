@@ -16,6 +16,12 @@
   },
   "path_convention": "所有本地路径相对 DN_SCA_TUS_open_source 仓库根。code_refs 是拟建路径；existing_components 是本次审计实际存在的旧部件、记录和测试源码；result_refs/check_refs 专属本版闭环运行。单独保存的数据在未恢复大型资产的检出中按仓库数据索引取回。",
   "status_convention": "计划级授权。documented 表示本文已明确设计，planned 表示尚待实现验证。正式执行和新科学验收应另存分阶段证据。",
+  "step_definitions": {
+    "step_1": "工程重放、读回与事件时间/方向/单位核验。",
+    "step_2": "单关节肌力和四足头固定自主踏步及真实接触。",
+    "step_3": "同一健康候选同时符合可比的神经、肌电与运动参照。",
+    "step_4": "冻结后对独立健康动物、未见幅度的外界扰动作前向预测。"
+  },
   "required_items": {
     "01.02": "外部输入为单次杆面运动轨迹；动物/控制器能接收延迟后的实际感觉。事前冻结目标杆 r*，在 TD1 取足垫中心与 r* 中心的有符号切向差 e（mm），同时记录杆号和试次结局。",
     "02.02": "将暗环境清醒头固定有训练规则横档轮，与切片、异任务行走、不同年龄分别标记；切片仅进入相应生理参数任务。",
@@ -177,8 +183,8 @@
       "function_object": "复用 V2 中核兴奋、局部抑制、核橄榄细胞，拟定义有半球和分支身份的 Lat→VL 输出与可区分的并行支路。每个历史 DN_E 的已知身份仅为计算类别。",
       "inputs": "PC→DN 受体2抑制、MF/IO 兴奋及并行快慢受体、局部兴奋和抑制、按群紧张性输入。逐边可查源/靶、每靶来源数、受体、传导延迟与状态。",
       "equations_implementation": "神经元用 eglif_cond_alpha_multisyn_ca，I_syn=Σg_r(E_r−V_m)。tsodyks2 首事件使用 x₀u₀w，此后按实际间期更新 x/u。将 Lat→VL 单支路操作与整细胞、脑干侧支、共同 MF 和 PC 终末操作分开。冻结拓扑，保留一步预测所需的投射事件。",
-      "parameters": "基准 PC→DN_E 为50入度、11250边、w读回−0.8、delay=2 ms、U=.5、τ_rec=50 ms、τ_fac=0 ms、x₀=0；PC→NO/local 为35/35入度，w=−.15/−.02，delay=3.5/3 ms，x₀=1。权重是NEST配置量，释放后电导nS、膜电流pA。PC→三群稳态后首脉冲试验另见本地诊断。",
-      "states_initialization": "DN_E 初始V_m=−65 mV、C_m=142 pF、τ_m=20 ms，实际I_e=183 pA；local/NO I_e 分别70/−9 pA。预运行保留首脉冲与充分预条件后的恢复测试，各类受体单独记录；共分支的轴突保留源 ID。",
+      "parameters": "基准 PC→DN_E 为50入度、11250边、w读回−0.8、delay=2 ms、U=.5、τ_rec=50 ms、τ_fac=0 ms、x₀=0，独立诊断读回u₀=.5；PC→NO/local 为35/35入度，w=−.15/−.02，delay=3.5/3 ms，x₀=1。权重是NEST配置量，释放后电导nS、膜电流pA。PC→三群稳态后首脉冲试验另见本地诊断。",
+      "states_initialization": "DN_E 初始V_m=−65 mV、C_m=142 pF、τ_m=20 ms，实际I_e=183 pA；诊断读回g_Ca_T=0 nS；local/NO I_e 分别70/−9 pA。预运行保留首脉冲与充分预条件后的恢复测试，各类受体单独记录；共分支的轴突保留源 ID。",
       "outputs_connections": "投射细胞源/靶、到达时刻、有效电导/电荷送 VL；并行有证据的核团→脑干输出送脊髓模块，NO→IO 送小脑皮层。群放电不自动归入 Lat 末梢。",
       "timing": "神经步拟从0.1 ms起。记录源发放、目的到达、核膜首响应和多步相位，保留到达延迟。已做四项核函数步长比较，新网络和输出需另做收敛。",
       "design_parameter_file": "research/healthy_closed_loop_plan_v2/健康任务参数.yaml",
@@ -511,10 +517,13 @@
       "parameters": "历史 NEST 0.1 ms，现有整段 Simulate(1500 ms)。新候选用公共0.05 ms整数基时满足神经0.1 ms、物理0.25 ms、交换0.5 ms，记录按模态分开，各自减半；实测最大抖动、同一时钟偏差、丢帧、最小可解析相位，记录其误差预算。",
       "states_initialization": "初始化 tick、已提交游标、未来队列、各模块 RNG 和稳定前缀。保存源数据和版本供从头重放，快照需另验证后端内部状态。",
       "outputs_connections": "发给各接收者的时钟与可用事件；向观测器输出 t_cmd、t_physical、t_emit、t_arrive、t_available 和原始设备时间、重复/迟到/舍入标志。",
-      "timing": "单事件、恰在边界、重复提交、确定性整段/分块分别试验；固定交换0.5 ms检验神经/物理减半，再固定神经0.05与物理0.125 ms比较交换0.5/0.25 ms，保证每块可整步推进；旧三设备微测的1.0 ms 边界实证只覆盖事件注入，不代替整机验收。",
+      "timing": "单事件、恰在边界、重复提交、确定性整段/分块分别试验；固定交换0.5 ms检验神经/物理减半，再固定神经0.05与物理0.125 ms比较交换0.5/0.25 ms（分别含10/5个神经步、4/2个物理步）；每个步长在共同整数格上且每一交换块包含整数个两端求解步，正式比较按时钟表成对取行；旧三设备微测的1.0 ms 边界实证只覆盖事件注入，不代替整机验收。",
       "design_parameter_file": "research/healthy_closed_loop_plan_v2/健康任务参数.yaml",
       "design_parameter_sections": [
         "clock",
+        "clock.convergence_grid_ms",
+        "clock.one_factor_pairs",
+        "clock.grid_checks",
         "trial",
         "controls.condition_pairing"
       ],
