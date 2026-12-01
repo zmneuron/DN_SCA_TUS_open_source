@@ -1,7 +1,7 @@
 {
   "purpose": "无超声小脑候选单次工程重放；仅核对保存的尖峰与记录身份。",
   "project_audit_commit": "01d931b0b9ca89261545e115974f6b0fc40eb6d9",
-  "command": "source scripts/activate_arm64_env.sh AND .venv/bin/dnsca run --model mainline.normal_v2_candidate --n-runs 1 --seed-base 26101101 --output-dir <new_empty_dir>",
+  "command": "source scripts/activate_arm64_env.sh\nrun_base=$(mktemp -d)\n.venv/bin/dnsca run --model mainline.normal_v2_candidate --n-runs 1 --seed-base 26101101 --output-dir \"$run_base\"",
   "new_run": "20261201T164614Z-mainline-normal_v2_candidate",
   "temporary_execution_directory": "/tmp/dn_v3_replay.eAJITVna/20261201T164614Z-mainline-normal_v2_candidate",
   "comparison_directory": "research/modeling_revision_execution_v1/full_network_smoke/20261011T084316Z-mainline-normal_v2_candidate",
