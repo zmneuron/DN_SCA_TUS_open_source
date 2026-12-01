@@ -1,0 +1,164 @@
+{
+  "plan_id": "healthy_rung_closed_loop",
+  "catalog_version": "2026-11-21.1",
+  "model_version": "rung-1.0",
+  "model_scope": "network",
+  "dynamics": "spiking",
+  "required_items": {
+    "01.02": "外部仅基速和扰动，主要端点为下一次同足确认承重的目标误差 mm；三模式并行。",
+    "03.01": "PC、Lat E/局部I/核橄榄I、VL、TRN、CFA层型、SpIN及MN逐群区分。",
+    "04.06": "突触进入胞体的明确端口；外力作用在各足—杆接触及轮伺服。",
+    "05.03": "漏电、α电导、外偏流和受体反转电位决定尖峰；肌力和接触决定运动。",
+    "06.05": "源文件、证据类型、量纲和迁移条件见参数对应表及源文献。",
+    "07.02": "两类连接为 BSB 已确定伙伴和按源集合无放回固定入度。",
+    "08.02": "EX、IN、慢兴奋端口独立；LATIN专供时序操作。共享同一源的轴突复用同个母事件。",
+    "08.05": "传导由整数步延迟队列实现；点胞体接收，有确定性释放资源，不抽取量子数。",
+    "09.03": "肌长和伸长速转为肌梭强度；法向和切向接触编码为感觉传入。",
+    "09.04": "平滑升降基速，事件触发长100 ms五次位移阶跃，试次最多一次。",
+    "10.04": "同一运动池按单位活动汇总至肌肉；每肢返回局部传入，不读未来动作。",
+    "12.02": "默认神经和力学步长0.1和0.25 ms，各自单独细化。",
+    "13.01": "保存神经元标识和事件时标、轮相、四足接触、肌长/力、肌电及确认事件。",
+    "14.05": "运行前固定工程门、信息可用边界及结果图要求；生理容差待重测测定。"
+  },
+  "modules": [
+    {
+      "module_id": "task_protocol",
+      "parameter_ids": [
+        "start_eligibility_ms"
+      ],
+      "step_ids": [
+        "simulate"
+      ],
+      "function_object": "确认合格左前足持续承重，按波形模块生成带符号位移命令。",
+      "inputs": "当前及此前杆号、左前足接触、近期轮速；冻结指令 mm 及基速 mm/s。",
+      "equations_implementation": "轮面位置阶跃 f(u)=10u³−15u⁴+6u⁵，增量送入下一段速度伺服。",
+      "parameters": "协议、波幅、持续时间及接触确认见 model/config/model.json。",
+      "states_initialization": "未加载计数初始化；试次内最多分派一次；递增记录落足和确认时刻。",
+      "outputs_connections": "基速与扰动速度进入身体；当前目标杆单独留在评分器。",
+      "timing": "60 s / 试次；力学动作和检测均使用已到时的交换边界。",
+      "code_refs": [
+        "model/run.py",
+        "model/protocol.py"
+      ],
+      "result_refs": [],
+      "check_refs": [],
+      "status": "planned"
+    },
+    {
+      "module_id": "cerebellum",
+      "parameter_ids": [
+        "neural_ms"
+      ],
+      "step_ids": [
+        "simulate"
+      ],
+      "function_object": "MF、PC、Lat 兴奋/局部抑制/核橄榄群及 IO 产生尖峰。",
+      "inputs": "肌梭 Ia 及皮肤脉冲、电流偏置和节律副本；带标签兴奋/抑制事件。",
+      "equations_implementation": "膜方程 C dV/dt=gL(EL−V)+Σg(E−V)+I，受体 α 核；实际 BSB 的化学投射采用释放资源。",
+      "parameters": "小脑六群数目、被动参数及原始逐边传输见模型配置和原回读；有效偏流需拟合。",
+      "states_initialization": "膜初态依 seed，电导零；每源×同质轴突路径记录资源 x 和 u，上游隐状态不复制。",
+      "outputs_connections": "Lat 候选投射子集通过独立端口进入右 VL；PC 和 MF 的共同源事件可追踪。",
+      "timing": "神经基格 0.1 ms，核内传入按对应延迟入队，另有细化。",
+      "code_refs": [
+        "model/neural.py",
+        "model/neural_kernel.c",
+        "model/scaffold_edges.npz"
+      ],
+      "result_refs": [],
+      "check_refs": [],
+      "status": "planned"
+    },
+    {
+      "module_id": "thalamocortical",
+      "parameter_ids": [
+        "neural_ms"
+      ],
+      "step_ids": [
+        "simulate"
+      ],
+      "function_object": "右侧运动丘脑 VL、TRN 及右 CFA 表层E、L5ET、L6CT和 I 神经群重新发放。",
+      "inputs": "左 Lat 投射，通过 IPN 竞争输入及皮层 L6 直接/经TRN返回。",
+      "equations_implementation": "静态电导型 LIF；完整脉冲/因果低通/匹配扰前基线分别转送给同一批 VL 单元。",
+      "parameters": "点细胞开发夹具；新增投射按固定有效入度，延迟 ms 和峰 nS 查 neural_parameters.json。",
+      "states_initialization": "膜、电导与传导环形队列分别初始化；共同前史后才切换统计读出。",
+      "outputs_connections": "VL 与 CFA 单元产生自己的尖峰；CFA 下行接入脊髓读数。",
+      "timing": "0.1 ms 基格；各级时延独立；100 ms 低通作用于已到达的带标签输入。",
+      "code_refs": [
+        "model/neural.py",
+        "model/neural_kernel.c"
+      ],
+      "result_refs": [],
+      "check_refs": [],
+      "status": "planned"
+    },
+    {
+      "module_id": "spinal_motor",
+      "parameter_ids": [
+        "neural_ms"
+      ],
+      "step_ids": [
+        "simulate"
+      ],
+      "function_object": "四肢脊髓中间神经元及逐运动单位 MN，四相协调的等效驱动。",
+      "inputs": "步相、慢速速度命令、已延迟触地和伸展；CFA及脑干投射。",
+      "equations_implementation": "相位驱动与已到输入汇入脊髓细胞；MN尖峰经神经肌肉延迟，计数分别驱动肌电及力核。",
+      "parameters": "相位、延迟、代表性运动单位、增益与阈值见神经、身体及试次配置。",
+      "states_initialization": "相位按四肢起始配对；每运动池初始肌力/激活与肌电由初始条件给定。",
+      "outputs_connections": "按肢体与屈伸等肌池送肌力接口；脊髓与脑干构成快速反馈。",
+      "timing": "神经子步更新；运动事件在已完成块读取，交给之后的块使用。",
+      "code_refs": [
+        "model/neural_kernel.c",
+        "model/protocol.py",
+        "model/body_kernel.c"
+      ],
+      "result_refs": [],
+      "check_refs": [],
+      "status": "planned"
+    },
+    {
+      "module_id": "body_sensation",
+      "parameter_ids": [
+        "physics_ms"
+      ],
+      "step_ids": [
+        "simulate"
+      ],
+      "function_object": "四肢各两等效关节、每肢四池、单一切平面滚轮，返回肌梭和接触。",
+      "inputs": "运动单位脉冲计数、基速及扰动；体段和杆面当前状态。",
+      "equations_implementation": "力长、力速、拮抗肌力臂与被动关节，非穿透软接触及摩擦；轮伺服含各足反作用。",
+      "parameters": "质量、几何、刚度及传入编码见 body_parameters.json；除装置几何外均需重新定标。",
+      "states_initialization": "按源码初始化四足状态，头及近端支点固定；肌激活、力核、EMG 核与轮状态分别存储。",
+      "outputs_connections": "返回各足载荷、剪切及肌梭；Ia/Skin 编码生成后续传入；内部状态另存评分。",
+      "timing": "力学基格 0.25 ms，0.5 ms 交换；可单独细分。",
+      "code_refs": [
+        "model/body.py",
+        "model/body_kernel.c"
+      ],
+      "result_refs": [],
+      "check_refs": [],
+      "status": "planned"
+    },
+    {
+      "module_id": "observation",
+      "parameter_ids": [
+        "duration_s"
+      ],
+      "step_ids": [
+        "simulate"
+      ],
+      "function_object": "采集多通道时标、接触事件和实际输出，面向离线相版比较。",
+      "inputs": "各群带身份尖峰、两肌包络、物理状态和预登记目标/实际杆；同种子对应条件。",
+      "equations_implementation": "误差 e=x_pad−(x_wheel+r_target·pitch)；承重门用持续/卸载窗；报告跨区活动、模拟肌电及失步。",
+      "parameters": "2/8 ms 承重/卸载窗、1 s 观察窗、0–100 ms VL 窗；工程门槛与实测容差分列。",
+      "states_initialization": "记录器从试次起始清空；零位移参照按同种子配对；失败留在分母。",
+      "outputs_connections": "逐运行 raw 与签名、事件；分析生成表、图和同条件比对。",
+      "timing": "群体尖峰保留神经时标；身体和肌电轨迹按输出间隔记录，确认时刻来自交换样本。",
+      "code_refs": [
+        "model/run.py"
+      ],
+      "result_refs": [],
+      "check_refs": [],
+      "status": "planned"
+    }
+  ]
+}

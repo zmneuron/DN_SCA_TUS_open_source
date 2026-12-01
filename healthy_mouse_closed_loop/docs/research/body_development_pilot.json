@@ -1,0 +1,160 @@
+{
+  "seed": 101,
+  "mode": "MP",
+  "window_ms": "(11000,18000]",
+  "neural_mode_before_and_after": "MP",
+  "nominal_durations_ms": [
+    0,
+    18000
+  ],
+  "mechanical_check": "half swing stiffness under identical two-rung MN replay",
+  "description": "Open development sensitivity. Durations describe load-defined bouts under 2ms-on/8ms-off, not video stance and swing.",
+  "source_sha256": {
+    "model/body.py": "77c5611f50f30ea5d718b595d36efe491d36784d6599341d9384f4605d4be459",
+    "model/body_kernel.c": "0c984de5df320dabbf6b9d957e69bc100f367a28ca180016658dc292cf814df4",
+    "model/body_parameters.json": "008dbb492c6dfcb3e8554d3290fcf2b3208bce71696d53a035b3f2950cb8e1f5",
+    "model/neural.py": "1a8949ef562ce3bf634388a96e188a9526f7c737c432c2092cab6d988ad99b16",
+    "model/neural_kernel.c": "ff764aca0c2c036b7c9ec99f55ef79be29f188f185283d05a885974849141230",
+    "model/neural_parameters.json": "35852067c8b61d37d973e56ed08154c507d69c6820817485b90102fed5173041",
+    "model/scaffold_edges.npz": "d2ffc31a75129538990fc96886894e31148fe14402ee23f4a890707cd71f8c6f",
+    "model/protocol.py": "5abbdd2ca1c52ce8952a8710f57bfc0e8b5a3e704e23d21825232d65e451fcc8",
+    "model/config/model.json": "b8e163aab34a91e082bc9d3d5d332d747a3f35783dd9104555366d195ccc52ff",
+    "tools/check_gait_clock.py": "9282fb65937b631db61c5ab350a5b6d239849a560c98e101cd4dde4be544b97b"
+  },
+  "comparisons": {
+    "one_rung": {
+      "per_paw": {
+        "left_fore": {
+          "raw_onsets_observed": 31,
+          "qualified_complete_load_periods": 31,
+          "median_touch_interval_ms": 220.5,
+          "median_load_segment_ms": 42.0,
+          "median_unloaded_gap_ms": 176.5,
+          "loaded_fraction": 0.21757142857142858,
+          "max_upward_load_N": 0.19637377915468118
+        },
+        "right_fore": {
+          "raw_onsets_observed": 36,
+          "qualified_complete_load_periods": 33,
+          "median_touch_interval_ms": 220.5,
+          "median_load_segment_ms": 35.5,
+          "median_unloaded_gap_ms": 185.5,
+          "loaded_fraction": 0.16042857142857142,
+          "max_upward_load_N": 0.08000749473881233
+        },
+        "left_hind": {
+          "raw_onsets_observed": 34,
+          "qualified_complete_load_periods": 34,
+          "median_touch_interval_ms": 220.5,
+          "median_load_segment_ms": 33.25,
+          "median_unloaded_gap_ms": 186.0,
+          "loaded_fraction": 0.15478571428571428,
+          "max_upward_load_N": 0.07794184600634436
+        },
+        "right_hind": {
+          "raw_onsets_observed": 32,
+          "qualified_complete_load_periods": 32,
+          "median_touch_interval_ms": 220.0,
+          "median_load_segment_ms": 37.0,
+          "median_unloaded_gap_ms": 184.0,
+          "loaded_fraction": 0.1665,
+          "max_upward_load_N": 0.19722759713680454
+        }
+      },
+      "mean_surface_velocity_mm_s": -75.04003994579102,
+      "cadence_rungs": 1,
+      "mechanical_override": null,
+      "applied_MN_counts_sha256": "b606384606f1e398ece4bb66caecc0145d6e5a9ff9a734b179182656ca561fc3"
+    },
+    "two_rungs": {
+      "per_paw": {
+        "left_fore": {
+          "raw_onsets_observed": 16,
+          "qualified_complete_load_periods": 16,
+          "median_touch_interval_ms": 441.5,
+          "median_load_segment_ms": 88.5,
+          "median_unloaded_gap_ms": 353.5,
+          "loaded_fraction": 0.21014285714285713,
+          "max_upward_load_N": 0.19171656737843157
+        },
+        "right_fore": {
+          "raw_onsets_observed": 15,
+          "qualified_complete_load_periods": 15,
+          "median_touch_interval_ms": 442.25,
+          "median_load_segment_ms": 72.0,
+          "median_unloaded_gap_ms": 374.0,
+          "loaded_fraction": 0.1535,
+          "max_upward_load_N": 0.1741071590604492
+        },
+        "left_hind": {
+          "raw_onsets_observed": 16,
+          "qualified_complete_load_periods": 15,
+          "median_touch_interval_ms": 441.75,
+          "median_load_segment_ms": 78.5,
+          "median_unloaded_gap_ms": 369.5,
+          "loaded_fraction": 0.1682142857142857,
+          "max_upward_load_N": 0.19145332567744838
+        },
+        "right_hind": {
+          "raw_onsets_observed": 17,
+          "qualified_complete_load_periods": 16,
+          "median_touch_interval_ms": 441.5,
+          "median_load_segment_ms": 67.75,
+          "median_unloaded_gap_ms": 374.0,
+          "loaded_fraction": 0.16178571428571428,
+          "max_upward_load_N": 0.17403544220317496
+        }
+      },
+      "mean_surface_velocity_mm_s": -74.5907610312286,
+      "cadence_rungs": 2,
+      "mechanical_override": null,
+      "applied_MN_counts_sha256": "1ccfd2722a2ec45f39ac0276581eb3fa250af886abe1a48ad7abc74e9a68b06a"
+    },
+    "two_rung_fixed_MN_half_stiffness": {
+      "per_paw": {
+        "left_fore": {
+          "raw_onsets_observed": 23,
+          "qualified_complete_load_periods": 15,
+          "median_touch_interval_ms": 441.5,
+          "median_load_segment_ms": 39.0,
+          "median_unloaded_gap_ms": 385.0,
+          "loaded_fraction": 0.08685714285714285,
+          "max_upward_load_N": 0.06241792471841176
+        },
+        "right_fore": {
+          "raw_onsets_observed": 28,
+          "qualified_complete_load_periods": 22,
+          "median_touch_interval_ms": 299.5,
+          "median_load_segment_ms": 13.0,
+          "median_unloaded_gap_ms": 288.0,
+          "loaded_fraction": 0.07142857142857142,
+          "max_upward_load_N": 0.0721338614926314
+        },
+        "left_hind": {
+          "raw_onsets_observed": 26,
+          "qualified_complete_load_periods": 18,
+          "median_touch_interval_ms": 308.0,
+          "median_load_segment_ms": 25.25,
+          "median_unloaded_gap_ms": 295.0,
+          "loaded_fraction": 0.08057142857142857,
+          "max_upward_load_N": 0.0753070588102108
+        },
+        "right_hind": {
+          "raw_onsets_observed": 26,
+          "qualified_complete_load_periods": 19,
+          "median_touch_interval_ms": 439.0,
+          "median_load_segment_ms": 21.5,
+          "median_unloaded_gap_ms": 396.25,
+          "loaded_fraction": 0.06928571428571428,
+          "max_upward_load_N": 0.07749028458428249
+        }
+      },
+      "mean_surface_velocity_mm_s": -75.37986370431182,
+      "cadence_rungs": 2,
+      "mechanical_override": {
+        "swing_stiffness_Nm_rad": 0.00165
+      },
+      "applied_MN_counts_sha256": "1ccfd2722a2ec45f39ac0276581eb3fa250af886abe1a48ad7abc74e9a68b06a"
+    }
+  }
+}
