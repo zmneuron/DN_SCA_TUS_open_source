@@ -30,12 +30,13 @@ def _library():
         subprocess.run(["cc","-std=c99","-O3","-fPIC","-shared",str(src),"-lm","-o",str(so)],check=True)
         lib = ct.CDLL(str(so))
     ptr, integer, real = ct.c_void_p, ct.c_int, ct.c_double
-    lib.neural_new.argtypes = [integer,integer,integer,real,real]+[ptr]*9
+    lib.neural_new.argtypes = [integer,integer,integer,real,real,real]+[ptr]*9
     lib.neural_new.restype = ptr
     lib.neural_advance.argtypes = [ptr,integer,integer,real]
     lib.neural_free.argtypes = [ptr]
     lib.neural_nevents.argtypes = [ptr]
     lib.neural_nevents.restype = ct.c_size_t
+    lib.neural_dose.argtypes = [ptr,ptr]
     lib.neural_events.argtypes = [ptr,ptr,ptr]
     lib.neural_state.argtypes = [ptr,integer,ptr]
     return lib
@@ -152,7 +153,7 @@ class NeuralCircuit:
         self.population_counts=np.zeros(len(POPULATIONS),np.int64)
         arrays=(self._ip,self._fp,self._offset,self._edge4,self._paths,self.population_counts,self._input,self._motor,self._units)
         self._ctx=self._lib.neural_new(len(self.cells),len(self.pathways),int(self.edges[:,3].max())+2,
-                                      self.dt_ms,par["slow_rate_tau_ms"],*[v.ctypes.data for v in arrays])
+                                      self.dt_ms,par["slow_rate_tau_ms"],par["rate_filter_initial_Hz"],*[v.ctypes.data for v in arrays])
         if not self._ctx:raise MemoryError("Cannot allocate spiking network")
 
     @property
@@ -192,6 +193,13 @@ class NeuralCircuit:
         ticks=np.empty(n,np.int32); gid=np.empty(n,np.int32)
         self._lib.neural_events(self._ctx,ticks.ctypes.data,gid.ctypes.data)
         return ticks.astype(float)*self.dt_ms,gid
+
+    def terminal_dose(self):
+        """Cumulative source-weighted terminal impulses and delivered conductance area."""
+        if not self._ctx: raise RuntimeError("Closed circuit")
+        a=np.empty(3)
+        self._lib.neural_dose(self._ctx,a.ctypes.data)
+        return dict(zip(("native_arrived_peak_sum_nS","delivered_peak_sum_nS","delivered_alpha_area_nS_ms"),map(float,a)))
 
     def state(self,gid):
         if not self._ctx or not 0<=gid<len(self.cells): raise ValueError("Invalid gid or circuit")

@@ -11,7 +11,7 @@ enum {NFP=13,NIP=4,NEI=4,NPP=5};
 typedef struct {int tick, gid;} Event;
 typedef struct {
     int n, npath, tick, nslots, mode, first_vl, last_vl;
-    double dt, slow_decay;
+    double dt, slow_decay, impulse_in, impulse_out, g_lat_area, lat_x, lat_g;
     const int *ip,*offset,*edges;
     const double *fp,*path;
     int64_t *counts;
@@ -27,7 +27,7 @@ void neural_free(Net *c) {
     free(c->state); free(c->dec); free(c->queue); free(c->rate); free(c->frozen);
     free(c->refr); free(c->last); free(c->res); free(c->use); free(c->events); free(c);
 }
-Net *neural_new(int n,int np,int nslots,double dt,double rate_tau,
+Net *neural_new(int n,int np,int nslots,double dt,double rate_tau,double initial_rate_hz,
                 const int *ip,const double *fp,const int *offset,const int *edges,const double *path,
                 int64_t *counts,double *input,double *motor,double *units) {
     Net *c=calloc(1,sizeof(*c)); if(!c) return NULL;
@@ -45,6 +45,10 @@ Net *neural_new(int n,int np,int nslots,double dt,double rate_tau,
         const double *p=&fp[i*NFP]; c->state[7*i]=p[10];
         for(int k=0;k<3;k++){double u=dt/p[7+k];c->dec[6*i+2*k]=exp(-u);c->dec[6*i+2*k+1]=u*exp(-u);}
         if(ip[4*i]==VL){if(c->last_vl==0)c->first_vl=i;c->last_vl=i+1;}
+    }
+    for(int i=0;i<offset[n];i++){
+        const int *e=edges+i*NEI;
+        if(e[3]==LATIN)c->rate[e[0]]+=path[e[1]*NPP]*initial_rate_hz/1000.;
     }
     c->mode=2; return c;
 }
@@ -100,6 +104,7 @@ int neural_advance(Net *c,int nsteps,int mode,double engagement) {
     for(int s=0;s<nsteps;s++){
         int start=c->tick++,end=c->tick;
         double *arrival=c->queue+((size_t)(start%c->nslots)*c->n*4);
+        double latent_impulse=0.;
         for(int i=0;i<c->n;i++){
             const int *d=c->ip+i*NIP;const double *p=c->fp+i*NFP;
             int kind=d[0],limb=d[1],muscle=d[2];
@@ -114,7 +119,8 @@ int neural_advance(Net *c,int nsteps,int mode,double engagement) {
                 /* slow and constant surrogates are driven by past, arrived, weighted Lat spikes;
                  * normalization preserves stationary expected alpha-conductance area. */
                 c->rate[i]=c->slow_decay*c->rate[i]+(1.-c->slow_decay)*a[3]/dt;
-                a[0]+=(mode==2?a[3]:dt*(mode==1?c->rate[i]:c->frozen[i]));
+                double delivered=(mode==2?a[3]:dt*(mode==1?c->rate[i]:c->frozen[i]));
+                a[0]+=delivered; c->impulse_in+=a[3]; latent_impulse+=delivered;
             }
             const double *dec=c->dec+6*i;
             v[1]+=ep*a[0];v[3]+=ep*a[1];
@@ -129,6 +135,13 @@ int neural_advance(Net *c,int nsteps,int mode,double engagement) {
             v[0]+=dt/p[0]*(p[1]*(p[2]-old)+current-ge*old+v[4]*(-80.-old));
             if(v[0]>=p[3]){v[0]=p[4];c->refr[i]=(int)llround(p[5]/dt);if(!emit(c,end,i))return 0;}
         }
+        c->impulse_out+=latent_impulse;
+        if(c->last_vl>c->first_vl){
+            const double *dec=c->dec+6*c->first_vl;
+            c->lat_x+=ep*latent_impulse;
+            c->lat_g=dec[0]*c->lat_g+dec[1]*c->lat_x; c->lat_x*=dec[0];
+            c->g_lat_area+=c->lat_g*dt;
+        }
         memset(arrival,0,(size_t)c->n*4*sizeof(double));
     }
     return 1;
@@ -138,3 +151,5 @@ void neural_events(Net *c,int *tick,int *gid){
     for(size_t k=0;k<c->count;k++){tick[k]=c->events[k].tick;gid[k]=c->events[k].gid;}
 }
 void neural_state(Net *c,int gid,double *out){memcpy(out,c->state+7*gid,7*sizeof(double));}
+
+void neural_dose(Net *c,double *out){out[0]=c->impulse_in;out[1]=c->impulse_out;out[2]=c->g_lat_area;}
