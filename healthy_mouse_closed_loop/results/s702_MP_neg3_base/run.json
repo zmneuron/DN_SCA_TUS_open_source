@@ -4,12 +4,12 @@
   "status": "completed",
   "stage": "simulation",
   "model_version": "rung-1.0",
-  "started_at_utc": "2026-12-01T17:59:11.861187+00:00",
-  "completed_at_utc": "2026-12-01T18:00:01.322899+00:00",
+  "started_at_utc": "2026-12-01T18:07:14.409410+00:00",
+  "completed_at_utc": "2026-12-01T18:08:26.071635+00:00",
   "working_directory": "/root/work/DN_SCA_TUS_open_source/healthy_mouse_closed_loop",
-  "graph": "../graphs/s702_2c9616758415",
+  "graph": "../graphs/s702_0831c6781058",
   "code_sha256": {
-    "model/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "model/__init__.py": "68129f4820e38c17b85155ccfe599e60f481c9fcd6146b37e020518d263b67fb",
     "model/batch.py": "63c6b9b0f4b72db33623798c71b54c1f52a62fbaf0705e69e93f2f174a5a7419",
     "model/body.py": "77c5611f50f30ea5d718b595d36efe491d36784d6599341d9384f4605d4be459",
     "model/body_kernel.c": "0c984de5df320dabbf6b9d957e69bc100f367a28ca180016658dc292cf814df4",
@@ -24,23 +24,23 @@
     "model/scaffold_provenance.json": "ec0a9ebca1d3c5c426f2ff1a9b8783b08eab5383552bb1f6586da19a0615e3f3"
   },
   "source_archive": {
-    "model/__init__.py": "results/source_versions/2c9616758415660ea83a5bbba5a6bf6c8f64df5e05532577876c9694b7384e30/model/__init__.py",
-    "model/batch.py": "results/source_versions/2c9616758415660ea83a5bbba5a6bf6c8f64df5e05532577876c9694b7384e30/model/batch.py",
-    "model/body.py": "results/source_versions/2c9616758415660ea83a5bbba5a6bf6c8f64df5e05532577876c9694b7384e30/model/body.py",
-    "model/body_kernel.c": "results/source_versions/2c9616758415660ea83a5bbba5a6bf6c8f64df5e05532577876c9694b7384e30/model/body_kernel.c",
-    "model/body_parameters.json": "results/source_versions/2c9616758415660ea83a5bbba5a6bf6c8f64df5e05532577876c9694b7384e30/model/body_parameters.json",
-    "model/config/model.json": "results/source_versions/2c9616758415660ea83a5bbba5a6bf6c8f64df5e05532577876c9694b7384e30/model/config/model.json",
-    "model/neural.py": "results/source_versions/2c9616758415660ea83a5bbba5a6bf6c8f64df5e05532577876c9694b7384e30/model/neural.py",
-    "model/neural_kernel.c": "results/source_versions/2c9616758415660ea83a5bbba5a6bf6c8f64df5e05532577876c9694b7384e30/model/neural_kernel.c",
-    "model/neural_parameters.json": "results/source_versions/2c9616758415660ea83a5bbba5a6bf6c8f64df5e05532577876c9694b7384e30/model/neural_parameters.json",
-    "model/protocol.py": "results/source_versions/2c9616758415660ea83a5bbba5a6bf6c8f64df5e05532577876c9694b7384e30/model/protocol.py",
-    "model/run.py": "results/source_versions/2c9616758415660ea83a5bbba5a6bf6c8f64df5e05532577876c9694b7384e30/model/run.py",
-    "model/scaffold_edges.npz": "results/source_versions/2c9616758415660ea83a5bbba5a6bf6c8f64df5e05532577876c9694b7384e30/model/scaffold_edges.npz",
-    "model/scaffold_provenance.json": "results/source_versions/2c9616758415660ea83a5bbba5a6bf6c8f64df5e05532577876c9694b7384e30/model/scaffold_provenance.json"
+    "model/__init__.py": "results/source_versions/0831c67810587014bcab2f59dc1d8ecfeb2fdb18ea340ff211e78a5dcb9e1130/model/__init__.py",
+    "model/batch.py": "results/source_versions/0831c67810587014bcab2f59dc1d8ecfeb2fdb18ea340ff211e78a5dcb9e1130/model/batch.py",
+    "model/body.py": "results/source_versions/0831c67810587014bcab2f59dc1d8ecfeb2fdb18ea340ff211e78a5dcb9e1130/model/body.py",
+    "model/body_kernel.c": "results/source_versions/0831c67810587014bcab2f59dc1d8ecfeb2fdb18ea340ff211e78a5dcb9e1130/model/body_kernel.c",
+    "model/body_parameters.json": "results/source_versions/0831c67810587014bcab2f59dc1d8ecfeb2fdb18ea340ff211e78a5dcb9e1130/model/body_parameters.json",
+    "model/config/model.json": "results/source_versions/0831c67810587014bcab2f59dc1d8ecfeb2fdb18ea340ff211e78a5dcb9e1130/model/config/model.json",
+    "model/neural.py": "results/source_versions/0831c67810587014bcab2f59dc1d8ecfeb2fdb18ea340ff211e78a5dcb9e1130/model/neural.py",
+    "model/neural_kernel.c": "results/source_versions/0831c67810587014bcab2f59dc1d8ecfeb2fdb18ea340ff211e78a5dcb9e1130/model/neural_kernel.c",
+    "model/neural_parameters.json": "results/source_versions/0831c67810587014bcab2f59dc1d8ecfeb2fdb18ea340ff211e78a5dcb9e1130/model/neural_parameters.json",
+    "model/protocol.py": "results/source_versions/0831c67810587014bcab2f59dc1d8ecfeb2fdb18ea340ff211e78a5dcb9e1130/model/protocol.py",
+    "model/run.py": "results/source_versions/0831c67810587014bcab2f59dc1d8ecfeb2fdb18ea340ff211e78a5dcb9e1130/model/run.py",
+    "model/scaffold_edges.npz": "results/source_versions/0831c67810587014bcab2f59dc1d8ecfeb2fdb18ea340ff211e78a5dcb9e1130/model/scaffold_edges.npz",
+    "model/scaffold_provenance.json": "results/source_versions/0831c67810587014bcab2f59dc1d8ecfeb2fdb18ea340ff211e78a5dcb9e1130/model/scaffold_provenance.json"
   },
   "config_ref": "results/s702_MP_neg3_base/config_used.json",
-  "config_sha256": "c8306fa7527b8f837b498a92c1240a481f4c1d57a0255aeccf83b962ecfbe79f",
-  "source_digest": "2c9616758415660ea83a5bbba5a6bf6c8f64df5e05532577876c9694b7384e30",
+  "config_sha256": "dbd6acd1158528e5e409d8e4b0330c648427e735a4cfdcca962a12174f7aa5b6",
+  "source_digest": "0831c67810587014bcab2f59dc1d8ecfeb2fdb18ea340ff211e78a5dcb9e1130",
   "raw_sha256": {
     "raw/events.json": "69ea164fac16cea12fce11db03ba51788ebb0ecfbc5b5ffa3f31a6b6ff72996a",
     "raw/module_metrics.csv": "ff57de0c7ca231af8d17fcb851393329f77376bd85d7c32e40b792e891f8b501",
@@ -73,9 +73,9 @@
     "results"
   ],
   "input_sha256": {
-    "results/graphs/s702_2c9616758415/cells.csv": "fa6c454d257cbf17ec5ac3cde598d621b59a8810165898b2971e6fc96f9680db",
-    "results/graphs/s702_2c9616758415/edges.csv.gz": "28748b6a9e6f9a33a136f434a51e897c03cd2241e242dee368d63c2e4c1f83d0",
-    "results/graphs/s702_2c9616758415/pathways.csv": "b7c79e7e6ddb7a275f19a6f104d598b90d46d890cb82f61237feca8808e22384"
+    "results/graphs/s702_0831c6781058/cells.csv": "fa6c454d257cbf17ec5ac3cde598d621b59a8810165898b2971e6fc96f9680db",
+    "results/graphs/s702_0831c6781058/edges.csv.gz": "28748b6a9e6f9a33a136f434a51e897c03cd2241e242dee368d63c2e4c1f83d0",
+    "results/graphs/s702_0831c6781058/pathways.csv": "b7c79e7e6ddb7a275f19a6f104d598b90d46d890cb82f61237feca8808e22384"
   },
   "parents": [],
   "review_context": {

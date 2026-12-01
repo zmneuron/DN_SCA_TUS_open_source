@@ -1,0 +1,30 @@
+{
+  "units": "SI in solver. Public interface mm, ms, N. Radians dimensionless.",
+  "values": {
+    "pitch_m": 0.0165, "bar_radius_m": 0.0015, "pad_radius_m": 0.0035,
+    "pivot_height_m": 0.0295, "fore_hind_spacing_m": 0.033,
+    "neutral_length_m": 0.0265, "elbow_radial_lever_m": 0.007,
+    "swing_inertia_kg_m2": 0.00000065, "elbow_inertia_kg_m2": 0.00000028,
+    "swing_stiffness_Nm_rad": 0.0033, "elbow_stiffness_Nm_rad": 0.00145,
+    "swing_damping_Nms_rad": 0.000044, "elbow_damping_Nms_rad": 0.000023,
+    "limb_effective_mass_kg": 0.001, "gravity_m_s2": 9.81,
+    "swing_arm_m": 0.0035, "elbow_arm_m": 0.0030,
+    "swing_max_force_N": 0.60, "elbow_max_force_N": 0.48,
+    "optimal_fiber_length_m": 0.011, "length_width_fraction": 0.45,
+    "max_shortening_lengths_s": 12, "contact_stiffness_N_m": 180,
+    "contact_damping_Ns_m": 0.12, "friction_mu": 0.65,
+    "friction_speed_m_s": 0.004, "wheel_effective_mass_kg": 0.30,
+    "servo_tau_s": 0.004, "motor_reference_Hz": 80, "units_per_pool": 8,
+    "nm_delay_ms": 2.0, "excitation_tau_s": 0.005, "twitch_tau_s": 0.012,
+    "emg_fast_tau_s": 0.001, "emg_slow_tau_s": 0.0035, "emg_envelope_tau_s": 0.010,
+    "load_threshold_N": 0.002, "load_norm_N": 0.080, "shear_norm_N": 0.035,
+    "spindle_rest": 0.16, "spindle_length_gain_per_m": 110,
+    "spindle_speed_gain_s_m": 3.0, "max_joint_angle_rad": 0.90
+  },
+  "provenance": {
+    "pitch_m,bar_radius_m": "Apparatus nominal values, healthy task v3.1 and Graupe et al. https://doi.org/10.1038/s41467-026-74823-1; unwrapped local tangent approximation. Calibrate actual loaded rung coordinates.",
+    "units_per_pool": "Healthy task v3.1 single-joint representative-pool specification; scale is reduced.",
+    "gravity_m_s2": "Standard near-surface gravitational acceleration rounded to two decimal places.",
+    "all_remaining_values": "Synthetic engineering fixture. No fitted mouse or measured force/impedance implied. Geometry, passive dynamics, muscle recruitment/force, motor-unit-to-EMG transfer, contact/friction, spindle gains and loaded wheel response each require matching measurements before physiological use. See docs/body.md."
+  }
+}

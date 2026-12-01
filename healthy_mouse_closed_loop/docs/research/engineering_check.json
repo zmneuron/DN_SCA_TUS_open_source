@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "check_id": "healthy_rung_primary_semantics",
+  "status": "passed",
+  "command": "python tools/check_construction.py --out docs/research/engineering_check.json",
+  "model_version": "rung-1.0",
+  "run_id": "s101_MP_pos2_base",
+  "run_ref": "results/s101_MP_pos2_base/run.json",
+  "module_ids": [
+    "task_protocol",
+    "cerebellum",
+    "thalamocortical",
+    "spinal_motor",
+    "body_sensation",
+    "observation"
+  ],
+  "step_ids": [
+    "build",
+    "simulate",
+    "analyze"
+  ],
+  "config_ref": "results/s101_MP_pos2_base/config_used.json",
+  "config_sha256": "4ce87eb950e8c1aeabf03bcfc9ed7fe63f31c6dc62faeeb67e6938802ef51b12",
+  "code_sha256": {
+    "model/body.py": "77c5611f50f30ea5d718b595d36efe491d36784d6599341d9384f4605d4be459",
+    "model/body_kernel.c": "0c984de5df320dabbf6b9d957e69bc100f367a28ca180016658dc292cf814df4",
+    "model/neural.py": "1a8949ef562ce3bf634388a96e188a9526f7c737c432c2092cab6d988ad99b16",
+    "model/neural_kernel.c": "ff764aca0c2c036b7c9ec99f55ef79be29f188f185283d05a885974849141230",
+    "model/protocol.py": "5abbdd2ca1c52ce8952a8710f57bfc0e8b5a3e704e23d21825232d65e451fcc8",
+    "model/run.py": "27ee6c5b2a7386c92ed05c2c9c90d37144caf17dd7ee64a419e76ff10f633f1f",
+    "model/scaffold_edges.npz": "d2ffc31a75129538990fc96886894e31148fe14402ee23f4a890707cd71f8c6f"
+  },
+  "data_sha256": {
+    "results/graphs/s101_0831c6781058/cells.csv": "ac7fed19b2cc3e4f960801d14cb5d407083e025bcb5407a5306ef71d32d7320f",
+    "results/graphs/s101_0831c6781058/edges.csv.gz": "c89c99b56391166f5c2d3d8bd9bedc2cd95732e6d4165f8f3f13bc9ca301d006",
+    "results/graphs/s101_0831c6781058/pathways.csv": "b7c79e7e6ddb7a275f19a6f104d598b90d46d890cb82f61237feca8808e22384",
+    "results/s101_MP_pos2_base/raw/events.json": "22bee16aa8fadab646f1c9a6baeede2c14a425cce3d8b7ef2c92b38488b142fc",
+    "results/s101_MP_pos2_base/raw/module_metrics.csv": "dc38df82b2c892ebc8944acbb03ac890b7e049fcc6d50cb35b33aa050dc42f83",
+    "results/s101_MP_pos2_base/raw/signals.npz": "09ad35403c30d44a8f9622cd3f9f0c317df24ac10303f369c642802933472100",
+    "results/s101_MP_pos2_base/raw/terminal.json": "1ab62bf840ea5ebed1402714fa5c2b276ec5fb86248432de4d9a264405a3ccc8"
+  },
+  "metrics": [
+    {
+      "name": "perturbation_count",
+      "unit": "count",
+      "source": {
+        "run_ref": "results/s101_MP_pos2_base/run.json",
+        "file": "raw/module_metrics.csv",
+        "column": "value",
+        "column_unit": "count",
+        "where": {
+          "quantity": "perturbation_count"
+        },
+        "operation": "first"
+      },
+      "expected": 1,
+      "actual": 1.0
+    },
+    {
+      "name": "lat_spikes",
+      "unit": "spikes",
+      "source": {
+        "run_ref": "results/s101_MP_pos2_base/run.json",
+        "file": "raw/module_metrics.csv",
+        "column": "value",
+        "column_unit": "spikes",
+        "where": {
+          "quantity": "lat_spikes"
+        },
+        "operation": "first"
+      },
+      "bounds": [
+        1,
+        135000000
+      ],
+      "actual": 875746.0
+    },
+    {
+      "name": "vl_spikes",
+      "unit": "spikes",
+      "source": {
+        "run_ref": "results/s101_MP_pos2_base/run.json",
+        "file": "raw/module_metrics.csv",
+        "column": "value",
+        "column_unit": "spikes",
+        "where": {
+          "quantity": "vl_spikes"
+        },
+        "operation": "first"
+      },
+      "bounds": [
+        1,
+        38400000
+      ],
+      "actual": 173601.0
+    },
+    {
+      "name": "motor_spikes",
+      "unit": "spikes",
+      "source": {
+        "run_ref": "results/s101_MP_pos2_base/run.json",
+        "file": "raw/module_metrics.csv",
+        "column": "value",
+        "column_unit": "spikes",
+        "where": {
+          "quantity": "motor_spikes"
+        },
+        "operation": "first"
+      },
+      "bounds": [
+        1,
+        76800000
+      ],
+      "actual": 239442.0
+    },
+    {
+      "name": "max_load_N",
+      "unit": "N",
+      "source": {
+        "run_ref": "results/s101_MP_pos2_base/run.json",
+        "file": "raw/module_metrics.csv",
+        "column": "value",
+        "column_unit": "N",
+        "where": {
+          "quantity": "max_load_N"
+        },
+        "operation": "first"
+      },
+      "bounds": [
+        1e-09,
+        1000000.0
+      ],
+      "actual": 0.19552837312221527
+    },
+    {
+      "name": "duration_s",
+      "unit": "s",
+      "source": {
+        "run_ref": "results/s101_MP_pos2_base/run.json",
+        "file": "raw/module_metrics.csv",
+        "column": "value",
+        "column_unit": "s",
+        "where": {
+          "quantity": "duration_s"
+        },
+        "operation": "first"
+      },
+      "expected": 60,
+      "actual": 60.0
+    }
+  ],
+  "realized_graph": {
+    "cell_count": 1454,
+    "populations": 18,
+    "edge_count": 51948,
+    "pathway_count": 42,
+    "imported_chemical_path_count": 19,
+    "verified_fast_slow_common_pairs": 51,
+    "pc_lat_pairs": 11250
+  },
+  "outcome": {
+    "td0_ms": 16040.5,
+    "td1_ms": 16495.0,
+    "assigned_rung": 37,
+    "achieved_rung": 37,
+    "signed_error_mm": -3.83712734893129,
+    "within_hit_mm": -3.83712734893129,
+    "rung_offset_mm": 0.0
+  },
+  "claim_scope": "单一工程基准的原始文件一致性和真实输出复核，未评价生理符合度。"
+}

@@ -40,9 +40,14 @@
         "model/run.py",
         "model/protocol.py"
       ],
-      "result_refs": [],
-      "check_refs": [],
-      "status": "planned"
+      "result_refs": [
+        "results/s101_MP_pos2_base/raw/module_metrics.csv",
+        "results/s101_MP_pos2_base/raw/signals.npz"
+      ],
+      "check_refs": [
+        "docs/research/engineering_check.json"
+      ],
+      "status": "checked"
     },
     {
       "module_id": "cerebellum",
@@ -64,9 +69,14 @@
         "model/neural_kernel.c",
         "model/scaffold_edges.npz"
       ],
-      "result_refs": [],
-      "check_refs": [],
-      "status": "planned"
+      "result_refs": [
+        "results/s101_MP_pos2_base/raw/module_metrics.csv",
+        "results/s101_MP_pos2_base/raw/signals.npz"
+      ],
+      "check_refs": [
+        "docs/research/engineering_check.json"
+      ],
+      "status": "checked"
     },
     {
       "module_id": "thalamocortical",
@@ -87,9 +97,14 @@
         "model/neural.py",
         "model/neural_kernel.c"
       ],
-      "result_refs": [],
-      "check_refs": [],
-      "status": "planned"
+      "result_refs": [
+        "results/s101_MP_pos2_base/raw/module_metrics.csv",
+        "results/s101_MP_pos2_base/raw/signals.npz"
+      ],
+      "check_refs": [
+        "docs/research/engineering_check.json"
+      ],
+      "status": "checked"
     },
     {
       "module_id": "spinal_motor",
@@ -111,9 +126,14 @@
         "model/protocol.py",
         "model/body_kernel.c"
       ],
-      "result_refs": [],
-      "check_refs": [],
-      "status": "planned"
+      "result_refs": [
+        "results/s101_MP_pos2_base/raw/module_metrics.csv",
+        "results/s101_MP_pos2_base/raw/signals.npz"
+      ],
+      "check_refs": [
+        "docs/research/engineering_check.json"
+      ],
+      "status": "checked"
     },
     {
       "module_id": "body_sensation",
@@ -134,9 +154,14 @@
         "model/body.py",
         "model/body_kernel.c"
       ],
-      "result_refs": [],
-      "check_refs": [],
-      "status": "planned"
+      "result_refs": [
+        "results/s101_MP_pos2_base/raw/module_metrics.csv",
+        "results/s101_MP_pos2_base/raw/signals.npz"
+      ],
+      "check_refs": [
+        "docs/research/engineering_check.json"
+      ],
+      "status": "checked"
     },
     {
       "module_id": "observation",
@@ -156,9 +181,14 @@
       "code_refs": [
         "model/run.py"
       ],
-      "result_refs": [],
-      "check_refs": [],
-      "status": "planned"
+      "result_refs": [
+        "results/s101_MP_pos2_base/raw/module_metrics.csv",
+        "results/s101_MP_pos2_base/raw/signals.npz"
+      ],
+      "check_refs": [
+        "docs/research/engineering_check.json"
+      ],
+      "status": "checked"
     }
   ]
 }

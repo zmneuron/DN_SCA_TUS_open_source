@@ -44,13 +44,13 @@ def gait(root,out,rows):
             a[2].plot(t[mask]/1000,z['load_N'][mask,i]*1000,color=colors[i],lw=1.15)
         a[1].set(ylabel='足端切向位移\n（相对均值，mm）')
         a[1].legend(ncol=4,loc='upper right')
-        a[2].set(xlabel='试次时间（s）',ylabel='横档法向载荷（mN）')
+        a[2].set(xlabel='试次时间（s）',ylabel='横档垂向载荷（mN）')
         save(fig,out/'01_gait.png')
 
 def delivery(root,out,rows):
     seed=101; base=pick(rows,seed,amp=0)['window']
     fig,axs=plt.subplots(3,1,figsize=(8.2,6.9),sharex=True,layout='constrained')
-    labels=['轮面位移差（mm）','左前法向载荷差（mN）','肌电包络差（模型单位）']
+    labels=['轮面位移差（mm）','左前垂向载荷差（mN）','肌电包络差（模型单位）']
     for amp,c in [(-2,BLUE),(2,COLORS['MR'])]:
         r=pick(rows,seed,amp=amp);w=r['window'];t=w['t']
         axs[0].plot(t,w['wheel']-base['wheel'],c=c,label=f'{amp:+d} mm')
@@ -97,11 +97,38 @@ def checks(root,out,rows):
     fig,axs=plt.subplots(1,2,figsize=(10.3,3.9),layout='constrained')
     paths=['base','neural','physics','exchange_ref','exchange_fine']
     vv=[pick(rows,grid=g) for g in paths]
-    axs[0].bar(range(5),[r['delta_error_mm'] for r in vv],color=[BLUE,'#71a7a4','#71a7a4','#cc995f','#cc995f'])
+    axs[0].bar(range(5),[r['delta_error_mm'] if r['delta_error_mm'] is not None else np.nan for r in vv],color=[BLUE,'#71a7a4','#71a7a4','#cc995f','#cc995f'])
     axs[0].set(xticks=range(5),xticklabels=['基准','神经细化','力学细化','交换参照','交换细化'],ylabel='配对零位移后的落点差（mm）',title='三个时钟分别细化')
+    for j,r in enumerate(vv):
+        if r['delta_error_mm'] is None:
+            axs[0].text(j,.52,'窗内\n无承重',ha='center',va='center',fontsize=9,transform=axs[0].get_xaxis_transform(),color='#82553e')
     axs[0].tick_params(axis='x',rotation=20)
     v=[pick(rows,control=c) for c in ['live','sensory_off','motor_replay']]
-    axs[1].bar(range(3),[r['delta_error_mm'] for r in v],color=['#187b76','#8f7da0','#7c9298'])
+    axs[1].bar(range(3),[np.nan if r['delta_error_mm'] is None else r['delta_error_mm'] for r in v],color=['#187b76','#8f7da0','#7c9298'])
     axs[1].set(xticks=range(3),xticklabels=['完整','切断感觉','固定运动输出'],ylabel='相对完整零位移的落点差（mm）',title='同一外部扰动的对照')
     for ax in axs:ax.axhline(0,c='#64757c',lw=.6)
     save(fig,out/'07_checks.png')
+
+def task_timing(root,out,rows):
+    from .metrics import load_json
+    cases=load_json(root/'results/timing_replay.json')['cases']
+    fig,axs=plt.subplots(1,3,figsize=(11,3.8),layout='constrained')
+    for j,seed in enumerate((101,102,103)):
+        arms=[next(r for r in cases if r['seed']==seed and r['condition']==k) for k in ('packet','common_delay','disperse')]
+        x=np.array([0,1,2])+(j-1)*.045
+        color=[BLUE,'#d18547','#268579'][j]
+        vl=[sum(r['vl_5ms_counts']) for r in arms]
+        axs[0].plot(x,np.array(vl)-vl[0],'o-',c=color,label=str(seed),ms=4)
+        e=np.array([r['emg_window'] for r in arms])
+        axs[1].plot(x,np.sqrt(np.mean((e-e[:1])**2,axis=(1,2))),'o-',c=color,ms=4)
+        err=[r['error_mm'] if r['error_mm'] is not None else np.nan for r in arms]
+        axs[2].plot(x,err,'o-',c=color,ms=4)
+    for ax in axs:
+        ax.set_xticks([0,1,2],['原脉冲包','整体晚移','窗内重排']);ax.set_xlim(-.25,2.25);ax.axhline(0,color='#9da5a9',lw=.5)
+    axs[0].legend(title='开发种子',fontsize=8)
+    axs[0].set_ylabel('150 ms 丘脑尖峰数差（次）')
+    axs[1].set_ylabel('双肌包络差 RMS（模型单位）')
+    axs[2].set_ylabel('下次承重误差（mm）')
+    axs[2].set_title('缺点代表窗内无承重',fontsize=10)
+    fig.suptitle('同一组外侧核源细胞、相同脉冲数的整环回放',fontsize=14)
+    save(fig,out/'09_timing_task.png')

@@ -1,0 +1,41 @@
+{
+  "record_schema": "zm-neuron-run/1",
+  "run_id": "single_VL_count_matched_replay",
+  "status": "completed",
+  "stage": "diagnostic",
+  "model_version": "rung-1.0",
+  "started_at_utc": "2026-12-01T18:11:10.602518+00:00",
+  "completed_at_utc": "2026-12-01T18:11:12.988176+00:00",
+  "working_directory": "/root/work/DN_SCA_TUS_open_source/healthy_mouse_closed_loop",
+  "command": [
+    "/root/work/DN_SCA_TUS_open_source/healthy_mouse_closed_loop/../.venv/bin/python",
+    "-m",
+    "analysis.receiver_probe",
+    "analysis/output/checks/receiver_probe/replay.json"
+  ],
+  "environment": {
+    "python": "3.10.12",
+    "numpy": "1.26.4"
+  },
+  "code_sha256": {
+    "analysis/receiver_probe.py": "2d513228553b3dc45132830932db13cf0cb3f1732f98f1b908bf135225ba3df0",
+    "model/neural.py": "1a8949ef562ce3bf634388a96e188a9526f7c737c432c2092cab6d988ad99b16",
+    "model/neural_kernel.c": "ff764aca0c2c036b7c9ec99f55ef79be29f188f185283d05a885974849141230",
+    "model/neural_parameters.json": "35852067c8b61d37d973e56ed08154c507d69c6820817485b90102fed5173041"
+  },
+  "source_archive": {
+    "analysis/receiver_probe.py": "analysis/output/checks/receiver_probe/source/analysis/receiver_probe.py",
+    "model/neural.py": "analysis/output/checks/receiver_probe/source/model/neural.py",
+    "model/neural_kernel.c": "analysis/output/checks/receiver_probe/source/model/neural_kernel.c",
+    "model/neural_parameters.json": "analysis/output/checks/receiver_probe/source/model/neural_parameters.json"
+  },
+  "config_ref": "analysis/output/checks/receiver_probe/config.json",
+  "config_sha256": "4cb6c464a4bd62a8456d0a3c3873c98ed172579991e0b3874fe4b5eb951912df",
+  "parents": [],
+  "input_sha256": {},
+  "output_sha256": {
+    "analysis/output/checks/receiver_probe/replay.json": "c4b0baa68da3f25f9eda8be47222d1a4391c5c8c4b53450040ba8531423fdbbe"
+  },
+  "plotted_copy": "results/receiver_probe.json",
+  "plotted_sha256": "c4b0baa68da3f25f9eda8be47222d1a4391c5c8c4b53450040ba8531423fdbbe"
+}

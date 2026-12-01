@@ -1,0 +1,104 @@
+{
+  "phase": "implemented",
+  "passed": true,
+  "errors": [],
+  "scope": "Checklist coverage and recorded checks bound to current files; actual execution and scientific validity require review.",
+  "source_checklist_compared": false,
+  "catalog_version": "2026-11-21.1",
+  "checklist_sha256": "17911ad616525401531b7c29a719b928ad4c3d4a10688dde112b83551b239586",
+  "expected_items": 86,
+  "module_outputs": {
+    "status": "verified",
+    "observations": {
+      "perturbation_count": [
+        {
+          "actual": 1.0,
+          "unit": "count",
+          "run_id": "s101_MP_pos2_base",
+          "run_ref": "results/s101_MP_pos2_base/run.json",
+          "data_ref": "results/s101_MP_pos2_base/raw/module_metrics.csv",
+          "expected": 1,
+          "module_id": "task_protocol",
+          "check_ref": "docs/research/engineering_check.json"
+        }
+      ],
+      "lat_spikes": [
+        {
+          "actual": 875746.0,
+          "unit": "spikes",
+          "run_id": "s101_MP_pos2_base",
+          "run_ref": "results/s101_MP_pos2_base/run.json",
+          "data_ref": "results/s101_MP_pos2_base/raw/module_metrics.csv",
+          "bounds": [
+            1,
+            135000000
+          ],
+          "module_id": "cerebellum",
+          "check_ref": "docs/research/engineering_check.json"
+        }
+      ],
+      "vl_spikes": [
+        {
+          "actual": 173601.0,
+          "unit": "spikes",
+          "run_id": "s101_MP_pos2_base",
+          "run_ref": "results/s101_MP_pos2_base/run.json",
+          "data_ref": "results/s101_MP_pos2_base/raw/module_metrics.csv",
+          "bounds": [
+            1,
+            38400000
+          ],
+          "module_id": "thalamocortical",
+          "check_ref": "docs/research/engineering_check.json"
+        }
+      ],
+      "motor_spikes": [
+        {
+          "actual": 239442.0,
+          "unit": "spikes",
+          "run_id": "s101_MP_pos2_base",
+          "run_ref": "results/s101_MP_pos2_base/run.json",
+          "data_ref": "results/s101_MP_pos2_base/raw/module_metrics.csv",
+          "bounds": [
+            1,
+            76800000
+          ],
+          "module_id": "spinal_motor",
+          "check_ref": "docs/research/engineering_check.json"
+        }
+      ],
+      "max_load_N": [
+        {
+          "actual": 0.19552837312221527,
+          "unit": "N",
+          "run_id": "s101_MP_pos2_base",
+          "run_ref": "results/s101_MP_pos2_base/run.json",
+          "data_ref": "results/s101_MP_pos2_base/raw/module_metrics.csv",
+          "bounds": [
+            1e-09,
+            1000000.0
+          ],
+          "module_id": "body_sensation",
+          "check_ref": "docs/research/engineering_check.json"
+        }
+      ],
+      "duration_s": [
+        {
+          "actual": 60.0,
+          "unit": "s",
+          "run_id": "s101_MP_pos2_base",
+          "run_ref": "results/s101_MP_pos2_base/run.json",
+          "data_ref": "results/s101_MP_pos2_base/raw/module_metrics.csv",
+          "expected": 60,
+          "module_id": "observation",
+          "check_ref": "docs/research/engineering_check.json"
+        }
+      ]
+    },
+    "rejected": {},
+    "missing": []
+  },
+  "covered_items": 86,
+  "modules": 6,
+  "model_scope": "network"
+}

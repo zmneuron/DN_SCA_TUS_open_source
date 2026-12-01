@@ -1,0 +1,74 @@
+{
+  "record_schema": "zm-neuron-run/1",
+  "run_id": "count_matched_closed_loop_replay",
+  "status": "completed",
+  "stage": "diagnostic",
+  "model_version": "rung-1.0",
+  "started_at_utc": "2026-12-01T18:11:12.995471+00:00",
+  "completed_at_utc": "2026-12-01T18:12:32.920645+00:00",
+  "working_directory": "/root/work/DN_SCA_TUS_open_source/healthy_mouse_closed_loop",
+  "command": [
+    "/root/work/DN_SCA_TUS_open_source/healthy_mouse_closed_loop/../.venv/bin/python",
+    "-m",
+    "analysis.timing_replay",
+    "--jobs",
+    "4",
+    "--output",
+    "analysis/output/checks/timing_replay/replay.json"
+  ],
+  "environment": {
+    "python": "3.10.12",
+    "numpy": "1.26.4"
+  },
+  "code_sha256": {
+    "analysis/timing_replay.py": "6dfa43c30599161941f875de8e299f3f8714cf74d8157abedf14bdcce23a13ac",
+    "model/neural.py": "1a8949ef562ce3bf634388a96e188a9526f7c737c432c2092cab6d988ad99b16",
+    "model/neural_kernel.c": "ff764aca0c2c036b7c9ec99f55ef79be29f188f185283d05a885974849141230",
+    "model/neural_parameters.json": "35852067c8b61d37d973e56ed08154c507d69c6820817485b90102fed5173041",
+    "analysis/metrics.py": "812e065728a961c6af37e3ccc58bab9f93961a01fa2ad658bdd31ec7d33c23c7",
+    "model/run.py": "27ee6c5b2a7386c92ed05c2c9c90d37144caf17dd7ee64a419e76ff10f633f1f",
+    "model/body.py": "77c5611f50f30ea5d718b595d36efe491d36784d6599341d9384f4605d4be459",
+    "model/body_kernel.c": "0c984de5df320dabbf6b9d957e69bc100f367a28ca180016658dc292cf814df4",
+    "model/body_parameters.json": "008dbb492c6dfcb3e8554d3290fcf2b3208bce71696d53a035b3f2950cb8e1f5",
+    "model/protocol.py": "5abbdd2ca1c52ce8952a8710f57bfc0e8b5a3e704e23d21825232d65e451fcc8",
+    "model/scaffold_edges.npz": "d2ffc31a75129538990fc96886894e31148fe14402ee23f4a890707cd71f8c6f"
+  },
+  "source_archive": {
+    "analysis/timing_replay.py": "analysis/output/checks/timing_replay/source/analysis/timing_replay.py",
+    "model/neural.py": "analysis/output/checks/timing_replay/source/model/neural.py",
+    "model/neural_kernel.c": "analysis/output/checks/timing_replay/source/model/neural_kernel.c",
+    "model/neural_parameters.json": "analysis/output/checks/timing_replay/source/model/neural_parameters.json",
+    "analysis/metrics.py": "analysis/output/checks/timing_replay/source/analysis/metrics.py",
+    "model/run.py": "analysis/output/checks/timing_replay/source/model/run.py",
+    "model/body.py": "analysis/output/checks/timing_replay/source/model/body.py",
+    "model/body_kernel.c": "analysis/output/checks/timing_replay/source/model/body_kernel.c",
+    "model/body_parameters.json": "analysis/output/checks/timing_replay/source/model/body_parameters.json",
+    "model/protocol.py": "analysis/output/checks/timing_replay/source/model/protocol.py",
+    "model/scaffold_edges.npz": "analysis/output/checks/timing_replay/source/model/scaffold_edges.npz"
+  },
+  "config_ref": "analysis/output/checks/timing_replay/config.json",
+  "config_sha256": "387588eae378435ebf693e8a18b1da45a3abff28b79759cb8c141f1756f8906e",
+  "parents": [
+    {
+      "run_id": "s101_MP_pos2_base",
+      "record": "results/s101_MP_pos2_base/run.json",
+      "sha256": "448bf10c68bc2216441c29317388bbf10a6340876b50eacfc8225cc7686d1cd6"
+    },
+    {
+      "run_id": "s102_MP_pos2_base",
+      "record": "results/s102_MP_pos2_base/run.json",
+      "sha256": "f4f996ad294be873c50a45e59f2d30fb7635533a72754f16b164f6d4444b861a"
+    },
+    {
+      "run_id": "s103_MP_pos2_base",
+      "record": "results/s103_MP_pos2_base/run.json",
+      "sha256": "8d754fc18aceea17734c06c99edead28726499b89b2f44b8739bb8c2cfe979fb"
+    }
+  ],
+  "input_sha256": {},
+  "output_sha256": {
+    "analysis/output/checks/timing_replay/replay.json": "346658031e090edcd441717a76cc19e4220f463e3bdc3c6f8b61c41dd7c54096"
+  },
+  "plotted_copy": "results/timing_replay.json",
+  "plotted_sha256": "346658031e090edcd441717a76cc19e4220f463e3bdc3c6f8b61c41dd7c54096"
+}
