@@ -4,11 +4,13 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import sys
+import shutil
+import tempfile
 
 import numpy as np
 
 FROZEN = "research/modeling_revision_execution_v1/full_network_smoke/20261011T084316Z-mainline-normal_v2_candidate/data/input_scaffold.hdf5"
-SOURCE_SHA256 = "a183dc43b532a8b5c635d440a881dd8620b5f3b9f3df0be87bbd70fabb68e527"
+SOURCE_SHA256 = "b9cfc48f162dc77de9f32ae1e5981cfa7d5655a828ed407c8cba60e84d74201c"
 ALIASES = {
     "mossy_fibers_to_purkinje": "mf_pc",
     "mossy_fibers_to_dn_excitatory_glutamatergic": "mf_lat_fast",
@@ -45,7 +47,10 @@ def main():
     from dn_sca_tus.runtime_compat import apply_runtime_compatibility
     apply_runtime_compatibility()
     from bsb import from_storage
-    s = from_storage(str(path))
+    scratch = tempfile.TemporaryDirectory(prefix="cloop-scaffold-")
+    disposable = Path(scratch.name) / "worker_copy.hdf5"
+    shutil.copyfile(path, disposable)  # BSB may rewrite embedded configuration on open.
+    s = from_storage(str(disposable))
     graph = {}
     info = {}
     for name, key in ALIASES.items():
