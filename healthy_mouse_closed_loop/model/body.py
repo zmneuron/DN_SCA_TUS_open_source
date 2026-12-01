@@ -47,8 +47,8 @@ def _kernel():
             subprocess.run(["cc", "-std=c99", "-O2", "-shared", "-fPIC", str(src), "-lm", "-o", str(out)], check=True)
             os.replace(out, binary)
     kernel = CDLL(str(binary))
-    kernel.body_step.argtypes = [PTR, PTR, PTR, PTR, PTR, c_double, c_int, c_double]
-    kernel.body_observe.argtypes = [PTR, PTR, PTR, PTR]
+    kernel.body_step.argtypes = [PTR, PTR, PTR, PTR, PTR, c_double, c_int, c_double, c_int]
+    kernel.body_observe.argtypes = [PTR, PTR, PTR, PTR, c_int]
     kernel.body_step.restype = kernel.body_observe.restype = None
     return kernel
 
@@ -60,11 +60,12 @@ class Body:
     x position are positive noseward. Quantities returned by observe() are snapshots.
     """
 
-    def __init__(self, dt_ms=0.25, parameters=None):
+    def __init__(self, dt_ms=0.25, parameters=None, single_joint=False):
         defaults = json.loads((HERE / "body_parameters.json").read_text())["values"]
         defaults.update(parameters or {})
         if set(defaults) != set(PARAMETER_NAMES):
             raise ValueError("Unknown or missing body parameter")
+        self.single_joint = bool(single_joint)
         self.parameters = defaults
         self.dt_ms = float(dt_ms)
         self._p = np.array([defaults[k] for k in PARAMETER_NAMES], dtype=np.float64)
@@ -74,14 +75,18 @@ class Body:
             raise ValueError("Expected 0 < dt_ms <= 0.5 and whole representative unit count")
         self._delay_steps = self._steps(defaults["nm_delay_ms"])
         self._state = np.zeros((4, 24))
+        # Rest the pad tangent to the initially aligned rung when neutral geometry overlaps.
+        clearance = defaults["pivot_height_m"] - defaults["bar_radius_m"] - defaults["pad_radius_m"]
+        lift = (defaults["neutral_length_m"] - clearance) / defaults["elbow_radial_lever_m"]
+        self._state[:1 if self.single_joint else 4,1] = np.clip(lift, 0, defaults["max_joint_angle_rad"])
         self._wheel = np.zeros(2)
-        self._out = np.zeros((4, 31))
+        self._out = np.zeros((4, 33))
         self._empty = np.zeros((4,4))
         self._clock = 0
         self._events = deque()
         self._lib = _kernel()
         self._ps, self._pw, self._pp, self._po = map(pointer, (self._state,self._wheel,self._p,self._out))
-        self._lib.body_observe(self._ps,self._pw,self._pp,self._po)
+        self._lib.body_observe(self._ps,self._pw,self._pp,self._po,self.single_joint)
 
     def _steps(self, ms):
         n = round(ms / self.dt_ms)
@@ -101,6 +106,7 @@ class Body:
             "emg_raw": out[:,26:30].copy(), "spindle": out[:,22:26].copy(),
             "load": np.minimum(1.,out[:,3]/self.parameters["load_norm_N"]),
             "shear": np.clip(out[:,4]/self.parameters["shear_norm_N"],-1,1),
+            "normal_N": out[:,30].copy(), "slip_mm_s": out[:,31].copy(), "surface_friction_N": out[:,32].copy(),
             "q_rad": self._state[:,:2].copy(), "activation": self._state[:,8:12].copy(),
             "wheel_mm": float(self._wheel[0]*1000), "wheel_v_mm_s": float(self._wheel[1]*1000),
         }
@@ -121,7 +127,7 @@ class Body:
                 _, arrived = self._events.popleft()
             end = min(stop,self._events[0][0]) if self._events else stop
             self._lib.body_step(self._ps,self._pw,self._pp,pointer(arrived),self._po,
-                                self.dt_ms/1000,end-self._clock,-float(wheel_speed_mm_s)/1000)
+                                self.dt_ms/1000,end-self._clock,-float(wheel_speed_mm_s)/1000,self.single_joint)
             self._clock = end
         return self.observe()
 

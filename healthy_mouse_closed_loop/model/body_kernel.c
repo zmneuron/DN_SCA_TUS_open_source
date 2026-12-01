@@ -11,7 +11,7 @@ enum { PITCH, BAR_R, PAD_R, H, SEP, L0, ELBOW_RADIAL, I1, I2, K1, K2, B1, B2,
 enum { Q1, Q2, U1, U2, EXC=4, ACT=8, EMG_FAST=12, EMG_SLOW=16, ENV=20, STATE_N=24 };
 /* Output columns. */
 enum { X, Z, RUNG, LOAD, SHEAR, SUPPORT, LENGTH=6, SPEED=10, FORCE=14,
-       EMG_ENV=18, SPINDLE=22, EMG_RAW=26, PAD_FX=30, OUT_N=31 };
+       EMG_ENV=18, SPINDLE=22, EMG_RAW=26, NORMAL=30, SLIP=31, TANGENT=32, OUT_N=33 };
 static double clamp(double x, double lo, double hi) { return fmin(hi,fmax(lo,x)); }
 
 static void measure_limb(const double *s, const double *wheel, const double *p, int limb, double *o,
@@ -24,16 +24,17 @@ static void measure_limb(const double *s, const double *wheel, const double *p, 
     const int rung=(int)floor((x-wheel[0])/p[PITCH]+0.5);
     const double dx=x-(rung*p[PITCH]+wheel[0]), dist=hypot(dx,z);
     const double depth=p[BAR_R]+p[PAD_R]-dist;
-    double fx=0, fz=0;
+    double fx=0, fz=0, normal=0, tangent=0, slip=0;
     if (depth>0 && dist>1e-12) {
         double nx=dx/dist, nz=z/dist, rvx=vx-wheel[1];
         double vn=rvx*nx+vz*nz, vt=rvx*nz-vz*nx;
-        double normal=fmax(0,p[KN]*depth-p[BN]*vn);
-        double tangent=-p[MU]*normal*tanh(vt/p[VFRIC]);
+        slip=vt;
+        normal=fmax(0,p[KN]*depth-p[BN]*vn);
+        tangent=-p[MU]*normal*tanh(vt/p[VFRIC]);
         fx=normal*nx+tangent*nz; fz=normal*nz-tangent*nx;
     }
     o[X]=1000*x; o[Z]=1000*z; o[RUNG]=rung;
-    o[LOAD]=fmax(fz,0); o[SHEAR]=fx; o[SUPPORT]=(fz>=p[DETECT] && z>=0); o[PAD_FX]=fx;
+    o[LOAD]=fmax(fz,0); o[SHEAR]=fx; o[SUPPORT]=(fz>=p[DETECT] && z>=0); o[NORMAL]=normal; o[SLIP]=1000*slip; o[TANGENT]=tangent;
     *torque1=fx*j11+(fz-p[MASS]*p[GRAV])*j21-p[K1]*s[Q1]-p[B1]*s[U1];
     *torque2=fx*j12+(fz-p[MASS]*p[GRAV])*j22-p[K2]*s[Q2]-p[B2]*s[U2];
     for(int m=0;m<4;m++){
@@ -49,20 +50,21 @@ static void measure_limb(const double *s, const double *wheel, const double *p, 
     }
 }
 
-void body_observe(const double *state,const double *wheel,const double *p,double *out){
-    for(int i=0;i<4;i++){
+void body_observe(const double *state,const double *wheel,const double *p,double *out,int single_joint){
+    if(single_joint) memset(out,0,4*OUT_N*sizeof(double));
+    for(int i=0;i<(single_joint?1:4);i++){
         double t1,t2;
         measure_limb(state+i*STATE_N,wheel,p,i,out+i*OUT_N,&t1,&t2);
     }
 }
 
 void body_step(double *state,double *wheel,const double *p,const double *counts,double *out,
-               double dt,int steps,double surface_target_m_s){
+               double dt,int steps,double surface_target_m_s,int single_joint){
     const double ee=exp(-dt/p[TAU_E]), ea=exp(-dt/p[TAU_A]), ef=exp(-dt/p[TAU_EF]);
     const double es=exp(-dt/p[TAU_ES]), ev=exp(-dt/p[TAU_ENV]);
     for(int k=0;k<steps;k++){
         double fx_sum=0;
-        for(int i=0;i<4;i++){
+        for(int i=0;i<(single_joint?1:4);i++){
             double *s=state+i*STATE_N, *o=out+i*OUT_N;
             for(int m=0;m<4;m++){
                 double event=k==0 ? counts[4*i+m]/p[UNITS] : 0;
@@ -75,8 +77,9 @@ void body_step(double *state,double *wheel,const double *p,const double *counts,
                 s[ENV+m]=ev*s[ENV+m]+(1-ev)*fabs(s[EMG_FAST+m]-s[EMG_SLOW+m]);
             }
             double t1,t2; measure_limb(s,wheel,p,i,o,&t1,&t2);
-            fx_sum+=o[PAD_FX];
-            s[U1]+=dt*t1/p[I1]; s[U2]+=dt*t2/p[I2];
+            fx_sum+=o[SHEAR];
+            if(!single_joint) s[U1]+=dt*t1/p[I1];
+            s[U2]+=dt*t2/p[I2];
             for(int j=0;j<2;j++){
                 s[j]+=dt*s[2+j];
                 /* Perfectly inelastic joint stop at the reduced model's anatomical bound. */
@@ -87,5 +90,5 @@ void body_step(double *state,double *wheel,const double *p,const double *counts,
         wheel[1]+=dt*((surface_target_m_s-wheel[1])/p[SERVO]-fx_sum/p[MWHEEL]);
         wheel[0]+=dt*wheel[1];
     }
-    body_observe(state,wheel,p,out);
+    body_observe(state,wheel,p,out,single_joint);
 }
