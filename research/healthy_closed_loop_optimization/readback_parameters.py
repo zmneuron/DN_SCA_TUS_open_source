@@ -14,6 +14,7 @@ import shutil
 import sys
 import tempfile
 
+import h5py
 import numpy as np
 import yaml
 
@@ -133,8 +134,11 @@ def snapshot(output, scratch):
             if not np.array_equal(np.atleast_1d(mf_edges.get("weight")), requested):
                 raise RuntimeError("Port-isolated weight write failed readback")
 
-        n_fast = int((receptor == 0).sum())
-        n_slow = int((receptor == 2).sum())
+        with h5py.File(scaffold_copy, "r") as scaffold:
+            expected = scaffold["connectivity"]
+            n_fast = int(expected[base[3:]].attrs["len"])
+            n_slow = int(expected[base[3:] + "_slow"].attrs["len"])
+        audit["expected_counts_from_scaffold"] = {"0": n_fast, "2": n_slow}
         # Return the disposable graph to its original values before trying this alternative.
         mf_edges.set(weight=1.5)
         guarded_port_write(0, 1.25, n_fast)
