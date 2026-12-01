@@ -153,3 +153,9 @@ void neural_events(Net *c,int *tick,int *gid){
 void neural_state(Net *c,int gid,double *out){memcpy(out,c->state+7*gid,7*sizeof(double));}
 
 void neural_dose(Net *c,double *out){out[0]=c->impulse_in;out[1]=c->impulse_out;out[2]=c->g_lat_area;}
+/* Isolated receiver assay entry point; the closed-loop runner only calls advance(). */
+int neural_inject(Net *c,int gid,int ticks_ahead,int receptor,double weight){
+    if(gid<0||gid>=c->n||ticks_ahead<1||ticks_ahead>=c->nslots||receptor<0||receptor>3||!isfinite(weight)||weight<0)return 0;
+    size_t slot=(size_t)((c->tick+ticks_ahead)%c->nslots)*c->n*4;
+    c->queue[slot+4*gid+receptor]+=weight;return 1;
+}
