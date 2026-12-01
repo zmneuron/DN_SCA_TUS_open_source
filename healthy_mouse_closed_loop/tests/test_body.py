@@ -1,5 +1,4 @@
 """Executable engineering checks for the plant; every event below is synthetic."""
-import json
 from pathlib import Path
 import sys
 import unittest
