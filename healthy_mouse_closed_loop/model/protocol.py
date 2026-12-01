@@ -77,7 +77,7 @@ class LocomotorRhythm:
         self.offset = np.asarray(cfg["phase_offsets_cycles"])*tau
         self.angle = self.offset.copy()
         self.dt = step/1000
-        self.hz = cfg["nominal_speed_mm_s"]/cfg["rung_pitch_mm"]
+        self.hz = cfg["nominal_speed_mm_s"]/(cfg["rung_pitch_mm"]*cfg["cadence_rungs"])
         self.delay = integer_steps(cfg["contact_reset_delay_ms"],step)
         self.gain = cfg["phase_correction_fraction"]
         self.clip = cfg["phase_error_clip_rad"]

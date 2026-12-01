@@ -1,6 +1,7 @@
 """Simulate a single realisation. From the project directory: python -m model.run --help."""
 import argparse
 from collections import deque
+import csv
 import fcntl
 from hashlib import sha256
 import json
@@ -60,6 +61,28 @@ def graph_dir(net,root,seed,identity):
     return target
 
 
+def archive_sources(out, signature, hashes):
+    folder=out/'source_versions'
+    folder.mkdir(exist_ok=True)
+    base=folder/signature
+    with (folder/'.archive.lock').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        if not base.exists():
+            tmp=Path(tempfile.mkdtemp(dir=folder))
+            try:
+                for ref,h in hashes.items():
+                    dest=tmp/ref
+                    dest.parent.mkdir(parents=True,exist_ok=True)
+                    shutil.copyfile(ROOT/ref,dest)
+                    if file_sha(dest)!=h:
+                        raise RuntimeError("Source changed while starting run")
+                tmp.rename(base)
+            finally:
+                if tmp.exists():
+                    shutil.rmtree(tmp)
+    return {k:os.path.relpath(base/k,ROOT) for k in hashes}
+
+
 def run_trial(out,seed=101,mode='MP',amplitude=2,grid='base',control='live',donor=None,duration=None):
     from .neural import NeuralCircuit
     cfg=json.loads(CONFIG.read_text())
@@ -73,6 +96,9 @@ def run_trial(out,seed=101,mode='MP',amplitude=2,grid='base',control='live',dono
         raise ValueError("Wave must be finite and below half a pitch; duration must be in (0,60] s")
     if mode not in cfg['mode_names'] or control not in ('live','sensory_off','motor_replay'):
         raise ValueError("Unknown mode or control")
+    started=datetime.now(timezone.utc).isoformat()
+    baseline_ref='docs/research/requirements_start.json'
+    baseline_hash=file_sha(ROOT/baseline_ref)
     inputs=sources()
     signature=sha256(json.dumps(inputs,sort_keys=True).encode()).hexdigest()
     name=run_id(seed,mode,amplitude,grid,control)
@@ -81,6 +107,7 @@ def run_trial(out,seed=101,mode='MP',amplitude=2,grid='base',control='live',dono
     out=Path(out).resolve()
     out.mkdir(exist_ok=True,parents=True)
     final=out/name
+    archives=archive_sources(out,signature,inputs)
     if final.exists():
         raise FileExistsError(f"Run already exists: {final}. Use a fresh output directory.")
     with tempfile.TemporaryDirectory(prefix='.running-',dir=out) as tmp_name:
@@ -175,14 +202,35 @@ def run_trial(out,seed=101,mode='MP',amplitude=2,grid='base',control='live',dono
         events=dict(contacts=contact.confirmed,touches=contact.touches,release_ms=contact.release_times,
                     td0=trigger,target_rung=target,td1=td1)
         dump(raw/'events.json',events)
+        pop_counts=dict(zip(net.population_names,net.population_counts))
+        with (raw/'module_metrics.csv').open('w',newline='') as f:
+            writer=csv.writer(f)
+            writer.writerow(['quantity','value','unit'])
+            writer.writerows([('duration_s',seconds,'s'),('lat_spikes',int(pop_counts['Lat_E_L']),'spikes'),
+                              ('vl_spikes',int(pop_counts['VL_R']),'spikes'),('motor_spikes',int(pop_counts['MN']),'spikes'),
+                              ('max_load_N',float(traces['load_N'].max()),'N'),('perturbation_count',int(trigger is not None),'assignments')])
+        if hasattr(net,'terminal_dose'):
+            dump(raw/'terminal.json',net.terminal_dose())
         artifacts={str(f.relative_to(work)):file_sha(f) for f in sorted(raw.iterdir())}
         command=[sys.executable,"-m","model.run","--seed",str(seed),"--mode",mode,"--amplitude",str(amplitude),"--grid",grid,"--control",control,"--duration",str(seconds)]
         if donor is not None:
             command+=['--donor',str(donor)]
-        dump(work/'run.json',dict(run_id=name,status='completed',graph=os.path.relpath(graph,work.parent.parent/name),
-             config_sha256=file_sha(work/'config_used.json'),source_digest=signature,raw_sha256=artifacts,
-             runtime=dict(python=platform.python_version(),platform=platform.platform(),numpy=np.__version__),
-             command=command,created_utc=datetime.now(timezone.utc).isoformat()))
+        command+=['--output',os.path.relpath(out,ROOT)]
+        environment=dict(python=platform.python_version(),platform=platform.platform(),numpy=np.__version__,
+                         native_build="cc -std=c99 -O2 -shared -fPIC")
+        graph_hashes={os.path.relpath(p,ROOT):file_sha(p) for p in sorted(graph.iterdir()) if p.is_file()}
+        parents=[]
+        if donor is not None:
+            parents.append(dict(record=os.path.relpath(donor/'run.json',ROOT),run_id=donor.name,sha256=file_sha(donor/'run.json')))
+        dump(work/'run.json',dict(record_schema="zm-neuron-run/1",run_id=name,status='completed',stage='simulation',
+             model_version=cfg['version'],started_at_utc=started,completed_at_utc=datetime.now(timezone.utc).isoformat(),
+             working_directory=str(ROOT),graph=os.path.relpath(graph,final),code_sha256=inputs,source_archive=archives,
+             config_ref=os.path.relpath(final/'config_used.json',ROOT),config_sha256=file_sha(work/'config_used.json'),
+             source_digest=signature,raw_sha256=artifacts,environment=environment,command=command,
+             input_sha256=graph_hashes,parents=parents,
+             review_context=dict(plan_id='healthy_rung_closed_loop',model_version=cfg['version'],
+                                 requirements_ref=baseline_ref,requirements_sha256=baseline_hash),
+             output_sha256={os.path.relpath(final/key,ROOT):v for key,v in artifacts.items()}))
         work.rename(final)
     return name
 
