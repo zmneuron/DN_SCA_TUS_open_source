@@ -156,6 +156,8 @@ def run_trial(out,seed=101,mode='MP',amplitude=2,grid='base',control='live',dono
         recent_wheel=deque(maxlen=speed_interval+1)
         recent_wheel.append(obs['wheel_mm'])
         trigger=None
+        pre_dose=None
+        first100_dose=None
         td1=None
         target=None
         for i in range(nt):
@@ -181,11 +183,14 @@ def run_trial(out,seed=101,mode='MP',amplitude=2,grid='base',control='live',dono
             if event and trigger is None and cfg['start_eligibility_ms'] <= now <= cfg['last_assignment_ms']:
                 speed=-(recent_wheel[-1]-recent_wheel[0])*2
                 if len(contact.confirmed)>cfg['history_contacts'] and abs(speed/cfg['nominal_speed_mm_s']-1)<=0.1:
+                    pre_dose=net.terminal_dose()
                     trigger=event
                     target=event['rung']+cfg['target_stride_rungs']
                     net.mode=mode
             elif event and trigger is not None and td1 is None and now-trigger['confirm_ms']<=cfg['outcome_horizon_ms']:
                 td1=event
+            if trigger and first100_dose is None and now>=trigger['confirm_ms']+100:
+                first100_dose={k:v-pre_dose[k] for k,v in net.terminal_dose().items()}
             if (i+1)%stride==0:
                 j=(i+1)//stride
                 for k in keys:
@@ -210,7 +215,7 @@ def run_trial(out,seed=101,mode='MP',amplitude=2,grid='base',control='live',dono
                               ('vl_spikes',int(pop_counts['VL_R']),'spikes'),('motor_spikes',int(pop_counts['MN']),'spikes'),
                               ('max_load_N',float(traces['load_N'].max()),'N'),('perturbation_count',int(trigger is not None),'assignments')])
         if hasattr(net,'terminal_dose'):
-            dump(raw/'terminal.json',net.terminal_dose())
+            dump(raw/'terminal.json',dict(total=net.terminal_dose(),at_trigger=pre_dose,post_100ms=first100_dose))
         artifacts={str(f.relative_to(work)):file_sha(f) for f in sorted(raw.iterdir())}
         command=[sys.executable,"-m","model.run","--seed",str(seed),"--mode",mode,"--amplitude",str(amplitude),"--grid",grid,"--control",control,"--duration",str(seconds)]
         if donor is not None:
