@@ -41,7 +41,7 @@ item_id,requirement,handling,decision,module_ids,spec_ref,check_refs,status,reas
 07.04,明确自身连接、同一对细胞重复连接、双向连接和特定回路结构的处理。,explicit,原始图保留自连与真实多受体配对；新增图排除同一源靶重复抽样。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,
 07.05,分别定义不同来源细胞的数量、每对细胞的突触接触数量，以及软件中连接边的计数方式。,explicit,每条数组记录一次接触；快慢两图分别计数，重合 51 对另列。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,
 07.06,说明拓扑在仿真中保持固定，还是存在结构性变化；缩放网络时同步明确连接规则的调整。,fixed,每试次拓扑固定，同种子同条件共享连线；不模拟生长或结构学习。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,固定工程条件，按种子、网格或源图追溯。
-08.01,确定化学突触、电突触或抽象耦合的形式，以及电流型或电导型表达。,simplified,兴奋/抑制化学突触用电导与反转电位；IO间隙连接不进入本次点模型。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,以可识别的工程状态支持当前端点；对应细节须有匹配观测后增加。
+08.01,确定化学突触、电突触或抽象耦合的形式，以及电流型或电导型表达。,simplified,兴奋/抑制化学突触用电导与反转电位；IO间隙连接不进入本次点模型。,cerebellum|spinal_motor,docs/model_spec.md,docs/research/engineering_check.json,checked,以可识别的工程状态支持当前端点；对应细节须有匹配观测后增加。
 08.02,定义受体组成、反转电位或其他作用方向约定，并说明不同受体是否共享同一输入事件。,explicit,EX、IN、慢兴奋端口独立；LATIN专供时序操作。共享同一源的轴突复用同个母事件。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,
 08.03,明确突触响应的时间过程及参数，例如上升、衰减时间常数和响应归一化方式。,explicit,受体α核归一至单个事件的峰电导，含慢端口的独立时间常数。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,
 08.04,说明权重的物理含义与单位，以及它对应单个接触还是聚合连接。,explicit,每条化学边权重为完全释放的峰 nS，资源状态缩放该次实际峰。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,
@@ -56,7 +56,7 @@ item_id,requirement,handling,decision,module_ids,spec_ref,check_refs,status,reas
 10.01,按研究问题选择附加机制，例如钙动力学、离子稳态、代谢、供氧、血流、神经调质、胶质过程或外部物理作用。,simplified,额外过程为肌肉、机械装置与感觉反馈；不显式建钙、代谢、胶质。,body_sensation,docs/model_spec.md,docs/research/engineering_check.json,checked,以可识别的工程状态支持当前端点；对应细节须有匹配观测后增加。
 10.02,为每个启用模块定义输入变量、单位、来源、内部状态、初值、方程和参数。,explicit,六项职责模块各自给出七个字段和实际可查文件。,body_sensation,docs/model_spec.md,docs/research/engineering_check.json,checked,
 10.03,写清输出作用于哪个对象，以及进入下游模块的哪项计算。,explicit,肌肉池推力进入关节；运动学及接触经传入到脊髓/小脑；各回路相应端口明示。,spinal_motor,docs/model_spec.md,docs/research/engineering_check.json,checked,
-10.04,明确单向驱动或反馈关系，并定义细胞级、脑区级和全局量之间的汇总与分配方式。,explicit,同一运动池按单位活动汇总至肌肉；每肢返回局部传入，不读未来动作。,spinal_motor,docs/model_spec.md,docs/research/engineering_check.json,checked,
+10.04,明确单向驱动或反馈关系，并定义细胞级、脑区级和全局量之间的汇总与分配方式。,explicit,同一运动池按单位活动汇总至肌肉；每肢返回局部传入，不读未来动作。,spinal_motor|body_sensation,docs/model_spec.md,docs/research/engineering_check.json,checked,
 10.05,采用不同时间尺度时，确定变量交换间隔、更新顺序和两次交换之间的保持或插值方式。,explicit,体、神经及交换基格分设；块间保持上一采样信号并用整数时钟更新。,body_sensation,docs/model_spec.md,docs/research/engineering_check.json,checked,
 10.06,为共同状态指定更新归属；同一物理作用通过约定的变量或方程项参与耦合。,explicit,每个状态由所属求解器独占推进，不在两模块重复计算同一肌力或时延。,body_sensation,docs/model_spec.md,docs/research/engineering_check.json,checked,
 11.01,为所有动态状态定义初值，包括膜电位、门控、适应、突触状态及启用的生理状态。,explicit,膜电位、受体与释放状态以及关节、轮面、肌核、EMG核分别初始化。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,

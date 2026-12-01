@@ -16,6 +16,11 @@
       "rows": 70,
       "groups_checked": 70,
       "keys_checked": true
+    },
+    "population_rates": {
+      "rows": 1260,
+      "groups_checked": 1260,
+      "keys_checked": true
     }
   },
   "result_statuses": {
@@ -322,7 +327,7 @@
     "single_VL_count_matched_replay": "completed",
     "count_matched_closed_loop_replay": "completed"
   },
-  "datasets_checked": 215,
+  "datasets_checked": 216,
   "figures_checked": 9,
   "required_results": 1,
   "required_construction_steps": 3,
@@ -331,10 +336,10 @@
     "scripts/check_outputs.py": "e4a1ddeae295d3e891ed5a58f6d5fd761674a8250fe46dd4c7242737e7135667",
     "scripts/check_records.py": "9d4fb487fcd2b271145a282cb43044b1a0dea061a51711f4a09fad405687af6e"
   },
-  "analysis_sha256": "e059463b0d673519f2d0d2259817546ed419e43e6807b4075e8d767795c58fbb",
+  "analysis_sha256": "680c172a58a923578feff0508b9ecd29608bfc18b56dc00127b34beb9e6fb9ac",
   "invocation": [
     "/root/work/DN_SCA_TUS_open_source/healthy_mouse_closed_loop/../.venv/bin/python",
-    "/tmp/dn-zm-audit-20261202/scripts/check_outputs.py",
+    "/tmp/zm-build-standard-20261202/scripts/check_outputs.py",
     "--project",
     "/root/work/DN_SCA_TUS_open_source/healthy_mouse_closed_loop",
     "--analysis",

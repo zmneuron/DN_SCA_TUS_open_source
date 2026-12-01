@@ -10,7 +10,7 @@ LEGACY = "docs/research/legacy_readback.json"
 NEURAL = "model/neural_parameters.json"
 BODY = "model/body_parameters.json"
 PROTOCOL = "model/config/model.json"
-FIELDS = ["parameter_id","element_id","target","config_path","source_ref","source_value","source_unit","source_context","method","model_value","model_unit","derivation_ref","code_ref","rationale","lower_bound","upper_bound","integer","rtol","atol","consumer_status","definition_ref"]
+FIELDS = ["parameter_id","element_id","target","config_path","source_ref","source_value","source_unit","source_context","method","model_value","model_unit","derivation_ref","code_ref","rationale","lower_bound","upper_bound","integer","rtol","atol","consumer_status","definition_ref","evidence_class"]
 CELLS = dict(MF_L="mossy_fibers",PC_L="purkinje_cell",Lat_E_L="dn_excitatory_glutamatergic",
              Lat_I_local_L="dn_inhibitory_local",Lat_I_NO_L="dn_inhibitory_nucleo_olivary",IO_L="io")
 MEM = dict(C_pF="C_m",gL_nS="derived",EL_mV="E_L",Vth_mV="V_th",Vreset_mV="V_reset",refractory_ms="t_ref",bias_pA="I_e",tau_ex_ms="tau_syn1",tau_in_ms="tau_syn2",tau_mf_slow_ms="tau_syn3")
@@ -96,6 +96,21 @@ def build():
             row['config_path']='/body'+pointer.removeprefix('/values')
         else:
             row['config_path']='/protocol'+pointer
+    used=read('results/s101_MP_pos2_base/config_used.json')
+    for k in ('seed','amplitude_mm','neural_ms','physics_ms','exchange_ms','duration_s'):
+        label='actual.'+k;v=used[k]
+        add(label,'adopted_run','/'+k,SOURCE,'',v,'seed' if k=='seed' else unit(k),'主运行已解析条件，与默认配置分别核对。','protocol',code='model/run.py')
+        rows[-1]['definition_ref']='results/s101_MP_pos2_base/config_used.json#/'+k
+    for row in rows:
+        old=row['method'];row['evidence_class']=old
+        if old=='software_reference':
+            is_derived=('.gL_nS' in row['parameter_id'] or isinstance(row['source_value'],(float,int)) and row['source_value']!=row['model_value'])
+            row['method']='derived' if is_derived else 'direct'
+        elif old=='physical_constant': row['method']='direct'
+        elif old=='derived':row['method']='unit_conversion' if row['parameter_id']=='pitch_m' else 'derived'
+        else: row['method']='numerical_setting' if old=='protocol' else 'assumption'
+        if row['method']=='derived':row['derivation_ref']='tools/index_parameters.py'
+        row['code_ref']=row['code_ref'].split(';')[0]
     return rows
 
 if __name__=='__main__':

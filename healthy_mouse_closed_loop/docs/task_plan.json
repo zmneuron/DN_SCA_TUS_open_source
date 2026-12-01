@@ -6,10 +6,10 @@
   "catalog_version": "2026-11-21.1",
   "mode": "build",
   "dynamics": "spiking",
-  "state": "behavior",
+  "state": "other",
   "state_reason": "清醒头固定稳定行走中一次机械位置扰动。",
   "features": [
-    "behavior"
+    "plasticity"
   ],
   "spec_ref": "docs/model_spec.md",
   "spec_sha256": "937a9439837c31ebba8881b9c974ab73b332b1a3758a34597f60b02e42fa68b6",
@@ -18,14 +18,15 @@
     "modules": "model/module_contracts.json",
     "parameters": "docs/research/parameter_mapping.csv",
     "config": "results/s101_MP_pos2_base/config_used.json",
-    "runtime": "results/s101_MP_pos2_base/run.json",
+    "runtime": "docs/research/runtime_instances.json",
     "analysis": "analysis/output/analysis.json"
   },
   "runtime_parameter_ids": [
-    "duration_s",
-    "neural_ms",
-    "physics_ms",
-    "start_eligibility_ms"
+    "PC_L.C_pF",
+    "Lat_E_L.C_pF",
+    "VL_R.C_pF",
+    "MN.C_pF",
+    "duration_s"
   ],
   "review_contract": "zm-neuron-review/2",
   "review": {
@@ -246,7 +247,8 @@
       "description": "从实际构建的细胞和逐边连接上核查侧别",
       "source_ref": "docs/model_spec.md",
       "item_ids": [
-        "08.02"
+        "08.02",
+        "08.06"
       ],
       "module_ids": [
         "cerebellum"

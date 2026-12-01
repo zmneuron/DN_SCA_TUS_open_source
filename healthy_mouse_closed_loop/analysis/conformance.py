@@ -47,8 +47,10 @@ def _summary_fields(header):
             plain=k
         if plain in {"amp","amplitude","delivered_100ms","physical_displacement_mm"} or plain.endswith("_mm"):
             unit="mm"
-        elif plain.endswith("_ms") and "nS_" not in plain:
+        elif (plain.endswith("_ms") and "nS_" not in plain) or plain.startswith(("cycle_ms_","stance_ms_")):
             unit="ms"
+        elif plain in {"target_rung","hit_rung"}:
+            unit="rung id"
         elif "dose" in plain:
             unit="nS·ms"
         elif "emg" in plain:
@@ -173,6 +175,13 @@ def finish_manifest(project, out, rows, figure_entries, docsdir):
     datasets.append(dict(id="trials",kind="table",origin="model",path=rel(summary),run_ids=sorted(accepted),
         input_data_ids=[v for r in raw.values() for v in r.values()],description="每个完整分派的主要终点、神经读数及配对对照。",
         fields=_summary_fields(header),key_columns=["run_id"],expected_groups={"run_id":sorted(accepted)}))
+    pop_path=out/"tables/population_rates.csv"
+    expected_pops=list(json.loads((project/"model/neural_parameters.json").read_text())["populations"])
+    datasets.append(dict(id="population_rates",kind="table",origin="model",path=rel(pop_path),run_ids=sorted(accepted),
+        input_data_ids=[r["signal"] for r in raw.values()],description="各试次、每个已建群在安静和稳速窗内的全群平均放电率。",
+        fields=dict(run_id=text("主试次编号"),population=text("群体名"),
+                    quiet_2_6s_Hz=number("Hz","2–6 s 内按全群细胞平均"),stable_11_15s_Hz=number("Hz","11–15 s 内按全群细胞平均")),
+        key_columns=["run_id","population"],expected_groups={"run_id":sorted(accepted),"population":expected_pops}))
     probe_ref,probe_id=_record_probe(project,out,plan["model_version"])
     runs.append(dict(run_id=probe_id,record=probe_ref))
     datasets.append(dict(id="receiver",kind="raw",origin="model",path="results/receiver_probe.json",run_ids=[probe_id],
@@ -223,7 +232,7 @@ def finish_manifest(project, out, rows, figure_entries, docsdir):
         figures.append(dict(**fig,data_ids=ids,selection=selection,code="analysis/"+code+".py",
             selected_run_ids=selection_runs,identity_table_refs=sorted({identity_tables[x] for x in selection_runs if x in identity_tables})))
     data_by_id={d["id"]:d for d in datasets}
-    data_ids=list(dict.fromkeys(d for f in figures for d in f["data_ids"]))
+    data_ids=list(dict.fromkeys(d for f in figures for d in f["data_ids"])) + ["population_rates"]
     def sha_refs(refs): return {r:file_sha(project/r) for r in sorted(set(refs))}
     required_refs=[data_by_id[d]["path"] for d in data_ids if data_by_id[d]["origin"]=="model"]
     check_path=out_checks/"analysis_check.json"
@@ -259,6 +268,10 @@ def finish_manifest(project, out, rows, figure_entries, docsdir):
           axes={k:dict(status=v[0],assessor="工程输出与证据分层复核",reason=v[1],evidence_refs=v[2]) for k,v in axes.items()},
           delivery=dict(report_ref=rel(docsdir/"results.md")),independent_animal_count=0,
           decision=dict(action="continue",next_action="采集同协议健康动物资料，校准并在留出动物上验证。")))
+    supplement=project/"results/contact_refinement.json"
+    if supplement.is_file():
+        manifest["supplementary_diagnostics"]=[dict(path=rel(supplement),sha256=file_sha(supplement),
+            code="tools/refine_contact.py",description="固定运动单位的细化审查；结果中另有输入及源文件哈希。")]
     dump(out/"analysis.json",manifest)
     return manifest
 

@@ -1,0 +1,939 @@
+{
+  "status": "failed",
+  "phase": "delivery",
+  "historical": false,
+  "issues": [
+    "Completion review: 研究设计版本已改变，请按新一轮设计登记"
+  ],
+  "checks": {
+    "study_design": {
+      "status": "ready",
+      "resolved": 4,
+      "applicable": 4,
+      "open_decisions": [],
+      "stages": {
+        "既定方案与开发试次": {
+          "resolved": 4,
+          "applicable": 4,
+          "coverage_percent": 100.0
+        }
+      },
+      "issues": [],
+      "coverage_percent": 100.0
+    },
+    "elements": {
+      "phase": "delivery",
+      "passed": true,
+      "errors": [],
+      "scope": "Checklist coverage and recorded checks bound to current files; actual execution and scientific validity require review.",
+      "source_checklist_compared": false,
+      "catalog_version": "2026-11-21.1",
+      "checklist_sha256": "17911ad616525401531b7c29a719b928ad4c3d4a10688dde112b83551b239586",
+      "expected_items": 86,
+      "module_outputs": {
+        "status": "verified",
+        "observations": {
+          "perturbation_count": [
+            {
+              "actual": 1.0,
+              "unit": "count",
+              "run_id": "s101_MP_pos2_base",
+              "run_ref": "results/s101_MP_pos2_base/run.json",
+              "data_ref": "results/s101_MP_pos2_base/raw/module_metrics.csv",
+              "expected": 1,
+              "module_id": "task_protocol",
+              "check_ref": "docs/research/engineering_check.json"
+            }
+          ],
+          "lat_spikes": [
+            {
+              "actual": 875746.0,
+              "unit": "spikes",
+              "run_id": "s101_MP_pos2_base",
+              "run_ref": "results/s101_MP_pos2_base/run.json",
+              "data_ref": "results/s101_MP_pos2_base/raw/module_metrics.csv",
+              "bounds": [
+                1,
+                135000000
+              ],
+              "module_id": "cerebellum",
+              "check_ref": "docs/research/engineering_check.json"
+            }
+          ],
+          "vl_spikes": [
+            {
+              "actual": 173601.0,
+              "unit": "spikes",
+              "run_id": "s101_MP_pos2_base",
+              "run_ref": "results/s101_MP_pos2_base/run.json",
+              "data_ref": "results/s101_MP_pos2_base/raw/module_metrics.csv",
+              "bounds": [
+                1,
+                38400000
+              ],
+              "module_id": "thalamocortical",
+              "check_ref": "docs/research/engineering_check.json"
+            }
+          ],
+          "motor_spikes": [
+            {
+              "actual": 239442.0,
+              "unit": "spikes",
+              "run_id": "s101_MP_pos2_base",
+              "run_ref": "results/s101_MP_pos2_base/run.json",
+              "data_ref": "results/s101_MP_pos2_base/raw/module_metrics.csv",
+              "bounds": [
+                1,
+                76800000
+              ],
+              "module_id": "spinal_motor",
+              "check_ref": "docs/research/engineering_check.json"
+            }
+          ],
+          "max_load_N": [
+            {
+              "actual": 0.19552837312221527,
+              "unit": "N",
+              "run_id": "s101_MP_pos2_base",
+              "run_ref": "results/s101_MP_pos2_base/run.json",
+              "data_ref": "results/s101_MP_pos2_base/raw/module_metrics.csv",
+              "bounds": [
+                1e-09,
+                1000000.0
+              ],
+              "module_id": "body_sensation",
+              "check_ref": "docs/research/engineering_check.json"
+            }
+          ],
+          "duration_s": [
+            {
+              "actual": 60.0,
+              "unit": "s",
+              "run_id": "s101_MP_pos2_base",
+              "run_ref": "results/s101_MP_pos2_base/run.json",
+              "data_ref": "results/s101_MP_pos2_base/raw/module_metrics.csv",
+              "expected": 60,
+              "module_id": "observation",
+              "check_ref": "docs/research/engineering_check.json"
+            }
+          ]
+        },
+        "rejected": {},
+        "missing": []
+      },
+      "covered_items": 86,
+      "modules": 6,
+      "model_scope": "network",
+      "status": "passed"
+    },
+    "parameters": {
+      "status": "passed",
+      "scope": "Declared values, supported unit conversions and exported CSV structure only",
+      "parameters_checked": 489,
+      "numeric_config_values": 512,
+      "network_checked": false,
+      "issues": [],
+      "manual_review": [
+        {
+          "parameter_id": "PC_L.gL_nS",
+          "method": "derived",
+          "reference": "tools/index_parameters.py"
+        },
+        {
+          "parameter_id": "Lat_E_L.gL_nS",
+          "method": "derived",
+          "reference": "tools/index_parameters.py"
+        },
+        {
+          "parameter_id": "Lat_I_local_L.gL_nS",
+          "method": "derived",
+          "reference": "tools/index_parameters.py"
+        },
+        {
+          "parameter_id": "Lat_I_NO_L.gL_nS",
+          "method": "derived",
+          "reference": "tools/index_parameters.py"
+        },
+        {
+          "parameter_id": "IO_L.gL_nS",
+          "method": "derived",
+          "reference": "tools/index_parameters.py"
+        },
+        {
+          "parameter_id": "purkinje_to_dn_excitatory_glutamatergic.weight_nS",
+          "method": "derived",
+          "reference": "tools/index_parameters.py"
+        },
+        {
+          "parameter_id": "dn_inhibitory_local_to_excitatory.weight_nS",
+          "method": "derived",
+          "reference": "tools/index_parameters.py"
+        },
+        {
+          "parameter_id": "dn_inhibitory_nucleo_olivary_to_io.weight_nS",
+          "method": "derived",
+          "reference": "tools/index_parameters.py"
+        },
+        {
+          "parameter_id": "purkinje_to_dn_inhibitory_nucleo_olivary.weight_nS",
+          "method": "derived",
+          "reference": "tools/index_parameters.py"
+        },
+        {
+          "parameter_id": "dn_inhibitory_local_to_local.weight_nS",
+          "method": "derived",
+          "reference": "tools/index_parameters.py"
+        },
+        {
+          "parameter_id": "dn_inhibitory_local_to_nucleo_olivary.weight_nS",
+          "method": "derived",
+          "reference": "tools/index_parameters.py"
+        },
+        {
+          "parameter_id": "purkinje_to_dn_inhibitory_local.weight_nS",
+          "method": "derived",
+          "reference": "tools/index_parameters.py"
+        },
+        {
+          "parameter_id": "bar_radius_m",
+          "method": "derived",
+          "reference": "tools/index_parameters.py"
+        },
+        {
+          "parameter_id": "duration_s",
+          "reason": "Runtime object completeness needs project-specific check"
+        }
+      ],
+      "summary": {},
+      "runtime_checked": true,
+      "runtime_parameter_ids": [
+        "Lat_E_L.C_pF",
+        "Lat_E_L.EL_mV",
+        "MN.C_pF",
+        "MN.EL_mV",
+        "PC_L.C_pF",
+        "PC_L.EL_mV",
+        "VL_R.C_pF",
+        "VL_R.EL_mV",
+        "duration_s"
+      ],
+      "derivations_recomputed": []
+    },
+    "outputs": {
+      "status": "passed",
+      "issues": [],
+      "tables": {
+        "video_reference": {
+          "rows": 2,
+          "groups_checked": 2,
+          "keys_checked": true
+        },
+        "primary_module_readout": {
+          "rows": 6,
+          "groups_checked": 0,
+          "keys_checked": true
+        },
+        "trials": {
+          "rows": 70,
+          "groups_checked": 70,
+          "keys_checked": true
+        },
+        "population_rates": {
+          "rows": 1260,
+          "groups_checked": 1260,
+          "keys_checked": true
+        }
+      },
+      "result_statuses": {
+        "closed_loop": "complete",
+        "animal_prediction": "pending"
+      },
+      "step_statuses": {
+        "build": "complete",
+        "simulate": "complete",
+        "analyze": "complete"
+      },
+      "manual_review": [
+        "Scientific adequacy of planned results, independent units and statistical methods",
+        "Literature figure inspection, design suitability and panel-to-data mappings",
+        "Source truth, physical units, time/object mappings and actual simulation completeness",
+        "Recompute key metrics/figures and visually inspect rendered figures",
+        "video_reference: verify external provenance, protocol and declared data use",
+        "signal_s101_M0_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s101_M0_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s101_M0_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s101_MR_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s101_MR_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s101_MR_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s101_MP_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s101_MP_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s101_MP_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s101_M0_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s101_M0_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s101_M0_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s101_MR_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s101_MR_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s101_MR_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s101_MP_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s101_MP_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s101_MP_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s101_M0_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s101_M0_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s101_M0_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s101_MR_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s101_MR_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s101_MR_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s101_MP_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s101_MP_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s101_MP_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s102_M0_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s102_M0_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s102_M0_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s102_MR_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s102_MR_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s102_MR_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s102_MP_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s102_MP_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s102_MP_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s102_M0_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s102_M0_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s102_M0_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s102_MR_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s102_MR_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s102_MR_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s102_MP_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s102_MP_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s102_MP_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s102_M0_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s102_M0_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s102_M0_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s102_MR_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s102_MR_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s102_MR_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s102_MP_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s102_MP_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s102_MP_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s103_M0_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s103_M0_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s103_M0_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s103_MR_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s103_MR_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s103_MR_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s103_MP_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s103_MP_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s103_MP_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s103_M0_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s103_M0_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s103_M0_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s103_MR_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s103_MR_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s103_MR_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s103_MP_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s103_MP_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s103_MP_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s103_M0_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s103_M0_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s103_M0_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s103_MR_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s103_MR_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s103_MR_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s103_MP_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s103_MP_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s103_MP_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s701_M0_neg3_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s701_M0_neg3_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s701_M0_neg3_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s701_MR_neg3_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s701_MR_neg3_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s701_MR_neg3_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s701_MP_neg3_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s701_MP_neg3_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s701_MP_neg3_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s701_M0_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s701_M0_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s701_M0_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s701_MR_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s701_MR_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s701_MR_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s701_MP_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s701_MP_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s701_MP_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s701_M0_pos3_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s701_M0_pos3_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s701_M0_pos3_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s701_MR_pos3_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s701_MR_pos3_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s701_MR_pos3_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s701_MP_pos3_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s701_MP_pos3_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s701_MP_pos3_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s701_MP_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s701_MP_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s701_MP_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s701_MP_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s701_MP_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s701_MP_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s702_M0_neg3_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s702_M0_neg3_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s702_M0_neg3_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s702_MR_neg3_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s702_MR_neg3_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s702_MR_neg3_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s702_MP_neg3_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s702_MP_neg3_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s702_MP_neg3_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s702_M0_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s702_M0_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s702_M0_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s702_MR_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s702_MR_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s702_MR_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s702_MP_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s702_MP_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s702_MP_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s702_M0_pos3_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s702_M0_pos3_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s702_M0_pos3_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s702_MR_pos3_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s702_MR_pos3_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s702_MR_pos3_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s702_MP_pos3_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s702_MP_pos3_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s702_MP_pos3_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s702_MP_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s702_MP_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s702_MP_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s702_MP_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s702_MP_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s702_MP_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s703_M0_neg3_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s703_M0_neg3_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s703_M0_neg3_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s703_MR_neg3_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s703_MR_neg3_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s703_MR_neg3_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s703_MP_neg3_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s703_MP_neg3_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s703_MP_neg3_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s703_M0_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s703_M0_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s703_M0_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s703_MR_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s703_MR_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s703_MR_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s703_MP_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s703_MP_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s703_MP_zero_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s703_M0_pos3_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s703_M0_pos3_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s703_M0_pos3_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s703_MR_pos3_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s703_MR_pos3_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s703_MR_pos3_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s703_MP_pos3_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s703_MP_pos3_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s703_MP_pos3_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s703_MP_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s703_MP_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s703_MP_neg2_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s703_MP_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "event_s703_MP_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s703_MP_pos2_base: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s101_MP_zero_neural: non-CSV contents, shapes and declared fields require project reader",
+        "event_s101_MP_zero_neural: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s101_MP_zero_neural: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s101_MP_pos2_neural: non-CSV contents, shapes and declared fields require project reader",
+        "event_s101_MP_pos2_neural: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s101_MP_pos2_neural: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s101_MP_zero_physics: non-CSV contents, shapes and declared fields require project reader",
+        "event_s101_MP_zero_physics: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s101_MP_zero_physics: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s101_MP_pos2_physics: non-CSV contents, shapes and declared fields require project reader",
+        "event_s101_MP_pos2_physics: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s101_MP_pos2_physics: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s101_MP_zero_exchange_ref: non-CSV contents, shapes and declared fields require project reader",
+        "event_s101_MP_zero_exchange_ref: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s101_MP_zero_exchange_ref: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s101_MP_pos2_exchange_ref: non-CSV contents, shapes and declared fields require project reader",
+        "event_s101_MP_pos2_exchange_ref: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s101_MP_pos2_exchange_ref: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s101_MP_zero_exchange_fine: non-CSV contents, shapes and declared fields require project reader",
+        "event_s101_MP_zero_exchange_fine: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s101_MP_zero_exchange_fine: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s101_MP_pos2_exchange_fine: non-CSV contents, shapes and declared fields require project reader",
+        "event_s101_MP_pos2_exchange_fine: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s101_MP_pos2_exchange_fine: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s101_MP_pos2_base_sensory_off: non-CSV contents, shapes and declared fields require project reader",
+        "event_s101_MP_pos2_base_sensory_off: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s101_MP_pos2_base_sensory_off: non-CSV contents, shapes and declared fields require project reader",
+        "signal_s101_MP_pos2_base_motor_replay: non-CSV contents, shapes and declared fields require project reader",
+        "event_s101_MP_pos2_base_motor_replay: non-CSV contents, shapes and declared fields require project reader",
+        "terminal_s101_MP_pos2_base_motor_replay: non-CSV contents, shapes and declared fields require project reader",
+        "primary_module_readout: planned condition/repeat coverage not automatically checked",
+        "receiver: non-CSV contents, shapes and declared fields require project reader",
+        "timing_task: non-CSV contents, shapes and declared fields require project reader"
+      ],
+      "analysis_id": "healthy_rung_engineering",
+      "run_statuses": {
+        "s101_M0_neg2_base": "completed",
+        "s101_MR_neg2_base": "completed",
+        "s101_MP_neg2_base": "completed",
+        "s101_M0_zero_base": "completed",
+        "s101_MR_zero_base": "completed",
+        "s101_MP_zero_base": "completed",
+        "s101_M0_pos2_base": "completed",
+        "s101_MR_pos2_base": "completed",
+        "s101_MP_pos2_base": "completed",
+        "s102_M0_neg2_base": "completed",
+        "s102_MR_neg2_base": "completed",
+        "s102_MP_neg2_base": "completed",
+        "s102_M0_zero_base": "completed",
+        "s102_MR_zero_base": "completed",
+        "s102_MP_zero_base": "completed",
+        "s102_M0_pos2_base": "completed",
+        "s102_MR_pos2_base": "completed",
+        "s102_MP_pos2_base": "completed",
+        "s103_M0_neg2_base": "completed",
+        "s103_MR_neg2_base": "completed",
+        "s103_MP_neg2_base": "completed",
+        "s103_M0_zero_base": "completed",
+        "s103_MR_zero_base": "completed",
+        "s103_MP_zero_base": "completed",
+        "s103_M0_pos2_base": "completed",
+        "s103_MR_pos2_base": "completed",
+        "s103_MP_pos2_base": "completed",
+        "s701_M0_neg3_base": "completed",
+        "s701_MR_neg3_base": "completed",
+        "s701_MP_neg3_base": "completed",
+        "s701_M0_zero_base": "completed",
+        "s701_MR_zero_base": "completed",
+        "s701_MP_zero_base": "completed",
+        "s701_M0_pos3_base": "completed",
+        "s701_MR_pos3_base": "completed",
+        "s701_MP_pos3_base": "completed",
+        "s701_MP_neg2_base": "completed",
+        "s701_MP_pos2_base": "completed",
+        "s702_M0_neg3_base": "completed",
+        "s702_MR_neg3_base": "completed",
+        "s702_MP_neg3_base": "completed",
+        "s702_M0_zero_base": "completed",
+        "s702_MR_zero_base": "completed",
+        "s702_MP_zero_base": "completed",
+        "s702_M0_pos3_base": "completed",
+        "s702_MR_pos3_base": "completed",
+        "s702_MP_pos3_base": "completed",
+        "s702_MP_neg2_base": "completed",
+        "s702_MP_pos2_base": "completed",
+        "s703_M0_neg3_base": "completed",
+        "s703_MR_neg3_base": "completed",
+        "s703_MP_neg3_base": "completed",
+        "s703_M0_zero_base": "completed",
+        "s703_MR_zero_base": "completed",
+        "s703_MP_zero_base": "completed",
+        "s703_M0_pos3_base": "completed",
+        "s703_MR_pos3_base": "completed",
+        "s703_MP_pos3_base": "completed",
+        "s703_MP_neg2_base": "completed",
+        "s703_MP_pos2_base": "completed",
+        "s101_MP_zero_neural": "completed",
+        "s101_MP_pos2_neural": "completed",
+        "s101_MP_zero_physics": "completed",
+        "s101_MP_pos2_physics": "completed",
+        "s101_MP_zero_exchange_ref": "completed",
+        "s101_MP_pos2_exchange_ref": "completed",
+        "s101_MP_zero_exchange_fine": "completed",
+        "s101_MP_pos2_exchange_fine": "completed",
+        "s101_MP_pos2_base_sensory_off": "completed",
+        "s101_MP_pos2_base_motor_replay": "completed",
+        "single_VL_count_matched_replay": "completed",
+        "count_matched_closed_loop_replay": "completed"
+      },
+      "datasets_checked": 216,
+      "figures_checked": 9,
+      "required_results": 1,
+      "required_construction_steps": 3
+    },
+    "run_records": {
+      "status": "passed",
+      "contract": "zm-neuron-run/1",
+      "issues": [],
+      "record_count": 72,
+      "verified_count": 72
+    },
+    "current_model": {
+      "status": "passed",
+      "issues": [],
+      "warnings": [],
+      "bound_parameter_ids": [
+        "duration_s"
+      ],
+      "parameter_issues": [],
+      "scope": "Declared current-model bindings; not simulator verification or biological validity",
+      "name": "健康小鼠在横档轮上的下一次左前足接触",
+      "model_version": "rung-1.0",
+      "changed_parameter_ids": [],
+      "previous_configuration_compared": false
+    },
+    "completion_review": {
+      "status": "failed",
+      "checkpoint": "delivery",
+      "issues": [
+        "研究设计版本已改变，请按新一轮设计登记"
+      ],
+      "warnings": [],
+      "axes": {},
+      "consistent": false,
+      "final_model_ready": false,
+      "ready_to_send_final_model": false,
+      "stage_report_ready_to_send": false,
+      "goal_complete": false,
+      "ready_to_deliver": false,
+      "ready_to_send": false,
+      "checks": {
+        "study_design": {
+          "status": "ready",
+          "resolved": 4,
+          "applicable": 4,
+          "open_decisions": [],
+          "stages": {
+            "既定方案与开发试次": {
+              "resolved": 4,
+              "applicable": 4,
+              "coverage_percent": 100.0
+            }
+          },
+          "issues": [],
+          "coverage_percent": 100.0
+        },
+        "current_model": {
+          "status": "passed",
+          "issues": [],
+          "warnings": [],
+          "bound_parameter_ids": [
+            "duration_s"
+          ],
+          "parameter_issues": [],
+          "scope": "Declared current-model bindings; not simulator verification or biological validity",
+          "name": "健康小鼠在横档轮上的下一次左前足接触",
+          "model_version": "rung-1.0",
+          "changed_parameter_ids": [],
+          "previous_configuration_compared": false
+        },
+        "reuse": {
+          "status": "passed",
+          "issues": [],
+          "scope": "Recorded decisions and artifact/version links only",
+          "invocation_id": "healthy_rung_closed_loop",
+          "reviewed_stages": [
+            "delivery",
+            "implementation"
+          ],
+          "adoptions": 1
+        },
+        "empirical_agreement": {
+          "status": "not_assessed",
+          "matches_real_data": false,
+          "calibration": "not_evaluated",
+          "independent_evaluation": "not_evaluated",
+          "adopted_run_ref": null
+        }
+      },
+      "read_next": [
+        "references/open-source-reuse.md",
+        "references/project-checks.md",
+        "references/result-delivery.md",
+        "references/run-compare-optimize.md"
+      ],
+      "scope_note": "Declared coverage and artifact/numeric consistency; not biological proof, authorization proof, or proof that an agent read a rule.",
+      "full_model_task": true,
+      "historical": false,
+      "declared_claims": {
+        "onset": "在恒速窗内观察左前足至少三次分离的承重事件，方可配对分派",
+        "lat": "从实际构建的细胞和逐边连接上核查侧别",
+        "vl": "比较神经、双肌与行为",
+        "mn": "从新产生的运动神经元尖峰算肌力和肌电",
+        "load": "积分四肢与横档受力",
+        "time": "安静、稳速和受扰属于同一次 60 s 试次的不同状态。"
+      },
+      "next_action": "修复本次复核错误后从该步骤重新检查：研究设计版本已改变，请按新一轮设计登记",
+      "work_state": "repair_required",
+      "structure_status": "passed",
+      "continue_now": true,
+      "stage_review": {
+        "stages": [
+          {
+            "stage": "问题与范围",
+            "status": "not_verified",
+            "checks": {
+              "design": "ready",
+              "original_scope": "not_checked"
+            },
+            "gaps": [],
+            "gap_count": 0,
+            "on_gap": "从本次委托和原始设计恢复主问题、必需比较与预算，补清真正影响预测的缺项。"
+          },
+          {
+            "stage": "解释与判别读数",
+            "status": "not_verified",
+            "checks": {
+              "scientific": "not_checked",
+              "reuse": "passed"
+            },
+            "gaps": [],
+            "gap_count": 0,
+            "on_gap": "核对候选解释、原始实测出处及能使预测分开的读数；检查尚未解决的主问题。"
+          },
+          {
+            "stage": "方法与事前判据",
+            "status": "not_verified",
+            "checks": {
+              "final_plan": "not_checked",
+              "regulation": "not_checked"
+            },
+            "gaps": [],
+            "gap_count": 0,
+            "on_gap": "恢复原定条件、数据用途、统计单位和接受标准；在采集新结果前登记下一轮比较。"
+          },
+          {
+            "stage": "构建与实际运行",
+            "status": "checked",
+            "checks": {
+              "current_model": "passed",
+              "elements": "passed",
+              "parameters": "passed",
+              "run_records": "passed",
+              "outputs": "passed"
+            },
+            "gaps": [],
+            "gap_count": 0,
+            "on_gap": "对照原运行核实方法、参数与报告是否一致。补正说明或重算错误的读数；改变输入、实现或已执行配置时重跑受影响部分。"
+          },
+          {
+            "stage": "校准与独立检验",
+            "status": "not_verified",
+            "checks": {
+              "calibration": "not_checked",
+              "independent_evaluation": "not_checked",
+              "final_evidence": "not_checked"
+            },
+            "gaps": [],
+            "gap_count": 0,
+            "on_gap": "从实际读数定位失配，执行下一项有判别力的修正，再复核同一版本的全部必需指标与留出检验。"
+          },
+          {
+            "stage": "结论与交付",
+            "status": "not_verified",
+            "checks": {
+              "scientific_answer": "not_checked",
+              "delivery": "not_checked",
+              "reproduction": "not_checked",
+              "response_file": "not_checked"
+            },
+            "gaps": [],
+            "gap_count": 0,
+            "on_gap": "从每条主结论返回采用运行和原始记录复算，核对适用范围、图文、复现命令和待发送文件。"
+          }
+        ],
+        "requirement_coverage": {
+          "required_ids": null,
+          "current_declared_ids": [
+            "lat",
+            "load",
+            "mn",
+            "onset",
+            "time",
+            "vl"
+          ],
+          "adopted_run": null,
+          "verified_ids": [],
+          "unresolved_ids": null,
+          "total": null,
+          "verified_fraction": null
+        },
+        "biological_precision": [],
+        "remaining_claims": [
+          {
+            "id": "onset",
+            "description": "在恒速窗内观察左前足至少三次分离的承重事件，方可配对分派",
+            "status": "not_verified"
+          },
+          {
+            "id": "lat",
+            "description": "从实际构建的细胞和逐边连接上核查侧别",
+            "status": "not_verified"
+          },
+          {
+            "id": "vl",
+            "description": "比较神经、双肌与行为",
+            "status": "not_verified"
+          },
+          {
+            "id": "mn",
+            "description": "从新产生的运动神经元尖峰算肌力和肌电",
+            "status": "not_verified"
+          },
+          {
+            "id": "load",
+            "description": "积分四肢与横档受力",
+            "status": "not_verified"
+          },
+          {
+            "id": "time",
+            "description": "安静、稳速和受扰属于同一次 60 s 试次的不同状态。",
+            "status": "not_verified"
+          }
+        ],
+        "next_action": "修复本次复核错误后从该步骤重新检查：研究设计版本已改变，请按新一轮设计登记",
+        "design_scope": "设计项核对决定和出处的登记。样本身份、协议与原文含义须回到原始记录核对。"
+      },
+      "matches_real_data": false
+    },
+    "reproduction": {
+      "status": "legacy_not_reviewed",
+      "issues": [],
+      "commands": [],
+      "scope": "Declared command, configuration and selected artifact links only. No rerun performed."
+    }
+  },
+  "scope": "Recorded cross-file consistency; source truth, scientific adequacy and honest execution still require review",
+  "plan_id": "healthy_rung_closed_loop",
+  "model_version": "rung-1.0",
+  "requirement_count": 6,
+  "empirical_validation": "separately_reported",
+  "structure_status": "passed",
+  "completion_status": "failed",
+  "goal_complete": false,
+  "ready_to_deliver": false,
+  "final_model_ready": false,
+  "matches_real_data": false,
+  "stage_review": {
+    "stages": [
+      {
+        "stage": "问题与范围",
+        "status": "not_verified",
+        "checks": {
+          "design": "ready",
+          "original_scope": "not_checked"
+        },
+        "gaps": [],
+        "gap_count": 0,
+        "on_gap": "从本次委托和原始设计恢复主问题、必需比较与预算，补清真正影响预测的缺项。"
+      },
+      {
+        "stage": "解释与判别读数",
+        "status": "not_verified",
+        "checks": {
+          "scientific": "not_checked",
+          "reuse": "passed"
+        },
+        "gaps": [],
+        "gap_count": 0,
+        "on_gap": "核对候选解释、原始实测出处及能使预测分开的读数；检查尚未解决的主问题。"
+      },
+      {
+        "stage": "方法与事前判据",
+        "status": "not_verified",
+        "checks": {
+          "final_plan": "not_checked",
+          "regulation": "not_checked"
+        },
+        "gaps": [],
+        "gap_count": 0,
+        "on_gap": "恢复原定条件、数据用途、统计单位和接受标准；在采集新结果前登记下一轮比较。"
+      },
+      {
+        "stage": "构建与实际运行",
+        "status": "checked",
+        "checks": {
+          "current_model": "passed",
+          "elements": "passed",
+          "parameters": "passed",
+          "run_records": "passed",
+          "outputs": "passed"
+        },
+        "gaps": [],
+        "gap_count": 0,
+        "on_gap": "对照原运行核实方法、参数与报告是否一致。补正说明或重算错误的读数；改变输入、实现或已执行配置时重跑受影响部分。"
+      },
+      {
+        "stage": "校准与独立检验",
+        "status": "not_verified",
+        "checks": {
+          "calibration": "not_checked",
+          "independent_evaluation": "not_checked",
+          "final_evidence": "not_checked"
+        },
+        "gaps": [],
+        "gap_count": 0,
+        "on_gap": "从实际读数定位失配，执行下一项有判别力的修正，再复核同一版本的全部必需指标与留出检验。"
+      },
+      {
+        "stage": "结论与交付",
+        "status": "not_verified",
+        "checks": {
+          "scientific_answer": "not_checked",
+          "delivery": "not_checked",
+          "reproduction": "not_checked",
+          "response_file": "not_checked"
+        },
+        "gaps": [],
+        "gap_count": 0,
+        "on_gap": "从每条主结论返回采用运行和原始记录复算，核对适用范围、图文、复现命令和待发送文件。"
+      }
+    ],
+    "requirement_coverage": {
+      "required_ids": null,
+      "current_declared_ids": [
+        "lat",
+        "load",
+        "mn",
+        "onset",
+        "time",
+        "vl"
+      ],
+      "adopted_run": null,
+      "verified_ids": [],
+      "unresolved_ids": null,
+      "total": null,
+      "verified_fraction": null
+    },
+    "biological_precision": [],
+    "remaining_claims": [
+      {
+        "id": "onset",
+        "description": "在恒速窗内观察左前足至少三次分离的承重事件，方可配对分派",
+        "status": "not_verified"
+      },
+      {
+        "id": "lat",
+        "description": "从实际构建的细胞和逐边连接上核查侧别",
+        "status": "not_verified"
+      },
+      {
+        "id": "vl",
+        "description": "比较神经、双肌与行为",
+        "status": "not_verified"
+      },
+      {
+        "id": "mn",
+        "description": "从新产生的运动神经元尖峰算肌力和肌电",
+        "status": "not_verified"
+      },
+      {
+        "id": "load",
+        "description": "积分四肢与横档受力",
+        "status": "not_verified"
+      },
+      {
+        "id": "time",
+        "description": "安静、稳速和受扰属于同一次 60 s 试次的不同状态。",
+        "status": "not_verified"
+      }
+    ],
+    "next_action": "修复本次复核错误后从该步骤重新检查：研究设计版本已改变，请按新一轮设计登记",
+    "design_scope": "设计项核对决定和出处的登记。样本身份、协议与原文含义须回到原始记录核对。"
+  },
+  "work_state": "repair_required",
+  "continue_now": true,
+  "next_action": "修复本次复核错误后从该步骤重新检查：研究设计版本已改变，请按新一轮设计登记"
+}

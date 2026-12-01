@@ -88,10 +88,25 @@ def audit():
     assert abs(e-e_within-(td1['rung']-target)*pitch)<1e-9
     modules=read('model/module_contracts.json')['modules']
     data=sorted({str(graph/'cells.csv'),str(graph/'edges.csv.gz'),str(graph/'pathways.csv'),*run['output_sha256']})
+    runtime_ref='docs/research/runtime_instances.json'
+    getter='tools/check_construction.py'
+    read_values=[]
+    for kind in ('PC_L','VL_R','Lat_E_L','MN'):
+        subset=[r for r in cells if r['population']==kind]
+        for k,column,j,unit in [('C_pF','C_pF',1,'pF'),('EL_mV','EL_mV',3,'mV')]:
+            read_values.append(dict(parameter_id=kind+'.'+k,config_path=f'/neural/populations/{kind}/{j}',
+                object_ids=[r['gid'] for r in subset],values=[float(r[column]) for r in subset],unit=unit,
+                count_path=f'/neural/populations/{kind}/0',getter_ref=getter))
+    read_values.append(dict(parameter_id='duration_s',config_path='/protocol/duration_s',object_ids=[run['run_id']],
+                            values=[values['duration_s']],unit='s',getter_ref=getter))
+    export=dict(schema_version=1,run_id=run['run_id'],config_sha256=run['config_sha256'],
+                code_sha256={getter:digest(getter)},check_ref='docs/research/engineering_check.json',parameters=read_values)
+    (ROOT/runtime_ref).write_text(json.dumps(export,ensure_ascii=False,separators=(',',':'))+'\n')
+    data.append(runtime_ref)
     return dict(schema_version=1,check_id='healthy_rung_primary_semantics',status='passed',command='python tools/check_construction.py --out docs/research/engineering_check.json',
                 model_version=run['model_version'],run_id=run['run_id'],run_ref=RUN+'/run.json',module_ids=[m['module_id'] for m in modules],
                 step_ids=['build','simulate','analyze'],config_ref=run['config_ref'],config_sha256=run['config_sha256'],
-                code_sha256={k:digest(k) for k in sorted({p for m in modules for p in m['code_refs']})},
+                code_sha256={k:digest(k) for k in sorted({getter}|{p for m in modules for p in m['code_refs']})},
                 data_sha256={k:digest(k) for k in data},metrics=measured,
                 realized_graph=physical_paths,
                 outcome=dict(td0_ms=td0['touch_ms'],td1_ms=td1['touch_ms'],assigned_rung=target,achieved_rung=td1['rung'],
