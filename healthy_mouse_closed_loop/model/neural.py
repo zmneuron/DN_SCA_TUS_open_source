@@ -171,6 +171,8 @@ class NeuralCircuit:
 
     def advance(self,phase_rad,engagement,spindle,load,shear=None):
         """Integrate one exchange block with inputs from its already completed predecessor."""
+        if np.shape(phase_rad)!=(4,) or np.shape(spindle)!=(4,4) or np.shape(load)!=(4,) or (shear is not None and np.shape(shear)!=(4,)):
+            raise ValueError("Neural input shapes must match the registered four limbs and four muscle pools")
         self._input[:4]=phase_rad
         self._input[4:20]=np.asarray(spindle).reshape(16)
         self._input[20:24]=load
@@ -205,6 +207,8 @@ class NeuralCircuit:
         if not self._ctx or not 0<=gid<len(self.cells): raise ValueError("Invalid gid or circuit")
         out=np.empty(7)
         self._lib.neural_state(self._ctx,int(gid),out.ctypes.data)
+        if self.cells[gid]["population"] in ("Ia","Skin"):
+            return dict(encoder_phase_cycles=out[0])
         return dict(V_mV=out[0],g_ex_nS=out[2],g_in_nS=out[4],g_mf_slow_nS=out[6])
 
     def export_graph(self,directory):
@@ -214,6 +218,18 @@ class NeuralCircuit:
                    refractory_ms=p[5],bias_pA=p[6] if row["population"] not in ("Ia","Skin") else "",
                    initial_V_mV=p[10] if row["population"] not in ("Ia","Skin") else "",
                    tau_ex_ms=p[7],tau_in_ms=p[8],tau_slow_ms=p[9]) for row,p in zip(self.cells,self._fp)]
+        for row,p in zip(rows,self._fp):
+            encoder=row["population"] in ("Ia","Skin")
+            row["equation"]="phase_encoder" if encoder else "conductance_LIF"
+            row["encoder_phase_initial_cycles"]=p[10] if encoder else ""
+            row["baseline_encoder_Hz"]=p[6] if encoder else ""
+            row["encoder_gain_Hz"]=p[11] if encoder else ""
+            row["rhythm_gain_pA"]=p[11] if not encoder else ""
+            if encoder:
+                for key in ("C_pF","gL_nS","EL_mV","threshold_mV","reset_mV","refractory_ms","tau_ex_ms","tau_in_ms","tau_slow_ms"):
+                    row[key]=""
+            elif row["population"]!="Lat_E_L":
+                row["tau_slow_ms"]=""
         for name,records in (("cells.csv",rows),("pathways.csv",self.pathways)):
             with (folder/name).open("w",newline="") as out:
                 writer=csv.DictWriter(out,fieldnames=records[0]);writer.writeheader();writer.writerows(records)
