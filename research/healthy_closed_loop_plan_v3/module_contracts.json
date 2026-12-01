@@ -1,0 +1,717 @@
+{
+  "catalog_version": "2026-11-21.1",
+  "plan_id": "healthy_rung_left_forepaw_v3",
+  "model_version": "healthy_closed_loop_v3_design",
+  "model_scope": "network",
+  "dynamics": "dynamic",
+  "catalog_source": {
+    "repository": "https://github.com/zmneuron/zm_neuron_network",
+    "verified_main_commit": "40b2f430c57292a9dbce764a5e106722b3f61bb9",
+    "checked_utc_date": "2026-12-01",
+    "catalog_path": "references/element-catalog.json",
+    "checklist_path": "references/construction-elements-checklist.md",
+    "checklist_sha256": "17911ad616525401531b7c29a719b928ad4c3d4a10688dde112b83551b239586",
+    "categories": 14,
+    "permanent_items": 86,
+    "rechecked_against": "fixed commit local checkout and independently retrieved identical source checklist"
+  },
+  "path_convention": "所有本地路径相对 DN_SCA_TUS_open_source 仓库根。code_refs 是拟建路径；existing_components 是本次审计实际存在的旧部件、记录和测试源码；result_refs/check_refs 专属本版闭环运行。单独保存的数据在未恢复大型资产的检出中按仓库数据索引取回。",
+  "status_convention": "documented 表示已写入方案，planned 表示健康闭环待建/验证，not_applicable 只用于本版不需要的多区室电学；旧有小脑组件及其已有结果分栏。",
+  "step_definitions": {
+    "step_1": "跨区神经传递，核实既有小脑网络、投射身份，约束独立VL中继和M1产生自己尖峰的行为。",
+    "step_2": "打通单肘与屈、伸一对拮抗肌，用负载、牵伸与回放核验时序、力矩和感觉。",
+    "step_3": "扩展到四足、头架、规则轮与完整健康任务；要求自主踏步并同时匹配神经、肌电和运动。",
+    "step_4": "冻结后对独立健康动物、未见幅度的外界扰动作前向预测。"
+  },
+  "required_items": {
+    "01.02": "伺服只对动态轮轴施加力矩；全体足/须可因真实负载感知相移。由TD0和已有步距预登记r*，用E19在TD1对同一档评分。",
+    "02.02": "将暗环境清醒头固定有训练规则横档轮，与切片、异任务行走、不同年龄分别标记；切片仅进入相应生理参数任务。",
+    "03.06": "新边在允许投射源集合按K个独立来源采样，候选池大小N时边概率K/N；两种规模均比输入电荷、方差、共同源协方差、中继首发和行为主效应。",
+    "07.01": "逐边列 MF/PC/IO、Lat候选→对侧VL→同侧M1→脊髓/前足与并行脑干支路，区分末梢与整细胞扰动，核查每次交叉。",
+    "08.04": "分列负号的 NEST 配置权重、实际释放幅度与正电导 nS、钳制电流 pA、细胞群聚集刺激的峰值/电荷。",
+    "08.06": "NEST tsodyks2 首事件权重按初态 x·u·w；PC→DN_E x=0、U=0.5、τ_rec=50 ms、τ_fac=0，分别记录启动与预条件后的串。急性测试冻结长期权重。",
+    "09.02": "固定共同 MF 母事件，做 PC 源切断、无暂停及错相，检验候选下行增益；单细胞簇发史与跨细胞同步独立登记。",
+    "09.03": "E14肌梭长度/速度与腱张力、E15足垫持续负载及触地瞬态、须的实际几何接触各自产生已发生的事件；E16经各自延迟送脊髓、小脑或感觉皮层。",
+    "09.04": "在 TD0 在线检测后给全轮一次切向相位偏移，100 ms 五次平滑过渡，评分窗内保留位移；开发拟0/±2 mm，盲测拟±3 mm，负载台架确认。",
+    "09.05": "机械变化先作用于装置，再经四足/须接触影响身体和感觉。仿真中改变任务依赖 Lat 终末时按目标边登记，脑干侧支独立控制。",
+    "09.06": "用实测编码器角位移和半径变换切向距离，依据瞬时足/须与杆空间关系生成接触。各足若同时受轮相位移动须全部受影响。",
+    "10.02": "分别列E08运动池招募、E09激活饱和、E10有限离心力与刚性腱力、E11原始肌电和E12–13几何/力/接触阈值。每路记录时间、单位、初态与去向。",
+    "10.03": "MN尖峰分为E09抽搐和E11电极两路；E10主动与被动张力经E12负肌路导数成力矩；E13足杆反力与身体重新形成E14–16反馈。",
+    "10.04": "M1→脊髓与并行脑干、外周反射构成有延迟闭环；M0 屏蔽任务依赖 Lat 反馈、MR 仅慢率、MP 加步相，保留共同基础行走驱动。",
+    "10.05": "E16用已获得的强度在下一采样区间生成传入事件；分开实际与可用/消费时刻，扣除NEST注入边已实现延迟。右端点事件不回写已推进块。",
+    "10.06": "试次程序给动态轮轴伺服指令，物理器唯一更新轮、四足、头架和接触；运动单位模块只计算张力，EMG在观测器按同一肌纤维激发合成。",
+    "11.05": "同一母图、输入和身体历史生成配对基线于共同前缀处分支；无法序列化随机内核时确定性重放此前过程并核验状态。",
+    "12.03": "选共同整数时基（如0.05 ms），分别登记 Δt神经、Δt物理、Δt交换；电生理、机械和相机独立采样，参考试次60 s，稳速窗10–52 s，从合格步随机选单次触发。",
+    "12.05": "共同种子和相同初始输入用于成对条件，独立种子用于模型重复与数值敏感性；历史样例 Python 26101101/NEST 26101102。",
+    "13.01": "源及靶事件、t_phys/read/avail/emit/arr_bio/consume、TTL、q/速度、力、接触、肌电和失败索引逐项登记；保留trial ID与母事件键。",
+    "13.05": "尖峰ms；EMG经E11生成并用与动物同一滤波/整流/启动规则E18；匹配相机标定、轮角与压力/接触N和毫米位置；没有模板绝对标定时比较归一包络和起时。",
+    "13.06": "每个指标保留 trial、测量类型、原文件、帧/时间戳、目标杆、窗口和处理代码散列；同一原动物衍生资料共享分组。",
+    "14.01": "主终点 e=s足垫(TD1)−s目标档(TD1)，鼻向正、单位mm；方向对齐效应 sign(d)×[e(d)−匹配零扰动均值]，错档保留整档偏差，无 TD1 则 e 缺失并另报全体风险。",
+    "14.02": "M0、MR、MP同一健康条件/母图/前史；改变Lat任务相关成分、等数异相或同粗相位的跨细胞同步；另以终末阻断、共同MF源切断、感觉及机械回放定位贡献。",
+    "14.03": "生物学重复按整鼠，细胞、会话、试次、步嵌套；模型结构、参数实例、成对噪声种子另计，不据种子数计算动物效应。",
+    "14.04": "开发、参数来源与冻结测试按动物/同源会话分开；异任务仅约束相应部件，留出含真正同任务单次相位扰动和同足触地。",
+    "14.05": "按跨区神经、单肘、完整健康任务、冻结预测四步验收；同一候选须同时满足健康神经/EMG/行为容差，再评新动物的未见新扰动。等效与不可辨分开判定。",
+    "14.06": "校准只开放本步可识别参数与生理范围，登记候选和累计计算/动物预算；开发集中同一候选同时满足门槛，冻结后仅执行登记比较。"
+  },
+  "modules": [
+    {
+      "module_id": "protocol",
+      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#baseline",
+      "status": "planned",
+      "code_refs": [
+        "src/closed_loop/protocol.py"
+      ],
+      "code_refs_status": "proposed_path_only",
+      "result_refs": [],
+      "check_refs": [],
+      "parameter_ids": [
+        "wheel_radius_m",
+        "rung_pitch_rad",
+        "rung_diameter_mm",
+        "trigger_window_ms",
+        "phase_shift_rad",
+        "training_state",
+        "target_rung_rule"
+      ],
+      "step_ids": [
+        "step_3",
+        "step_4"
+      ],
+      "function_object": "组织健康、清醒、头固定、经训练的成年小鼠规则横档轮试次，以左前足为目标足。8–16 周为拟定纳入年龄，真实队列逐鼠登记。",
+      "inputs": "动物/虚拟个体、清醒安静/稳定踏步/受扰踏步三态、轮规格、训练阶段、试次序号、编码器展开角(rad)、截至当前的实际触地、反馈延迟(ms)和随机条件。目标杆 r* 依据上一同足触地与开发集冻结步距规则事先登记，允许跨档，仅评分器读取。",
+      "equations_implementation": "资格检查→稳定连续步→上一左前足触地附近单次杆面纵向相位偏移或假动作→等待下一同足触地→恢复。把发命令、编码器实测起动、传感器可用和实际接触写成不同事件。以轮的局部切线向鼻端为正；全轮附加 d·(10u³−15u⁴+6u⁵)，u=clip(t/T,0,1)。",
+      "parameters": "48 档、杆径3 mm、轮面速度7.49 cm/s、全暗及200 fps为公开规则轮参考条件。新装置实测半径、杆距、头架、伺服响应、相位窗、可安全分辨的偏移轨迹、试次间恢复及熟练度冻结后启用；每次最多一个相位偏移。拟T=100 ms，开发d=0、±2 mm，盲测±3 mm；以台架和独立先导确认。",
+      "states_initialization": "初始化试次、锁存标志、编码器零位与训练记录。登记 false/late trigger、未触地、停步、错杆、失败、超时、设备缺测；不按有无成功事后重分配条件。",
+      "outputs_connections": "对身体只给每个试次共用的轮伺服指令及限幅。真实受载轮角与局部力由物理/装置返回，记录发令、实际起点、触地和失败；r*只交评分器。",
+      "timing": "跟主时钟记机械起点与各事件误差，比较按实际物理起点和前后左前足触地双对齐；试次参考60 s、10–52 s稳速、最近3–5步估相，稳定所需步数及恢复/假动作长度由健康先导冻结。",
+      "design_parameter_file": "research/healthy_closed_loop_plan_v3/健康任务参数.yaml",
+      "design_parameter_sections": [
+        "cohort",
+        "trial",
+        "perturbation",
+        "endpoint"
+      ],
+      "parameter_ids_scope": "上述 parameter_ids 是本模块待登记的模型变量名，YAML 现列工程候选与留空待测项。原神经模型参数以 existing_components 中配置和实际读回为准。",
+      "existing_components": {
+        "scope": "本次接口拟建；尚未查到可直接承担该职责并接入当前健康 worker 的部件。",
+        "source_refs": [],
+        "artifact_refs": [],
+        "test_source_refs": []
+      },
+      "section_title": "§1.1–1.2 试次和目标档",
+      "equation_ids": [
+        "E19"
+      ]
+    },
+    {
+      "module_id": "cerebellar_cortex",
+      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#network",
+      "status": "planned",
+      "code_refs": [
+        "src/closed_loop/cerebellar_cortex.py"
+      ],
+      "code_refs_status": "proposed_path_only",
+      "result_refs": [],
+      "check_refs": [],
+      "parameter_ids": [
+        "pc_Ie_pA",
+        "pc_Cm_pF",
+        "pc_tref_ms",
+        "mf_background_hz",
+        "mf_shared_fraction",
+        "cf_delay_ms"
+      ],
+      "step_ids": [
+        "step_1",
+        "step_3",
+        "step_4"
+      ],
+      "function_object": "建立已有 PC–IO 与 MF 转发输入到成年健康步行的适配器；区分小脑皮层可记录简单尖峰、复杂尖峰和轴突基础输出，登记左右和微区。",
+      "inputs": "过去的传出副本、经传导的本体、足/须接触事件及独立/共同 MF 事件；IO/CF 驱动和核橄榄反馈按真实来源标记。冻结背景资料仅为提供操作点。",
+      "equations_implementation": "E01–E04。MF转发；35个MF输入/PC为颗粒层/平行纤维有效路径。点神经元负漏电、受体alpha、钙/适应和随机逃逸发放以NESTML实际方程执行。IO/CF与PC有效轴突分列；有同条件资料才解释复合尖峰。",
+      "parameters": "现有 V2 PC C_m=334 pF、τ_m=20 ms、t_ref=2 ms、V_th=−50 mV、V_reset=−69 mV、初始V_m=−65 mV、I_e读回710 pA；MF→PC 每靶入度35。运动调制、CF传递和任务共同源比例待估。",
+      "states_initialization": "已有点模型 I_dep、I_adap、m_VGCC、m_T 初值0，h_T=1，Ca_real=0.05为无量纲。急性试次固定连接，结构与输入随机流分开；如需给 CF 输入分类，保留独立标识，现有 IO 脉冲按原身份记录。",
+      "outputs_connections": "带细胞、半球和时间戳的PC尖峰给核群，MF侧支保持母源ID。步相、简单尖峰率与暂停经观测器比较；复杂尖峰需独立证实观测映射。",
+      "timing": "NEST 0.1 ms起步，每边d只实现一次。用历史原始源列核查首发和暂停；以传入、源发放与靶到达实际时刻区分相位滞后。",
+      "design_parameter_file": "research/healthy_closed_loop_plan_v3/健康任务参数.yaml",
+      "design_parameter_sections": [
+        "existing_neural_baseline",
+        "controls"
+      ],
+      "parameter_ids_scope": "上述 parameter_ids 是本模块待登记的模型变量名，YAML 现列工程候选与留空待测项。原神经模型参数以 existing_components 中配置和实际读回为准。",
+      "existing_components": {
+        "scope": "仅原健康核团骨架中的PC、IO、MF模型、连接和记录。任务感觉、皮层微区身份和步相编码接口拟建。",
+        "source_refs": [
+          "models/mainline/normal_v2.yaml",
+          "assets/scaffolds/dentate_nucleus_normal_v2.hdf5",
+          "legacy_runtime/cerebellar_models/nest_models/eglif_cond_alpha_multisyn_ca.nestml",
+          "models/mainline/normal_v2_parameters.json"
+        ],
+        "artifact_refs": [
+          "research/modeling_revision_execution_v1/full_network_smoke/20261011T084316Z-mainline-normal_v2_candidate/worker_config.json",
+          "research/modeling_revision_execution_v1/full_network_smoke/20261011T084316Z-mainline-normal_v2_candidate/metrics/normal_population_metrics.csv"
+        ],
+        "test_source_refs": [
+          "tests/unit/test_normal_v2.py"
+        ]
+      },
+      "section_title": "§3.1 小脑输入与PC",
+      "equation_ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E04"
+      ]
+    },
+    {
+      "module_id": "cerebellar_nuclei",
+      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#network",
+      "status": "planned",
+      "code_refs": [
+        "src/closed_loop/cerebellar_nuclei.py"
+      ],
+      "code_refs_status": "proposed_path_only",
+      "result_refs": [],
+      "check_refs": [],
+      "parameter_ids": [
+        "pc_dn_indegree",
+        "pc_dn_weight",
+        "pc_dn_delay_ms",
+        "stp_U",
+        "stp_u0",
+        "stp_x0",
+        "stp_tau_rec_ms",
+        "lat_vl_projection_mask"
+      ],
+      "step_ids": [
+        "step_1",
+        "step_3",
+        "step_4"
+      ],
+      "function_object": "复用 V2 中核兴奋、局部抑制、核橄榄细胞，拟定义有半球和分支身份的 Lat→VL 输出与可区分的并行支路。每个历史 DN_E 的已知身份仅为计算类别。",
+      "inputs": "PC→DN 受体2抑制、MF/IO 兴奋及并行快慢受体、局部兴奋和抑制、按群紧张性输入。逐边可查源/靶、每靶来源数、受体、传导延迟与状态。",
+      "equations_implementation": "E01–E04。PC端口2、MF端口1/3产生正电导及g(E_rev−V)，已有EGLIF发放。STP首事件按x/u，之后按同轴突实际间隔更新。按分支登记Lat→VL，与Lat→CL、IPN、FN及共享MF分别可控。",
+      "parameters": "PC→DN_E 50个来源/靶、w=−0.8、delay=2 ms、U=u0=.5、τ_rec=50 ms、τ_fac=0 ms、x0=0。骨架MF快/慢各1,125对，仅51对源靶相同；局部抑制群177对中9条自连。左Lat投右VL子集及生理绝对率待实测。",
+      "states_initialization": "DN_E 初始V_m=−65 mV、C_m=142 pF、τ_m=20 ms，实际I_e=183 pA；诊断读回g_Ca_T=0 nS；local/NO I_e 分别70/−9 pA。预运行保留首脉冲与充分预条件后的恢复测试，各类受体单独记录；共分支的轴突保留源 ID。",
+      "outputs_connections": "逐细胞源尖峰、去向掩码、侧别、边、送达时刻交VL；核橄榄群输出给IO。保留单末梢干预与胞体干预差异；对侧支/并行来源不作唯一来源假设。",
+      "timing": "神经步拟从0.1 ms起。记录源发放、目的到达、核膜首响应和多步相位，保留到达延迟。已做四项核函数步长比较，新网络和输出需另做收敛。",
+      "design_parameter_file": "research/healthy_closed_loop_plan_v3/健康任务参数.yaml",
+      "design_parameter_sections": [
+        "existing_neural_baseline",
+        "development_network_fixture.example_edges"
+      ],
+      "parameter_ids_scope": "上述 parameter_ids 是本模块待登记的模型变量名，YAML 现列工程候选与留空待测项。原神经模型参数以 existing_components 中配置和实际读回为准。",
+      "existing_components": {
+        "scope": "仅原V2计算细胞、基础突触、正常运行及受控单DN诊断。Lat→VL 投射身份、跨区传递和行为因果尚待实现及验证。",
+        "source_refs": [
+          "models/mainline/normal_v2.yaml",
+          "assets/scaffolds/dentate_nucleus_normal_v2.hdf5",
+          "legacy_runtime/cerebellar_models/nest_models/eglif_cond_alpha_multisyn_ca.nestml",
+          "models/mainline/normal_v2_parameters.json",
+          "src/dn_sca_tus/benchmark/physiology_controls.py"
+        ],
+        "artifact_refs": [
+          "research/modeling_revision_execution_v1/full_network_smoke/20261011T084316Z-mainline-normal_v2_candidate/data/normal_v2.h5",
+          "research/normal_physiology_v2/G2_normal_report.json",
+          "research/normal_physiology_v2/control_input_audit.json"
+        ],
+        "test_source_refs": [
+          "tests/unit/test_physiology_controls.py",
+          "tests/unit/test_physiology_revision.py"
+        ]
+      },
+      "section_title": "§3.2 外侧核与共同输入",
+      "equation_ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E04"
+      ]
+    },
+    {
+      "module_id": "motor_thalamus",
+      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#network",
+      "status": "planned",
+      "code_refs": [
+        "src/closed_loop/motor_thalamus.py"
+      ],
+      "code_refs_status": "proposed_path_only",
+      "result_refs": [],
+      "check_refs": [],
+      "parameter_ids": [
+        "vl_Cm_pF",
+        "vl_tau_syn_ms",
+        "vl_tref_ms",
+        "lat_vl_weight",
+        "lat_vl_delay_ms",
+        "lat_vl_U",
+        "ct_background_pA"
+      ],
+      "step_ids": [
+        "step_1",
+        "step_3",
+        "step_4"
+      ],
+      "function_object": "拟建右侧运动丘脑中接收左 Lat 候选投射且通往右 M1 的中继群。依据受区区分 VL/VAL、并行抑制和皮层反馈，限定异任务或混核证据。",
+      "inputs": "有源/目的半球的 Lat 候选端末事件、皮质丘脑反馈与基线抑制，逐事件 t_emit、t_arrive、受体与输入状态。共同上游与 VL 基线工作点在三模型间配对。",
+      "equations_implementation": "E05用NEST iaf_cond_alpha产生阈值尖峰与复位，输入走E01–E02；Lat和L6各自用可标定E04动态边/对照静态边，TRN提供净抑制。M0、MR、MP分别控制Lat任务相关输入成分。首版无电位门控T通道。",
+      "parameters": "工程VL每侧64、TRN 16，C=200pF、gL=10nS、t_ref=2ms等见YAML；片上群体EPSC绝对值同时依赖募集接触数与电位。以部分频率/恢复间隔校STP，预留频率和同任务源—靶首发验收。",
+      "states_initialization": "按静息背景预运行记 V、每受体核、突触资源和末次事件；条件成对从同一中继状态出发，阻断只作用指定到达端末。",
+      "outputs_connections": "中继源GID、事件及目的侧交右M1；E17给分相位响应概率，另测EPSC(pA)、峰时(ms)、电荷(积分pA·ms=fC，/1000换pC)。对基线匹配的终末干预核查组织学受区及实际靶反应。",
+      "timing": "对齐源事件/实际到达、亚步检查短潜伏期。独立留一刺激频率、间隔或膜状态，实测 TTL 与神经时钟能支持的精度约束细时序测试。",
+      "design_parameter_file": "research/healthy_closed_loop_plan_v3/健康任务参数.yaml",
+      "design_parameter_sections": [
+        "development_network_fixture",
+        "existing_neural_baseline.projection_identity",
+        "controls"
+      ],
+      "parameter_ids_scope": "上述 parameter_ids 是本模块待登记的模型变量名，YAML 现列工程候选与留空待测项。原神经模型参数以 existing_components 中配置和实际读回为准。",
+      "existing_components": {
+        "scope": "本次接口拟建；尚未查到可直接承担该职责并接入当前健康 worker 的部件。",
+        "source_refs": [],
+        "artifact_refs": [],
+        "test_source_refs": []
+      },
+      "section_title": "§3.3 运动丘脑",
+      "equation_ids": [
+        "E01",
+        "E02",
+        "E04",
+        "E05",
+        "E17"
+      ]
+    },
+    {
+      "module_id": "motor_cortex",
+      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#network",
+      "status": "planned",
+      "code_refs": [
+        "src/closed_loop/motor_cortex.py"
+      ],
+      "code_refs_status": "proposed_path_only",
+      "result_refs": [],
+      "check_refs": [],
+      "parameter_ids": [
+        "th_m1_delay_ms",
+        "m1_desc_gain",
+        "m1_desc_tau_ms",
+        "m1_bg_drive",
+        "m1_sensory_delay_ms"
+      ],
+      "step_ids": [
+        "step_1",
+        "step_3",
+        "step_4"
+      ],
+      "function_object": "拟建与前足任务相关的运动皮层中继到下行投射群；可记录的局部活动、反馈到丘脑及真正下行驱动分开。",
+      "inputs": "来自丘脑的目标投射脉冲、已延迟的躯体感觉、副本与可用任务背景；登记皮层和脊髓侧别。预测目标、将来轮位和事后计算的相位不进入。",
+      "equations_implementation": "E05显式生成浅层兴奋群、L5输出、L6反馈、局部抑制的各自尖峰。E06将L5胞体端逐事件因果衰减并按组内全部N_C及每秒换算生成人均R_C。S1感觉及M2慢准备为独立输入源。",
+      "parameters": "电导(nS)、输入过滤与传导(ms)、饱和范围、基线和任务相关下行增益。优先用相关前肢任务、已标记投射的时相/反应约束，异任务只约束可能范围。",
+      "states_initialization": "预热V、受体核、L5群率滤波历史、投射延迟队列。冻结同一母图和校准期状态，配对各模型的基础输入与输出可用时间。",
+      "outputs_connections": "L5胞体端R_C(Hz)及源尖峰→下降通路，L6尖峰→VL/TRN；各群可观测尖峰分层输出。下行延迟只由相应靶边实现一次。",
+      "timing": "逐神经步或已冻结的整倍数更新，投射有正延迟；以扰动、肌电与触地三个可测时刻比较活动和运动驱动。",
+      "design_parameter_file": "research/healthy_closed_loop_plan_v3/健康任务参数.yaml",
+      "design_parameter_sections": [
+        "development_network_fixture",
+        "spinal_model.cortical_filter_tau_ms"
+      ],
+      "parameter_ids_scope": "上述 parameter_ids 是本模块待登记的模型变量名，YAML 现列工程候选与留空待测项。原神经模型参数以 existing_components 中配置和实际读回为准。",
+      "existing_components": {
+        "scope": "本次接口拟建；尚未查到可直接承担该职责并接入当前健康 worker 的部件。",
+        "source_refs": [],
+        "artifact_refs": [],
+        "test_source_refs": []
+      },
+      "section_title": "§3.3–3.4 皮层及下行读出",
+      "equation_ids": [
+        "E01",
+        "E02",
+        "E05",
+        "E06"
+      ]
+    },
+    {
+      "module_id": "descending_spinal",
+      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#body",
+      "status": "planned",
+      "code_refs": [
+        "src/closed_loop/descending_spinal.py"
+      ],
+      "code_refs_status": "proposed_path_only",
+      "result_refs": [],
+      "check_refs": [],
+      "parameter_ids": [
+        "cpg_frequency_hz",
+        "limb_coupling",
+        "limb_phase_offset_rad",
+        "spinal_gain",
+        "stretch_reflex_delay_ms",
+        "mn_threshold"
+      ],
+      "step_ids": [
+        "step_2",
+        "step_3",
+        "step_4"
+      ],
+      "function_object": "拟建并行脑干下行、脊髓节律形成/模式形成、局部反射和 α 运动神经元。使 M0 在相同轮上可独立产生基础步行。",
+      "inputs": "E06源端R_C与IPN/FN相关脑干R_B；经各自接收边延迟的四肢本体/负载、接触起始及慢速度指令。颈/腰、左/右分别登记。",
+      "equations_implementation": "E06对每条并行脑干支路做限幅低通；E07相位振子按只消费一次的支撑起始有限调相。E08用解剖掩码、来源归一化和受限增益产生有界中继，带pA输出的中继驱动电流LIF型α运动神经元。",
+      "parameters": "步频随速度、K(rad/s)、相位偏置与接触重置；R_C/R_B参考率与中继/运动池矩阵、I₀、阈值、纯传导延迟。多肌EMG和负载约束募集；固定上游标度以分离下游增益。",
+      "states_initialization": "安静相位冻结，起步配置初相；脑干/颈腰中继从安静稳态，LIF从E_L预热。保持共同姿态、神经历史和独立源随机流。",
+      "outputs_connections": "每肌每运动单位对应MN尖峰时间(ms)及ID→E09/E11；相位、支路中继、募集次序与发送/实际接收时间交日志。",
+      "timing": "神经与反射延迟以 ms 登记，基础节律以步周期比较。检查脊髓反馈先于可行传入延迟出现的响应与下行到达次序。",
+      "design_parameter_file": "research/healthy_closed_loop_plan_v3/健康任务参数.yaml",
+      "design_parameter_sections": [
+        "spinal_model",
+        "development_network_fixture.single_joint",
+        "feedback.latency_fields"
+      ],
+      "parameter_ids_scope": "上述 parameter_ids 是本模块待登记的模型变量名，YAML 现列工程候选与留空待测项。原神经模型参数以 existing_components 中配置和实际读回为准。",
+      "existing_components": {
+        "scope": "本次接口拟建；尚未查到可直接承担该职责并接入当前健康 worker 的部件。",
+        "source_refs": [],
+        "artifact_refs": [],
+        "test_source_refs": []
+      },
+      "section_title": "§3.4、§4.1 脑干、CPG、运动池",
+      "equation_ids": [
+        "E06",
+        "E07",
+        "E08"
+      ]
+    },
+    {
+      "module_id": "motor_units",
+      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#body",
+      "status": "planned",
+      "code_refs": [
+        "src/closed_loop/motor_units.py"
+      ],
+      "code_refs_status": "proposed_path_only",
+      "result_refs": [],
+      "check_refs": [],
+      "parameter_ids": [
+        "units_per_muscle",
+        "P_j_N",
+        "T_j_s",
+        "Fmax_m_N",
+        "l_TS_m",
+        "l_opt_m",
+        "l_PE_m",
+        "k_PE_N_m2",
+        "c_short",
+        "c_ecc",
+        "g_ecc",
+        "v_max_m_s",
+        "d_per_s",
+        "d_EC_s"
+      ],
+      "step_ids": [
+        "step_2",
+        "step_3",
+        "step_4"
+      ],
+      "function_object": "由同一列左前肢及扩展肌群MN尖峰形成肌纤维激发时间，以及独立于电极读数的主动、被动张力；首版固定有效腱长。",
+      "inputs": "来自E08的MN尖峰(ms)、运动单位/肌 ID，与身体当前肌路长及变化率。Fmax与P_j用N，T_j、d_per、d_EC用s。",
+      "equations_implementation": "E09 MN的t/1000+d_per形成激发；各单位抽搐h=(s/T)exp(1−s/T)，再经d_EC，按Fmax归一化并夹在[0,1]。E10有效纤维l=l_MT−l_TS，张力为主动f_L·f_V乘Fmax·a，加k_PE[l−l_PE]_+²。零羽状角和刚性传力腱，无额外引擎激活或串联腱积分。",
+      "parameters": "每肌单位数、募集阈、P_j(N)、T_j(s)、绝对Fmax(N)、固定有效腱长/最适纤维长/被动起点(m)、力长宽度、速度标度(m/s)、离心平台与被动弹性(N/m²)。等长串、多个长度和速度的主/被动力分别标定。",
+      "states_initialization": "来自安静负载与预热尖峰史；保持l_MT−l_TS>0。给定初始肌长/速、被动张力及肌纤维激发队列；没有串联弹性腱状态。",
+      "outputs_connections": "正张力F_m(N)→E12力矩和E14腱反馈；纤维长/速→E14肌梭；同一肌纤维激发t_A及ID→E11电极模板。",
+      "timing": "E08的ms只在肌肉接口除以1000一次；d_per为EMG/力共用，d_EC只进力，d_prop只进EMG。不同力与电极采样格保留原始时标。",
+      "design_parameter_file": "research/healthy_closed_loop_plan_v3/健康任务参数.yaml",
+      "design_parameter_sections": [
+        "actuator",
+        "development_network_fixture.single_joint"
+      ],
+      "parameter_ids_scope": "上述 parameter_ids 是本模块待登记的模型变量名，YAML 现列工程候选与留空待测项。原神经模型参数以 existing_components 中配置和实际读回为准。",
+      "existing_components": {
+        "scope": "本次接口拟建；尚未查到可直接承担该职责并接入当前健康 worker 的部件。",
+        "source_refs": [],
+        "artifact_refs": [],
+        "test_source_refs": []
+      },
+      "section_title": "§4.2 抽搐动力学与肌肉产力",
+      "equation_ids": [
+        "E09",
+        "E10"
+      ]
+    },
+    {
+      "module_id": "body_contact",
+      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#body",
+      "status": "planned",
+      "code_refs": [
+        "src/closed_loop/body_contact.py"
+      ],
+      "code_refs_status": "proposed_path_only",
+      "result_refs": [],
+      "check_refs": [],
+      "parameter_ids": [
+        "body_mass_kg",
+        "segment_inertia_kg_m2",
+        "friction_mu",
+        "rung_geometry_m",
+        "frame_compliance",
+        "contact_dt_ms",
+        "wheel_phase_rad"
+      ],
+      "step_ids": [
+        "step_2",
+        "step_3",
+        "step_4"
+      ],
+      "function_object": "先对单肘已知惯量和屈伸肌负载建立台架，再拟将躯干、四足、足底及实际头架放在规则横档轮；四足逐足真实接触，头架的承重及力矩显式可测。",
+      "inputs": "E10各肌非负张力(N)、肌肉路径(l_MT)、体段质量与惯量、头架几何/约束、实际轮与杆形状和全局伺服命令。",
+      "equations_implementation": "E12以−∂l_MT/∂q作带符号力臂；MuJoCo更新含头架、动态轮、重力、其他外载、接触和肌力矩的多体动力学，伺服只对轮轴供力。E13正向力迟滞+持续时长给接触/离地，切向相对速率与持续时间给滑移。",
+      "parameters": "体段m/kg/kg·m²；轮轴惯量和伺服限幅，杆/足几何、头架约束、摩擦、椭圆锥软化与求解容差；足垫F_on>F_off≥0(N)，持续时长s与滑移速率m/s。",
+      "states_initialization": "初始化 q、q̇、轮角/角速、各足接触和头架约束。记录约束反力、支撑重分配、穿透与接触冲量，对准实测承重；预运行后新试次不触改姿态。",
+      "outputs_connections": "实际q/q̇、足杆及须杆几何、逐档接触法向与切向力、局部速度、头架与轮反力、肌路长交E10/E13/E15和盲标观测。",
+      "timing": "在耦合步内可用物理子步，检查不同子步下接触次序、冲量、头架承重与落脚误差；坐标展开允许轮角跨周。",
+      "design_parameter_file": "research/healthy_closed_loop_plan_v3/健康任务参数.yaml",
+      "design_parameter_sections": [
+        "mechanics",
+        "actuator.unit_test_only",
+        "wheel",
+        "perturbation"
+      ],
+      "parameter_ids_scope": "上述 parameter_ids 是本模块待登记的模型变量名，YAML 现列工程候选与留空待测项。原神经模型参数以 existing_components 中配置和实际读回为准。",
+      "existing_components": {
+        "scope": "本次接口拟建；尚未查到可直接承担该职责并接入当前健康 worker 的部件。",
+        "source_refs": [],
+        "artifact_refs": [],
+        "test_source_refs": []
+      },
+      "section_title": "§4.3 刚体、轮、接触",
+      "equation_ids": [
+        "E12",
+        "E13"
+      ]
+    },
+    {
+      "module_id": "sensory_feedback",
+      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#clock",
+      "status": "planned",
+      "code_refs": [
+        "src/closed_loop/sensory_feedback.py"
+      ],
+      "code_refs_status": "proposed_path_only",
+      "result_refs": [],
+      "check_refs": [],
+      "parameter_ids": [
+        "Ia_length_gain",
+        "Ia_velocity_gain",
+        "II_length_gain",
+        "Ib_force_gain",
+        "contact_threshold_N",
+        "whisker_range_m",
+        "sensory_delay_ms"
+      ],
+      "step_ids": [
+        "step_2",
+        "step_3",
+        "step_4"
+      ],
+      "function_object": "拟设计肌梭 Ia/II、腱器官 Ib、足底触觉与须触反馈。按前期可测的最小通道启用，标明哪个进入小脑、脊髓或两者。",
+      "inputs": "来自身体与肌肉的当前/过去肌长、长度变化率、肌腱力、逐足接触/滑移、杆与须几何和真实传感线索。黑暗条件下可有触须感觉，记录是否触及及可用时刻。",
+      "equations_implementation": "E14 Ia/II相对纤维伸长、Ia肌速、Ib腱力转为有界Hz；E15足底持续法向力及起始衰减项z形成皮肤率，须触依当时几何。已知率用于下一间隔泊松计数与事件时刻；共享母事件按目标边分支。接触开始同时发一个带时延离散相位事件。",
+      "parameters": "b与上限(Hz)、k_l(Hz)、k_v(Hz·s/m)、k_F与k_N(Hz/N)、k_on(Hz)、τ_skin(s)，各分支d_enc、d_edge及确认误差。Ia/II与Ib/皮肤、须触分别校准。",
+      "states_initialization": "以实测安静姿态的参考长、零速、支撑预张力开始，z和传入队列来自预热；保存接触去抖及每条感觉通道的随机流。",
+      "outputs_connections": "确认的支撑起始→E07，持续负载/本体→E08；皮肤/本体→脊髓、脑干、MF、感觉丘脑/S1/M1；须触有独立母源与脑桥/感受侧登记。",
+      "timing": "感觉经物理采样、换能、延迟和神经栅格量化；回归测试作相同前缀、不同未来的双运行，比较变化发生前的所有状态与输入完全一致。",
+      "design_parameter_file": "research/healthy_closed_loop_plan_v3/健康任务参数.yaml",
+      "design_parameter_sections": [
+        "feedback",
+        "mechanics.contact_detection",
+        "clock"
+      ],
+      "parameter_ids_scope": "上述 parameter_ids 是本模块待登记的模型变量名，YAML 现列工程候选与留空待测项。原神经模型参数以 existing_components 中配置和实际读回为准。",
+      "existing_components": {
+        "scope": "本次接口拟建；尚未查到可直接承担该职责并接入当前健康 worker 的部件。",
+        "source_refs": [],
+        "artifact_refs": [],
+        "test_source_refs": []
+      },
+      "section_title": "§5.1 感觉编码与返回",
+      "equation_ids": [
+        "E14",
+        "E15",
+        "E16"
+      ]
+    },
+    {
+      "module_id": "coupling_clock",
+      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#clock",
+      "status": "planned",
+      "code_refs": [
+        "src/closed_loop/coupling_clock.py"
+      ],
+      "code_refs_status": "proposed_path_only",
+      "result_refs": [],
+      "check_refs": [],
+      "parameter_ids": [
+        "dt_neural_ms",
+        "dt_physics_ms",
+        "dt_exchange_ms",
+        "dt_capture_ms",
+        "min_syn_delay_ms",
+        "clock_offset_ms",
+        "jitter_ms"
+      ],
+      "step_ids": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ],
+      "function_object": "拟以单调整数 tick 联合推进 NEST 网络、肌肉、刚体、感觉与观测，追踪生理和仪器延迟及每个状态更新方。",
+      "inputs": "各子模块 dt 与最小延迟、时间戳、上一次已完成状态、待交付事件、实体和设备的 TTL；区分设备命令、实际机械起动、事件发生与读到事件的时刻。",
+      "equations_implementation": "用整数时基推进NEST和MuJoCo，保留各模块实际状态归属。E16分记t_phys→t_read→t_avail→t_emit(d_enc)→t_arr,bio(d_edge)→t_consume(调度额外等待)；驱动NEST发生器按需扣除实际注入边延迟，校验源时间严格在未来。",
+      "parameters": "历史 NEST 0.1 ms，现有整段 Simulate(1500 ms)。新候选用公共0.05 ms整数基时满足神经0.1 ms、物理0.25 ms、交换0.5 ms，记录按模态分开，各自减半；实测最大抖动、同一时钟偏差、丢帧、最小可解析相位，记录其误差预算。",
+      "states_initialization": "初始化 tick、已提交游标、未来队列、各模块 RNG 和稳定前缀。保存源数据和版本供从头重放，快照需另验证后端内部状态。",
+      "outputs_connections": "发给各接收者的时钟与可用事件；向观测器输出 t_cmd、t_physical、t_emit、t_arrive、t_available 和原始设备时间、重复/迟到/舍入标志。",
+      "timing": "单事件、恰在边界、重复提交、确定性整段/分块分别试验；固定交换0.5 ms检验神经/物理减半，再固定神经0.05与物理0.125 ms比较交换0.5/0.25 ms（分别含10/5个神经步、4/2个物理步）；每个步长在共同整数格上且每一交换块包含整数个两端求解步，正式比较按时钟表成对取行；旧三设备微测的1.0 ms 边界实证只覆盖事件注入，不代替整机验收。",
+      "design_parameter_file": "research/healthy_closed_loop_plan_v3/健康任务参数.yaml",
+      "design_parameter_sections": [
+        "clock",
+        "clock.convergence_grid_ms",
+        "clock.one_factor_pairs",
+        "clock.grid_checks",
+        "trial"
+      ],
+      "parameter_ids_scope": "上述 parameter_ids 是本模块待登记的模型变量名，YAML 现列工程候选与留空待测项。原神经模型参数以 existing_components 中配置和实际读回为准。",
+      "existing_components": {
+        "scope": "现有整段神经 worker 和独立三设备 NEST 微测。没有同一 worker 的身体—神经多速率闭环结果。",
+        "source_refs": [
+          "legacy_runtime/run_batch_tus.py"
+        ],
+        "artifact_refs": [
+          "research/closed_loop_design_review_20261201/时钟接口实测.md"
+        ],
+        "test_source_refs": []
+      },
+      "section_title": "§5 联合调度及时间预算",
+      "equation_ids": [
+        "E01",
+        "E09",
+        "E15",
+        "E16"
+      ]
+    },
+    {
+      "module_id": "observations",
+      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#data",
+      "status": "planned",
+      "code_refs": [
+        "src/closed_loop/observations.py"
+      ],
+      "code_refs_status": "proposed_path_only",
+      "result_refs": [],
+      "check_refs": [],
+      "parameter_ids": [
+        "video_fps",
+        "camera_mm_per_pixel",
+        "emg_sample_hz",
+        "emg_band_hz",
+        "emg_norm_window",
+        "clock_residual_ms",
+        "contact_label_error_ms"
+      ],
+      "step_ids": [
+        "step_3",
+        "step_4"
+      ],
+      "function_object": "拟从神经事件、运动单位、身体与真实编码器生成与实验同类型的可观测数据，并保留内部状态供定位。已有 H5 放电记录可复用作接口回归。",
+      "inputs": "每单位肌纤维激发t_A、MUAP模板/混合与电极增益、逐区神经尖峰、四足及横档轨迹、法向接触/受力、编码器与曝光TTL；逐动物/会话/试次登记。",
+      "equations_implementation": "E11把共享激发t_A经带符号模板和独立传播项合成为肌电，对仿真与动物用相同滤波、整流与包络。E17分相位估计VL响应，E18肌电起时，E19以双视角和接触确定足垫/预登记目标杆的误差。",
+      "parameters": "视频曝光及时标、盲标误差、编码器及标尺、肌电原始采样、带宽、电极位置/参考、模板与传播延迟。若模板已含传播则对应显式延迟=0。荧光和脑场电位不列作首版观测。",
+      "states_initialization": "初始化相机/轮零位、滤波边缘、设备时钟、帧计数和测量噪声。所有归一化与检测阈值只从开发集拟合，去掉无法对齐的试次须保留数量和原因。",
+      "outputs_connections": "原始和处理信号、带置信区间的触地时刻、错杆/未触地/不可见判据、足杆几何、EMG/相位等。中间观测与真值分栏，评价读数只送分析。",
+      "timing": "各设备保留本机时基与统一 tick 的转换；记录同步残差、漂移和盲标误差，精细同步比较只有在分辨能力实证满足后启用。",
+      "design_parameter_file": "research/healthy_closed_loop_plan_v3/健康任务参数.yaml",
+      "design_parameter_sections": [
+        "endpoint",
+        "actuator.emg",
+        "clock.experimental_sample_rates",
+        "lock_before_blind"
+      ],
+      "parameter_ids_scope": "上述 parameter_ids 是本模块待登记的模型变量名，YAML 现列工程候选与留空待测项。原神经模型参数以 existing_components 中配置和实际读回为准。",
+      "existing_components": {
+        "scope": "已有原神经 H5 和群放电结果。四足接触、轮、头架、肌电、摄像合成及融合仍待实施。",
+        "source_refs": [
+          "src/dn_sca_tus/analysis/recording.py"
+        ],
+        "artifact_refs": [
+          "research/modeling_revision_execution_v1/full_network_smoke/20261011T084316Z-mainline-normal_v2_candidate/data/normal_v2.h5",
+          "research/modeling_revision_execution_v1/full_network_smoke/20261011T084316Z-mainline-normal_v2_candidate/metrics/normal_population_metrics.csv"
+        ],
+        "test_source_refs": []
+      },
+      "section_title": "§4.2、§7 同试次观测与评价",
+      "equation_ids": [
+        "E11",
+        "E17",
+        "E18",
+        "E19"
+      ]
+    },
+    {
+      "module_id": "analysis",
+      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#gates",
+      "status": "planned",
+      "code_refs": [
+        "src/closed_loop/analysis.py"
+      ],
+      "code_refs_status": "proposed_path_only",
+      "result_refs": [],
+      "check_refs": [],
+      "parameter_ids": [
+        "target_rung_rule",
+        "error_equivalence_mm",
+        "score_window_ms",
+        "eligibility_rule",
+        "subject_split",
+        "fit_budget",
+        "holdout_version"
+      ],
+      "step_ids": [
+        "step_3",
+        "step_4"
+      ],
+      "function_object": "拟在整鼠冻结留出上比较 M0 脊髓+身体反馈、MR 加因果慢平均率、MP 加步相；MP 内有条件地比较细时序。描述健康模型范围、失败与阶段传递。",
+      "inputs": "原始 animal/session/trial/步 ID、预先目标杆、下一次同足触地、错杆/漏踏分类、缺测原因、外部扰动实测轨迹、各模型的冻结预测及所有可用中介。",
+      "equations_implementation": "E17–E19共同定义并冻结VL分相位响应概率、双肌启动与e(mm)。M0/MR/MP在同一开发分区与预算下比较；区分单细胞等量异相与同相位计数的跨轴突同步置换。正负扰动分层，错档、无下一着档和技术缺测分别计数。",
+      "parameters": "开发集锁定允许位移/相位、定位误差、等效区间、主终点损失、步窗、最少有效比例和累计预算。主要模型共享相同数据、观测器、训练范围、优化预算及后端时间精度。",
+      "states_initialization": "建立数据使用表、同源 ID、已查看状况和冻结版本。记录所有候选、未完成/失败项目与恢复条件。无合格动物实测时保留预测区间和待采项。",
+      "outputs_connections": "逐试次预测/观测和状态、逐鼠汇总和配对误差、各层可辨识性及截止状态。在第四步验收后发布带单位、哈希、适用范围与未通过项的健康快照，供以后疾病与超声接口单独引用。",
+      "timing": "开发和留出按动物分，正式打开顺序由冻结清单记录；窗口相对实测扰动、相邻同足触地。跨组比较使用同一预处理、触地和纳排规则。",
+      "design_parameter_file": "research/healthy_closed_loop_plan_v3/健康任务参数.yaml",
+      "design_parameter_sections": [
+        "endpoint",
+        "controls",
+        "lock_before_blind"
+      ],
+      "parameter_ids_scope": "上述 parameter_ids 是本模块待登记的模型变量名，YAML 现列工程候选与留空待测项。原神经模型参数以 existing_components 中配置和实际读回为准。",
+      "existing_components": {
+        "scope": "已有神经基础指标与单细胞合成输入的诊断。缺少此次任务的预测、留出整鼠比较和健康闭环验收。",
+        "source_refs": [
+          "src/dn_sca_tus/benchmark/metrics.py",
+          "src/dn_sca_tus/benchmark/physiology_controls.py"
+        ],
+        "artifact_refs": [
+          "research/modeling_revision_execution_v1/full_network_smoke/20261011T084316Z-mainline-normal_v2_candidate/metrics/normal_population_metrics.csv",
+          "research/normal_physiology_v2/control_input_audit.json",
+          "research/normal_physiology_v2/G2_normal_report.json"
+        ],
+        "test_source_refs": [
+          "tests/unit/test_physiology_controls.py"
+        ]
+      },
+      "section_title": "§7 模型比较与冻结标准",
+      "equation_ids": [
+        "E17",
+        "E18",
+        "E19"
+      ]
+    }
+  ]
+}
