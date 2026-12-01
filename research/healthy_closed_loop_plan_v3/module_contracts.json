@@ -105,7 +105,7 @@
     },
     {
       "module_id": "cerebellar_cortex",
-      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#network",
+      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#neural-input",
       "status": "planned",
       "code_refs": [
         "src/closed_loop/cerebellar_cortex.py"
@@ -165,7 +165,7 @@
     },
     {
       "module_id": "cerebellar_nuclei",
-      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#network",
+      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#lateral-nucleus",
       "status": "planned",
       "code_refs": [
         "src/closed_loop/cerebellar_nuclei.py"
@@ -230,7 +230,7 @@
     },
     {
       "module_id": "motor_thalamus",
-      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#network",
+      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#thalamocortex",
       "status": "planned",
       "code_refs": [
         "src/closed_loop/motor_thalamus.py"
@@ -267,9 +267,11 @@
       ],
       "parameter_ids_scope": "上述 parameter_ids 是本模块待登记的模型变量名，YAML 现列工程候选与留空待测项。原神经模型参数以 existing_components 中配置和实际读回为准。",
       "existing_components": {
-        "scope": "本次接口拟建；尚未查到可直接承担该职责并接入当前健康 worker 的部件。",
+        "scope": "NEST iaf_cond_alpha 接收单元按E05工程参数已完成确定性单细胞脉冲到达/背景/步长对照；整条鼠Lat→VL边和完整健康网络待建。",
         "source_refs": [],
-        "artifact_refs": [],
+        "artifact_refs": [
+          "research/healthy_closed_loop_plan_v3/丘脑接收单元核验.md"
+        ],
         "test_source_refs": []
       },
       "section_title": "§3.3 运动丘脑",
@@ -283,7 +285,7 @@
     },
     {
       "module_id": "motor_cortex",
-      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#network",
+      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#thalamocortex",
       "status": "planned",
       "code_refs": [
         "src/closed_loop/motor_cortex.py"
@@ -328,11 +330,14 @@
         "E02",
         "E05",
         "E06"
+      ],
+      "additional_section_refs": [
+        "research/healthy_closed_loop_plan_v3/实施方案.md#descending"
       ]
     },
     {
       "module_id": "descending_spinal",
-      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#body",
+      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#spinal",
       "status": "planned",
       "code_refs": [
         "src/closed_loop/descending_spinal.py"
@@ -378,11 +383,14 @@
         "E06",
         "E07",
         "E08"
+      ],
+      "additional_section_refs": [
+        "research/healthy_closed_loop_plan_v3/实施方案.md#descending"
       ]
     },
     {
       "module_id": "motor_units",
-      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#body",
+      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#actuator",
       "status": "planned",
       "code_refs": [
         "src/closed_loop/motor_units.py"
@@ -438,7 +446,7 @@
     },
     {
       "module_id": "body_contact",
-      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#body",
+      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#mechanics",
       "status": "planned",
       "code_refs": [
         "src/closed_loop/body_contact.py"
@@ -489,7 +497,7 @@
     },
     {
       "module_id": "sensory_feedback",
-      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#clock",
+      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#feedback",
       "status": "planned",
       "code_refs": [
         "src/closed_loop/sensory_feedback.py"
@@ -599,7 +607,7 @@
     },
     {
       "module_id": "observations",
-      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#data",
+      "spec_ref": "research/healthy_closed_loop_plan_v3/实施方案.md#measurement",
       "status": "planned",
       "code_refs": [
         "src/closed_loop/observations.py"

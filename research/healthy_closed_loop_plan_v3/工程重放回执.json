@@ -1,0 +1,136 @@
+{
+  "purpose": "无超声小脑候选单次工程重放；仅核对保存的尖峰与记录身份。",
+  "project_audit_commit": "01d931b0b9ca89261545e115974f6b0fc40eb6d9",
+  "command": "source scripts/activate_arm64_env.sh AND .venv/bin/dnsca run --model mainline.normal_v2_candidate --n-runs 1 --seed-base 26101101 --output-dir <new_empty_dir>",
+  "new_run": "20261201T164614Z-mainline-normal_v2_candidate",
+  "temporary_execution_directory": "/tmp/dn_v3_replay.eAJITVna/20261201T164614Z-mainline-normal_v2_candidate",
+  "comparison_directory": "research/modeling_revision_execution_v1/full_network_smoke/20261011T084316Z-mainline-normal_v2_candidate",
+  "runtime": {
+    "python": "3.10.12",
+    "platform": "Linux-5.10.0-216.0.0.115.oe2203sp4.aarch64-aarch64-with-glibc2.34",
+    "dn-sca-tus-model": "1.0.0rc1",
+    "numpy": "1.26.4",
+    "h5py": "3.16.0",
+    "bsb": "7.3.1",
+    "bsb-nest": "7.3.1",
+    "NESTML": "8.2.0",
+    "nest": "3.9.0"
+  },
+  "status": "completed",
+  "seeds": {
+    "seed_python": 26101101,
+    "seed_nest": 26101102
+  },
+  "tus_enabled": false,
+  "duration_ms": 1500.0,
+  "effective_resolution_ms": 0.1,
+  "reference_input_hashes": {
+    "/root/work/DN_SCA_TUS_open_source/assets/scaffolds/dentate_nucleus_normal_v2.hdf5": "a9278cba20d120111c9caa5badb98257f9e3b899da37d92482e6218a52f66b6d",
+    "/root/work/DN_SCA_TUS_open_source/models/mainline/normal_v2.yaml": "f1e4ad9bc228985efa35425da51b0a2c2b214ba75a12bd921468eefcd426363e",
+    "/root/work/DN_SCA_TUS_open_source/models/mainline/normal_v2_parameters.json": "c818cff72990a022f19215ad3536e780de73a3973f13b269c88ca8492938910e"
+  },
+  "records": [
+    {
+      "recorder": "IO_957_spike_recorder",
+      "n_recorded_ids": 112,
+      "n_events_saved": 222,
+      "n_events_0_inclusive_1500_exclusive": 222,
+      "mean_Hz": 1.3214285714285714,
+      "same_times_senders_and_recorded_ids": true,
+      "sha256_times": "49536adaf2df8d870713f2fc631c12191c81c17eaea879264d009b0803952880",
+      "sha256_senders": "dbbd8a292e311c9270f2acf284e959550f1923ddec38b4b9644239c38fb8e57d"
+    },
+    {
+      "recorder": "IO_969_spike_recorder",
+      "n_recorded_ids": 112,
+      "n_events_saved": 222,
+      "n_events_0_inclusive_1500_exclusive": 222,
+      "mean_Hz": 1.3214285714285714,
+      "same_times_senders_and_recorded_ids": true,
+      "sha256_times": "49536adaf2df8d870713f2fc631c12191c81c17eaea879264d009b0803952880",
+      "sha256_senders": "dbbd8a292e311c9270f2acf284e959550f1923ddec38b4b9644239c38fb8e57d"
+    },
+    {
+      "recorder": "Mossy_953_spike_recorder",
+      "n_recorded_ids": 100,
+      "n_events_saved": 2246,
+      "n_events_0_inclusive_1500_exclusive": 2245,
+      "mean_Hz": 14.966666666666667,
+      "same_times_senders_and_recorded_ids": true,
+      "sha256_times": "293a3a5069e8fe5b7e17ab21b974aa734d218d5dca1b7466bdca56c5edf8c45e",
+      "sha256_senders": "227a63ccd8ca6c92919bbeecac4922a517f7f4d21cd362d8e50bf4324fbbe18d"
+    },
+    {
+      "recorder": "Purkinje_960_spike_recorder",
+      "n_recorded_ids": 360,
+      "n_events_saved": 31593,
+      "n_events_0_inclusive_1500_exclusive": 31592,
+      "mean_Hz": 58.50370370370371,
+      "same_times_senders_and_recorded_ids": true,
+      "sha256_times": "1cd949b7473f99be21649336511e47efeef8ae72be8f4f3d69c26a5bf600df7f",
+      "sha256_senders": "d46c0fb4194cb17d548a5cd9389ed0a7a7f72eb7ec7a5edb8fcbcd1d143030bb"
+    },
+    {
+      "recorder": "dn_excitatory_glutamatergic_954_spike_recorder",
+      "n_recorded_ids": 225,
+      "n_events_saved": 22193,
+      "n_events_0_inclusive_1500_exclusive": 22193,
+      "mean_Hz": 65.75703703703704,
+      "same_times_senders_and_recorded_ids": true,
+      "sha256_times": "22417d2e4ea7ac70e5f488ddc1aa5dad39c882d082d6fa42ae7ab8aacf5ebb0f",
+      "sha256_senders": "71f84935978048a1f68a0f1865e701a8ee96af36c02c3b311654bc8d08f0bdaf"
+    },
+    {
+      "recorder": "dn_inhibitory_local_966_spike_recorder",
+      "n_recorded_ids": 37,
+      "n_events_saved": 757,
+      "n_events_0_inclusive_1500_exclusive": 757,
+      "mean_Hz": 13.63963963963964,
+      "same_times_senders_and_recorded_ids": true,
+      "sha256_times": "bdc3cadff0c8765e0231c0c8470c4e87a56074db16b90fbeacfc51ef8b047125",
+      "sha256_senders": "4f46ede46bf448cf177a9dcaa7b2198b84d9bc95f9b60da85238a16073914191"
+    },
+    {
+      "recorder": "dn_inhibitory_nucleo_olivary_963_spike_recorder",
+      "n_recorded_ids": 112,
+      "n_events_saved": 4995,
+      "n_events_0_inclusive_1500_exclusive": 4995,
+      "mean_Hz": 29.732142857142858,
+      "same_times_senders_and_recorded_ids": true,
+      "sha256_times": "6dbca6e30f7c6681cd3e29c3d3e6e403a614172c1ebf2a78e69228849bfd3414",
+      "sha256_senders": "af1a3f67b73acbe8c30ac7e790656a0ecacb9dd4911946f488ca50e2ca3b98d8"
+    },
+    {
+      "recorder": "unknown_948_spike_recorder",
+      "n_recorded_ids": 0,
+      "n_events_saved": 20,
+      "n_events_0_inclusive_1500_exclusive": 20,
+      "mean_Hz": null,
+      "same_times_senders_and_recorded_ids": true,
+      "sha256_times": "60a8837337ec1d3e6a73768c5bed5530a72754bcdd59f354d3a569537c34b326",
+      "sha256_senders": "3fc0133d847ad30923d5d391fd5b18f11cf7c49d48a70979b7c5a9b260a3b14e"
+    },
+    {
+      "recorder": "unknown_950_spike_recorder",
+      "n_recorded_ids": 0,
+      "n_events_saved": 31,
+      "n_events_0_inclusive_1500_exclusive": 31,
+      "mean_Hz": null,
+      "same_times_senders_and_recorded_ids": true,
+      "sha256_times": "e2306ebba72e9c24bbe22be94a42eea7c4d826108e874a59becfa4336744b155",
+      "sha256_senders": "4de71844cd3df2e3ffd657e964605c47121ae23b592cb99cbb8616347c57c83e"
+    },
+    {
+      "recorder": "unknown_952_spike_recorder",
+      "n_recorded_ids": 0,
+      "n_events_saved": 0,
+      "n_events_0_inclusive_1500_exclusive": 0,
+      "mean_Hz": null,
+      "same_times_senders_and_recorded_ids": true,
+      "sha256_times": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256_senders": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "aggregation": "10 个尖峰记录器分别对账，含重复记录 IO 的设备和 3 个未指明群体的设备。群体平均率按半开时间窗计算，勿将重叠记录器数相加。",
+  "negative_scope": "本次未进行新四足联合仿真或健康生理/动物验证。"
+}
