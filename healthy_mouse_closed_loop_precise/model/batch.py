@@ -16,8 +16,9 @@ def conditions(cfg):
             if group=='confirmation':
                 cases.extend((seed,'MP',amp,'base','live') for amp in (-2,2))
     seed=cfg['development_seeds'][0]
-    for grid in ('neural','physics','exchange_ref','exchange_fine'):
-        cases.extend((seed,'MP',a,grid,'live') for a in (0,2))
+    for clock_seed,amplitude in ((seed,2),(cfg['confirmation_seeds'][0],3)):
+        for grid in ('legacy','neural','physics','exchange_ref','exchange_fine'):
+            cases.extend((clock_seed,'MP',amp,grid,'live') for amp in (-amplitude,0,amplitude))
     cases.append((seed,'MP',2,'base','sensory_off'))
     cases.append((seed,'MP',2,'base','motor_replay'))
     return cases

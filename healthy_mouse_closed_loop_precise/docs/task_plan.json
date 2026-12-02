@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "run_record_contract": "zm-neuron-run/1",
-  "plan_id": "healthy_rung_closed_loop",
-  "model_version": "rung-1.0",
+  "plan_id": "healthy_rung_precise_v2",
+  "model_version": "rung-precise-2.0",
   "catalog_version": "2026-11-21.1",
   "mode": "build",
   "dynamics": "spiking",
@@ -12,7 +12,7 @@
     "plasticity"
   ],
   "spec_ref": "docs/model_spec.md",
-  "spec_sha256": "937a9439837c31ebba8881b9c974ab73b332b1a3758a34597f60b02e42fa68b6",
+  "spec_sha256": "3907cdc4bddbb26175c75ca141e27ce16bdc3c264fe3ac8046688991ff69ef8c",
   "files": {
     "coverage": "docs/element_coverage.csv",
     "modules": "model/module_contracts.json",
@@ -32,7 +32,7 @@
   "review": {
     "baseline_ref": "docs/research/requirements_start.json",
     "objective": {
-      "text": "实现并复核健康横档轮计算闭环。",
+      "text": "按精确构建规范处理短承重、数值稳定及饱和读数，保留生物独立验证。",
       "source_kind": "user",
       "source_ref": "docs/model_spec.md"
     },
@@ -45,7 +45,7 @@
       }
     ],
     "study_design": {
-      "tier": "standard",
+      "tier": "precise",
       "entry": "question",
       "module_output_contract": "run_csv/1",
       "prediction_precision": "declare_scope",
@@ -138,7 +138,11 @@
       "references/element-coverage.md",
       "references/project-layout.md",
       "references/result-delivery.md",
-      "references/final-model.md"
+      "references/final-model.md",
+      "references/interview.md",
+      "references/project-checks.md",
+      "references/calibration.md",
+      "references/construction-methods.md"
     ],
     "datasets": [
       {
@@ -156,21 +160,7 @@
         "unavailable_reason": "尚未取得同实验健康小鼠同步跨区、肌电、杆力与落点的预留数据。"
       }
     ],
-    "baseline_sha256": "3ebee777f8bed3c00ff29761023eab49d4c9ba884c63be50c19fd0360b35e77b",
-    "scope_changes": [
-      {
-        "kind": "development_pilot_amendment",
-        "unit": "rungs",
-        "old_target_stride_rungs": 1,
-        "adopted_target_stride_rungs": 2,
-        "old_revision": "3eaa9d65fd118e01eb4eddf9bdd82799a5ac7eaf",
-        "new_revision": "920b594ade85dcbd685500793b500c33e0f24a24",
-        "capture_ref": "docs/research/requirements_start.json",
-        "source_ref": "docs/research/body_development_pilot.json",
-        "current_spec_sha256": "937a9439837c31ebba8881b9c974ab73b332b1a3758a34597f60b02e42fa68b6",
-        "notes": "开发台架调整每步横档数、节律和身体参数；六条已登记工程活动门不变；实际比较按采用运行同一份配置。"
-      }
-    ],
+    "scope_changes": [],
     "component_calibration": {
       "baseline": {
         "mode": "targets",
@@ -179,9 +169,10 @@
     },
     "parameter_space_ref": null,
     "simulation_budget": {
-      "limit": 70,
-      "unit": "最终模型全条件主矩阵，不含离线重算、开发试点和逐输入单元夹具。"
-    }
+      "limit": 180,
+      "unit": "60 s 注册试次，开发候选与接收器回放另表列出"
+    },
+    "baseline_sha256": "d01489c0540543d11f96a59e53302952b60cf9fd8a6351f3e8d810d2e892041f"
   },
   "requirements": [
     {
@@ -240,7 +231,8 @@
         "parts": [
           "questions"
         ]
-      }
+      },
+      "source_kind": "document_suggestion"
     },
     {
       "id": "lat",
@@ -302,7 +294,8 @@
         "parts": [
           "questions"
         ]
-      }
+      },
+      "source_kind": "document_suggestion"
     },
     {
       "id": "vl",
@@ -363,7 +356,8 @@
         "parts": [
           "questions"
         ]
-      }
+      },
+      "source_kind": "document_suggestion"
     },
     {
       "id": "mn",
@@ -424,7 +418,8 @@
         "parts": [
           "questions"
         ]
-      }
+      },
+      "source_kind": "document_suggestion"
     },
     {
       "id": "load",
@@ -485,7 +480,8 @@
         "parts": [
           "questions"
         ]
-      }
+      },
+      "source_kind": "document_suggestion"
     },
     {
       "id": "time",
@@ -543,7 +539,8 @@
         "parts": [
           "questions"
         ]
-      }
+      },
+      "source_kind": "document_suggestion"
     }
   ],
   "current_model": {
@@ -564,7 +561,7 @@
   },
   "reuse": {
     "contract": "zm-neuron-reuse/1",
-    "invocation_id": "healthy_rung_closed_loop",
+    "invocation_id": "healthy_rung_precise_v2",
     "stages": [
       {
         "stage": "implementation",
@@ -596,18 +593,16 @@
           "model/scaffold_provenance.json"
         ],
         "output_refs": [
-          "results/s101_MP_pos2_base/raw/module_metrics.csv"
+          "model/scaffold_edges.npz"
         ],
-        "status": "validated",
+        "status": "adapted",
         "evidence_refs": [
-          "docs/research/engineering_check.json"
+          "model/scaffold_provenance.json"
         ],
-        "validation_refs": [
-          "docs/research/engineering_check.json"
-        ],
+        "validation_refs": [],
         "validation_scope": "逐个核查 19 条被引入化学连接的完整细胞对及快慢端口；通路命名的身份仅为工程映射。",
         "update_check": {
-          "invocation_id": "healthy_rung_closed_loop",
+          "invocation_id": "healthy_rung_precise_v2",
           "checked_at": "2026-12-02",
           "current_version": "mainline.normal_v2_candidate / BSB 7.3.1",
           "status": "unchanged",

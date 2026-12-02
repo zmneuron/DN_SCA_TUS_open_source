@@ -16,7 +16,7 @@
   ],
   "classification": {
     "source_readback": "The registered candidate's cell dimensions, capacitance, passive membrane, voltages, refractory periods and alpha decay, and imported projection weights/delays and release constants, are simulator values. Imported synaptic weights are peak conductances of successful release. See scaffold manifest.",
-    "reduced_soma": "All somata except afferent encoders use conductance LIF: adaptation/Ca currents, stochastic escape spike law and olivary gap junctions are omitted. Effective tonic current and drive in this table are engineering settings in the reduced equations. The IO slow drive is represented by an excitatory pacemaker, not measured in vivo. No cell-specific physiological calibration performed.",
+    "reduced_soma": "Conductance LIF approximation drops adaptation, calcium and olivary electrical coupling. IO retains the canonical source model voltage-dependent stochastic escape law and a source-model calibrated equivalent current; spontaneous IO calibration is to a simulator rather than an awake animal. Other somata use deterministic thresholds.",
     "new_sites": "VL,TRN,CFA: size/passive model from healthy v3.1 development fixture. Other new sites, connections, partner counts, fixed cortical lateralization, proprioceptive delays, heterogeneity, oscillator drive and effective currents are uncalibrated engineering quantities.",
     "reference": "https://doi.org/10.1113/JP280455; https://doi.org/10.1016/j.celrep.2018.04.098; https://doi.org/10.1016/j.neuron.2021.05.016; project healthy_closed_loop_plan_v3_1 and normal_v2_parameters.json. No bounds inferred from SD or SEM.",
     "rate_filter_initial_Hz": "Engineering prehistory only when initialising a rate surrogate before any warmup. After several 100 ms time constants the running estimate is determined by actual arrived activity.",
@@ -115,7 +115,7 @@
       -39.9,
       -45.0,
       1.0,
-      373,
+      300.0,
       1.0,
       60.0,
       2.0,
@@ -751,5 +751,11 @@
     ]
   },
   "rate_filter_initial_Hz": 60.0,
-  "stance_fraction": 0.78
+  "stance_fraction": 0.78,
+  "swing_burst": true,
+  "io_escape": {
+    "lambda0_per_ms": 0.21,
+    "tau_voltage_mV": 0.8,
+    "calibration": "NESTML parent IO escape constants; reduced conductance balance 300 pA for settled parent median voltage -44.543 mV at 800-1400 ms. Original full-model current includes other intrinsic variables and is not transferred."
+  }
 }

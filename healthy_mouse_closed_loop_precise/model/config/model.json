@@ -1,13 +1,93 @@
 {
-  "version": "rung-1.0", "duration_s": 60, "protocol_ms": [7000,10000,52000,55000],
-  "nominal_speed_mm_s": 74.9, "rung_pitch_mm": 16.5, "transition_ms": 100,
-  "start_eligibility_ms": 16000, "last_assignment_ms": 49000, "history_contacts": 3,
-  "minimum_load_dwell_ms": 2, "minimum_unloaded_ms": 8, "outcome_horizon_ms": 1000,
-  "cadence_rungs": 2, "target_stride_rungs": 2, "trace_ms": 2, "contact_reset_delay_ms": 6,
-  "phase_correction_fraction": 0.018, "phase_error_clip_rad": 0.45,
-  "phase_offsets_cycles": [0,0.5,0.5,0], "phase_coupling_per_s": 2.0,
-  "development_seeds": [101,102,103], "confirmation_seeds": [701,702,703],
-  "development_mm": [-2,0,2], "confirmation_mm": [-3,0,3],
-  "mode_names": ["M0","MR","MP"], "neural_ms": 0.1, "physics_ms": 0.25, "exchange_ms": 0.5,
-  "clock_grids_ms": {"base":[0.1,0.25,0.5],"neural":[0.05,0.25,0.5],"physics":[0.1,0.125,0.5],"exchange_ref":[0.05,0.125,0.5],"exchange_fine":[0.05,0.125,0.25]}
+  "version": "rung-precise-2.0",
+  "duration_s": 60,
+  "protocol_ms": [
+    7000,
+    10000,
+    52000,
+    55000
+  ],
+  "nominal_speed_mm_s": 74.9,
+  "rung_pitch_mm": 16.5,
+  "transition_ms": 100,
+  "start_eligibility_ms": 16000,
+  "last_assignment_ms": 49000,
+  "history_contacts": 3,
+  "minimum_load_dwell_ms": 2,
+  "minimum_unloaded_ms": 8,
+  "outcome_horizon_ms": 1000,
+  "cadence_rungs": 2,
+  "target_stride_rungs": 2,
+  "trace_ms": 2,
+  "contact_reset_delay_ms": 6,
+  "phase_correction_fraction": 0.018,
+  "phase_error_clip_rad": 0.45,
+  "phase_offsets_cycles": [
+    0,
+    0.5,
+    0.5,
+    0
+  ],
+  "phase_coupling_per_s": 2.0,
+  "development_seeds": [
+    101,
+    102,
+    103
+  ],
+  "confirmation_seeds": [
+    901,
+    902,
+    903,
+    904
+  ],
+  "development_mm": [
+    -2,
+    0,
+    2
+  ],
+  "confirmation_mm": [
+    -3,
+    0,
+    3
+  ],
+  "mode_names": [
+    "M0",
+    "MR",
+    "MP"
+  ],
+  "neural_ms": 0.05,
+  "physics_ms": 0.125,
+  "exchange_ms": 0.25,
+  "clock_grids_ms": {
+    "base": [
+      0.05,
+      0.125,
+      0.25
+    ],
+    "neural": [
+      0.025,
+      0.125,
+      0.25
+    ],
+    "physics": [
+      0.05,
+      0.0625,
+      0.25
+    ],
+    "exchange_ref": [
+      0.025,
+      0.0625,
+      0.25
+    ],
+    "exchange_fine": [
+      0.025,
+      0.0625,
+      0.125
+    ],
+    "legacy": [
+      0.1,
+      0.25,
+      0.5
+    ]
+  }
 }

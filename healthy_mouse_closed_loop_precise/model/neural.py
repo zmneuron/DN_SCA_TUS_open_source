@@ -33,8 +33,9 @@ def _library():
     lib.neural_new.argtypes = [integer,integer,integer,real,real,real]+[ptr]*9
     lib.neural_new.restype = ptr
     lib.neural_advance.argtypes = [ptr,integer,integer,real]
+    lib.neural_set_io_escape.argtypes = [ptr,ct.c_uint64,real,real]
     lib.neural_free.argtypes = [ptr]
-    lib.neural_set_stance.argtypes = [ptr,real]
+    lib.neural_set_stance.argtypes = [ptr,real,integer]
     lib.neural_set_stance.restype = None
     lib.neural_nevents.argtypes = [ptr]
     lib.neural_nevents.restype = ct.c_size_t
@@ -54,7 +55,7 @@ class NeuralCircuit:
     """Fixed graph and causal synaptic state, common prehistory across switchable delivery modes."""
     population_names = POPULATIONS
 
-    def __init__(self, seed=1, mode="MP", dt_ms=.1, exchange_ms=.5, overrides=None, stance_fraction=None):
+    def __init__(self, seed=1, mode="MP", dt_ms=.1, exchange_ms=.5, overrides=None, stance_fraction=None, swing_burst=None):
         self._lib = _library()
         self._ctx = None
         self.dt_ms = float(dt_ms)
@@ -157,10 +158,15 @@ class NeuralCircuit:
         self._ctx=self._lib.neural_new(len(self.cells),len(self.pathways),int(self.edges[:,3].max())+2,
                                       self.dt_ms,par["slow_rate_tau_ms"],par["rate_filter_initial_Hz"],*[v.ctypes.data for v in arrays])
         if not self._ctx:raise MemoryError("Cannot allocate spiking network")
+        io=par["io_escape"]
+        if not self._lib.neural_set_io_escape(self._ctx,seed,io["lambda0_per_ms"],io["tau_voltage_mV"]):
+            self.close()
+            raise ValueError("Invalid or unallocated IO escape mechanism")
         duty=float(par["stance_fraction"] if stance_fraction is None else stance_fraction)
         if duty != 0.0 and not 0.5 <= duty <= .9:
             raise ValueError("Stance command fraction must be zero (harmonic reference) or in [0.5,0.9]")
-        self._lib.neural_set_stance(self._ctx,duty)
+        burst = par["swing_burst"] if swing_burst is None else swing_burst
+        self._lib.neural_set_stance(self._ctx,duty,int(burst))
 
 
     @property
@@ -227,7 +233,8 @@ class NeuralCircuit:
                    tau_ex_ms=p[7],tau_in_ms=p[8],tau_slow_ms=p[9]) for row,p in zip(self.cells,self._fp)]
         for row,p in zip(rows,self._fp):
             encoder=row["population"] in ("Ia","Skin")
-            row["equation"]="phase_encoder" if encoder else "conductance_LIF"
+            row["equation"]=("phase_encoder" if encoder else "conductance_escape_IO"
+                             if row["population"]=="IO_L" else "conductance_LIF")
             row["encoder_phase_initial_cycles"]=p[10] if encoder else ""
             row["baseline_encoder_Hz"]=p[6] if encoder else ""
             row["encoder_gain_Hz"]=p[11] if encoder else ""

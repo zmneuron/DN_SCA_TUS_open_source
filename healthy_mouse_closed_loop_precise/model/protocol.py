@@ -83,18 +83,43 @@ class LocomotorRhythm:
         self.clip = cfg["phase_error_clip_rad"]
         self.coupling = cfg["phase_coupling_per_s"]
         self.pending = deque()
-        self.old = np.zeros(4,dtype=bool)
+        self.dwell = integer_steps(cfg["minimum_load_dwell_ms"], step)
+        self.release = integer_steps(cfg["minimum_unloaded_ms"], step)
+        self.armed = [True]*4
+        self.on_ticks = [0]*4
+        self.off_ticks = [self.release]*4
+        self.rung = [None]*4
+        self.resets = []
 
-    def advance(self,tick,contact,engage,feedback=True):
-        rising = contact & ~self.old
-        self.old = contact
-        if rising.any() and feedback:
-            self.pending.append((tick+self.delay,rising.copy()))
-        if self.pending and self.pending[0][0] == tick:
-            ids = self.pending.popleft()[1]
-            if feedback:
-                error = (-self.angle[ids]+np.pi)%tau-np.pi
-                self.angle[ids] += self.gain*np.clip(error,-self.clip,self.clip)
+    def advance(self,tick,contact,engage,feedback=True,rung_id=None):
+        # The load threshold lives in the foot receptor. Unloaded flicker cannot
+        # repeatedly reset the oscillator while an already accepted support continues.
+        for limb, loaded in enumerate(contact):
+            if not loaded:
+                self.on_ticks[limb]=0
+                self.off_ticks[limb]+=1
+                if self.off_ticks[limb]>=self.release:
+                    self.armed[limb]=True
+                continue
+            self.off_ticks[limb]=0
+            if not self.armed[limb]:
+                continue
+            rod=None if rung_id is None else int(rung_id[limb])
+            if self.rung[limb]!=rod:
+                self.on_ticks[limb]=0
+            self.rung[limb]=rod
+            self.on_ticks[limb]+=1
+            if self.on_ticks[limb]==self.dwell+1:
+                self.armed[limb]=False
+                if feedback and engage>0:
+                    self.pending.append((tick+self.delay,limb))
+        while self.pending and self.pending[0][0]==tick:
+            due,limb=self.pending.popleft()
+            if feedback and engage>0:
+                error=(-self.angle[limb]+np.pi)%tau-np.pi
+                correction=self.gain*max(-self.clip,min(self.clip,error))
+                self.angle[limb]+=correction
+                self.resets.append((due-self.delay,due,limb,correction))
         phase = self.angle-self.offset
         correction = self.coupling*np.sin(phase[0]-phase)
         self.angle = (self.angle+self.dt*(tau*self.hz*engage+correction)) % tau

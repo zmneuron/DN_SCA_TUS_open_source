@@ -12,10 +12,13 @@ typedef struct {int tick, gid;} Event;
 typedef struct {
     int n, npath, tick, nslots, mode, first_vl, last_vl;
     double stance_fraction;
+    int swing_burst;
     double dt, slow_decay, impulse_in, impulse_out, g_lat_area, lat_x, lat_g;
     const int *ip,*offset,*edges;
     const double *fp,*path;
     int64_t *counts;
+    double io_lambda, io_slope, *io_threshold;
+    uint64_t *io_rng;
     double *state,*dec,*queue,*rate,*frozen,*input,*motor_counts,*unit_counts;
     int *refr,*last;
     double *res,*use;
@@ -25,7 +28,7 @@ typedef struct {
 
 void neural_free(Net *c) {
     if(!c) return;
-    free(c->state); free(c->dec); free(c->queue); free(c->rate); free(c->frozen);
+    free(c->state); free(c->dec); free(c->io_threshold);free(c->io_rng);free(c->queue); free(c->rate); free(c->frozen);
     free(c->refr); free(c->last); free(c->res); free(c->use); free(c->events); free(c);
 }
 Net *neural_new(int n,int np,int nslots,double dt,double rate_tau,double initial_rate_hz,
@@ -52,6 +55,28 @@ Net *neural_new(int n,int np,int nslots,double dt,double rate_tau,double initial
         if(e[3]==LATIN)c->rate[e[0]]+=path[e[1]*NPP]*initial_rate_hz/1000.;
     }
     c->mode=2; return c;
+}
+/* Integrated escape hazard gives a common exponential innovation sequence per IO/GID
+ * at all integration steps. NEST uses independent Bernoulli draws per step with
+ * exactly the same conditional survival law for piecewise-constant voltage. */
+static double next_exponential(uint64_t *state) {
+    uint64_t z=(*state+=UINT64_C(0x9e3779b97f4a7c15));
+    z=(z^(z>>30))*UINT64_C(0xbf58476d1ce4e5b9);
+    z=(z^(z>>27))*UINT64_C(0x94d049bb133111eb);
+    z^=z>>31;
+    return -log(((double)(z>>12)+0.5)*0x1p-52);
+}
+int neural_set_io_escape(Net *c,uint64_t seed,double lambda_ms,double slope_mV) {
+    if(!c || c->tick || c->io_rng || !(lambda_ms>0) || !(slope_mV>0))return 0;
+    c->io_threshold=calloc(c->n,sizeof(double));c->io_rng=calloc(c->n,sizeof(uint64_t));
+    if(!c->io_threshold||!c->io_rng)return 0;
+    c->io_lambda=lambda_ms;c->io_slope=slope_mV;
+    for(int i=0;i<c->n;i++){
+        if(c->ip[i*NIP]!=IO)continue;
+        c->io_rng[i]=seed^(UINT64_C(0xd1b54a32d192ed03)*(uint64_t)(i+1));
+        c->io_threshold[i]=next_exponential(&c->io_rng[i]);
+    }
+    return 1;
 }
 static int emit(Net *c,int tick,int gid) {
     if(c->count==c->cap){
@@ -86,7 +111,7 @@ static int emit(Net *c,int tick,int gid) {
     return 1;
 }
 static inline double clip(double x,double lo,double hi){return fmax(lo,fmin(hi,x));}
-void neural_set_stance(Net *c,double duty){c->stance_fraction=duty;}
+void neural_set_stance(Net *c,double duty,int burst){c->stance_fraction=duty;c->swing_burst=burst;}
 
 int neural_advance(Net *c,int nsteps,int mode,double engagement) {
     double rhythm[16],afferent[24];
@@ -103,8 +128,8 @@ int neural_advance(Net *c,int nsteps,int mode,double engagement) {
                 z=1.;
             }else{
                 double swing=(u-duty)/(1.-duty);
-                x=-cos(3.141592653589793*swing);
-                z=-sin(3.141592653589793*swing);
+                x=c->swing_burst ? 1. : -cos(3.141592653589793*swing);
+                z=c->swing_burst ? -1. : -sin(3.141592653589793*swing);
             }
         }
         rhythm[4*k]=fmax(0,x)*engagement;rhythm[4*k+1]=fmax(0,-x)*engagement;
@@ -150,7 +175,14 @@ int neural_advance(Net *c,int nsteps,int mode,double engagement) {
             if(kind==MN||kind==SPIN||kind==MF)current+=p[11]*rhythm[4*limb+muscle];
             double old=v[0];
             v[0]+=dt/p[0]*(p[1]*(p[2]-old)+current-ge*old+v[4]*(-80.-old));
-            if(v[0]>=p[3]){v[0]=p[4];c->refr[i]=(int)llround(p[5]/dt);if(!emit(c,end,i))return 0;}
+            int fire=v[0]>=p[3];
+            if(kind==IO && c->io_rng){
+                double lambda=c->io_lambda*exp((v[0]-p[3])/c->io_slope);
+                c->io_threshold[i]-=lambda*dt;
+                fire=c->io_threshold[i]<=0.;
+                if(fire)c->io_threshold[i]=next_exponential(&c->io_rng[i]);
+            }
+            if(fire){v[0]=p[4];c->refr[i]=(int)llround(p[5]/dt);if(!emit(c,end,i))return 0;}
         }
         c->impulse_out+=latent_impulse;
         if(c->last_vl>c->first_vl){

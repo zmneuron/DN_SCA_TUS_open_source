@@ -11,28 +11,30 @@ from model.protocol import ContactTracker, LocomotorRhythm, base_speed, displace
 from .metrics import load_json, read_cells
 
 
-def schedule(donor,kind,rng):
+def schedule(donor,kind,rng,dt=.1):
     """Return per-source offsets on 0.1-ms ticks; 120-ms intervention with guard intervals."""
     if kind=='identity':
         return donor
-    packets={g:t[(t>=31)&(t<=1030)] for g,t in donor.items()}
+    first=round(3/dt)+1
+    coarse=round(20/dt)
+    packets={g:t[(t>=first)&(t<first+5*coarse)] for g,t in donor.items()}
     if kind=='common_delay':
-        return {g:t+120 for g,t in packets.items()}
+        return {g:t+round(12/dt) for g,t in packets.items()}
     if kind=='disperse':
         output={}
         for g,t in packets.items():
             for _ in range(1000):
                 trial=t.copy()
                 for j in range(5):
-                    low=31+j*200; high=low+199
+                    low=first+j*coarse; high=low+coarse-1
                     ix=(t>=low)&(t<=high)
                     if np.any(ix):
                         trial[ix]+=rng.integers(low-t[ix].min(),high-t[ix].max()+1)
-                if np.all(np.diff(trial)>=20):
+                if np.all(np.diff(trial)>=round(2/dt)):
                     break
             else:
                 trial=t.copy()
-            if not np.array_equal((trial-31)//200,(t-31)//200):
+            if not np.array_equal((trial-first)//coarse,(t-first)//coarse):
                 raise AssertionError('Coarse-bin counts changed')
             output[g]=trial
         return output
@@ -48,7 +50,7 @@ def replay(arg):
     baseline=load_json(directory/'raw/events.json')
     start=baseline['td0']['confirm_ms']
     dt=cfg['neural_ms']; ex=cfg['exchange_ms']; step=round(ex/dt)
-    trigger=round(start/dt); horizon=1200
+    trigger=round(start/dt); horizon=round(120/dt)
     cells=read_cells(directory)
     candidates=[int(c['gid']) for c in cells if c['candidate_Lat_to_VL']=='1']
     with np.load(directory/'raw/signals.npz') as z:
@@ -56,7 +58,7 @@ def replay(arg):
         offset=np.rint((times[a:b]-start)/dt).astype(int); ids=z['spike_gid'][a:b]
         native={g:offset[ids==g] for g in candidates}
         original_x=z['x_mm'][:9001,0]
-        original_counts=z['applied_counts'][:36000]
+        original_counts=z['applied_counts'][:round(18000/ex)]
     net=NeuralCircuit(seed=cfg['seed'],mode='MP',dt_ms=dt,exchange_ms=ex)
     lib=net._lib
     lib.neural_inject.argtypes=[ct.c_void_p,ct.c_int,ct.c_int,ct.c_int,ct.c_double]
@@ -65,9 +67,9 @@ def replay(arg):
     delay=round(path['delay_ms']/dt)
     port=PORTS.index('LATIN'); edges=net.edges[net.edges[:,2]==pid]
     route={g:edges[edges[:,0]==g,1] for g in candidates}
-    src=schedule(native,kind,np.random.default_rng(cfg['seed']))
-    expected=native if kind=='identity' else schedule(native,'packet',None)
-    assert all(len(src[g])==len(expected[g]) and np.all(np.diff(src[g])>=19) for g in candidates)
+    src=schedule(native,kind,np.random.default_rng(cfg['seed']),dt)
+    expected=native if kind=='identity' else schedule(native,'packet',None,dt)
+    assert all(len(src[g])==len(expected[g]) and np.all(np.diff(src[g])>=round(2/dt)-1) for g in candidates)
     lookup={}
     for g,times in src.items():
         for local in times:
@@ -98,13 +100,13 @@ def replay(arg):
         if t>=start:
             d=displacement(t-start+ex,cfg['amplitude_mm'],100)-displacement(t-start,cfg['amplitude_mm'],100)
             cmd-=1000*d/ex
-        rhythm.advance(i,obs['contact'],en,True)
+        rhythm.advance(i,obs['contact'],en,True,rung_id=obs['rung_id'])
         counterr+=int(np.any(previous!=original_counts[i]))
         obs=body.advance(ex,previous,cmd);previous=counts.copy()
         event=tracker.update(i+1,obs)
         if event and event['confirm_ms']>start and event['confirm_ms']<=start+1000 and nxt is None:nxt=event
-        if (i+1)%4==0:
-            xerr=max(xerr,abs(obs['x_mm'][0]-original_x[(i+1)//4]))
+        if (i+1)%round(2/ex)==0:
+            xerr=max(xerr,abs(obs['x_mm'][0]-original_x[(i+1)//round(2/ex)]))
             if start+35<=(i+1)*ex<start+150:
                 emg.append(obs['emg'][0,2:4].tolist())
     st,gid=net.spikes()
@@ -115,7 +117,7 @@ def replay(arg):
     if kind=='identity':
         assert counterr==0 and xerr<2e-5 and nxt==baseline['td1'], (counterr,xerr,nxt)
     return dict(seed=cfg['seed'],run=directory.name,donor_raw_sha256=file_sha(directory/'raw/signals.npz'),
-                condition=kind,source_ticks_0p1ms={str(g):ts.tolist() for g,ts in src.items()},
+                condition=kind,native_dt_ms=dt,source_ticks={str(g):ts.tolist() for g,ts in src.items()},
                 source_count=sum(map(len,src.values())),coincident_pairs_exact_tick=coincident,
                 received_peak_sum_nS=sum(len(ts)*len(route[g])*peak for g,ts in src.items()),
                 vl_5ms_counts=vl.tolist(),emg_window=emg,td1=nxt,error_mm=err,

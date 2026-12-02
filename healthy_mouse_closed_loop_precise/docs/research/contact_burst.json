@@ -1,0 +1,1280 @@
+[
+  {
+    "label": "b_H27.5_h0_K0.0025",
+    "seed": 101,
+    "duty_cmd": 0.78,
+    "flat_mm": 0,
+    "height_mm": 27.5,
+    "k_shoulder": 0.0025,
+    "burst": true,
+    "extra": {},
+    "amp": 2,
+    "clock": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "feet": [
+      {
+        "cycles": 19,
+        "period_ms": 76.5,
+        "load_ms": 45.0,
+        "duty": 0.6895,
+        "abs_tangent_slip_mm_s": 11.482
+      },
+      {
+        "cycles": 17,
+        "period_ms": 220.5,
+        "load_ms": 43.5,
+        "duty": 0.7121,
+        "abs_tangent_slip_mm_s": 10.574
+      },
+      {
+        "cycles": 17,
+        "period_ms": 222.5,
+        "load_ms": 44.0,
+        "duty": 0.7126,
+        "abs_tangent_slip_mm_s": 10.564
+      },
+      {
+        "cycles": 19,
+        "period_ms": 131.25,
+        "load_ms": 45.0,
+        "duty": 0.717,
+        "abs_tangent_slip_mm_s": 10.7
+      }
+    ],
+    "td0": {
+      "touch_ms": 16007.0,
+      "rung": 33,
+      "x_mm": 0.5259756796281744,
+      "wheel_mm": -539.5969268379339,
+      "confirm_ms": 16009.0
+    },
+    "td1": {
+      "touch_ms": 16315.0,
+      "rung": 33,
+      "x_mm": -19.049396289056276,
+      "wheel_mm": -559.7594932383627,
+      "confirm_ms": 16317.0
+    },
+    "error_mm": -36.789903050693624,
+    "peak_load_N": 0.20125460065587403,
+    "LF_x_bounds_mm": [
+      -20.58875118110823,
+      -0.5636282850577273
+    ],
+    "LF_z_bounds_mm": [
+      -1.62912262970456,
+      4.7798771043273325
+    ],
+    "mean_wheel_mm_s": -72.1832896977232
+  },
+  {
+    "label": "b_H27.5_h0_K0.0033",
+    "seed": 101,
+    "duty_cmd": 0.78,
+    "flat_mm": 0,
+    "height_mm": 27.5,
+    "k_shoulder": 0.0033,
+    "burst": true,
+    "extra": {},
+    "amp": 2,
+    "clock": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "feet": [
+      {
+        "cycles": 21,
+        "period_ms": 98.5,
+        "load_ms": 84.0,
+        "duty": 0.6795,
+        "abs_tangent_slip_mm_s": 10.443
+      },
+      {
+        "cycles": 22,
+        "period_ms": 88.5,
+        "load_ms": 47.0,
+        "duty": 0.6146,
+        "abs_tangent_slip_mm_s": 15.237
+      },
+      {
+        "cycles": 21,
+        "period_ms": 106.75,
+        "load_ms": 46.0,
+        "duty": 0.6774,
+        "abs_tangent_slip_mm_s": 11.699
+      },
+      {
+        "cycles": 20,
+        "period_ms": 78.0,
+        "load_ms": 51.75,
+        "duty": 0.6161,
+        "abs_tangent_slip_mm_s": 18.577
+      }
+    ],
+    "td0": {
+      "touch_ms": 16332.0,
+      "rung": 33,
+      "x_mm": -18.004582602064843,
+      "wheel_mm": -558.9294202999674,
+      "confirm_ms": 16334.0
+    },
+    "td1": {
+      "touch_ms": 16392.0,
+      "rung": 34,
+      "x_mm": -4.843721086262782,
+      "wheel_mm": -562.0349679210774,
+      "confirm_ms": 16394.0
+    },
+    "error_mm": -20.308753165185408,
+    "peak_load_N": 0.20803616400972777,
+    "LF_x_bounds_mm": [
+      -20.790230941706888,
+      -0.5396297654883845
+    ],
+    "LF_z_bounds_mm": [
+      -0.5892618729515846,
+      4.694507838115487
+    ],
+    "mean_wheel_mm_s": -71.34592163309578
+  },
+  {
+    "label": "b_H27.5_h1.25_K0.0025",
+    "seed": 101,
+    "duty_cmd": 0.78,
+    "flat_mm": 1.25,
+    "height_mm": 27.5,
+    "k_shoulder": 0.0025,
+    "burst": true,
+    "extra": {},
+    "amp": 2,
+    "clock": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "feet": [
+      {
+        "cycles": 23,
+        "period_ms": 102.0,
+        "load_ms": 46.5,
+        "duty": 0.6786,
+        "abs_tangent_slip_mm_s": 32.312
+      },
+      {
+        "cycles": 22,
+        "period_ms": 105.5,
+        "load_ms": 44.5,
+        "duty": 0.6655,
+        "abs_tangent_slip_mm_s": 28.503
+      },
+      {
+        "cycles": 21,
+        "period_ms": 131.0,
+        "load_ms": 50.0,
+        "duty": 0.6855,
+        "abs_tangent_slip_mm_s": 24.537
+      },
+      {
+        "cycles": 23,
+        "period_ms": 84.25,
+        "load_ms": 50.5,
+        "duty": 0.6832,
+        "abs_tangent_slip_mm_s": 31.223
+      }
+    ],
+    "td0": {
+      "touch_ms": 16334.0,
+      "rung": 34,
+      "x_mm": -10.635613541068386,
+      "wheel_mm": -567.2261203968886,
+      "confirm_ms": 16336.0
+    },
+    "td1": {
+      "touch_ms": 16422.0,
+      "rung": 35,
+      "x_mm": 0.6738583375698171,
+      "wheel_mm": -571.7069275969853,
+      "confirm_ms": 16424.0
+    },
+    "error_mm": -21.619214065444794,
+    "peak_load_N": 0.21322516169733335,
+    "LF_x_bounds_mm": [
+      -20.74966667472458,
+      -0.8842671592037646
+    ],
+    "LF_z_bounds_mm": [
+      -1.1912413634449979,
+      4.787651980694022
+    ],
+    "mean_wheel_mm_s": -72.29179826752497
+  },
+  {
+    "label": "b_H27.5_h1.25_K0.0033",
+    "seed": 101,
+    "duty_cmd": 0.78,
+    "flat_mm": 1.25,
+    "height_mm": 27.5,
+    "k_shoulder": 0.0033,
+    "burst": true,
+    "extra": {},
+    "amp": 2,
+    "clock": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "feet": [
+      {
+        "cycles": 23,
+        "period_ms": 83.25,
+        "load_ms": 46.5,
+        "duty": 0.8052,
+        "abs_tangent_slip_mm_s": 11.538
+      },
+      {
+        "cycles": 21,
+        "period_ms": 105.25,
+        "load_ms": 53.0,
+        "duty": 0.7832,
+        "abs_tangent_slip_mm_s": 14.33
+      },
+      {
+        "cycles": 22,
+        "period_ms": 74.5,
+        "load_ms": 49.75,
+        "duty": 0.7774,
+        "abs_tangent_slip_mm_s": 11.368
+      },
+      {
+        "cycles": 21,
+        "period_ms": 101.75,
+        "load_ms": 51.0,
+        "duty": 0.7891,
+        "abs_tangent_slip_mm_s": 19.0
+      }
+    ],
+    "td0": {
+      "touch_ms": 16172.5,
+      "rung": 33,
+      "x_mm": -11.10443057411461,
+      "wheel_mm": -549.4514672049511,
+      "confirm_ms": 16174.5
+    },
+    "td1": {
+      "touch_ms": 16202.5,
+      "rung": 33,
+      "x_mm": -12.792782643667906,
+      "wheel_mm": -551.400780688718,
+      "confirm_ms": 16204.5
+    },
+    "error_mm": -38.89200195494993,
+    "peak_load_N": 0.2280447129723252,
+    "LF_x_bounds_mm": [
+      -20.305277880216316,
+      -0.7731383101873739
+    ],
+    "LF_z_bounds_mm": [
+      0.3323229049275028,
+      4.721510262285316
+    ],
+    "mean_wheel_mm_s": -71.67745090007963
+  },
+  {
+    "label": "b_H27.5_h2.5_K0.0025",
+    "seed": 101,
+    "duty_cmd": 0.78,
+    "flat_mm": 2.5,
+    "height_mm": 27.5,
+    "k_shoulder": 0.0025,
+    "burst": true,
+    "extra": {},
+    "amp": 2,
+    "clock": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "feet": [
+      {
+        "cycles": 21,
+        "period_ms": 97.5,
+        "load_ms": 82.0,
+        "duty": 0.8081,
+        "abs_tangent_slip_mm_s": 34.649
+      },
+      {
+        "cycles": 19,
+        "period_ms": 102.0,
+        "load_ms": 73.5,
+        "duty": 0.7856,
+        "abs_tangent_slip_mm_s": 28.735
+      },
+      {
+        "cycles": 20,
+        "period_ms": 90.0,
+        "load_ms": 72.25,
+        "duty": 0.767,
+        "abs_tangent_slip_mm_s": 33.854
+      },
+      {
+        "cycles": 21,
+        "period_ms": 90.0,
+        "load_ms": 70.5,
+        "duty": 0.8088,
+        "abs_tangent_slip_mm_s": 34.709
+      }
+    ],
+    "td0": {
+      "touch_ms": 16335.0,
+      "rung": 34,
+      "x_mm": -12.880871317608051,
+      "wheel_mm": -567.323378854928,
+      "confirm_ms": 16337.0
+    },
+    "td1": {
+      "touch_ms": 16425.5,
+      "rung": 35,
+      "x_mm": -0.9201229972545968,
+      "wheel_mm": -571.9626276365785,
+      "confirm_ms": 16427.5
+    },
+    "error_mm": -22.957495360676035,
+    "peak_load_N": 0.2048846446800725,
+    "LF_x_bounds_mm": [
+      -20.71278908685563,
+      -1.9981202388803543
+    ],
+    "LF_z_bounds_mm": [
+      0.19868506061096516,
+      4.8044359698809584
+    ],
+    "mean_wheel_mm_s": -72.49811828845006
+  },
+  {
+    "label": "b_H27.5_h2.5_K0.0033",
+    "seed": 101,
+    "duty_cmd": 0.78,
+    "flat_mm": 2.5,
+    "height_mm": 27.5,
+    "k_shoulder": 0.0033,
+    "burst": true,
+    "extra": {},
+    "amp": 2,
+    "clock": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "feet": [
+      {
+        "cycles": 21,
+        "period_ms": 78.25,
+        "load_ms": 61.0,
+        "duty": 0.8812,
+        "abs_tangent_slip_mm_s": 21.957
+      },
+      {
+        "cycles": 19,
+        "period_ms": 77.25,
+        "load_ms": 61.0,
+        "duty": 0.8409,
+        "abs_tangent_slip_mm_s": 18.604
+      },
+      {
+        "cycles": 21,
+        "period_ms": 80.75,
+        "load_ms": 62.5,
+        "duty": 0.8745,
+        "abs_tangent_slip_mm_s": 20.043
+      },
+      {
+        "cycles": 19,
+        "period_ms": 81.75,
+        "load_ms": 63.0,
+        "duty": 0.8908,
+        "abs_tangent_slip_mm_s": 24.966
+      }
+    ],
+    "td0": {
+      "touch_ms": 15999.5,
+      "rung": 33,
+      "x_mm": 0.16714087941428207,
+      "wheel_mm": -537.9043281209665,
+      "confirm_ms": 16001.5
+    },
+    "td1": {
+      "touch_ms": 16316.0,
+      "rung": 33,
+      "x_mm": -20.15160353508434,
+      "wheel_mm": -558.5045327330828,
+      "confirm_ms": 16318.0
+    },
+    "error_mm": -39.14707080200151,
+    "peak_load_N": 0.23038456008560393,
+    "LF_x_bounds_mm": [
+      -20.19030495255477,
+      -1.948996045824145
+    ],
+    "LF_z_bounds_mm": [
+      1.5616006574551133,
+      4.741753964757063
+    ],
+    "mean_wheel_mm_s": -71.99094116435481
+  },
+  {
+    "label": "b_H29.5_h0_K0.0025",
+    "seed": 101,
+    "duty_cmd": 0.78,
+    "flat_mm": 0,
+    "height_mm": 29.5,
+    "k_shoulder": 0.0025,
+    "burst": true,
+    "extra": {},
+    "amp": 2,
+    "clock": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "feet": [
+      {
+        "cycles": 29,
+        "period_ms": 139.0,
+        "load_ms": 28.5,
+        "duty": 0.3389,
+        "abs_tangent_slip_mm_s": 25.9
+      },
+      {
+        "cycles": 20,
+        "period_ms": 151.5,
+        "load_ms": 28.75,
+        "duty": 0.2552,
+        "abs_tangent_slip_mm_s": 34.907
+      },
+      {
+        "cycles": 21,
+        "period_ms": 148.0,
+        "load_ms": 28.5,
+        "duty": 0.2665,
+        "abs_tangent_slip_mm_s": 38.056
+      },
+      {
+        "cycles": 21,
+        "period_ms": 144.25,
+        "load_ms": 26.5,
+        "duty": 0.2505,
+        "abs_tangent_slip_mm_s": 34.014
+      }
+    ],
+    "td0": {
+      "touch_ms": 16068.5,
+      "rung": 35,
+      "x_mm": 10.883811833362408,
+      "wheel_mm": -562.4748873648886,
+      "confirm_ms": 16070.5
+    },
+    "td1": {
+      "touch_ms": 16119.0,
+      "rung": 35,
+      "x_mm": 7.264242662821684,
+      "wheel_mm": -565.4273962087791,
+      "confirm_ms": 16121.0
+    },
+    "error_mm": -37.80836112839927,
+    "peak_load_N": 0.14844236233599828,
+    "LF_x_bounds_mm": [
+      -12.081121249221468,
+      10.609825207918156
+    ],
+    "LF_z_bounds_mm": [
+      -0.6927554333048869,
+      6.076918492387711
+    ],
+    "mean_wheel_mm_s": -74.1455634391096
+  },
+  {
+    "label": "b_H29.5_h0_K0.0033",
+    "seed": 101,
+    "duty_cmd": 0.78,
+    "flat_mm": 0,
+    "height_mm": 29.5,
+    "k_shoulder": 0.0033,
+    "burst": true,
+    "extra": {},
+    "amp": 2,
+    "clock": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "feet": [
+      {
+        "cycles": 25,
+        "period_ms": 153.25,
+        "load_ms": 27.5,
+        "duty": 0.2394,
+        "abs_tangent_slip_mm_s": 30.89
+      },
+      {
+        "cycles": 22,
+        "period_ms": 154.0,
+        "load_ms": 26.0,
+        "duty": 0.1572,
+        "abs_tangent_slip_mm_s": 40.535
+      },
+      {
+        "cycles": 26,
+        "period_ms": 149.5,
+        "load_ms": 25.75,
+        "duty": 0.17,
+        "abs_tangent_slip_mm_s": 42.614
+      },
+      {
+        "cycles": 25,
+        "period_ms": 152.5,
+        "load_ms": 26.0,
+        "duty": 0.168,
+        "abs_tangent_slip_mm_s": 37.604
+      }
+    ],
+    "td0": {
+      "touch_ms": 16105.0,
+      "rung": 35,
+      "x_mm": 7.608903965431327,
+      "wheel_mm": -565.031952691833,
+      "confirm_ms": 16107.0
+    },
+    "td1": {
+      "touch_ms": 16366.0,
+      "rung": 35,
+      "x_mm": -8.611288270469927,
+      "wheel_mm": -582.3856882577174,
+      "confirm_ms": 16368.0
+    },
+    "error_mm": -36.725600012752466,
+    "peak_load_N": 0.1200234378053765,
+    "LF_x_bounds_mm": [
+      -12.548443059167854,
+      9.396042478130516
+    ],
+    "LF_z_bounds_mm": [
+      -0.847634051647218,
+      6.000385668880562
+    ],
+    "mean_wheel_mm_s": -74.12273505163638
+  },
+  {
+    "label": "b_H29.5_h1.25_K0.0025",
+    "seed": 101,
+    "duty_cmd": 0.78,
+    "flat_mm": 1.25,
+    "height_mm": 29.5,
+    "k_shoulder": 0.0025,
+    "burst": true,
+    "extra": {},
+    "amp": 2,
+    "clock": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "feet": [
+      {
+        "cycles": 25,
+        "period_ms": 151.5,
+        "load_ms": 37.0,
+        "duty": 0.3141,
+        "abs_tangent_slip_mm_s": 29.745
+      },
+      {
+        "cycles": 22,
+        "period_ms": 155.0,
+        "load_ms": 33.75,
+        "duty": 0.2592,
+        "abs_tangent_slip_mm_s": 39.38
+      },
+      {
+        "cycles": 22,
+        "period_ms": 146.5,
+        "load_ms": 36.5,
+        "duty": 0.2481,
+        "abs_tangent_slip_mm_s": 42.328
+      },
+      {
+        "cycles": 24,
+        "period_ms": 144.0,
+        "load_ms": 34.5,
+        "duty": 0.2415,
+        "abs_tangent_slip_mm_s": 38.418
+      }
+    ],
+    "td0": {
+      "touch_ms": 16007.0,
+      "rung": 34,
+      "x_mm": 6.220462213382926,
+      "wheel_mm": -556.1643874436749,
+      "confirm_ms": 16009.0
+    },
+    "td1": {
+      "touch_ms": 16120.0,
+      "rung": 35,
+      "x_mm": 8.789534567551195,
+      "wheel_mm": -562.6335784047252,
+      "confirm_ms": 16122.0
+    },
+    "error_mm": -22.576887027723615,
+    "peak_load_N": 0.1359083092558726,
+    "LF_x_bounds_mm": [
+      -11.683153016183951,
+      10.633928106313434
+    ],
+    "LF_z_bounds_mm": [
+      -0.7123545757213189,
+      5.967056568654678
+    ],
+    "mean_wheel_mm_s": -74.19533989825332
+  },
+  {
+    "label": "b_H29.5_h1.25_K0.0033",
+    "seed": 101,
+    "duty_cmd": 0.78,
+    "flat_mm": 1.25,
+    "height_mm": 29.5,
+    "k_shoulder": 0.0033,
+    "burst": true,
+    "extra": {},
+    "amp": 2,
+    "clock": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "feet": [
+      {
+        "cycles": 24,
+        "period_ms": 161.0,
+        "load_ms": 35.25,
+        "duty": 0.207,
+        "abs_tangent_slip_mm_s": 39.104
+      },
+      {
+        "cycles": 26,
+        "period_ms": 88.5,
+        "load_ms": 24.25,
+        "duty": 0.15,
+        "abs_tangent_slip_mm_s": 158.237
+      },
+      {
+        "cycles": 26,
+        "period_ms": 147.0,
+        "load_ms": 18.25,
+        "duty": 0.1718,
+        "abs_tangent_slip_mm_s": 115.906
+      },
+      {
+        "cycles": 24,
+        "period_ms": 150.0,
+        "load_ms": 31.75,
+        "duty": 0.2169,
+        "abs_tangent_slip_mm_s": 37.664
+      }
+    ],
+    "td0": {
+      "touch_ms": 16017.0,
+      "rung": 34,
+      "x_mm": 7.119113209073192,
+      "wheel_mm": -556.363007357364,
+      "confirm_ms": 16019.0
+    },
+    "td1": {
+      "touch_ms": 16369.0,
+      "rung": 35,
+      "x_mm": -7.899635045065818,
+      "wheel_mm": -580.3924747735861,
+      "confirm_ms": 16371.0
+    },
+    "error_mm": -21.507160271479734,
+    "peak_load_N": 0.19072568883081664,
+    "LF_x_bounds_mm": [
+      -11.744860074082448,
+      9.36214755133766
+    ],
+    "LF_z_bounds_mm": [
+      -0.9007946820092153,
+      5.788491077716936
+    ],
+    "mean_wheel_mm_s": -74.16821157646037
+  },
+  {
+    "label": "b_H29.5_h2.5_K0.0025",
+    "seed": 101,
+    "duty_cmd": 0.78,
+    "flat_mm": 2.5,
+    "height_mm": 29.5,
+    "k_shoulder": 0.0025,
+    "burst": true,
+    "extra": {},
+    "amp": 2,
+    "clock": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "feet": [
+      {
+        "cycles": 26,
+        "period_ms": 143.0,
+        "load_ms": 44.25,
+        "duty": 0.3476,
+        "abs_tangent_slip_mm_s": 34.272
+      },
+      {
+        "cycles": 26,
+        "period_ms": 93.5,
+        "load_ms": 40.25,
+        "duty": 0.3651,
+        "abs_tangent_slip_mm_s": 36.508
+      },
+      {
+        "cycles": 26,
+        "period_ms": 91.5,
+        "load_ms": 43.0,
+        "duty": 0.3735,
+        "abs_tangent_slip_mm_s": 37.68
+      },
+      {
+        "cycles": 24,
+        "period_ms": 98.0,
+        "load_ms": 43.0,
+        "duty": 0.4261,
+        "abs_tangent_slip_mm_s": 25.108
+      }
+    ],
+    "td0": {
+      "touch_ms": 16075.5,
+      "rung": 35,
+      "x_mm": 10.882399804525532,
+      "wheel_mm": -559.9064195141445,
+      "confirm_ms": 16077.5
+    },
+    "td1": {
+      "touch_ms": 16362.0,
+      "rung": 35,
+      "x_mm": -7.895148805206594,
+      "wheel_mm": -579.1037129442257,
+      "confirm_ms": 16364.0
+    },
+    "error_mm": -39.29143586098098,
+    "peak_load_N": 0.19642151130087587,
+    "LF_x_bounds_mm": [
+      -11.939637458947104,
+      10.569654673182516
+    ],
+    "LF_z_bounds_mm": [
+      -0.6350194125988652,
+      5.915293512673566
+    ],
+    "mean_wheel_mm_s": -74.08224840196227
+  },
+  {
+    "label": "b_H29.5_h2.5_K0.0033",
+    "seed": 101,
+    "duty_cmd": 0.78,
+    "flat_mm": 2.5,
+    "height_mm": 29.5,
+    "k_shoulder": 0.0033,
+    "burst": true,
+    "extra": {},
+    "amp": 2,
+    "clock": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "feet": [
+      {
+        "cycles": 28,
+        "period_ms": 95.5,
+        "load_ms": 42.0,
+        "duty": 0.3846,
+        "abs_tangent_slip_mm_s": 29.169
+      },
+      {
+        "cycles": 22,
+        "period_ms": 111.5,
+        "load_ms": 39.25,
+        "duty": 0.5032,
+        "abs_tangent_slip_mm_s": 11.08
+      },
+      {
+        "cycles": 23,
+        "period_ms": 100.75,
+        "load_ms": 42.5,
+        "duty": 0.4714,
+        "abs_tangent_slip_mm_s": 18.427
+      },
+      {
+        "cycles": 24,
+        "period_ms": 95.5,
+        "load_ms": 41.5,
+        "duty": 0.5556,
+        "abs_tangent_slip_mm_s": 11.904
+      }
+    ],
+    "td0": {
+      "touch_ms": 16017.5,
+      "rung": 34,
+      "x_mm": 8.96163869279159,
+      "wheel_mm": -554.2782002418501,
+      "confirm_ms": 16019.5
+    },
+    "td1": {
+      "touch_ms": 16344.5,
+      "rung": 35,
+      "x_mm": -4.993277317942909,
+      "wheel_mm": -576.4756265582143,
+      "confirm_ms": 16346.5
+    },
+    "error_mm": -22.517650759728554,
+    "peak_load_N": 0.2090581093773491,
+    "LF_x_bounds_mm": [
+      -12.249752966420107,
+      9.155430036960368
+    ],
+    "LF_z_bounds_mm": [
+      -0.7858662805049021,
+      6.0497455316465025
+    ],
+    "mean_wheel_mm_s": -73.8767499658634
+  },
+  {
+    "label": "b_H31.5_h0_K0.0025",
+    "seed": 101,
+    "duty_cmd": 0.78,
+    "flat_mm": 0,
+    "height_mm": 31.5,
+    "k_shoulder": 0.0025,
+    "burst": true,
+    "extra": {},
+    "amp": 2,
+    "clock": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "feet": [
+      {
+        "cycles": 16,
+        "period_ms": 208.5,
+        "load_ms": 143.25,
+        "duty": 0.5508,
+        "abs_tangent_slip_mm_s": 6.178
+      },
+      {
+        "cycles": 17,
+        "period_ms": 221.0,
+        "load_ms": 27.0,
+        "duty": 0.3831,
+        "abs_tangent_slip_mm_s": 7.341
+      },
+      {
+        "cycles": 19,
+        "period_ms": 176.5,
+        "load_ms": 25.5,
+        "duty": 0.3558,
+        "abs_tangent_slip_mm_s": 7.479
+      },
+      {
+        "cycles": 21,
+        "period_ms": 177.5,
+        "load_ms": 26.5,
+        "duty": 0.3548,
+        "abs_tangent_slip_mm_s": 7.609
+      }
+    ],
+    "td0": {
+      "touch_ms": 16071.5,
+      "rung": 35,
+      "x_mm": 11.311746933421832,
+      "wheel_mm": -563.7582015542104,
+      "confirm_ms": 16073.5
+    },
+    "td1": {
+      "touch_ms": 16331.0,
+      "rung": 35,
+      "x_mm": -7.588756312685965,
+      "wheel_mm": -581.1258401977706,
+      "confirm_ms": 16333.0
+    },
+    "error_mm": -36.9629161149154,
+    "peak_load_N": 0.15415304942203448,
+    "LF_x_bounds_mm": [
+      -9.498250325418583,
+      11.749022278142304
+    ],
+    "LF_z_bounds_mm": [
+      2.3715407291314645,
+      9.16630625396783
+    ],
+    "mean_wheel_mm_s": -74.50121578566365
+  },
+  {
+    "label": "b_H31.5_h0_K0.0033",
+    "seed": 101,
+    "duty_cmd": 0.78,
+    "flat_mm": 0,
+    "height_mm": 31.5,
+    "k_shoulder": 0.0033,
+    "burst": true,
+    "extra": {},
+    "amp": 2,
+    "clock": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "feet": [
+      {
+        "cycles": 36,
+        "period_ms": 105.5,
+        "load_ms": 24.75,
+        "duty": 0.283,
+        "abs_tangent_slip_mm_s": 14.287
+      },
+      {
+        "cycles": 29,
+        "period_ms": 180.25,
+        "load_ms": 21.5,
+        "duty": 0.1762,
+        "abs_tangent_slip_mm_s": 28.639
+      },
+      {
+        "cycles": 28,
+        "period_ms": 179.5,
+        "load_ms": 21.75,
+        "duty": 0.1986,
+        "abs_tangent_slip_mm_s": 25.179
+      },
+      {
+        "cycles": 27,
+        "period_ms": 173.25,
+        "load_ms": 23.0,
+        "duty": 0.1694,
+        "abs_tangent_slip_mm_s": 31.082
+      }
+    ],
+    "td0": {
+      "touch_ms": 16098.5,
+      "rung": 35,
+      "x_mm": 8.049505956453698,
+      "wheel_mm": -565.787280712435,
+      "confirm_ms": 16100.5
+    },
+    "td1": {
+      "touch_ms": 16336.5,
+      "rung": 35,
+      "x_mm": -7.872265303094449,
+      "wheel_mm": -581.5544697337104,
+      "confirm_ms": 16338.5
+    },
+    "error_mm": -36.817795569383975,
+    "peak_load_N": 0.10799181647263789,
+    "LF_x_bounds_mm": [
+      -10.497282726376286,
+      9.901742557457021
+    ],
+    "LF_z_bounds_mm": [
+      1.2755664665929738,
+      8.57240279164077
+    ],
+    "mean_wheel_mm_s": -74.53315632657804
+  },
+  {
+    "label": "b_H31.5_h1.25_K0.0025",
+    "seed": 101,
+    "duty_cmd": 0.78,
+    "flat_mm": 1.25,
+    "height_mm": 31.5,
+    "k_shoulder": 0.0025,
+    "burst": true,
+    "extra": {},
+    "amp": 2,
+    "clock": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "feet": [
+      {
+        "cycles": 8,
+        "period_ms": 443.5,
+        "load_ms": 274.5,
+        "duty": 0.6244,
+        "abs_tangent_slip_mm_s": 6.284
+      },
+      {
+        "cycles": 8,
+        "period_ms": 444.0,
+        "load_ms": 290.25,
+        "duty": 0.6538,
+        "abs_tangent_slip_mm_s": 6.233
+      },
+      {
+        "cycles": 14,
+        "period_ms": 267.5,
+        "load_ms": 203.25,
+        "duty": 0.613,
+        "abs_tangent_slip_mm_s": 7.163
+      },
+      {
+        "cycles": 9,
+        "period_ms": 438.75,
+        "load_ms": 288.5,
+        "duty": 0.6504,
+        "abs_tangent_slip_mm_s": 6.748
+      }
+    ],
+    "td0": {
+      "touch_ms": 16064.0,
+      "rung": 35,
+      "x_mm": 11.508750084972235,
+      "wheel_mm": -563.9459933695522,
+      "confirm_ms": 16066.0
+    },
+    "td1": {
+      "touch_ms": 16525.0,
+      "rung": 37,
+      "x_mm": 10.195229449463676,
+      "wheel_mm": -596.3231658590153,
+      "confirm_ms": 16527.0
+    },
+    "error_mm": -3.9816046915210563,
+    "peak_load_N": 0.15894597412768594,
+    "LF_x_bounds_mm": [
+      -7.866338063383008,
+      11.824532661195018
+    ],
+    "LF_z_bounds_mm": [
+      4.27338688265228,
+      9.422098712170209
+    ],
+    "mean_wheel_mm_s": -74.66499084659294
+  },
+  {
+    "label": "b_H31.5_h1.25_K0.0033",
+    "seed": 101,
+    "duty_cmd": 0.78,
+    "flat_mm": 1.25,
+    "height_mm": 31.5,
+    "k_shoulder": 0.0033,
+    "burst": true,
+    "extra": {},
+    "amp": 2,
+    "clock": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "feet": [
+      {
+        "cycles": 29,
+        "period_ms": 126.75,
+        "load_ms": 30.0,
+        "duty": 0.4438,
+        "abs_tangent_slip_mm_s": 6.729
+      },
+      {
+        "cycles": 28,
+        "period_ms": 130.5,
+        "load_ms": 25.25,
+        "duty": 0.2791,
+        "abs_tangent_slip_mm_s": 19.619
+      },
+      {
+        "cycles": 25,
+        "period_ms": 166.5,
+        "load_ms": 29.0,
+        "duty": 0.2966,
+        "abs_tangent_slip_mm_s": 19.945
+      },
+      {
+        "cycles": 31,
+        "period_ms": 148.0,
+        "load_ms": 26.0,
+        "duty": 0.2762,
+        "abs_tangent_slip_mm_s": 16.861
+      }
+    ],
+    "td0": {
+      "touch_ms": 16084.5,
+      "rung": 35,
+      "x_mm": 8.869859677290629,
+      "wheel_mm": -563.8512282606406,
+      "confirm_ms": 16086.5
+    },
+    "td1": {
+      "touch_ms": 16334.0,
+      "rung": 35,
+      "x_mm": -8.084015328585485,
+      "wheel_mm": -580.474945894728,
+      "confirm_ms": 16336.0
+    },
+    "error_mm": -38.109069433857485,
+    "peak_load_N": 0.11940359246102678,
+    "LF_x_bounds_mm": [
+      -10.793994610296064,
+      10.076125448036144
+    ],
+    "LF_z_bounds_mm": [
+      1.5474064717951408,
+      8.666076155042358
+    ],
+    "mean_wheel_mm_s": -74.42741366909559
+  },
+  {
+    "label": "b_H31.5_h2.5_K0.0025",
+    "seed": 101,
+    "duty_cmd": 0.78,
+    "flat_mm": 2.5,
+    "height_mm": 31.5,
+    "k_shoulder": 0.0025,
+    "burst": true,
+    "extra": {},
+    "amp": 2,
+    "clock": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "feet": [
+      {
+        "cycles": 8,
+        "period_ms": 440.5,
+        "load_ms": 280.0,
+        "duty": 0.6375,
+        "abs_tangent_slip_mm_s": 5.87
+      },
+      {
+        "cycles": 8,
+        "period_ms": 439.5,
+        "load_ms": 292.25,
+        "duty": 0.666,
+        "abs_tangent_slip_mm_s": 5.988
+      },
+      {
+        "cycles": 8,
+        "period_ms": 440.0,
+        "load_ms": 293.0,
+        "duty": 0.6629,
+        "abs_tangent_slip_mm_s": 6.693
+      },
+      {
+        "cycles": 8,
+        "period_ms": 447.5,
+        "load_ms": 294.75,
+        "duty": 0.6685,
+        "abs_tangent_slip_mm_s": 6.928
+      }
+    ],
+    "td0": {
+      "touch_ms": 16068.5,
+      "rung": 35,
+      "x_mm": 11.251362849519769,
+      "wheel_mm": -564.5236695219697,
+      "confirm_ms": 16070.5
+    },
+    "td1": {
+      "touch_ms": 16509.0,
+      "rung": 37,
+      "x_mm": 10.901579499288028,
+      "wheel_mm": -595.4418575640171,
+      "confirm_ms": 16511.0
+    },
+    "error_mm": -4.156562936694854,
+    "peak_load_N": 0.1481265869198533,
+    "LF_x_bounds_mm": [
+      -8.056839546031604,
+      11.93960405100897
+    ],
+    "LF_z_bounds_mm": [
+      4.253697387064383,
+      9.219289850460775
+    ],
+    "mean_wheel_mm_s": -74.71838249861165
+  },
+  {
+    "label": "b_H31.5_h2.5_K0.0033",
+    "seed": 101,
+    "duty_cmd": 0.78,
+    "flat_mm": 2.5,
+    "height_mm": 31.5,
+    "k_shoulder": 0.0033,
+    "burst": true,
+    "extra": {},
+    "amp": 2,
+    "clock": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "feet": [
+      {
+        "cycles": 15,
+        "period_ms": 195.75,
+        "load_ms": 164.0,
+        "duty": 0.6192,
+        "abs_tangent_slip_mm_s": 5.279
+      },
+      {
+        "cycles": 27,
+        "period_ms": 150.5,
+        "load_ms": 29.0,
+        "duty": 0.4119,
+        "abs_tangent_slip_mm_s": 10.222
+      },
+      {
+        "cycles": 30,
+        "period_ms": 136.5,
+        "load_ms": 33.0,
+        "duty": 0.3861,
+        "abs_tangent_slip_mm_s": 8.617
+      },
+      {
+        "cycles": 34,
+        "period_ms": 108.5,
+        "load_ms": 31.25,
+        "duty": 0.4134,
+        "abs_tangent_slip_mm_s": 9.567
+      }
+    ],
+    "td0": {
+      "touch_ms": 16081.0,
+      "rung": 35,
+      "x_mm": 8.471464176763684,
+      "wheel_mm": -562.9354599995753,
+      "confirm_ms": 16083.0
+    },
+    "td1": {
+      "touch_ms": 16167.0,
+      "rung": 35,
+      "x_mm": 3.008099497365424,
+      "wheel_mm": -567.4371717734826,
+      "confirm_ms": 16169.0
+    },
+    "error_mm": -40.054728729151975,
+    "peak_load_N": 0.13530154847444656,
+    "LF_x_bounds_mm": [
+      -11.255928411633793,
+      9.846373501633296
+    ],
+    "LF_z_bounds_mm": [
+      2.1260003753509147,
+      8.777533688144688
+    ],
+    "mean_wheel_mm_s": -74.33256687339514
+  }
+]

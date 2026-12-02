@@ -20,3 +20,15 @@ class TestProtocol(unittest.TestCase):
             self.assertAlmostEqual(sum(np.diff(path)),amp)
         with self.assertRaises(ValueError):
             integer_steps(.5,.12)
+
+class TestFeedbackTiming(unittest.TestCase):
+    def test_one_confirmed_reset_despite_grazes(self):
+        from model.protocol import LocomotorRhythm
+        from model.run import CONFIG
+        import json
+        cfg=json.loads(CONFIG.read_text())
+        osc=LocomotorRhythm(cfg,.25)
+        for tick in range(120):
+            state=np.array([tick in (1,3) or (8<=tick<30) or (34<=tick<47) or tick>=84, False,False,False])
+            osc.advance(tick,state,1.,rung_id=[9,0,0,0])
+        self.assertEqual([(a,b,k) for a,b,k,_ in osc.resets],[(16,40,0),(92,116,0)])

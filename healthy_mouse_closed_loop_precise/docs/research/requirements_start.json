@@ -1,0 +1,509 @@
+{
+  "review_contract": "zm-neuron-review/2",
+  "captured_at_utc": "2026-12-02T01:50:01.188929+00:00",
+  "plan_id": "healthy_rung_precise_v2",
+  "initial_model_version": "rung-precise-2.0",
+  "scope": {
+    "objective": {
+      "text": "按精确构建规范处理短承重、数值稳定及饱和读数，保留生物独立验证。",
+      "source_kind": "user",
+      "source_ref": "docs/model_spec.md"
+    },
+    "requirements": {
+      "onset": {
+        "id": "onset",
+        "description": "在恒速窗内观察左前足至少三次分离的承重事件，方可配对分派",
+        "source_kind": "document_suggestion",
+        "source_ref": "docs/model_spec.md",
+        "required": true,
+        "acceptance": {
+          "purpose": "observation",
+          "condition": "s101_MP_pos2_base",
+          "control": "同种子零位移工程对照",
+          "observable": "perturbation_count",
+          "window": "整个 0–60 s 试次",
+          "criterion": "CSV 实读，达到预登记边界（宽界用于活动/有限性检查）",
+          "source": {
+            "ref": "docs/model_spec.md",
+            "locator": "行为",
+            "excerpt": "在恒速窗内观察左前足至少三次分离的承重事件，方可配对分派"
+          },
+          "module_metrics": [
+            {
+              "name": "perturbation_count",
+              "module_id": "task_protocol",
+              "unit": "count",
+              "source": {
+                "run_ref": "results/s101_MP_pos2_base/run.json",
+                "file": "raw/module_metrics.csv",
+                "column": "value",
+                "column_unit": "count",
+                "where": {
+                  "quantity": "perturbation_count"
+                },
+                "operation": "first"
+              },
+              "expected": 1
+            }
+          ],
+          "result_ids": [
+            "closed_loop"
+          ],
+          "parts": [
+            "questions"
+          ]
+        }
+      },
+      "lat": {
+        "id": "lat",
+        "description": "从实际构建的细胞和逐边连接上核查侧别",
+        "source_kind": "document_suggestion",
+        "source_ref": "docs/model_spec.md",
+        "required": true,
+        "acceptance": {
+          "purpose": "observation",
+          "condition": "s101_MP_pos2_base",
+          "control": "同种子零位移工程对照",
+          "observable": "lat_spikes",
+          "window": "整个 0–60 s 试次",
+          "criterion": "CSV 实读，达到预登记边界（宽界用于活动/有限性检查）",
+          "source": {
+            "ref": "docs/model_spec.md",
+            "locator": "结构",
+            "excerpt": "从实际构建的细胞和逐边连接上核查侧别"
+          },
+          "module_metrics": [
+            {
+              "name": "lat_spikes",
+              "module_id": "cerebellum",
+              "unit": "spikes",
+              "source": {
+                "run_ref": "results/s101_MP_pos2_base/run.json",
+                "file": "raw/module_metrics.csv",
+                "column": "value",
+                "column_unit": "spikes",
+                "where": {
+                  "quantity": "lat_spikes"
+                },
+                "operation": "first"
+              },
+              "bounds": [
+                1,
+                135000000
+              ]
+            }
+          ],
+          "result_ids": [
+            "closed_loop"
+          ],
+          "parts": [
+            "questions"
+          ]
+        }
+      },
+      "vl": {
+        "id": "vl",
+        "description": "比较神经、双肌与行为",
+        "source_kind": "document_suggestion",
+        "source_ref": "docs/model_spec.md",
+        "required": true,
+        "acceptance": {
+          "purpose": "observation",
+          "condition": "s101_MP_pos2_base",
+          "control": "同种子零位移工程对照",
+          "observable": "vl_spikes",
+          "window": "整个 0–60 s 试次",
+          "criterion": "CSV 实读，达到预登记边界（宽界用于活动/有限性检查）",
+          "source": {
+            "ref": "docs/model_spec.md",
+            "locator": "机制",
+            "excerpt": "比较神经、双肌与行为"
+          },
+          "module_metrics": [
+            {
+              "name": "vl_spikes",
+              "module_id": "thalamocortical",
+              "unit": "spikes",
+              "source": {
+                "run_ref": "results/s101_MP_pos2_base/run.json",
+                "file": "raw/module_metrics.csv",
+                "column": "value",
+                "column_unit": "spikes",
+                "where": {
+                  "quantity": "vl_spikes"
+                },
+                "operation": "first"
+              },
+              "bounds": [
+                1,
+                38400000
+              ]
+            }
+          ],
+          "result_ids": [
+            "closed_loop"
+          ],
+          "parts": [
+            "questions"
+          ]
+        }
+      },
+      "mn": {
+        "id": "mn",
+        "description": "从新产生的运动神经元尖峰算肌力和肌电",
+        "source_kind": "document_suggestion",
+        "source_ref": "docs/model_spec.md",
+        "required": true,
+        "acceptance": {
+          "purpose": "observation",
+          "condition": "s101_MP_pos2_base",
+          "control": "同种子零位移工程对照",
+          "observable": "motor_spikes",
+          "window": "整个 0–60 s 试次",
+          "criterion": "CSV 实读，达到预登记边界（宽界用于活动/有限性检查）",
+          "source": {
+            "ref": "docs/model_spec.md",
+            "locator": "闭环",
+            "excerpt": "从新产生的运动神经元尖峰算肌力和肌电"
+          },
+          "module_metrics": [
+            {
+              "name": "motor_spikes",
+              "module_id": "spinal_motor",
+              "unit": "spikes",
+              "source": {
+                "run_ref": "results/s101_MP_pos2_base/run.json",
+                "file": "raw/module_metrics.csv",
+                "column": "value",
+                "column_unit": "spikes",
+                "where": {
+                  "quantity": "motor_spikes"
+                },
+                "operation": "first"
+              },
+              "bounds": [
+                1,
+                76800000
+              ]
+            }
+          ],
+          "result_ids": [
+            "closed_loop"
+          ],
+          "parts": [
+            "questions"
+          ]
+        }
+      },
+      "load": {
+        "id": "load",
+        "description": "积分四肢与横档受力",
+        "source_kind": "document_suggestion",
+        "source_ref": "docs/model_spec.md",
+        "required": true,
+        "acceptance": {
+          "purpose": "observation",
+          "condition": "s101_MP_pos2_base",
+          "control": "同种子零位移工程对照",
+          "observable": "max_load_N",
+          "window": "整个 0–60 s 试次",
+          "criterion": "CSV 实读，达到预登记边界（宽界用于活动/有限性检查）",
+          "source": {
+            "ref": "docs/model_spec.md",
+            "locator": "闭环",
+            "excerpt": "积分四肢与横档受力"
+          },
+          "module_metrics": [
+            {
+              "name": "max_load_N",
+              "module_id": "body_sensation",
+              "unit": "N",
+              "source": {
+                "run_ref": "results/s101_MP_pos2_base/run.json",
+                "file": "raw/module_metrics.csv",
+                "column": "value",
+                "column_unit": "N",
+                "where": {
+                  "quantity": "max_load_N"
+                },
+                "operation": "first"
+              },
+              "bounds": [
+                1e-09,
+                1000000.0
+              ]
+            }
+          ],
+          "result_ids": [
+            "closed_loop"
+          ],
+          "parts": [
+            "questions"
+          ]
+        }
+      },
+      "time": {
+        "id": "time",
+        "description": "安静、稳速和受扰属于同一次 60 s 试次的不同状态。",
+        "source_kind": "document_suggestion",
+        "source_ref": "docs/model_spec.md",
+        "required": true,
+        "acceptance": {
+          "purpose": "observation",
+          "condition": "s101_MP_pos2_base",
+          "control": "同种子零位移工程对照",
+          "observable": "duration_s",
+          "window": "整个 0–60 s 试次",
+          "criterion": "CSV 实读，达到预登记边界（宽界用于活动/有限性检查）",
+          "source": {
+            "ref": "docs/model_spec.md",
+            "locator": "闭环",
+            "excerpt": "安静、稳速和受扰属于同一次 60 s 试次的不同状态。"
+          },
+          "module_metrics": [
+            {
+              "name": "duration_s",
+              "module_id": "observation",
+              "unit": "s",
+              "source": {
+                "run_ref": "results/s101_MP_pos2_base/run.json",
+                "file": "raw/module_metrics.csv",
+                "column": "value",
+                "column_unit": "s",
+                "where": {
+                  "quantity": "duration_s"
+                },
+                "operation": "first"
+              },
+              "expected": 60
+            }
+          ],
+          "result_ids": [
+            "closed_loop"
+          ],
+          "parts": [
+            "questions"
+          ]
+        }
+      }
+    },
+    "questions": {
+      "Q1": {
+        "id": "Q1",
+        "text": "同一波形下，外侧核时序能否通过丘脑传向双肌及下一次承重？",
+        "source_ref": "docs/model_spec.md",
+        "required": true
+      }
+    },
+    "full_model": true,
+    "final_model": {},
+    "independent_goal": "test_prediction",
+    "calibration_evidence": "biological",
+    "component_calibration": {
+      "baseline": {
+        "mode": "targets",
+        "source_ref": "docs/research/sources.md"
+      }
+    },
+    "simulation_budget": {
+      "limit": 180,
+      "unit": "60 s 注册试次，开发候选与接收器回放另表列出"
+    },
+    "scientific_checks": {},
+    "previous_analysis_ref": null,
+    "regulation": {
+      "mode": "not_requested",
+      "reason": "健康机械扰动用于比较反馈。",
+      "source_ref": "docs/model_spec.md"
+    },
+    "model_components": [
+      "baseline"
+    ],
+    "display_progress": true,
+    "required_axes": [
+      "execution",
+      "calibration",
+      "independent_evaluation",
+      "scientific_answer",
+      "delivery"
+    ],
+    "independent_evidence": "biological",
+    "delivery_profile": "full_model",
+    "delivery_parts": [
+      "abstract",
+      "methods",
+      "equations",
+      "questions",
+      "biological_comparison",
+      "limitation"
+    ],
+    "mode": "build",
+    "structure": true,
+    "require_reproduction": true,
+    "delivery_scope_reason": null,
+    "delivery_scope_ref": null
+  },
+  "criteria": {},
+  "skill_files": {
+    "SKILL.md": "d639e9df3c8c3bab3f7d952b473fa34e16ec4091a9f2e12f287a435bec66b3f7",
+    "references/element-coverage.md": "e2b7a4660b0f19ee8475376eaf3fbe178b718f7f743b3aa13ac09ac524551426",
+    "references/project-layout.md": "4ebfbd1dfca1ca37bade65ffac26c38f282133302cda63736aa7cd2b0ef0f844",
+    "references/result-delivery.md": "0f56d56a7119fd3b78267bd8f7c7f5b91409889403c5c6878f8f0ebd3a2bab93",
+    "references/final-model.md": "a8bef47842d503951b096a0f89a49bb875342510412c4264779d2a613e834b40",
+    "references/interview.md": "6a38040ed67965a70affca89894631145acf1224be901fc4057a3db1f4ee5f0c",
+    "references/project-checks.md": "c7cd51461746a771dc234908a9d7fe6c0165807bb4d7ddf18359ccd80f26b4cb",
+    "references/calibration.md": "62c0063e9741c5c4eeadb57b3ebfe67253b412e8830fb28e27df98591b29a2b9",
+    "references/construction-methods.md": "9d3b495255df861de704c54f890a3737b5b285a9273a3cd3bcc57507d41657f7"
+  },
+  "datasets": [
+    {
+      "id": "awake_projection_emg",
+      "kind": "biological",
+      "source_class": "measured_record",
+      "role": "independent",
+      "available": false,
+      "used_for_selection": false,
+      "comparable": false,
+      "source_id": "prospective_headfixed_rung",
+      "observation_ids": [],
+      "value_column": "signed_error_mm",
+      "unit_column": "animal_id",
+      "unavailable_reason": "尚未取得同实验健康小鼠同步跨区、肌电、杆力与落点的预留数据。"
+    }
+  ],
+  "selection_uses": [],
+  "reuse_contract": "zm-neuron-reuse/1",
+  "task_schema_version": 2,
+  "study_design_status": "ready",
+  "study_design": {
+    "tier": "precise",
+    "entry": "question",
+    "module_output_contract": "run_csv/1",
+    "prediction_precision": "declare_scope",
+    "independent_observations": "measured_record/1",
+    "conditions": {
+      "baseline": "s101_MP_zero_base"
+    },
+    "model_choices": [
+      {
+        "question_id": "Q1",
+        "selected": "MP",
+        "alternative": "MR/M0",
+        "observable": "左前足有符号落点误差、VL 放电及双肌 EMG",
+        "reason": "由相同前史比较完整投射事件、慢率、匹配基础传入，量化投射时间结构的工程读出。",
+        "source_ref": "docs/model_spec.md",
+        "non_scalar_readout": {
+          "kind": "distribution",
+          "description": "以预定扰动为起点，比较逐种子落点、右VL事件与双肌包络向量；失败风险同步报告。",
+          "method_ref": "docs/model_spec.md"
+        }
+      }
+    ],
+    "readout_registration": "per_question",
+    "decisions": [
+      {
+        "id": "design_scientific_question",
+        "prompt": "哪些落足纠偏成分可经 Lat 分支传递？",
+        "answer": "研究已训练小鼠的较晚跨区纠偏与下一次承重。",
+        "topic": "scientific_question",
+        "question_id": "Q1",
+        "critical": true,
+        "stage": "既定方案与开发试次",
+        "source_ref": "docs/model_spec.md"
+      },
+      {
+        "id": "design_model",
+        "prompt": "保留哪些脉冲与身体交互？",
+        "answer": "同一侧化网络和身体求解，在共同历史后切换 MP、MR、M0。",
+        "topic": "model",
+        "question_id": "Q1",
+        "critical": true,
+        "stage": "既定方案与开发试次",
+        "source_ref": "docs/model_spec.md"
+      },
+      {
+        "id": "design_control",
+        "prompt": "如何拆开身体效应和感觉返回？",
+        "answer": "保留零位移、定动作回放和感觉关闭；相同种子及波形。",
+        "topic": "control",
+        "question_id": "Q1",
+        "critical": true,
+        "stage": "既定方案与开发试次",
+        "source_ref": "docs/model_spec.md"
+      },
+      {
+        "id": "design_readout",
+        "prompt": "同一试次如何评分？",
+        "answer": "采用预定目标杆的有符号落点、跨区输出和双肌包络。",
+        "topic": "readout",
+        "question_id": "Q1",
+        "critical": true,
+        "stage": "既定方案与开发试次",
+        "source_ref": "docs/model_spec.md"
+      }
+    ]
+  },
+  "final_plan": {
+    "status": "incomplete",
+    "issues": [],
+    "pending": [
+      "必需目标与机制 · 至少登记一个必需的实测校准目标及其来源"
+    ],
+    "requirements": {
+      "onset": {
+        "status": "passed",
+        "issues": [],
+        "pending": [],
+        "result_ids": [
+          "closed_loop"
+        ]
+      },
+      "lat": {
+        "status": "passed",
+        "issues": [],
+        "pending": [],
+        "result_ids": [
+          "closed_loop"
+        ]
+      },
+      "vl": {
+        "status": "passed",
+        "issues": [],
+        "pending": [],
+        "result_ids": [
+          "closed_loop"
+        ]
+      },
+      "mn": {
+        "status": "passed",
+        "issues": [],
+        "pending": [],
+        "result_ids": [
+          "closed_loop"
+        ]
+      },
+      "load": {
+        "status": "passed",
+        "issues": [],
+        "pending": [],
+        "result_ids": [
+          "closed_loop"
+        ]
+      },
+      "time": {
+        "status": "passed",
+        "issues": [],
+        "pending": [],
+        "result_ids": [
+          "closed_loop"
+        ]
+      }
+    },
+    "empirical_evaluation_required": true
+  },
+  "requirement_sources": {
+    "docs/model_spec.md": "3907cdc4bddbb26175c75ca141e27ce16bdc3c264fe3ac8046688991ff69ef8c"
+  },
+  "additions": [],
+  "dataset_files": {}
+}

@@ -141,7 +141,7 @@ def run_trial(out,seed=101,mode='MP',amplitude=2,grid='base',control='live',dono
         contact=ContactTracker(cfg,exchange)
         nout=nt//stride+1
         keys=['x_mm','z_mm','contact','rung_id','load_N','shear_N','q_rad','muscle_force_N','emg','emg_raw',
-              'muscle_length_mm','spindle','wheel_mm','wheel_v_mm_s']
+              'muscle_length_mm','normal_N','surface_friction_N','slip_mm_s','spindle','wheel_mm','wheel_v_mm_s']
         traces={k: np.zeros((nout,)+np.shape(obs[k]),dtype=(np.int32 if k=='rung_id' else np.bool_ if k=='contact' else np.float32)) for k in keys}
         for k in keys:
             traces[k][0]=obs[k]
@@ -159,6 +159,9 @@ def run_trial(out,seed=101,mode='MP',amplitude=2,grid='base',control='live',dono
         pre_dose=None
         first100_dose=None
         td1=None
+        segments=[]
+        active_rung=[None]*4
+        load_start=[None]*4
         target=None
         for i in range(nt):
             t=i*exchange
@@ -174,11 +177,18 @@ def run_trial(out,seed=101,mode='MP',amplitude=2,grid='base',control='live',dono
                 lag=t-trigger['confirm_ms']
                 delta=displacement(lag+exchange,amplitude,cfg['transition_ms'])-displacement(lag,amplitude,cfg['transition_ms'])
                 cmd-=1000*delta/exchange
-            rhythm.advance(i,obs['contact'],en,feedback)
+            rhythm.advance(i,obs['contact'],en,feedback,rung_id=obs['rung_id'])
             obs=body.advance(exchange,use_counts,cmd)
             prev_counts=counts.copy()
             now=(i+1)*exchange
             recent_wheel.append(obs['wheel_mm'])
+            for limb,loaded in enumerate(obs['contact']):
+                rod=int(obs['rung_id'][limb]) if loaded else None
+                if active_rung[limb]!=rod:
+                    if active_rung[limb] is not None:
+                        segments.append([limb,active_rung[limb],load_start[limb],now])
+                    active_rung[limb]=rod
+                    load_start[limb]=now if loaded else None
             event=contact.update(i+1,obs)
             if event and trigger is None and cfg['start_eligibility_ms'] <= now <= cfg['last_assignment_ms']:
                 speed=-(recent_wheel[-1]-recent_wheel[0])*2
@@ -204,8 +214,14 @@ def run_trial(out,seed=101,mode='MP',amplitude=2,grid='base',control='live',dono
         if not all(np.isfinite(a).all() for a in traces.values()):
             raise ArithmeticError('nonfinite trajectory')
         np.savez_compressed(raw/'signals.npz',**traces)
-        events=dict(contacts=contact.confirmed,touches=contact.touches,release_ms=contact.release_times,
-                    td0=trigger,target_rung=target,td1=td1)
+        for limb,rod in enumerate(active_rung):
+            if rod is not None:
+                segments.append([limb,rod,load_start[limb],nt*exchange])
+        events=dict(load_segments=segments,load_segments_columns=['limb','rung','start_ms','end_exclusive_ms'],
+                    contacts=contact.confirmed,touches=contact.touches,release_ms=contact.release_times,
+                    td0=trigger,target_rung=target,td1=td1,
+                    cpg_resets_columns=['load_confirm_tick','consumed_tick','limb_index','phase_correction_rad'],
+                    exchange_ms=exchange,cpg_resets=rhythm.resets)
         dump(raw/'events.json',events)
         pop_counts=dict(zip(net.population_names,net.population_counts))
         with (raw/'module_metrics.csv').open('w',newline='') as f:
@@ -233,7 +249,7 @@ def run_trial(out,seed=101,mode='MP',amplitude=2,grid='base',control='live',dono
              config_ref=os.path.relpath(final/'config_used.json',ROOT),config_sha256=file_sha(work/'config_used.json'),
              source_digest=signature,raw_sha256=artifacts,environment=environment,command=command,
              input_sha256=graph_hashes,parents=parents,
-             review_context=dict(plan_id='healthy_rung_closed_loop',model_version=cfg['version'],
+             review_context=dict(plan_id='healthy_rung_precise_v2',model_version=cfg['version'],
                                  requirements_ref=baseline_ref,requirements_sha256=baseline_hash),
              output_sha256={os.path.relpath(final/key,ROOT):v for key,v in artifacts.items()}))
         work.rename(final)
@@ -247,7 +263,7 @@ def main():
     p.add_argument('--mode',choices=['M0','MR','MP'],default='MP')
     p.add_argument('--amplitude',type=float,default=2.)
     p.add_argument('--duration',type=float)
-    p.add_argument('--grid',choices=['base','neural','physics','exchange_ref','exchange_fine'],default='base')
+    p.add_argument('--grid',choices=list(json.loads(CONFIG.read_text())['clock_grids_ms']),default='base')
     p.add_argument('--control',choices=['live','sensory_off','motor_replay'],default='live')
     p.add_argument('--donor',type=Path)
     a=p.parse_args()
