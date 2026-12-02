@@ -1,7 +1,7 @@
 {
-  "plan_id": "healthy_rung_closed_loop",
+  "plan_id": "healthy_rung_precise_v2",
   "catalog_version": "2026-11-21.1",
-  "model_version": "rung-1.0",
+  "model_version": "rung-precise-2.0",
   "model_scope": "network",
   "dynamics": "spiking",
   "required_items": {
@@ -16,7 +16,7 @@
     "09.03": "肌长和伸长速转为肌梭强度；法向和切向接触编码为感觉传入。",
     "09.04": "平滑升降基速，事件触发长100 ms五次位移阶跃，试次最多一次。",
     "10.04": "同一运动池按单位活动汇总至肌肉；每肢返回局部传入，不读未来动作。",
-    "12.02": "默认神经和力学步长0.1和0.25 ms，各自单独细化。",
+    "12.02": "默认神经和力学步长0.05和0.125 ms，各自单独细化。",
     "13.01": "保存神经元标识和事件时标、轮相、四足接触、肌长/力、肌电及确认事件。",
     "14.05": "运行前固定工程门、信息可用边界及结果图要求；生理容差待重测测定。",
     "08.06": "固定同质来源的 u、x 以各次脉冲间隔更新，无长时程可塑性。",
@@ -65,7 +65,7 @@
       "parameters": "小脑六群数目、被动参数及原始逐边传输见模型配置和原回读；有效偏流需拟合。",
       "states_initialization": "膜初态依 seed，电导零；每源×同质轴突路径记录资源 x 和 u，上游隐状态不复制。",
       "outputs_connections": "Lat 候选投射子集通过独立端口进入右 VL；PC 和 MF 的共同源事件可追踪。",
-      "timing": "神经基格 0.1 ms，核内传入按对应延迟入队，另有细化。",
+      "timing": "神经基格 0.05 ms，核内传入按对应延迟入队，另有细化。",
       "code_refs": [
         "model/neural.py",
         "model/neural_kernel.c",
@@ -94,7 +94,7 @@
       "parameters": "点细胞开发夹具；新增投射按固定有效入度，延迟 ms 和峰 nS 查 neural_parameters.json。",
       "states_initialization": "膜、电导与传导环形队列分别初始化；共同前史后才切换统计读出。",
       "outputs_connections": "VL 与 CFA 单元产生自己的尖峰；CFA 下行接入脊髓读数。",
-      "timing": "0.1 ms 基格；各级时延独立；100 ms 低通作用于已到达的带标签输入。",
+      "timing": "0.05 ms 基格；各级时延独立；100 ms 低通作用于已到达的带标签输入。",
       "code_refs": [
         "model/neural.py",
         "model/neural_kernel.c"
@@ -151,7 +151,7 @@
       "parameters": "质量、几何、刚度及传入编码见 body_parameters.json；除装置几何外均需重新定标。",
       "states_initialization": "按源码初始化四足状态，头及近端支点固定；肌激活、力核、EMG 核与轮状态分别存储。",
       "outputs_connections": "返回各足载荷、剪切及肌梭；Ia/Skin 编码生成后续传入；内部状态另存评分。",
-      "timing": "力学基格 0.25 ms，0.5 ms 交换；可单独细分。",
+      "timing": "力学基格 0.125 ms，0.25 ms 交换；可单独细分。",
       "code_refs": [
         "model/body.py",
         "model/body_kernel.c"

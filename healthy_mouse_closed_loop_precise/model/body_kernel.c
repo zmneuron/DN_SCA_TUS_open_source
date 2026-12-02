@@ -15,7 +15,7 @@ enum { X, Z, RUNG, LOAD, SHEAR, SUPPORT, LENGTH=6, SPEED=10, FORCE=14,
 static double clamp(double x, double lo, double hi) { return fmin(hi,fmax(lo,x)); }
 
 static void measure_limb(const double *s, const double *wheel, const double *p, int limb, double *o,
-                         double *torque1, double *torque2) {
+                         double *torque1, double *torque2, double kick_dt, int single_joint) {
     const double c=cos(s[Q1]), sn=sin(s[Q1]), length=p[L0]-p[ELBOW_RADIAL]*s[Q2];
     const double xr=length*sn, zr=-length*c;
     const double x=xr+(limb<2 ? 0.0 : -p[SEP]), z=p[H]+zr;
@@ -34,7 +34,13 @@ static void measure_limb(const double *s, const double *wheel, const double *p, 
         double vn=rvx*nx+vz*nz, vt=rvx*nz-vz*nx;
         slip=vt;
         normal=fmax(0,p[KN]*depth-p[BN]*vn);
-        tangent=-p[MU]*normal*tanh(vt/p[VFRIC]);
+        /* Backward local friction impulse: high contact load makes explicit
+         * tanh friction much stiffer than the joint motion. Bound the force
+         * and use a stick-to-slip linear regularization with known slope. */
+        const double jt1=j11*nz-j21*nx, jt2=j12*nz-j22*nx;
+        const double inv_tangent=(single_joint?0:jt1*jt1/p[I1])+jt2*jt2/p[I2]+nz*nz/p[MWHEEL];
+        const double limit=p[MU]*normal;
+        tangent=-limit*clamp(vt/(p[VFRIC]+kick_dt*inv_tangent*limit),-1.,1.);
         fx=normal*nx+tangent*nz; fz=normal*nz-tangent*nx;
     }
     o[X]=1000*x; o[Z]=1000*z; o[RUNG]=rung;
@@ -58,41 +64,60 @@ void body_observe(const double *state,const double *wheel,const double *p,double
     if(single_joint) memset(out,0,4*OUT_N*sizeof(double));
     for(int i=0;i<(single_joint?1:4);i++){
         double t1,t2;
-        measure_limb(state+i*STATE_N,wheel,p,i,out+i*OUT_N,&t1,&t2);
+        measure_limb(state+i*STATE_N,wheel,p,i,out+i*OUT_N,&t1,&t2,0.,single_joint);
     }
+}
+
+/* Exact response for da/dt=(min(e,1)-a)/tau_a and an exponentially
+ * decaying excitation, including the instant excitation falls below 1. */
+static double activation_end(double e0,double a0,double dt,double te,double ta){
+    if(e0>1.){
+        double held=fmin(dt,te*log(e0));
+        a0=1.+(a0-1.)*exp(-held/ta);
+        e0=1.; dt-=held;
+    }
+    double ra=exp(-dt/ta), re=exp(-dt/te);
+    return ra*a0+e0*(fabs(te-ta)<1e-12?ra*dt/ta : te/(te-ta)*(re-ra));
+}
+
+static void kick(double *state,double *wheel,const double *p,double *out,double h,
+                 double target,int single_joint){
+    double fx_sum=0;
+    for(int i=0;i<(single_joint?1:4);i++){
+        double *s=state+i*STATE_N, *o=out+i*OUT_N;
+        double t1,t2;
+        measure_limb(s,wheel,p,i,o,&t1,&t2,h,single_joint);
+        fx_sum+=o[SHEAR];
+        if(!single_joint) s[U1]+=h*t1/p[I1];
+        s[U2]+=h*t2/p[I2];
+    }
+    wheel[1]+=h*((target-wheel[1])/p[SERVO]-fx_sum/p[MWHEEL]);
 }
 
 void body_step(double *state,double *wheel,const double *p,const double *counts,double *out,
                double dt,int steps,double surface_target_m_s,int single_joint){
-    const double ee=exp(-dt/p[TAU_E]), ea=exp(-dt/p[TAU_A]), ef=exp(-dt/p[TAU_EF]);
-    const double es=exp(-dt/p[TAU_ES]), ev=exp(-dt/p[TAU_ENV]);
+    const double ee=exp(-dt/p[TAU_E]),ef=exp(-dt/p[TAU_EF]),es=exp(-dt/p[TAU_ES]),ev=exp(-dt/p[TAU_ENV]);
     for(int k=0;k<steps;k++){
-        double fx_sum=0;
+        kick(state,wheel,p,out,.5*dt,surface_target_m_s,single_joint);
         for(int i=0;i<(single_joint?1:4);i++){
-            double *s=state+i*STATE_N, *o=out+i*OUT_N;
+            double *s=state+i*STATE_N;
             for(int m=0;m<4;m++){
-                double event=k==0 ? counts[4*i+m]/p[UNITS] : 0;
-                /* Count mass drives two distinct filters: bounded force activation and
-                 * bipolar MU action potential with zero area, followed by rectification. */
-                s[EXC+m]=(s[EXC+m]+event/(p[REF_HZ]*p[TAU_E]))*ee;
-                s[ACT+m]=ea*s[ACT+m]+(1-ea)*clamp(s[EXC+m],0,1);
-                s[EMG_FAST+m]=(s[EMG_FAST+m]+event)*ef;
-                s[EMG_SLOW+m]=(s[EMG_SLOW+m]+event*p[TAU_EF]/p[TAU_ES])*es;
-                s[ENV+m]=ev*s[ENV+m]+(1-ev)*fabs(s[EMG_FAST+m]-s[EMG_SLOW+m]);
+                double event=k==0 ? counts[4*i+m]/p[UNITS] : 0.;
+                double e0=s[EXC+m]+event/(p[REF_HZ]*p[TAU_E]);
+                s[ACT+m]=activation_end(e0,s[ACT+m],dt,p[TAU_E],p[TAU_A]);
+                s[EXC+m]=e0*ee;
+                double fast=s[EMG_FAST+m]+event,slow=s[EMG_SLOW+m]+event*p[TAU_EF]/p[TAU_ES];
+                s[EMG_FAST+m]=fast*ef; s[EMG_SLOW+m]=slow*es;
+                double mean_abs=.5*(fabs(fast-slow)+fabs(s[EMG_FAST+m]-s[EMG_SLOW+m]));
+                s[ENV+m]=ev*s[ENV+m]+(1-ev)*mean_abs;
             }
-            double t1,t2; measure_limb(s,wheel,p,i,o,&t1,&t2);
-            fx_sum+=o[SHEAR];
-            if(!single_joint) s[U1]+=dt*t1/p[I1];
-            s[U2]+=dt*t2/p[I2];
             for(int j=0;j<2;j++){
                 s[j]+=dt*s[2+j];
-                /* Perfectly inelastic joint stop at the reduced model's anatomical bound. */
-                if(fabs(s[j])>p[MAX_Q]){s[j]=copysign(p[MAX_Q],s[j]);s[2+j]=0;}
+                if(fabs(s[j])>p[MAX_Q]){s[j]=copysign(p[MAX_Q],s[j]);s[2+j]=0.;}
             }
         }
-        /* Equivalent tangential wheel mass, velocity servo and action-reaction. */
-        wheel[1]+=dt*((surface_target_m_s-wheel[1])/p[SERVO]-fx_sum/p[MWHEEL]);
         wheel[0]+=dt*wheel[1];
+        kick(state,wheel,p,out,.5*dt,surface_target_m_s,single_joint);
     }
     body_observe(state,wheel,p,out,single_joint);
 }

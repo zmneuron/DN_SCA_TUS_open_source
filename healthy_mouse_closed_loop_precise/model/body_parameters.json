@@ -4,13 +4,13 @@
     "pitch_m": 0.0165,
     "bar_radius_m": 0.0015,
     "pad_radius_m": 0.0035,
-    "pivot_height_m": 0.0295,
+    "pivot_height_m": 0.0315,
     "fore_hind_spacing_m": 0.033,
     "neutral_length_m": 0.0265,
     "elbow_radial_lever_m": 0.007,
     "swing_inertia_kg_m2": 6.5e-07,
     "elbow_inertia_kg_m2": 2.8e-07,
-    "swing_stiffness_Nm_rad": 0.0033,
+    "swing_stiffness_Nm_rad": 0.0025,
     "elbow_stiffness_Nm_rad": 0.00145,
     "swing_damping_Nms_rad": 4.4e-05,
     "elbow_damping_Nms_rad": 2.3e-05,
@@ -51,6 +51,7 @@
     "units_per_pool": "Healthy task v3.1 single-joint representative-pool specification; scale is reduced.",
     "gravity_m_s2": "Standard near-surface gravitational acceleration rounded to two decimal places.",
     "all_remaining_values": "Synthetic engineering fixture. No fitted mouse or measured force/impedance implied. Geometry, passive dynamics, muscle recruitment/force, motor-unit-to-EMG transfer, contact/friction, spindle gains and loaded wheel response each require matching measurements before physiological use. See docs/body.md.",
-    "pad_half_flat_m": "Engineering sensitivity of one sagittal plantar pad with flat length 2h; round tip radius remains separately encoded. No direct force or mouse toe-length calibration."
+    "pad_half_flat_m": "Engineering sensitivity of one sagittal plantar pad with flat length 2h; round tip radius remains separately encoded. No direct force or mouse toe-length calibration.",
+    "pivot_height_m,swing_stiffness_Nm_rad,pad_half_flat_m": "Joint engineering calibration on development seeds 101/102 (contact_burst.json and contact_split_impulse.json). Effective shoulder height, shoulder stiffness, and half plantar line length, respectively. No independent mouse measurement. Confirm synchronized video, loads and passive joint impedance."
   }
 }

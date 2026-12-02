@@ -66,7 +66,7 @@ item_id,requirement,handling,decision,module_ids,spec_ref,check_refs,status,reas
 11.05,确定条件之间分别初始化、从共同状态分支，还是在同一仿真中连续经历变化。,explicit,每个条件从同一种子重新生成同一先验前史；仅在符合条件时切换受扰分支。,task_protocol,docs/model_spec.md,docs/research/engineering_check.json,checked,
 11.06,需要表示天级或其他长期状态时，说明标签对应一套状态参数，还是由长期适应方程演化得到。,not_applicable,60 s 内无天级病程学习演化；年龄和训练水平为拟对应队列标签。,,docs/model_spec.md,,not_applicable,60 s 内无天级病程学习演化；年龄和训练水平为拟对应队列标签。
 12.01,确定仿真器、求解方法及依赖版本，记录自定义机制或代码的具体实现。,explicit,Python协调两个C求解器，运行记录给源码摘要、参数、种子和程序环境。,observation,docs/model_spec.md,docs/research/engineering_check.json,checked,
-12.02,设置固定步长或自适应误差容限；多区室模型同时定义空间离散。,explicit,默认神经和力学步长0.1和0.25 ms，各自单独细化。,task_protocol,docs/model_spec.md,docs/research/engineering_check.json,checked,
+12.02,设置固定步长或自适应误差容限；多区室模型同时定义空间离散。,explicit,默认神经和力学步长0.05和0.125 ms，各自单独细化。,task_protocol,docs/model_spec.md,docs/research/engineering_check.json,checked,
 12.03,分别设置求解步长、模块交换间隔、记录间隔和总模拟时长。,fixed,默认0.5 ms交换、2 ms轨迹输出、60 s；尖峰保留神经格点。,task_protocol,docs/model_spec.md,docs/research/engineering_check.json,checked,固定工程条件，按种子、网格或源图追溯。
 12.04,识别位置、连接、参数、输入和释放等随机过程，并明确各自的控制方式。,fixed,随机性来自初态异质以及新投射的伙伴选择；原小脑图为固定。,task_protocol,docs/model_spec.md,docs/research/engineering_check.json,checked,固定工程条件，按种子、网格或源图追溯。
 12.05,确定条件间配对的随机设置，以及独立重复之间改变的随机实例；记录随机种子或等价的复现信息。[7],fixed,同种子按配对比较；新种子检验仿真稳定性，不计为新小鼠。,task_protocol,docs/model_spec.md,docs/research/engineering_check.json,checked,固定工程条件，按种子、网格或源图追溯。

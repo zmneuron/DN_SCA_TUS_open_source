@@ -1,0 +1,10 @@
+{
+  "status": "Registered after visually identifying the LF paw and before calculating the peak statistics or inspecting new model results",
+  "anchor_observer": {
+    "frame_interval": [2200, 2600], "inclusive": true, "sampling_ms": 50,
+    "metric": "x maxima of the LF pad in observer-fixed anterior direction; cycle = consecutive complete maxima interval; excursion = prior maximum to enclosed minimum. Neither measures mechanical stance.",
+    "minimum_prominence_mm": 6.25, "minimum_peak_separation_ms": 100,
+    "alternative_if_fewer_than_three_intervals": "add available 10.8–13.15 s anchor interval as secondary sensitivity; retain original 11–13 s primary."
+  },
+  "reason": "Fixed mirror glare can attract unsupervised tracking. Visually marked pad centres every tenth original frame provide a verifiable low-bandwidth observer. They cannot implement a three-frame 200 Hz criterion."
+}
