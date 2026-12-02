@@ -1,0 +1,9 @@
+{
+ "stage": "registered_before_reading_either_animal_movie",
+ "source": "https://doi.org/10.5281/zenodo.19708054", "license":"CC-BY-4.0",
+ "development": ["220205_f57"], "reserved_kinematic_transfer": ["220716_f67"],
+ "sampling": "first archive-order trial for each named animal, earliest available steady protocol interval 11–13 s, LF paw in bottom view; use fixed interval without selecting strides by outcome. Additional time only if necessary to obtain at least 3 complete intervals; keep initial interval and document extension.",
+ "validation": "Count complete same-LF swing/stance cycles from video if tag can be identified. Foot label, field of view and movie-sequence QC before measurement. Prefer sampled original timestamps; use exposure timing or nominal 200 Hz explicitly. Label public mouse as kinetic comparison only if units, laterality, training, event and observation protocol agree. Same cohort already contributed to published session-10 aggregate used in prior model development, so this can only be a reserved recording transfer check, not independent population validation.",
+ "simulation_observer": "Sample x and wheel on a 5 ms video grid (200 Hz). Estimate their fore-aft relative velocity by finite differences and apply a positive 100 mm/s threshold sustained at least three consecutive frames; count complete consecutive swings and report complement as video-defined stance. When animal-specific paw-rung thresholds or original DLC weights are unavailable report this as speed-only operational observer.",
+ "no_inference": ["loaded contact from video","terminal perturbation validation","neural spike support from kinematics","final-session status from archive order"]
+}

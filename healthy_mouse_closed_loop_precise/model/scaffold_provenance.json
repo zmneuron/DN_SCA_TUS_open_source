@@ -1,0 +1,139 @@
+{
+  "source": "research/modeling_revision_execution_v1/full_network_smoke/20261011T084316Z-mainline-normal_v2_candidate/data/input_scaffold.hdf5",
+  "source_sha256": "b9cfc48f162dc77de9f32ae1e5981cfa7d5655a828ed407c8cba60e84d74201c",
+  "bsb": "7.3.1",
+  "unit": "pair of soma indices",
+  "numbering": "BSB local zero-based within each named cell population; column 0 presynaptic, 1 postsynaptic",
+  "scope": "Full scaffold addresses. The solver can select a subset. Addresses do not identify Lat-VL cells histologically.",
+  "populations": {
+    "io": 112,
+    "mossy_fibers": 100,
+    "purkinje_cell": 360,
+    "dn_excitatory_glutamatergic": 225,
+    "dn_inhibitory_nucleo_olivary": 112,
+    "dn_inhibitory_local": 37
+  },
+  "mf_fast_slow_common_pairs": 51,
+  "paths": {
+    "mf_pc": {
+      "bsb_path": "mossy_fibers_to_purkinje",
+      "n": 12600,
+      "unique_pairs": 12600,
+      "sha256_pair_array": "e2e4300bcb86ea076482a47d8bebdf1b73140f8a7b36cf3b659013c5588c83ba"
+    },
+    "mf_lat_fast": {
+      "bsb_path": "mossy_fibers_to_dn_excitatory_glutamatergic",
+      "n": 1125,
+      "unique_pairs": 1125,
+      "sha256_pair_array": "4d67e0a91a2bcd43e53a472f5214911cb951347a71f65fe235b95f2ba11f443c"
+    },
+    "mf_lat_slow": {
+      "bsb_path": "mossy_fibers_to_dn_excitatory_glutamatergic_slow",
+      "n": 1125,
+      "unique_pairs": 1125,
+      "sha256_pair_array": "1ee8320ad2c990b63785aba6073cd180af9e0d00a4f156d6208ffb4cfffd665d"
+    },
+    "pc_lat": {
+      "bsb_path": "purkinje_to_dn_excitatory_glutamatergic",
+      "n": 11250,
+      "unique_pairs": 11250,
+      "sha256_pair_array": "194ad47e953b46cf45389772a8b88131151e409add360a4dad07fc0c0a3b8f3f"
+    },
+    "lat_local": {
+      "bsb_path": "dn_excitatory_to_inhibitory_local",
+      "n": 1681,
+      "unique_pairs": 1681,
+      "sha256_pair_array": "6a788749b8401524a6283b59ce51985ee4d0ae36a66555adc5b6e6ce689d6c7a"
+    },
+    "local_lat": {
+      "bsb_path": "dn_inhibitory_local_to_excitatory",
+      "n": 1267,
+      "unique_pairs": 1267,
+      "sha256_pair_array": "2423dcc3eb676b283a0b88a75ffec991c095bf4d021928e051aa77ebae533f77"
+    },
+    "io_pc": {
+      "bsb_path": "io_to_purkinje",
+      "n": 360,
+      "unique_pairs": 360,
+      "sha256_pair_array": "554465262552578d2baed406ed3f3715491c14fe34b1d51798e77edb115f6a75"
+    },
+    "noli_io": {
+      "bsb_path": "dn_inhibitory_nucleo_olivary_to_io",
+      "n": 672,
+      "unique_pairs": 672,
+      "sha256_pair_array": "8ae4e7ade2e3c64602fffef52b11ff309867db7ba61d0351277b80a575cb0350"
+    },
+    "pc_noli": {
+      "bsb_path": "purkinje_to_dn_inhibitory_nucleo_olivary",
+      "n": 3920,
+      "unique_pairs": 3920,
+      "sha256_pair_array": "6443c04e7267866cd05a7f044bcf2636fe69f25523daf5cca4d211546dd84a49"
+    },
+    "lat_noli": {
+      "bsb_path": "dn_excitatory_to_inhibitory_nucleo_olivary",
+      "n": 2588,
+      "unique_pairs": 2588,
+      "sha256_pair_array": "a31f2ad371f9f98134d63e71b1aff7d2b1a9f8055b3e6e45cb7d9e7f10367fee"
+    },
+    "local_local": {
+      "bsb_path": "dn_inhibitory_local_to_local",
+      "n": 177,
+      "unique_pairs": 177,
+      "sha256_pair_array": "087e7b0a0b564d04664e27f84637c0388994ec5cecc705036b274de397d3deb8"
+    },
+    "local_noli": {
+      "bsb_path": "dn_inhibitory_local_to_nucleo_olivary",
+      "n": 391,
+      "unique_pairs": 391,
+      "sha256_pair_array": "8b849bbd9d67f1ce07639d54cc24aab19a1e1d70ee2f0b0e5f93366caf1f2794"
+    },
+    "lat_lat": {
+      "bsb_path": "dn_rim_excitatory_to_excitatory",
+      "n": 4050,
+      "unique_pairs": 4050,
+      "sha256_pair_array": "f2004bb18bcba8e53be3cd34c18ecaee7c3db80a6a3e5a0ed3a1dcbb19895bfb"
+    },
+    "io_lat": {
+      "bsb_path": "io_to_dn_excitatory_glutamatergic",
+      "n": 2250,
+      "unique_pairs": 2250,
+      "sha256_pair_array": "1f410cd473628f292c820e195ee883fd7f11988978f1af13e0d779e87de022d9"
+    },
+    "io_local": {
+      "bsb_path": "io_to_dn_inhibitory_local",
+      "n": 148,
+      "unique_pairs": 148,
+      "sha256_pair_array": "6ebc782d44e4aa717fcb416c6e5c8f98fd0a0cbe3d912d3506fce7fa8cb43ae5"
+    },
+    "io_noli": {
+      "bsb_path": "io_to_dn_inhibitory_nucleo_olivary",
+      "n": 448,
+      "unique_pairs": 448,
+      "sha256_pair_array": "4bee474451e1340fa7dc1892df32e36ec7a3dc781ead770a4f5a878bfca7e27b"
+    },
+    "io_io": {
+      "bsb_path": "io_to_io",
+      "n": 448,
+      "unique_pairs": 448,
+      "sha256_pair_array": "f2f329c42e99c1c51f2b66b118c13953c2d9b6581889085ac913e8e28a5a8b64"
+    },
+    "mf_local": {
+      "bsb_path": "mossy_fibers_to_dn_inhibitory_local",
+      "n": 185,
+      "unique_pairs": 185,
+      "sha256_pair_array": "f0c0e135131514ec35ae3473dbc36fddf9ff2641c8b7830cf91c7cd80020e009"
+    },
+    "mf_noli": {
+      "bsb_path": "mossy_fibers_to_dn_inhibitory_nucleo_olivary",
+      "n": 560,
+      "unique_pairs": 560,
+      "sha256_pair_array": "c910989f53bafe22a28920a8f7d95a42d740fd1c7f054e38775ca0d63b86df0f"
+    },
+    "pc_local": {
+      "bsb_path": "purkinje_to_dn_inhibitory_local",
+      "n": 1295,
+      "unique_pairs": 1295,
+      "sha256_pair_array": "cf19983568d39f883a810a358a0a0b0a85ab73c964f1ba1799b989f95b78093e"
+    }
+  }
+}

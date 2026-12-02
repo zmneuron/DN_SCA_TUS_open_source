@@ -1,0 +1,87 @@
+item_id,requirement,handling,decision,module_ids,spec_ref,check_refs,status,reason
+01.01,定义研究问题及希望解释的现象，例如放电响应、网络振荡、空间编码或实验信号变化。,explicit,工况问题为一次左前足承重偏差后，Lat 路径能传到哪一层。,observation,docs/model_spec.md,docs/research/engineering_check.json,checked,
+01.02,确定模型的外部输入、最终输出和主要比较条件，使每项核心输出对应一个研究问题。,explicit,外部仅基速和扰动，主要端点为下一次同足确认承重的目标误差 mm；三模式并行。,task_protocol,docs/model_spec.md,docs/research/engineering_check.json,checked,
+01.03,列出实际参与计算的脑区、细胞群和生理过程；注明用外部输入或简化映射表示的环节。,simplified,群体保留被计算的左小脑、右丘脑/皮层、脊髓、四肢；脑干用等效群。,task_protocol,docs/model_spec.md,docs/research/engineering_check.json,checked,以可识别的工程状态支持当前端点；对应细节须有匹配观测后增加。
+01.04,确定观察尺度和时间尺度，包括单细胞、局部回路、跨脑区网络，以及毫秒、秒或更长过程。,explicit,单元、传入与接触在 ms 级推进，行为以完整60 s试次和工程种子总结。,observation,docs/model_spec.md,docs/research/engineering_check.json,checked,
+01.05,为各环节选择必要的表达精度，例如点神经元、放电率单元、简化多区室或详细形态模型。,simplified,躯体电学用总膜参数点细胞，四肢用二维两个转动自由度等效。,thalamocortical,docs/model_spec.md,docs/research/engineering_check.json,checked,以可识别的工程状态支持当前端点；对应细节须有匹配观测后增加。
+01.06,明确未模拟的上游活动、区域外投射和外部环境如何作为边界条件进入模型。,simplified,意图和步行启动为外部慢速命令；头固定边界和相位振子取代未建环节。,task_protocol,docs/model_spec.md,docs/research/engineering_check.json,checked,以可识别的工程状态支持当前端点；对应细节须有匹配观测后增加。
+02.01,记录研究对象的物种、脑区、亚区或层次，以及相关年龄或发育阶段。,external,健康训练小鼠8–16周，左前足、左侧小脑候选、右侧运动丘脑和CFA。,observation,docs/model_spec.md,docs/research/engineering_check.json,checked,文献与任务先验由源表限定适用对象，动物尚待核实。
+02.02,明确所用数据对应在体、脑片、培养或其他实验环境，并记录清醒、麻醉、静息或任务状态。,external,目标为清醒头固定；切片数据及来源 NEST 数值各自登记。,observation,docs/model_spec.md,docs/research/engineering_check.json,checked,文献与任务先验由源表限定适用对象，动物尚待核实。
+02.03,记录所选模型依赖的生理条件，例如温度、离子环境和实验液条件。,simplified,省去温度依赖和显式离子浓度；34°C 阻断GABA的VL切片数据作协议先验。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,以可识别的工程状态支持当前端点；对应细节须有匹配观测后增加。
+02.04,定义基线状态及疾病、环境、药物或刺激条件分别代表什么。,explicit,安静、稳定轮速、受扰均是健康状态；病理与调控为范围外。,task_protocol,docs/model_spec.md,docs/research/engineering_check.json,checked,
+02.05,说明形态、连接和电生理数据来自哪些实验背景；跨来源复用时记录所作的映射或调整。,external,原始 BSB 对保留；新增膜参数及未标记投射以工程假设登记。,observation,docs/model_spec.md,docs/research/engineering_check.json,checked,文献与任务先验由源表限定适用对象，动物尚待核实。
+02.06,确定比较对象是某个实验条件下的行为特征、参数范围，还是一组明确的实验记录。,explicit,目标是工程输出比较，实验匹配的跨区+肌电+落点仍待同步采集。,observation,docs/model_spec.md,docs/research/engineering_check.json,checked,
+03.01,选择细胞分类层级，例如简化兴奋性与抑制性群体，或具体的细胞亚型。,explicit,PC、Lat E/局部I/核橄榄I、VL、TRN、CFA层型、SpIN及MN逐群区分。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,
+03.02,为各细胞群定义数量、比例或密度；采用密度时同时明确对应体积或面积。,fixed,细胞总数取实际实例；只统计模拟地址，缺少切片校正不换算组织密度。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,固定工程条件，按种子、网格或源图追溯。
+03.03,区分动态神经元、群体单元与外部事件源，分别说明它们的数量和作用。,explicit,网络按实际细胞与Ia/Skin传入编码器分类；速度和扰动由外部实验协议给定。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,
+03.04,确定同类细胞是否共用参数，以及需要保留哪些细胞间差异。,explicit,同群共用基值，种子控制扰前初态、连接与细胞间偏流差异。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,
+03.05,说明仿真规模与目标生物组织的关系，包括完整局部组织、缩小网络或代表性细胞集合。,simplified,原六群拓扑约束；新VL、皮层及MN代表相应投射/功能集合。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,以可识别的工程状态支持当前端点；对应细节须有匹配观测后增加。
+03.06,缩小网络时，明确保留密度、连接概率、入度、总输入或其他哪些特征；同步调整相关定义。,simplified,原始小脑化学边保留来源伙伴；新增群固定每靶入度，不能外推脑区体积或全脑密度。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,以可识别的工程状态支持当前端点；对应细节须有匹配观测后增加。
+04.01,明确网络空间是否参与计算；需要时定义脑区形状、尺寸、层次、坐标系和不同群体所在区域。,explicit,肢体在轮面切平面计算；神经拓扑用群体、侧别及标记源靶对。,body_sensation,docs/model_spec.md,docs/research/engineering_check.json,checked,
+04.02,选择细胞位置的生成规则，记录细胞方向、最小间距及其他空间约束。,simplified,不生成虚拟神经三维坐标；真实骨架已确定小脑伙伴。其余按投射身份及局部/跨侧生成。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,以可识别的工程状态支持当前端点；对应细节须有匹配观测后增加。
+04.03,确定区域边界的处理方式，例如有限组织边界或抽象网络的周期关系。,explicit,神经群为有限节点，横档沿切向周期重复；头及近端固定。,thalamocortical,docs/model_spec.md,docs/research/engineering_check.json,checked,
+04.04,需要形态时，选择重建形态或简化形态，并记录胞体、轴突和树突的连接关系、长度和直径。,simplified,神经树突和轴突形态压缩为点电导与延迟，肢体保留有效肌长与力臂。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,以可识别的工程状态支持当前端点；对应细节须有匹配观测后增加。
+04.05,需要多区室时，定义区室划分、膜面积、轴向电阻率，以及不同区室的电学属性。[2],not_applicable,单区室模型省去轴向离散、膜面积密度和轴向电阻。,,docs/model_spec.md,,not_applicable,单区室模型省去轴向离散、膜面积密度和轴向电阻。
+04.06,明确突触及外部作用的目标位置；需要观测场信号时保留必要的几何和方向信息。,explicit,突触进入胞体的明确端口；外力作用在各足—杆接触及轮伺服。,body_sensation,docs/model_spec.md,docs/research/engineering_check.json,checked,
+05.01,为每类计算单元指定具体动力学模型及实现来源，而不只记录模型家族名称。,explicit,独立求解器采用电导 LIF、确定性传入编码及显式肌肉骨骼状态更新。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,
+05.02,列出实际计算的状态变量，例如膜电位、适应变量、门控变量和离子浓度。,explicit,每个点细胞电位及受体电导、环形传导队列、短时释放变量与肢体状态可追查。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,
+05.03,明确各状态的变化方程，及突触输入、外部输入和区室间作用进入方程的位置。,explicit,漏电、α电导、外偏流和受体反转电位决定尖峰；肌力和接触决定运动。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,
+05.04,定义动作电位的产生或识别方式；采用阈值模型时明确重置与不应期。,explicit,跨阈值后产生带时标尖峰，重置到Vreset并钳制不应期。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,
+05.05,采用电导模型时，明确通道组成、门控动力学、反转电位和相关温度处理。,simplified,总电导点模型使用泄漏和兴抑反转电位；电压门控钙及温度项本版省去。,thalamocortical,docs/model_spec.md,docs/research/engineering_check.json,checked,以可识别的工程状态支持当前端点；对应细节须有匹配观测后增加。
+05.06,采用多区室模型时，明确各区室的动力学与区室间耦合；采用群体模型时说明变量及输入输出函数的含义。,simplified,多区室省略；MR/M0 分别对已经抵达VL的Lat加权事件做因果低通及冻结扰前值。,thalamocortical,docs/model_spec.md,docs/research/engineering_check.json,checked,以可识别的工程状态支持当前端点；对应细节须有匹配观测后增加。
+06.01,记录参数名称、含义、数值、单位，以及适用的细胞群、区室或连接类别。,explicit,主要电生理、力学、任务参数以 JSON 数值与含单位索引保存。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,
+06.02,明确总量与单位面积或体积量，例如总电流与电流密度、总电导与电导密度。,explicit,膜电流 pA，峰电导 nS、电容 pF 均为每个点细胞或每条接触的总量。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,
+06.03,说明参数采用统一值、实测分布还是其他分布，并记录范围、约束和需要保留的相关性。,explicit,细胞共用群组参数加种子偏差；文献SD、SEM不作为参数搜索范围。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,
+06.04,区分固定参数、条件变量、待估计参数和由其他量计算得到的参数。,explicit,图谱接触固定，协议中的波形、模式和时钟为条件；落点为生成读数。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,
+06.05,记录参数来源，包括原始模型、文献、数据估计或建模假设；标明单位换算和必要调整。,explicit,源文件、证据类型、量纲和迁移条件见参数对应表及源文献。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,
+06.06,复用已有参数集时引用其版本或文件，并列出本项目实际修改的参数。,explicit,记录现有NEST运行回读和BSB图层与新模型前提，当前参数实际消费文件单独列明。,observation,docs/model_spec.md,docs/research/engineering_check.json,checked,
+07.01,列出所有投射的突触前群体、突触后群体及方向。,explicit,实际导出每一神经元、投射、端口、延迟及配对表。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,
+07.02,选择明确的连接生成规则，例如固定入度、固定出度、逐对连接概率或已知连接列表。,explicit,两类连接为 BSB 已确定伙伴和按源集合无放回固定入度。,thalamocortical,docs/model_spec.md,docs/research/engineering_check.json,checked,
+07.03,需要空间约束时，说明连接与距离、方向、形态交叠或区域边界的关系。,simplified,原始化学边的空间选择已凝固，新增连接按侧别和靶群映射。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,以可识别的工程状态支持当前端点；对应细节须有匹配观测后增加。
+07.04,明确自身连接、同一对细胞重复连接、双向连接和特定回路结构的处理。,explicit,原始图保留自连与真实多受体配对；新增图排除同一源靶重复抽样。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,
+07.05,分别定义不同来源细胞的数量、每对细胞的突触接触数量，以及软件中连接边的计数方式。,explicit,每条数组记录一次接触；快慢两图分别计数，重合 51 对另列。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,
+07.06,说明拓扑在仿真中保持固定，还是存在结构性变化；缩放网络时同步明确连接规则的调整。,fixed,每试次拓扑固定，同种子同条件共享连线；不模拟生长或结构学习。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,固定工程条件，按种子、网格或源图追溯。
+08.01,确定化学突触、电突触或抽象耦合的形式，以及电流型或电导型表达。,simplified,兴奋/抑制化学突触用电导与反转电位；IO间隙连接不进入本次点模型。,cerebellum|spinal_motor,docs/model_spec.md,docs/research/engineering_check.json,checked,以可识别的工程状态支持当前端点；对应细节须有匹配观测后增加。
+08.02,定义受体组成、反转电位或其他作用方向约定，并说明不同受体是否共享同一输入事件。,explicit,EX、IN、慢兴奋端口独立；LATIN专供时序操作。共享同一源的轴突复用同个母事件。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,
+08.03,明确突触响应的时间过程及参数，例如上升、衰减时间常数和响应归一化方式。,explicit,受体α核归一至单个事件的峰电导，含慢端口的独立时间常数。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,
+08.04,说明权重的物理含义与单位，以及它对应单个接触还是聚合连接。,explicit,每条化学边权重为完全释放的峰 nS，资源状态缩放该次实际峰。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,
+08.05,定义传导延迟、作用区室，以及需要时的释放随机性。,explicit,传导由整数步延迟队列实现；点胞体接收，有确定性释放资源，不抽取量子数。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,
+08.06,启用短时程或长时程可塑性时，明确状态变量、更新规则、参数、初值和权重边界。[5],explicit,固定同质来源的 u、x 以各次脉冲间隔更新，无长时程可塑性。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,
+09.01,定义背景输入来源、均值或事件率、兴奋与抑制成分，以及时间统计特征。,simplified,现阶段用群组直流和种子差异激发基础放电；NEST三类泊松设备的原值单存。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,以可识别的工程状态支持当前端点；对应细节须有匹配观测后增加。
+09.02,明确不同细胞接受独立输入还是共同输入；需要时定义时间和空间相关性。,simplified,MF与PC/Lat共享母源，热噪声、独立背景点过程的统计不能由本模型识别。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,以可识别的工程状态支持当前端点；对应细节须有匹配观测后增加。
+09.03,说明位置、速度、感觉线索或其他任务变量如何映射为网络输入。,explicit,肌长和伸长速转为肌梭强度；法向和切向接触编码为感觉传入。,body_sensation,docs/model_spec.md,docs/research/engineering_check.json,checked,
+09.04,记录外部刺激的波形、幅值定义、频率或频带、起止时间、持续时间和重复方式。,explicit,平滑升降基速，事件触发长100 ms五次位移阶跃，试次最多一次。,task_protocol,docs/model_spec.md,docs/research/engineering_check.json,checked,
+09.05,明确刺激作用于哪些群体、细胞或区室，以及进入哪项方程或变量。,explicit,扰动进入带载轮面速度伺服；对神经状态的影响经接触和肌肉感受返回。,task_protocol,docs/model_spec.md,docs/research/engineering_check.json,checked,
+09.06,设备端刺激经其他生理或物理过程进入神经网络时，定义转换关系、空间分布、单位和随机波形生成方式。,explicit,杆、足底和肌路积分生成反作用与感觉脉冲，程序不向神经单元填入落点误差。,body_sensation,docs/model_spec.md,docs/research/engineering_check.json,checked,
+10.01,按研究问题选择附加机制，例如钙动力学、离子稳态、代谢、供氧、血流、神经调质、胶质过程或外部物理作用。,simplified,额外过程为肌肉、机械装置与感觉反馈；不显式建钙、代谢、胶质。,body_sensation,docs/model_spec.md,docs/research/engineering_check.json,checked,以可识别的工程状态支持当前端点；对应细节须有匹配观测后增加。
+10.02,为每个启用模块定义输入变量、单位、来源、内部状态、初值、方程和参数。,explicit,六项职责模块各自给出七个字段和实际可查文件。,body_sensation,docs/model_spec.md,docs/research/engineering_check.json,checked,
+10.03,写清输出作用于哪个对象，以及进入下游模块的哪项计算。,explicit,肌肉池推力进入关节；运动学及接触经传入到脊髓/小脑；各回路相应端口明示。,spinal_motor,docs/model_spec.md,docs/research/engineering_check.json,checked,
+10.04,明确单向驱动或反馈关系，并定义细胞级、脑区级和全局量之间的汇总与分配方式。,explicit,同一运动池按单位活动汇总至肌肉；每肢返回局部传入，不读未来动作。,spinal_motor|body_sensation,docs/model_spec.md,docs/research/engineering_check.json,checked,
+10.05,采用不同时间尺度时，确定变量交换间隔、更新顺序和两次交换之间的保持或插值方式。,explicit,体、神经及交换基格分设；块间保持上一采样信号并用整数时钟更新。,body_sensation,docs/model_spec.md,docs/research/engineering_check.json,checked,
+10.06,为共同状态指定更新归属；同一物理作用通过约定的变量或方程项参与耦合。,explicit,每个状态由所属求解器独占推进，不在两模块重复计算同一肌力或时延。,body_sensation,docs/model_spec.md,docs/research/engineering_check.json,checked,
+11.01,为所有动态状态定义初值，包括膜电位、门控、适应、突触状态及启用的生理状态。,explicit,膜电位、受体与释放状态以及关节、轮面、肌核、EMG核分别初始化。,cerebellum,docs/model_spec.md,docs/research/engineering_check.json,checked,
+11.02,说明初值统一、随机、来自稳态求解，还是读取已有状态。,explicit,记录可复现随机初态和固定初始变量，单位、发生器与图文件关联。,task_protocol,docs/model_spec.md,docs/research/engineering_check.json,checked,
+11.03,明确是否需要预运行，以及预运行结束与正式记录开始的时间。,explicit,从试次起点记录，扰前有安静、加速和稳定历史；不删第一步误差或失败记录。,body_sensation,docs/model_spec.md,docs/research/engineering_check.json,checked,
+11.04,定义基线、扰动、刺激、恢复等阶段的顺序和持续时间。,explicit,按0–7、7–10、10–52、52–55、55–60 s分安静、加速、恒速、减速、末段。,task_protocol,docs/model_spec.md,docs/research/engineering_check.json,checked,
+11.05,确定条件之间分别初始化、从共同状态分支，还是在同一仿真中连续经历变化。,explicit,每个条件从同一种子重新生成同一先验前史；仅在符合条件时切换受扰分支。,task_protocol,docs/model_spec.md,docs/research/engineering_check.json,checked,
+11.06,需要表示天级或其他长期状态时，说明标签对应一套状态参数，还是由长期适应方程演化得到。,not_applicable,60 s 内无天级病程学习演化；年龄和训练水平为拟对应队列标签。,,docs/model_spec.md,,not_applicable,60 s 内无天级病程学习演化；年龄和训练水平为拟对应队列标签。
+12.01,确定仿真器、求解方法及依赖版本，记录自定义机制或代码的具体实现。,explicit,Python协调两个C求解器，运行记录给源码摘要、参数、种子和程序环境。,observation,docs/model_spec.md,docs/research/engineering_check.json,checked,
+12.02,设置固定步长或自适应误差容限；多区室模型同时定义空间离散。,explicit,默认神经和力学步长0.1和0.25 ms，各自单独细化。,task_protocol,docs/model_spec.md,docs/research/engineering_check.json,checked,
+12.03,分别设置求解步长、模块交换间隔、记录间隔和总模拟时长。,fixed,默认0.5 ms交换、2 ms轨迹输出、60 s；尖峰保留神经格点。,task_protocol,docs/model_spec.md,docs/research/engineering_check.json,checked,固定工程条件，按种子、网格或源图追溯。
+12.04,识别位置、连接、参数、输入和释放等随机过程，并明确各自的控制方式。,fixed,随机性来自初态异质以及新投射的伙伴选择；原小脑图为固定。,task_protocol,docs/model_spec.md,docs/research/engineering_check.json,checked,固定工程条件，按种子、网格或源图追溯。
+12.05,确定条件间配对的随机设置，以及独立重复之间改变的随机实例；记录随机种子或等价的复现信息。[7],fixed,同种子按配对比较；新种子检验仿真稳定性，不计为新小鼠。,task_protocol,docs/model_spec.md,docs/research/engineering_check.json,checked,固定工程条件，按种子、网格或源图追溯。
+12.06,根据模型规模确定进程、线程、内存和记录范围；保存必要的配置、实现版本与原始结果。,explicit,批任务以进程粒度并发；记录网络、时间、事件、四足负载及运动单位输出。,observation,docs/model_spec.md,docs/research/engineering_check.json,checked,
+12.07,需要中断后继续运行时，定义要保存的完整状态和恢复方式。,simplified,每个60 s试次独立落盘，中断后重跑未完成试次；无需试次内的长期快照。,task_protocol,docs/model_spec.md,docs/research/engineering_check.json,checked,以可识别的工程状态支持当前端点；对应细节须有匹配观测后增加。
+13.01,确定需要保存的事件和内部变量，以及对应的细胞、区室、时间范围和采样间隔。,explicit,保存神经元标识和事件时标、轮相、四足接触、肌长/力、肌电及确认事件。,observation,docs/model_spec.md,docs/research/engineering_check.json,checked,
+13.02,明确从原始记录计算放电率、同步性、调谐或其他派生量的方法。,explicit,逐细胞/群计数与VL在0–100ms至少一次比例从原始事件汇总。,observation,docs/model_spec.md,docs/research/engineering_check.json,checked,
+13.03,目标为 LFP、EEG、MEG、钙信号等实验观测时，给出内部活动到观测信号的计算关系。,simplified,肌电经两核运动单位波形与整流包络观测；不生成脑电、LFP及钙影像。,task_protocol,docs/model_spec.md,docs/research/engineering_check.json,checked,以可识别的工程状态支持当前端点；对应细节须有匹配观测后增加。
+13.04,对电场信号，定义所用电流源或偶极、空间位置与方向、电极或传感器位置、介质模型和参考方式。[6],not_applicable,绝对电场的介质、几何、参考电极不在本任务观测范围。,,docs/model_spec.md,,not_applicable,绝对电场的介质、几何、参考电极不在本任务观测范围。
+13.05,记录信号单位、尺度对应，以及滤波、重采样、参考变换和归一化步骤。,explicit,神经用ms和spikes，肌电为相对单位，落点为mm，载荷为N。,observation,docs/model_spec.md,docs/research/engineering_check.json,checked,
+13.06,确保最终指标能关联到具体原始记录及其生成条件。,explicit,声明每条件、种子与观察窗，由归档原始集重新计算主指标。,observation,docs/model_spec.md,docs/research/engineering_check.json,checked,
+14.01,选择直接回答研究问题的核心指标，给出计算定义、时间窗和汇总方式。,explicit,主要落点带符号切向误差，辅以逐VL首发、双肌包络及无承重例数。,observation,docs/model_spec.md,docs/research/engineering_check.json,checked,
+14.02,为每个比较条件列出改变的内容及共同设置。,explicit,同种子同装置下改波形或读入Lat时序；另冻结运动输入、切断感觉。,task_protocol,docs/model_spec.md,docs/research/engineering_check.json,checked,
+14.03,明确每个数据点和误差范围代表细胞、试次、网络实例、参数实例还是配对仿真组。,explicit,效应基本单位为均衡配对的计算种子，细胞和时间点不增加生物重复。,task_protocol,docs/model_spec.md,docs/research/engineering_check.json,checked,
+14.04,记录参数设定或拟合数据与后续比较数据的用途；按实际数据来源描述比较依据。,external,来自论文的参数先验和此前模拟回读分列；匹配动物独立验证尚待采集。,observation,docs/model_spec.md,docs/research/engineering_check.json,checked,文献与任务先验由源表限定适用对象，动物尚待核实。
+14.05,事先确定模型完成所需的核心行为、参考范围或误差要求，并说明采用这些要求的理由。,explicit,运行前固定工程门、信息可用边界及结果图要求；生理容差待重测测定。,observation,docs/model_spec.md,docs/research/engineering_check.json,checked,
+14.06,需要调参时，限定可调参数、依据范围和累计预算，逐组实算并核对校准偏差。仍有可检验的调整时继续，缺少必要数据或资源时记录已试结果、未达项和恢复条件。,simplified,工程调整仅依据可运行性和台架响应；未进行健康小鼠生理数据拟合。,observation,docs/model_spec.md,docs/research/engineering_check.json,checked,以可识别的工程状态支持当前端点；对应细节须有匹配观测后增加。
+14.07,结果偏离目标时，优先定位具体输入、方程、连接、参数或观测环节，再决定下一次修改。,explicit,失败保留并按物理投送、回传、跨区读出或端点识别依次定位；数值不稳限制推断。,observation,docs/model_spec.md,docs/research/engineering_check.json,checked,

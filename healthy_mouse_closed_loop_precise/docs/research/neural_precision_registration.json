@@ -1,0 +1,13 @@
+{
+  "id": "neural-readout-before-access-1",
+  "design": "Frozen before opening any new development/confirmation responses in this revision",
+  "anchor": "online left forepaw TD0 confirmation (ms). Same seed, mode, grid and assignment time. Observation and mode switch share anchor. Physical onset delay reported separately.",
+  "historical": "Any VL spike in [0,100) ms; previously 100% in all standard runs. Retain as negative comparator.",
+  "primary": "For each simultaneously modelled right VL neuron measure presence in each of ten disjoint 10-ms bins in [0,100) ms. Report per-bin fraction and the RMS across bins and individual same-GID indicator differences between waveform and zero. Reliability control is pretrigger [-100,0) and same-run identity; RMS is disagreement, not net causal excitation.",
+  "secondary": "For the same cells compute rate count difference in [0,100) ms and absolute first-spike latency difference restricted mean over [0,20) ms using 20 ms censoring. Keep no-spike fraction. For temporal propagation use 5-ms population count histograms [0,150), compared across paired endpoints.",
+  "readout_acceptance": "Across independent confirmation rows at least 80% of 10-ms cell-population bins have fraction strictly between .05 and .95; historical 100-ms gate reported alongside. Count paired cases with positive excess RMS vs pretrigger. Report median across independent seeds and all raw scores; no animal inference.",
+  "null": "Equal GID addresses and common pretrigger, same condition vs itself, schedule identity vs donor. Under zero manipulation paired RMS must equal 0.",
+  "timing_replay": "Freeze MP and + perturbation; scrub only Lat→VL packet post-trigger; seed-matched identity, original bounded packet, +12 ms common delay, and 20-ms within-bin per-source shifts. Validate exact per-GID counts and actual delivered edge weight sums, report observed coincidence count, sensitivity of VL histogram, muscle and touchdown. Repeats use separate graph seeds; animal replication absent.",
+  "evidence": "Sensitivity of short time bins is empirically evaluated. Both rising and falling bins are allowed. If new nonzero acute signal varies across seeds, report the seed counts and acknowledge no reliable shared direction.",
+  "source_validation": "Schafer et al mouse slice DOI 10.1113/JP280455, Gornati et al DOI 10.1016/j.celrep.2018.04.098 for preparation-specific passive but not awake threshold. A paired-event slice train calibration and current-step test must not be backfilled as awake independent data."
+}
