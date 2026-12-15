@@ -1,0 +1,112 @@
+{
+  "comparison": {
+    "start_change": 9,
+    "actual_change": 4,
+    "gain_from_new_target_only": 6,
+    "gains": 7,
+    "losses": 2,
+    "net": 5
+  },
+  "static": {
+    "centre": 208.22593784799923,
+    "threshold": 51.19385550826834,
+    "records": 54,
+    "distinct_mice": 10,
+    "failed": [
+      {
+        "grid": "base",
+        "mouse": "FAA1034841",
+        "metric": "CoMx_mean"
+      },
+      {
+        "grid": "fine",
+        "mouse": "FAA1034841",
+        "metric": "CoMx_mean"
+      }
+    ],
+    "base": {
+      "lower": 188.12678097001967,
+      "upper": 209.66371901981427,
+      "model": {
+        "covers": 7,
+        "med_abs": 22.034534663299127
+      },
+      "fixed": {
+        "covers": 7,
+        "med_abs": 22.2464864629126
+      }
+    },
+    "fine": {
+      "lower": 188.12678097001967,
+      "upper": 209.66371901981427,
+      "model": {
+        "covers": 7,
+        "med_abs": 22.07916109205061
+      },
+      "fixed": {
+        "covers": 7,
+        "med_abs": 22.2464864629126
+      }
+    }
+  },
+  "speeds": [
+    {
+      "grid": "base",
+      "seed": 18041,
+      "encoder_at_40_s_mm_s": 73.90072631835938,
+      "mean_40_46_s_mm_s": 73.87948608398438
+    },
+    {
+      "grid": "base",
+      "seed": 18042,
+      "encoder_at_40_s_mm_s": 72.67028045654297,
+      "mean_40_46_s_mm_s": 73.72494506835938
+    },
+    {
+      "grid": "fine",
+      "seed": 18041,
+      "encoder_at_40_s_mm_s": 72.61323547363281,
+      "mean_40_46_s_mm_s": 73.5752182006836
+    },
+    {
+      "grid": "fine",
+      "seed": 18042,
+      "encoder_at_40_s_mm_s": 74.26325988769531,
+      "mean_40_46_s_mm_s": 73.68665313720703
+    }
+  ],
+  "graph": {
+    "cells": 16574,
+    "populations": 18,
+    "edges": 301932,
+    "Lat_sources": 64,
+    "Lat_VL_edges": 49152,
+    "VL_kin": [
+      12
+    ],
+    "L5_SpIN": 64,
+    "target_count": 8,
+    "target_limb": [
+      "LF"
+    ],
+    "target_muscle": [
+      "protract",
+      "flex"
+    ]
+  },
+  "support": {
+    "n": 24,
+    "minimum": 8.75,
+    "censored": 0
+  },
+  "transport": {
+    "MN_source_spikes": 1900089,
+    "delivered": 1899931,
+    "right_censored": 158,
+    "delivery_mismatches": 0
+  },
+  "static_selector": {
+    "measurements_csv_present": false,
+    "measurement_ref": true
+  }
+}

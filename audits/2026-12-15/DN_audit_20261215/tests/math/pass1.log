@@ -1,0 +1,66 @@
+{
+  "prereg_sha": "575284535ecedf27b77eaf31fd61d17bfead7eb0c61bb95c4342fc212a521fea",
+  "script_sha": "3e663c9fce10c49ff731878c0aa36148dbe26505979c5aa1f7b7766a8045be41",
+  "start": "2026-12-15T03:54:08.370760+00:00",
+  "Python": "3.9.9 (main, Jun 25 2024, 14:40:03) \n[GCC 10.3.1]",
+  "numpy": "1.21.4",
+  "inputs_sha": "7b33002e9f208756a6d63514f4f592da10e44af220bd521b352bf17e412ada12",
+  "failed_cases": 0,
+  "counts": {
+    "native": {
+      "sham": {
+        "n": 4,
+        "short": 0,
+        "censored": 0,
+        "missing8": 0,
+        "changed8": 0,
+        "hit2": 2,
+        "hit8": 2
+      },
+      "real": {
+        "n": 8,
+        "short": 0,
+        "censored": 0,
+        "missing8": 0,
+        "changed8": 0,
+        "hit2": 5,
+        "hit8": 5
+      },
+      "passed_clock": 0
+    },
+    "nominal": {
+      "sham": {
+        "n": 4,
+        "short": 0,
+        "censored": 0,
+        "missing8": 0,
+        "changed8": 0,
+        "hit2": 2,
+        "hit8": 2
+      },
+      "real": {
+        "n": 8,
+        "short": 0,
+        "censored": 0,
+        "missing8": 0,
+        "changed8": 0,
+        "hit2": 4,
+        "hit8": 4
+      },
+      "passed_clock": 0
+    }
+  },
+  "frames": 144024,
+  "mismatches": {
+    "rung_mismatch": 0,
+    "load_mismatch": 0
+  },
+  "max_err_archive_mm": 0.0,
+  "full_agreement": true,
+  "old_metrics": {
+    "n": 12,
+    "over_1mm": 0,
+    "max_mm": 0.0
+  },
+  "end": "2026-12-15T03:54:08.578464+00:00"
+}

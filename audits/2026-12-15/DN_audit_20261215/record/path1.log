@@ -1,0 +1,30 @@
+        metric       term     median  positive  negative  abs_le_1e_12
+firing_rate_hz  W_minus_N  -1.538462         0         5             0
+firing_rate_hz SW_minus_W   9.230769         5         0             0
+firing_rate_hz SW_minus_N   6.923077         5         0             0
+           cv2  W_minus_N   0.025156         5         0             0
+           cv2 SW_minus_W  -0.030315         0         5             0
+           cv2 SW_minus_N  -0.007345         0         5             0
+isi_25_percent  W_minus_N   6.250000         5         0             0
+isi_25_percent SW_minus_W -19.899425         0         5             0
+isi_25_percent SW_minus_N -15.064836         0         5             0
+      skewness  W_minus_N   0.040208         3         2             0
+      skewness SW_minus_W  -0.163264         1         4             0
+      skewness SW_minus_N  -0.123056         1         4             0
+           eq6  W_minus_N   0.009667         4         0             1
+           eq6 SW_minus_W  -0.064742         0         5             0
+           eq6 SW_minus_N  -0.041285         0         5             0
+G2 n,kernel error,amp error 40 5.671574321297612e-13 2.748357097459575e-13
+                                      connection  assay_nS      ppr
+         purkinje_to_dn_excitatory_glutamatergic  0.400000 0.816060
+        purkinje_to_dn_inhibitory_nucleo_olivary  0.075000 0.816060
+                 purkinje_to_dn_inhibitory_local  0.010000 0.816060
+     mossy_fibers_to_dn_excitatory_glutamatergic  0.524976 1.046952
+mossy_fibers_to_dn_excitatory_glutamatergic_slow  0.524976 0.683311
+    mossy_fibers_to_dn_inhibitory_nucleo_olivary  0.199995 0.638067
+             mossy_fibers_to_dn_inhibitory_local  0.399991 0.638067
+               dn_inhibitory_local_to_excitatory  0.025000 0.816060
+                    dn_inhibitory_local_to_local  0.250000 0.932332
+           dn_inhibitory_local_to_nucleo_olivary  0.050000 0.816060
+              dn_inhibitory_nucleo_olivary_to_io  0.022500 0.816060
+provenance 1236 834 {True: 1236}

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/root/work/DN_audit_20261215/tests/main/old.py", line 33, in <module>
+    close(e,row['error_mm']);close(t1,row['td1_ms']);assert (k==goal)==(row['on_target']=='True') and k==int(row['hit_rung'])
+  File "/root/work/DN_audit_20261215/tests/main/old.py", line 14, in close
+    assert abs(float(a)-float(b))<=1e-7,(a,b)
+AssertionError: (16468.5, '16466.5')

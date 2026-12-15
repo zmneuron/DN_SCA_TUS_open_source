@@ -1,0 +1,30 @@
+@page{size:A4;margin:0}
+.brief{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#e8eeef}
+.page{width:210mm;height:296.8mm;position:relative;margin:0 auto;padding:12mm 16.5mm 10mm;background:white;break-after:page;display:flex;flex-direction:column}
+.page:last-child{break-after:auto}
+header,footer{display:flex;justify-content:space-between;align-items:center;color:#4e6875;font-size:9pt;font-weight:500;flex:none}
+header{height:8.5mm;border-bottom:1.6pt solid #1a615c;align-items:flex-start}
+header b{color:#12675f;letter-spacing:.075em}
+footer{height:7.6mm;border-top:.7pt solid #b6c9cc;align-items:flex-end;font-size:8.1pt}
+footer span:last-of-type{color:#14615f;font-weight:700}
+.body{flex:1 0 0;min-height:0;padding:5.2mm 0 3.1mm}
+.story{display:flow-root;font-size:11.5pt;line-height:1.72}
+#p1 .story{font-size:10.6pt}#p3 .story{font-size:10.5pt}
+.story h1,.story h2{font-size:1.71em;letter-spacing:-.028em;margin:0 0 .56em}
+.story h1{font-size:1.97em}
+.story a{color:#075b62;text-decoration:none}
+.story h3{margin:.96em 0 .42em}
+.story>:last-child{margin-bottom:0}
+.lead{margin:.56em 0 .8em;font-size:1.028em}
+.lead strong{color:#00615c}
+.verdict{font-size:.92em}
+.verdict td,.verdict th{padding:.40em .72em}
+.verdict td:first-child{width:30%}
+.verdict td:nth-child(2){width:18%}
+#p1 .story>p:last-of-type{font-size:.91em;color:#3a5765}
+#p2 table td{vertical-align:middle}
+#p3 ul{margin-bottom:.33em}
+#p3 .timing{margin:.5em auto .55em;width:98%}
+#p3 h3{margin-top:.78em}
+@media screen{.page{margin-bottom:25px;box-shadow:0 4px 13px #10264318}}
+@media print{.brief{background:white}}

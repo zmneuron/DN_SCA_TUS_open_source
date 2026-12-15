@@ -1,0 +1,842 @@
+[
+  {
+    "file": "ratlas_lh_3d_kwave_factor12.h5",
+    "meta": {
+      "aperture_mm": 4.0,
+      "backend": "python",
+      "cfl": 0.2,
+      "cycles": 4,
+      "device": "cpu",
+      "kwave_commit": "8e738e140b3002a2d97d76c1681490462089f64c",
+      "kwave_version": "0.6.3rc1",
+      "research_notice": "Reduced 3D Ratlas-LH k-Wave study using proxy masks; not formal dosimetry",
+      "t_end_s": 2.5e-05,
+      "time_step_s": 6.428571684019907e-08,
+      "time_steps": 389
+    },
+    "anatomy": {
+      "brain_sha256": "4a1b9614800ba00588970d42a0118028cbdb6f0d0ef316b6e5db7338e04bd4cf",
+      "config_sha256": "049e498c73cb637a57b08ac77ae8a9bf296c90e6f771eae4e0352ada2256a09d",
+      "dataset": "Ratlas-LH",
+      "dn_proxy_center_mm": [
+        -1.6,
+        -6.1,
+        -2.5
+      ],
+      "dn_proxy_radii_mm": [
+        0.8,
+        1.1,
+        0.8
+      ],
+      "downsample_factor": 12,
+      "formal_mask_registration_status": "blocked_missing_registered_dn_and_pc_masks",
+      "head_sha256": "43856d6ae6e479da64f9ab6f788156d41e371d4bfa52e0adf7daac5e600ed871",
+      "license_status": "missing_explicit_file_level_license",
+      "mask_status": "proxy_only_missing_registered_dn_and_pc_masks",
+      "pc_proxy_definition": "posterior brain surface shell"
+    },
+    "stored_metrics": {
+      "dn_pressure_p50_kpa": 14.870129585266113,
+      "dn_pressure_p95_kpa": 34.37053651809692,
+      "pc_pressure_p95_kpa": 35.489413452148426,
+      "pc_p95_to_dn_p50_ratio": 2.386624356475863,
+      "peak_pressure_kpa": 842.8682250976562,
+      "focus_centroid_error_mm": 9.156145841051645,
+      "minus_6db_volume_mm3": 5.832000695228604,
+      "mechanical_index_screening": 0.8428682250976562,
+      "isppa_w_cm2_screening": 22.178660242235054,
+      "ispta_w_cm2_screening": 1.1089330121117527
+    },
+    "comparison": {
+      "dn_pressure_p50_kpa": {
+        "got": 14.870129585266113,
+        "expected": 14.870129585266113,
+        "ok": true
+      },
+      "dn_pressure_p95_kpa": {
+        "got": 34.37053651809692,
+        "expected": 34.37053651809692,
+        "ok": true
+      },
+      "pc_pressure_p95_kpa": {
+        "got": 35.489413452148426,
+        "expected": 35.489413452148426,
+        "ok": true
+      },
+      "pc_p95_to_dn_p50_ratio": {
+        "got": 2.386624356475863,
+        "expected": 2.386624356475863,
+        "ok": true
+      },
+      "peak_pressure_kpa": {
+        "got": 842.8682250976562,
+        "expected": 842.8682250976562,
+        "ok": true
+      },
+      "focus_centroid_error_mm": {
+        "got": 9.156145841051645,
+        "expected": 9.156145841051645,
+        "ok": true
+      },
+      "minus_6db_volume_mm3": {
+        "got": 5.832000695228604,
+        "expected": 5.832000695228604,
+        "ok": true
+      },
+      "mechanical_index_screening": {
+        "got": 0.8428682250976562,
+        "expected": 0.8428682250976562,
+        "ok": true
+      },
+      "isppa_w_cm2_screening": {
+        "got": 22.178660242235054,
+        "expected": 22.178660242235054,
+        "ok": true
+      },
+      "ispta_w_cm2_screening": {
+        "got": 1.1089330121117527,
+        "expected": 1.1089330121117527,
+        "ok": true
+      }
+    },
+    "external_temperature_constant": 0.2,
+    "attr_equals_report": true,
+    "historical_failures": [
+      "focus_peak_outside_dn_proxy",
+      "pc_off_target_ratio_exceeded"
+    ],
+    "cases": {
+      "counterfactual_no_layer": {
+        "inverse_check": {
+          "(12, 12, 15)": {
+            "archive_index": [
+              15,
+              9,
+              9
+            ],
+            "value_kpa": 184.5723114013672
+          },
+          "(12, 12, 16)": {
+            "archive_index": [
+              16,
+              9,
+              9
+            ],
+            "value_kpa": 319.2030029296875
+          },
+          "(12, 13, 15)": {
+            "archive_index": [
+              8,
+              10,
+              9
+            ],
+            "value_kpa": 163.5950469970703
+          },
+          "(12, 13, 16)": {
+            "archive_index": [
+              9,
+              10,
+              9
+            ],
+            "value_kpa": 200.5052032470703
+          }
+        },
+        "one_sided_check": {
+          "observed_peak_origin_masks": [
+            "air"
+          ],
+          "largest_observed_in_anatomical_box_kpa": 842.8682250976562,
+          "dn_max_kpa": 319.2030029296875,
+          "excludes_full_box_peak_in_dn": true
+        },
+        "user_shape": [
+          28,
+          51,
+          21
+        ],
+        "anatomy_shape": [
+          28,
+          51,
+          21
+        ],
+        "added_z": 0,
+        "source": {
+          "n": 13,
+          "padded_C_vs_unpadded": 0,
+          "row_misassigned": 10,
+          "first_row_error": {
+            "row": 0,
+            "expected_C": [
+              10,
+              12,
+              19
+            ],
+            "assigned_F": [
+              12,
+              10,
+              19
+            ]
+          },
+          "delay_misassigned": 0,
+          "delay_steps_minmax": [
+            20,
+            26
+          ],
+          "unique_offsets": 4,
+          "max_abs_delay_error_in_steps": 0,
+          "swapped_xy_count": 13
+        },
+        "source_z": 19,
+        "target": [
+          12,
+          12,
+          16
+        ],
+        "full_size": 29988,
+        "retained": 29988,
+        "discarded": 0,
+        "retained_in_coupling": 0,
+        "retained_roundtrip_exact": true,
+        "old_peak_index": [
+          19,
+          9,
+          9
+        ],
+        "old_peak_true_origin": [
+          12,
+          12,
+          19
+        ],
+        "origin_in_coupling": false,
+        "origin_in_source": true,
+        "coverage": {
+          "volume": {
+            "total": 29988,
+            "retained": 29988,
+            "missing": 0,
+            "stored_position_misses": 29986
+          },
+          "air": {
+            "total": 24502,
+            "retained": 24502,
+            "missing": 0,
+            "stored_position_misses": 24500
+          },
+          "brain": {
+            "total": 2521,
+            "retained": 2521,
+            "missing": 0,
+            "stored_position_misses": 2521
+          },
+          "dn_proxy": {
+            "total": 4,
+            "retained": 4,
+            "missing": 0,
+            "stored_position_misses": 4,
+            "conditional_p50_kpa": 192.53875732421875,
+            "conditional_p95_kpa": 301.3983329772949,
+            "coordinates": [
+              [
+                12,
+                12,
+                15
+              ],
+              [
+                12,
+                12,
+                16
+              ],
+              [
+                12,
+                13,
+                15
+              ],
+              [
+                12,
+                13,
+                16
+              ]
+            ],
+            "stored_values_kpa": [
+              36.272430419921875,
+              4.348738193511963,
+              23.593137741088867,
+              6.147121429443359
+            ],
+            "origin_of_stored": [
+              [
+                20,
+                16,
+                12
+              ],
+              [
+                21,
+                33,
+                12
+              ],
+              [
+                20,
+                17,
+                19
+              ],
+              [
+                21,
+                34,
+                19
+              ]
+            ],
+            "conditional_observed_values_kpa": [
+              184.5723114013672,
+              319.2030029296875,
+              163.5950469970703,
+              200.5052032470703
+            ]
+          },
+          "pc_proxy": {
+            "total": 479,
+            "retained": 479,
+            "missing": 0,
+            "stored_position_misses": 479,
+            "conditional_p50_kpa": 21.322473526000977,
+            "conditional_p95_kpa": 48.55214958190916
+          },
+          "skull": {
+            "total": 646,
+            "retained": 646,
+            "missing": 0,
+            "stored_position_misses": 646
+          },
+          "soft_tissue": {
+            "total": 2319,
+            "retained": 2319,
+            "missing": 0,
+            "stored_position_misses": 2319
+          }
+        }
+      },
+      "counterfactual_same_as_v2": {
+        "inverse_check": {
+          "(12, 12, 15)": {
+            "archive_index": [
+              19,
+              50,
+              13
+            ],
+            "value_kpa": 5.253080368041992
+          },
+          "(12, 12, 16)": {
+            "archive_index": [
+              20,
+              50,
+              13
+            ],
+            "value_kpa": 6.243001937866211
+          },
+          "(12, 13, 15)": {
+            "archive_index": [
+              23,
+              0,
+              14
+            ],
+            "value_kpa": 6.225808620452881
+          },
+          "(12, 13, 16)": {
+            "archive_index": [
+              24,
+              0,
+              14
+            ],
+            "value_kpa": 4.4382100105285645
+          }
+        },
+        "one_sided_check": {
+          "observed_peak_origin_masks": [
+            "air"
+          ],
+          "largest_observed_in_anatomical_box_kpa": 842.8682250976562,
+          "dn_max_kpa": 6.243001937866211,
+          "excludes_full_box_peak_in_dn": true
+        },
+        "user_shape": [
+          28,
+          51,
+          32
+        ],
+        "anatomy_shape": [
+          28,
+          51,
+          21
+        ],
+        "added_z": 11,
+        "source": {
+          "n": 13,
+          "padded_C_vs_unpadded": 0,
+          "row_misassigned": 10,
+          "first_row_error": {
+            "row": 0,
+            "expected_C": [
+              10,
+              12,
+              30
+            ],
+            "assigned_F": [
+              12,
+              10,
+              30
+            ]
+          },
+          "delay_misassigned": 0,
+          "delay_steps_minmax": [
+            20,
+            21
+          ],
+          "unique_offsets": 2,
+          "max_abs_delay_error_in_steps": 0,
+          "swapped_xy_count": 13
+        },
+        "source_z": 30,
+        "target": [
+          12,
+          12,
+          16
+        ],
+        "full_size": 45696,
+        "retained": 29988,
+        "discarded": 15708,
+        "retained_in_coupling": 10307,
+        "retained_roundtrip_exact": true,
+        "old_peak_index": [
+          19,
+          9,
+          9
+        ],
+        "old_peak_true_origin": [
+          8,
+          2,
+          3
+        ],
+        "origin_in_coupling": false,
+        "origin_in_source": false,
+        "coverage": {
+          "volume": {
+            "total": 29988,
+            "retained": 19681,
+            "missing": 10307,
+            "stored_position_misses": 29987
+          },
+          "air": {
+            "total": 24502,
+            "retained": 15069,
+            "missing": 9433,
+            "stored_position_misses": 24501
+          },
+          "brain": {
+            "total": 2521,
+            "retained": 2279,
+            "missing": 242,
+            "stored_position_misses": 2521
+          },
+          "dn_proxy": {
+            "total": 4,
+            "retained": 4,
+            "missing": 0,
+            "stored_position_misses": 4,
+            "conditional_p50_kpa": 5.7394444942474365,
+            "conditional_p95_kpa": 6.240422940254211,
+            "coordinates": [
+              [
+                12,
+                12,
+                15
+              ],
+              [
+                12,
+                12,
+                16
+              ],
+              [
+                12,
+                13,
+                15
+              ],
+              [
+                12,
+                13,
+                16
+              ]
+            ],
+            "stored_values_kpa": [
+              36.272430419921875,
+              4.348738193511963,
+              23.593137741088867,
+              6.147121429443359
+            ],
+            "origin_of_stored": [
+              [
+                13,
+                17,
+                8
+              ],
+              [
+                14,
+                10,
+                28
+              ],
+              [
+                13,
+                18,
+                4
+              ],
+              [
+                14,
+                11,
+                24
+              ]
+            ],
+            "conditional_observed_values_kpa": [
+              5.253080368041992,
+              6.243001937866211,
+              6.225808620452881,
+              4.4382100105285645
+            ]
+          },
+          "pc_proxy": {
+            "total": 479,
+            "retained": 408,
+            "missing": 71,
+            "stored_position_misses": 479
+          },
+          "skull": {
+            "total": 646,
+            "retained": 498,
+            "missing": 148,
+            "stored_position_misses": 646
+          },
+          "soft_tissue": {
+            "total": 2319,
+            "retained": 1835,
+            "missing": 484,
+            "stored_position_misses": 2319
+          }
+        }
+      }
+    }
+  },
+  {
+    "file": "ratlas_lh_3d_kwave_factor12_v2.h5",
+    "meta": {
+      "aperture_mm": 20.0,
+      "backend": "python",
+      "cfl": 0.2,
+      "coupling_pad_mm": 10.0,
+      "cycles": 4,
+      "device": "cpu",
+      "kwave_commit": "8e738e140b3002a2d97d76c1681490462089f64c",
+      "kwave_version": "0.6.3rc1",
+      "research_notice": "Reduced 3D Ratlas-LH k-Wave study using proxy masks; not formal dosimetry",
+      "t_end_s": 2.5e-05,
+      "time_step_s": 6.428571684019907e-08,
+      "time_steps": 389
+    },
+    "anatomy": {
+      "brain_sha256": "4a1b9614800ba00588970d42a0118028cbdb6f0d0ef316b6e5db7338e04bd4cf",
+      "config_sha256": "1eaf8d3a815562ee45e931f1bdc43b8db28a709480665626ba75208a1e8e1c1a",
+      "dataset": "Ratlas-LH",
+      "dn_proxy_center_mm": [
+        -1.6,
+        -6.1,
+        -2.5
+      ],
+      "dn_proxy_radii_mm": [
+        0.8,
+        1.1,
+        0.8
+      ],
+      "downsample_factor": 12,
+      "formal_mask_registration_status": "blocked_missing_registered_dn_and_pc_masks",
+      "head_sha256": "43856d6ae6e479da64f9ab6f788156d41e371d4bfa52e0adf7daac5e600ed871",
+      "license_status": "missing_explicit_file_level_license",
+      "mask_status": "proxy_only_missing_registered_dn_and_pc_masks",
+      "pc_proxy_definition": "posterior brain surface shell"
+    },
+    "stored_metrics": {
+      "dn_pressure_p50_kpa": 183.12725830078125,
+      "dn_pressure_p95_kpa": 392.4661170959472,
+      "pc_pressure_p95_kpa": 305.65292053222646,
+      "pc_p95_to_dn_p50_ratio": 1.6690738635435711,
+      "peak_pressure_kpa": 2095.984130859375,
+      "focus_centroid_error_mm": 35.507254191173416,
+      "minus_6db_volume_mm3": 6.561000782132179,
+      "mechanical_index_screening": 2.095984130859375,
+      "isppa_w_cm2_screening": 137.1487723780697,
+      "ispta_w_cm2_screening": 6.857438618903486
+    },
+    "comparison": {
+      "dn_pressure_p50_kpa": {
+        "got": 183.12725830078125,
+        "expected": 183.12725830078125,
+        "ok": true
+      },
+      "dn_pressure_p95_kpa": {
+        "got": 392.4661170959472,
+        "expected": 392.4661170959472,
+        "ok": true
+      },
+      "pc_pressure_p95_kpa": {
+        "got": 305.65292053222646,
+        "expected": 305.65292053222646,
+        "ok": true
+      },
+      "pc_p95_to_dn_p50_ratio": {
+        "got": 1.6690738635435711,
+        "expected": 1.6690738635435711,
+        "ok": true
+      },
+      "peak_pressure_kpa": {
+        "got": 2095.984130859375,
+        "expected": 2095.984130859375,
+        "ok": true
+      },
+      "focus_centroid_error_mm": {
+        "got": 35.507254191173416,
+        "expected": 35.507254191173416,
+        "ok": true
+      },
+      "minus_6db_volume_mm3": {
+        "got": 6.561000782132179,
+        "expected": 6.561000782132179,
+        "ok": true
+      },
+      "mechanical_index_screening": {
+        "got": 2.095984130859375,
+        "expected": 2.095984130859375,
+        "ok": true
+      },
+      "isppa_w_cm2_screening": {
+        "got": 137.1487723780697,
+        "expected": 137.1487723780697,
+        "ok": true
+      },
+      "ispta_w_cm2_screening": {
+        "got": 6.857438618903486,
+        "expected": 6.857438618903486,
+        "ok": true
+      }
+    },
+    "external_temperature_constant": 0.2,
+    "attr_equals_report": true,
+    "historical_failures": [
+      "focus_peak_outside_dn_proxy",
+      "pc_off_target_ratio_exceeded",
+      "mechanical_index_limit_exceeded"
+    ],
+    "cases": {
+      "conditional_v2_workflow": {
+        "inverse_check": {
+          "(12, 12, 15)": {
+            "archive_index": [
+              19,
+              50,
+              13
+            ],
+            "value_kpa": 1193.13916015625
+          },
+          "(12, 12, 16)": {
+            "archive_index": [
+              20,
+              50,
+              13
+            ],
+            "value_kpa": 1579.0784912109375
+          },
+          "(12, 13, 15)": {
+            "archive_index": [
+              23,
+              0,
+              14
+            ],
+            "value_kpa": 878.1087036132812
+          },
+          "(12, 13, 16)": {
+            "archive_index": [
+              24,
+              0,
+              14
+            ],
+            "value_kpa": 904.2352905273438
+          }
+        },
+        "one_sided_check": {
+          "observed_peak_origin_masks": [
+            "air"
+          ],
+          "largest_observed_in_anatomical_box_kpa": 2095.984130859375,
+          "dn_max_kpa": 1579.0784912109375,
+          "excludes_full_box_peak_in_dn": true
+        },
+        "user_shape": [
+          28,
+          51,
+          32
+        ],
+        "anatomy_shape": [
+          28,
+          51,
+          21
+        ],
+        "added_z": 11,
+        "source": {
+          "n": 385,
+          "padded_C_vs_unpadded": 0,
+          "row_misassigned": 370,
+          "first_row_error": {
+            "row": 0,
+            "expected_C": [
+              1,
+              11,
+              30
+            ],
+            "assigned_F": [
+              11,
+              1,
+              30
+            ]
+          },
+          "delay_misassigned": 0,
+          "delay_steps_minmax": [
+            20,
+            56
+          ],
+          "unique_offsets": 34,
+          "max_abs_delay_error_in_steps": 0,
+          "swapped_xy_count": 385
+        },
+        "source_z": 30,
+        "target": [
+          12,
+          12,
+          16
+        ],
+        "full_size": 45696,
+        "retained": 29988,
+        "discarded": 15708,
+        "retained_in_coupling": 10307,
+        "retained_roundtrip_exact": true,
+        "old_peak_index": [
+          24,
+          50,
+          13
+        ],
+        "old_peak_true_origin": [
+          12,
+          12,
+          20
+        ],
+        "origin_in_coupling": false,
+        "origin_in_source": false,
+        "coverage": {
+          "volume": {
+            "total": 29988,
+            "retained": 19681,
+            "missing": 10307,
+            "stored_position_misses": 29987
+          },
+          "air": {
+            "total": 24502,
+            "retained": 15069,
+            "missing": 9433,
+            "stored_position_misses": 24501
+          },
+          "brain": {
+            "total": 2521,
+            "retained": 2279,
+            "missing": 242,
+            "stored_position_misses": 2521
+          },
+          "dn_proxy": {
+            "total": 4,
+            "retained": 4,
+            "missing": 0,
+            "stored_position_misses": 4,
+            "conditional_p50_kpa": 1048.6872253417969,
+            "conditional_p95_kpa": 1521.1875915527341,
+            "coordinates": [
+              [
+                12,
+                12,
+                15
+              ],
+              [
+                12,
+                12,
+                16
+              ],
+              [
+                12,
+                13,
+                15
+              ],
+              [
+                12,
+                13,
+                16
+              ]
+            ],
+            "stored_values_kpa": [
+              129.6689910888672,
+              236.5855255126953,
+              46.63660430908203,
+              419.9744567871094
+            ],
+            "origin_of_stored": [
+              [
+                13,
+                17,
+                8
+              ],
+              [
+                14,
+                10,
+                28
+              ],
+              [
+                13,
+                18,
+                4
+              ],
+              [
+                14,
+                11,
+                24
+              ]
+            ],
+            "conditional_observed_values_kpa": [
+              1193.13916015625,
+              1579.0784912109375,
+              878.1087036132812,
+              904.2352905273438
+            ]
+          },
+          "pc_proxy": {
+            "total": 479,
+            "retained": 408,
+            "missing": 71,
+            "stored_position_misses": 479
+          },
+          "skull": {
+            "total": 646,
+            "retained": 498,
+            "missing": 148,
+            "stored_position_misses": 646
+          },
+          "soft_tissue": {
+            "total": 2319,
+            "retained": 1835,
+            "missing": 484,
+            "stored_position_misses": 2319
+          }
+        }
+      }
+    }
+  }
+]

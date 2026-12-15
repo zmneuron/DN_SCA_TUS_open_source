@@ -1,0 +1,133 @@
+{
+  "stored": {
+    "comparisons": [
+      {
+        "coarse_spacing_mm": 0.30000001192092896,
+        "fine_spacing_mm": 0.22500000894069672,
+        "target_pressure_change_pct": 10.830109081925379,
+        "brain_p50_change_pct": 2.3407984949229337,
+        "brain_p95_change_pct": 3.5353309501352803,
+        "focus_centroid_shift_mm": 2.0233125631308795,
+        "minus6db_area_change_pct": 62.5
+      },
+      {
+        "coarse_spacing_mm": 0.22500000894069672,
+        "fine_spacing_mm": 0.15000000596046448,
+        "target_pressure_change_pct": 32.59873291226848,
+        "brain_p50_change_pct": 0.2875193048339798,
+        "brain_p95_change_pct": 2.943244393689184,
+        "focus_centroid_shift_mm": 2.0575078352948477,
+        "minus6db_area_change_pct": 0.0
+      }
+    ],
+    "gates": {
+      "target_pressure_change_lt_5pct": false,
+      "focus_centroid_shift_lt_0_1mm": false,
+      "minus6db_area_change_lt_10pct": true
+    },
+    "check": [
+      {
+        "coarse_spacing_mm": {
+          "got": 0.30000001192092896,
+          "expected": 0.30000001192092896,
+          "ok": true
+        },
+        "fine_spacing_mm": {
+          "got": 0.22500000894069672,
+          "expected": 0.22500000894069672,
+          "ok": true
+        },
+        "target_pressure_change_pct": {
+          "got": 10.830109081925379,
+          "expected": 10.830109081925379,
+          "ok": true
+        },
+        "brain_p50_change_pct": {
+          "got": 2.3407984949229337,
+          "expected": 2.3407984949229337,
+          "ok": true
+        },
+        "brain_p95_change_pct": {
+          "got": 3.5353309501352803,
+          "expected": 3.5353309501352803,
+          "ok": true
+        },
+        "focus_centroid_shift_mm": {
+          "got": 2.0233125631308795,
+          "expected": 2.0233125631308795,
+          "ok": true
+        },
+        "minus6db_area_change_pct": {
+          "got": 62.5,
+          "expected": 62.5,
+          "ok": true
+        }
+      },
+      {
+        "coarse_spacing_mm": {
+          "got": 0.22500000894069672,
+          "expected": 0.22500000894069672,
+          "ok": true
+        },
+        "fine_spacing_mm": {
+          "got": 0.15000000596046448,
+          "expected": 0.15000000596046448,
+          "ok": true
+        },
+        "target_pressure_change_pct": {
+          "got": 32.59873291226848,
+          "expected": 32.59873291226848,
+          "ok": true
+        },
+        "brain_p50_change_pct": {
+          "got": 0.2875193048339798,
+          "expected": 0.2875193048339798,
+          "ok": true
+        },
+        "brain_p95_change_pct": {
+          "got": 2.943244393689184,
+          "expected": 2.943244393689184,
+          "ok": true
+        },
+        "focus_centroid_shift_mm": {
+          "got": 2.0575078352948477,
+          "expected": 2.0575078352948477,
+          "ok": true
+        },
+        "minus6db_area_change_pct": {
+          "got": 0.0,
+          "expected": 0.0,
+          "ok": true
+        }
+      }
+    ],
+    "gates_match": true
+  },
+  "reindexed": {
+    "comparisons": [
+      {
+        "coarse_spacing_mm": 0.30000001192092896,
+        "fine_spacing_mm": 0.22500000894069672,
+        "target_pressure_change_pct": 13.64681995547452,
+        "brain_p50_change_pct": 10.198785171562681,
+        "brain_p95_change_pct": 11.236925912422604,
+        "focus_centroid_shift_mm": 0.13928147208008776,
+        "minus6db_area_change_pct": 13.461538461538462
+      },
+      {
+        "coarse_spacing_mm": 0.22500000894069672,
+        "fine_spacing_mm": 0.15000000596046448,
+        "target_pressure_change_pct": 4.534106154165761,
+        "brain_p50_change_pct": 13.84661733240266,
+        "brain_p95_change_pct": 0.48100229806373945,
+        "focus_centroid_shift_mm": 0.090102912357458,
+        "minus6db_area_change_pct": 11.555555555555555
+      }
+    ],
+    "gates": {
+      "target_pressure_change_lt_5pct": true,
+      "focus_centroid_shift_lt_0_1mm": true,
+      "minus6db_area_change_lt_10pct": false
+    }
+  }
+}

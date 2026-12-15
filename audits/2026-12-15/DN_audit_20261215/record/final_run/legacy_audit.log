@@ -1,0 +1,62 @@
+DN26 n, pass, required [(6, 5, 5), (10, 10, 9)]
+         cell             metric  normal  sca  stim  strict_distance_gain  strict_gain reported_closer  pairs_closer  pairs_tied  pairs_farther  mean_vs_median_max
+Purkinje Cell endpoint_median_hz    57.5 25.0  45.0                  20.0         True            True            10           0              0                 0.0
+DN Excitatory endpoint_median_hz    47.5 60.0  52.5                   7.5         True            True            10           0              0                 1.0
+DN Inhibitory endpoint_median_hz     2.5  2.5   2.5                   0.0        False            True             1           9              0                 0.5
+DN30 scenarios,seeds,accepted,negative 258 258 61 124 overlap 0
+robust                 62
+healthy_cost_pass     253
+off_target_pass       258
+full                   61
+negative_plot_rows    496
+other_plot_rows       475
+full_plot_rows         61
+dtype: int64
+numeric 2322 {'strict': 1829.0, 'explained_by_8g': 2322.0, 'abs_diff': 4.989801496435575e-07}
+DN56-59 actual accepted [0, 0, 0, 0]
+  search    peak_kpa  number_of_maxima first_ix  distance_to_dn_center_mm           mask     dn_p50     pc_p95    ratio
+  domain 2095.984131                 1 24,50,13                 35.507254            air 183.127258 305.652921 1.669074
+   brain  607.949402                 1  10,8,15                  4.454773          brain 183.127258 305.652921 1.669074
+dn_proxy  419.974457                 1 12,13,16                  0.636396 brain|dn_proxy 183.127258 305.652921 1.669074
+fixture deterministic_fixture actual freq 500000.0 max 277.2015075683594
+DN26 paired sum conditional {'index': 55, 'pc_not_farther': 10, 'dne_not_farther': 10, 'dni_endpoint_envelope': 10, 'dni_mean_envelope': 10, 'dni_active_envelope': 10, 'fraction_compatible_143': 10, 'fraction_conditional_envelope': 10, 'no_conflict': 10, 'strict_dni': 1}
+July16 network source table matched 10
+       mode                       group  last_ms  first_1s  first_halfsecond_from1000  second_halfsecond_from1000  during_delta_hz  post_delta_hz
+enhancement                mossy_fibers   1499.9 15.120000                  14.480000                    0.000000        -0.640000     -15.120000
+enhancement dn_excitatory_glutamatergic   2499.1 59.768889                  91.137778                   48.124444        31.368889     -23.288889
+suppression                mossy_fibers   1499.9 14.860000                  16.000000                    0.000000        -6.860000     -14.860000
+suppression dn_excitatory_glutamatergic   3498.6 58.742222                  71.422222                   34.186667        -5.937778     -36.632593
+       sham                mossy_fibers   1500.0 15.120000                  14.900000                         NaN              NaN            NaN
+       sham dn_excitatory_glutamatergic   1500.0 59.768889                  80.302222                         NaN              NaN            NaN
+pre-sham event equal {'enhancement': 6, 'suppression': 0}
+       mode                metric  constant      rate     burst   locking   rebound    output
+enhancement emg_event_probability     -1.25  1.439822 -0.022057  0.122188  0.080547  0.591580
+enhancement      emg_amplitude_au      0.00  0.370240 -0.012604  0.030547  0.038663  1.532416
+enhancement        emg_latency_ms      3.40 -0.308533  0.003151 -0.024438 -0.032219 20.862667
+suppression emg_event_probability     -1.25  0.098156 -0.256986 -0.219453  0.047396  0.170670
+suppression      emg_amplitude_au      0.00  0.025240 -0.146849 -0.054863  0.022750  0.857510
+suppression        emg_latency_ms      3.40 -0.021033  0.036712  0.043891 -0.018958 31.206023
+July28 MF files, after1500, post, max_last_gap_ms, unique train counts 270 270 270 2.899999999999636 {5: 20, 7: 10}
+                       group  stim_change  sham_change  adjusted
+                          io    -0.964286    -1.107143  0.142857
+               purkinje_cell    -0.158333    -0.125000 -0.033333
+                mossy_fibers    -0.640000    -0.220000 -0.420000
+ dn_excitatory_glutamatergic    31.368889    20.533333 10.835556
+dn_inhibitory_nucleo_olivary     4.008929    -0.062500  4.071429
+         dn_inhibitory_local     5.270270     0.351351  4.918919
+   protocol                 arm    reference  seed  identical_all_histories  pre_mf_same  during_mf_same  during_mf_count_same  post_mf_same  post_mf_count_same
+   biphasic         direct-only      all-off    10                       10           10               0                     0             0                   0
+   biphasic direct-plus-sensory      all-off    10                       10           10               0                     0             0                   0
+   biphasic direct-plus-sensory sensory-only    10                       10           10               0                     0             0                   0
+   biphasic     sensory-all-off      all-off    10                       10           10               0                     0             0                   0
+   biphasic     sensory-all-off  direct-only    10                       10           10              10                    10            10                  10
+enhancement         direct-only      all-off    10                       10           10               0                     0             0                   0
+enhancement direct-plus-sensory      all-off    10                       10           10               0                     0             0                   0
+enhancement direct-plus-sensory sensory-only    10                       10           10               0                     0             0                   0
+enhancement     sensory-all-off      all-off    10                       10           10               0                     0             0                   0
+enhancement     sensory-all-off  direct-only    10                       10           10              10                    10            10                  10
+suppression         direct-only      all-off    10                       10           10               0                     0             0                   0
+suppression direct-plus-sensory      all-off    10                       10           10               0                     0             0                   0
+suppression direct-plus-sensory sensory-only    10                       10           10               0                     0             0                   0
+suppression     sensory-all-off      all-off    10                       10           10               0                     0             0                   0
+suppression     sensory-all-off  direct-only    10                       10           10              10                    10            10                  10

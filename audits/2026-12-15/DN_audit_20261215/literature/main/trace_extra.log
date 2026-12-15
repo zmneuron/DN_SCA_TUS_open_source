@@ -1,0 +1,31 @@
+lcn1_oa.json 200 23658 https://api.openalex.org/works/https://doi.org/10.1101/2025.11.15.688639
+lcn2_oa.json 200 23658 https://api.openalex.org/works/https://doi.org/10.21203/rs.3.rs-8129088/v1
+zhao_oa.json 200 34100 https://api.openalex.org/works/https://doi.org/10.1016/j.brs.2023.05.012
+stroke_oa.json 200 25516 https://api.openalex.org/works/https://doi.org/10.1109/TNSRE.2020.3002207
+human_oa.json 200 36349 https://api.openalex.org/works/https://doi.org/10.1113/JP291425
+scale_oa.json 200 38549 https://api.openalex.org/works/https://doi.org/10.7554/eLife.91483
+lcn1_cr.json 200 12389 https://api.crossref.org/works/10.1101/2025.11.15.688639
+lcn2_cr.json 200 34254 https://api.crossref.org/works/10.21203/rs.3.rs-8129088/v1
+zhao_cr.json 200 20186 https://api.crossref.org/works/10.1016/j.brs.2023.05.012
+stroke_cr.json 200 9570 https://api.crossref.org/works/10.1109/TNSRE.2020.3002207
+human_cr.json 200 31110 https://api.crossref.org/works/10.1113/JP291425
+scale_cr.json 200 37643 https://api.crossref.org/works/10.7554/eLife.91483
+lcn_bpub.json 200 122 https://api.biorxiv.org/pubs/biorxiv/10.1101/2025.11.15.688639
+lcn_title.json 200 136963 https://api.crossref.org/works?rows=8&query.title=Deep+cerebellar+tFUS+engages+cortical+circuits+via+convergent+local+and+sensory-driven+mechanisms
+lcn_bio.json 200 2280 https://api.biorxiv.org/details/biorxiv/10.1101/2025.11.15.688639
+brs2.html FAIL HTTP Error 403: Forbidden https://www.sciencedirect.com/science/article/pii/S1935861X23017795
+brs3.xml FAIL HTTP Error 401: Unauthorized https://api.elsevier.com/content/article/pii/S1935861X23017795?view=FULL
+brs.html FAIL HTTP Error 403: Forbidden https://www.brainstimjrnl.com/article/S1935-861X(23)01779-5/fulltext
+brs4.pdf FAIL HTTP Error 403: Forbidden https://www.brainstimjrnl.com/article/S1935-861X(23)01779-5/pdf
+hum.html FAIL HTTP Error 403: Forbidden https://physoc.onlinelibrary.wiley.com/doi/full/10.1113/JP291425
+human.pdf FAIL HTTP Error 403: Forbidden https://physoc.onlinelibrary.wiley.com/doi/pdf/10.1113/JP291425
+stroke.html 202 0 https://doi.org/10.1109/TNSRE.2020.3002207
+scale_json.json 200 227213 https://api.elifesciences.org/articles/91483
+lcn_pubmed.json 200 1117 https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%28ultrasound+OR+tFUS%29+AND+%28Sariev+A%5BAuthor%5D+OR+%22lateral+cerebellar+nucleus%22%29%29&retmode=json&retmax=40
+lcn_sum.json 200 11896 https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=33372182%2C32746292%2C30441409%2C30157709%2C11349797%2C7773087&retmode=json
+scatus_pubmed.json 200 3315 https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28ultrasound+OR+tFUS%29+AND+%28SCA1+OR+SCA3+OR+spinocerebellar+ataxia%29+AND+%28deep+cerebellar+nuclei+OR+dentate+OR+stimulation%29&retmode=json&retmax=40
+scatus_sum.json 200 92824 https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=43145233%2C43109062%2C42716220%2C42608543%2C42403360%2C41983302%2C41843260%2C41566916%2C41432780%2C41356949%2C41218516%2C40767617%2C40207891%2C40189664%2C39779417%2C39643850%2C39348043%2C38869703%2C38558026%2C38494459%2C37935417%2C37750949%2C36822250%2C35732792%2C35291442%2C34643298%2C34480330%2C33739604%2C33098379%2C32524247%2C32285148%2C32033120%2C31743916%2C31639532%2C31371564%2C31365181%2C31126790%2C30862453%2C30638817%2C30599859&retmode=json
+wheel_pubmed.json 200 3222 https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28mice+OR+mouse%29+AND+%28ladder+OR+wheel%29+AND+%28rung+OR+peg%29+AND+%28perturbation+OR+unexpected+OR+displacement+OR+optogenetic+OR+cerebellum%29&retmode=json&retmax=40
+wheel_sum.json 200 10169 https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=41644846%2C41489084%2C37737224%2C29492301%2C25863812&retmode=json
+dnacute_pubmed.json 200 5034 https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%22lateral+cerebellar%22+OR+%22dentate+nucleus%22+OR+%22cerebellar+nuclei%22%29+AND+%28ultrasound+OR+focused+ultrasound%29+AND+%28electrophysiology+OR+neuronal+OR+spike+OR+sensory+OR+acoustic+OR+neuromodulation%29&retmode=json&retmax=40
+dnacute_sum.json 200 92490 https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=43130685%2C43077835%2C42696206%2C42580652%2C42398110%2C42393438%2C42003738%2C41983302%2C41021169%2C40555720%2C40330248%2C39976178%2C39937525%2C39905665%2C39792203%2C39779417%2C39381485%2C39317352%2C39210271%2C39180287%2C39139602%2C38830476%2C38684956%2C38674235%2C38589482%2C38438819%2C38366196%2C37923164%2C37580534%2C37349374%2C37104143%2C36822250%2C36789999%2C36781689%2C36574329%2C36451353%2C36414012%2C36137154%2C35988341%2C35973564&retmode=json

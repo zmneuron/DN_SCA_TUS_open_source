@@ -1,0 +1,41 @@
+2026-12-15T05:14:54+00:00
+Copying 7931 inputs, bytes 36077297281 to /tmp/isolated_dn_review_shRHBo8j/verification
+verified on read 2000
+verified on read 4000
+verified on read 6000
+Ready for offline replay. The eLife checks use matching archive bytes.
+start 2026-12-15T05:15:37+00:00 3.10.12 | packaged by conda-forge | (main, Jun 23 2023, 22:28:59) [GCC 12.3.0]
+registered registration.txt 32
+registered first_round.sha256.txt 7
+registered round2.sha256.txt 6
+registered addenda.sha256.txt 2
+registered addendum_acoustic.sha256.txt 1
+input digests match 7795
+additional input digests match disease 23
+additional input digests match legacy 97
+additional input digests match acoustic 16
+new output /tmp/dn_audit_replay_n7x69gjn
+packages {'numpy': '1.26.4', 'pandas': '2.2.2', 'h5py': '3.16.0', 'openpyxl': '3.1.5', 'PyYAML': '6.0.3', 'scipy': '1.13.1'}
+2026-12-15T05:16:07+00:00 V0 exit 0 seconds 1.356
+2026-12-15T05:16:08+00:00 landing exit 0 seconds 1.381
+2026-12-15T05:16:16+00:00 route exit 0 seconds 7.472
+2026-12-15T05:16:17+00:00 replay exit 0 seconds 1.244
+2026-12-15T05:16:17+00:00 observations exit 0 seconds 0.693
+2026-12-15T05:16:29+00:00 history exit 0 seconds 11.081
+2026-12-15T05:16:32+00:00 tus exit 0 seconds 3.42
+2026-12-15T05:16:47+00:00 assign exit 0 seconds 15.25
+2026-12-15T05:16:54+00:00 old exit 0 seconds 6.986
+2026-12-15T05:16:56+00:00 verify_paths exit 0 seconds 1.917
+byte identical 61 / 61 differences []
+2026-12-15T05:16:56+00:00 prehistory baselines exit 0
+2026-12-15T05:16:57+00:00 prehistory crosscheck exit 0
+prehistory output files 5 differences []
+2026-12-15T05:17:05+00:00 disease audit exit 0
+2026-12-15T05:17:06+00:00 disease membership exit 0
+disease output files 13 differences []
+2026-12-15T05:17:17+00:00 legacy audit exit 0
+legacy output files 15 differences []
+2026-12-15T05:17:18+00:00 acoustic audit exit 0
+acoustic output files 9 differences []
+end 2026-12-15T05:17:18+00:00 No model jobs, parameter searches or new validation data.
+2026-12-15T05:17:18+00:00

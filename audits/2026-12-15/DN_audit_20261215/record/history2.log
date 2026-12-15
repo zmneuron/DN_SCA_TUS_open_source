@@ -1,0 +1,70 @@
+Fig1 105 29 max Eq6 discrepancy 0.0
+          mice  cells      CV2      eq6    ISI_25       RI
+Group                                                     
+Ataxia       5     24  0.22274  0.02099   3.48104  0.34549
+Control      9     33  0.42975  0.07458   7.70416  0.07504
+Dystonia     9     24  0.66939  0.37687  35.83815  0.00000
+Tremor       6     24  0.64354  0.29351  15.80136  0.06686
+         Skewness      CV2    ISI_25  cells
+Group                                      
+Ank1      0.14380  0.46262   8.27166     14
+Control   0.09475  0.46713  15.55286     27
+Sca1      0.10953  0.42019  67.20539     34
+G2 24 condition               cut  no_pause  shared_pause  time_shuffled  pause_minus_no_pause  pause_minus_time_shuffled  pause_minus_cut
+seed     common_mf                                                                                                                  
+26101101 False       0.0000    0.0000       13.3333         0.0000               13.3333                    13.3333          13.3333
+         True       40.0000   26.6667       43.3333        33.3333               16.6667                    10.0000           3.3333
+26101102 False      -6.6667    0.0000       10.0000        -3.3333               10.0000                    13.3333          16.6667
+         True       30.0000   26.6667       33.3333        26.6667                6.6667                     6.6667           3.3333
+26101103 False      -3.3333   10.0000       13.3333         0.0000                3.3333                    13.3333          16.6667
+         True       26.6667   46.6667       50.0000        46.6667                3.3333                     3.3333          23.3333
+/root/work/DN_audit_20261215/tests/main/history.py:100: PerformanceWarning: indexing past lexsort depth may impact performance.
+  expected=cellref.loc[(state,run)].sort_index()
+/root/work/DN_audit_20261215/tests/main/history.py:100: PerformanceWarning: indexing past lexsort depth may impact performance.
+  expected=cellref.loc[(state,run)].sort_index()
+/root/work/DN_audit_20261215/tests/main/history.py:100: PerformanceWarning: indexing past lexsort depth may impact performance.
+  expected=cellref.loc[(state,run)].sort_index()
+/root/work/DN_audit_20261215/tests/main/history.py:100: PerformanceWarning: indexing past lexsort depth may impact performance.
+  expected=cellref.loc[(state,run)].sort_index()
+/root/work/DN_audit_20261215/tests/main/history.py:100: PerformanceWarning: indexing past lexsort depth may impact performance.
+  expected=cellref.loc[(state,run)].sort_index()
+/root/work/DN_audit_20261215/tests/main/history.py:100: PerformanceWarning: indexing past lexsort depth may impact performance.
+  expected=cellref.loc[(state,run)].sort_index()
+/root/work/DN_audit_20261215/tests/main/history.py:100: PerformanceWarning: indexing past lexsort depth may impact performance.
+  expected=cellref.loc[(state,run)].sort_index()
+/root/work/DN_audit_20261215/tests/main/history.py:100: PerformanceWarning: indexing past lexsort depth may impact performance.
+  expected=cellref.loc[(state,run)].sort_index()
+/root/work/DN_audit_20261215/tests/main/history.py:100: PerformanceWarning: indexing past lexsort depth may impact performance.
+  expected=cellref.loc[(state,run)].sort_index()
+/root/work/DN_audit_20261215/tests/main/history.py:100: PerformanceWarning: indexing past lexsort depth may impact performance.
+  expected=cellref.loc[(state,run)].sort_index()
+/root/work/DN_audit_20261215/tests/main/history.py:100: PerformanceWarning: indexing past lexsort depth may impact performance.
+  expected=cellref.loc[(state,run)].sort_index()
+/root/work/DN_audit_20261215/tests/main/history.py:100: PerformanceWarning: indexing past lexsort depth may impact performance.
+  expected=cellref.loc[(state,run)].sort_index()
+/root/work/DN_audit_20261215/tests/main/history.py:100: PerformanceWarning: indexing past lexsort depth may impact performance.
+  expected=cellref.loc[(state,run)].sort_index()
+/root/work/DN_audit_20261215/tests/main/history.py:100: PerformanceWarning: indexing past lexsort depth may impact performance.
+  expected=cellref.loc[(state,run)].sort_index()
+/root/work/DN_audit_20261215/tests/main/history.py:100: PerformanceWarning: indexing past lexsort depth may impact performance.
+  expected=cellref.loc[(state,run)].sort_index()
+outputs total, unique full DN_E trains, silent, missing Eq6 25 15 0 0
+research.sca_state_pause_prone_sca1_v1 gates old and Eq6 [('skewness', False, True), ('eq6', False, True)]
+research.sca_state_regularized_ataxia_v1 gates old and Eq6 [('skewness', True, False), ('eq6', True, False)]
+sca gates old and Eq6 [('skewness', True, False), ('eq6', True, False)]
+      pack                                    state         metric  normal_med   sca_med  delta_med  decreases  increases
+hypothesis   research.sca_state_pause_prone_sca1_v1 firing_rate_hz   38.461539 36.153846  -1.538461          5          0
+hypothesis   research.sca_state_pause_prone_sca1_v1            cv2    0.278309  0.303334   0.025156          0          5
+hypothesis   research.sca_state_pause_prone_sca1_v1       skewness    1.005512  0.989038   0.040208          2          3
+hypothesis   research.sca_state_pause_prone_sca1_v1 isi_25_percent   30.000000 36.170213   6.250000          0          5
+hypothesis   research.sca_state_pause_prone_sca1_v1            eq6    0.178923  0.198174   0.009667          1          4
+hypothesis research.sca_state_regularized_ataxia_v1 firing_rate_hz   38.461539 45.384615   6.923077          0          5
+hypothesis research.sca_state_regularized_ataxia_v1            cv2    0.278309  0.273019  -0.007345          5          0
+hypothesis research.sca_state_regularized_ataxia_v1       skewness    1.005512  0.896886  -0.123056          4          1
+hypothesis research.sca_state_regularized_ataxia_v1 isi_25_percent   30.000000 15.789474 -15.064836          5          0
+hypothesis research.sca_state_regularized_ataxia_v1            eq6    0.178923  0.138648  -0.041285          5          0
+       sca                                      sca firing_rate_hz   38.461539 45.384615   6.923077          0          5
+       sca                                      sca            cv2    0.278309  0.273019  -0.007345          5          0
+       sca                                      sca       skewness    1.005512  0.896886  -0.123056          4          1
+       sca                                      sca isi_25_percent   30.000000 15.789474 -15.064836          5          0
+       sca                                      sca            eq6    0.178923  0.138648  -0.041285          5          0

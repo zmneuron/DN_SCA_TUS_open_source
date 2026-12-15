@@ -1,0 +1,9 @@
+mapping,swap_S1_cluster_headers,group,H5AD_n,allowed_deletions,after_deletion,S1_sample_n,S1_cluster_n,sample_vs_cluster_n,after_vs_cluster_n,initial_surplus,initial_deficit,cluster_counts_different,can_reach_cluster_counts_by_deletion,all_margins_match,joint_possible
+h5,False,WT,164722,0,164722,161541,151906,9635,12816,13090,274,14,False,False,False
+h5,False,SCA1,153590,4865,148725,151906,161541,-9635,-12816,503,8454,14,False,False,False
+h5,True,WT,164722,0,164722,161541,161541,0,3181,3181,0,14,False,False,False
+h5,True,SCA1,153590,4865,148725,151906,151906,0,-3181,1684,0,14,False,False,False
+notebook,False,WT,161541,0,161541,161541,151906,9635,9635,9991,356,14,False,False,False
+notebook,False,SCA1,156771,4865,151906,151906,161541,-9635,-9635,1007,5777,14,False,False,False
+notebook,True,WT,161541,0,161541,161541,161541,0,0,236,236,14,False,False,False
+notebook,True,SCA1,156771,4865,151906,151906,151906,0,0,4865,0,14,True,True,False

@@ -1,0 +1,32 @@
+{
+  "checked": "2026-12-15 04:36:52 UTC",
+  "mode": "GitHub connector, public author repository default branch, lines 1-270",
+  "sha": "1afd4a2aed40ae7d0d470af950bca6a0445bbea9",
+  "display_url": "https://github.com/ChrLeeee/SCA1_snRNAseq_CB/blob/main/Mouse/220325%20genotype%20correction%20and%20imputation.ipynb",
+  "records": [
+    {
+      "line": 18,
+      "source": "    \"- 30wk WT: 5812, #5822, 58232\\n\","
+    },
+    {
+      "line": 19,
+      "source": "    \"- 30wk SCA1: #58231, 58241, 58242\""
+    },
+    {
+      "line": 131,
+      "source": "    \"    fname='211027_mouse.h5ad' # for full, can maybe get away with ~300G\\n\","
+    },
+    {
+      "line": 165,
+      "source": "    \"      '5812', '5822', '58232']   #30wk 58231 -> 5822\\n\","
+    },
+    {
+      "line": 170,
+      "source": "    \"        '58231', '58241', '58242'] #30wk 5822 -> 58231\\n\","
+    },
+    {
+      "line": 179,
+      "source": "    \"adata.obs['genotype']=genotype\\n\","
+    }
+  ]
+}

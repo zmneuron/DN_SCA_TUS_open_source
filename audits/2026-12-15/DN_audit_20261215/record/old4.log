@@ -1,0 +1,69 @@
+ version selection   n  seeds  assigned  loaded  hit  no_error
+standard       all  70      6        70      64   54         6
+standard      main  60      6        60      57   47         3
+standard  main_new  33      3        33      33   26         0
+standard   main_MP  24      6        24      23   19         1
+ precise       all 103      7       103     103  103         0
+ precise      main  71      7        71      71   71         0
+ precise  main_new  44      4        44      44   44         0
+ precise   main_MP  29      7        29      29   29         0
+version condition     N   n_syn    population  n  events_in_window         Hz
+ column     no_MF 31237  649480 purkinje_cell 99              6540  82.575758
+ column      task 31237  649480 purkinje_cell 99             14580 184.090909
+    mli     no_MF 31683 1538248 purkinje_cell 99              6520  82.323232
+    mli      task 31683 1538248 purkinje_cell 99             13781 174.002525
+              size  sum
+kind                   
+connectivity    15    0
+placement        5    0
+                                    key  count_healthy  count_sca  same_ordered_hash
+                          purkinje_cell            360        360              False
+                         io_to_purkinje            360        360              False
+               mossy_fibers_to_purkinje          12600      12600              False
+purkinje_to_dn_excitatory_glutamatergic          11250      10125              False
+    purkinje_to_dn_inhibitory_gabaergic           5215       4608              False
+runtime SCA comparison 25
+Revision table 149 Counter({'no_identified_injection_change': 68, 'requires_selective_rerun': 43, 'not_assessed_no_raw_output': 22, 'insufficient_source_metadata': 16}) Counter({'available': 125, 'no_raw_output': 22, 'unreliable_or_incomplete_metadata': 2})
+field metadata {'simulation_kind': 'deterministic_fixture', 'has_reference': False, 'formal_use': False, 'peak': 277.2015075683594, 'avg_to_pulse_ratio': 0.05}
+Asset matches 207 207 runtime effective reversal readback record 0 of 270
+distinct sequences 170
+action       no_identified_injection_change  requires_selective_rerun
+protocol                                                             
+biphasic                                  3                         6
+enhancement                               9                         0
+suppression                               3                         6
+   protocol                   condition                                                same_all_10_as
+   biphasic                   NO-IO-off                                                              
+   biphasic                     all-off                                                              
+   biphasic                 direct-only                                sensory-all-off|tonic-GABA-off
+   biphasic         direct-plus-sensory                                                              
+   biphasic fast-mechano-excitation-off                                                              
+   biphasic           potassium-AHP-off                                                              
+   biphasic             sensory-all-off                                    direct-only|tonic-GABA-off
+   biphasic                sensory-only                                                              
+   biphasic              tonic-GABA-off                                   direct-only|sensory-all-off
+enhancement                   NO-IO-off                                                              
+enhancement                     all-off                                   fast-mechano-excitation-off
+enhancement                 direct-only              potassium-AHP-off|sensory-all-off|tonic-GABA-off
+enhancement         direct-plus-sensory                                                              
+enhancement fast-mechano-excitation-off                                                       all-off
+enhancement           potassium-AHP-off                    direct-only|sensory-all-off|tonic-GABA-off
+enhancement             sensory-all-off                  direct-only|potassium-AHP-off|tonic-GABA-off
+enhancement                sensory-only                                                              
+enhancement              tonic-GABA-off                 direct-only|potassium-AHP-off|sensory-all-off
+suppression                   NO-IO-off                                                              
+suppression                     all-off                                                tonic-GABA-off
+suppression                 direct-only fast-mechano-excitation-off|potassium-AHP-off|sensory-all-off
+suppression         direct-plus-sensory                                                              
+suppression fast-mechano-excitation-off                 direct-only|potassium-AHP-off|sensory-all-off
+suppression           potassium-AHP-off       direct-only|fast-mechano-excitation-off|sensory-all-off
+suppression             sensory-all-off     direct-only|fast-mechano-excitation-off|potassium-AHP-off
+suppression                sensory-only                                                              
+suppression              tonic-GABA-off                                                       all-off
+   protocol interval  mean_nonadditive_hz       low     high  affected_of_four
+   biphasic   during             0.177778 -0.499556 0.845333                 2
+   biphasic     post             0.304222  0.145778 0.486672                 2
+enhancement   during             0.101333 -0.746667 0.881778                 0
+enhancement     post            -0.138000 -0.454672 0.174683                 0
+suppression   during            -0.051852 -0.285044 0.154074                 2
+suppression     post             0.203556 -0.139560 0.571031                 2

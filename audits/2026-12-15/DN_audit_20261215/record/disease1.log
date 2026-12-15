@@ -1,0 +1,43 @@
+input metadata 318312 30 2
+batch        gsm timepoint   h5 notebook   S1  GEO  h5_disagrees  all_nuclei  S1_nuclei  dcn
+ 5822 GSM7864627      30wk SCA1       WT   WT   WT          True       10670      10670   18
+58231 GSM7864629      30wk   WT     SCA1 SCA1 SCA1          True       13851      13851   62
+clusters 14 exact reversal after correction 0
+cluster  S1_WT  S1_SCA1  genotype_WT  genotype_SCA1  genotype_raw_error  genotype_reverse_error  author_WT  author_SCA1  author_raw_error  author_reverse_error
+    DCN    590     1887         1915            598                2614                      36       1871          642              2526                    68
+matched 2513 ['nucleus_index']
+DCN categories {'coarse_excitatory_compatible': 941, 'coarse_inhibitory_compatible': 673, 'marker_undetected': 620, 'mixed_marker': 279}
+matched 1020 ['batch', 'gene']
+matched 540 ['batch', 'outcome_family', 'outcome']
+matched 578 ['metadata_mapping', 'low_nucleus_exclusion', 'gene', 'timepoint']
+matched 75 ['outcome_family', 'outcome', 'timepoint']
+gene30_all all paired reversed zero_changed magnitude_changed original_est other_est 34 34 13 0 32 34 34
+gene30_filtered all paired reversed zero_changed magnitude_changed original_est other_est 34 0 0 0 0 34 0
+marker30 all paired reversed zero_changed magnitude_changed original_est other_est 18 11 4 0 10 12 11
+h5 bulk n/large/robust/min_p/min_q 170 42 79 0.1 0.47222222222222227 markers n/min_p/min_q 75 0.1 0.25
+robust_not_same_as_drop_one_in_total 21 17
+algebraic zeros 8
+category_sensitivity_h5 all paired reversed zero_changed magnitude_changed original_est other_est 20 13 2 0 5 13 20
+table bulk n/large/robust/min_p/min_q 170 40 81 0.1 0.47222222222222227 markers n/min_p/min_q 74 0.1 0.25
+robust_not_same_as_drop_one_in_total 16 16
+algebraic zeros 8
+category_sensitivity_table all paired reversed zero_changed magnitude_changed original_est other_est 20 12 2 0 4 12 20
+eLife controls sizes and exact triple matches 33 27 0
+Traceback (most recent call last):
+  File "/root/work/DN_audit_20261215/tests/disease/audit.py", line 202, in <module>
+    same(pub,earlier,['gene','timepoint'],['log2_fold_change_sca1_vs_wt','emd_sca1_vs_wt','source_p_value','source_corrected_p_value'],['source_direction','strict_publisher_style_signal'])
+  File "/root/work/DN_audit_20261215/tests/disease/audit.py", line 20, in same
+    for col in nums:like(x[col].to_numpy(),y[col].to_numpy())
+  File "/root/work/DN_audit_20261215/tests/disease/audit.py", line 16, in like
+    def like(x,y):np.testing.assert_allclose(x,y,rtol=0,atol=1.e-7,equal_nan=True)
+  File "/root/work/DN_SCA_TUS_open_source/.venv/lib/python3.10/site-packages/numpy/testing/_private/utils.py", line 1504, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/root/work/DN_SCA_TUS_open_source/.venv/lib/python3.10/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/root/work/DN_SCA_TUS_open_source/.venv/lib/python3.10/site-packages/numpy/testing/_private/utils.py", line 742, in assert_array_compare
+    val = comparison(x, y)
+  File "/root/work/DN_SCA_TUS_open_source/.venv/lib/python3.10/site-packages/numpy/testing/_private/utils.py", line 1499, in compare
+    return np.core.numeric.isclose(x, y, rtol=rtol, atol=atol,
+  File "/root/work/DN_SCA_TUS_open_source/.venv/lib/python3.10/site-packages/numpy/core/numeric.py", line 2348, in isclose
+    xfin = isfinite(x)
+TypeError: ufunc 'isfinite' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''

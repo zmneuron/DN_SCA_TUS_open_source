@@ -1,0 +1,32 @@
+ version selection   n  seeds  assigned  loaded  hit  no_error
+standard       all  70      6        70      64   54         6
+standard      main  60      6        60      57   47         3
+standard  main_new  33      3        33      33   26         0
+standard   main_MP  24      6        24      23   19         1
+ precise       all 103      7       103     103  103         0
+ precise      main  71      7        71      71   71         0
+ precise  main_new  44      4        44      44   44         0
+ precise   main_MP  29      7        29      29   29         0
+version condition     N   n_syn    population  n  events_in_window         Hz
+ column     no_MF 31237  649480 purkinje_cell 99              6540  82.575758
+ column      task 31237  649480 purkinje_cell 99             14580 184.090909
+    mli     no_MF 31683 1538248 purkinje_cell 99              6520  82.323232
+    mli      task 31683 1538248 purkinje_cell 99             13781 174.002525
+              size  sum
+kind                   
+connectivity    15    0
+placement        5    0
+                                    key  count_healthy  count_sca  same_ordered_hash
+                          purkinje_cell            360        360              False
+                         io_to_purkinje            360        360              False
+               mossy_fibers_to_purkinje          12600      12600              False
+purkinje_to_dn_excitatory_glutamatergic          11250      10125              False
+    purkinje_to_dn_inhibitory_gabaergic           5215       4608              False
+runtime SCA comparison 25
+Revision table 149 Counter({'no_identified_injection_change': 68, 'requires_selective_rerun': 43, 'not_assessed_no_raw_output': 22, 'insufficient_source_metadata': 16}) Counter({'available': 125, 'no_raw_output': 22, 'unreliable_or_incomplete_metadata': 2})
+Traceback (most recent call last):
+  File "/root/work/DN_audit_20261215/tests/main/old.py", line 127, in <module>
+    for native,prot in [('tus_max_pressure_kpa','pressure_peak_kpa'),('prf_hz','prf_hz'),('duty_cycle','duty_cycle'),('carrier_freq_hz','carrier_freq_hz')]:close(a[native],obs['stimulation'][prot])
+  File "/root/work/DN_audit_20261215/tests/main/old.py", line 14, in close
+    assert abs(float(a)-float(b))<=1e-7,(a,b)
+AssertionError: (200.0, 100.0)

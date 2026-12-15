@@ -1,0 +1,7 @@
+id,scaffold,seed,on,method,kPa,prf,duty,w__purkinje_to_dn_excitatory_glutamatergic,w__purkinje_to_dn_inhibitory_gabaergic,I_e__dn_inhibitory_gabaergic
+mainline.normal,assets/scaffolds/dentate_nucleus_20260107.hdf5,26040800,False,,,,,-0.8,-0.1,180
+mainline.sca,assets/scaffolds/dentate_nucleus_20260108SCA.hdf5,26041800,False,,,,,-1.2,-0.1,180
+mainline.healthy_tus,assets/scaffolds/dentate_nucleus_20260107.hdf5,26042800,True,sonic_surrogate,60,700,0.3,-0.8,-0.1,180
+mainline.sca_tus_overlay,assets/scaffolds/dentate_nucleus_20260108SCA.hdf5,26043800,True,sonic_biophysical_lookup,200,1000,0.9,-1.18,-0.15,192.5
+research.sca_state_regularized_ataxia_v1,assets/scaffolds/dentate_nucleus_20260108SCA.hdf5,26073000,False,,,,,-1.2,-0.1,180
+research.sca_state_pause_prone_sca1_v1,assets/scaffolds/dentate_nucleus_20260107.hdf5,26073000,False,,,,,-1.2,-0.1,180

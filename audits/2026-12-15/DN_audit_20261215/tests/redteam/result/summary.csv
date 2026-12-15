@@ -1,0 +1,16 @@
+control,n,native_hit,control_hit,same_hit_class,same_rung,within_mm,within_ms,joint,all_rungs_equal,all_joint
+copy_sham,8,5,4,7,7,6,2,2,False,False
+copy_sham_base,4,2,2,4,4,4,2,2,True,False
+copy_sham_fine,4,3,2,3,3,2,0,0,False,False
+copy_sham_-1.5,4,2,2,4,4,3,1,1,True,False
+copy_sham_1.5,4,3,2,3,3,3,1,1,False,False
+sham_motor,8,5,4,7,7,5,4,3,False,False
+nominal_real,8,5,4,7,7,6,3,3,False,False
+nominal_sham,4,2,2,4,4,4,4,4,True,True
+Lat_swap,8,5,5,8,8,8,8,8,True,True
+Lat_swap_real,4,3,3,4,4,4,4,4,True,True
+Lat_swap_sham,4,2,2,4,4,4,4,4,True,True
+Lat_swap_fine,4,3,3,4,4,4,4,4,True,True
+phase_swap,4,3,3,2,2,2,0,0,False,False
+phase_swap_real,2,2,1,1,1,1,0,0,False,False
+phase_swap_sham,2,1,2,1,1,1,0,0,False,False

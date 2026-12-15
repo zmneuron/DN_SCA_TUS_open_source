@@ -1,0 +1,21 @@
+Windows {'enhancement': {'pre': [1000.0, 2000.0], 'during': [2000.0, 2250.0], 'post': [2250.0, 4250.0]}, 'biphasic': {'pre': [1000.0, 2000.0], 'during': [2000.0, 2500.0], 'post': [2500.0, 4500.0]}, 'suppression': {'pre': [1000.0, 2000.0], 'during': [2000.0, 3500.0], 'post': [3500.0, 6000.0]}} raw files 270 unlisted runs/enhancement/fast-mechano-excitation-off/20260728T162528Z-research-open_data_dn_tus_hypothesis_v1 n_h5=0 worker_result=True
+runs/suppression/tonic-GABA-off/20260728T162529Z-research-open_data_dn_tus_hypothesis_v1 n_h5=0 worker_result=True
+
+   protocol           condition  during  during_lo  during_hi    post  post_lo  post_hi
+   biphasic         direct-only  4.4533     3.8649     5.1041 -0.9869  -1.1964  -0.7871
+   biphasic direct-plus-sensory 18.7404    18.3404    19.1698 -0.1776  -0.5469   0.1682
+   biphasic        sensory-only 14.1093    13.6827    14.5538  0.5051   0.2482   0.7393
+enhancement         direct-only  6.5618     6.1084     7.0827  0.1660  -0.0593   0.3818
+enhancement direct-plus-sensory 15.2693    14.6187    15.9396  1.2300   0.9880   1.4689
+enhancement        sensory-only  8.6062     7.9271     9.2907  1.2020   0.9055   1.5098
+suppression         direct-only -2.5683    -2.7804    -2.3520 -1.9909  -2.2460  -1.7589
+suppression direct-plus-sensory 10.4148    10.2190    10.6219 -1.3522  -1.6949  -1.0565
+suppression        sensory-only 13.0350    12.8557    13.2317  0.4352   0.2096   0.6649
+biphasic |sensory| / |direct| 3.168263473053891
+enhancement |sensory| / |direct| 1.3115686805743705
+suppression |sensory| / |direct| 5.075334563913243
+enhancement fast-mechano-excitation-off signed reduction 1.0
+suppression tonic-GABA-off signed reduction 1.0
+biphasic fast-mechano-excitation-off signed reduction 1.3668662674650693
+biphasic potassium-AHP-off signed reduction 1.0301733843728909
+v17 mean Hz 24.514285714285712 CI [24.4        24.62857143] positive 10

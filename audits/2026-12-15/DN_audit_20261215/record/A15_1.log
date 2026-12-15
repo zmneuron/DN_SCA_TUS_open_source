@@ -1,0 +1,24 @@
+DN26 n, pass, required [(6, 5, 5), (10, 10, 9)]
+         cell             metric  normal  sca  stim  strict_distance_gain  strict_gain reported_closer  pairs_closer  pairs_tied  pairs_farther  mean_vs_median_max
+Purkinje Cell endpoint_median_hz    57.5 25.0  45.0                  20.0         True            True            10           0              0                 0.0
+DN Excitatory endpoint_median_hz    47.5 60.0  52.5                   7.5         True            True            10           0              0                 1.0
+DN Inhibitory endpoint_median_hz     2.5  2.5   2.5                   0.0        False            True             1           9              0                 0.5
+Traceback (most recent call last):
+  File "/root/work/DN_audit_20261215/tests/legacy/audit.py", line 52, in <module>
+    for k in ['dn_e_rate_hz','dn_i_local_rate_hz','dn_i_no_rate_hz']:verify(row[p+'_'+k],record[k])
+  File "/root/work/DN_audit_20261215/tests/legacy/audit.py", line 13, in verify
+    def verify(a,b):np.testing.assert_allclose(a,b,rtol=0,atol=1e-7)
+  File "/root/work/DN_SCA_TUS_open_source/.venv/lib/python3.10/site-packages/numpy/testing/_private/utils.py", line 1504, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/root/work/DN_SCA_TUS_open_source/.venv/lib/python3.10/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/root/work/DN_SCA_TUS_open_source/.venv/lib/python3.10/site-packages/numpy/testing/_private/utils.py", line 797, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=0, atol=1e-07
+
+Mismatched elements: 1 / 1 (100%)
+Max absolute difference: 3.76253489e-07
+Max relative difference: 7.74740097e-09
+ x: array(48.565124)
+ y: array(48.565124)

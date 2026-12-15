@@ -1,0 +1,10 @@
+8e738e140b3002a2d97d76c1681490462089f64c kwave/kspaceFirstOrder.py 94352d2f1b922abd9b19455602ba827b8ef7fbdf
+8e738e140b3002a2d97d76c1681490462089f64c kwave/solvers/kspace_solver.py 0ec70ce4326e9624c828b9ff7b85a58285df0f44
+Traceback (most recent call last):
+  File "/root/work/DN_audit_20261215/tests/acoustic/audit.py", line 57, in <module>
+    for shape in ((3,5),(4,5,7)):roundtrip(shape,2,'tag_'+str(len(shape))+'d')
+  File "/root/work/DN_audit_20261215/tests/acoustic/audit.py", line 36, in roundtrip
+    scope['_setup_sensor_mask'](state)
+  File "/root/work/DN_audit_20261215/tests/acoustic/input/research/kwave_runtime/source/k-wave-python/kwave/solvers/kspace_solver.py", line 323, in _setup_sensor_mask
+    if record_start_raw > self.Nt:
+AttributeError: 'types.SimpleNamespace' object has no attribute 'Nt'

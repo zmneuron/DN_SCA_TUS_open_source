@@ -1,0 +1,115 @@
+{
+  "checks": {
+    "reported_values_checked": true,
+    "examples": {
+      "early_margin_ms": [
+        15.85,
+        16.05,
+        34.7,
+        8.0,
+        37.25,
+        37.875,
+        19.775,
+        7.4
+      ],
+      "conflict_batches": [
+        "5822",
+        "58231"
+      ],
+      "gene_sign_reversals": 13,
+      "condition_ratios": [
+        1.312,
+        5.075,
+        3.168
+      ]
+    }
+  },
+  "inventory": {
+    "replay_rounds": [
+      61,
+      79,
+      103,
+      103,
+      112,
+      117
+    ],
+    "final_sections": {
+      "main": 61,
+      "prehistory": 5,
+      "disease": 13,
+      "legacy": 15,
+      "acoustic": 9,
+      "robustness": 9,
+      "pc_calibration": 5
+    },
+    "reader_datasets": 126,
+    "roster_checks": [
+      32,
+      5,
+      7,
+      6,
+      2,
+      1
+    ],
+    "restoration_suite": 208,
+    "input_roster": {
+      "copies": 7949,
+      "paths": 7939,
+      "hashes": 4510,
+      "bytes": 36077601041
+    },
+    "article_roster": [
+      59,
+      63,
+      28
+    ],
+    "full_local_article_hashes": true
+  },
+  "links": {
+    "counts": {
+      "tables": 38,
+      "table_lines": 268,
+      "local_links": 441,
+      "external_links": 58,
+      "line_locations_checked": 46
+    },
+    "issues": 29,
+    "per_file": {
+      "独立科研审查报告.md": {
+        "tables": 5,
+        "table_lines": 36,
+        "local_links": 21,
+        "external_links": 5
+      },
+      "01_健康闭环与因果审查.md": {
+        "local_links": 60,
+        "tables": 6,
+        "table_lines": 41
+      },
+      "02_零超声疾病与刺激审查.md": {
+        "local_links": 134,
+        "tables": 10,
+        "table_lines": 48,
+        "line_locations_checked": 25,
+        "external_links": 8
+      },
+      "03_原始文献核查.md": {
+        "local_links": 37,
+        "tables": 5,
+        "table_lines": 45,
+        "external_links": 45,
+        "line_locations_checked": 21
+      },
+      "04_问题分级与修正复审.md": {
+        "local_links": 42,
+        "tables": 6,
+        "table_lines": 50
+      },
+      "05_执行与复现.md": {
+        "local_links": 147,
+        "tables": 6,
+        "table_lines": 48
+      }
+    }
+  }
+}

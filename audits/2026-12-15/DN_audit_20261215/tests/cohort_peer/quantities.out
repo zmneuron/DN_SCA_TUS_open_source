@@ -1,0 +1,53 @@
+v28 animal rows 1020 batches 30 genes 34 max log2 error 1.7763568394002505e-15 zeros 72
+Matched keys 578 archived 578
+wt_absdiff max 1.7763568394002505e-15 over tol 0
+sca_absdiff max 1.7763568394002505e-15 over tol 0
+effect_absdiff max 3.552713678800501e-15 over tol 0
+exact_p_absdiff max 0.0 over tol 0
+bh_q_absdiff max 0.0 over tol 0
+robust_disagrees_single 64
+trend_disagrees_single 27
+robust_disagrees_both 0
+trend_disagrees_both 0
+direction vs archived Counter({('down', 'down'): 339, ('up', 'up'): 237, ('zero', 'zero'): 2})
+5wk Counter({'same': 34}) max delta Abat 0.0
+12wk Counter({'same': 33, 'zero': 1}) max delta Abat 0.0
+18wk Counter({'same': 34}) max delta Abat 0.0
+24wk Counter({'same': 34}) max delta Abat 0.0
+30wk Counter({'same': 21, 'flip': 13}) max delta Gabra5 2.5321028301911617
+all Counter({'same': 156, 'flip': 13, 'zero': 1}) max delta Gabra5 2.5321028301911617
+flip [('30wk', 'Best1'), ('30wk', 'Gabra4'), ('30wk', 'Gabra5'), ('30wk', 'Gabra6'), ('30wk', 'Gabrb2'), ('30wk', 'Gabrd'), ('30wk', 'Kcnk2'), ('30wk', 'Kcnk4'), ('30wk', 'Kcnma1'), ('30wk', 'Kcnq3'), ('30wk', 'Kcnq5'), ('30wk', 'Maob'), ('30wk', 'Slc6a1')]
+zero [('12wk', 'Piezo1')]
+large 30wk H5 True author False ['Gabra4', 'Gabra5', 'Gabrd', 'Hcn3', 'Hcn4', 'Trpc6']
+large 30wk H5 False author True ['Cacna1h', 'Kcnn2', 'Kcnn3', 'Trpc3']
+large 30wk H5 True author True ['Kcnn1', 'Piezo2']
+robust 30wk H5 True author False ['Abat', 'Gabra4', 'Gabra5', 'Gabrd', 'Hcn1', 'Hcn2', 'Hcn3', 'Hcn4', 'Trpc6']
+robust 30wk H5 False author True ['Cacna1h', 'Gabra6', 'Gabrb1', 'Gabrb3', 'Kcnk2', 'Kcnma1', 'Kcnn2', 'Kcnn3', 'Slc6a1', 'Trpc1', 'Trpc3']
+robust 30wk H5 True author True ['Cacna1i', 'Kcnk10', 'Kcnn1', 'Piezo2']
+Publication missing {('30', 'Best1'), ('12', 'Piezo1')}
+discordance flag mismatch 18wk Kcnk4 down  -1.1960325957352147 False
+discordance flag mismatch 30wk Piezo1 down  -1.03277824893797 False
+discordance flag mismatch 30wk Cacna1h up  0.8148364865435533 False
+discordance flag mismatch 30wk Piezo2 up  1.420713206814197 False
+Source matching h5 all 118 / 168 zero 0
+Source matching h5 strict 7 / 7 zero 0
+Source matching h5 h5_robust 69 / 79 zero 0
+Source matching h5 h5_large 36 / 42 zero 0
+Source matching author all 122 / 168 zero 0
+Source matching author strict 7 / 7 zero 0
+Source matching author author_robust 74 / 81 zero 0
+Source matching author author_large 38 / 40 zero 0
+strict subset [('5wk', 'Gabrb2', 'down', 'down', True), ('5wk', 'Cacna1g', 'down', 'down', True), ('12wk', 'Gabrb2', 'down', 'down', True), ('18wk', 'Gabrb2', 'down', 'down', True), ('24wk', 'Kcnn2', 'down', 'down', True), ('18wk', 'Kcnn2', 'up', 'up', False), ('24wk', 'Gabrb2', 'up', 'up', True)]
+v31 animal rows 540 outcomes 18 age-outcome grid 90 nonfinite or empty 0 under5 86 eligible 454
+v31 archived 75 p 0.1 q 0.25 q05 0 pair sizes Counter({('3', '3'): 54, ('3', '2'): 13, ('2', '2'): 8})
+v31 author group-size eligibility only 74 min p lower 0.1
+v31 eligibility changes [('category_fraction', 'marker_undetected', '30wk', True, False)]
+Source missing log2FC [('18wk', 'Kcnk4'), ('18wk', 'Piezo1'), ('30wk', 'Piezo1'), ('30wk', 'Cacna1h'), ('30wk', 'Piezo2')]
+Source direction vs finite log2FC disagreements []
+Archived v30 match count 114 n 168 failures to reproduce using missing=false 0
+Source log2 mapping h5 all finite agreement 114 / 163 absent 5 of 168
+Source log2 mapping h5 strict finite agreement 7 / 7 absent 0 of 7
+Source log2 mapping h5 h5_robust finite agreement 67 / 77 absent 2 of 79
+Source log2 mapping author all finite agreement 118 / 163 absent 5 of 168
+Source log2 mapping author strict finite agreement 7 / 7 absent 0 of 7
+Source log2 mapping author author_robust finite agreement 71 / 78 absent 3 of 81

@@ -1,0 +1,42 @@
+input metadata 318312 30 2
+batch        gsm timepoint   h5 notebook   S1  GEO  h5_disagrees  all_nuclei  S1_nuclei  dcn
+ 5822 GSM7864627      30wk SCA1       WT   WT   WT          True       10670      10670   18
+58231 GSM7864629      30wk   WT     SCA1 SCA1 SCA1          True       13851      13851   62
+clusters 14 exact reversal after correction 0
+cluster  S1_WT  S1_SCA1  genotype_WT  genotype_SCA1  genotype_raw_error  genotype_reverse_error  author_WT  author_SCA1  author_raw_error  author_reverse_error
+    DCN    590     1887         1915            598                2614                      36       1871          642              2526                    68
+matched 2513 ['nucleus_index']
+DCN categories {'coarse_excitatory_compatible': 941, 'coarse_inhibitory_compatible': 673, 'marker_undetected': 620, 'mixed_marker': 279}
+matched 1020 ['batch', 'gene']
+matched 540 ['batch', 'outcome_family', 'outcome']
+matched 578 ['metadata_mapping', 'low_nucleus_exclusion', 'gene', 'timepoint']
+matched 75 ['outcome_family', 'outcome', 'timepoint']
+gene30_all all paired reversed zero_changed magnitude_changed original_est other_est 34 34 13 0 32 34 34
+gene30_filtered all paired reversed zero_changed magnitude_changed original_est other_est 34 0 0 0 0 34 0
+marker30 all paired reversed zero_changed magnitude_changed original_est other_est 18 11 4 0 10 12 11
+h5 bulk n/large/robust/min_p/min_q 170 42 79 0.1 0.47222222222222227 markers n/min_p/min_q 75 0.1 0.25
+robust_not_same_as_drop_one_in_total 21 17
+algebraic zeros 8
+category_sensitivity_h5 all paired reversed zero_changed magnitude_changed original_est other_est 20 13 2 0 5 13 20
+table bulk n/large/robust/min_p/min_q 170 40 81 0.1 0.47222222222222227 markers n/min_p/min_q 74 0.1 0.25
+robust_not_same_as_drop_one_in_total 16 16
+algebraic zeros 8
+category_sensitivity_table all paired reversed zero_changed magnitude_changed original_est other_est 20 12 2 0 4 12 20
+eLife controls sizes and exact triple matches 33 27 0
+numeric typing log2_fold_change_sca1_vs_wt object non-numeric ['#NAME?']
+numeric typing emd_sca1_vs_wt float64 non-numeric []
+numeric typing source_p_value float64 non-numeric []
+numeric typing source_corrected_p_value float64 non-numeric []
+matched 168 ['gene', 'timepoint']
+h5 both numeric matches/n 114 163
+h5 S4 archive-algorithm all matched/all and strict matched/strict 114 168 7 7 robust aligned/n 67 79
+table both numeric matches/n 118 163
+table S4 archive-algorithm all matched/all and strict matched/strict 118 168 7 7 robust aligned/n 71 81
+   gene timepoint  h5_delta  table_delta  h5_agree  table_agree
+ Gabrb2      24wk  0.866069     0.866069      True         True
+  Kcnn2      18wk  0.543765     0.543765      True         True
+ Gabrb2      12wk -1.049243    -1.049243      True         True
+  Kcnn2      24wk -0.659107    -0.659107      True         True
+ Gabrb2      18wk -0.675446    -0.675446      True         True
+ Gabrb2       5wk -0.778951    -0.778951      True         True
+Cacna1g       5wk -1.107048    -1.107048      True         True

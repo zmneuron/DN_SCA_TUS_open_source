@@ -1,0 +1,21 @@
+DN26 n, pass, required [(6, 5, 5), (10, 10, 9)]
+         cell             metric  normal  sca  stim  strict_distance_gain  strict_gain reported_closer  pairs_closer  pairs_tied  pairs_farther  mean_vs_median_max
+Purkinje Cell endpoint_median_hz    57.5 25.0  45.0                  20.0         True            True            10           0              0                 0.0
+DN Excitatory endpoint_median_hz    47.5 60.0  52.5                   7.5         True            True            10           0              0                 1.0
+DN Inhibitory endpoint_median_hz     2.5  2.5   2.5                   0.0        False            True             1           9              0                 0.5
+DN30 scenarios,seeds,accepted,negative 258 258 61 124 overlap 0
+robust                 62
+healthy_cost_pass     253
+off_target_pass       258
+full                   61
+negative_plot_rows    496
+other_plot_rows       475
+full_plot_rows         61
+dtype: int64
+numeric 2322 {'strict': 1829.0, 'explained_by_8g': 2322.0, 'abs_diff': 4.989801496435575e-07}
+DN56-59 actual accepted [0, 0, 0, 0]
+  search    peak_kpa  number_of_maxima first_ix  distance_to_dn_center_mm           mask     dn_p50     pc_p95    ratio
+  domain 2095.984131                 1 24,50,13                 35.507254            air 183.127258 305.652921 1.669074
+   brain  607.949402                 1  10,8,15                  4.454773          brain 183.127258 305.652921 1.669074
+dn_proxy  419.974457                 1 12,13,16                  0.636396 brain|dn_proxy 183.127258 305.652921 1.669074
+fixture deterministic_fixture actual freq 500000.0 max 277.2015075683594

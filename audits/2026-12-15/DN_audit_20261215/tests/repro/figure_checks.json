@@ -1,0 +1,235 @@
+{
+  "base": {
+    "rate": {
+      "PC_L": {
+        "hz": 32.63333333333333,
+        "n": 360,
+        "ms": 38.1
+      },
+      "Lat_to_VL": {
+        "hz": 16.4375,
+        "n": 64,
+        "ms": 36.800000000000004
+      },
+      "VL_R": {
+        "hz": 23.990641276041668,
+        "n": 4096,
+        "ms": 29.55
+      },
+      "CFA_L5ET_R": {
+        "hz": 21.03759765625,
+        "n": 2048,
+        "ms": 36.15
+      },
+      "RF_BS": {
+        "hz": 51.21875,
+        "n": 16,
+        "ms": 20.75
+      },
+      "SpIN": {
+        "hz": 77.87760416666667,
+        "n": 64,
+        "ms": 15.600000000000001
+      },
+      "MN": {
+        "hz": 44.200520833333336,
+        "n": 128,
+        "ms": 19.450000000000003
+      }
+    },
+    "raw_emg_2ms": {
+      "flex": 35.25,
+      "extend": 37.25
+    },
+    "fig3_visible_spikes": []
+  },
+  "fine": {
+    "rate": {
+      "PC_L": {
+        "hz": 32.633796296296296,
+        "n": 360,
+        "ms": 34.875
+      },
+      "Lat_to_VL": {
+        "hz": 16.942708333333332,
+        "n": 64,
+        "ms": 34.825
+      },
+      "VL_R": {
+        "hz": 24.832804361979168,
+        "n": 4096,
+        "ms": 48.2
+      },
+      "CFA_L5ET_R": {
+        "hz": 21.126139322916668,
+        "n": 2048,
+        "ms": 57.25
+      },
+      "RF_BS": {
+        "hz": 54.0625,
+        "n": 16,
+        "ms": 25.675
+      },
+      "SpIN": {
+        "hz": 80.3671875,
+        "n": 64,
+        "ms": 16.6
+      },
+      "MN": {
+        "hz": 44.380208333333336,
+        "n": 128,
+        "ms": 20.225
+      }
+    },
+    "raw_emg_2ms": {
+      "flex": 28.75,
+      "extend": 34.75
+    },
+    "fig3_visible_spikes": [
+      176,
+      53,
+      92,
+      85
+    ]
+  },
+  "matched": [
+    {
+      "seed": 18041,
+      "arm": "native",
+      "a": -1.5,
+      "same_target": false,
+      "time_same": true,
+      "error_same": false
+    },
+    {
+      "seed": 18041,
+      "arm": "native",
+      "a": 1.5,
+      "same_target": false,
+      "time_same": false,
+      "error_same": false
+    },
+    {
+      "seed": 18041,
+      "arm": "nominal",
+      "a": -1.5,
+      "same_target": false,
+      "time_same": true,
+      "error_same": false
+    },
+    {
+      "seed": 18041,
+      "arm": "nominal",
+      "a": 1.5,
+      "same_target": false,
+      "time_same": false,
+      "error_same": false
+    },
+    {
+      "seed": 18042,
+      "arm": "native",
+      "a": -1.5,
+      "same_target": true,
+      "time_same": true,
+      "error_same": true
+    },
+    {
+      "seed": 18042,
+      "arm": "native",
+      "a": 1.5,
+      "same_target": true,
+      "time_same": true,
+      "error_same": false
+    },
+    {
+      "seed": 18042,
+      "arm": "nominal",
+      "a": -1.5,
+      "same_target": true,
+      "time_same": true,
+      "error_same": false
+    },
+    {
+      "seed": 18042,
+      "arm": "nominal",
+      "a": 1.5,
+      "same_target": true,
+      "time_same": true,
+      "error_same": false
+    }
+  ],
+  "sustained_label": [
+    {
+      "grid": "base",
+      "post": 76,
+      "unloaded": 7,
+      "unique_unloaded": 7,
+      "zero": 5,
+      "first_unloaded_after_ms": "46552",
+      "last_load": 21.08831214904785
+    },
+    {
+      "grid": "fine",
+      "post": 76,
+      "unloaded": 59,
+      "unique_unloaded": 34,
+      "zero": 58,
+      "first_unloaded_after_ms": "46416",
+      "last_load": 0.0
+    }
+  ],
+  "assignment": [
+    {
+      "g": "base",
+      "s": 18041,
+      "x_range": [
+        -5.500914051954758,
+        10.678095385725529
+      ],
+      "force_mN": [
+        0.0,
+        195.44555697983492
+      ],
+      "n": 1419
+    },
+    {
+      "g": "base",
+      "s": 18042,
+      "x_range": [
+        -5.173512235396227,
+        4.001544739865627
+      ],
+      "force_mN": [
+        0.0,
+        161.77290455967875
+      ],
+      "n": 427
+    },
+    {
+      "g": "fine",
+      "s": 18041,
+      "x_range": [
+        -3.7547314724844467,
+        5.213653597495187
+      ],
+      "force_mN": [
+        0.0,
+        161.99783408463043
+      ],
+      "n": 698
+    },
+    {
+      "g": "fine",
+      "s": 18042,
+      "x_range": [
+        -8.766425303561931,
+        4.772254613421762
+      ],
+      "force_mN": [
+        0.0,
+        192.00687314428654
+      ],
+      "n": 1232
+    }
+  ]
+}

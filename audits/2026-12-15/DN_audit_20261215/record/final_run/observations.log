@@ -1,0 +1,22 @@
+ radius        split                condition  mice  ntrials  n  defined  unknown  same  one  two  other other_rungs  low_two  high_two
+      3          all              all_windows    11       18 95       60       35     5   35   18      2         3.0 0.189474  0.557895
+      3          all steady_and_between_speed     8       12 33       19       14     0    7   10      2         3.0 0.303030  0.727273
+      3 confirmation              all_windows     5        5 25       11       14     0    6    4      1         3.0 0.160000  0.720000
+      3 confirmation steady_and_between_speed     5        5 12        2       10     0    0    1      1         3.0 0.083333  0.916667
+      3  development              all_windows     5        5 32       23        9     2   15    6      0             0.187500  0.468750
+      3  development steady_and_between_speed     4        4 10        8        2     0    3    5      0             0.500000  0.700000
+      3   historical              all_windows     8        8 38       26       12     3   14    8      1         3.0 0.210526  0.526316
+      3   historical steady_and_between_speed     3        3 11        9        2     0    4    4      1         3.0 0.363636  0.545455
+Encoder inputs, records, total, eligible, mice, nominal/pre500 passing 34 9 37 12 7 5 6
+Cycles 101 {'swing_duration': 57, 'included': 44}
+     version  n  earlier  earlier_tol  numerical_ties    median
+animal_fig1c  6        6            6               0 -0.033080
+    original 44       22           21               1  0.004226
+  hp0_order0 44       33           33               0 -0.043672
+hp200_order2 44       33           33               0 -0.045678
+hp200_order4 44       33           33               0 -0.046017
+hp250_order2 44       31           31               0 -0.046573
+hp250_order4 44       35           35               0 -0.052226
+Transitions {'parent_hit': 2, 'frozen_hit': 7, 'target_changed': 9, 'same_first': 8, 'gain': 7, 'loss': 2, 'acute_changed': 0, 'acute_delivery': 3} same absolute first among gains 6
+gain histories [('base', 18042, -1.5), ('base', 18042, 0.0), ('base', 18042, 1.5), ('fine', 18041, -1.5), ('fine', 18041, 0.0), ('fine', 18041, 1.5), ('fine', 18042, 1.5)]
+Flex first earlier than first actually different population L5 spike + 9 ms 7 8

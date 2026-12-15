@@ -1,0 +1,14 @@
+fixed scale / area m2 / gain pA per kPa / RMSE pA 0.2887323943661972 2.8793103448275864e-08 12.878369905956113 1203.4467556526306
+ P_ac_kPa      FR_Hz  Eq_I_mA_m2  target_eq_pA  stored_line_pA  residual_pA  whole_cell_relative_error  reference_fr_hz  same_fr
+    100.0 466.666667  360.000000   2992.860612     1287.836991 -1705.023621                  -0.569697            710.0    False
+    200.0 596.666667  490.000000   4073.615833     2575.673981 -1497.941852                  -0.367718            710.0    False
+    300.0 660.000000  553.333333   4600.137607     3863.510972  -736.626635                  -0.160131            710.0    False
+    400.0 703.333333  596.666667   4960.389348     5151.347962   190.958615                   0.038497            710.0    False
+    500.0 733.333333  626.666667   5209.794399     6439.184953  1229.390554                   0.235977            710.0    False
+pc_domain             arm  pc_n    min_kpa    max_kpa  threshold_kpa  eligible  excluded  bins  min_midpoint_kpa  max_midpoint_kpa  beyond_pressure_range  exact_table_PC  zero_after_selection  nonzero_request  n_unbinned_pressure_below_50  n_midpoint_below_50
+    healthy_tus   360  59.598825  59.999550           10.0       360         0     1              57.5              57.5                    360               0                     0              360                             0                    0
+sca_tus_overlay   360 198.778720 199.996158          100.0       360         0     1             197.5             197.5                      0               0                     0              360                             0                    0
+pc_bins 2
+pc_clock             arm    ms  nest_resolution_ms  nominal_frequency_hz  nominal_duty  requested_onsets  step_period  step_on  quantized_frequency_hz  quantized_duty  starts  total_on_ms  actual_fraction
+    healthy_tus 400.0                 0.1                 700.0           0.3               280           14        4              714.285714        0.285714     286        114.4            0.286
+sca_tus_overlay 400.0                 0.1                1000.0           0.9               400           10        9             1000.000000        0.900000     400        360.0            0.900

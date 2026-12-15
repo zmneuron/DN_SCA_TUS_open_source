@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/root/work/DN_audit_20261215/tests/disease/membership.py", line 14, in <module>
+    meta=pd.DataFrame({k:col(k) for k in keys})
+  File "/root/work/DN_audit_20261215/tests/disease/membership.py", line 14, in <dictcomp>
+    meta=pd.DataFrame({k:col(k) for k in keys})
+  File "/root/work/DN_audit_20261215/tests/disease/membership.py", line 9, in col
+    p=f['obs/'+n]
+  File "/root/work/DN_SCA_TUS_open_source/.venv/lib/python3.10/site-packages/h5py/_hl/group.py", line 407, in __getitem__
+    return self._get(name)
+  File "h5py/_objects.pyx", line 54, in h5py._objects.with_phil.wrapper
+  File "h5py/_objects.pyx", line 55, in h5py._objects.with_phil.wrapper
+  File "/root/work/DN_SCA_TUS_open_source/.venv/lib/python3.10/site-packages/h5py/_hl/group.py", line 421, in _get
+    oid = h5o.open(self.id, self._e(name), lapl=lapl)
+  File "h5py/_objects.pyx", line 54, in h5py._objects.with_phil.wrapper
+  File "h5py/_objects.pyx", line 55, in h5py._objects.with_phil.wrapper
+  File "h5py/h5o.pyx", line 255, in h5py.h5o.open
+KeyError: "Unable to synchronously open object (object 'pct_counts_mito' doesn't exist)"

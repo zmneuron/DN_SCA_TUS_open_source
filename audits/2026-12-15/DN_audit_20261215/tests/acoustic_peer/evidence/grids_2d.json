@@ -1,0 +1,245 @@
+[
+  {
+    "factor": 4,
+    "shape": [
+      84,
+      95
+    ],
+    "source": {
+      "n": 67,
+      "padded_C_vs_unpadded": 0,
+      "row_misassigned": 0,
+      "first_row_error": null,
+      "delay_misassigned": 0,
+      "delay_steps_minmax": [
+        20,
+        102
+      ],
+      "unique_offsets": 31,
+      "max_abs_delay_error_in_steps": 0
+    },
+    "target_index": [
+      36,
+      46
+    ],
+    "target_in_brain": true,
+    "origin_of_stored_target": [
+      41,
+      5
+    ],
+    "origin_inside_brain": false,
+    "total": 7980,
+    "position_misses": 7978,
+    "brain_count": 1227,
+    "brain_position_misses": 1227,
+    "equal_pressure_values": 2,
+    "roundtrip_exact": true,
+    "stored": {
+      "spacing_mm": 0.30000001192092896,
+      "target_pressure_kpa": 285.09597466793656,
+      "brain_pressure_p50_kpa": 365.12692351065795,
+      "brain_pressure_p95_kpa": 781.1536340361001,
+      "brain_peak_kpa": 2057.7172440440836,
+      "centroid_mm": [
+        -1.0999993582566567,
+        -4.108332080973518
+      ],
+      "centroid_error_mm": 1.6842602899885646,
+      "minus6db_area_mm2": 1.6200001287460353,
+      "global_peak_kpa": 2057.7172440440836
+    },
+    "reindexed": {
+      "spacing_mm": 0.30000001192092896,
+      "target_pressure_kpa": 924.7906016508384,
+      "brain_pressure_p50_kpa": 191.70640672982995,
+      "brain_pressure_p95_kpa": 633.265365087755,
+      "brain_peak_kpa": 934.9090933629653,
+      "centroid_mm": [
+        -1.6338455333159523,
+        -4.3557679882416345
+      ],
+      "centroid_error_mm": 1.8560766003341147,
+      "minus6db_area_mm2": 11.700000929832477,
+      "global_peak_kpa": 2057.7172440440836
+    },
+    "comparison": {
+      "target_pressure_kpa": {
+        "got": 285.09597466793656,
+        "expected": 285.09597466793656,
+        "ok": true
+      },
+      "brain_pressure_p50_kpa": {
+        "got": 365.12692351065795,
+        "expected": 365.12692351065795,
+        "ok": true
+      },
+      "brain_pressure_p95_kpa": {
+        "got": 781.1536340361001,
+        "expected": 781.1536340361001,
+        "ok": true
+      }
+    }
+  },
+  {
+    "factor": 3,
+    "shape": [
+      112,
+      126
+    ],
+    "source": {
+      "n": 89,
+      "padded_C_vs_unpadded": 0,
+      "row_misassigned": 0,
+      "first_row_error": null,
+      "delay_misassigned": 0,
+      "delay_steps_minmax": [
+        20,
+        129
+      ],
+      "unique_offsets": 41,
+      "max_abs_delay_error_in_steps": 0
+    },
+    "target_index": [
+      48,
+      62
+    ],
+    "target_in_brain": true,
+    "origin_of_stored_target": [
+      55,
+      62
+    ],
+    "origin_inside_brain": false,
+    "total": 14112,
+    "position_misses": 14110,
+    "brain_count": 2178,
+    "brain_position_misses": 2178,
+    "equal_pressure_values": 2,
+    "roundtrip_exact": true,
+    "stored": {
+      "spacing_mm": 0.22500000894069672,
+      "target_pressure_kpa": 254.21976962322069,
+      "brain_pressure_p50_kpa": 373.67380904075384,
+      "brain_pressure_p95_kpa": 808.7700002282849,
+      "brain_peak_kpa": 2187.117390661799,
+      "centroid_mm": [
+        0.8812507204711437,
+        -4.518748763948679
+      ],
+      "centroid_error_mm": 3.1987422074595027,
+      "minus6db_area_mm2": 0.6075000482797632,
+      "global_peak_kpa": 2187.117390661799
+    },
+    "reindexed": {
+      "spacing_mm": 0.22500000894069672,
+      "target_pressure_kpa": 1050.995110023278,
+      "brain_pressure_p50_kpa": 172.1546821473324,
+      "brain_pressure_p95_kpa": 704.4249249916985,
+      "brain_peak_kpa": 1056.991316205373,
+      "centroid_mm": [
+        -1.6319993793964382,
+        -4.216498751938344
+      ],
+      "centroid_error_mm": 1.7167969960620417,
+      "minus6db_area_mm2": 10.12500080466272,
+      "global_peak_kpa": 2187.117390661799
+    },
+    "comparison": {
+      "target_pressure_kpa": {
+        "got": 254.21976962322069,
+        "expected": 254.21976962322069,
+        "ok": true
+      },
+      "brain_pressure_p50_kpa": {
+        "got": 373.67380904075384,
+        "expected": 373.67380904075384,
+        "ok": true
+      },
+      "brain_pressure_p95_kpa": {
+        "got": 808.7700002282849,
+        "expected": 808.7700002282849,
+        "ok": true
+      }
+    }
+  },
+  {
+    "factor": 2,
+    "shape": [
+      168,
+      191
+    ],
+    "source": {
+      "n": 133,
+      "padded_C_vs_unpadded": 0,
+      "row_misassigned": 0,
+      "first_row_error": null,
+      "delay_misassigned": 0,
+      "delay_steps_minmax": [
+        20,
+        177
+      ],
+      "unique_offsets": 61,
+      "max_abs_delay_error_in_steps": 0
+    },
+    "target_index": [
+      72,
+      93
+    ],
+    "target_in_brain": true,
+    "origin_of_stored_target": [
+      82,
+      34
+    ],
+    "origin_inside_brain": false,
+    "total": 32088,
+    "position_misses": 32086,
+    "brain_count": 5003,
+    "brain_position_misses": 5003,
+    "equal_pressure_values": 2,
+    "roundtrip_exact": true,
+    "stored": {
+      "spacing_mm": 0.15000000596046448,
+      "target_pressure_kpa": 337.09219333287865,
+      "brain_pressure_p50_kpa": 372.5994247026532,
+      "brain_pressure_p95_kpa": 784.9659225387259,
+      "brain_peak_kpa": 2317.0422360504763,
+      "centroid_mm": [
+        -1.1444438044671656,
+        -4.158332082960342
+      ],
+      "centroid_error_mm": 1.7197664796895937,
+      "minus6db_area_mm2": 0.6075000482797632,
+      "global_peak_kpa": 2317.0422360504763
+    },
+    "reindexed": {
+      "spacing_mm": 0.15000000596046448,
+      "target_pressure_kpa": 1003.3418760597312,
+      "brain_pressure_p50_kpa": 195.99228220408764,
+      "brain_pressure_p95_kpa": 701.0366249143547,
+      "brain_peak_kpa": 1020.0940388244878,
+      "centroid_mm": [
+        -1.716035239309429,
+        -4.249002737293681
+      ],
+      "centroid_error_mm": 1.752847612264793,
+      "minus6db_area_mm2": 11.295000897645968,
+      "global_peak_kpa": 2317.0422360504763
+    },
+    "comparison": {
+      "target_pressure_kpa": {
+        "got": 337.09219333287865,
+        "expected": 337.09219333287865,
+        "ok": true
+      },
+      "brain_pressure_p50_kpa": {
+        "got": 372.5994247026532,
+        "expected": 372.5994247026532,
+        "ok": true
+      },
+      "brain_pressure_p95_kpa": {
+        "got": 784.9659225387259,
+        "expected": 784.9659225387259,
+        "ok": true
+      }
+    }
+  }
+]

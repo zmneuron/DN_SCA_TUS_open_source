@@ -1,0 +1,36 @@
+8e738e140b3002a2d97d76c1681490462089f64c kwave/kspaceFirstOrder.py 94352d2f1b922abd9b19455602ba827b8ef7fbdf
+8e738e140b3002a2d97d76c1681490462089f64c kwave/solvers/kspace_solver.py 0ec70ce4326e9624c828b9ff7b85a58285df0f44
+ factor         order  spacing_mm  target_pressure_kpa  brain_pressure_p50_kpa  brain_pressure_p95_kpa  brain_peak_kpa  focus_centroid_ml_mm  focus_centroid_dv_mm  focus_centroid_error_mm  minus6db_area_mm2
+      4     archive_F       0.300           285.095975              365.126924              781.153634     2057.717244             -1.099999             -4.108332                 1.684260           1.620000
+      4 conditional_C       0.300           924.790602              191.706407              633.265365      934.909093             -1.633846             -4.355768                 1.856077          11.700001
+      3     archive_F       0.225           254.219770              373.673809              808.770000     2187.117391              0.881251             -4.518749                 3.198742           0.607500
+      3 conditional_C       0.225          1050.995110              172.154682              704.424925     1056.991316             -1.631999             -4.216499                 1.716797          10.125001
+      2     archive_F       0.150           337.092193              372.599425              784.965923     2317.042236             -1.144444             -4.158332                 1.719766           0.607500
+      2 conditional_C       0.150          1003.341876              195.992282              701.036625     1020.094039             -1.716035             -4.249003                 1.752848          11.295001
+        order  coarse_factor  fine_factor  pressure_delta_pct  brain_p50_delta_pct  brain_p95_delta_pct  centroid_shift_mm  area_delta_pct  primary_finest  target_ok  centroid_ok  area_ok  all_ok
+    archive_F              4            3           10.830109             2.340798             3.535331           2.023313       62.500000           False      False        False    False   False
+    archive_F              3            2           32.598733             0.287519             2.943244           2.057508        0.000000            True      False        False     True   False
+conditional_C              4            3           13.646820            10.198785            11.236926           0.139281       13.461538           False      False        False    False   False
+conditional_C              3            2            4.534106            13.846617             0.481002           0.090103       11.555556            True       True         True    False   False
+actual 3D lookup grid (28, 51, 32) stored (28, 51, 21) pad counted as retained 10307
+global archived peak was from C index (12, 12, 20)
+          region  voxel_count  recoverable  missing  coverage  identical_address  full_stat_estimable
+all_anatomy_grid        29988        19681    10307  0.656296                  1                False
+             air        24502        15069     9433  0.615011                  1                False
+           brain         2521         2279      242  0.904006                  0                False
+        dn_proxy            4            4        0  1.000000                  0                 True
+        pc_proxy          479          408       71  0.851775                  0                False
+           skull          646          498      148  0.770898                  0                False
+     soft_tissue         2319         1835      484  0.791289                  0                False
+       case     grid  pml  points  correct_via_api  correct_via_project_F  misplaced
+     tag_2d      3x5    2      15               15                      3         12
+     tag_3d    4x5x7    2     140              140                      2        138
+    factor4    84x95   10    7980             7980                      2       7978
+    factor3  112x126   10   14112            14112                      2      14110
+    factor2  168x191   10   32088            32088                      2      32086
+factor12_v2 28x51x32    2   45696            45696                      2      45694
+       case  sources  different_rows  different_delay_ticks  max_abs_delay_tick_error
+    factor4       67               0                      0                       0.0
+    factor3       89               0                      0                       0.0
+    factor2      133               0                      0                       0.0
+factor12_v2      385             370                      0                       0.0

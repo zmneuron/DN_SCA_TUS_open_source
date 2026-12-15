@@ -1,0 +1,142 @@
+{
+  "checked_utc": "2026-12-15T05:48:36.649020+00:00",
+  "zip": "DN_audit_20261215_light.zip",
+  "zip_bytes": 3809769,
+  "sha256": "33690a9ae54089b03367d1107df5751d16434f336eb68d2c0d55fe53c396d581",
+  "content_files": 622,
+  "zip_entries": 623,
+  "checksums_verified_before_and_after": true,
+  "archive_paths_regular": true,
+  "verified_from_clean_extraction": true,
+  "suite_matches_full_directory": true,
+  "package_manifest_sha256": "fd743a9f45ac9a9cde96b21778b7dc4775a582d1433556409b685e964261375f",
+  "receipts": [
+    "start 2026-12-15T05:48:36+00:00 3.10.12 | packaged by conda-forge | (main, Jun 23 2023, 22:28:59) [GCC 12.3.0]",
+    "registered registration.txt 32",
+    "registered first_round.sha256.txt 7",
+    "registered round2.sha256.txt 6",
+    "registered addenda.sha256.txt 2",
+    "registered addendum_acoustic.sha256.txt 1",
+    "registered supplement.sha256.txt 5"
+  ],
+  "quick_verification": {
+    "checks": {
+      "reported_values_checked": true,
+      "examples": {
+        "early_margin_ms": [
+          15.85,
+          16.05,
+          34.7,
+          8.0,
+          37.25,
+          37.875,
+          19.775,
+          7.4
+        ],
+        "conflict_batches": [
+          "5822",
+          "58231"
+        ],
+        "gene_sign_reversals": 13,
+        "condition_ratios": [
+          1.312,
+          5.075,
+          3.168
+        ]
+      }
+    },
+    "inventory": {
+      "replay_rounds": [
+        61,
+        79,
+        103,
+        103,
+        112,
+        117
+      ],
+      "final_sections": {
+        "main": 61,
+        "prehistory": 5,
+        "disease": 13,
+        "legacy": 15,
+        "acoustic": 9,
+        "robustness": 9,
+        "pc_calibration": 5
+      },
+      "reader_datasets": 126,
+      "roster_checks": [
+        32,
+        5,
+        7,
+        6,
+        2,
+        1
+      ],
+      "restoration_suite": 208,
+      "input_roster": {
+        "copies": 7949,
+        "paths": 7939,
+        "hashes": 4510,
+        "bytes": 36077601041
+      },
+      "article_roster": [
+        59,
+        63,
+        28
+      ],
+      "full_local_article_hashes": false
+    },
+    "links": {
+      "counts": {
+        "tables": 38,
+        "table_lines": 268,
+        "local_links": 441,
+        "external_links": 58,
+        "requires_full_archive": 81,
+        "line_locations_checked": 1
+      },
+      "issues": 29,
+      "per_file": {
+        "独立科研审查报告.md": {
+          "tables": 5,
+          "table_lines": 36,
+          "local_links": 21,
+          "external_links": 5
+        },
+        "01_健康闭环与因果审查.md": {
+          "local_links": 60,
+          "requires_full_archive": 12,
+          "tables": 6,
+          "table_lines": 41
+        },
+        "02_零超声疾病与刺激审查.md": {
+          "local_links": 134,
+          "requires_full_archive": 35,
+          "tables": 10,
+          "table_lines": 48,
+          "external_links": 8
+        },
+        "03_原始文献核查.md": {
+          "local_links": 37,
+          "tables": 5,
+          "table_lines": 45,
+          "external_links": 45,
+          "requires_full_archive": 25,
+          "line_locations_checked": 1
+        },
+        "04_问题分级与修正复审.md": {
+          "local_links": 42,
+          "tables": 6,
+          "table_lines": 50,
+          "requires_full_archive": 1
+        },
+        "05_执行与复现.md": {
+          "local_links": 147,
+          "tables": 6,
+          "table_lines": 48,
+          "requires_full_archive": 8
+        }
+      }
+    }
+  }
+}

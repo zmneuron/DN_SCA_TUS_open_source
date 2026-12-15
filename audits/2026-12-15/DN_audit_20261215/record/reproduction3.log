@@ -1,0 +1,33 @@
+start 2026-12-15T05:02:05+00:00 3.10.12 | packaged by conda-forge | (main, Jun 23 2023, 22:28:59) [GCC 12.3.0]
+registered registration.txt 32
+registered first_round.sha256.txt 7
+registered round2.sha256.txt 6
+registered addenda.sha256.txt 2
+input digests match 7795
+additional input digests match disease 23
+additional input digests match legacy 97
+additional input digests match acoustic 16
+new output /tmp/dn_audit_replay_p_t3th7s
+packages {'numpy': '1.26.4', 'pandas': '2.2.2', 'h5py': '3.16.0', 'openpyxl': '3.1.5', 'PyYAML': '6.0.3', 'scipy': '1.13.1'}
+2026-12-15T05:02:32+00:00 V0 exit 0 seconds 1.426
+2026-12-15T05:02:34+00:00 landing exit 0 seconds 1.455
+2026-12-15T05:02:41+00:00 route exit 0 seconds 7.353
+2026-12-15T05:02:42+00:00 replay exit 0 seconds 1.225
+2026-12-15T05:02:43+00:00 observations exit 0 seconds 0.697
+2026-12-15T05:02:54+00:00 history exit 0 seconds 11.351
+2026-12-15T05:02:58+00:00 tus exit 0 seconds 3.384
+2026-12-15T05:03:13+00:00 assign exit 0 seconds 15.23
+2026-12-15T05:03:20+00:00 old exit 0 seconds 7.04
+2026-12-15T05:03:22+00:00 verify_paths exit 0 seconds 1.94
+byte identical 61 / 61 differences []
+2026-12-15T05:03:22+00:00 prehistory baselines exit 0
+2026-12-15T05:03:22+00:00 prehistory crosscheck exit 0
+prehistory output files 5 differences []
+2026-12-15T05:03:31+00:00 disease audit exit 0
+2026-12-15T05:03:32+00:00 disease membership exit 0
+disease output files 13 differences []
+2026-12-15T05:03:43+00:00 legacy audit exit 0
+legacy output files 15 differences []
+2026-12-15T05:03:44+00:00 acoustic audit exit 0
+acoustic output files 9 differences []
+end 2026-12-15T05:03:44+00:00 No model jobs, parameter searches or new validation data.

@@ -1,0 +1,227 @@
+{
+  "frozen_plan": "89fe3b9f730d0fc735422b7a9f1d488c88b6f030b79317533a4a4c6fa44bbc0a",
+  "inputs": "94be0c091dfcec9c0d580eb6889780ac180b3e09721ebb35f8f1165eb5c24dc5",
+  "script": "d248a6b20cc5d2033109b905ee367d306495d72223306914b58c38681fabd03d",
+  "static_cohorts": {
+    "A_development": [
+      "FAA1034570",
+      "FAA1034573",
+      "FAA1034576",
+      "FAA1034666"
+    ],
+    "A_test": [
+      "FAA1034572",
+      "FAA1034575",
+      "FAA1034665"
+    ],
+    "B": [
+      "FAA1034836",
+      "FAA1034837",
+      "FAA1034838",
+      "FAA1034839",
+      "FAA1034840",
+      "FAA1034841",
+      "FAA1034842"
+    ],
+    "B_intersects_A": [],
+    "B_trials": 30,
+    "static_rows": 54,
+    "unique_mice": 10,
+    "unique_mouse_metrics": 27,
+    "B_levels": [
+      "deg0"
+    ]
+  },
+  "earlier_exposure": [
+    {
+      "version": "release",
+      "rows": 54,
+      "same_animal_value_margin": 54,
+      "changed_value_or_margin": 0,
+      "missing": 0,
+      "extra": 0,
+      "overlap_A_mice": 3,
+      "overlap_B_mice": 7
+    },
+    {
+      "version": "elbow_capacity",
+      "rows": 54,
+      "same_animal_value_margin": 54,
+      "changed_value_or_margin": 0,
+      "missing": 0,
+      "extra": 0,
+      "overlap_A_mice": 3,
+      "overlap_B_mice": 7
+    },
+    {
+      "version": "spindle",
+      "rows": 54,
+      "same_animal_value_margin": 54,
+      "changed_value_or_margin": 0,
+      "missing": 0,
+      "extra": 0,
+      "overlap_A_mice": 3,
+      "overlap_B_mice": 7
+    }
+  ],
+  "new_static_test": false,
+  "constant_control": {
+    "margin_mN": 51.19385550826834,
+    "all_cover_range_mN": [
+      188.12678097001967,
+      209.66371901981427
+    ],
+    "absolute_constant_gate": true,
+    "distinguish_by_hit_count": false
+  },
+  "static_crosscheck": [
+    {
+      "grid": "base",
+      "counts": {
+        "F44_mN": 7,
+        "left_share_of_fore": 3,
+        "fore_share_of_feet": 3,
+        "fore_frac": 7,
+        "CoMx_mean": 6
+      },
+      "joint_B_shares": 6,
+      "outside_B": [
+        "FAA1034841"
+      ],
+      "passed": true
+    },
+    {
+      "grid": "fine",
+      "counts": {
+        "F44_mN": 7,
+        "left_share_of_fore": 3,
+        "fore_share_of_feet": 3,
+        "fore_frac": 7,
+        "CoMx_mean": 6
+      },
+      "joint_B_shares": 6,
+      "outside_B": [
+        "FAA1034841"
+      ],
+      "passed": true
+    }
+  ],
+  "behavior": {
+    "parent": {
+      "prefix_counts": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "real_minus_sham_hit_counts": {
+        "-1": 1,
+        "0": 7
+      },
+      "first_rung_changed_real_vs_sham": 1
+    },
+    "spindle": {
+      "prefix_counts": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "real_minus_sham_hit_counts": {
+        "0": 7,
+        "1": 1
+      },
+      "first_rung_changed_real_vs_sham": 1,
+      "vs_previous": {
+        "start_changed": 9,
+        "target_changed": 9,
+        "first_changed": 4,
+        "hit_delta": 5,
+        "sham_hit_delta": 1,
+        "real_hit_delta": 4
+      }
+    },
+    "native": {
+      "prefix_counts": null,
+      "real_minus_sham_hit_counts": {
+        "0": 7,
+        "1": 1
+      },
+      "first_rung_changed_real_vs_sham": 1
+    },
+    "nominal": {
+      "prefix_counts": null,
+      "real_minus_sham_hit_counts": {
+        "0": 8
+      },
+      "first_rung_changed_real_vs_sham": 0,
+      "vs_previous": {
+        "start_changed": 0,
+        "target_changed": 0,
+        "first_changed": 1,
+        "hit_delta": -1,
+        "sham_hit_delta": 0,
+        "real_hit_delta": -1
+      }
+    }
+  },
+  "specific_to_post_perturbation": false,
+  "clock": {
+    "native": {
+      "passed": 0,
+      "pairs": 6
+    },
+    "nominal": {
+      "passed": 0,
+      "pairs": 6
+    },
+    "spindle": {
+      "passed": 0,
+      "pairs": 6
+    }
+  },
+  "nominal_forecast": {
+    "fine18042_positive_same_as_sham": true,
+    "video_native_ms": -209.375,
+    "video_nominal_ms": 0.625,
+    "video_less_than_half": true
+  },
+  "nominal_selection": {
+    "rules": {
+      "reload12": true,
+      "moved8": true,
+      "hit_at_least_7": false,
+      "both_have_hits": true,
+      "clock_above_0": false,
+      "base_abs_delta_le1mm": true,
+      "fine_abs_delta_le1mm": false
+    },
+    "passed": false
+  },
+  "animal_250ms": {
+    "trials": 9,
+    "mice": 8,
+    "intervals": 37,
+    "speed_eligible": 15,
+    "scored": 12,
+    "scored_mice": 7,
+    "missing_mice": [
+      "220716_f65"
+    ],
+    "nominal": {
+      "within": 5,
+      "failed": [
+        "220205_f57",
+        "220507_m90"
+      ],
+      "passed": false
+    },
+    "pre500": {
+      "within": 6,
+      "failed": [
+        "220205_f57"
+      ],
+      "passed": false
+    }
+  }
+}

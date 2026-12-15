@@ -1,0 +1,13 @@
+fields [('batch', 'object'), ('_index', 'object'), ('n_genes_by_counts', 'int32'), ('pmito', 'float32'), ('sub4', 'object')]
+n unique total/index/batch_and_index 318312 318312 318312
+n_genes_by_counts (min,max) 256 13405 pmito (min,max) 0.0 0.1
+missing {'batch': 0, '_index': 0, 'n_genes_by_counts': 0, 'pmito': 0, 'sub4': 0}
+pmito >0.1 0
+       difference  duplicate_obs_index_excess  under200  over10pct  either_qcflag
+batch                                                                            
+65731           1                           0         0          0              0
+65732        4864                           0         0          0              0
+all vs S1 sample level, S1 cluster level and QC flags 318312 313447 313447 0
+total DCN H5 vs S1 2513 2477
+mapped animals {('12wk', 'SCA1'): 3, ('12wk', 'WT'): 3, ('18wk', 'SCA1'): 3, ('18wk', 'WT'): 3, ('24wk', 'SCA1'): 3, ('24wk', 'WT'): 3, ('30wk', 'SCA1'): 3, ('30wk', 'WT'): 3, ('5wk', 'SCA1'): 3, ('5wk', 'WT'): 3}
+author genotype code cell n_obs: ['AnnData object with n_obs × n_vars = 318312 × 26374']

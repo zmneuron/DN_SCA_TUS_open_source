@@ -1,0 +1,26 @@
+*{box-sizing:border-box}
+html,body,div,table,h1,h2,h3,h4,p,ol,ul,figure,blockquote{padding:0;margin:0}
+body{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;color:#192f3a;background:white;font-variant-numeric:tabular-nums;line-break:strict}
+h1,h2,h3,h4{line-height:1.36;color:#102f44;font-weight:700;letter-spacing:-.015em}
+h1{font-size:1.9em}
+h2{font-size:1.57em}
+h3{font-size:1.13em;color:#0a6562;margin:1em 0 .4em}
+p{margin:.63em 0}strong{color:#123e52}
+a{color:#086464;text-underline-offset:3px;text-decoration-thickness:1px}
+table{width:100%;border-collapse:collapse;text-align:left;line-height:1.55;font-size:.91em;margin:.9em 0}
+thead{background:#184358;color:white}
+th,td{padding:.45em .72em;vertical-align:top;border-bottom:1px solid #dce5e6;text-align:left}
+th a{color:white}
+th{text-align:left;font-weight:500}
+tbody tr:nth-child(even){background:#f3f7f7}
+ul,ol{margin:.4em 0 .85em 1.36em}
+li{margin:.4em 0;padding-left:.18em}
+li::marker{color:#126863;font-weight:bold}
+blockquote,.question{border-left:3px solid #b05b31;padding:.54em .9em;background:#fcf6ef;margin:.85em 0}
+blockquote p{margin:.1em 0}
+.trail{color:#496470;font-size:.89em;border-top:1px solid #adc1c7;padding-top:.62em;margin-top:1.1em}
+.local-caption{color:#086260}
+.vote{font-weight:700;white-space:nowrap}
+.keep{color:#00695c}.stop{color:#9b3328}.revise{color:#1b5576}.rebuild{color:#904313}.defer{color:#56626a}
+.timing{margin:.7em 0 1em;line-height:1}
+.timing svg{display:block;width:100%;height:auto}

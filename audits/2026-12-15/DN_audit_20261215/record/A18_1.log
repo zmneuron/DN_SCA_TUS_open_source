@@ -1,0 +1,19 @@
+grid  seed  cmd  n_samples  different_motor_event_ticks  unit_peak  reconstruction_max_abs_error  confirmed  mn_first_different_arrival_ms  first_sample_ms  original_bound_ms  projecting_L5_n  projecting_L5_first_ms  VL_bound_ms  refined_bound_ms  margin_refined_ms  peak_before_original_unit  peak_before_refined_unit
+base 18041 -1.5       4001                          733   0.089286                  1.942890e-16       True                         34.750           35.000             50.850               64                   38.00        40.85            50.850             15.850                   0.878161                  0.878161
+base 18041  1.5       4001                          750   0.089286                  3.608225e-16       True                         34.700           34.750             50.800               64                   37.75        40.55            50.800             16.050                   0.937395                  0.937395
+base 18042 -1.5       4001                          716   0.089286                  1.665335e-16       True                         19.600           19.750             54.450               62                   45.95        47.30            54.950             35.200                   0.894958                  0.894958
+base 18042  1.5       4001                          720   0.089286                  2.359224e-16       True                         46.400           46.500             54.500               62                   46.05        47.35            55.050              8.550                   0.059356                  0.059356
+fine 18041 -1.5       8001                          750   0.089286                  2.914335e-16       True                         28.250           28.375             65.625               64                   57.15        57.85            66.150             37.775                   3.105793                  3.105793
+fine 18041  1.5       8001                          785   0.089286                  3.330669e-16       True                         28.275           28.375             66.250               64                   57.70        59.20            66.700             38.325                   3.574206                  3.574206
+fine 18042 -1.5       8001                          686   0.089286                  3.191891e-16       True                         29.225           29.250             49.025               62                   32.40        39.90            49.025             19.775                   0.968281                  0.968281
+fine 18042  1.5       8001                          776   0.089286                  3.400058e-16       True                         41.575           41.625             49.025               62                   32.05        39.25            49.025              7.400                   0.030886                  0.030886
+                       total  detected  before_original  before_refined
+unit_fraction span_ms                                                  
+0.01          0            8         8                8               8
+              1            8         8                8               8
+0.10          0            8         8                6               6
+              1            8         8                4               4
+0.50          0            8         8                6               6
+              1            8         8                2               2
+1.00          0            8         8                2               2
+              1            8         8                2               2

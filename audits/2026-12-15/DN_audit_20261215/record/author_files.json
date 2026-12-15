@@ -1,0 +1,104 @@
+[
+  {
+    "checked": "2026-12-15 04:41:18 UTC",
+    "sha": "c40ec6c49637ff432ff03ff097e778963baa37e7",
+    "url": "https://github.com/ChrLeeee/SCA1_snRNAseq_CB/blob/main/Mouse/220325%20Downsizing%20and%20DEG.ipynb",
+    "lines": [
+      {
+        "line": 182,
+        "s": "\"    fname='220325_WT_imp.h5ad' # for full, can maybe get away with ~300G\\n\","
+      },
+      {
+        "line": 190,
+        "s": "\"    fname='220325_SCA1_imp.h5ad' # for full, can maybe get away with ~300G\\n\","
+      },
+      {
+        "line": 229,
+        "s": "\"wt5 = wt.obs.loc[wt.obs['timepoint']=='5wk', :].sample(n=18910, replace=False).index.to_list()\\n\","
+      },
+      {
+        "line": 230,
+        "s": "\"wt12 = wt.obs.loc[wt.obs['timepoint']=='12wk', :].sample(n=18910, replace=False).index.to_list()\\n\","
+      },
+      {
+        "line": 231,
+        "s": "\"wt18 = wt.obs.loc[wt.obs['timepoint']=='18wk', :].sample(n=18910, replace=False).index.to_list()\\n\","
+      },
+      {
+        "line": 232,
+        "s": "\"wt24 = wt.obs.loc[wt.obs['timepoint']=='24wk', :].sample(n=18910, replace=False).index.to_list()\\n\","
+      },
+      {
+        "line": 233,
+        "s": "\"wt30 = wt.obs.loc[wt.obs['timepoint']=='30wk', :].sample(n=18910, replace=False).index.to_list()\\n\","
+      },
+      {
+        "line": 244,
+        "s": "\"mut5 = mut.obs.loc[mut.obs['timepoint']=='5wk', :].sample(n=18910, replace=False).index.to_list()\\n\","
+      },
+      {
+        "line": 245,
+        "s": "\"mut12 = mut.obs.loc[mut.obs['timepoint']=='12wk', :].sample(n=18910, replace=False).index.to_list()\\n\","
+      },
+      {
+        "line": 246,
+        "s": "\"mut18 = mut.obs.loc[mut.obs['timepoint']=='18wk', :].sample(n=18910, replace=False).index.to_list()\\n\","
+      },
+      {
+        "line": 247,
+        "s": "\"mut24 = mut.obs.loc[mut.obs['timepoint']=='24wk', :].sample(n=18910, replace=False).index.to_list()\\n\","
+      },
+      {
+        "line": 248,
+        "s": "\"mut30 = mut.obs.loc[mut.obs['timepoint']=='30wk', :].sample(n=18910, replace=False).index.to_list()\\n\","
+      },
+      {
+        "line": 292,
+        "s": "\"sample_wt.write(os.path.join(dfp,'220328_WT_sampling.h5ad'))\\n\","
+      },
+      {
+        "line": 293,
+        "s": "\"sample_mut.write(os.path.join(dfp,'220328_SCA1_sampling.h5ad'))\\n\","
+      },
+      {
+        "line": 321,
+        "s": "\"    fname='220328_WT_sampling.h5ad' # for full, can maybe get away with ~300G\\n\","
+      },
+      {
+        "line": 329,
+        "s": "\"    fname='220328_SCA1_sampling.h5ad' # for full, can maybe get away with ~300G\\n\","
+      },
+      {
+        "line": 438,
+        "s": "\"for i in wt.obs['timepoint'].unique():\\n\","
+      },
+      {
+        "line": 439,
+        "s": "\"    wtt = wt[wt.obs['timepoint']==i,:]\\n\","
+      }
+    ]
+  },
+  {
+    "checked": "2026-12-15 04:41:21 UTC",
+    "sha": "1146266933367aebf5de3f6581013bf13bfbc2aa",
+    "url": "https://github.com/ChrLeeee/SCA1_snRNAseq_CB/blob/main/Mouse/211021%20Clustering%20and%20Dotplot.ipynb",
+    "lines": [
+      {
+        "line": 157,
+        "s": "\"    fname='mouse_wt_imputed.h5ad' # for full, can maybe get away with ~300G\\n\","
+      },
+      {
+        "line": 165,
+        "s": "\"    fname='mouse_sca1_imputed.h5ad' # for full, can maybe get away with ~300G\\n\","
+      },
+      {
+        "line": 192,
+        "s": "\"    fname='211027_mouse.h5ad' # for full, can maybe get away with ~300G\\n\","
+      },
+      {
+        "line": 207,
+        "s": "\"AnnData object with n_obs × n_vars = 318312 × 26374\\n\","
+      }
+    ]
+  }
+]

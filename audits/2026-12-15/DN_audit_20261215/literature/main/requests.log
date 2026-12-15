@@ -1,0 +1,19 @@
+perturb_pubmed https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28mouse+OR+mice%29+AND+%28locomotion+OR+walking%29+AND+%28rung+OR+ladder+OR+wheel%29+AND+%28perturbation+OR+perturbed%29+AND+%28forelimb+OR+forepaw%29+AND+%28cerebellum+OR+cerebellar+OR+EMG%29&retmode=json&retmax=20 200 4716
+lat_pubmed https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28mouse+OR+mice%29+AND+%28lateral+cerebellar+nucleus+OR+dentate+nucleus+OR+cerebellar+nuclei%29+AND+%28skilled+locomotion+OR+forelimb+movement%29+AND+%28thalamus+OR+motor+cortex%29&retmode=json&retmax=20 200 3752
+lat_europe https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28mouse+OR+mice%29+AND+%28lateral+cerebellar+nucleus+OR+dentate+nucleus+OR+cerebellar+nuclei%29+AND+%28skilled+locomotion+OR+forelimb+movement%29+AND+%28thalamus+OR+motor+cortex%29&format=json&pageSize=40 200 34320
+perturb_europe https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28mouse+OR+mice%29+AND+%28locomotion+OR+walking%29+AND+%28rung+OR+ladder+OR+wheel%29+AND+%28perturbation+OR+perturbed%29+AND+%28forelimb+OR+forepaw%29+AND+%28cerebellum+OR+cerebellar+OR+EMG%29&format=json&pageSize=40 The read operation timed out
+ataxia_pubmed https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28SCA1+OR+spinocerebellar+ataxia+type+1%29+AND+%28cerebellar+nuclei+OR+deep+cerebellar+nuclei%29+AND+%28Purkinje+OR+firing%29+AND+mice&retmode=json&retmax=20 200 2421
+tus_pubmed https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28ultrasound+neuromodulation%29+AND+%28auditory+OR+deaf%29+AND+%28mice+OR+rats%29+AND+%28motor+OR+movements%29&retmode=json&retmax=20 200 3902
+ataxia_europe https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28SCA1+OR+spinocerebellar+ataxia+type+1%29+AND+%28cerebellar+nuclei+OR+deep+cerebellar+nuclei%29+AND+%28Purkinje+OR+firing%29+AND+mice&format=json&pageSize=40 The read operation timed out
+dn_pubmed https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28focused+ultrasound+OR+transcranial+ultrasound%29+AND+%28dentate+nucleus+OR+deep+cerebellar+nuclei+OR+cerebellar+nuclei%29+AND+%28stimulation+OR+neuromodulation%29+AND+%28ataxia+OR+cerebellar%29&retmode=json&retmax=20 200 5482
+tus_europe https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28ultrasound+neuromodulation%29+AND+%28auditory+OR+deaf%29+AND+%28mice+OR+rats%29+AND+%28motor+OR+movements%29&format=json&pageSize=40 The read operation timed out
+ipn_europe https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28interposed+nucleus%29+AND+%28reach+OR+locomotion%29+AND+%28forelimb+OR+forepaw%29+AND+%28mouse+OR+mice%29&format=json&pageSize=40 200 34708
+doi0 https://api.crossref.org/works/10.1038/s41467-026-74823-1 200 25119
+ipn_pubmed https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28interposed+nucleus%29+AND+%28reach+OR+locomotion%29+AND+%28forelimb+OR+forepaw%29+AND+%28mouse+OR+mice%29&retmode=json&retmax=20 200 2500
+doi1 https://api.crossref.org/works/10.1371/journal.pone.0039140 200 24455
+dn_europe https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28focused+ultrasound+OR+transcranial+ultrasound%29+AND+%28dentate+nucleus+OR+deep+cerebellar+nuclei+OR+cerebellar+nuclei%29+AND+%28stimulation+OR+neuromodulation%29+AND+%28ataxia+OR+cerebellar%29&format=json&pageSize=40 The read operation timed out
+doi2 https://api.crossref.org/works/10.1038/s41467-024-51750-7 200 41594
+doi3 https://api.crossref.org/works/10.1111/j.1469-7793.1998.489bw.x 200 8182
+doi4 https://api.crossref.org/works/10.1016/j.neuron.2018.05.009 200 37383
+doi5 https://api.crossref.org/works/10.1016/j.neuron.2018.04.036 200 24325
+doi6 https://api.datacite.org/dois/10.5281/zenodo.19708054 200 21952

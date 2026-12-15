@@ -1,0 +1,26 @@
+start 2026-12-15T04:45:35+00:00 3.10.12 | packaged by conda-forge | (main, Jun 23 2023, 22:28:59) [GCC 12.3.0]
+registered registration.txt 21
+registered first_round.sha256.txt 7
+registered round2.sha256.txt 6
+input digests match 7795
+additional input digests match 23
+new output /tmp/dn_audit_replay___73ub5c
+packages {'numpy': '1.26.4', 'pandas': '2.2.2', 'h5py': '3.16.0', 'openpyxl': '3.1.5', 'PyYAML': '6.0.3', 'scipy': '1.13.1'}
+2026-12-15T04:46:02+00:00 V0 exit 0 seconds 1.422
+2026-12-15T04:46:03+00:00 landing exit 0 seconds 1.454
+2026-12-15T04:46:11+00:00 route exit 0 seconds 7.385
+2026-12-15T04:46:12+00:00 replay exit 0 seconds 1.232
+2026-12-15T04:46:13+00:00 observations exit 0 seconds 0.7
+2026-12-15T04:46:25+00:00 history exit 0 seconds 12.082
+2026-12-15T04:46:28+00:00 tus exit 0 seconds 3.386
+2026-12-15T04:46:44+00:00 assign exit 0 seconds 15.353
+2026-12-15T04:46:51+00:00 old exit 0 seconds 7.042
+2026-12-15T04:46:53+00:00 verify_paths exit 0 seconds 2.02
+byte identical 61 / 61 differences []
+2026-12-15T04:46:53+00:00 prehistory baselines exit 0
+2026-12-15T04:46:53+00:00 prehistory crosscheck exit 0
+prehistory output files 5 differences []
+2026-12-15T04:47:02+00:00 disease audit exit 0
+2026-12-15T04:47:03+00:00 disease membership exit 0
+disease output files 13 differences []
+end 2026-12-15T04:47:03+00:00 No model jobs, parameter searches or new validation data.
