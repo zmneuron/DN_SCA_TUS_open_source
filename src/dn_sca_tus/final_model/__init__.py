@@ -25,6 +25,7 @@ from .validation import (
     parameter_recovery_error,
     run_synthetic_validation,
 )
+from .public import PublicRecordMetadata, require_mouse_level_metadata
 
 __all__ = [
     "AdExParameters",
@@ -48,4 +49,6 @@ __all__ = [
     "generate_synthetic_records",
     "parameter_recovery_error",
     "run_synthetic_validation",
+    "PublicRecordMetadata",
+    "require_mouse_level_metadata",
 ]

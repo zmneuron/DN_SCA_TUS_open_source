@@ -17,6 +17,8 @@ from dn_sca_tus.final_model import (
     generate_synthetic_records,
     parameter_recovery_error,
     run_synthetic_validation,
+    PublicRecordMetadata,
+    require_mouse_level_metadata,
 )
 
 
@@ -152,3 +154,39 @@ def test_event_at_duration_and_nonfinite_reversal_are_rejected():
         simulate_adex(AdExParameters(), ConductanceInput(excitatory_times_ms=(100.0,)), SimulationConfig(duration_ms=100.0))
     with pytest.raises(ValueError, match="reversal"):
         simulate_adex(AdExParameters(), ConductanceInput(excitatory_reversal_mv=float("nan")))
+
+
+def test_public_record_gate_requires_mouse_level_provenance():
+    incomplete = PublicRecordMetadata(
+        source_id="dandi_000007",
+        species="mouse",
+        age_days=None,
+        region="cerebellar nuclei",
+        modality="in_vivo",
+        animal_id=None,
+        cell_id="cell-1",
+        sampling_rate_hz=30000.0,
+        time_unit="s",
+        voltage_unit="mV",
+        condition="baseline",
+    )
+    ready, reasons = incomplete.mouse_level_gate()
+    assert not ready
+    assert "age_days" in reasons[0]
+    with pytest.raises(RuntimeError):
+        require_mouse_level_metadata(incomplete)
+
+    complete = PublicRecordMetadata(
+        source_id="wu_elifescience_2024",
+        species="mouse",
+        age_days=30.0,
+        region="cerebellar nuclei",
+        modality="whole_cell",
+        animal_id="mouse-1",
+        cell_id="cell-1",
+        sampling_rate_hz=20000.0,
+        time_unit="s",
+        voltage_unit="mV",
+        condition="baseline",
+    )
+    assert complete.mouse_level_gate() == (True, ())
