@@ -1,0 +1,31 @@
+# Final single-cell framework
+
+This directory implements the computational core described in
+`audits/2026-12-15/LAT-rebuild/FINAL_MODEL_SPEC.md`.
+
+The model is a conductance-based adaptive exponential integrate-and-fire cell
+with explicit excitatory and inhibitory event kernels. `four_cell_exchange`
+evaluates the fixed DD, UD, DU and UU input/intrinsic combinations using the
+same numerical configuration. `compute_metrics` preserves undefined values for
+silent or under-sampled cells instead of imputing them.
+
+The implementation is suitable for public healthy-cell data, synthetic
+parameter-recovery tests and later mouse-level data. It does not contain an
+SCA parameter estimate or an ultrasound dose-response. Those assets remain
+blocked until direct observations and acoustic calibration are available.
+
+Example
+
+```python
+from dn_sca_tus.final_model import AdExParameters, SimulationConfig, simulate_adex, compute_metrics
+
+result = simulate_adex(
+    AdExParameters(),
+    config=SimulationConfig(duration_ms=1000, dt_ms=0.05, holding_current_pa=250),
+)
+print(compute_metrics(result))
+```
+
+The unit tests in `tests/unit/test_final_model.py` cover determinism, event
+input, silent-cell handling, mechanism contrast algebra and fail-closed input
+validation.
