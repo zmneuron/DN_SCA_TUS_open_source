@@ -26,6 +26,11 @@ mouse-specific geometry. Public or synthetic fields can be inspected, but a
 targeting conclusion is released only with the `animal-confirmatory` evidence
 label and complete calibration metadata.
 
+`validation.py` provides a one-command synthetic four-group dataset, parameter
+recovery error reporting and mouse-level held-out evaluation. Every result is
+labelled `synthetic`; this validates software behavior and partitioning rather
+than disease biology or treatment efficacy.
+
 Example
 
 ```python

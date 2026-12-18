@@ -69,10 +69,16 @@ class ConductanceInput:
     inhibitory_reversal_mv: float = -75.0
 
     def validate(self) -> None:
+        if not np.isfinite(self.excitatory_peak_ns) or not np.isfinite(self.inhibitory_peak_ns):
+            raise ValueError("event conductances must be finite")
         if self.excitatory_peak_ns < 0 or self.inhibitory_peak_ns < 0:
             raise ValueError("event conductances must be non-negative")
+        if not np.isfinite(self.excitatory_tau_ms) or not np.isfinite(self.inhibitory_tau_ms):
+            raise ValueError("synaptic time constants must be finite")
         if self.excitatory_tau_ms <= 0 or self.inhibitory_tau_ms <= 0:
             raise ValueError("synaptic time constants must be positive")
+        if not np.isfinite(self.excitatory_reversal_mv) or not np.isfinite(self.inhibitory_reversal_mv):
+            raise ValueError("synaptic reversal potentials must be finite")
         for name, values in (("excitatory", self.excitatory_times_ms), ("inhibitory", self.inhibitory_times_ms)):
             values_array = np.asarray(values, dtype=float)
             if values_array.ndim != 1 or not np.all(np.isfinite(values_array)):
@@ -131,6 +137,9 @@ def simulate_adex(
     conductances.validate()
     config = config or SimulationConfig()
     config.validate()
+    for name, values in (("excitatory", conductances.excitatory_times_ms), ("inhibitory", conductances.inhibitory_times_ms)):
+        if any(float(value) >= config.duration_ms for value in values):
+            raise ValueError(f"{name} event times must be strictly before duration_ms")
 
     n_steps = int(np.floor(config.duration_ms / config.dt_ms)) + 1
     time = np.arange(n_steps, dtype=float) * config.dt_ms

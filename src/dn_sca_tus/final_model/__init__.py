@@ -18,6 +18,13 @@ from .core import (
 from .mechanism import MechanismResult, four_cell_exchange
 from .data import CellObservation, MouseRecord, MouseSummary, summarize_dataset, summarize_mouse, validate_mouse_partitions
 from .acoustic import AcousticField, TargetingDecision
+from .validation import (
+    SyntheticValidationResult,
+    evaluate_holdout,
+    generate_synthetic_records,
+    parameter_recovery_error,
+    run_synthetic_validation,
+)
 
 __all__ = [
     "AdExParameters",
@@ -36,4 +43,9 @@ __all__ = [
     "validate_mouse_partitions",
     "AcousticField",
     "TargetingDecision",
+    "SyntheticValidationResult",
+    "evaluate_holdout",
+    "generate_synthetic_records",
+    "parameter_recovery_error",
+    "run_synthetic_validation",
 ]

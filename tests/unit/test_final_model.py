@@ -13,6 +13,10 @@ from dn_sca_tus.final_model import (
     simulate_adex,
     summarize_mouse,
     validate_mouse_partitions,
+    evaluate_holdout,
+    generate_synthetic_records,
+    parameter_recovery_error,
+    run_synthetic_validation,
 )
 
 
@@ -121,3 +125,30 @@ def test_acoustic_field_accepts_only_complete_confirmatory_contract():
         evidence_label="animal-confirmatory",
     )
     assert field.targeting_decision().ready
+
+
+def test_synthetic_validation_is_deterministic_and_explicitly_labelled():
+    first = run_synthetic_validation(seed=7)
+    second = run_synthetic_validation(seed=7)
+    assert first == second
+    assert first.evidence_label == "synthetic"
+    assert first.n_mice == 12
+    assert first.n_estimable > 0
+
+
+def test_holdout_helper_is_mouse_level_and_parameter_error_is_explicit():
+    records = generate_synthetic_records(n_mice_per_group=1, cells_per_mouse=3, seed=8)
+    summaries = tuple(summarize_mouse(record) for record in records)
+    held_out = [summary for summary in summaries if summary.split == "held_out" and summary.primary_isi_cv_median is not None]
+    predictions = {summary.mouse_id: summary.primary_isi_cv_median for summary in held_out}
+    result = evaluate_holdout(summaries, predictions)
+    assert result.evidence_label == "synthetic"
+    assert result.metrics["mae_isi_cv"] == 0.0
+    assert parameter_recovery_error({"tau": 10.0}, {"tau": 11.5})["tau"] == 1.5
+
+
+def test_event_at_duration_and_nonfinite_reversal_are_rejected():
+    with pytest.raises(ValueError, match="strictly before"):
+        simulate_adex(AdExParameters(), ConductanceInput(excitatory_times_ms=(100.0,)), SimulationConfig(duration_ms=100.0))
+    with pytest.raises(ValueError, match="reversal"):
+        simulate_adex(AdExParameters(), ConductanceInput(excitatory_reversal_mv=float("nan")))

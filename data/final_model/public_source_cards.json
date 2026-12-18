@@ -1,0 +1,50 @@
+[
+  {
+    "source_id": "wu_elifescience_2024_cbn_dynamic_clamp",
+    "evidence_label": "public-neighbor",
+    "citation": "Wu et al., eLife 2024",
+    "doi": "10.7554/eLife.89095",
+    "url": "https://doi.org/10.7554/eLife.89095",
+    "species": "mouse",
+    "region": "cerebellar nuclei, reported study scope",
+    "modality": "whole-cell/dynamic-clamp electrophysiology",
+    "usable_for": ["passive membrane bounds", "F-I and firing-range checks", "input-response interface"],
+    "not_usable_for": ["SCA disease effect", "adult lateral-nucleus terminal-slice confirmation", "ultrasound exposure or efficacy"],
+    "animal_level_identifiers": "verify in downloaded files before mouse-level use",
+    "download_status": "literature-indexed, raw-data retrieval must be logged separately"
+  },
+  {
+    "source_id": "dandi_000007",
+    "evidence_label": "public-neighbor",
+    "citation": "Gao et al., Nature 2018 associated DANDI archive",
+    "doi": "10.1038/s41586-018-0633-x",
+    "url": "https://doi.org/10.1038/s41586-018-0633-x",
+    "archive_url": "https://dandiarchive.org/dandiset/000007",
+    "published_version": "0.220126.1903",
+    "asset_summary": "54 NWB files, 13 subject identifiers reported by archive inspection",
+    "modality": "in vivo short-trial electrophysiology",
+    "usable_for": ["NWB parsing", "subject/session grouping", "time-axis and spike interface"],
+    "not_usable_for": ["terminal slice ISI-CV endpoint", "SCA disease effect", "ultrasound efficacy"]
+  },
+  {
+    "source_id": "dandi_000572",
+    "evidence_label": "public-neighbor",
+    "citation": "DANDI activity-imaging archive",
+    "archive_url": "https://dandiarchive.org/dandiset/000572",
+    "published_version": "0.230826.0140",
+    "asset_summary": "289 assets, approximately 311 GB reported by archive inspection",
+    "modality": "large-scale in vivo activity imaging",
+    "usable_for": ["metadata indexing", "chunked-read engineering", "missingness and hash workflows"],
+    "not_usable_for": ["lateral-nucleus single-cell endpoint", "SCA disease effect", "ultrasound efficacy"]
+  },
+  {
+    "source_id": "dandi_001792",
+    "evidence_label": "public-neighbor",
+    "citation": "Vaaga CbN Development Project",
+    "archive_url": "https://dandiarchive.org/dandiset/001792",
+    "published_version": null,
+    "asset_summary": "draft state reported as Invalid at audit time",
+    "usable_for": ["archive-status and metadata-failure handling"],
+    "not_usable_for": ["downloaded electrophysiology validation", "adult mouse-level ISI-CV", "SCA or ultrasound claims"]
+  }
+]
