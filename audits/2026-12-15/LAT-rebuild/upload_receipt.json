@@ -1,11 +1,22 @@
 {
-  "utc_checked": "2026-12-18T12:45:01Z",
+  "utc_checked": "2026-12-18T12:54:49Z",
   "repository": "https://github.com/zmneuron/DN_SCA_TUS_open_source",
   "private": true,
   "branch": "codex/lat-rebuild-20261215",
-  "commit": "765461a38f48bcbfa1a82e620156092b4ff3132b",
+  "commit": "430eb81e813b3d59c7bb444a5a91a1aa6a367b17",
   "path": "audits/2026-12-15/LAT-rebuild",
   "scope": "lightweight audit package",
-  "excluded": ["local raw attachments", "animal identifiers", "unpublished experimental records", "large historical outputs", "partial public archives"],
-  "verification": ["GitHub ref matches commit", "FINAL_REPORT.md accessible on branch", "PACKAGE.sha256 accessible", "repository private"]
+  "excluded": [
+    "local raw attachments",
+    "animal identifiers",
+    "unpublished experimental records",
+    "large historical outputs",
+    "partial public archives"
+  ],
+  "verification": [
+    "GitHub ref matches commit",
+    "FINAL_REPORT.md accessible on branch",
+    "PACKAGE.sha256 accessible",
+    "repository private"
+  ]
 }
