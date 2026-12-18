@@ -1,0 +1,15 @@
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_statistics.py ___________________
+ImportError while importing test module '/root/work/DN_rebuild_20261215/tests/test_statistics.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_statistics.py:4: in <module>
+    from lat.statistics import sign_p, report, bounds_G, median_range, combined, block_matrix, mechanism, cross, qualification
+E   ModuleNotFoundError: No module named 'lat.statistics'
+=========================== short test summary info ============================
+ERROR tests/test_statistics.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.20s

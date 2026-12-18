@@ -1,0 +1,44 @@
+........................F............F.............F                     [100%]
+=================================== FAILURES ===================================
+___________________________ test_sessions_and_alias ____________________________
+
+    def test_sessions_and_alias():
+        d=make()
+        d["sessions"].append(dict(d["sessions"][0],session_id='s02b'))
+>       with pytest.raises(ValueError):r.validate(d)
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_registry.py:154: Failed
+____________________________ test_alias_and_boolean ____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-111/test_alias_and_boolean0')
+
+    def test_alias_and_boolean(tmp_path):
+        f=tmp_path/'raw.nwb'
+        with h5py.File(f,'w') as h:
+            g=h.create_group('acquisition/s1')
+            g['data']=np.arange(100.)
+            g['data'].attrs['unit']='volts'
+            g.create_dataset('starting_time',data=0.).attrs.update(rate=5000.,unit="seconds")
+            h['acquisition/s2']=g
+>       with pytest.raises(ValueError):series_nwb(f,'acquisition/s2')
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_signals.py:174: Failed
+____________________________ test_joint_and_litter _____________________________
+
+    def test_joint_and_litter():
+        a=design.examples('balanced')
+        for row in a:
+            row['day']='same'
+            if row['group']=='U':row['order_band']='late' if row['sex']=='M' else 'early'
+        b=design.audit(a)
+>       assert b['comparisons']['T']['matched_units']==0 and b['flags']
+E       assert (4 == 0)
+
+tests/test_design.py:103: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_registry.py::test_sessions_and_alias - Failed: DID NOT RAIS...
+FAILED tests/test_signals.py::test_alias_and_boolean - Failed: DID NOT RAISE ...
+FAILED tests/test_design.py::test_joint_and_litter - assert (4 == 0)
+3 failed, 49 passed in 1.08s

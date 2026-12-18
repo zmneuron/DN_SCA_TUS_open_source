@@ -1,0 +1,12 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________ test_parallel_baseline_control ________________________
+
+    def test_parallel_baseline_control():
+>       from lat.statistics import mechanism4
+E       ImportError: cannot import name 'mechanism4' from 'lat.statistics' (/root/work/DN_rebuild_20261215/src/lat/statistics.py)
+
+tests/test_statistics.py:327: ImportError
+=========================== short test summary info ============================
+FAILED tests/test_statistics.py::test_parallel_baseline_control - ImportError...
+1 failed, 15 deselected in 1.16s

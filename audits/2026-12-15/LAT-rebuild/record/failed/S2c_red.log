@@ -1,0 +1,29 @@
+.............FF                                                          [100%]
+=================================== FAILURES ===================================
+_____________________________ test_ledger_y_types ______________________________
+
+    def test_ledger_y_types():
+        from lat.statistics import matched_report
+        ids=pd.DataFrame([dict(block=str(i),group=j,litter_id=str(i),animal_id=j+str(i),allocation_unit=j+str(i)) for i in range(5) for j in 'HDU'])
+        y=ids[['animal_id']].copy()
+        y['Y']=np.linspace(.25,.39,len(y)).astype(object)
+        y.loc[2,'Y']=None
+        a=matched_report(ids,y,randomized=True)
+        assert a['missing_ids']==['U0'] and len(a['pair_order'])==4
+        for v in (True, 'NaN', '1.1',False):
+            y.loc[2,'Y']=v
+>           with pytest.raises(ValueError):matched_report(ids,y,randomized=True)
+E           Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_statistics.py:283: Failed
+______________________________ test_cross_roster _______________________________
+
+    def test_cross_roster():
+>       from lat.statistics import matched_cross
+E       ImportError: cannot import name 'matched_cross' from 'lat.statistics' (/root/work/DN_rebuild_20261215/src/lat/statistics.py)
+
+tests/test_statistics.py:286: ImportError
+=========================== short test summary info ============================
+FAILED tests/test_statistics.py::test_ledger_y_types - Failed: DID NOT RAISE ...
+FAILED tests/test_statistics.py::test_cross_roster - ImportError: cannot impo...
+2 failed, 13 passed in 1.51s

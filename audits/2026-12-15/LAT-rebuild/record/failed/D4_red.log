@@ -1,0 +1,25 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_______________________________ test_merged_time _______________________________
+
+    def test_merged_time():
+        y=np.zeros(32000);y[1000:19000:1000]=20;y[20000]=20
+        good=np.ones(len(y),bool)
+        p=dict(window_ms=2000,lengths_ms=[2000],threshold=10,polarity=1,refractory_ms=1.5,min_isi=10,equal_spikes=11,pause_ms=100)
+        d=intake.measure(y,good,10000,p)
+>       assert d['primary']['n']==19
+E       assert 18 == 19
+
+tests/test_intake.py:139: AssertionError
+_________________________________ test_aliases _________________________________
+
+    def test_aliases():
+        g=np.random.default_rng(100);w=g.normal(size=32000)
+>       a=intake.signature(w)
+E       AttributeError: module 'lat.intake' has no attribute 'signature'
+
+tests/test_intake.py:146: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_intake.py::test_merged_time - assert 18 == 19
+FAILED tests/test_intake.py::test_aliases - AttributeError: module 'lat.intak...
+2 failed, 18 deselected in 1.15s

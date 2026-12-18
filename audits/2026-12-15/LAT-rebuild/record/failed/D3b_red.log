@@ -1,0 +1,130 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+______________ test_nonoutput_identity[cells-selector0-region-IP] ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-118/test_nonoutput_identity_cells_0')
+tab = 'cells', selector = ('cell_id', 'c05'), key = 'region', value = 'IP'
+
+    @pytest.mark.parametrize('tab,selector,key,value',[
+        ('cells',('cell_id','c05'),'region','IP'),
+        ('cells',('cell_id','c06'),'confidence','low'),
+        ('trace_links',('trace_id','t008'),'seal_review','fail'),
+        ('traces',('trace_id','t008'),'cell_id','c00'),
+        ('traces',('trace_id','t006'),'cell_id','c00')])
+    def test_nonoutput_identity(tmp_path,tab,selector,key,value):
+        b,f=fixture(tmp_path)
+        path=(b if tab=='trace_links' else b/'book')/(tab+'.csv')
+        with path.open() as h:q=list(csv.DictReader(h))
+        x=next(v for v in q if v[selector[0]]==selector[1])
+        x[key]=value
+        if key=='cell_id':x['recorded_at']='2025-08-29T11:30:30+00:00'
+        with path.open('w') as h:
+            w=csv.DictWriter(h,fieldnames=q[0]);w.writeheader();w.writerows(q)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_intake.py:121: Failed
+___________ test_nonoutput_identity[cells-selector1-confidence-low] ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-118/test_nonoutput_identity_cells_1')
+tab = 'cells', selector = ('cell_id', 'c06'), key = 'confidence', value = 'low'
+
+    @pytest.mark.parametrize('tab,selector,key,value',[
+        ('cells',('cell_id','c05'),'region','IP'),
+        ('cells',('cell_id','c06'),'confidence','low'),
+        ('trace_links',('trace_id','t008'),'seal_review','fail'),
+        ('traces',('trace_id','t008'),'cell_id','c00'),
+        ('traces',('trace_id','t006'),'cell_id','c00')])
+    def test_nonoutput_identity(tmp_path,tab,selector,key,value):
+        b,f=fixture(tmp_path)
+        path=(b if tab=='trace_links' else b/'book')/(tab+'.csv')
+        with path.open() as h:q=list(csv.DictReader(h))
+        x=next(v for v in q if v[selector[0]]==selector[1])
+        x[key]=value
+        if key=='cell_id':x['recorded_at']='2025-08-29T11:30:30+00:00'
+        with path.open('w') as h:
+            w=csv.DictWriter(h,fieldnames=q[0]);w.writeheader();w.writerows(q)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_intake.py:121: Failed
+_______ test_nonoutput_identity[trace_links-selector2-seal_review-fail] ________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-118/test_nonoutput_identity_trace_0')
+tab = 'trace_links', selector = ('trace_id', 't008'), key = 'seal_review'
+value = 'fail'
+
+    @pytest.mark.parametrize('tab,selector,key,value',[
+        ('cells',('cell_id','c05'),'region','IP'),
+        ('cells',('cell_id','c06'),'confidence','low'),
+        ('trace_links',('trace_id','t008'),'seal_review','fail'),
+        ('traces',('trace_id','t008'),'cell_id','c00'),
+        ('traces',('trace_id','t006'),'cell_id','c00')])
+    def test_nonoutput_identity(tmp_path,tab,selector,key,value):
+        b,f=fixture(tmp_path)
+        path=(b if tab=='trace_links' else b/'book')/(tab+'.csv')
+        with path.open() as h:q=list(csv.DictReader(h))
+        x=next(v for v in q if v[selector[0]]==selector[1])
+        x[key]=value
+        if key=='cell_id':x['recorded_at']='2025-08-29T11:30:30+00:00'
+        with path.open('w') as h:
+            w=csv.DictWriter(h,fieldnames=q[0]);w.writeheader();w.writerows(q)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_intake.py:121: Failed
+____________ test_nonoutput_identity[traces-selector3-cell_id-c00] _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-118/test_nonoutput_identity_traces0')
+tab = 'traces', selector = ('trace_id', 't008'), key = 'cell_id', value = 'c00'
+
+    @pytest.mark.parametrize('tab,selector,key,value',[
+        ('cells',('cell_id','c05'),'region','IP'),
+        ('cells',('cell_id','c06'),'confidence','low'),
+        ('trace_links',('trace_id','t008'),'seal_review','fail'),
+        ('traces',('trace_id','t008'),'cell_id','c00'),
+        ('traces',('trace_id','t006'),'cell_id','c00')])
+    def test_nonoutput_identity(tmp_path,tab,selector,key,value):
+        b,f=fixture(tmp_path)
+        path=(b if tab=='trace_links' else b/'book')/(tab+'.csv')
+        with path.open() as h:q=list(csv.DictReader(h))
+        x=next(v for v in q if v[selector[0]]==selector[1])
+        x[key]=value
+        if key=='cell_id':x['recorded_at']='2025-08-29T11:30:30+00:00'
+        with path.open('w') as h:
+            w=csv.DictWriter(h,fieldnames=q[0]);w.writeheader();w.writerows(q)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_intake.py:121: Failed
+____________ test_nonoutput_identity[traces-selector4-cell_id-c00] _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-118/test_nonoutput_identity_traces1')
+tab = 'traces', selector = ('trace_id', 't006'), key = 'cell_id', value = 'c00'
+
+    @pytest.mark.parametrize('tab,selector,key,value',[
+        ('cells',('cell_id','c05'),'region','IP'),
+        ('cells',('cell_id','c06'),'confidence','low'),
+        ('trace_links',('trace_id','t008'),'seal_review','fail'),
+        ('traces',('trace_id','t008'),'cell_id','c00'),
+        ('traces',('trace_id','t006'),'cell_id','c00')])
+    def test_nonoutput_identity(tmp_path,tab,selector,key,value):
+        b,f=fixture(tmp_path)
+        path=(b if tab=='trace_links' else b/'book')/(tab+'.csv')
+        with path.open() as h:q=list(csv.DictReader(h))
+        x=next(v for v in q if v[selector[0]]==selector[1])
+        x[key]=value
+        if key=='cell_id':x['recorded_at']='2025-08-29T11:30:30+00:00'
+        with path.open('w') as h:
+            w=csv.DictWriter(h,fieldnames=q[0]);w.writeheader();w.writerows(q)
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_intake.py:121: Failed
+=========================== short test summary info ============================
+FAILED tests/test_intake.py::test_nonoutput_identity[cells-selector0-region-IP]
+FAILED tests/test_intake.py::test_nonoutput_identity[cells-selector1-confidence-low]
+FAILED tests/test_intake.py::test_nonoutput_identity[trace_links-selector2-seal_review-fail]
+FAILED tests/test_intake.py::test_nonoutput_identity[traces-selector3-cell_id-c00]
+FAILED tests/test_intake.py::test_nonoutput_identity[traces-selector4-cell_id-c00]
+5 failed in 16.12s

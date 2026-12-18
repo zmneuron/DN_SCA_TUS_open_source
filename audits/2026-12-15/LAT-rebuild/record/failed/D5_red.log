@@ -1,0 +1,40 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_____________________________ test_tolerance_equal _____________________________
+
+    def test_tolerance_equal():
+>       assert match([836.8],[837.8000000000001],1)['tp']==1
+E       assert 0 == 1
+
+tests/test_signals.py:250: AssertionError
+______________________________ test_long_command _______________________________
+
+    def test_long_command():
+        t=np.arange(0,3200,.1)
+        v=-60+np.where(t<2500,-5*(1-np.exp(-np.maximum(t-500,0)/12)),0)
+        assert command_metrics(v,10000,500,2500,-50,-20,1.5)['step_shape_ok']
+>       assert not command_metrics(v,10000,470,2500,-50,-20,1.5)['step_shape_ok']
+E       assert not True
+
+tests/test_signals.py:257: AssertionError
+___________________________ test_order_across_modes ____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-122/test_order_across_modes0')
+
+    def test_order_across_modes(tmp_path):
+        b,f=fixture(tmp_path)
+        path=b/'book/traces.csv'
+        with path.open() as h:q=list(csv.DictReader(h))
+        next(r for r in q if r['trace_id']=='t006').update(cell_id='c00',recorded_at='2025-08-29T11:33:20+00:00')
+        with path.open('w') as h:
+            w=csv.DictWriter(h,fieldnames=q[0]);w.writeheader();w.writerows(q)
+        pin=intake.freeze(b,f)
+>       with pytest.raises(ValueError):intake.derive(b,f,pin,tmp_path/'out')
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_intake.py:177: Failed
+=========================== short test summary info ============================
+FAILED tests/test_signals.py::test_tolerance_equal - assert 0 == 1
+FAILED tests/test_signals.py::test_long_command - assert not True
+FAILED tests/test_intake.py::test_order_across_modes - Failed: DID NOT RAISE ...
+3 failed, 40 deselected in 3.99s

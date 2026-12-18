@@ -1,0 +1,78 @@
+...............FFFFF                                                     [100%]
+=================================== FAILURES ===================================
+_____________________________ test_vector_complex ______________________________
+
+    def test_vector_complex():
+        from lat.signals import vector
+>       with pytest.raises(ValueError):vector(np.array([1+2j,2+0j]))
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_signals.py:212: Failed
+___________________________ test_units_int[ids0-ix0] ___________________________
+
+ids = [1.1, 1.2], ix = [2, 4]
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-117/test_units_int_ids0_ix0_0')
+
+    @pytest.mark.parametrize('ids,ix', [([1.1,1.2],[2,4]),([1,2],[2.9,4]),([1,-2],[2,4])])
+    def test_units_int(ids,ix,tmp_path):
+        p=tmp_path/'test.nwb'
+        with h5py.File(p,'w') as h:
+            g=h.create_group('units');g['id']=ids;g['spike_times_index']=ix;g['spike_times']=[1.,2.,1.,2.]
+>       with pytest.raises(ValueError):nwb_units(p)
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_signals.py:220: Failed
+___________________________ test_units_int[ids1-ix1] ___________________________
+
+ids = [1, 2], ix = [2.9, 4]
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-117/test_units_int_ids1_ix1_0')
+
+    @pytest.mark.parametrize('ids,ix', [([1.1,1.2],[2,4]),([1,2],[2.9,4]),([1,-2],[2,4])])
+    def test_units_int(ids,ix,tmp_path):
+        p=tmp_path/'test.nwb'
+        with h5py.File(p,'w') as h:
+            g=h.create_group('units');g['id']=ids;g['spike_times_index']=ix;g['spike_times']=[1.,2.,1.,2.]
+>       with pytest.raises(ValueError):nwb_units(p)
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_signals.py:220: Failed
+___________________________ test_units_int[ids2-ix2] ___________________________
+
+ids = [1, -2], ix = [2, 4]
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-117/test_units_int_ids2_ix2_0')
+
+    @pytest.mark.parametrize('ids,ix', [([1.1,1.2],[2,4]),([1,2],[2.9,4]),([1,-2],[2,4])])
+    def test_units_int(ids,ix,tmp_path):
+        p=tmp_path/'test.nwb'
+        with h5py.File(p,'w') as h:
+            g=h.create_group('units');g['id']=ids;g['spike_times_index']=ix;g['spike_times']=[1.,2.,1.,2.]
+>       with pytest.raises(ValueError):nwb_units(p)
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_signals.py:220: Failed
+______________________________ test_step_proxies _______________________________
+
+    def test_step_proxies():
+        t=np.arange(0,500,.1)
+        def example(lag,sag):
+            a=np.maximum(t-100-lag,0)
+            v=-60+np.where(t<350,(-5*(1-np.exp(-a/12))+sag*(1-np.exp(-a/65))),0)
+            return command_metrics(v,10000,100,350,-50,-20,1.5)
+        base=example(0,0)
+>       assert base['step_shape_ok'] and not base['intrinsic_validated']
+E       KeyError: 'step_shape_ok'
+
+tests/test_signals.py:229: KeyError
+=============================== warnings summary ===============================
+tests/test_signals.py::test_vector_complex
+  /root/work/DN_rebuild_20261215/src/lat/signals.py:17: ComplexWarning: Casting complex values to real discards the imaginary part
+    x = np.asarray(x, dtype=float)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_signals.py::test_vector_complex - Failed: DID NOT RAISE <cl...
+FAILED tests/test_signals.py::test_units_int[ids0-ix0] - Failed: DID NOT RAIS...
+FAILED tests/test_signals.py::test_units_int[ids1-ix1] - Failed: DID NOT RAIS...
+FAILED tests/test_signals.py::test_units_int[ids2-ix2] - Failed: DID NOT RAIS...
+FAILED tests/test_signals.py::test_step_proxies - KeyError: 'step_shape_ok'
+5 failed, 15 passed, 1 warning in 0.98s

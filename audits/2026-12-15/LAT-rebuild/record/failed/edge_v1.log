@@ -1,0 +1,134 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+__________________________ test_critical_fixed_point ___________________________
+
+    def test_critical_fixed_point():
+        m=Cell(C=1,g=500,mu=-50)
+        r=solve(m,Inputs.flat(100,.1),trace=True)
+>       assert not len(r.spikes)
+E       assert not 49
+E        +  where 49 = len(array([7.16410197e-02, 2.14359925e+00, 4.21555642e+00, 6.28719744e+00,\n       8.35915424e+00, 1.04311125e+01, 1.250277...709e+01, 8.91619276e+01,\n       9.12338858e+01, 9.33059915e+01, 9.53776325e+01, 9.74495907e+01,\n       9.95215490e+01]))
+E        +    where array([7.16410197e-02, 2.14359925e+00, 4.21555642e+00, 6.28719744e+00,\n       8.35915424e+00, 1.04311125e+01, 1.250277...709e+01, 8.91619276e+01,\n       9.12338858e+01, 9.33059915e+01, 9.53776325e+01, 9.74495907e+01,\n       9.95215490e+01]) = Response(spikes=array([7.16410197e-02, 2.14359925e+00, 4.21555642e+00, 6.28719744e+00,\n       8.35915424e+00, 1.043111...15490e+01]), voltage=array([-65., -65., -65., ..., -65., -65., -65.]), adaptation=array([0., 0., 0., ..., 0., 0., 0.])).spikes
+
+tests/test_edge.py:9: AssertionError
+________________________________ test_grid_end _________________________________
+
+    def test_grid_end():
+        a=pulse([.1],[1],.7,.1,.2,1,.6)
+>       assert len(a)==7 and not a.any()
+E       assert (8 == 7)
+E        +  where 8 = len(array([0., 0., 0., 0., 0., 0., 0., 0.]))
+
+tests/test_edge.py:16: AssertionError
+_____________________ test_close_taus[1.0000000000000002] ______________________
+
+d = 1.0000000000000002
+
+    @pytest.mark.parametrize('d',[np.nextafter(1.,np.inf),1+1e-13,1+1e-10])
+    def test_close_taus(d):
+        a=pulse([.1],[1],30,.1,1.,d,0.)
+        x=np.maximum(np.arange(300)*.1-.1,0)
+>       np.testing.assert_allclose(a,x*np.exp(1-x),rtol=5e-9,atol=1e-11)
+
+tests/test_edge.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (<function assert_allclose.<locals>.compare at 0xffffb2e98e50>, array([0.00000000e+00, 0.00000000e+00, 2.00000000e+00,....65302135e-11, 1.50083788e-11, 1.36264913e-11,
+       1.23716972e-11, 1.12323216e-11, 1.01977607e-11, 9.25838391e-12]))
+kwds = {'equal_nan': True, 'err_msg': '', 'header': 'Not equal to tolerance rtol=5e-09, atol=1e-11', 'verbose': True}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+E           AssertionError: 
+E           Not equal to tolerance rtol=5e-09, atol=1e-11
+E           
+E           Mismatched elements: 298 / 300 (99.3%)
+E           Max absolute difference: 7.10490518
+E           Max relative difference: 8.93170608
+E            x: array([0.000000e+00, 0.000000e+00, 2.000000e+00, 4.000000e+00,
+E                  6.000000e+00, 6.000000e+00, 6.000000e+00, 8.000000e+00,
+E                  8.000000e+00, 8.000000e+00, 8.000000e+00, 8.000000e+00,...
+E            y: array([0.000000e+00, 0.000000e+00, 2.459603e-01, 4.451082e-01,
+E                  6.041258e-01, 7.288475e-01, 8.243606e-01, 8.950948e-01,
+E                  9.449012e-01, 9.771222e-01, 9.946538e-01, 1.000000e+00,...
+
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/contextlib.py:79: AssertionError
+_______________________ test_close_taus[1.0000000000001] _______________________
+
+d = 1.0000000000001
+
+    @pytest.mark.parametrize('d',[np.nextafter(1.,np.inf),1+1e-13,1+1e-10])
+    def test_close_taus(d):
+        a=pulse([.1],[1],30,.1,1.,d,0.)
+        x=np.maximum(np.arange(300)*.1-.1,0)
+>       np.testing.assert_allclose(a,x*np.exp(1-x),rtol=5e-9,atol=1e-11)
+
+tests/test_edge.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (<function assert_allclose.<locals>.compare at 0xffffbcce6680>, array([0.00000000e+00, 0.00000000e+00, 2.47734139e-01,....65302135e-11, 1.50083788e-11, 1.36264913e-11,
+       1.23716972e-11, 1.12323216e-11, 1.01977607e-11, 9.25838391e-12]))
+kwds = {'equal_nan': True, 'err_msg': '', 'header': 'Not equal to tolerance rtol=5e-09, atol=1e-11', 'verbose': True}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+E           AssertionError: 
+E           Not equal to tolerance rtol=5e-09, atol=1e-11
+E           
+E           Mismatched elements: 245 / 300 (81.7%)
+E           Max absolute difference: 0.00827104
+E           Max relative difference: 0.01132954
+E            x: array([0.000000e+00, 0.000000e+00, 2.477341e-01, 4.501511e-01,
+E                  6.102719e-01, 7.341390e-01, 8.308157e-01, 9.033233e-01,
+E                  9.531722e-01, 9.848943e-01, 1.001511e+00, 1.006042e+00,...
+E            y: array([0.000000e+00, 0.000000e+00, 2.459603e-01, 4.451082e-01,
+E                  6.041258e-01, 7.288475e-01, 8.243606e-01, 8.950948e-01,
+E                  9.449012e-01, 9.771222e-01, 9.946538e-01, 1.000000e+00,...
+
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/contextlib.py:79: AssertionError
+________________________ test_close_taus[1.0000000001] _________________________
+
+d = 1.0000000001
+
+    @pytest.mark.parametrize('d',[np.nextafter(1.,np.inf),1+1e-13,1+1e-10])
+    def test_close_taus(d):
+        a=pulse([.1],[1],30,.1,1.,d,0.)
+        x=np.maximum(np.arange(300)*.1-.1,0)
+>       np.testing.assert_allclose(a,x*np.exp(1-x),rtol=5e-9,atol=1e-11)
+
+tests/test_edge.py:25: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (<function assert_allclose.<locals>.compare at 0xffffb2ecd1b0>, array([0.00000000e+00, 0.00000000e+00, 2.45961676e-01,....65302135e-11, 1.50083788e-11, 1.36264913e-11,
+       1.23716972e-11, 1.12323216e-11, 1.01977607e-11, 9.25838391e-12]))
+kwds = {'equal_nan': True, 'err_msg': '', 'header': 'Not equal to tolerance rtol=5e-09, atol=1e-11', 'verbose': True}
+
+    @wraps(func)
+    def inner(*args, **kwds):
+        with self._recreate_cm():
+>           return func(*args, **kwds)
+E           AssertionError: 
+E           Not equal to tolerance rtol=5e-09, atol=1e-11
+E           
+E           Mismatched elements: 169 / 300 (56.3%)
+E           Max absolute difference: 7.58622697e-06
+E           Max relative difference: 1.02343943e-05
+E            x: array([0.000000e+00, 0.000000e+00, 2.459617e-01, 4.451127e-01,
+E                  6.041318e-01, 7.288525e-01, 8.243659e-01, 8.951024e-01,
+E                  9.449083e-01, 9.771289e-01, 9.946598e-01, 1.000006e+00,...
+E            y: array([0.000000e+00, 0.000000e+00, 2.459603e-01, 4.451082e-01,
+E                  6.041258e-01, 7.288475e-01, 8.243606e-01, 8.950948e-01,
+E                  9.449012e-01, 9.771222e-01, 9.946538e-01, 1.000000e+00,...
+
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/contextlib.py:79: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_edge.py::test_critical_fixed_point - assert not 49
+FAILED tests/test_edge.py::test_grid_end - assert (8 == 7)
+FAILED tests/test_edge.py::test_close_taus[1.0000000000000002] - AssertionErr...
+FAILED tests/test_edge.py::test_close_taus[1.0000000000001] - AssertionError: 
+FAILED tests/test_edge.py::test_close_taus[1.0000000001] - AssertionError: 
+5 failed in 0.77s

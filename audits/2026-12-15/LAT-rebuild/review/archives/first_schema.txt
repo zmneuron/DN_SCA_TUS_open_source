@@ -1,0 +1,47 @@
+<KeysViewHDF5 ['acquisition', 'analysis', 'file_create_date', 'general', 'identifier', 'intervals', 'processing', 'session_description', 'session_start_time', 'stimulus', 'timestamps_reference_time', 'units']>
+analysis/unit1/control (1,) uint8 [1] {}
+analysis/unit1/control_description (1,) object [b'Units Table ID'] {}
+analysis/unit1/data (1889, 37) float64  {'conversion': 1.0, 'resolution': 0.0, 'unit': 'volt'}
+analysis/unit1/electrodes (1889,) int32  {'description': 'Electrodes involved with these spike events', 'help': 'a s
+analysis/unit1/timestamps (1889,) float64  {'interval': 1, 'unit': 'second'}
+analysis/unit5/control (1,) uint8 [5] {}
+analysis/unit5/control_description (1,) object [b'Units Table ID'] {}
+analysis/unit5/data (74254, 37) float64  {'conversion': 1.0, 'resolution': 0.0, 'unit': 'volt'}
+analysis/unit5/electrodes (74254,) int32  {'description': 'Electrodes involved with these spike events', 'help': 'a s
+analysis/unit5/timestamps (74254,) float64  {'interval': 1, 'unit': 'second'}
+file_create_date (1,) object [b'2019-07-25T18:09:41.756000-05:00'] {}
+general/data_collection () object b'extracellularDataType: sorted spike times, spike waveform snipets, spike band voltage traces\ncellType: Fastigial unit, Interposed unit, Dentate uni {}
+general/experiment_description () object b'experimentType: behavior, extracellular, photostim\nreferenceAtlas: Allen Reference Atlas\ntask_keyword: detection, discrimination, lick Left lick R {}
+general/experimenter () object b'Nuo Li' {}
+general/extracellular_ephys/electrodes/filtering (1,) object [b''] {'description': 'description of hardware filtering', 'help': 'Values for a 
+general/extracellular_ephys/electrodes/group (1,) object [<HDF5 object reference>] {'description': 'a reference to the ElectrodeGroup this electrode is a part
+general/extracellular_ephys/electrodes/group_name (1,) object [b'NN 32ch A4x8-5mm-100-200-177'] {'description': 'the name of the ElectrodeGroup this electrode is a part of
+general/extracellular_ephys/electrodes/id (1,) int32 [1] {'help': 'unique identifiers for a list of elements', 'namespace': 'core', 
+general/extracellular_ephys/electrodes/imp (1,) float64 [0.] {'description': 'the impedance of the channel', 'help': 'Values for a list 
+general/extracellular_ephys/electrodes/location (1,) object [b'DCN'] {'description': 'the location of channel within the subject e.g. brain regi
+general/extracellular_ephys/electrodes/x (1,) float64 [-2.3] {'description': 'the x coordinate of the channel location', 'help': 'Values
+general/extracellular_ephys/electrodes/y (1,) float64 [-2.5] {'description': 'the y coordinate of the channel location', 'help': 'Values
+general/extracellular_ephys/electrodes/z (1,) float64 [2.4] {'description': 'the z coordinate of the channel location', 'help': 'Values
+general/institution () object b'Baylor College of Medicine, Houston TX77030, USA' {}
+general/keywords (3,) object [b'Network models' b'Deep cerebellar nucleus cortex' b'Short-term memory'] {}
+general/lab () object b'Svoboda' {}
+general/protocol () object b'IACUC' {}
+general/related_publications () object b'Gao Z, Davis C, Thomas AM, Economo MN, Abrego AM, Svoboda K, De Zeeuw CI, Li N (2018). A cortico-cerebellar loop for motor planning.. Nature, 563(77 {}
+general/session_id () object b'20160729' {}
+general/source_script () object b'convertTrials_GaoEtAl2018_DCN' {'file_name': 'convertTrials_GaoEtAl2018_DCN.m'}
+general/stimulus () object b'photostim' {}
+general/subject/description () object b'Whisker Config: full\nAnimal Source: JAX' {}
+general/subject/genotype () object b'animalStrain: 000664\nanimalGeneModification: \nanimalGeneCopy: \nanimalGeneticBackground: unidentified' {}
+general/subject/species () object b'Mus musculus' {}
+general/subject/subject_id () object b'anm00344651' {}
+general/surgery () object b"Mice were prepared for photoinhibition and electrophysiology with a clear-skull cap and a headpost. The scalp and periosteum over the dorsal surface {}
+identifier () object b'ANM344651_20160729' {}
+session_description () object b'Animal `ANM344651` on Session `20160729`' {}
+session_start_time () object b'2016-07-29T16:03:18.000000-05:00' {}
+timestamps_reference_time () object b'2016-07-29T16:03:18.000000-05:00' {}
+units/id (2,) int32 [1 5] {'help': 'unique identifiers for a list of elements', 'namespace': 'core', 
+units/spike_times (76143,) float64  {'description': 'timestamps of spikes', 'help': 'Values for a list of eleme
+units/spike_times_index (2,) float64 [ 1889. 76143.] {'help': 'indexes into a list of values for a list of elements', 'namespace
+units/trials (76143,) float64  {'description': 'A large group of trial IDs for each unit', 'help': 'Values
+units/trials_index (2,) float64 [ 1889. 76143.] {'help': 'indexes into a list of values for a list of elements', 'namespace
+units/waveforms (2,) object [<HDF5 object reference> <HDF5 object reference>] {'description': 'waveform references', 'help': 'Values for a list of elemen

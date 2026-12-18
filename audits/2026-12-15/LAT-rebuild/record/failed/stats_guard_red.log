@@ -1,0 +1,21 @@
+.........FF                                                              [100%]
+=================================== FAILURES ===================================
+______________________________ test_guarded_stats ______________________________
+
+    def test_guarded_stats():
+        data=np.array([[.3,.5,.4],[.31,.52,.41],[.28,.51,.44]])
+>       with pytest.raises(ValueError):report(data,randomized='no')
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_statistics.py:167: Failed
+_______________________________ test_id_pairing ________________________________
+
+    def test_id_pairing():
+>       from lat.statistics import matched_report
+E       ImportError: cannot import name 'matched_report' from 'lat.statistics' (/root/work/DN_rebuild_20261215/src/lat/statistics.py)
+
+tests/test_statistics.py:174: ImportError
+=========================== short test summary info ============================
+FAILED tests/test_statistics.py::test_guarded_stats - Failed: DID NOT RAISE <...
+FAILED tests/test_statistics.py::test_id_pairing - ImportError: cannot import...
+2 failed, 9 passed in 1.47s

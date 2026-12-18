@@ -1,0 +1,15 @@
+
+==================================== ERRORS ====================================
+______________________ ERROR collecting tests/test_bin.py ______________________
+ImportError while importing test module '/root/work/DN_rebuild_20261215/tests/test_bin.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests/test_bin.py:2: in <module>
+    from lat.continuous import mean_pulse,base_drives
+E   ModuleNotFoundError: No module named 'lat.continuous'
+=========================== short test summary info ============================
+ERROR tests/test_bin.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.26s

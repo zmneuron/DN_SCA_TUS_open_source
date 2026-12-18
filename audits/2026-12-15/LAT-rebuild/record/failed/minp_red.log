@@ -1,0 +1,15 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________________ test_observed_floor ______________________________
+
+    def test_observed_floor():
+        from scripts.power import scores
+        x=np.zeros((1,8,3));x[0,:5,2]=1
+        t=scores(x,np.random.default_rng(0))
+>       assert t['n_active'][0]==5
+E       KeyError: 'n_active'
+
+tests/test_statistics.py:158: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_statistics.py::test_observed_floor - KeyError: 'n_active'
+1 failed, 8 deselected in 0.75s

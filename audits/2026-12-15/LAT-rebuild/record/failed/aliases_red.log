@@ -1,0 +1,7 @@
+{'blocked_rate': 'ACCEPTED', 'content': 'ACCEPTED', 'Y': 'ACCEPTED', 'group': 'ACCEPTED', 'cluster': 'ACCEPTED', 'extra': 'ACCEPTED'}
+Traceback (most recent call last):
+  File "/root/work/DN_rebuild_20261215/scripts/custody_challenge.py", line 51, in <module>
+    if __name__=='__main__':run(*map(Path,sys.argv[1:]))
+  File "/root/work/DN_rebuild_20261215/scripts/custody_challenge.py", line 49, in run
+    assert 'ACCEPTED' not in audit.values()
+AssertionError

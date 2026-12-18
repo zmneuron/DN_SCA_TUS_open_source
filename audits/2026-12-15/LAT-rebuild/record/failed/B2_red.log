@@ -1,0 +1,18 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________________ test_nullable_denominators __________________________
+
+    def test_nullable_denominators():
+        t,m,s=beam.resolve(*populate())
+        m['planned']=m['planned'].astype('Int64')
+        bad=(m.phase=='post')&m.animal_id.str.endswith('D')
+        m.loc[bad,'planned']=pd.NA
+        m.loc[bad,'known']=100
+        m.loc[bad,'success_rate']=m.loc[bad,'successes']/100
+>       with pytest.raises(ValueError):beam.compare(ledger(),m,randomized=True)
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_beam.py:123: Failed
+=========================== short test summary info ============================
+FAILED tests/test_beam.py::test_nullable_denominators - Failed: DID NOT RAISE...
+1 failed in 1.35s

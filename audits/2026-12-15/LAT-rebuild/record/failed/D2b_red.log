@@ -1,0 +1,35 @@
+.............FF                                                          [100%]
+=================================== FAILURES ===================================
+_____________________________ test_refractory_ulp ______________________________
+
+    def test_refractory_ulp():
+        for period in (14,15,16):
+            y=np.zeros(2000); y[::period]=20
+            x=spikes(y,10000,10,1.5)
+            k=np.arange(period,len(y),period)[::2 if period<15 else 1]
+>           assert len(x)==len(k)
+E           assert 131 == 133
+E            +  where 131 = len(array([  1.45,   2.95,   4.45,   5.95,   7.45,  10.45,  11.95,  13.45,\n        14.95,  16.45,  17.95,  19.45,  20.95, ... 181.45, 182.95,\n       184.45, 185.95, 187.45, 188.95, 190.45, 191.95, 193.45, 194.95,\n       196.45, 197.95, 199.45]))
+E            +  and   133 = len(array([  15,   30,   45,   60,   75,   90,  105,  120,  135,  150,  165,\n        180,  195,  210,  225,  240,  255,  2...0, 1755, 1770, 1785, 1800, 1815,\n       1830, 1845, 1860, 1875, 1890, 1905, 1920, 1935, 1950, 1965, 1980,\n       1995]))
+
+tests/test_signals.py:190: AssertionError
+___________________________ test_nonisolated_charge ____________________________
+
+    def test_nonisolated_charge():
+        from lat.signals import psc_strict
+        t=np.arange(0,100,.02)
+        def f(s):
+            u=np.maximum(t-s,0)
+            v=np.exp(-u/3)-np.exp(-u/.25)
+            return 40*v/np.max(v)
+        r=psc_strict(-f(30)-f(40),50000,-1,noise_floor=1)
+>       assert len(r)==2 and not any(e['isolated_area_candidate'] for e in r)
+E       AssertionError: assert (2 == 2 and not True)
+E        +  where 2 = len([{'baseline_pa': -3.2911862135437742e-15, 'censored': False, 'decay_ms': 3.2800000000000002, 'integration_end_ms': 35....baseline_pa': -5.9603776004062805, 'censored': False, 'decay_ms': 2.62, 'integration_end_ms': 60.660000000000004, ...}])
+E        +  and   True = any(<generator object test_nonisolated_charge.<locals>.<genexpr> at 0xffffb0684510>)
+
+tests/test_signals.py:201: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_signals.py::test_refractory_ulp - assert 131 == 133
+FAILED tests/test_signals.py::test_nonisolated_charge - AssertionError: asser...
+2 failed, 13 passed in 0.81s

@@ -1,0 +1,19 @@
+path	include_in_github_light_package	reason
+FINAL_REPORT.md	yes	final decision
+REPRODUCE.md	yes	commands and evidence boundary
+EVIDENCE_INDEX.tsv	yes	traceable index
+00_decision.md	yes	frozen decision page
+PROGRESS.md	yes	execution ledger
+review/*/second/*.md	yes	second-round reports
+review/quantile/independent_dmm/*.md	yes	independent figure review
+review/quantile/independent_dmm/*.tsv	yes	small auditable tables
+review/parameters/selection.md	yes	parameter selection rules
+review/archives/metadata/*.json	yes	public metadata only
+review/archives/tables/*.tsv	selected	public inventory and provenance
+record/plan-*.md	yes	frozen plans
+record/failed/*.log	yes	failed probes
+record/tools/dmm_*.py	yes	reproducible figure checks
+record/tools/fig3_read.py	yes	reproducible figure readout
+results/*	no	large and synthetic outputs indexed locally
+review/*/raw/*	no	raw attachments and public source copies
+inputs/*	no	local attachments and restricted materials

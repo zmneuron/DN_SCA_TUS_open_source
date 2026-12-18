@@ -1,0 +1,26 @@
+......FF                                                                 [100%]
+=================================== FAILURES ===================================
+_______________________________ test_infinite_g ________________________________
+
+    def test_infinite_g():
+        h=(0,np.inf)
+>       assert bounds_G(h,h,(.2,.2))['G']==(-np.inf,np.inf)
+E       assert (-0.2, inf) == (-inf, inf)
+E         
+E         At index 0 diff: -0.2 != -inf
+E         Use -v to get more diff
+
+tests/test_statistics.py:141: AssertionError
+_______________________________ test_degenerate ________________________________
+
+    def test_degenerate():
+        z=report([[.30,.50,.31]]*2,(.04,.02,.06,.05))
+        assert z['T']['p']==.5
+>       assert z['T']['lo'] is None and z['T']['hi'] is None
+E       assert (-0.19 is None)
+
+tests/test_statistics.py:147: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_statistics.py::test_infinite_g - assert (-0.2, inf) == (-in...
+FAILED tests/test_statistics.py::test_degenerate - assert (-0.19 is None)
+2 failed, 6 passed in 1.37s
