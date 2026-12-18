@@ -16,6 +16,8 @@ from .core import (
     simulate_adex,
 )
 from .mechanism import MechanismResult, four_cell_exchange
+from .data import CellObservation, MouseRecord, MouseSummary, summarize_dataset, summarize_mouse, validate_mouse_partitions
+from .acoustic import AcousticField, TargetingDecision
 
 __all__ = [
     "AdExParameters",
@@ -26,4 +28,12 @@ __all__ = [
     "simulate_adex",
     "MechanismResult",
     "four_cell_exchange",
+    "CellObservation",
+    "MouseRecord",
+    "MouseSummary",
+    "summarize_dataset",
+    "summarize_mouse",
+    "validate_mouse_partitions",
+    "AcousticField",
+    "TargetingDecision",
 ]

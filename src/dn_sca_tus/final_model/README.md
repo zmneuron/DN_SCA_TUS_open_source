@@ -14,6 +14,18 @@ parameter-recovery tests and later mouse-level data. It does not contain an
 SCA parameter estimate or an ultrasound dose-response. Those assets remain
 blocked until direct observations and acoustic calibration are available.
 
+`data.py` provides the mouse-level record contract. Silent cells and failed
+attempts remain in the attempt count, while a mouse without an estimable
+primary endpoint receives a missing status and a `None` summary. Partition
+validation rejects a mouse appearing in more than one of train, calibration
+and held-out sets.
+
+`acoustic.py` provides a fail-closed field contract. Coordinates must be in mm
+and pressure in Pa, with a valid registration matrix, calibration digest and
+mouse-specific geometry. Public or synthetic fields can be inspected, but a
+targeting conclusion is released only with the `animal-confirmatory` evidence
+label and complete calibration metadata.
+
 Example
 
 ```python

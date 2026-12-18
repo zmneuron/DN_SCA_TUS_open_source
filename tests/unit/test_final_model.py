@@ -2,12 +2,17 @@ import numpy as np
 import pytest
 
 from dn_sca_tus.final_model import (
+    AcousticField,
     AdExParameters,
+    CellObservation,
     ConductanceInput,
+    MouseRecord,
     SimulationConfig,
     compute_metrics,
     four_cell_exchange,
     simulate_adex,
+    summarize_mouse,
+    validate_mouse_partitions,
 )
 
 
@@ -50,3 +55,69 @@ def test_invalid_inputs_fail_closed():
         simulate_adex(AdExParameters(capacitance_pf=0))
     with pytest.raises(ValueError):
         simulate_adex(AdExParameters(), ConductanceInput(excitatory_times_ms=(-1.0,)))
+
+
+def test_mouse_summary_keeps_missing_primary_as_none_and_does_not_fill_zero():
+    record = MouseRecord(
+        "m1",
+        "held_out",
+        (
+            CellObservation("m1", "c1", "D-sham", "confirmed", "silent", None),
+            CellObservation("m1", "c2", "D-sham", "failed", "failed", None),
+        ),
+        evidence_label="public-neighbor",
+    )
+    summary = summarize_mouse(record)
+    assert summary.status == "missing_primary"
+    assert summary.primary_isi_cv_median is None
+    assert summary.n_attempted == 2
+
+
+def test_mouse_partition_rejects_train_holdout_leakage():
+    cell = CellObservation("m1", "c1", "H-sham", "confirmed", "active", 0.3)
+    with pytest.raises(ValueError, match="multiple partitions"):
+        validate_mouse_partitions((MouseRecord("m1", "train", (cell,)), MouseRecord("m1", "held_out", (cell,))))
+
+
+def test_acoustic_field_blocks_targeting_without_calibration_or_animal_evidence():
+    field = AcousticField(
+        coordinates_mm=np.zeros((2, 3)),
+        pressure_pa=np.array([1.0, 2.0]),
+        target_mask=np.array([True, False]),
+        registration_matrix=np.eye(4),
+        metadata={
+            "coordinate_unit": "mm",
+            "pressure_unit": "Pa",
+            "calibration_id": "cal-1",
+            "calibration_sha256": "a" * 64,
+            "mouse_geometry_id": "template",
+            "calibrated": False,
+            "mouse_specific": False,
+        },
+        evidence_label="public-neighbor",
+    )
+    decision = field.targeting_decision()
+    assert not decision.ready
+    assert any("calibrated" in reason for reason in decision.reasons)
+    with pytest.raises(RuntimeError):
+        field.require_targeting_ready()
+
+
+def test_acoustic_field_accepts_only_complete_confirmatory_contract():
+    field = AcousticField(
+        coordinates_mm=np.zeros((2, 3)),
+        pressure_pa=np.array([1.0, 2.0]),
+        target_mask=np.array([True, False]),
+        registration_matrix=np.eye(4),
+        metadata={
+            "coordinate_unit": "mm",
+            "pressure_unit": "Pa",
+            "calibration_id": "cal-1",
+            "calibration_sha256": "b" * 64,
+            "mouse_geometry_id": "mouse-1",
+            "calibrated": True,
+            "mouse_specific": True,
+        },
+        evidence_label="animal-confirmatory",
+    )
+    assert field.targeting_decision().ready
