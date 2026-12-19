@@ -1,4 +1,6 @@
-from dn_sca_tus.full_network import DiseaseProfile, FullNetworkRunner, build_default_manifest
+import pytest
+
+from dn_sca_tus.full_network import AcousticExposure, DiseaseProfile, FullNetworkRunner, build_default_manifest
 
 
 def test_canonical_backend_runs_condition_and_reports_manifest_identity(tmp_path):
@@ -38,3 +40,21 @@ def test_hypothesis_disease_profile_changes_only_disease_condition():
     assert disease.evidence_label == "hypothesis"
     assert disease.disease_profile == "SCA_unspecified"
     assert disease.n_spikes != healthy.n_spikes
+
+
+def test_runner_rejects_invalid_or_off_route_exposure():
+    runner = FullNetworkRunner(build_default_manifest(), seed=5)
+    with pytest.raises(ValueError, match="invalid acoustic exposure"):
+        runner.run(
+            "D_TUS",
+            duration_ms=1.0,
+            exposure=AcousticExposure("direct_lcn", -1.0, 480.0, 1000.0, 0.5, "Lat_E_L"),
+            tus_gain_nS_per_pa=1e-5,
+        )
+    with pytest.raises(ValueError, match="target"):
+        runner.run(
+            "D_TUS",
+            duration_ms=1.0,
+            exposure=AcousticExposure("direct_lcn", 500.0, 480.0, 1000.0, 0.5, "MF_L"),
+            tus_gain_nS_per_pa=1e-5,
+        )

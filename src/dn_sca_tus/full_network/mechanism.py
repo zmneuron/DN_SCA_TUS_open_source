@@ -57,6 +57,8 @@ def _run_state(
         raise ValueError("tus_gain_nS_per_pa must be finite and non-negative")
     if duration_ms <= 0 or not np.isfinite(duration_ms):
         raise ValueError("duration_ms must be finite and positive")
+    if exchange_ms <= 0 or not np.isfinite(exchange_ms):
+        raise ValueError("exchange_ms must be finite and positive")
     if not np.isclose(round(duration_ms / exchange_ms) * exchange_ms, duration_ms, rtol=0.0, atol=1e-9):
         raise ValueError("duration_ms must be an integer multiple of exchange_ms")
     if state.exposure is not None and state.exposure.route != state.tus_route:
@@ -67,6 +69,20 @@ def _run_state(
     if state.tus_route == "sham" and state.exposure is not None:
         raise ValueError("sham state cannot receive an acoustic exposure")
     targets = routes[state.tus_route].target_populations
+    if state.exposure is not None:
+        if (
+            not np.isfinite(state.exposure.pressure_pa)
+            or state.exposure.pressure_pa < 0
+            or not np.isfinite(state.exposure.carrier_frequency_khz)
+            or state.exposure.carrier_frequency_khz <= 0
+            or not np.isfinite(state.exposure.pulse_repetition_hz)
+            or state.exposure.pulse_repetition_hz <= 0
+            or not np.isfinite(state.exposure.duty_cycle)
+            or not 0 < state.exposure.duty_cycle <= 1
+        ):
+            raise ValueError("invalid acoustic exposure")
+        if state.exposure.target_population not in targets:
+            raise ValueError("acoustic exposure target is not in the selected TUS route")
     backend = NeuralCircuit(
         seed=seed,
         mode="MP",
