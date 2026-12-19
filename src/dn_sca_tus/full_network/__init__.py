@@ -20,6 +20,7 @@ from .runner import DiseaseProfile, FullNetworkRunner, RunReceipt, TusGainProfil
 from .mechanism import NetworkMechanismResult, NetworkState, four_network_exchange
 from .synaptic import DATA_SPLITS, SynapticEvent, SynapticEventTable, event_times_for_replay, load_synaptic_events, split_synaptic_events, summarize_synaptic_events
 from .route_controls import run_route_controls
+from .body import BodyTrace, BodyTraceRecord, load_body_trace, summarize_body_trace
 
 __all__ = [
     "ConditionSpec",
@@ -54,4 +55,8 @@ __all__ = [
     "split_synaptic_events",
     "DATA_SPLITS",
     "run_route_controls",
+    "BodyTrace",
+    "BodyTraceRecord",
+    "load_body_trace",
+    "summarize_body_trace",
 ]

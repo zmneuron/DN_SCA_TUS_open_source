@@ -15,6 +15,7 @@
 - 四条超声路线已在同一 scaffold 上完成工程对照收据，当前差异仍不能解释为生物学路线特异性。
 - 数值审计发现并修复了短于 exchange block 的 TUS on-window 被整块注入的问题，修正后按时间重叠比例缩放导纳。
 - 已完成五个计算 seed 的数值敏感性审计，seed 没有被当作动物重复。
+- 已建立动物级身体轨迹导入合同，但尚未实现神经输出驱动的身体动力学。
 
 ## 明确不能宣称的内容
 
@@ -37,7 +38,7 @@
 
 ## 验收记录
 
-- 定向测试：31 passed。
+- 定向测试：38 passed。
 - 20 ms smoke receipts：见 `smoke_receipts.json`。
 - 四状态交换：见 `mechanism_exchange_receipt.json`。
 - 假设性疾病 profile：见 `hypothesis_profile_receipts.json`，仅用于验证接口，不是 SCA 数据。
