@@ -1,0 +1,176 @@
+{
+  "schema": "full-network-multiseed-audit/1",
+  "rows": [
+    {
+      "seed": 1,
+      "condition": "H_sham",
+      "n_spikes": 1549,
+      "delivered_alpha_area_nS_ms": 628.5833682968254,
+      "tus_active_fraction": 0.0
+    },
+    {
+      "seed": 1,
+      "condition": "D_sham",
+      "n_spikes": 1549,
+      "delivered_alpha_area_nS_ms": 628.5833682968254,
+      "tus_active_fraction": 0.0
+    },
+    {
+      "seed": 1,
+      "condition": "H_TUS",
+      "n_spikes": 1551,
+      "delivered_alpha_area_nS_ms": 635.5497311861716,
+      "tus_active_fraction": 20.0
+    },
+    {
+      "seed": 1,
+      "condition": "D_TUS",
+      "n_spikes": 1551,
+      "delivered_alpha_area_nS_ms": 635.5497311861716,
+      "tus_active_fraction": 20.0
+    },
+    {
+      "seed": 2,
+      "condition": "H_sham",
+      "n_spikes": 1594,
+      "delivered_alpha_area_nS_ms": 1046.3274448183986,
+      "tus_active_fraction": 0.0
+    },
+    {
+      "seed": 2,
+      "condition": "D_sham",
+      "n_spikes": 1594,
+      "delivered_alpha_area_nS_ms": 1046.3274448183986,
+      "tus_active_fraction": 0.0
+    },
+    {
+      "seed": 2,
+      "condition": "H_TUS",
+      "n_spikes": 1599,
+      "delivered_alpha_area_nS_ms": 1057.274826082612,
+      "tus_active_fraction": 20.0
+    },
+    {
+      "seed": 2,
+      "condition": "D_TUS",
+      "n_spikes": 1599,
+      "delivered_alpha_area_nS_ms": 1057.274826082612,
+      "tus_active_fraction": 20.0
+    },
+    {
+      "seed": 3,
+      "condition": "H_sham",
+      "n_spikes": 1572,
+      "delivered_alpha_area_nS_ms": 597.9063217222478,
+      "tus_active_fraction": 0.0
+    },
+    {
+      "seed": 3,
+      "condition": "D_sham",
+      "n_spikes": 1572,
+      "delivered_alpha_area_nS_ms": 597.9063217222478,
+      "tus_active_fraction": 0.0
+    },
+    {
+      "seed": 3,
+      "condition": "H_TUS",
+      "n_spikes": 1573,
+      "delivered_alpha_area_nS_ms": 606.4284033405455,
+      "tus_active_fraction": 20.0
+    },
+    {
+      "seed": 3,
+      "condition": "D_TUS",
+      "n_spikes": 1573,
+      "delivered_alpha_area_nS_ms": 606.4284033405455,
+      "tus_active_fraction": 20.0
+    },
+    {
+      "seed": 4,
+      "condition": "H_sham",
+      "n_spikes": 1565,
+      "delivered_alpha_area_nS_ms": 1030.729782227526,
+      "tus_active_fraction": 0.0
+    },
+    {
+      "seed": 4,
+      "condition": "D_sham",
+      "n_spikes": 1565,
+      "delivered_alpha_area_nS_ms": 1030.729782227526,
+      "tus_active_fraction": 0.0
+    },
+    {
+      "seed": 4,
+      "condition": "H_TUS",
+      "n_spikes": 1568,
+      "delivered_alpha_area_nS_ms": 1035.5320476073184,
+      "tus_active_fraction": 20.0
+    },
+    {
+      "seed": 4,
+      "condition": "D_TUS",
+      "n_spikes": 1568,
+      "delivered_alpha_area_nS_ms": 1035.5320476073184,
+      "tus_active_fraction": 20.0
+    },
+    {
+      "seed": 5,
+      "condition": "H_sham",
+      "n_spikes": 1568,
+      "delivered_alpha_area_nS_ms": 477.3672295722752,
+      "tus_active_fraction": 0.0
+    },
+    {
+      "seed": 5,
+      "condition": "D_sham",
+      "n_spikes": 1568,
+      "delivered_alpha_area_nS_ms": 477.3672295722752,
+      "tus_active_fraction": 0.0
+    },
+    {
+      "seed": 5,
+      "condition": "H_TUS",
+      "n_spikes": 1573,
+      "delivered_alpha_area_nS_ms": 488.3900602473564,
+      "tus_active_fraction": 20.0
+    },
+    {
+      "seed": 5,
+      "condition": "D_TUS",
+      "n_spikes": 1573,
+      "delivered_alpha_area_nS_ms": 488.3900602473564,
+      "tus_active_fraction": 20.0
+    }
+  ],
+  "summary": {
+    "H_sham": {
+      "seed_count": 5,
+      "spike_mean": 1569.6,
+      "spike_sd": 16.195678435928517,
+      "spike_min": 1549,
+      "spike_max": 1594
+    },
+    "D_sham": {
+      "seed_count": 5,
+      "spike_mean": 1569.6,
+      "spike_sd": 16.195678435928517,
+      "spike_min": 1549,
+      "spike_max": 1594
+    },
+    "H_TUS": {
+      "seed_count": 5,
+      "spike_mean": 1572.8,
+      "spike_sd": 17.210461934532727,
+      "spike_min": 1551,
+      "spike_max": 1599
+    },
+    "D_TUS": {
+      "seed_count": 5,
+      "spike_mean": 1572.8,
+      "spike_sd": 17.210461934532727,
+      "spike_min": 1551,
+      "spike_max": 1599
+    }
+  },
+  "claim_boundary": "Seed sensitivity only. Seeds are numerical replicates and are not animal replicates or biological uncertainty estimates."
+}

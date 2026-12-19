@@ -34,6 +34,9 @@ The dynamic conductance backend now instantiates the same populations declared b
   block/on-window overlap. The corrected audit is in
   `numerical_audit_receipt.json`, and pre-fix receipts are retained with the
   `_pre_overlap_fix_20261219` suffix.
+- Five-seed numerical sensitivity audit is stored in
+  `multiseed_audit_receipt.json`. It is explicitly marked as numerical
+  replication and is not used as animal-level uncertainty.
 
 ## Engineering acceptance
 
