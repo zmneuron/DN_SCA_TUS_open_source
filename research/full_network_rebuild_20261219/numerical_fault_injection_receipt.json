@@ -1,0 +1,72 @@
+{
+  "schema": "full-network-numerical-fault-injection/1",
+  "rows": [
+    {
+      "case": "zero_gain",
+      "pressure_pa": 500.0,
+      "gain_nS_per_pa": 0.0,
+      "n_spikes": 1548,
+      "terminal_dose": {
+        "native_arrived_peak_sum_nS": 257.0,
+        "delivered_peak_sum_nS": 257.0,
+        "delivered_alpha_area_nS_ms": 526.7637099849064
+      },
+      "finite_terminal_dose": true,
+      "tus_active_time_fraction": 0.5,
+      "backend_status": "canonical"
+    },
+    {
+      "case": "nominal",
+      "pressure_pa": 500.0,
+      "gain_nS_per_pa": 1e-05,
+      "n_spikes": 1550,
+      "terminal_dose": {
+        "native_arrived_peak_sum_nS": 257.0,
+        "delivered_peak_sum_nS": 257.0,
+        "delivered_alpha_area_nS_ms": 540.6682334910357
+      },
+      "finite_terminal_dose": true,
+      "tus_active_time_fraction": 0.5,
+      "backend_status": "canonical"
+    },
+    {
+      "case": "high_gain",
+      "pressure_pa": 500.0,
+      "gain_nS_per_pa": 0.1,
+      "n_spikes": 6382,
+      "terminal_dose": {
+        "native_arrived_peak_sum_nS": 12348.0,
+        "delivered_peak_sum_nS": 12348.0,
+        "delivered_alpha_area_nS_ms": 29766.97735051159
+      },
+      "finite_terminal_dose": true,
+      "tus_active_time_fraction": 0.5,
+      "backend_status": "canonical"
+    },
+    {
+      "case": "high_pressure",
+      "pressure_pa": 10000000.0,
+      "gain_nS_per_pa": 1e-05,
+      "n_spikes": 7555,
+      "terminal_dose": {
+        "native_arrived_peak_sum_nS": 15638.0,
+        "delivered_peak_sum_nS": 15638.0,
+        "delivered_alpha_area_nS_ms": 37714.30514819499
+      },
+      "finite_terminal_dose": true,
+      "tus_active_time_fraction": 0.5,
+      "backend_status": "canonical"
+    }
+  ],
+  "decision": {
+    "all_runs_completed": true,
+    "all_terminal_dose_finite": true,
+    "biological_interpretation_allowed": false,
+    "zero_gain_equals_sham_spike_count": true,
+    "zero_gain_sham_spikes": {
+      "sham": 1548,
+      "zero_gain": 1548
+    }
+  },
+  "claim_boundary": "Numerical robustness only. Extreme synthetic gains and pressures are not acoustic dose recommendations or biological predictions."
+}

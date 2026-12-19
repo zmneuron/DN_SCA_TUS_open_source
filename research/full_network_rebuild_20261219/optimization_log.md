@@ -79,6 +79,11 @@ The dynamic conductance backend now instantiates the same populations declared b
   effective active integration blocks. Smoke and numerical receipts were
   regenerated, with pre-change copies retained under the
   `_pre_time_fraction_fix_20261219` suffix.
+- Ran zero-input and extreme synthetic TUS fault injections. Zero gain exactly
+  matched the sham spike count and all tested extreme cases completed with
+  finite terminal doses and canonical scaffold identity. The extreme outputs
+  are retained as robustness diagnostics only, not as dose or efficacy claims.
+  Receipt is `numerical_fault_injection_receipt.json`.
 - TUS smoke injection now follows the supplied PRF and duty-cycle envelope and
   applies the exposure only to its declared target population. The 20 ms,
   1 kHz, 50% duty smoke run therefore reports 20 active blocks.

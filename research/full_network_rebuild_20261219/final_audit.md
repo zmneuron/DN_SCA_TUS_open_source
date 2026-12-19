@@ -33,6 +33,10 @@
   未定义，延长到 100 ms 后才出现有限数值。收据见
   `mechanism_metric_estimability_receipt.json`。正式 CV 分析必须由真实记录的
   放电持续时间和预注册窗口约束。
+- 对超声输入执行了零增益和极端合成压力/增益故障注入。零增益与 sham 的
+  spike count 完全一致，所有极端工程测试保持有限终端剂量和 canonical scaffold。
+  这只能说明数值管线没有立即崩溃，不能支持任何剂量或疗效结论。收据见
+  `numerical_fault_injection_receipt.json`。
 - 已建立动物级身体轨迹导入合同，但尚未实现神经输出驱动的身体动力学。
 
 ## 明确不能宣称的内容
