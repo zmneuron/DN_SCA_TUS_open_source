@@ -45,6 +45,7 @@ class RunReceipt:
 class DiseaseProfile:
     name: str
     pathway_overrides: Mapping[str, float]
+    intrinsic_overrides: Mapping[str, Mapping[str, float]] = None
     evidence_label: str = "hypothesis"
 
 
@@ -81,13 +82,18 @@ class FullNetworkRunner:
         self.disease_overrides = dict(disease_overrides or {})
         self.disease_profiles = dict(disease_profiles or {})
 
-    def _backend(self, overrides: Mapping[str, float]) -> NeuralCircuit:
+    def _backend(
+        self,
+        overrides: Mapping[str, float],
+        intrinsic_overrides: Mapping[str, Mapping[str, float]] | None = None,
+    ) -> NeuralCircuit:
         backend = NeuralCircuit(
             seed=self.seed,
             mode=self.mode,
             dt_ms=self.dt_ms,
             exchange_ms=self.exchange_ms,
             overrides=overrides,
+            intrinsic_overrides=intrinsic_overrides,
         )
         if self.strict and len(backend.cells) != self.manifest.total_cells:
             backend.close()
@@ -118,9 +124,11 @@ class FullNetworkRunner:
             raise ValueError("sham condition cannot receive an acoustic exposure")
         profile = self.disease_profiles.get(condition.disease_profile)
         overrides = self.disease_overrides if condition.name.startswith("D_") else {}
-        if profile is not None:
+        intrinsic_overrides = {}
+        if profile is not None and condition.name.startswith("D_"):
             overrides = dict(profile.pathway_overrides)
-        backend = self._backend(overrides)
+            intrinsic_overrides = dict(profile.intrinsic_overrides or {})
+        backend = self._backend(overrides, intrinsic_overrides)
         try:
             n_blocks = int(round(duration_ms / self.exchange_ms))
             if not np.isclose(n_blocks * self.exchange_ms, duration_ms, rtol=0.0, atol=1e-9):
@@ -160,7 +168,7 @@ class FullNetworkRunner:
                 n_spikes=int(len(spike_times)),
                 terminal_dose=backend.terminal_dose(),
                 behavior=summarize_behavior(behavior_events).__dict__,
-                evidence_label="engineering",
+                evidence_label=(profile.evidence_label if profile is not None and condition.name.startswith("D_") else "engineering"),
             )
         finally:
             backend.close()

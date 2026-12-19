@@ -28,6 +28,9 @@ The dynamic conductance backend now instantiates the same populations declared b
 - Time-step smoke runs at `dt=0.1`, `0.05`, and `0.025 ms` were recorded in `smoke_receipts.json`.
 - A synthetic four-state exchange receipt is recorded in
   `mechanism_exchange_receipt.json`.
+- An explicit, synthetic `hypothesis` disease profile smoke receipt is recorded
+  in `hypothesis_profile_receipts.json`. The default `SCA_unspecified` path is
+  intentionally neutral until subtype- and age-matched measurements exist.
 - Relative to the `0.025 ms` run, the delivered alpha-area changed by at most
   0.255% across the tested time steps. Spike counts differed by at most eight
   events over the 20 ms engineering window. This is a numerical smoke result,
@@ -36,6 +39,11 @@ The dynamic conductance backend now instantiates the same populations declared b
 ## Evidence boundary
 
 These are engineering smoke tests. They do not validate mouse cell counts, SCA biology, ultrasound cellular mechanisms, or behavioral efficacy. The disease profile remains `SCA_unspecified`. The ultrasound smoke exposure uses an explicitly synthetic pressure and gain only to test route plumbing. The uploaded ultrasound receipt is a measured field prior and is not converted from mV to Pa.
+
+The neutral default disease path produces the same numerical condition as the
+healthy path by design. A separate hypothesis-labelled profile demonstrates
+that pathway and intrinsic overrides can produce a disease-state run without
+changing the scaffold. It must not be read as an SCA phenotype estimate.
 
 The mechanism exchange uses synthetic pathway and intrinsic overrides to verify
 the decomposition algebra. Its `delta_input`, `delta_intrinsic` and
