@@ -19,6 +19,9 @@ The dynamic conductance backend now instantiates the same populations declared b
 - Mechanism exchange now exports total and population-level spike counts,
   firing rates, active-cell fractions, ISI-CV, CV2 and long-pause fractions.
   Undefined interval metrics are serialized as null rather than zero.
+- Added a strict EPSC/IPSC CSV event importer and summary interface. It keeps
+  animal/cell identity and measured receptor labels without assigning pathway
+  origin. No real event file has been imported in this round.
 
 ## Engineering acceptance
 

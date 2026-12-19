@@ -18,6 +18,7 @@ from .conditions import ConditionRun, assert_same_scaffold, make_condition_run
 from .tus import AcousticExposure, MeasuredFieldPrior, TransferOutput, apply_transfer, load_measured_field_prior
 from .runner import DiseaseProfile, FullNetworkRunner, RunReceipt, TusGainProfile
 from .mechanism import NetworkMechanismResult, NetworkState, four_network_exchange
+from .synaptic import SynapticEvent, SynapticEventTable, event_times_for_replay, load_synaptic_events, summarize_synaptic_events
 
 __all__ = [
     "ConditionSpec",
@@ -43,4 +44,9 @@ __all__ = [
     "NetworkState",
     "NetworkMechanismResult",
     "four_network_exchange",
+    "SynapticEvent",
+    "SynapticEventTable",
+    "load_synaptic_events",
+    "summarize_synaptic_events",
+    "event_times_for_replay",
 ]
