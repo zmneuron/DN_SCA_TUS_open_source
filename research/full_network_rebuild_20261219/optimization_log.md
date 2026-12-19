@@ -53,7 +53,7 @@ The dynamic conductance backend now instantiates the same populations declared b
   in `hypothesis_profile_receipts.json`. The default `SCA_unspecified` path is
   intentionally neutral until subtype- and age-matched measurements exist.
 - Relative to the `0.025 ms` run, the delivered alpha-area changed by at most
-  0.255% across the tested time steps. Spike counts differed by at most eight
+  0.529% across the tested time steps after envelope correction. Spike counts differed by at most seven
   events over the 20 ms engineering window. This is a numerical smoke result,
   not a biological stability claim.
 - Strict mode now checks cell count, pathway count, registered core edge count,
