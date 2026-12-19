@@ -28,6 +28,10 @@ The dynamic conductance backend now instantiates the same populations declared b
 - Time-step smoke runs at `dt=0.1`, `0.05`, and `0.025 ms` were recorded in `smoke_receipts.json`.
 - A synthetic four-state exchange receipt is recorded in
   `mechanism_exchange_receipt.json`.
+- Relative to the `0.025 ms` run, the delivered alpha-area changed by at most
+  0.255% across the tested time steps. Spike counts differed by at most eight
+  events over the 20 ms engineering window. This is a numerical smoke result,
+  not a biological stability claim.
 
 ## Evidence boundary
 
