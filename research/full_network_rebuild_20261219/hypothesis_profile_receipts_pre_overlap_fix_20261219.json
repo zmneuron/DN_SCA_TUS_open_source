@@ -1,0 +1,142 @@
+[
+  {
+    "model_id": "sca_lcn_tus_full_network",
+    "condition": "H_sham",
+    "seed": 20261219,
+    "duration_ms": 20.0,
+    "manifest_total_cells": 2576,
+    "dynamic_backend_cells": 2576,
+    "dynamic_backend_edges": 70876,
+    "dynamic_backend_pathways": 50,
+    "registered_backend_edges": 46540,
+    "backend_status": "canonical",
+    "disease_profile": "healthy",
+    "disease_status": "healthy_reference",
+    "tus_route": "sham",
+    "tus_gain_nS_per_pa": 0.0,
+    "n_spikes": 1548,
+    "terminal_dose": {
+      "native_arrived_peak_sum_nS": 257.0,
+      "delivered_peak_sum_nS": 257.0,
+      "delivered_alpha_area_nS_ms": 526.7637099849064
+    },
+    "behavior": {
+      "beam_time_s": null,
+      "speed_cm_s": null,
+      "slips": 0,
+      "pauses": 0,
+      "drags": 0,
+      "falls": 0,
+      "refused": false,
+      "incomplete": true,
+      "valid_steps": 0
+    },
+    "tus_active_blocks": 0,
+    "evidence_label": "engineering"
+  },
+  {
+    "model_id": "sca_lcn_tus_full_network",
+    "condition": "D_sham",
+    "seed": 20261219,
+    "duration_ms": 20.0,
+    "manifest_total_cells": 2576,
+    "dynamic_backend_cells": 2576,
+    "dynamic_backend_edges": 70876,
+    "dynamic_backend_pathways": 50,
+    "registered_backend_edges": 46540,
+    "backend_status": "canonical",
+    "disease_profile": "SCA_unspecified",
+    "disease_status": "profiled_hypothesis_or_data",
+    "tus_route": "sham",
+    "tus_gain_nS_per_pa": 0.0,
+    "n_spikes": 1574,
+    "terminal_dose": {
+      "native_arrived_peak_sum_nS": 294.0,
+      "delivered_peak_sum_nS": 294.0,
+      "delivered_alpha_area_nS_ms": 621.3749298611478
+    },
+    "behavior": {
+      "beam_time_s": null,
+      "speed_cm_s": null,
+      "slips": 0,
+      "pauses": 0,
+      "drags": 0,
+      "falls": 0,
+      "refused": false,
+      "incomplete": true,
+      "valid_steps": 0
+    },
+    "tus_active_blocks": 0,
+    "evidence_label": "hypothesis"
+  },
+  {
+    "model_id": "sca_lcn_tus_full_network",
+    "condition": "H_TUS",
+    "seed": 20261219,
+    "duration_ms": 20.0,
+    "manifest_total_cells": 2576,
+    "dynamic_backend_cells": 2576,
+    "dynamic_backend_edges": 70876,
+    "dynamic_backend_pathways": 50,
+    "registered_backend_edges": 46540,
+    "backend_status": "canonical",
+    "disease_profile": "healthy",
+    "disease_status": "healthy_reference",
+    "tus_route": "direct_lcn",
+    "tus_gain_nS_per_pa": 1e-05,
+    "n_spikes": 1550,
+    "terminal_dose": {
+      "native_arrived_peak_sum_nS": 257.0,
+      "delivered_peak_sum_nS": 257.0,
+      "delivered_alpha_area_nS_ms": 540.6682334910357
+    },
+    "behavior": {
+      "beam_time_s": null,
+      "speed_cm_s": null,
+      "slips": 0,
+      "pauses": 0,
+      "drags": 0,
+      "falls": 0,
+      "refused": false,
+      "incomplete": true,
+      "valid_steps": 0
+    },
+    "tus_active_blocks": 20,
+    "evidence_label": "engineering"
+  },
+  {
+    "model_id": "sca_lcn_tus_full_network",
+    "condition": "D_TUS",
+    "seed": 20261219,
+    "duration_ms": 20.0,
+    "manifest_total_cells": 2576,
+    "dynamic_backend_cells": 2576,
+    "dynamic_backend_edges": 70876,
+    "dynamic_backend_pathways": 50,
+    "registered_backend_edges": 46540,
+    "backend_status": "canonical",
+    "disease_profile": "SCA_unspecified",
+    "disease_status": "profiled_hypothesis_or_data",
+    "tus_route": "direct_lcn",
+    "tus_gain_nS_per_pa": 1e-05,
+    "n_spikes": 1578,
+    "terminal_dose": {
+      "native_arrived_peak_sum_nS": 302.0,
+      "delivered_peak_sum_nS": 302.0,
+      "delivered_alpha_area_nS_ms": 636.479543878817
+    },
+    "behavior": {
+      "beam_time_s": null,
+      "speed_cm_s": null,
+      "slips": 0,
+      "pauses": 0,
+      "drags": 0,
+      "falls": 0,
+      "refused": false,
+      "incomplete": true,
+      "valid_steps": 0
+    },
+    "tus_active_blocks": 20,
+    "evidence_label": "hypothesis"
+  }
+]

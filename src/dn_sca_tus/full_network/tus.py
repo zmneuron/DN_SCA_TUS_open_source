@@ -73,6 +73,34 @@ def load_measured_field_prior(receipt_path: str | Path) -> MeasuredFieldPrior:
     return prior
 
 
+def pulse_overlap_fraction(start_ms: float, block_ms: float, exposure: AcousticExposure) -> float:
+    """Return the fraction of one integration block inside a PRF duty window.
+
+    This is an envelope calculation. The 0.48 MHz carrier is not resolved by
+    the millisecond neural integrator and remains metadata for the exposure.
+    """
+
+    values = (start_ms, block_ms, exposure.pressure_pa, exposure.carrier_frequency_khz,
+              exposure.pulse_repetition_hz, exposure.duty_cycle)
+    if not all(float(value) == float(value) and abs(float(value)) != float("inf") for value in values):
+        raise ValueError("pulse timing values must be finite")
+    if start_ms < 0 or block_ms <= 0 or exposure.pressure_pa < 0 or exposure.carrier_frequency_khz <= 0:
+        raise ValueError("pulse timing values are invalid")
+    if exposure.pulse_repetition_hz <= 0 or not 0 < exposure.duty_cycle <= 1:
+        raise ValueError("pulse repetition and duty cycle are invalid")
+    period_ms = 1000.0 / exposure.pulse_repetition_hz
+    on_ms = exposure.duty_cycle * period_ms
+    end_ms = start_ms + block_ms
+    first_cycle = int(start_ms // period_ms) - 1
+    last_cycle = int(end_ms // period_ms) + 1
+    overlap = 0.0
+    for cycle in range(first_cycle, last_cycle + 1):
+        on_start = cycle * period_ms
+        on_end = on_start + on_ms
+        overlap += max(0.0, min(end_ms, on_end) - max(start_ms, on_start))
+    return float(min(1.0, max(0.0, overlap / block_ms)))
+
+
 def apply_transfer(spec: TUSSpec, exposure: AcousticExposure | None, populations: Mapping[str, int]) -> TransferOutput:
     if spec.route not in TUS_ROUTES:
         raise ValueError(f"unknown TUS route: {spec.route}")

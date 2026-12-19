@@ -16,7 +16,7 @@ import numpy as np
 
 from .backend import NeuralCircuit, PORTS
 from .spec import FullNetworkManifest
-from .tus import AcousticExposure
+from .tus import AcousticExposure, pulse_overlap_fraction
 
 
 @dataclass(frozen=True)
@@ -97,15 +97,19 @@ def _run_state(
     try:
         n_blocks = int(round(duration_ms / exchange_ms))
         active_blocks = 0
+        active_fraction = 0.0
         for block in range(n_blocks):
-            tus_active = False
-            if state.exposure is not None:
-                period_ms = 1000.0 / state.exposure.pulse_repetition_hz
-                tus_active = (block * exchange_ms) % period_ms < state.exposure.duty_cycle * period_ms
+            overlap_fraction = (
+                pulse_overlap_fraction(block * exchange_ms, exchange_ms, state.exposure)
+                if state.exposure is not None
+                else 0.0
+            )
+            tus_active = overlap_fraction > 0
             if tus_active:
                 active_blocks += 1
+            active_fraction += overlap_fraction
             if tus_active and state.tus_gain_nS_per_pa > 0:
-                weight = float(state.exposure.pressure_pa * state.tus_gain_nS_per_pa)
+                weight = float(state.exposure.pressure_pa * state.tus_gain_nS_per_pa * overlap_fraction)
                 for target in targets:
                     if target not in backend._lookup:
                         continue
@@ -116,6 +120,7 @@ def _run_state(
         return {
             "spike_count": float(len(spike_times)),
             "active_tus_blocks": float(active_blocks),
+            "active_tus_fraction": float(active_fraction),
             "duration_ms": float(duration_ms),
             "n_cells": float(len(backend.cells)),
             "spike_times": spike_times,

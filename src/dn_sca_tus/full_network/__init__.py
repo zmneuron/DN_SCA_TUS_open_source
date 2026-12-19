@@ -15,7 +15,7 @@ from .spec import (
 )
 from .behavior import BehaviorMetrics, summarize_behavior
 from .conditions import ConditionRun, assert_same_scaffold, make_condition_run
-from .tus import AcousticExposure, MeasuredFieldPrior, TransferOutput, apply_transfer, load_measured_field_prior
+from .tus import AcousticExposure, MeasuredFieldPrior, TransferOutput, apply_transfer, load_measured_field_prior, pulse_overlap_fraction
 from .runner import DiseaseProfile, FullNetworkRunner, RunReceipt, TusGainProfile
 from .mechanism import NetworkMechanismResult, NetworkState, four_network_exchange
 from .synaptic import DATA_SPLITS, SynapticEvent, SynapticEventTable, event_times_for_replay, load_synaptic_events, split_synaptic_events, summarize_synaptic_events
@@ -36,6 +36,7 @@ __all__ = [
     "TransferOutput",
     "apply_transfer",
     "load_measured_field_prior",
+    "pulse_overlap_fraction",
     "BehaviorMetrics",
     "summarize_behavior",
     "FullNetworkRunner",

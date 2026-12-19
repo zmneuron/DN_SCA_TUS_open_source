@@ -19,7 +19,7 @@ from .backend import NeuralCircuit, PORTS
 from .behavior import summarize_behavior
 from .conditions import assert_same_scaffold, make_condition_run
 from .spec import FullNetworkManifest
-from .tus import AcousticExposure
+from .tus import AcousticExposure, pulse_overlap_fraction
 
 
 @dataclass(frozen=True)
@@ -42,6 +42,7 @@ class RunReceipt:
     terminal_dose: Mapping[str, float]
     behavior: Mapping[str, object]
     tus_active_blocks: int
+    tus_active_fraction: float
     evidence_label: str
 
 
@@ -190,6 +191,7 @@ class FullNetworkRunner:
                 raise ValueError("acoustic exposure target is not in the selected TUS route")
             targets = (exposure.target_population,) if exposure is not None else route_targets
             tus_active_blocks = 0
+            tus_active_fraction = 0.0
             for block in range(n_blocks):
                 phase = np.zeros(4, dtype=float)
                 engagement = 0.0
@@ -197,14 +199,17 @@ class FullNetworkRunner:
                 load = np.zeros(4, dtype=float)
                 if input_provider is not None:
                     phase, engagement, spindle, load = input_provider(block * self.exchange_ms)
-                tus_active = False
-                if exposure is not None:
-                    period_ms = 1000.0 / exposure.pulse_repetition_hz
-                    tus_active = (block * self.exchange_ms) % period_ms < exposure.duty_cycle * period_ms
+                overlap_fraction = (
+                    pulse_overlap_fraction(block * self.exchange_ms, self.exchange_ms, exposure)
+                    if exposure is not None
+                    else 0.0
+                )
+                tus_active = overlap_fraction > 0
                 if tus_active:
                     tus_active_blocks += 1
+                tus_active_fraction += overlap_fraction
                 if tus_active and tus_gain_nS_per_pa > 0:
-                    weight = float(exposure.pressure_pa * tus_gain_nS_per_pa)
+                    weight = float(exposure.pressure_pa * tus_gain_nS_per_pa * overlap_fraction)
                     for target in targets:
                         if target not in backend._lookup:
                             continue
@@ -241,6 +246,7 @@ class FullNetworkRunner:
                 terminal_dose=backend.terminal_dose(),
                 behavior=summarize_behavior(behavior_events).__dict__,
                 tus_active_blocks=tus_active_blocks,
+                tus_active_fraction=float(tus_active_fraction),
                 evidence_label=(
                     profile.evidence_label
                     if profile is not None and condition.name.startswith("D_")

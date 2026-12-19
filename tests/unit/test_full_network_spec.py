@@ -8,6 +8,7 @@ from dn_sca_tus.full_network import (
     make_condition_run,
     summarize_behavior,
     load_measured_field_prior,
+    pulse_overlap_fraction,
     FullNetworkRunner,
 )
 
@@ -107,6 +108,13 @@ def test_runner_tus_gain_is_route_specific():
     assert receipt.tus_route == "direct_lcn"
     assert receipt.tus_gain_nS_per_pa == 1e-5
     assert receipt.tus_active_blocks == 1
+    assert receipt.tus_active_fraction == 1.0
+
+
+def test_tus_pulse_overlap_handles_sub_exchange_duty_windows():
+    exposure = AcousticExposure("direct_lcn", 100.0, 480.0, 1_000.0, 0.25, "Lat_E_L")
+    assert pulse_overlap_fraction(0.0, 0.5, exposure) == 0.5
+    assert pulse_overlap_fraction(0.5, 0.5, exposure) == 0.0
 
 
 def test_runner_can_execute_sensory_route_control_on_same_condition_scaffold():

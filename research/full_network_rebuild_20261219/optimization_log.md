@@ -29,6 +29,11 @@ The dynamic conductance backend now instantiates the same populations declared b
   synthetic 20 ms run, direct_lcn changed total spikes by +2 while the two
   control routes changed total spikes by 0. These are route-plumbing outputs,
   not mechanism evidence.
+- Numerical audit found and fixed partial-block overdelivery when the on-window
+  is shorter than the 0.5 ms exchange block. TUS weights now scale by exact
+  block/on-window overlap. The corrected audit is in
+  `numerical_audit_receipt.json`, and pre-fix receipts are retained with the
+  `_pre_overlap_fix_20261219` suffix.
 
 ## Engineering acceptance
 
