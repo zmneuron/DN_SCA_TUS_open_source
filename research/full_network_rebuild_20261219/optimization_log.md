@@ -51,7 +51,12 @@ the decomposition algebra. Its `delta_input`, `delta_intrinsic` and
 
 ## Failed or unavailable checks
 
-The repository-wide pytest invocation was not executable in the current environment because optional dependencies and the repository `scripts` package are unavailable during collection, including `yaml` and `scripts`. The targeted full-network tests remain the valid acceptance set for this change. No failed run was deleted.
+The repository-wide pytest invocation was not executable in the current Python
+3.9 environment. Collection still fails in unrelated legacy modules that use
+Python 3.10 union-type syntax, and some repository-wide evidence tests require
+optional `pypdf` and `nibabel` packages. PyYAML was installed for this check.
+The targeted full-network tests remain the valid acceptance set for this
+change. No failed run was deleted.
 
 ## Next gate
 
