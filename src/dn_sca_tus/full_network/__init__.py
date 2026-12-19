@@ -15,7 +15,7 @@ from .spec import (
 )
 from .behavior import BehaviorMetrics, summarize_behavior
 from .conditions import ConditionRun, assert_same_scaffold, make_condition_run
-from .tus import AcousticExposure, TransferOutput, apply_transfer
+from .tus import AcousticExposure, MeasuredFieldPrior, TransferOutput, apply_transfer, load_measured_field_prior
 
 __all__ = [
     "ConditionSpec",
@@ -28,8 +28,10 @@ __all__ = [
     "assert_same_scaffold",
     "make_condition_run",
     "AcousticExposure",
+    "MeasuredFieldPrior",
     "TransferOutput",
     "apply_transfer",
+    "load_measured_field_prior",
     "BehaviorMetrics",
     "summarize_behavior",
 ]

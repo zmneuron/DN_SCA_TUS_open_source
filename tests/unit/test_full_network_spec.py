@@ -7,6 +7,7 @@ from dn_sca_tus.full_network import (
     build_default_manifest,
     make_condition_run,
     summarize_behavior,
+    load_measured_field_prior,
 )
 
 
@@ -69,4 +70,12 @@ def test_behavior_summary_preserves_failure_and_missing_completion():
     assert metrics.beam_time_s is None
     assert metrics.slips == 1
     assert metrics.incomplete is True
+
+
+def test_measured_ultrasound_prior_is_loaded_without_pressure_conversion():
+    prior = load_measured_field_prior("research/ultrasound_parameter_audit_20261219/receipt.json")
+    assert prior.center_frequency_mhz == 0.48
+    assert prior.nominal_frequency_mhz == 0.50
+    assert prior.xy_output_range_mv[1] == 75.19
+    assert prior.skull_attenuation_factor == 0.723604
 
