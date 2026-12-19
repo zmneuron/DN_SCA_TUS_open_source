@@ -1,0 +1,59 @@
+{
+  "schema": "full-network-metric-estimability/1",
+  "rows": [
+    {
+      "duration_ms": 20.0,
+      "total_isi_cv": {
+        "DD": null,
+        "UD": null,
+        "DU": null,
+        "UU": null
+      },
+      "finite_total_state_count": 0,
+      "finite_population_isi_cv_count": {
+        "DD": 0,
+        "UD": 0,
+        "DU": 0,
+        "UU": 0
+      }
+    },
+    {
+      "duration_ms": 100.0,
+      "total_isi_cv": {
+        "DD": 0.049291696069139294,
+        "UD": 0.04995028097662203,
+        "DU": 0.05079520970987506,
+        "UU": 0.05300842256666411
+      },
+      "finite_total_state_count": 4,
+      "finite_population_isi_cv_count": {
+        "DD": 6,
+        "UD": 6,
+        "DU": 6,
+        "UU": 6
+      }
+    },
+    {
+      "duration_ms": 500.0,
+      "total_isi_cv": {
+        "DD": 0.13414983252160598,
+        "UD": 0.11537840870881941,
+        "DU": 0.11721084684115278,
+        "UU": 0.11641410987181526
+      },
+      "finite_total_state_count": 4,
+      "finite_population_isi_cv_count": {
+        "DD": 19,
+        "UD": 19,
+        "DU": 19,
+        "UU": 19
+      }
+    }
+  ],
+  "decision": {
+    "20ms_isi_cv_estimable": false,
+    "minimum_tested_duration_for_finite_total_isi_cv_ms": 100.0,
+    "interpretation": "The 20 ms engineering smoke window cannot estimate ISI-CV for the total network. Longer windows produce finite numerical estimates, but their physiological validity and required duration must be determined from recorded cells and preregistered windows."
+  },
+  "claim_boundary": "Engineering metric-estimability check only. No biological firing regularity claim."
+}

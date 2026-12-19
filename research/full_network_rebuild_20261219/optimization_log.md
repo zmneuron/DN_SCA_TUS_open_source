@@ -45,7 +45,7 @@ The dynamic conductance backend now instantiates the same populations declared b
 
 - Dynamic backend inventory: 2,576 cells, 50 pathways, 70,876 generated edges.
 - Manifest inventory: 2,576 cells, 50 pathways in the dynamic backend, and 46,540 registered core edges.
-- Targeted test set: 36 passed, including the four-state exchange, route
+- Targeted test set: 38 passed, including the four-state exchange, route
   control, exposure validation and override
   validation tests.
 - Four conditions `H_sham`, `D_sham`, `H_TUS`, `D_TUS` completed 20 ms smoke runs at `dt=0.1 ms` with strict mode enabled.
@@ -64,6 +64,10 @@ The dynamic conductance backend now instantiates the same populations declared b
   not a biological stability claim.
 - Strict mode now checks cell count, pathway count, registered core edge count,
   and the ordered source/target/edge-count contract for the registered core.
+- Re-ran the manifest/backend contract independently after the latest changes.
+  Cell count, pathway count, registered edge count, ordered core contract and
+  all source/target pairs passed. Receipt is
+  `manifest_backend_consistency_receipt.json`.
 - TUS smoke injection now follows the supplied PRF and duty-cycle envelope and
   applies the exposure only to its declared target population. The 20 ms,
   1 kHz, 50% duty smoke run therefore reports 20 active blocks.
@@ -97,6 +101,18 @@ the decomposition algebra. Its `delta_input`, `delta_intrinsic` and
 `interaction` values are not estimates of biological contributions.
 
 ## Failed or unavailable checks
+
+The full-network wildcard collection was rerun with `PYTHONPATH=.:src`. The
+38 tests in the current rebuild acceptance set passed. Three legacy timing
+tests were collected but could not run because their historical scaffold and
+result assets are absent from this isolated branch:
+
+- `results/open_data_dn_tus_hypothesis_v1/.../input_scaffold.hdf5`
+- `results/full_network_timing_v1/full_network_timing_result.json`
+
+These failures are retained as an unavailable historical-evidence gate. They
+are not counted as failures of the new scaffold, and the historical tests were
+not modified.
 
 The repository-wide pytest invocation was not executable in the current Python
 3.9 environment. Collection still fails in unrelated legacy modules that use

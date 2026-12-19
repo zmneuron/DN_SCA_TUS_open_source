@@ -1,0 +1,67 @@
+{
+  "schema": "tus-route-controls-multiseed-audit/1",
+  "source": "tus_route_controls_multiseed_receipt.json",
+  "summary": {
+    "direct_lcn": {
+      "deltas": [
+        2,
+        4,
+        4,
+        2,
+        1
+      ],
+      "mean_delta_spikes": 2.6,
+      "sample_sd_delta_spikes": 1.3416407864998738,
+      "min_delta_spikes": 1,
+      "max_delta_spikes": 4,
+      "positive_seed_count": 5,
+      "negative_seed_count": 0,
+      "zero_seed_count": 0,
+      "same_sign_across_all_seeds": true
+    },
+    "sensory_auditory": {
+      "deltas": [
+        0,
+        -2,
+        0,
+        0,
+        20
+      ],
+      "mean_delta_spikes": 3.6,
+      "sample_sd_delta_spikes": 9.20869154657707,
+      "min_delta_spikes": -2,
+      "max_delta_spikes": 20,
+      "positive_seed_count": 1,
+      "negative_seed_count": 1,
+      "zero_seed_count": 3,
+      "same_sign_across_all_seeds": false
+    },
+    "off_focus": {
+      "deltas": [
+        0,
+        -2,
+        -1,
+        2,
+        0
+      ],
+      "mean_delta_spikes": -0.2,
+      "sample_sd_delta_spikes": 1.4832396974191326,
+      "min_delta_spikes": -2,
+      "max_delta_spikes": 2,
+      "positive_seed_count": 1,
+      "negative_seed_count": 2,
+      "zero_seed_count": 2,
+      "same_sign_across_all_seeds": false
+    }
+  },
+  "decision": {
+    "route_identifiability_passed": false,
+    "reason": "Route deltas vary in magnitude and sign across numerical seeds. The direct route is positive in all five seeds, but the sensory and off-focus controls are not sign-stable, and spike count alone cannot separate routes.",
+    "next_validation": [
+      "Use population-resolved and physiological endpoints rather than total spikes alone.",
+      "Freeze route parameters before any comparison.",
+      "Obtain pressure-calibrated direct/sensory/off-focus controls and cell-type responses."
+    ]
+  },
+  "claim_boundary": "Numerical sensitivity only. Seeds are not animals and this does not identify biological TUS pathways."
+}

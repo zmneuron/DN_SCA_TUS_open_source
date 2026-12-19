@@ -3,7 +3,7 @@ from __future__ import annotations
 """Condition runner for the reconstructed network.
 
 The backend and canonical manifest now share the same fixed 2,576-cell,
-49-pathway scaffold.  Counts remain reduced-network engineering counts and do
+50-pathway scaffold.  Counts remain reduced-network engineering counts and do
 not represent a measured number of cells in an individual mouse.  Strict mode
 keeps the manifest/backend identity check enabled for future edits.
 """

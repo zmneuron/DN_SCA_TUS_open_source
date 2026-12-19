@@ -1,0 +1,20 @@
+{
+  "schema": "manifest-backend-consistency/1",
+  "checks": {
+    "cell_count_equal": true,
+    "pathway_count_equal": true,
+    "registered_edge_count_equal": true,
+    "registered_ordered_contract_equal": true,
+    "all_source_target_pairs_equal": true,
+    "manifest_sha256": "b5bdae795744fa17d2cab6b4cbace35201ff754cd2df3ec0ca25c9a18ffebae3",
+    "backend_cells": 2576,
+    "manifest_cells": 2576,
+    "backend_pathways": 50,
+    "manifest_pathways": 50,
+    "backend_edges": 70876,
+    "registered_backend_edges": 46540,
+    "manifest_registered_core_edges": 46540
+  },
+  "passed": true,
+  "claim_boundary": "Executable scaffold identity only. Counts remain reduced-network engineering counts and do not validate biological cell numbers or pathway strengths."
+}
