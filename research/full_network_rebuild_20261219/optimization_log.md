@@ -138,7 +138,7 @@ the decomposition algebra. Its `delta_input`, `delta_intrinsic` and
 ## Failed or unavailable checks
 
 The full-network wildcard collection was rerun with `PYTHONPATH=.:src`. The
-39 tests in the current rebuild acceptance set passed. Three legacy timing
+39 tests in the current rebuild acceptance set passed separately. Three legacy timing
 tests were collected but could not run because their historical scaffold and
 result assets are absent from this isolated branch:
 
