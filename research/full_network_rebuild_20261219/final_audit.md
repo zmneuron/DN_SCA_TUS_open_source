@@ -17,6 +17,10 @@
 - EPSC/IPSC CSV 导入接口已建立，保留动物、细胞和受体标签，尚未导入真实事件数据。
 - 四条超声路线已在同一 scaffold 上完成工程对照收据，当前差异仍不能解释为生物学路线特异性。
 - 数值审计发现并修复了短于 exchange block 的 TUS on-window 被整块注入的问题，修正后按时间重叠比例缩放导纳。
+- 发现并澄清了 TUS 活跃度字段的量纲。旧 `tus_active_fraction` 实际是有效积分块数，
+  可能超过 1。新增 `tus_active_time_fraction` 表示真正的 0--1 时间占比，旧字段保留
+  以兼容历史审计。相关 smoke 和数值收据已重跑，旧版本保留为
+  `_pre_time_fraction_fix_20261219`。
 - 已完成五个计算 seed 的数值敏感性审计，seed 没有被当作动物重复。
 - 追加五个计算 seed 的路线敏感性审计。`direct_lcn` 的总 spike 差值在五个 seed
   中均为正，但 `sensory_auditory` 和 `off_focus` 的差值出现零、正、负混合，

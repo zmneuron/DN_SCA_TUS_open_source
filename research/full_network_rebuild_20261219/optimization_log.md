@@ -73,6 +73,12 @@ The dynamic conductance backend now instantiates the same populations declared b
   skull-attenuation measurements, but no Pa calibration, temperature record or
   cellular transfer function. Receipt is
   `ultrasound_parameter_inventory_receipt.json`.
+- Clarified TUS envelope bookkeeping by adding `tus_active_time_fraction`, a
+  true 0--1 fraction of elapsed simulation time. The legacy
+  `tus_active_fraction` field is retained for compatibility and represents
+  effective active integration blocks. Smoke and numerical receipts were
+  regenerated, with pre-change copies retained under the
+  `_pre_time_fraction_fix_20261219` suffix.
 - TUS smoke injection now follows the supplied PRF and duty-cycle envelope and
   applies the exposure only to its declared target population. The 20 ms,
   1 kHz, 50% duty smoke run therefore reports 20 active blocks.

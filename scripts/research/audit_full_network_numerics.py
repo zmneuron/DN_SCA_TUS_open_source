@@ -31,6 +31,7 @@ def main() -> int:
                     "n_spikes": receipt.n_spikes,
                     "delivered_alpha_area_nS_ms": receipt.terminal_dose["delivered_alpha_area_nS_ms"],
                     "tus_active_blocks": receipt.tus_active_blocks,
+                    "tus_active_time_fraction": receipt.tus_active_time_fraction,
                     "tus_active_fraction": receipt.tus_active_fraction,
                     "dynamic_backend_edges": receipt.dynamic_backend_edges,
                     "dynamic_backend_pathways": receipt.dynamic_backend_pathways,
@@ -52,6 +53,7 @@ def main() -> int:
                 "pulse_repetition_hz": prf_hz,
                 "duty_cycle": duty_cycle,
                 "active_blocks": receipt.tus_active_blocks,
+                "active_time_fraction": receipt.tus_active_time_fraction,
                 "active_fraction": receipt.tus_active_fraction,
                 "expected_effective_blocks": 20.0 / 0.5 * duty_cycle,
             }

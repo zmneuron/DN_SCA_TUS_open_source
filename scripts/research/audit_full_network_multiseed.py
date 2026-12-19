@@ -32,6 +32,7 @@ def main() -> int:
                     "condition": condition,
                     "n_spikes": receipt.n_spikes,
                     "delivered_alpha_area_nS_ms": receipt.terminal_dose["delivered_alpha_area_nS_ms"],
+                    "tus_active_time_fraction": receipt.tus_active_time_fraction,
                     "tus_active_fraction": receipt.tus_active_fraction,
                 }
             )

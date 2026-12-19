@@ -42,6 +42,7 @@ class RunReceipt:
     terminal_dose: Mapping[str, float]
     behavior: Mapping[str, object]
     tus_active_blocks: int
+    tus_active_time_fraction: float
     tus_active_fraction: float
     evidence_label: str
 
@@ -246,6 +247,7 @@ class FullNetworkRunner:
                 terminal_dose=backend.terminal_dose(),
                 behavior=summarize_behavior(behavior_events).__dict__,
                 tus_active_blocks=tus_active_blocks,
+                tus_active_time_fraction=float(tus_active_fraction / n_blocks),
                 tus_active_fraction=float(tus_active_fraction),
                 evidence_label=(
                     profile.evidence_label
