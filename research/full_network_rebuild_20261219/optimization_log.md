@@ -24,12 +24,17 @@ The dynamic conductance backend now instantiates the same populations declared b
   origin. No real event file has been imported in this round.
 - Added animal-level split enforcement for `train`, `calibration`, `held_out`
   and `final_confirmatory`, preventing cell/event-level leakage across splits.
+- Added route-control runner and receipt for `sham`, `direct_lcn`,
+  `sensory_auditory` and `off_focus` under one scaffold. In the current
+  synthetic 20 ms run, direct_lcn changed total spikes by +2 while the two
+  control routes changed total spikes by 0. These are route-plumbing outputs,
+  not mechanism evidence.
 
 ## Engineering acceptance
 
 - Dynamic backend inventory: 2,576 cells, 50 pathways, 70,876 generated edges.
 - Manifest inventory: 2,576 cells, 50 pathways in the dynamic backend, and 46,540 registered core edges.
-- Targeted test set: 34 passed, including the four-state exchange, route
+- Targeted test set: 35 passed, including the four-state exchange, route
   control, exposure validation and override
   validation tests.
 - Four conditions `H_sham`, `D_sham`, `H_TUS`, `D_TUS` completed 20 ms smoke runs at `dt=0.1 ms` with strict mode enabled.

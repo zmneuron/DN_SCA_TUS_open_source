@@ -19,6 +19,7 @@ from .tus import AcousticExposure, MeasuredFieldPrior, TransferOutput, apply_tra
 from .runner import DiseaseProfile, FullNetworkRunner, RunReceipt, TusGainProfile
 from .mechanism import NetworkMechanismResult, NetworkState, four_network_exchange
 from .synaptic import DATA_SPLITS, SynapticEvent, SynapticEventTable, event_times_for_replay, load_synaptic_events, split_synaptic_events, summarize_synaptic_events
+from .route_controls import run_route_controls
 
 __all__ = [
     "ConditionSpec",
@@ -51,4 +52,5 @@ __all__ = [
     "event_times_for_replay",
     "split_synaptic_events",
     "DATA_SPLITS",
+    "run_route_controls",
 ]
