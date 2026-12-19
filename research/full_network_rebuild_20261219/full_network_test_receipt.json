@@ -3,7 +3,7 @@
   "command": "PYTHONPATH=.:src pytest -q tests/unit/test_full_network*.py",
   "targeted_command": "PYTHONPATH=.:src pytest -q tests/unit/test_full_network_body.py tests/unit/test_full_network_synaptic.py tests/unit/test_full_network_route_controls.py tests/unit/test_full_network_mechanism.py tests/unit/test_full_network_runner.py tests/unit/test_full_network_spec.py tests/unit/test_final_model.py",
   "targeted_result": {
-    "passed": 38,
+    "passed": 39,
     "failed": 0
   },
   "wildcard_result": {

@@ -60,7 +60,7 @@
 
 ## 验收记录
 
-- 定向测试：38 passed。
+- 定向测试：39 passed。
 - `PYTHONPATH=.:src pytest -q tests/unit/test_full_network*.py` 另外收集到 3 个
   历史 timing 测试，但因隔离分支缺少旧 scaffold 和旧 result 资产而无法运行。
   历史测试未被修改，缺失被保留为不可用证据门槛。

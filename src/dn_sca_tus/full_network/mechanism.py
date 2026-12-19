@@ -8,7 +8,7 @@ parameter sets are swapped under identical numerical settings.  It cannot
 identify which mechanism is biologically true without independent data.
 """
 
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from collections import defaultdict
 from typing import Mapping
 
@@ -44,6 +44,26 @@ class NetworkMechanismResult:
     delta_total: float
     interaction: float
     evidence_label: str = "engineering_decomposition"
+
+    def to_dict(self) -> dict[str, object]:
+        """Return a JSON-safe receipt, preserving undefined metrics as null.
+
+        Short engineering windows often leave interval metrics undefined. The
+        Python representation uses NaN for those values, while JSON receipts
+        must use ``null`` so downstream readers do not mistake NaN for a
+        measured zero.
+        """
+
+        def normalize(value: object) -> object:
+            if isinstance(value, float):
+                return value if np.isfinite(value) else None
+            if isinstance(value, Mapping):
+                return {str(key): normalize(item) for key, item in value.items()}
+            if isinstance(value, (list, tuple)):
+                return [normalize(item) for item in value]
+            return value
+
+        return normalize(asdict(self))  # type: ignore[return-value]
 
 
 def _run_state(

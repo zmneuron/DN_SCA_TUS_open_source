@@ -58,6 +58,22 @@ def test_four_network_exchange_supports_population_firing_rate_metric():
     assert result.population_readouts["UU"]["Lat_E_L"]["firing_rate_hz"] >= 0
 
 
+def test_mechanism_receipt_serializes_undefined_interval_metrics_as_null():
+    result = four_network_exchange(
+        build_default_manifest(),
+        disease_input=NetworkState("D", {}, {}),
+        tus_input=NetworkState("U", {}, {}),
+        disease_intrinsic={},
+        tus_intrinsic={},
+        seed=12,
+        duration_ms=1.0,
+        metric="isi_cv",
+    )
+    payload = result.to_dict()
+    assert payload["readouts"] == {"DD": None, "UD": None, "DU": None, "UU": None}
+    assert payload["population_readouts"]["DD"]["Lat_E_L"]["isi_cv"] is None
+
+
 def test_intrinsic_override_rejects_unknown_field():
     try:
         four_network_exchange(

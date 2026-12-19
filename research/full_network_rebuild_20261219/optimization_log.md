@@ -45,7 +45,7 @@ The dynamic conductance backend now instantiates the same populations declared b
 
 - Dynamic backend inventory: 2,576 cells, 50 pathways, 70,876 generated edges.
 - Manifest inventory: 2,576 cells, 50 pathways in the dynamic backend, and 46,540 registered core edges.
-- Targeted test set: 38 passed, including the four-state exchange, route
+- Targeted test set: 39 passed, including the four-state exchange, route
   control, exposure validation and override
   validation tests.
 - Four conditions `H_sham`, `D_sham`, `H_TUS`, `D_TUS` completed 20 ms smoke runs at `dt=0.1 ms` with strict mode enabled.
@@ -119,7 +119,7 @@ the decomposition algebra. Its `delta_input`, `delta_intrinsic` and
 ## Failed or unavailable checks
 
 The full-network wildcard collection was rerun with `PYTHONPATH=.:src`. The
-38 tests in the current rebuild acceptance set passed. Three legacy timing
+39 tests in the current rebuild acceptance set passed. Three legacy timing
 tests were collected but could not run because their historical scaffold and
 result assets are absent from this isolated branch:
 
