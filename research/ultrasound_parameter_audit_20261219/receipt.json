@@ -1,0 +1,58 @@
+{
+  "schema": "ultrasound_parameter_audit/1",
+  "retrieved_utc": "2026-12-19",
+  "source_kind": "user_attached_measured_parameter_archive",
+  "attachment_sha256": "f10ad0f70b879c79e8a7c11f301f98faed154ecefba1d034cd77441562f92d09",
+  "archive_original_name": "超声参数数据.zip",
+  "raw_copy": "research/ultrasound_parameter_audit_20261219/raw",
+  "transducer": {
+    "manufacturer": "OLYMPUS",
+    "part_number": "V318",
+    "serial_number": "1229912",
+    "label_model": "V318-SU-F0.78IN-PTF",
+    "nominal_frequency_mhz": 0.50,
+    "measured_center_frequency_mhz": 0.48,
+    "measured_peak_frequency_mhz": 0.48,
+    "element_diameter_in": 0.75,
+    "reported_focal_length_in": 0.841,
+    "label_focal_length_in": 0.78,
+    "bandwidth_minus6db_percent": 83.13,
+    "pulse_width_minus14db_us": 6.080,
+    "pulse_width_minus20db_us": 7.680,
+    "pulse_width_minus40db_us": 19.960
+  },
+  "measured_field_tables": {
+    "xy_plane_title": "0.5 MHz z=21 mm",
+    "xz_plane_title": "0.5 MHz y=0 mm",
+    "table_unit_as_reported": "mV output",
+    "xy_numeric_min_mV": 5.30,
+    "xy_numeric_max_mV": 75.19,
+    "xz_numeric_min_mV": 5.30,
+    "xz_numeric_max_mV": 65.38,
+    "skull_sheet_reported_attenuation_factor": 0.723604,
+    "skull_sheet_max_output_value": 49.47
+  },
+  "evidence_label": "engineering_measured_field_prior",
+  "usable_for": [
+    "carrier-frequency prior",
+    "measured xy/xz field-shape prior",
+    "input-voltage to output-table provenance",
+    "skull-attenuation sensitivity prior"
+  ],
+  "not_yet_usable_for": [
+    "pressure in Pa or acoustic intensity",
+    "individual mouse 3D field registration",
+    "lateral-nucleus target exposure",
+    "PRF and duty-cycle dose response",
+    "temperature rise",
+    "direct neuronal transfer function",
+    "auditory or vibrational control equivalence"
+  ],
+  "ambiguities": [
+    "The report lists an input voltage and mV output tables, not a hydrophone pressure calibration.",
+    "The table coordinate spacing and physical origin are not encoded in the workbook headers.",
+    "The skull attenuation sheet is a single reported factor without a full 3D skull-specific field.",
+    "The report contains both 0.78 in label focus and 0.841 in measured water-path focus."
+  ],
+  "decision": "Use the archive to replace the 500 kHz nominal frequency prior and to constrain field-shape geometry. Keep pressure, cell transfer and targeting claims blocked until hydrophone, coordinate registration and temperature records are linked."
+}

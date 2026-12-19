@@ -32,6 +32,16 @@
   },
   "conditions": ["H_sham", "H_TUS", "D_sham", "D_TUS"],
   "tus_routes": ["sham", "direct_lcn", "sensory_auditory", "off_focus"],
+  "measured_tus_prior": {
+    "carrier_frequency_mhz": 0.48,
+    "nominal_frequency_mhz": 0.50,
+    "xy_plane_title": "0.5 MHz z=21 mm",
+    "xz_plane_title": "0.5 MHz y=0 mm",
+    "xy_output_range_mV": [5.3, 75.19],
+    "xz_output_range_mV": [5.3, 65.38],
+    "skull_attenuation_factor": 0.723604,
+    "evidence_status": "engineering_measured_field_prior_not_pressure_calibrated"
+  },
   "disease_profile": "SCA_unspecified_until_subtype_and_age_matched_data_are_available",
   "registered_core_edges": 46540,
   "canonical_reduced_total_cells": 2576,

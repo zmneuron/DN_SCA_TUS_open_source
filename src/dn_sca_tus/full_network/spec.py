@@ -266,9 +266,9 @@ def build_default_manifest() -> FullNetworkManifest:
     )
     routes = (
         TUSSpec("sham", None, None, None, None, (), "none", "direct"),
-        TUSSpec("direct_lcn", None, None, None, None, ("Lat_E_L", "Lat_I_local_L", "Lat_I_NO_L"), "cell_type_transfer_pending", "pending"),
-        TUSSpec("sensory_auditory", None, None, None, None, ("MF_L", "IO_L"), "auditory_proxy_pending", "hypothesis"),
-        TUSSpec("off_focus", None, None, None, None, ("PC_L", "IO_L", "CFA_L23E_R"), "off_focus_exposure_pending", "pending"),
+        TUSSpec("direct_lcn", 480.0, None, None, None, ("Lat_E_L", "Lat_I_local_L", "Lat_I_NO_L"), "cell_type_transfer_pending", "pending"),
+        TUSSpec("sensory_auditory", 480.0, None, None, None, ("MF_L", "IO_L"), "auditory_proxy_pending", "hypothesis"),
+        TUSSpec("off_focus", 480.0, None, None, None, ("PC_L", "IO_L", "CFA_L23E_R"), "off_focus_exposure_pending", "pending"),
     )
     conditions = (
         ConditionSpec("H_sham", "healthy", "sham"),

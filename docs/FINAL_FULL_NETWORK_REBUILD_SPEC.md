@@ -43,7 +43,7 @@ SCA 亚型仍未确定，不能把 `SCA_unspecified` 直接命名为 SCA1、SCA3
 
 ## 超声模型
 
-超声模块独立于网络连接和疾病参数，分别记录四条路线
+超声模块独立于网络连接和疾病参数，分别记录四条路线。用户上传的实测资料已经给出 0.48 MHz 的中心/峰值频率和 0.50 MHz 的标称频率，同时给出了 z=21 mm 的 XY 横截面和 y=0 mm 的 XZ 横截面。它们可以约束载频和场形状，不能把 mV 输出表直接转换成 Pa。
 
 1. `direct_lcn` 通过个体声场和细胞类型 transfer function 作用于 Lat_E、Lat_I_local、Lat_I_NO。
 2. `sensory_auditory` 作用于 MF/IO 的感觉代理输入。
