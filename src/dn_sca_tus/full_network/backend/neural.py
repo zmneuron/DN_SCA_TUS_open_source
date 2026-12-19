@@ -1,0 +1,300 @@
+"""Addressable conductance spiking network coupled to the four-limb plant (ms, mV, pA, nS)."""
+import csv
+import ctypes as ct
+from functools import lru_cache
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+POPULATIONS = ("MF_L","PC_L","Lat_E_L","Lat_I_local_L","Lat_I_NO_L","IO_L","IPN_L",
+               "RF_BS","VL_R","TRN_R","CFA_L23E_R","CFA_L5ET_R","CFA_L6CT_R",
+               "CFA_I_R","SpIN","MN","Ia","Skin")
+PORTS = ("EX","IN","SLOW","LATIN")
+LIMBS = ("LF","RF","LH","RH")
+MUSCLES = ("protract","retract","flex","extend")
+MODES = {"M0":0,"MR":1,"MP":2}
+
+
+@lru_cache(maxsize=1)
+def _library():
+    # Isolated build products allow concurrent jobs and do not modify user caches.
+    src = HERE / "neural_kernel.c"
+    with tempfile.TemporaryDirectory(prefix="mouse-neural-kernel-") as folder:
+        so = Path(folder) / "neural.so"
+        subprocess.run(["cc","-std=c99","-O3","-fPIC","-shared",str(src),"-lm","-o",str(so)],check=True)
+        lib = ct.CDLL(str(so))
+    ptr, integer, real = ct.c_void_p, ct.c_int, ct.c_double
+    lib.neural_new.argtypes = [integer,integer,integer,real,real,real]+[ptr]*9
+    lib.neural_new.restype = ptr
+    lib.neural_advance.argtypes = [ptr,integer,integer,real]
+    lib.neural_set_io_escape.argtypes = [ptr,ct.c_uint64,real,real]
+    lib.neural_free.argtypes = [ptr]
+    lib.neural_set_stance.argtypes = [ptr,real,integer]
+    lib.neural_set_stance.restype = None
+    lib.neural_inject.argtypes = [ptr,integer,integer,integer,real]
+    lib.neural_inject.restype = integer
+    lib.neural_nevents.argtypes = [ptr]
+    lib.neural_nevents.restype = ct.c_size_t
+    lib.neural_dose.argtypes = [ptr,ptr]
+    lib.neural_events.argtypes = [ptr,ptr,ptr]
+    lib.neural_state.argtypes = [ptr,integer,ptr]
+    lib.neural_inject.argtypes = [ptr, integer, integer, integer, real]
+    lib.neural_inject.restype = integer
+    return lib
+
+
+def _ticks(ms, dt):
+    if not np.isfinite(ms) or ms <= 0 or not np.isclose(ms/dt,round(ms/dt),rtol=0,atol=1e-8):
+        raise ValueError(f"{ms} ms must be a positive integer multiple of {dt} ms")
+    return round(ms/dt)
+
+
+class NeuralCircuit:
+    """Fixed graph and causal synaptic state, common prehistory across switchable delivery modes."""
+    population_names = POPULATIONS
+
+    def __init__(self, seed=1, mode="MP", dt_ms=.1, exchange_ms=.5, overrides=None, stance_fraction=None, swing_burst=None):
+        self._lib = _library()
+        self._ctx = None
+        self.dt_ms = float(dt_ms)
+        if not np.isfinite(self.dt_ms) or not 0 < self.dt_ms <= .25:
+            raise ValueError("neural dt_ms must be within (0,0.25]")
+        self._nstep = _ticks(exchange_ms,self.dt_ms)
+        self.exchange_ms = float(exchange_ms)
+        self.mode = mode
+        self._tick = 0
+        self.seed = int(seed)
+        par = json.loads((HERE/"neural_parameters.json").read_text(encoding="utf-8"))
+        self.population_sizes = np.array([par["populations"][g][0] for g in POPULATIONS],dtype=int)
+        self.starts = np.r_[0,np.cumsum(self.population_sizes)]
+        self.cells = []
+        self._lookup = {}
+        ips, fps = [], []
+        initial_rng, structure_rng = [np.random.default_rng(s) for s in np.random.SeedSequence(seed).spawn(2)]
+        candidate = set(structure_rng.choice(self.population_sizes[2],64,replace=False).tolist())
+        for kind,g in enumerate(POPULATIONS):
+            n,cap,gl,el,th,reset,ref,bias,tex,tin,tslow,gain=par["populations"][g]
+            if min(cap,gl,ref,tex,tin,tslow)<=0 or reset>=th or el>=th:
+                raise ValueError(f"Invalid cell constants: {g}")
+            self._lookup[g]=np.arange(self.starts[kind],self.starts[kind+1])
+            for loc in range(n):
+                limb=muscle=-1
+                if g in ("SpIN","MN","Ia"):
+                    limb,muscle=divmod(loc//(n//16),4)
+                elif g=="Skin":
+                    limb,muscle=divmod(loc//(n//8),2)
+                elif g=="MF_L":
+                    limb,muscle=0,loc%4
+                ibias=bias*(1+initial_rng.uniform(-par["bias_relative_spread"],par["bias_relative_spread"]))
+                if g=="MN":
+                    ibias=bias + (3.5-loc%8)*par["mn_rheobase_spread_pA"]/3.5
+                init=initial_rng.uniform(min(reset,el),th)
+                driver=gain
+                if g in ("Ia","Skin"):
+                    spec=par["afferent_encoder"][g]
+                    init=initial_rng.random();ibias=spec["baseline_Hz"];driver=spec["slope_Hz_per_normalized_unit"]
+                gid=int(self.starts[kind]+loc)
+                self.cells.append(dict(gid=gid,population=g,local_id=loc,
+                    limb=LIMBS[limb] if limb>=0 else "",
+                    muscle=(MUSCLES[muscle] if muscle>=0 and g!="Skin" else ("shear_plus","shear_minus")[muscle] if g=="Skin" else ""),
+                    candidate_Lat_to_VL=int(g=="Lat_E_L" and loc in candidate)))
+                ips.append([kind,limb,muscle,loc])
+                fps.append([cap,gl,el,th,reset,ref,ibias,tex,tin,tslow,init,driver,par["phase_offset_rad"]])
+        self._ip=np.asarray(ips,np.int32);self._fp=np.asarray(fps,np.float64)
+        self.pathways=[]
+        chunks=[]
+        overrides=dict(overrides or {})
+        allpaths={**par["scaffold_paths"],**par["new_paths"]}
+        if set(overrides)-set(allpaths):
+            raise ValueError("Unknown pathway override")
+        with np.load(HERE/"scaffold_edges.npz",allow_pickle=False) as imported:
+            for pid,(name,row) in enumerate(allpaths.items()):
+                src,tgt=row[:2]
+                source=self._lookup[src];target=self._lookup[tgt]
+                if name in par["scaffold_paths"]:
+                    key,port,delay,weight,U,rec,fac,x0=row[2:]
+                    ij=imported[key];pre=source[ij[:,0]];post=target[ij[:,1]]
+                    origin="registered_BSB_scaffold"
+                else:
+                    count,port,delay,weight,mapping=row[2:];U=rec=fac=0;x0=1
+                    pre=[];post=[];origin="synthetic_fixed_indegree"
+                    for j in target:
+                        choices=source
+                        if mapping=="candidate_projection":
+                            choices=source[sorted(candidate)]
+                        elif mapping=="LF":
+                            choices=source[self._ip[source,1]==0]
+                        elif mapping=="homonymous":
+                            choices=source[(self._ip[source,1]==self._ip[j,1]) & (self._ip[source,2]==self._ip[j,2])]
+                        elif mapping=="limb":
+                            choices=source[self._ip[source,1]==self._ip[j,1]]
+                        elif mapping=="left_flex":
+                            if self._ip[j,1]!=0 or self._ip[j,2] not in (0,2):continue
+                        elif mapping!="all":raise ValueError(f"Unknown mask {mapping}")
+                        choices=choices[choices!=j]
+                        pre.extend(structure_rng.choice(choices,count,replace=False));post.extend([j]*count)
+                weight=float(overrides.get(name,weight))
+                if not 0<=weight<=100 or not np.isfinite(weight) or rec<0 or fac<0 or not 0<=U<=1 or not 0<=x0<=1:
+                    raise ValueError(f"Invalid projection parameters {name}")
+                delay_ticks=_ticks(delay,self.dt_ms);pre,post=np.asarray(pre),np.asarray(post)
+                length=len(pre)
+                chunks.append(np.column_stack((pre,post,np.full(length,pid),
+                             np.full(length,delay_ticks),np.full(length,PORTS.index(port)))))
+                self.pathways.append(dict(path_id=pid,name=name,source=src,target=tgt,source_type=origin,
+                                          receptor=port,delay_ms=delay,peak_nS=weight,U=U,tau_rec_ms=rec,
+                                          tau_fac_ms=fac,initial_x=x0,initial_u=.5 if rec else 0,n_edges=length))
+        edges=np.asarray(np.concatenate(chunks),np.int32)
+        self.edges=edges[np.lexsort((edges[:,1],edges[:,2],edges[:,0]))]
+        self._offset=np.asarray(np.r_[0,np.cumsum(np.bincount(self.edges[:,0],minlength=len(self.cells)))],np.int32)
+        self._edge4=np.ascontiguousarray(self.edges[:,1:],np.int32)
+        self._paths=np.array([[p[k] for k in ("peak_nS","U","tau_rec_ms","tau_fac_ms","initial_x")] for p in self.pathways])
+        self._input=np.empty(28)
+        self._motor=np.zeros((4,4))
+        self._units=np.zeros((4,4,8))
+        self.population_counts=np.zeros(len(POPULATIONS),np.int64)
+        arrays=(self._ip,self._fp,self._offset,self._edge4,self._paths,self.population_counts,self._input,self._motor,self._units)
+        self._ctx=self._lib.neural_new(len(self.cells),len(self.pathways),int(self.edges[:,3].max())+2,
+                                      self.dt_ms,par["slow_rate_tau_ms"],par["rate_filter_initial_Hz"],*[v.ctypes.data for v in arrays])
+        if not self._ctx:raise MemoryError("Cannot allocate spiking network")
+        io=par["io_escape"]
+        if not self._lib.neural_set_io_escape(self._ctx,seed,io["lambda0_per_ms"],io["tau_voltage_mV"]):
+            self.close()
+            raise ValueError("Invalid or unallocated IO escape mechanism")
+        duty=float(par["stance_fraction"] if stance_fraction is None else stance_fraction)
+        if duty != 0.0 and not 0.5 <= duty <= .9:
+            raise ValueError("Stance command fraction must be zero (harmonic reference) or in [0.5,0.9]")
+        burst = par["swing_burst"] if swing_burst is None else swing_burst
+        self._lib.neural_set_stance(self._ctx,duty,int(burst))
+
+
+    @property
+    def mode(self):
+        return self._mode
+
+    @mode.setter
+    def mode(self,value):
+        if value not in MODES:raise ValueError(f"Unknown neural mode {value}")
+        self._mode=value
+
+    @property
+    def time_ms(self):
+        return self._tick*self.dt_ms
+
+    def advance(self,phase_rad,engagement,spindle,load,shear=None):
+        """Integrate one exchange block with inputs from its already completed predecessor."""
+        if np.shape(phase_rad)!=(4,) or np.shape(spindle)!=(4,4) or np.shape(load)!=(4,) or (shear is not None and np.shape(shear)!=(4,)):
+            raise ValueError("Neural input shapes must match the registered four limbs and four muscle pools")
+        self._input[:4]=phase_rad
+        self._input[4:20]=np.asarray(spindle).reshape(16)
+        self._input[20:24]=load
+        self._input[24:28]=0 if shear is None else shear
+        if not np.isfinite(self._input).all() or not 0<=engagement<=1:
+            raise ValueError("Invalid neural inputs")
+        if not self._ctx: raise RuntimeError("Closed circuit")
+        if not self._lib.neural_advance(self._ctx,self._nstep,MODES[self.mode],float(engagement)):
+            raise MemoryError("Cannot save spike events")
+        self._tick+=self._nstep
+        return self._motor.astype(np.int32)
+
+    @property
+    def recent_motor_unit_counts(self):
+        return self._units.astype(np.int32)
+
+    def spikes(self):
+        if not self._ctx: raise RuntimeError("Closed circuit")
+        n=self._lib.neural_nevents(self._ctx)
+        ticks=np.empty(n,np.int32); gid=np.empty(n,np.int32)
+        self._lib.neural_events(self._ctx,ticks.ctypes.data,gid.ctypes.data)
+        return ticks.astype(float)*self.dt_ms,gid
+
+    def terminal_dose(self):
+        """Cumulative source-weighted terminal impulses and delivered conductance area."""
+        if not self._ctx: raise RuntimeError("Closed circuit")
+        a=np.empty(3)
+        self._lib.neural_dose(self._ctx,a.ctypes.data)
+        return dict(zip(("native_arrived_peak_sum_nS","delivered_peak_sum_nS","delivered_alpha_area_nS_ms"),map(float,a)))
+
+    def state(self,gid):
+        if not self._ctx or not 0<=gid<len(self.cells): raise ValueError("Invalid gid or circuit")
+        out=np.empty(7)
+        self._lib.neural_state(self._ctx,int(gid),out.ctypes.data)
+        if self.cells[gid]["population"] in ("Ia","Skin"):
+            return dict(encoder_phase_cycles=out[0])
+        return dict(V_mV=out[0],g_ex_nS=out[2],g_in_nS=out[4],g_mf_slow_nS=out[6])
+
+    def inject(self, population, local_id, ticks_ahead, receptor, weight):
+        """Inject one future conductance event into a named population."""
+        if population not in self._lookup:
+            raise ValueError(f"unknown population: {population}")
+        if not 0 <= int(local_id) < len(self._lookup[population]):
+            raise ValueError("local_id outside population")
+        if receptor not in range(len(PORTS)):
+            raise ValueError("receptor outside registered port range")
+        gid = int(self._lookup[population][int(local_id)])
+        if not self._lib.neural_inject(self._ctx, gid, int(ticks_ahead), int(receptor), float(weight)):
+            raise ValueError("future conductance event was rejected")
+        return gid
+
+    def population_gids(self, population):
+        """Return stable global addresses for one registered population."""
+        if population not in self._lookup:
+            raise ValueError(f"Unknown population {population}")
+        return self._lookup[population].copy()
+
+    def inject_conductance(self, population, local_id, ticks_ahead, receptor, weight):
+        """Queue one future conductance event without changing graph weights."""
+        if population not in self._lookup:
+            raise ValueError(f"Unknown population {population}")
+        gids = self._lookup[population]
+        if not 0 <= int(local_id) < len(gids):
+            raise ValueError("local_id is outside the population")
+        if not self._ctx:
+            raise RuntimeError("Closed circuit")
+        ok = self._lib.neural_inject(
+            self._ctx, int(gids[int(local_id)]), int(ticks_ahead), int(receptor), float(weight)
+        )
+        if not ok:
+            raise ValueError("conductance event could not be queued")
+
+    def export_graph(self,directory):
+        """Resolve all seed-specific identities, numerical constants, addresses, and port labels."""
+        folder=Path(directory);folder.mkdir(parents=True,exist_ok=True)
+        rows=[dict(row,C_pF=p[0],gL_nS=p[1],EL_mV=p[2],threshold_mV=p[3],reset_mV=p[4],
+                   refractory_ms=p[5],bias_pA=p[6] if row["population"] not in ("Ia","Skin") else "",
+                   initial_V_mV=p[10] if row["population"] not in ("Ia","Skin") else "",
+                   tau_ex_ms=p[7],tau_in_ms=p[8],tau_slow_ms=p[9]) for row,p in zip(self.cells,self._fp)]
+        for row,p in zip(rows,self._fp):
+            encoder=row["population"] in ("Ia","Skin")
+            row["equation"]=("phase_encoder" if encoder else "conductance_escape_IO"
+                             if row["population"]=="IO_L" else "conductance_LIF")
+            row["encoder_phase_initial_cycles"]=p[10] if encoder else ""
+            row["baseline_encoder_Hz"]=p[6] if encoder else ""
+            row["encoder_gain_Hz"]=p[11] if encoder else ""
+            row["rhythm_gain_pA"]=p[11] if not encoder else ""
+            if encoder:
+                for key in ("C_pF","gL_nS","EL_mV","threshold_mV","reset_mV","refractory_ms","tau_ex_ms","tau_in_ms","tau_slow_ms"):
+                    row[key]=""
+            elif row["population"]!="Lat_E_L":
+                row["tau_slow_ms"]=""
+        for name,records in (("cells.csv",rows),("pathways.csv",self.pathways)):
+            with (folder/name).open("w",newline="") as out:
+                writer=csv.DictWriter(out,fieldnames=records[0]);writer.writeheader();writer.writerows(records)
+        with (folder/"edges.csv.gz").open("wb") as stream:
+            import io
+            with gzip.GzipFile(filename="",mode="wb",fileobj=stream,mtime=0) as packed,io.TextIOWrapper(packed,encoding="utf-8",newline="") as out:
+                w=csv.writer(out);w.writerow(("source_gid","target_gid","path_id","delay_ms","receptor"))
+                w.writerows((i,j,k,d*self.dt_ms,PORTS[p]) for i,j,k,d,p in self.edges)
+        return hashlib.sha256(self.edges.astype("<i4").tobytes()).hexdigest()
+
+    def close(self):
+        if self._ctx:
+            self._lib.neural_free(self._ctx);self._ctx=None
+
+    def __del__(self):
+        if getattr(self,"_ctx",None):self.close()

@@ -8,6 +8,7 @@ from dn_sca_tus.full_network import (
     make_condition_run,
     summarize_behavior,
     load_measured_field_prior,
+    FullNetworkRunner,
 )
 
 
@@ -78,4 +79,31 @@ def test_measured_ultrasound_prior_is_loaded_without_pressure_conversion():
     assert prior.nominal_frequency_mhz == 0.50
     assert prior.xy_output_range_mv[1] == 75.19
     assert prior.skull_attenuation_factor == 0.723604
+
+
+def test_runner_uses_one_backend_for_healthy_and_disease_conditions():
+    manifest = build_default_manifest()
+    healthy = FullNetworkRunner(manifest, seed=3)
+    disease = FullNetworkRunner(
+        manifest,
+        seed=3,
+        disease_overrides={"purkinje_to_dn_excitatory_glutamatergic": 1.1},
+    )
+    h_receipt = healthy.run("H_sham", duration_ms=1.0)
+    d_receipt = disease.run("D_sham", duration_ms=1.0)
+    assert h_receipt.dynamic_backend_cells == d_receipt.dynamic_backend_cells == 1454
+    assert h_receipt.manifest_total_cells == d_receipt.manifest_total_cells == 2576
+    assert h_receipt.backend_status == "engineering_backbone_1454_of_manifest_2576"
+
+
+def test_runner_tus_gain_is_route_specific():
+    runner = FullNetworkRunner(build_default_manifest(), seed=4)
+    receipt = runner.run(
+        "D_TUS",
+        duration_ms=1.0,
+        exposure=AcousticExposure("direct_lcn", 100_000.0, 480.0, 1_000.0, 0.5, "Lat_E_L"),
+        tus_gain_nS_per_pa=1e-5,
+    )
+    assert receipt.tus_route == "direct_lcn"
+    assert receipt.tus_gain_nS_per_pa == 1e-5
 

@@ -16,6 +16,7 @@ from .spec import (
 from .behavior import BehaviorMetrics, summarize_behavior
 from .conditions import ConditionRun, assert_same_scaffold, make_condition_run
 from .tus import AcousticExposure, MeasuredFieldPrior, TransferOutput, apply_transfer, load_measured_field_prior
+from .runner import FullNetworkRunner, RunReceipt
 
 __all__ = [
     "ConditionSpec",
@@ -34,4 +35,6 @@ __all__ = [
     "load_measured_field_prior",
     "BehaviorMetrics",
     "summarize_behavior",
+    "FullNetworkRunner",
+    "RunReceipt",
 ]
