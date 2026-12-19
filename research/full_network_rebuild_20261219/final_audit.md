@@ -37,6 +37,9 @@
   spike count 完全一致，所有极端工程测试保持有限终端剂量和 canonical scaffold。
   这只能说明数值管线没有立即崩溃，不能支持任何剂量或疗效结论。收据见
   `numerical_fault_injection_receipt.json`。
+- 对 EPSC/IPSC 与身体轨迹接口执行了多动物分割对抗测试。每只合成动物只进入
+  一个 split，且所有动物均被保留。该测试只验证分割合同，不代表真实数据验证。
+  收据见 `animal_split_adversarial_receipt.json`。
 - 已建立动物级身体轨迹导入合同，但尚未实现神经输出驱动的身体动力学。
 
 ## 明确不能宣称的内容

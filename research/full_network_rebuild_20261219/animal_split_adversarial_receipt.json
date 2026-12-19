@@ -1,0 +1,30 @@
+{
+  "schema": "animal-level-split-adversarial/1",
+  "synaptic_rosters": {
+    "train": [
+      "A01"
+    ],
+    "held_out": [
+      "A02"
+    ],
+    "final_confirmatory": [
+      "A03"
+    ]
+  },
+  "body_rosters": {
+    "train": [
+      "A01"
+    ],
+    "held_out": [
+      "A02"
+    ],
+    "final_confirmatory": [
+      "A03"
+    ]
+  },
+  "synaptic_unique_animals": true,
+  "body_unique_animals": true,
+  "synaptic_complete_animals": true,
+  "body_complete_animals": true,
+  "claim_boundary": "Synthetic split-contract test only. It does not validate any future animal data."
+}
