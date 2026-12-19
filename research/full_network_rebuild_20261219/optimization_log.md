@@ -152,3 +152,11 @@ change. No failed run was deleted.
 ## Next gate
 
 Before biological claims or dose optimization, add subtype- and age-matched animal electrophysiology, pressure-calibrated acoustic field data, temperature records, direct/sensory/off-focus controls, and animal-level held-out validation. Until then the branch remains an engineering reconstruction with hypothesis-labelled disease and TUS transfer functions.
+
+## Latest execution cycle
+
+At 2026-12-19 10:01 UTC, the branch contains commits through
+`472c74de`. The current rebuild acceptance set is 39 passed tests. The only
+untracked material is the preserved raw ultrasound attachment directory, which
+has not been staged or modified. No original repository files, historical
+results or synchronization settings were overwritten.
