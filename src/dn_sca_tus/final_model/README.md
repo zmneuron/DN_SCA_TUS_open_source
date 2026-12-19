@@ -20,11 +20,11 @@ primary endpoint receives a missing status and a `None` summary. Partition
 validation rejects a mouse appearing in more than one of train, calibration
 and held-out sets.
 
-`acoustic.py` provides a fail-closed field contract. Coordinates must be in mm
-and pressure in Pa, with a valid registration matrix, calibration digest and
-mouse-specific geometry. Public or synthetic fields can be inspected, but a
-targeting conclusion is released only with the `animal-confirmatory` evidence
-label and complete calibration metadata.
+`acoustic.py` provides a fail-closed field format contract. Coordinates must
+be in mm and pressure in Pa, with a valid registration matrix, calibration
+digest and mouse-specific geometry. Public or synthetic fields can be
+inspected, but the decision is only a declaration gate. It does not verify an
+external hydrophone file, temperature record or solver receipt.
 
 `validation.py` provides a one-command synthetic four-group dataset, parameter
 recovery error reporting and mouse-level held-out evaluation. Every result is

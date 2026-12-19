@@ -1,0 +1,85 @@
+{
+  "schema": "dn-sca-tus-independent-audit-run/1",
+  "created_utc": "2026-12-19T02:18:00Z",
+  "source_model": "healthy_mouse_closed_loop_precise",
+  "model_version": "rung-precise-2.0",
+  "run_id": "s101_MP_pos2_base",
+  "command": [
+    "/usr/bin/python3",
+    "-m",
+    "model.run",
+    "--seed",
+    "101",
+    "--mode",
+    "MP",
+    "--amplitude",
+    "2.0",
+    "--grid",
+    "base",
+    "--control",
+    "live",
+    "--duration",
+    "60.0",
+    "--output",
+    "../../../../tmp/dn_precise_full_1797646545"
+  ],
+  "duration_s": 60.0,
+  "seed": 101,
+  "mode": "MP",
+  "amplitude_mm": 2.0,
+  "grid": "base",
+  "control": "live",
+  "engineering_status": "completed_runtime_only",
+  "module_metrics": {
+    "duration_s": "60.0",
+    "lat_spikes": "880765",
+    "vl_spikes": "175860",
+    "motor_spikes": "271550",
+    "max_load_N": "0.15798166394233704",
+    "perturbation_count": "1"
+  },
+  "td0_confirm_ms": 16083.25,
+  "td1_confirm_ms": 16514.75,
+  "target_rung": 37,
+  "hit_rung": 37,
+  "signed_error_mm": -4.434021060071814,
+  "acceptance_rule": {
+    "same_target_rung": true,
+    "abs_error_mm_max": 1.0,
+    "time_spread_ms_max": 10.0
+  },
+  "acceptance_result": {
+    "same_target_rung": true,
+    "abs_error_pass": false,
+    "overall_pass": false
+  },
+  "evidence_label": "engineering",
+  "interpretation": "A single healthy closed-loop engineering run. It does not validate SCA disease state, ultrasound efficacy, or animal physiology.",
+  "raw_files": {
+    "run.json": {
+      "sha256": "711b13702551c64032f2698b8eabdd32dcca52020a37217a281fa9525ce8097f",
+      "bytes": 6585
+    },
+    "config_used.json": {
+      "sha256": "a64e3a1d0cdb9ab7e2f93dd57c3554b1b9099e3da805d4a0ed3f1eb53a1c5a3f",
+      "bytes": 17807
+    },
+    "raw/events.json": {
+      "sha256": "33b6b775fab028b402cbe2a3f06892a357e7a8cdce32798c8d372eaa03529b7f",
+      "bytes": 375603
+    },
+    "raw/module_metrics.csv": {
+      "sha256": "8bacc55eae80aaa6e0a0992f9c9310dde5aface40228cc9e6b53018d58abb231",
+      "bytes": 187
+    },
+    "raw/terminal.json": {
+      "sha256": "250b37c5d0759fa4a51a69b8154c6df8980cb308d878922fe1e5146e1001f704",
+      "bytes": 471
+    },
+    "raw/signals.npz": {
+      "sha256": "f90c57d1a1d4a3beea896cd47d1a72717e34b9bdca4691285f196c34b4b6a343",
+      "bytes": 22222364
+    }
+  },
+  "temporary_source_path": "/tmp/dn_precise_full_1797646545/s101_MP_pos2_base"
+}

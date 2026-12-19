@@ -55,8 +55,9 @@ class ConductanceInput:
 
     ``event_times_ms`` are relative to the simulation start.  Each event
     contributes ``peak_conductance_ns`` to a first-order conductance kernel.
-    Arrays are copied and sorted by the simulator, so callers may retain their
-    original records unchanged.
+    Event times are mapped to the nearest simulation grid point by the
+    simulator.  The mapping is deterministic and the original records are
+    never modified.
     """
 
     excitatory_times_ms: tuple[float, ...] = ()
@@ -106,6 +107,9 @@ class SimulationConfig:
             raise ValueError("noise_sd_pa must be finite and non-negative")
         if not np.isfinite(self.holding_current_pa):
             raise ValueError("holding_current_pa must be finite")
+        intervals = self.duration_ms / self.dt_ms
+        if not np.isclose(intervals, round(intervals), rtol=0.0, atol=1e-9):
+            raise ValueError("duration_ms must be an integer multiple of dt_ms")
 
 
 @dataclass(frozen=True)
@@ -119,9 +123,12 @@ class SimulationResult:
 
 
 def _event_indices(times_ms: tuple[float, ...], dt_ms: float, n_steps: int) -> np.ndarray:
-    if not times_ms:
+    if len(times_ms) == 0:
         return np.empty(0, dtype=int)
-    indices = np.rint(np.asarray(times_ms, dtype=float) / dt_ms).astype(int)
+    # Sorting makes the canonicalization explicit even though bincount below
+    # is order invariant.  Events that are not on the grid are rounded to the
+    # nearest grid point, with the rule documented in ConductanceInput.
+    indices = np.rint(np.sort(np.asarray(times_ms, dtype=float)) / dt_ms).astype(int)
     return indices[(indices >= 0) & (indices < n_steps)]
 
 
@@ -141,7 +148,7 @@ def simulate_adex(
         if any(float(value) >= config.duration_ms for value in values):
             raise ValueError(f"{name} event times must be strictly before duration_ms")
 
-    n_steps = int(np.floor(config.duration_ms / config.dt_ms)) + 1
+    n_steps = int(round(config.duration_ms / config.dt_ms)) + 1
     time = np.arange(n_steps, dtype=float) * config.dt_ms
     voltage = np.empty(n_steps, dtype=float)
     adaptation = np.empty(n_steps, dtype=float)
@@ -162,25 +169,33 @@ def simulate_adex(
 
     for index in range(n_steps - 1):
         dt = config.dt_ms
-        e = excitatory[index] * np.exp(-dt / conductances.excitatory_tau_ms)
-        i = inhibitory[index] * np.exp(-dt / conductances.inhibitory_tau_ms)
-        e += float(e_counts[index]) * conductances.excitatory_peak_ns
-        i += float(i_counts[index]) * conductances.inhibitory_peak_ns
-        excitatory[index + 1] = e
-        inhibitory[index + 1] = i
+        # Apply events at the beginning of the current grid interval.  The
+        # conductance trace therefore records an event at its canonical time
+        # index, and the resulting current drives the interval that follows.
+        e = excitatory[index] + float(e_counts[index]) * conductances.excitatory_peak_ns
+        i = inhibitory[index] + float(i_counts[index]) * conductances.inhibitory_peak_ns
+        excitatory[index] = e
+        inhibitory[index] = i
         v = voltage[index]
         w = adaptation[index]
         if index < refractory_until:
             v = parameters.reset_potential_mv
+            # Adaptation continues to relax during the refractory interval.
+            # Holding w constant would create an unintended discontinuity in
+            # the AdEx state equation.
+            dw = (parameters.subthreshold_adaptation_ns * (v - parameters.resting_potential_mv) - w) / parameters.adaptation_tau_ms
+            w += dt * dw
         else:
             exp_term = parameters.leak_conductance_ns * parameters.slope_factor_mv * np.exp(
                 np.clip((v - parameters.exponential_threshold_mv) / parameters.slope_factor_mv, -50.0, 20.0)
             )
             leak = parameters.leak_conductance_ns * (v - parameters.resting_potential_mv)
-            adaptation_current = parameters.subthreshold_adaptation_ns * (v - parameters.resting_potential_mv)
             synaptic = e * (conductances.excitatory_reversal_mv - v) + i * (conductances.inhibitory_reversal_mv - v)
             noise = config.noise_sd_pa * np.sqrt(dt) * float(rng.normal())
-            dv = (-leak + exp_term - w - adaptation_current + synaptic + config.holding_current_pa + noise) / parameters.capacitance_pf
+            # In the AdEx equations, subthreshold adaptation enters the
+            # adaptation-state equation below.  It must not be subtracted
+            # a second time as a direct voltage current.
+            dv = (-leak + exp_term - w + synaptic + config.holding_current_pa + noise) / parameters.capacitance_pf
             v += dt * dv
             dw = (parameters.subthreshold_adaptation_ns * (v - parameters.resting_potential_mv) - w) / parameters.adaptation_tau_ms
             w += dt * dw
@@ -188,7 +203,11 @@ def simulate_adex(
                 spikes.append(float(time[index + 1]))
                 v = parameters.reset_potential_mv
                 w += parameters.spike_adaptation_pa
-                refractory_until = index + refractory_steps
+                # The spike is written at index + 1.  Keep the following
+                # refractory_steps integration intervals refractory.
+                refractory_until = index + 1 + refractory_steps
+        excitatory[index + 1] = e * np.exp(-dt / conductances.excitatory_tau_ms)
+        inhibitory[index + 1] = i * np.exp(-dt / conductances.inhibitory_tau_ms)
         voltage[index + 1] = v
         adaptation[index + 1] = w
     return SimulationResult(time, voltage, adaptation, excitatory, inhibitory, np.asarray(spikes, dtype=float))

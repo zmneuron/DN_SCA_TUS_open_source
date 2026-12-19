@@ -39,6 +39,7 @@ def test_event_input_is_retained_and_metrics_keep_silent_as_nan():
         SimulationConfig(duration_ms=50.0, dt_ms=0.1),
     )
     assert np.max(result.excitatory_conductance_ns) > 0
+    assert np.isclose(result.excitatory_conductance_ns[100], 1.0)
     metrics = compute_metrics(result)
     assert np.isnan(metrics["isi_cv"])
 
@@ -154,6 +155,18 @@ def test_event_at_duration_and_nonfinite_reversal_are_rejected():
         simulate_adex(AdExParameters(), ConductanceInput(excitatory_times_ms=(100.0,)), SimulationConfig(duration_ms=100.0))
     with pytest.raises(ValueError, match="reversal"):
         simulate_adex(AdExParameters(), ConductanceInput(excitatory_reversal_mv=float("nan")))
+
+
+def test_non_integer_duration_grid_is_rejected():
+    with pytest.raises(ValueError, match="integer multiple"):
+        simulate_adex(AdExParameters(), config=SimulationConfig(duration_ms=1.0, dt_ms=0.3))
+
+
+def test_default_records_are_not_animal_confirmatory():
+    cell = CellObservation("m1", "c1", "H-sham", "confirmed", "active", 0.2)
+    record = MouseRecord("m1", "train", (cell,))
+    assert cell.evidence_label == "engineering"
+    assert record.evidence_label == "engineering"
 
 
 def test_public_record_gate_requires_mouse_level_provenance():

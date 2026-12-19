@@ -4,8 +4,9 @@ from __future__ import annotations
 
 Coordinates and pressure are canonicalized at the boundary.  A field can be
 used for visualization or synthetic testing without being eligible for a
-targeting claim.  Targeting requires mouse-specific geometry, calibration and
-an animal-confirmatory evidence label.
+targeting claim.  The decision is a format and declaration gate. It requires
+mouse-specific geometry, calibration metadata and an animal-confirmatory
+evidence label, but it cannot verify an external hydrophone file or receipt.
 """
 
 from dataclasses import dataclass
@@ -34,7 +35,10 @@ class AcousticField:
     def validate(self) -> None:
         coordinates = np.asarray(self.coordinates_mm, dtype=float)
         pressure = np.asarray(self.pressure_pa, dtype=float)
-        mask = np.asarray(self.target_mask, dtype=bool)
+        raw_mask = np.asarray(self.target_mask)
+        if np.issubdtype(raw_mask.dtype, np.number) and not np.all(np.isfinite(raw_mask)):
+            raise ValueError("target_mask must not contain non-finite values")
+        mask = raw_mask.astype(bool)
         matrix = np.asarray(self.registration_matrix, dtype=float)
         if coordinates.ndim != 2 or coordinates.shape[1] != 3:
             raise ValueError("coordinates_mm must have shape (N, 3)")
@@ -60,7 +64,12 @@ class AcousticField:
             raise ValueError("coordinates must be declared in millimetres")
         if self.metadata["pressure_unit"] != "Pa":
             raise ValueError("pressure must be declared in pascals")
-        if not isinstance(self.metadata["calibration_sha256"], str) or len(self.metadata["calibration_sha256"]) != 64:
+        digest = self.metadata["calibration_sha256"]
+        if (
+            not isinstance(digest, str)
+            or len(digest) != 64
+            or any(character not in "0123456789abcdefABCDEF" for character in digest)
+        ):
             raise ValueError("calibration_sha256 must be a 64-character digest")
 
     def targeting_decision(self) -> TargetingDecision:

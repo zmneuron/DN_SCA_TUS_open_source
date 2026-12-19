@@ -14,7 +14,7 @@
 | 核心资产、研究数据分组、按需恢复 | [数据索引与下载](data/README.md) |
 | 按模型、种子和实际状态查找历史运行 | [历史运行索引](data/run-index.tsv) |
 | 最近的模型修订和研究验收 | [阶段索引](research/modeling_revision_status.json) · [正常生理 G2](research/normal_physiology_v2/README.md) |
-| 外侧核最终单细胞框架与无动物数据验证 | [执行计划](docs/FINAL_FRAMEWORK_EXECUTION_PLAN.md) · [验证计划](docs/final_model_no_animal_data_validation_plan.md) · [开源数据来源](data/final_model/public_source_cards.json) |
+| 外侧核最终单细胞框架与无动物数据验证 | [执行计划](docs/FINAL_FRAMEWORK_EXECUTION_PLAN.md) · [验证计划](docs/open_data_validation_plan.md) · [开源数据来源](data/final_model/public_source_cards.json) |
 | 服务器自动推送周期、日志和恢复 | [服务器同步说明](docs/server-sync.md) |
 
 ## 当前状态

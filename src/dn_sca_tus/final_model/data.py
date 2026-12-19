@@ -26,7 +26,9 @@ class CellObservation:
     identity_status: str
     activity_status: str
     isi_cv: Optional[float] = None
-    evidence_label: str = "animal-confirmatory"
+    # Explicit evidence labels are required for confirmatory use.  The safe
+    # default prevents an unlabeled record from being upgraded accidentally.
+    evidence_label: str = "engineering"
     attempt_status: str = "recorded"
 
     def validate(self) -> None:
@@ -56,7 +58,7 @@ class MouseRecord:
     mouse_id: str
     split: str
     cells: Tuple[CellObservation, ...]
-    evidence_label: str = "animal-confirmatory"
+    evidence_label: str = "engineering"
 
     def validate(self) -> None:
         if not self.mouse_id:
