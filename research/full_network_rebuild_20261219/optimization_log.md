@@ -87,6 +87,10 @@ The dynamic conductance backend now instantiates the same populations declared b
 - Ran a multi-animal adversarial split check for both synaptic events and body
   traces. Each animal remained in exactly one split and all three synthetic
   animals were retained. Receipt is `animal_split_adversarial_receipt.json`.
+- Loaded the existing measured-field receipt through the executable prior
+  loader and revalidated its frequency, mV ranges and skull attenuation factor.
+  The prior loads successfully while pressure and cellular transfer claims stay
+  blocked. Receipt is `ultrasound_prior_load_receipt.json`.
 - TUS smoke injection now follows the supplied PRF and duty-cycle envelope and
   applies the exposure only to its declared target population. The 20 ms,
   1 kHz, 50% duty smoke run therefore reports 20 active blocks.

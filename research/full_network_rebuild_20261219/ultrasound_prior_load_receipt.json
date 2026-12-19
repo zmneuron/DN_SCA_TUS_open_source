@@ -1,0 +1,21 @@
+{
+  "schema": "ultrasound-prior-load/1",
+  "source": "research/ultrasound_parameter_audit_20261219/receipt.json",
+  "source_sha256": "f4babb581739df999e2a6fbab6d5c2526ae44defc9261cfe42ff9d63b09ef07b",
+  "validated": true,
+  "prior": {
+    "center_frequency_mhz": 0.48,
+    "nominal_frequency_mhz": 0.5,
+    "xy_output_range_mv": [
+      5.3,
+      75.19
+    ],
+    "xz_output_range_mv": [
+      5.3,
+      65.38
+    ],
+    "skull_attenuation_factor": 0.723604,
+    "evidence_label": "engineering_measured_field_prior"
+  },
+  "claim_boundary": "The prior loads and validates as measured field metadata. It is not pressure-calibrated and cannot parameterize cellular TUS effects."
+}

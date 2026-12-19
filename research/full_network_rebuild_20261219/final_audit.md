@@ -13,6 +13,9 @@
 - 对上传超声资料做了只读清单审计。工作簿的三个 sheet 是带 mV 标签的声场输出和颅骨衰减表，
   没有压力标定曲线、温升记录或细胞类型 transfer function。可作为频率和场形状工程先验，
   不能作为压力剂量或细胞效应校准。收据见 `ultrasound_parameter_inventory_receipt.json`。
+- 已通过模型的可执行 prior loader 重新加载并校验现有超声 receipt。频率、mV 范围和颅骨
+  衰减因子均能被程序读取，压力和细胞 transfer function 仍明确缺失。收据见
+  `ultrasound_prior_load_receipt.json`。
 - 四状态机制交换 `DD`、`UD`、`DU`、`UU` 已实现，当前可输出全网和分群 spike count、发放率、active fraction、ISI-CV、CV2 与长暂停比例的工程分解。
 - EPSC/IPSC CSV 导入接口已建立，保留动物、细胞和受体标签，尚未导入真实事件数据。
 - 四条超声路线已在同一 scaffold 上完成工程对照收据，当前差异仍不能解释为生物学路线特异性。
