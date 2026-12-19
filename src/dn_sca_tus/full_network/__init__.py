@@ -1,0 +1,35 @@
+"""Executable specification for the reconstructed SCA-LCN-TUS network.
+
+This package does not replace the legacy BSB/NEST runner.  It defines the
+single scaffold, condition contract and route-separated ultrasound interface
+that a full-network runner must satisfy.
+"""
+
+from .spec import (
+    ConditionSpec,
+    FullNetworkManifest,
+    PathwaySpec,
+    PopulationSpec,
+    TUSSpec,
+    build_default_manifest,
+)
+from .behavior import BehaviorMetrics, summarize_behavior
+from .conditions import ConditionRun, assert_same_scaffold, make_condition_run
+from .tus import AcousticExposure, TransferOutput, apply_transfer
+
+__all__ = [
+    "ConditionSpec",
+    "FullNetworkManifest",
+    "PathwaySpec",
+    "PopulationSpec",
+    "TUSSpec",
+    "build_default_manifest",
+    "ConditionRun",
+    "assert_same_scaffold",
+    "make_condition_run",
+    "AcousticExposure",
+    "TransferOutput",
+    "apply_transfer",
+    "BehaviorMetrics",
+    "summarize_behavior",
+]
