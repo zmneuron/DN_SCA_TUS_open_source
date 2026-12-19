@@ -1,0 +1,65 @@
+FFFFFFFFFF                                                               [100%]
+=================================== FAILURES ===================================
+____________________ test_executable_equations_match_export ____________________
+tests/unit/test_full_network_contract.py:20: in test_executable_equations_match_export
+    assert {pop.name: pop.equation for pop in manifest.populations} == realized
+E   AssertionError: assert {'Basket_L': ...nce_LIF', ...} == {'Basket_L': ...nce_LIF', ...}
+E     
+E     Omitting 12 identical items, use -vv to show
+E     Differing items:
+E     {'MF_L': 'phase_encoder'} != {'MF_L': 'conductance_LIF'}
+E     {'IO_L': 'AdEx_Ca'} != {'IO_L': 'conductance_escape_IO'}
+E     {'PC_L': 'AdEx'} != {'PC_L': 'conductance_LIF'}
+E     {'Stellate_L': 'AdEx'} != {'Stellate_L': 'conductance_LIF'}...
+E     
+E     ...Full output truncated (7 lines hidden), use '-vv' to show
+__ test_count_preserving_manifest_faults_rejected[balanced_population_counts] __
+tests/unit/test_full_network_contract.py:44: in test_count_preserving_manifest_faults_rejected
+    with pytest.raises((ValueError, RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+___________ test_count_preserving_manifest_faults_rejected[equation] ___________
+tests/unit/test_full_network_contract.py:44: in test_count_preserving_manifest_faults_rejected
+    with pytest.raises((ValueError, RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+_____________ test_count_preserving_manifest_faults_rejected[sign] _____________
+tests/unit/test_full_network_contract.py:44: in test_count_preserving_manifest_faults_rejected
+    with pytest.raises((ValueError, RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+____________ test_count_preserving_manifest_faults_rejected[delay] _____________
+tests/unit/test_full_network_contract.py:44: in test_count_preserving_manifest_faults_rejected
+    with pytest.raises((ValueError, RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+_____________ test_count_preserving_manifest_faults_rejected[name] _____________
+tests/unit/test_full_network_contract.py:44: in test_count_preserving_manifest_faults_rejected
+    with pytest.raises((ValueError, RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+_____________ test_count_preserving_manifest_faults_rejected[rule] _____________
+tests/unit/test_full_network_contract.py:44: in test_count_preserving_manifest_faults_rejected
+    with pytest.raises((ValueError, RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+____________ test_count_preserving_manifest_faults_rejected[count] _____________
+tests/unit/test_full_network_contract.py:44: in test_count_preserving_manifest_faults_rejected
+    with pytest.raises((ValueError, RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+__________________ test_exchange_must_not_bypass_graph_checks __________________
+tests/unit/test_full_network_contract.py:49: in test_exchange_must_not_bypass_graph_checks
+    with pytest.raises((ValueError, RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+___________ test_intrinsic_initial_override_preserves_random_context ___________
+tests/unit/test_full_network_contract.py:60: in test_intrinsic_initial_override_preserves_random_context
+    assert np.array_equal(original._fp[:,6], changed._fp[:,6])
+E   assert False
+E    +  where False = <function array_equal at 0xffff9072f430>(array([115.08495935, 116.3928148 , 116.31521762, ...,   1.        ,\n         1.        ,   1.        ]), array([115.08495935, 116.3928148 , 116.31521762, ...,   1.        ,\n         1.        ,   1.        ]))
+E    +    where <function array_equal at 0xffff9072f430> = np.array_equal
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_contract.py::test_executable_equations_match_export
+FAILED tests/unit/test_full_network_contract.py::test_count_preserving_manifest_faults_rejected[balanced_population_counts]
+FAILED tests/unit/test_full_network_contract.py::test_count_preserving_manifest_faults_rejected[equation]
+FAILED tests/unit/test_full_network_contract.py::test_count_preserving_manifest_faults_rejected[sign]
+FAILED tests/unit/test_full_network_contract.py::test_count_preserving_manifest_faults_rejected[delay]
+FAILED tests/unit/test_full_network_contract.py::test_count_preserving_manifest_faults_rejected[name]
+FAILED tests/unit/test_full_network_contract.py::test_count_preserving_manifest_faults_rejected[rule]
+FAILED tests/unit/test_full_network_contract.py::test_count_preserving_manifest_faults_rejected[count]
+FAILED tests/unit/test_full_network_contract.py::test_exchange_must_not_bypass_graph_checks
+FAILED tests/unit/test_full_network_contract.py::test_intrinsic_initial_override_preserves_random_context
+10 failed in 3.24s

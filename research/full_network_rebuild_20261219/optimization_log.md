@@ -167,3 +167,10 @@ The latest indexed branch commit is recorded in `receipt_index.json`. The only
 untracked material is the preserved raw ultrasound attachment directory, which
 has not been staged or modified. No original repository files, historical
 results or synchronization settings were overwritten.
+
+## 第二轮 G0 版本、旧数据与反例
+
+- 2026-12-19 21:46 UTC，基线 2bbb5901。已复核 32 项旧哈希，并按原字节保存将更新的审查文件于 cycle_02/initial。判据见 cycle_02/protocol.md。后续操作限定在独立 worktree，不改动原仓库或同步设置。
+- 使用本机项目环境 /root/.cache/dn-sca-tus-arm64/bin/python 3.10.12，PYTHONPATH=.:src，OPENBLAS_NUM_THREADS=1。执行 scripts/research/check_archived_network_timing.py --source-root /root/work/DN_SCA_TUS_open_source --output research/full_network_rebuild_20261219/cycle_02/checks/legacy_timing.json，并执行 python -m pytest -q tests/unit/test_full_network_timing*.py。12 份归档索引的哈希和文件大小核对后，复制到隔离树下的忽略目录。历史测试 4 通过，旧的 3 项失败记录保留。原符号判据仍失败。
+- 独立从 inc 侧地址与原始十份模拟尖峰矩阵复算，共 954,502 个触发，4,500 个基线跨越左边界，5,689 个能在响应开始前满足阈值。检查结果与历史十次计数、效应、区间吻合。该结果不能用于校准新图。HDF5 探查第一次使用 in 键失败，查明应为 inc。
+- 本轮反例用 python -m pytest -q tests/unit/test_full_network_contract.py --tb=short。10 项预期失败见 cycle_02/logs/contract_before.txt，缩小复现见 contract_minimal_before.txt。严格模式放过保持总数的改动，机制路径另建后端；修改 Lat_E_L 初值还改变了未指定的随机偏置。下一步核查 20 条 BSB 通路、30 条工程通路及配对初始化。

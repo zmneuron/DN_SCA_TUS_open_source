@@ -1,0 +1,169 @@
+# Full-network rebuild optimization log (2026-12-19)
+
+## Scope
+
+This log records only the isolated branch `codex/full-network-rebuild-20261219`. The legacy repository and its synchronization configuration were not modified.
+
+## Change completed
+
+The dynamic conductance backend now instantiates the same populations declared by `models/full_network/full_network_v1.json`.
+
+- Added explicit reduced-network populations `Granule_L`, `Golgi_L`, `Basket_L`, and `Stellate_L`.
+- Added seven fixed cortical-interface pathways linking the new cerebellar cortical populations to Purkinje cells and the existing mossy-fiber input.
+- Kept the registered BSB core graph and all four condition runs on one scaffold.
+- Corrected the population parameter arrays to include the leading population count required by the backend schema.
+- Kept strict manifest/backend identity checking enabled.
+- Added a fixed-scaffold four-state exchange (`DD`, `UD`, `DU`, `UU`) with
+  separate pathway and intrinsic overrides. The interface reports input,
+  intrinsic, total and interaction terms for engineering readouts.
+- Mechanism exchange now exports total and population-level spike counts,
+  firing rates, active-cell fractions, ISI-CV, CV2 and long-pause fractions.
+  Undefined interval metrics are serialized as null rather than zero.
+- Added a strict EPSC/IPSC CSV event importer and summary interface. It keeps
+  animal/cell identity and measured receptor labels without assigning pathway
+  origin. No real event file has been imported in this round.
+- Added animal-level split enforcement for `train`, `calibration`, `held_out`
+  and `final_confirmatory`, preventing cell/event-level leakage across splits.
+- Added route-control runner and receipt for `sham`, `direct_lcn`,
+  `sensory_auditory` and `off_focus` under one scaffold. In the current
+  synthetic 20 ms run, direct_lcn changed total spikes by +2 while the two
+  control routes changed total spikes by 0. These are route-plumbing outputs,
+  not mechanism evidence.
+- Numerical audit found and fixed partial-block overdelivery when the on-window
+  is shorter than the 0.5 ms exchange block. TUS weights now scale by exact
+  block/on-window overlap. The corrected audit is in
+  `numerical_audit_receipt.json`, and pre-fix receipts are retained with the
+  `_pre_overlap_fix_20261219` suffix.
+- Five-seed numerical sensitivity audit is stored in
+  `multiseed_audit_receipt.json`. It is explicitly marked as numerical
+  replication and is not used as animal-level uncertainty.
+- Added a measured body-trace CSV contract for future balance-beam and gait
+  data. It summarizes trajectories without claiming a neural-to-body causal
+  generator. Body traces also receive animal-level split enforcement.
+
+## Engineering acceptance
+
+- Dynamic backend inventory: 2,576 cells, 50 pathways, 70,876 generated edges.
+- Manifest inventory: 2,576 cells, 50 pathways in the dynamic backend, and 46,540 registered core edges.
+- Targeted test set: 39 passed, including the four-state exchange, route
+  control, exposure validation and override
+  validation tests.
+- Four conditions `H_sham`, `D_sham`, `H_TUS`, `D_TUS` completed 20 ms smoke runs at `dt=0.1 ms` with strict mode enabled.
+- Time-step smoke runs at `dt=0.1`, `0.05`, and `0.025 ms` were recorded in `smoke_receipts.json`.
+- A synthetic four-state exchange receipt is recorded in
+  `mechanism_exchange_receipt.json`.
+- The four-condition runner is reproducible with
+  `PYTHONPATH=src python3 scripts/research/run_full_network_rebuild_smoke.py
+  --output <receipt.json>`.
+- An explicit, synthetic `hypothesis` disease profile smoke receipt is recorded
+  in `hypothesis_profile_receipts.json`. The default `SCA_unspecified` path is
+  intentionally neutral until subtype- and age-matched measurements exist.
+- Relative to the `0.025 ms` run, the delivered alpha-area changed by at most
+  0.529% across the tested time steps after envelope correction. Spike counts differed by at most seven
+  events over the 20 ms engineering window. This is a numerical smoke result,
+  not a biological stability claim.
+- Strict mode now checks cell count, pathway count, registered core edge count,
+  and the ordered source/target/edge-count contract for the registered core.
+- Re-ran the manifest/backend contract independently after the latest changes.
+  Cell count, pathway count, registered edge count, ordered core contract and
+  all source/target pairs passed. Receipt is
+  `manifest_backend_consistency_receipt.json`.
+- Inventoried the uploaded ultrasound workbook and raw files without changing
+  them. The three workbook sheets contain labelled mV output tables and
+  skull-attenuation measurements, but no Pa calibration, temperature record or
+  cellular transfer function. Receipt is
+  `ultrasound_parameter_inventory_receipt.json`.
+- Clarified TUS envelope bookkeeping by adding `tus_active_time_fraction`, a
+  true 0--1 fraction of elapsed simulation time. The legacy
+  `tus_active_fraction` field is retained for compatibility and represents
+  effective active integration blocks. Smoke and numerical receipts were
+  regenerated, with pre-change copies retained under the
+  `_pre_time_fraction_fix_20261219` suffix.
+- Ran zero-input and extreme synthetic TUS fault injections. Zero gain exactly
+  matched the sham spike count and all tested extreme cases completed with
+  finite terminal doses and canonical scaffold identity. The extreme outputs
+  are retained as robustness diagnostics only, not as dose or efficacy claims.
+  Receipt is `numerical_fault_injection_receipt.json`.
+- Ran a multi-animal adversarial split check for both synaptic events and body
+  traces. Each animal remained in exactly one split and all three synthetic
+  animals were retained. Receipt is `animal_split_adversarial_receipt.json`.
+- Loaded the existing measured-field receipt through the executable prior
+  loader and revalidated its frequency, mV ranges and skull attenuation factor.
+  The prior loads successfully while pressure and cellular transfer claims stay
+  blocked. Receipt is `ultrasound_prior_load_receipt.json`.
+- Repaired the smoke diagnostic plotting path. The plotter now accepts the
+  current object-form receipt, and the smoke runner records `dt_ms` and
+  `exchange_ms` per row. Rebuilt the 0.1, 0.05 and 0.025 ms diagnostic figure
+  in both PNG and SVG formats. The prior incompatible receipt is retained as
+  `smoke_receipts_pre_figure_schema_fix_20261219.json`.
+- Ran a strict JSON parse over all 26 current audit receipts. One historical
+  mechanism multi-seed receipt contained non-standard `NaN` values, so it was
+  rewritten with JSON `null` for undefined metrics. The full receipt directory
+  now passes strict parsing with no non-standard constants.
+- Generated `receipt_index.json` with SHA-256 hashes for the current audit
+  materials and an explicit note that the raw ultrasound attachment directory
+  remains untracked.
+- TUS smoke injection now follows the supplied PRF and duty-cycle envelope and
+  applies the exposure only to its declared target population. The 20 ms,
+  1 kHz, 50% duty smoke run therefore reports 20 active blocks.
+- The registered `IO_L -> IO_L` edge set is now represented explicitly with a
+  zero functional conductance pending calibration. Strict mode reports and
+  checks 46,540 registered core edges, 50 pathways and 70,876 generated edges.
+- The static manifest was updated to match the executable 50-pathway scaffold,
+  and scaffold-only cell counts and pathway registrations are labelled
+  `engineering` rather than `literature`.
+
+## Evidence boundary
+
+These are engineering smoke tests. They do not validate mouse cell counts, SCA biology, ultrasound cellular mechanisms, or behavioral efficacy. The disease profile remains `SCA_unspecified`. The ultrasound smoke exposure uses an explicitly synthetic pressure and gain only to test route plumbing. The uploaded ultrasound receipt is a measured field prior and is not converted from mV to Pa.
+
+The neutral default disease path produces the same numerical condition as the
+healthy path by design. A separate hypothesis-labelled profile demonstrates
+that pathway and intrinsic overrides can produce a disease-state run without
+changing the scaffold. It must not be read as an SCA phenotype estimate.
+
+Receipts now label neutral disease runs as `unparameterized_neutral` and
+`engineering_unparameterized_disease`. This prevents a D condition with no
+subtype data from being mistaken for a validated disease phenotype.
+
+The behavior field remains an output contract. Without an external
+`input_provider` and recorded behavior events, receipts correctly report an
+incomplete behavior result. No muscle, body, contact or kinematic solver is
+claimed by this branch.
+
+The mechanism exchange uses synthetic pathway and intrinsic overrides to verify
+the decomposition algebra. Its `delta_input`, `delta_intrinsic` and
+`interaction` values are not estimates of biological contributions.
+
+## Failed or unavailable checks
+
+The full-network wildcard collection was rerun with `PYTHONPATH=.:src`. The
+39 tests in the current rebuild acceptance set passed separately. Three legacy timing
+tests were collected but could not run because their historical scaffold and
+result assets are absent from this isolated branch:
+
+- `results/open_data_dn_tus_hypothesis_v1/.../input_scaffold.hdf5`
+- `results/full_network_timing_v1/full_network_timing_result.json`
+
+These failures are retained as an unavailable historical-evidence gate. They
+are not counted as failures of the new scaffold, and the historical tests were
+not modified.
+
+The repository-wide pytest invocation was not executable in the current Python
+3.9 environment. Collection still fails in unrelated legacy modules that use
+Python 3.10 union-type syntax, and some repository-wide evidence tests require
+optional `pypdf` and `nibabel` packages. PyYAML was installed for this check.
+The targeted full-network tests remain the valid acceptance set for this
+change. No failed run was deleted.
+
+## Next gate
+
+Before biological claims or dose optimization, add subtype- and age-matched animal electrophysiology, pressure-calibrated acoustic field data, temperature records, direct/sensory/off-focus controls, an independently implemented numerical solver check, and animal-level held-out validation. Until then the branch remains an engineering reconstruction with hypothesis-labelled disease and TUS transfer functions.
+
+## Latest execution cycle
+
+At 2026-12-19 10:06 UTC, the current rebuild acceptance set is 39 passed tests.
+The latest indexed branch commit is recorded in `receipt_index.json`. The only
+untracked material is the preserved raw ultrasound attachment directory, which
+has not been staged or modified. No original repository files, historical
+results or synchronization settings were overwritten.

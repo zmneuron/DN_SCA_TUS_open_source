@@ -1,0 +1,23 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+____________________ test_executable_equations_match_export ____________________
+tests/unit/test_full_network_contract.py:20: in test_executable_equations_match_export
+    assert {pop.name: pop.equation for pop in manifest.populations} == realized
+E   AssertionError: assert {'Basket_L': ...nce_LIF', ...} == {'Basket_L': ...nce_LIF', ...}
+E     
+E     Omitting 12 identical items, use -vv to show
+E     Differing items:
+E     {'PC_L': 'AdEx'} != {'PC_L': 'conductance_LIF'}
+E     {'Granule_L': 'AdEx'} != {'Granule_L': 'conductance_LIF'}
+E     {'Golgi_L': 'AdEx'} != {'Golgi_L': 'conductance_LIF'}
+E     {'Basket_L': 'AdEx'} != {'Basket_L': 'conductance_LIF'}...
+E     
+E     ...Full output truncated (7 lines hidden), use '-vv' to show
+_____________ test_count_preserving_manifest_faults_rejected[sign] _____________
+tests/unit/test_full_network_contract.py:44: in test_count_preserving_manifest_faults_rejected
+    with pytest.raises((ValueError, RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_contract.py::test_executable_equations_match_export
+FAILED tests/unit/test_full_network_contract.py::test_count_preserving_manifest_faults_rejected[sign]
+2 failed, 8 deselected in 1.26s

@@ -1,0 +1,24 @@
+{
+  "schema": "full-network-test-receipt/1",
+  "command": "PYTHONPATH=.:src pytest -q tests/unit/test_full_network*.py",
+  "targeted_command": "PYTHONPATH=.:src pytest -q tests/unit/test_full_network_body.py tests/unit/test_full_network_synaptic.py tests/unit/test_full_network_route_controls.py tests/unit/test_full_network_mechanism.py tests/unit/test_full_network_runner.py tests/unit/test_full_network_spec.py tests/unit/test_final_model.py",
+  "targeted_result": {
+    "passed": 39,
+    "failed": 0
+  },
+  "wildcard_result": {
+    "passed": 26,
+    "failed": 3,
+    "failure_class": "historical asset unavailable",
+    "tests": [
+      "tests/unit/test_full_network_timing.py::test_frozen_scaffold_mapping_reconstructs_all_dn_e_indegrees",
+      "tests/unit/test_full_network_timing.py::test_full_network_result_is_informative_but_signed_mechanism_fails",
+      "tests/unit/test_full_network_timing_cli.py::test_full_network_timing_cli_preserves_scientific_block"
+    ]
+  },
+  "missing_assets": [
+    "results/open_data_dn_tus_hypothesis_v1/n10_paired/runs/enhancement/all-off/20260728T162528Z-research-open_data_dn_tus_hypothesis_v1/data/input_scaffold.hdf5",
+    "results/full_network_timing_v1/full_network_timing_result.json"
+  ],
+  "claim_boundary": "The 38-test result is the current rebuild acceptance set. The unavailable historical timing tests are not evidence of pass or fail for this rebuild."
+}
