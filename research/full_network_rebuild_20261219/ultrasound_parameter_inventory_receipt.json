@@ -1,0 +1,167 @@
+{
+  "schema": "ultrasound-parameter-inventory/1",
+  "raw_directory": "research/ultrasound_parameter_audit_20261219/raw",
+  "files": [
+    {
+      "name": "1d8d178bb53a7ebe45975ccb7e5e4d43.jpg",
+      "bytes": 3095657,
+      "sha256": "930a09b1b9c7ac72a660bd5ff9fcec73381c082f6dc8537459dea3e9d6d88a15"
+    },
+    {
+      "name": "8a1198372316809ba34a88a3b004d393.png",
+      "bytes": 8595,
+      "sha256": "ffd888349972d6374dbe780f1d006ec2a17c1c3272176a48d0cc12c99a3bd97b"
+    },
+    {
+      "name": "9e0dc4eef5807929fe138f2c802c23a0.png",
+      "bytes": 13099,
+      "sha256": "3bda0de60b6720f4ecb85af43ddd680b9ad6bd90e4df4c92daafb082c3c044a1"
+    },
+    {
+      "name": "bc12c194490a512612bccc8960a1dbdd.jpg",
+      "bytes": 2059765,
+      "sha256": "b7980c63364afbc9b47941c48020cd21fdc6cd8e1d5d4e36a7e024f761576d70"
+    },
+    {
+      "name": "d28e55f9af6b22752f6addd9e57b6644.jpg",
+      "bytes": 2977389,
+      "sha256": "796c99d21ad2676d13737f680f3234880eb6ec8bb576050e5f223168368cb611"
+    },
+    {
+      "name": "de323fb2f85b4353d7903a57e33fdd58.jpg",
+      "bytes": 3146941,
+      "sha256": "1f53397fbf6202567264dc14f4e9b07a7dc4a9a57b2c6f3310498beee72d6497"
+    },
+    {
+      "name": "olympus_images_explanation.txt",
+      "bytes": 5340,
+      "sha256": "949a6e31f35a5ad1db5dcb7b89290774ccf40088f2a8a0db4f835a47f18ff358"
+    },
+    {
+      "name": "olympus_transducer_report.txt",
+      "bytes": 4238,
+      "sha256": "58b769cd42e64a7466e273c8b34b995d1e1deb08adcf38711c786c55e77f8e21"
+    },
+    {
+      "name": "xy.jpg",
+      "bytes": 71001,
+      "sha256": "75b00eb7332494a988d67ce534407fecd0633405a62f92d8bd066341c083cea3"
+    },
+    {
+      "name": "xy.xls",
+      "bytes": 24576,
+      "sha256": "c95e16d2cee5031ff8275bb32543a0abebfcf3a995ef3a1947be889e1e97c077"
+    },
+    {
+      "name": "xz.jpg",
+      "bytes": 142900,
+      "sha256": "efcd574ce110fe155c2f9849f8926c54498c14faaf98b4965225d424e913622e"
+    },
+    {
+      "name": "xz.xls",
+      "bytes": 30208,
+      "sha256": "97c229823dd89f589de3fc280410060c449064222fcf1004773f93eaeba1efd2"
+    },
+    {
+      "name": "探头示意图.jpg",
+      "bytes": 32746,
+      "sha256": "d482d4f8254ec2d48a298d999a1b66b0c16700b91166d3120e44c9e88019c3e6"
+    },
+    {
+      "name": "超声声场分布.xlsx",
+      "bytes": 18626,
+      "sha256": "d627f2bffe06206ecd9ceb4480a9e5e75777ecb82296bd814376d2e6b1aece2f"
+    },
+    {
+      "name": "齿状核坐标.png",
+      "bytes": 3152,
+      "sha256": "accfe40e1c6d50e54b50c5ac8b40165a13cde4b25b1b166733697a2a6be6cadd"
+    }
+  ],
+  "xlsx": "超声声场分布.xlsx",
+  "sheets": [
+    {
+      "title": "25.10.1声场分布xz",
+      "rows": 58,
+      "columns": 36,
+      "finite_numeric_count": 952,
+      "numeric_min": 5.3,
+      "numeric_max": 65.38,
+      "text_labels_sample": [
+        "18mm",
+        "xz平面（输出mV）",
+        "400功放",
+        "x",
+        "老探头",
+        "输入750mV",
+        "z"
+      ]
+    },
+    {
+      "title": "25.10.1声场分布xy",
+      "rows": 19,
+      "columns": 35,
+      "finite_numeric_count": 289,
+      "numeric_min": 5.3,
+      "numeric_max": 75.19,
+      "text_labels_sample": [
+        "18mm",
+        "焦点处xy平面（输出mV）",
+        "400功放",
+        "老探头",
+        "输入750mV",
+        "x",
+        "y"
+      ]
+    },
+    {
+      "title": "25.9.30颅骨衰减",
+      "rows": 15,
+      "columns": 12,
+      "finite_numeric_count": 55,
+      "numeric_min": 0.723603871928518,
+      "numeric_max": 67.15,
+      "text_labels_sample": [
+        "无颅骨",
+        "18mm",
+        "输入750mV",
+        "出准直器",
+        "输出",
+        "颅骨",
+        "18mm",
+        "输入750mV",
+        "出准直器",
+        "输出",
+        "400功放",
+        "0mm"
+      ]
+    }
+  ],
+  "observed_units": {
+    "field_tables": "mV as labelled in workbook headers",
+    "pressure_pa": null,
+    "temperature_c": null,
+    "calibration_curve": null
+  },
+  "reported_transducer_prior": {
+    "model": "V318-SU-F0.78IN-PTF",
+    "serial": "1229912",
+    "center_frequency_mhz": 0.48,
+    "nominal_frequency_mhz": 0.5,
+    "bandwidth_6db_percent": 83.13,
+    "focal_length_report_in": 0.841,
+    "focal_length_label_in": 0.78
+  },
+  "ambiguities": [
+    "The workbook values are voltage outputs in mV and do not provide Pa calibration.",
+    "The transducer report contains unresolved target-ball and F-number notation ambiguities.",
+    "No temperature record or in-brain pressure measurement is present in the inventory."
+  ],
+  "decision": {
+    "usable_as_model_prior": true,
+    "usable_as_pressure_calibration": false,
+    "usable_as_cellular_transfer_function": false,
+    "dose_optimization_allowed": false
+  },
+  "claim_boundary": "Inventory and provenance audit only. Field-shape and frequency metadata can constrain engineering priors. No conversion from mV to Pa and no biological TUS efficacy inference are made."
+}

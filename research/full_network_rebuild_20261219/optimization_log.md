@@ -68,6 +68,11 @@ The dynamic conductance backend now instantiates the same populations declared b
   Cell count, pathway count, registered edge count, ordered core contract and
   all source/target pairs passed. Receipt is
   `manifest_backend_consistency_receipt.json`.
+- Inventoried the uploaded ultrasound workbook and raw files without changing
+  them. The three workbook sheets contain labelled mV output tables and
+  skull-attenuation measurements, but no Pa calibration, temperature record or
+  cellular transfer function. Receipt is
+  `ultrasound_parameter_inventory_receipt.json`.
 - TUS smoke injection now follows the supplied PRF and duty-cycle envelope and
   applies the exposure only to its declared target population. The 20 ms,
   1 kHz, 50% duty smoke run therefore reports 20 active blocks.
