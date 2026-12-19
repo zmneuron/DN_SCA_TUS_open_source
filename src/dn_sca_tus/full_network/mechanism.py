@@ -9,6 +9,7 @@ identify which mechanism is biologically true without independent data.
 """
 
 from dataclasses import dataclass
+from collections import defaultdict
 from typing import Mapping
 
 import numpy as np
@@ -36,6 +37,7 @@ class NetworkMechanismResult:
 
     metric: str
     readouts: Mapping[str, float]
+    population_readouts: Mapping[str, Mapping[str, Mapping[str, float]]]
     terminal_dose: Mapping[str, Mapping[str, float]]
     delta_input: float
     delta_intrinsic: float
@@ -52,7 +54,7 @@ def _run_state(
     duration_ms: float,
     dt_ms: float,
     exchange_ms: float,
-) -> tuple[float, dict[str, float]]:
+) -> tuple[dict[str, object], dict[str, float]]:
     if state.tus_gain_nS_per_pa < 0 or not np.isfinite(state.tus_gain_nS_per_pa):
         raise ValueError("tus_gain_nS_per_pa must be finite and non-negative")
     if duration_ms <= 0 or not np.isfinite(duration_ms):
@@ -68,7 +70,7 @@ def _run_state(
         raise ValueError(f"unknown state TUS route: {state.tus_route}")
     if state.tus_route == "sham" and state.exposure is not None:
         raise ValueError("sham state cannot receive an acoustic exposure")
-    targets = routes[state.tus_route].target_populations
+    route_targets = routes[state.tus_route].target_populations
     if state.exposure is not None:
         if (
             not np.isfinite(state.exposure.pressure_pa)
@@ -81,8 +83,9 @@ def _run_state(
             or not 0 < state.exposure.duty_cycle <= 1
         ):
             raise ValueError("invalid acoustic exposure")
-        if state.exposure.target_population not in targets:
+        if state.exposure.target_population not in route_targets:
             raise ValueError("acoustic exposure target is not in the selected TUS route")
+    targets = (state.exposure.target_population,) if state.exposure is not None else route_targets
     backend = NeuralCircuit(
         seed=seed,
         mode="MP",
@@ -93,8 +96,15 @@ def _run_state(
     )
     try:
         n_blocks = int(round(duration_ms / exchange_ms))
-        for _ in range(n_blocks):
-            if state.exposure is not None and state.tus_gain_nS_per_pa > 0:
+        active_blocks = 0
+        for block in range(n_blocks):
+            tus_active = False
+            if state.exposure is not None:
+                period_ms = 1000.0 / state.exposure.pulse_repetition_hz
+                tus_active = (block * exchange_ms) % period_ms < state.exposure.duty_cycle * period_ms
+            if tus_active:
+                active_blocks += 1
+            if tus_active and state.tus_gain_nS_per_pa > 0:
                 weight = float(state.exposure.pressure_pa * state.tus_gain_nS_per_pa)
                 for target in targets:
                     if target not in backend._lookup:
@@ -102,10 +112,72 @@ def _run_state(
                     for local_id in range(len(backend._lookup[target])):
                         backend.inject(target, local_id, 1, PORTS.index("EX"), weight)
             backend.advance(np.zeros(4), 0.0, np.zeros((4, 4)), np.zeros(4))
-        spike_times, _ = backend.spikes()
-        return float(len(spike_times)), backend.terminal_dose()
+        spike_times, spike_ids = backend.spikes()
+        return {
+            "spike_count": float(len(spike_times)),
+            "active_tus_blocks": float(active_blocks),
+            "duration_ms": float(duration_ms),
+            "n_cells": float(len(backend.cells)),
+            "spike_times": spike_times,
+            "spike_ids": spike_ids,
+            "population_gids": {name: backend.population_gids(name) for name in backend.population_names},
+        }, backend.terminal_dose()
     finally:
         backend.close()
+
+
+def _cell_metrics(times: np.ndarray) -> dict[str, float]:
+    """Compute interval metrics for one cell, retaining undefined values as NaN."""
+
+    if len(times) < 2:
+        return {"isi_cv": float("nan"), "cv2": float("nan"), "long_pause_fraction": float("nan")}
+    isi = np.diff(np.sort(times))
+    mean_isi = float(np.mean(isi))
+    if mean_isi <= 0:
+        return {"isi_cv": float("nan"), "cv2": float("nan"), "long_pause_fraction": float("nan")}
+    cv = float(np.std(isi, ddof=1) / mean_isi) if len(isi) > 1 else float("nan")
+    cv2 = float(np.mean(2.0 * np.abs(np.diff(isi)) / (isi[:-1] + isi[1:]))) if len(isi) > 1 else float("nan")
+    return {
+        "isi_cv": cv,
+        "cv2": cv2,
+        "long_pause_fraction": float(np.mean(isi > 100.0)),
+    }
+
+
+def _summarize_state(raw: Mapping[str, object]) -> dict[str, Mapping[str, float]]:
+    """Aggregate total and population metrics without treating cells as animals."""
+
+    times = np.asarray(raw["spike_times"], dtype=float)
+    gids = np.asarray(raw["spike_ids"], dtype=int)
+    duration_ms = float(raw["duration_ms"])
+    populations = raw["population_gids"]
+
+    def summarize(gid_set: np.ndarray) -> dict[str, float]:
+        selected = np.isin(gids, gid_set)
+        selected_gids = gids[selected]
+        selected_times = times[selected]
+        cell_values = [_cell_metrics(selected_times[selected_gids == gid]) for gid in gid_set]
+        counts = float(len(selected_times))
+        active = float(sum(len(selected_times[selected_gids == gid]) > 0 for gid in gid_set))
+
+        def finite_mean(key: str) -> float:
+            values = [item[key] for item in cell_values if np.isfinite(item[key])]
+            return float(np.mean(values)) if values else float("nan")
+
+        return {
+            "spike_count": counts,
+            "firing_rate_hz": counts / (len(gid_set) * duration_ms / 1000.0),
+            "active_fraction": active / len(gid_set),
+            "isi_cv": finite_mean("isi_cv"),
+            "cv2": finite_mean("cv2"),
+            "long_pause_fraction": finite_mean("long_pause_fraction"),
+        }
+
+    all_gids = np.arange(int(raw["n_cells"]), dtype=int)
+    output: dict[str, Mapping[str, float]] = {"total": summarize(all_gids)}
+    for population, population_gids in populations.items():
+        output[str(population)] = summarize(np.asarray(population_gids, dtype=int))
+    return output
 
 
 def four_network_exchange(
@@ -126,12 +198,14 @@ def four_network_exchange(
     ``disease_input`` and ``tus_input`` define the input-side state S.  The
     two intrinsic mappings define M.  The four readouts are
     ``DD=F(S_D,M_D)``, ``UD=F(S_U,M_D)``, ``DU=F(S_D,M_U)`` and
-    ``UU=F(S_U,M_U)``.  Only ``spike_count`` is currently exposed because the
-    runner's receipt is intentionally conservative.  The algebra is exact for
-    any finite readouts and does not imply causal identification.
+    ``UU=F(S_U,M_U)``. Supported readouts are total or population-level
+    ``spike_count``, ``firing_rate_hz``, ``isi_cv``, ``cv2`` and
+    ``long_pause_fraction``. The algebra is exact for finite readouts and does
+    not imply causal identification.
     """
-    if metric != "spike_count":
-        raise ValueError("unsupported network mechanism metric")
+    valid_metrics = {"spike_count", "firing_rate_hz", "isi_cv", "cv2", "long_pause_fraction"}
+    if metric not in valid_metrics:
+        raise ValueError(f"unsupported network mechanism metric: {metric}")
     manifest.validate()
     states = {
         "DD": NetworkState("DD", disease_input.pathway_overrides, disease_intrinsic,
@@ -144,9 +218,10 @@ def four_network_exchange(
                            tus_input.tus_route, tus_input.exposure, tus_input.tus_gain_nS_per_pa),
     }
     readouts: dict[str, float] = {}
+    population_readouts: dict[str, Mapping[str, Mapping[str, float]]] = {}
     dose: dict[str, Mapping[str, float]] = {}
     for name, state in states.items():
-        readouts[name], dose[name] = _run_state(
+        raw, dose[name] = _run_state(
             manifest,
             state,
             seed=seed,
@@ -154,6 +229,13 @@ def four_network_exchange(
             dt_ms=dt_ms,
             exchange_ms=exchange_ms,
         )
+        summaries = _summarize_state(raw)
+        readouts[name] = float(summaries["total"][metric])
+        population_readouts[name] = {
+            population: dict(values)
+            for population, values in summaries.items()
+            if population != "total"
+        }
     delta_input = readouts["UD"] - readouts["DD"]
     delta_intrinsic = readouts["DU"] - readouts["DD"]
     delta_total = readouts["UU"] - readouts["DD"]
@@ -161,6 +243,7 @@ def four_network_exchange(
     return NetworkMechanismResult(
         metric=metric,
         readouts=readouts,
+        population_readouts=population_readouts,
         terminal_dose=dose,
         delta_input=delta_input,
         delta_intrinsic=delta_intrinsic,

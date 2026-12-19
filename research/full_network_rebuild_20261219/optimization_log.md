@@ -15,8 +15,10 @@ The dynamic conductance backend now instantiates the same populations declared b
 - Kept strict manifest/backend identity checking enabled.
 - Added a fixed-scaffold four-state exchange (`DD`, `UD`, `DU`, `UU`) with
   separate pathway and intrinsic overrides. The interface reports input,
-  intrinsic, total and interaction terms for the engineering `spike_count`
-  readout.
+  intrinsic, total and interaction terms for engineering readouts.
+- Mechanism exchange now exports total and population-level spike counts,
+  firing rates, active-cell fractions, ISI-CV, CV2 and long-pause fractions.
+  Undefined interval metrics are serialized as null rather than zero.
 
 ## Engineering acceptance
 

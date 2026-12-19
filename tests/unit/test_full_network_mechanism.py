@@ -31,6 +31,8 @@ def test_four_network_exchange_uses_one_scaffold_and_closes_algebra():
         duration_ms=5.0,
     )
     assert set(result.readouts) == {"DD", "UD", "DU", "UU"}
+    assert "Lat_E_L" in result.population_readouts["DD"]
+    assert "firing_rate_hz" in result.population_readouts["DD"]["Lat_E_L"]
     assert result.evidence_label == "engineering_decomposition"
     assert math.isclose(
         result.delta_total,
@@ -39,6 +41,21 @@ def test_four_network_exchange_uses_one_scaffold_and_closes_algebra():
         abs_tol=1e-12,
     )
     assert all(value >= 0 for value in result.readouts.values())
+
+
+def test_four_network_exchange_supports_population_firing_rate_metric():
+    result = four_network_exchange(
+        build_default_manifest(),
+        disease_input=NetworkState("D", {}, {}),
+        tus_input=NetworkState("U", {}, {}),
+        disease_intrinsic={},
+        tus_intrinsic={},
+        seed=12,
+        duration_ms=5.0,
+        metric="firing_rate_hz",
+    )
+    assert all(value >= 0 for value in result.readouts.values())
+    assert result.population_readouts["UU"]["Lat_E_L"]["firing_rate_hz"] >= 0
 
 
 def test_intrinsic_override_rejects_unknown_field():

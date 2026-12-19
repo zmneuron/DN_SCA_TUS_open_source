@@ -10,14 +10,14 @@
 - `direct_lcn`、`sensory_auditory`、`off_focus` 和 `sham` 可通过 route override 执行。
 - TUS 包络按 PRF 和占空比产生 block-level events，载频仍只作为暴露元数据，未在 0.1 ms 神经积分步长中直接解析 480 kHz 载波。
 - 用户实测超声资料只作为频率、横截面场形状和颅骨衰减先验。mV 表没有被转换为 Pa。
-- 四状态机制交换 `DD`、`UD`、`DU`、`UU` 已实现，当前 readout 是全网 spike count 的工程分解。
+- 四状态机制交换 `DD`、`UD`、`DU`、`UU` 已实现，当前可输出全网和分群 spike count、发放率、active fraction、ISI-CV、CV2 与长暂停比例的工程分解。
 
 ## 明确不能宣称的内容
 
 1. 默认 `SCA_unspecified` 没有疾病参数，D 条件被标为 `unparameterized_neutral`。当前 D 与 H 的工程 spike count 可以相同，这不是 SCA 表型验证。
 2. TUS 增益、压力和细胞 transfer function 没有动物或压力标定支持，不能解释为治疗剂量或治疗效果。
 3. runner 的行为字段是行为数据接口。没有外部 `input_provider` 和行为事件时，`incomplete=true`、`valid_steps=0`。当前没有可由神经输出驱动的肌肉、身体、接触和运动学求解。
-4. 单一计算 seed 和全网 spike count 不能完成细胞群、动物层级或机制因果验证。
+4. 单一计算 seed 和工程分群终点不能完成动物层级或机制因果验证。
 
 ## 模块建议
 
