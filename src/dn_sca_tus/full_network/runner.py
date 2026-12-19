@@ -45,8 +45,8 @@ class RunReceipt:
 class DiseaseProfile:
     name: str
     pathway_overrides: Mapping[str, float]
-    intrinsic_overrides: Mapping[str, Mapping[str, float]] = None
     evidence_label: str = "hypothesis"
+    intrinsic_overrides: Mapping[str, Mapping[str, float]] | None = None
 
 
 @dataclass(frozen=True)

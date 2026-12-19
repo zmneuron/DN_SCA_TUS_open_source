@@ -27,8 +27,8 @@ def test_hypothesis_disease_profile_changes_only_disease_condition():
             "SCA_unspecified": DiseaseProfile(
                 "demo",
                 {"purkinje_to_dn_excitatory_glutamatergic": 1.1},
-                {"Lat_E_L": {"bias_pA": 190.0}},
                 "hypothesis",
+                {"Lat_E_L": {"bias_pA": 190.0}},
             )
         },
     )
