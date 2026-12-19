@@ -20,9 +20,10 @@ The dynamic conductance backend now instantiates the same populations declared b
 
 ## Engineering acceptance
 
-- Dynamic backend inventory: 2,576 cells, 49 pathways, 70,428 generated edges.
-- Manifest inventory: 2,576 cells, 49 pathways in the dynamic backend, and 46,540 registered core edges.
-- Targeted test set: 28 passed, including the four-state exchange and override
+- Dynamic backend inventory: 2,576 cells, 50 pathways, 70,876 generated edges.
+- Manifest inventory: 2,576 cells, 50 pathways in the dynamic backend, and 46,540 registered core edges.
+- Targeted test set: 30 passed, including the four-state exchange, route
+  control, exposure validation and override
   validation tests.
 - Four conditions `H_sham`, `D_sham`, `H_TUS`, `D_TUS` completed 20 ms smoke runs at `dt=0.1 ms` with strict mode enabled.
 - Time-step smoke runs at `dt=0.1`, `0.05`, and `0.025 ms` were recorded in `smoke_receipts.json`.
@@ -38,6 +39,17 @@ The dynamic conductance backend now instantiates the same populations declared b
   0.255% across the tested time steps. Spike counts differed by at most eight
   events over the 20 ms engineering window. This is a numerical smoke result,
   not a biological stability claim.
+- Strict mode now checks cell count, pathway count, registered core edge count,
+  and the ordered source/target/edge-count contract for the registered core.
+- TUS smoke injection now follows the supplied PRF and duty-cycle envelope and
+  applies the exposure only to its declared target population. The 20 ms,
+  1 kHz, 50% duty smoke run therefore reports 20 active blocks.
+- The registered `IO_L -> IO_L` edge set is now represented explicitly with a
+  zero functional conductance pending calibration. Strict mode reports and
+  checks 46,540 registered core edges, 50 pathways and 70,876 generated edges.
+- The static manifest was updated to match the executable 50-pathway scaffold,
+  and scaffold-only cell counts and pathway registrations are labelled
+  `engineering` rather than `literature`.
 
 ## Evidence boundary
 
@@ -47,6 +59,15 @@ The neutral default disease path produces the same numerical condition as the
 healthy path by design. A separate hypothesis-labelled profile demonstrates
 that pathway and intrinsic overrides can produce a disease-state run without
 changing the scaffold. It must not be read as an SCA phenotype estimate.
+
+Receipts now label neutral disease runs as `unparameterized_neutral` and
+`engineering_unparameterized_disease`. This prevents a D condition with no
+subtype data from being mistaken for a validated disease phenotype.
+
+The behavior field remains an output contract. Without an external
+`input_provider` and recorded behavior events, receipts correctly report an
+incomplete behavior result. No muscle, body, contact or kinematic solver is
+claimed by this branch.
 
 The mechanism exchange uses synthetic pathway and intrinsic overrides to verify
 the decomposition algebra. Its `delta_input`, `delta_intrinsic` and

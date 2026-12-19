@@ -106,4 +106,19 @@ def test_runner_tus_gain_is_route_specific():
     )
     assert receipt.tus_route == "direct_lcn"
     assert receipt.tus_gain_nS_per_pa == 1e-5
+    assert receipt.tus_active_blocks == 1
+
+
+def test_runner_can_execute_sensory_route_control_on_same_condition_scaffold():
+    runner = FullNetworkRunner(build_default_manifest(), seed=4, strict=True)
+    receipt = runner.run(
+        "D_TUS",
+        duration_ms=1.0,
+        tus_route_override="sensory_auditory",
+        exposure=AcousticExposure("sensory_auditory", 100.0, 480.0, 1000.0, 0.5, "MF_L"),
+        tus_gain_nS_per_pa=1e-5,
+    )
+    assert receipt.tus_route == "sensory_auditory"
+    assert receipt.dynamic_backend_cells == 2576
+    assert receipt.tus_active_blocks == 1
 

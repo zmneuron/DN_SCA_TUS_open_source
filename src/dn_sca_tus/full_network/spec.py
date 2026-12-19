@@ -9,6 +9,7 @@ reduced-network counts, not claims about the number of cells in a mouse.
 """
 
 from dataclasses import dataclass, field
+import math
 from typing import Mapping, Tuple
 
 
@@ -112,7 +113,7 @@ class ConditionSpec:
         if self.name.startswith("D_") and not self.disease_profile:
             raise ValueError("disease conditions require an explicit disease profile")
         for key, value in self.parameter_overrides.items():
-            if not key or not isinstance(value, (int, float)):
+            if not key or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
                 raise ValueError("condition overrides must be named finite scalar values")
 
 
@@ -171,7 +172,7 @@ class FullNetworkManifest:
 def build_default_manifest() -> FullNetworkManifest:
     """Build the reduced closed-loop network manifest.
 
-    The 18 population counts are inherited from the existing healthy closed
+    The 22 population counts are inherited from the existing healthy closed
     loop engineering implementation.  The six-cell-type LCN core and its
     registered BSB edge counts are retained exactly.  Added downstream and
     sensory paths remain engineering or hypothesis routes until independently
@@ -184,11 +185,11 @@ def build_default_manifest() -> FullNetworkManifest:
         PopulationSpec("Golgi_L", "cerebellar_cortex", "Golgi_cell", 50, "AdEx", "engineering"),
         PopulationSpec("Basket_L", "cerebellar_cortex", "basket_cell", 36, "AdEx", "engineering"),
         PopulationSpec("Stellate_L", "cerebellar_cortex", "stellate_cell", 36, "AdEx", "engineering"),
-        PopulationSpec("PC_L", "cerebellar_cortex", "Purkinje", 360, "AdEx", "literature"),
-        PopulationSpec("Lat_E_L", "lateral_nucleus", "glutamatergic_DN", 225, "AdEx", "literature"),
+        PopulationSpec("PC_L", "cerebellar_cortex", "Purkinje", 360, "AdEx", "engineering"),
+        PopulationSpec("Lat_E_L", "lateral_nucleus", "glutamatergic_DN", 225, "AdEx", "engineering"),
         PopulationSpec("Lat_I_local_L", "lateral_nucleus", "local_GABA", 37, "AdEx", "engineering"),
         PopulationSpec("Lat_I_NO_L", "lateral_nucleus", "nucleo_olivary_GABA", 112, "AdEx", "engineering"),
-        PopulationSpec("IO_L", "inferior_olive", "climbing_fiber_source", 112, "AdEx_Ca", "literature"),
+        PopulationSpec("IO_L", "inferior_olive", "climbing_fiber_source", 112, "AdEx_Ca", "engineering"),
         PopulationSpec("IPN_L", "interposed_nucleus", "brainstem_interface", 12, "conductance_LIF", "engineering"),
         PopulationSpec("RF_BS", "brainstem", "reticulospinal", 16, "conductance_LIF", "engineering"),
         PopulationSpec("VL_R", "motor_thalamus", "thalamocortical", 64, "conductance_LIF", "engineering"),
@@ -245,19 +246,20 @@ def build_default_manifest() -> FullNetworkManifest:
         ("CFA_L23_L6", "CFA_L23E_R", "CFA_L6CT_R", "excitatory", "all_to_all_reduced"),
         ("CFA_L6_VL", "CFA_L6CT_R", "VL_R", "modulatory", "all_to_all_reduced"),
         ("TRN_VL", "TRN_R", "VL_R", "inhibitory", "all_to_all_reduced"),
-        ("VL_TRN", "VL_R", "TRN_R", "excitatory", "all_to_all_reduced"),
-        ("CFA_I_L23", "CFA_I_R", "CFA_L23E_R", "inhibitory", "all_to_all_reduced"),
         ("CFA_I_L5", "CFA_I_R", "CFA_L5ET_R", "inhibitory", "all_to_all_reduced"),
+        ("CFA_L23_I", "CFA_L23E_R", "CFA_I_R", "inhibitory", "all_to_all_reduced"),
+        ("CFA_L6_TRN", "CFA_L6CT_R", "TRN_R", "excitatory", "all_to_all_reduced"),
+        ("Skin_S1_CFA_L23", "Skin", "CFA_L23E_R", "excitatory", "sensory_proxy"),
+        ("IPN_RF", "IPN_L", "RF_BS", "excitatory", "brainstem_projection_mask"),
+        ("Skin_RF", "Skin", "RF_BS", "excitatory", "sensory_proxy"),
         ("CFA_L5_SpIN", "CFA_L5ET_R", "SpIN", "excitatory", "motor_projection_mask"),
         ("RF_SpIN", "RF_BS", "SpIN", "excitatory", "brainstem_projection_mask"),
         ("SpIN_MN", "SpIN", "MN", "excitatory", "limb_motor_pool"),
         ("Ia_SpIN", "Ia", "SpIN", "excitatory", "homonymous_fixed_indegree"),
         ("Skin_SpIN", "Skin", "SpIN", "excitatory", "limb_fixed_indegree"),
-        ("MN_Ia", "MN", "Ia", "modulatory", "muscle_feedback_encoder"),
-        ("MN_Skin", "MN", "Skin", "modulatory", "cutaneous_feedback_encoder"),
     )
     pathways = tuple(
-        PathwaySpec(name, source, target, sign, rule, edge_count, evidence_tier="literature" if edge_count else "engineering",
+        PathwaySpec(name, source, target, sign, rule, edge_count, evidence_tier="engineering",
                     source_status="registered_BSB_scaffold" if edge_count else "engineering_closed_loop")
         for name, source, target, sign, rule, edge_count in core
     ) + tuple(
