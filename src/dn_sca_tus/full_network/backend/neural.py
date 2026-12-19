@@ -12,7 +12,7 @@ import tempfile
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-POPULATIONS = ("MF_L","PC_L","Lat_E_L","Lat_I_local_L","Lat_I_NO_L","IO_L","IPN_L",
+POPULATIONS = ("MF_L","Granule_L","Golgi_L","Basket_L","Stellate_L","PC_L","Lat_E_L","Lat_I_local_L","Lat_I_NO_L","IO_L","IPN_L",
                "RF_BS","VL_R","TRN_R","CFA_L23E_R","CFA_L5ET_R","CFA_L6CT_R",
                "CFA_I_R","SpIN","MN","Ia","Skin")
 PORTS = ("EX","IN","SLOW","LATIN")
@@ -77,7 +77,8 @@ class NeuralCircuit:
         self._lookup = {}
         ips, fps = [], []
         initial_rng, structure_rng = [np.random.default_rng(s) for s in np.random.SeedSequence(seed).spawn(2)]
-        candidate = set(structure_rng.choice(self.population_sizes[2],64,replace=False).tolist())
+        lat_index = POPULATIONS.index("Lat_E_L")
+        candidate = set(structure_rng.choice(self.population_sizes[lat_index],64,replace=False).tolist())
         for kind,g in enumerate(POPULATIONS):
             n,cap,gl,el,th,reset,ref,bias,tex,tin,tslow,gain=par["populations"][g]
             if min(cap,gl,ref,tex,tin,tslow)<=0 or reset>=th or el>=th:

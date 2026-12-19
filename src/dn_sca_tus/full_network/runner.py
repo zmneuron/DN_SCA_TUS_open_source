@@ -2,11 +2,10 @@ from __future__ import annotations
 
 """Condition runner for the reconstructed network.
 
-The bundled backend is the existing 1,454-cell engineering closed-loop
-kernel.  The canonical manifest has 2,576 cells because it explicitly lists a
-reduced granule/Golgi/basket/stellate layer.  Strict mode refuses this mismatch
-until those populations are implemented in the dynamic backend.  Non-strict
-mode is an auditable engineering-backbone run and labels the discrepancy.
+The backend and canonical manifest now share the same fixed 2,576-cell,
+49-pathway scaffold.  Counts remain reduced-network engineering counts and do
+not represent a measured number of cells in an individual mouse.  Strict mode
+keeps the manifest/backend identity check enabled for future edits.
 """
 
 from dataclasses import dataclass
@@ -154,7 +153,7 @@ class FullNetworkRunner:
                 manifest_total_cells=self.manifest.total_cells,
                 dynamic_backend_cells=len(backend.cells),
                 dynamic_backend_edges=len(backend.edges),
-                backend_status=("canonical" if len(backend.cells) == self.manifest.total_cells else "engineering_backbone_1454_of_manifest_2576"),
+                backend_status=("canonical" if len(backend.cells) == self.manifest.total_cells else "backend_manifest_mismatch"),
                 disease_profile=condition.disease_profile,
                 tus_route=condition.tus_route,
                 tus_gain_nS_per_pa=float(tus_gain_nS_per_pa),

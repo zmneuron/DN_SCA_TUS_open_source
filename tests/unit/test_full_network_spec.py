@@ -91,9 +91,9 @@ def test_runner_uses_one_backend_for_healthy_and_disease_conditions():
     )
     h_receipt = healthy.run("H_sham", duration_ms=1.0)
     d_receipt = disease.run("D_sham", duration_ms=1.0)
-    assert h_receipt.dynamic_backend_cells == d_receipt.dynamic_backend_cells == 1454
+    assert h_receipt.dynamic_backend_cells == d_receipt.dynamic_backend_cells == 2576
     assert h_receipt.manifest_total_cells == d_receipt.manifest_total_cells == 2576
-    assert h_receipt.backend_status == "engineering_backbone_1454_of_manifest_2576"
+    assert h_receipt.backend_status == "canonical"
 
 
 def test_runner_tus_gain_is_route_specific():

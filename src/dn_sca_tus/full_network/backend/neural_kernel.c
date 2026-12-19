@@ -5,7 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-enum {MF,PC,LAT,LOCAL,NO,IO,IPN,RF,VL,TRN,C23,C5,C6,CI,SPIN,MN,IA,SKIN};
+enum {MF,GRANULE,GOLGI,BASKET,STELLATE,PC,LAT,LOCAL,NO,IO,IPN,RF,VL,TRN,C23,C5,C6,CI,SPIN,MN,IA,SKIN};
 enum {EX,IN,SLOW,LATIN}; /* LATIN = labeled excitatory Lat to VL */
 enum {NFP=13,NIP=4,NEI=4,NPP=5};
 typedef struct {int tick, gid;} Event;
