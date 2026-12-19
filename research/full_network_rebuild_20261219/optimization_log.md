@@ -100,6 +100,9 @@ The dynamic conductance backend now instantiates the same populations declared b
   mechanism multi-seed receipt contained non-standard `NaN` values, so it was
   rewritten with JSON `null` for undefined metrics. The full receipt directory
   now passes strict parsing with no non-standard constants.
+- Generated `receipt_index.json` with SHA-256 hashes for the current audit
+  materials and an explicit note that the raw ultrasound attachment directory
+  remains untracked.
 - TUS smoke injection now follows the supplied PRF and duty-cycle envelope and
   applies the exposure only to its declared target population. The 20 ms,
   1 kHz, 50% duty smoke run therefore reports 20 active blocks.
