@@ -114,11 +114,14 @@ class FullNetworkRunner:
             for pathway in backend.pathways
             if pathway["source_type"] == "registered_BSB_scaffold"
         ]
+        manifest_pairs = sorted((pathway.source, pathway.target) for pathway in self.manifest.pathways)
+        backend_pairs = sorted((pathway["source"], pathway["target"]) for pathway in backend.pathways)
         if self.strict and (
             len(backend.cells) != self.manifest.total_cells
             or len(backend.pathways) != len(self.manifest.pathways)
             or registered_edges != self.manifest.registered_core_edges
             or backend_core != manifest_core
+            or backend_pairs != manifest_pairs
         ):
             backend.close()
             raise RuntimeError(
