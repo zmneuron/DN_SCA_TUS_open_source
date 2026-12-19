@@ -2,12 +2,16 @@
   "model_id": "sca_lcn_tus_full_network",
   "version": "0.1.0-rebuild",
   "status": "engineering_complete_scaffold_biological_validation_pending",
-  "description": "Single-scaffold SCA-LCN-TUS closed-loop network with explicit sensory and off-focus routes.",
+  "description": "Single-scaffold SCA-LCN-TUS closed-loop network with explicit reduced cerebellar cortex, sensory and off-focus routes.",
   "population_source": "healthy_mouse_closed_loop_precise/model/neural_parameters.json",
   "core_scaffold_source": "models/mainline/normal_v2.yaml",
   "counts_are_biological_cell_numbers": false,
   "populations": {
     "MF_L": {"region": "mossy_fiber_input", "class": "afferent_projection", "count": 100, "evidence": "engineering"},
+    "Granule_L": {"region": "cerebellar_cortex", "class": "granule_cell", "count": 1000, "evidence": "engineering"},
+    "Golgi_L": {"region": "cerebellar_cortex", "class": "Golgi_cell", "count": 50, "evidence": "engineering"},
+    "Basket_L": {"region": "cerebellar_cortex", "class": "basket_cell", "count": 36, "evidence": "engineering"},
+    "Stellate_L": {"region": "cerebellar_cortex", "class": "stellate_cell", "count": 36, "evidence": "engineering"},
     "PC_L": {"region": "cerebellar_cortex", "class": "Purkinje", "count": 360, "evidence": "literature"},
     "Lat_E_L": {"region": "lateral_nucleus", "class": "glutamatergic_DN", "count": 225, "evidence": "literature"},
     "Lat_I_local_L": {"region": "lateral_nucleus", "class": "local_GABA", "count": 37, "evidence": "engineering"},
@@ -30,6 +34,7 @@
   "tus_routes": ["sham", "direct_lcn", "sensory_auditory", "off_focus"],
   "disease_profile": "SCA_unspecified_until_subtype_and_age_matched_data_are_available",
   "registered_core_edges": 46540,
+  "canonical_reduced_total_cells": 2576,
   "scale_factor": 1.0,
   "dt_ms": 0.1
 }

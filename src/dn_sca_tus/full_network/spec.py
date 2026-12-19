@@ -180,6 +180,10 @@ def build_default_manifest() -> FullNetworkManifest:
 
     populations = (
         PopulationSpec("MF_L", "mossy_fiber_input", "afferent_projection", 100, "phase_encoder", "engineering"),
+        PopulationSpec("Granule_L", "cerebellar_cortex", "granule_cell", 1000, "AdEx", "engineering"),
+        PopulationSpec("Golgi_L", "cerebellar_cortex", "Golgi_cell", 50, "AdEx", "engineering"),
+        PopulationSpec("Basket_L", "cerebellar_cortex", "basket_cell", 36, "AdEx", "engineering"),
+        PopulationSpec("Stellate_L", "cerebellar_cortex", "stellate_cell", 36, "AdEx", "engineering"),
         PopulationSpec("PC_L", "cerebellar_cortex", "Purkinje", 360, "AdEx", "literature"),
         PopulationSpec("Lat_E_L", "lateral_nucleus", "glutamatergic_DN", 225, "AdEx", "literature"),
         PopulationSpec("Lat_I_local_L", "lateral_nucleus", "local_GABA", 37, "AdEx", "engineering"),
@@ -222,6 +226,13 @@ def build_default_manifest() -> FullNetworkManifest:
         ("IO_IO", "IO_L", "IO_L", "modulatory", "registered_fixed_indegree", 448),
     )
     interface = (
+        ("MF_Granule", "MF_L", "Granule_L", "excitatory", "fixed_indegree"),
+        ("Golgi_Granule", "Golgi_L", "Granule_L", "inhibitory", "local_affinity"),
+        ("Granule_PC", "Granule_L", "PC_L", "excitatory", "parallel_fiber_reduced"),
+        ("Granule_Basket", "Granule_L", "Basket_L", "excitatory", "parallel_fiber_reduced"),
+        ("Granule_Stellate", "Granule_L", "Stellate_L", "excitatory", "parallel_fiber_reduced"),
+        ("Basket_PC", "Basket_L", "PC_L", "inhibitory", "local_affinity"),
+        ("Stellate_PC", "Stellate_L", "PC_L", "inhibitory", "local_affinity"),
         ("Ia_MF", "Ia", "MF_L", "excitatory", "homonymous_fixed_indegree"),
         ("Skin_MF", "Skin", "MF_L", "excitatory", "limb_fixed_indegree"),
         ("Ia_IPN", "Ia", "IPN_L", "excitatory", "homonymous_fixed_indegree"),

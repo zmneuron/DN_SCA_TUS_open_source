@@ -13,10 +13,11 @@ from dn_sca_tus.full_network import (
 def test_default_manifest_is_complete_and_single_scaffold():
     manifest = build_default_manifest()
     manifest.validate()
-    assert manifest.total_cells == 1454
+    assert manifest.total_cells == 2576
     assert manifest.registered_core_edges == 46540
     assert {condition.name for condition in manifest.conditions} == {"H_sham", "H_TUS", "D_sham", "D_TUS"}
     assert manifest.population_counts["Lat_E_L"] == 225
+    assert manifest.population_counts["Granule_L"] == 1000
 
 
 def test_all_tus_routes_are_separate_from_condition_overrides():
