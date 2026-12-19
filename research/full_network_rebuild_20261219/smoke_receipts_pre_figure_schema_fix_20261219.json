@@ -1,0 +1,167 @@
+{
+  "schema": "full-network-engineering-smoke/1",
+  "claim_boundary": "Engineering smoke only. No animal, subtype, acoustic pressure calibration, or treatment efficacy validation.",
+  "manifest": {
+    "model_id": "sca_lcn_tus_full_network",
+    "version": "0.1.0-rebuild",
+    "total_cells": 2576,
+    "registered_core_edges": 46540
+  },
+  "engineering_exposure": {
+    "pressure_pa": 500.0,
+    "gain_nS_per_pa": 1e-05,
+    "carrier_frequency_khz": 480.0,
+    "pulse_repetition_hz": 1000.0,
+    "duty_cycle": 0.5
+  },
+  "receipts": [
+    {
+      "model_id": "sca_lcn_tus_full_network",
+      "condition": "H_sham",
+      "seed": 20261219,
+      "duration_ms": 20.0,
+      "manifest_total_cells": 2576,
+      "dynamic_backend_cells": 2576,
+      "dynamic_backend_edges": 70876,
+      "dynamic_backend_pathways": 50,
+      "registered_backend_edges": 46540,
+      "backend_status": "canonical",
+      "disease_profile": "healthy",
+      "disease_status": "healthy_reference",
+      "tus_route": "sham",
+      "tus_gain_nS_per_pa": 0.0,
+      "n_spikes": 1548,
+      "terminal_dose": {
+        "native_arrived_peak_sum_nS": 257.0,
+        "delivered_peak_sum_nS": 257.0,
+        "delivered_alpha_area_nS_ms": 526.7637099849064
+      },
+      "behavior": {
+        "beam_time_s": null,
+        "speed_cm_s": null,
+        "slips": 0,
+        "pauses": 0,
+        "drags": 0,
+        "falls": 0,
+        "refused": false,
+        "incomplete": true,
+        "valid_steps": 0
+      },
+      "tus_active_blocks": 0,
+      "tus_active_time_fraction": 0.0,
+      "tus_active_fraction": 0.0,
+      "evidence_label": "engineering"
+    },
+    {
+      "model_id": "sca_lcn_tus_full_network",
+      "condition": "D_sham",
+      "seed": 20261219,
+      "duration_ms": 20.0,
+      "manifest_total_cells": 2576,
+      "dynamic_backend_cells": 2576,
+      "dynamic_backend_edges": 70876,
+      "dynamic_backend_pathways": 50,
+      "registered_backend_edges": 46540,
+      "backend_status": "canonical",
+      "disease_profile": "SCA_unspecified",
+      "disease_status": "unparameterized_neutral",
+      "tus_route": "sham",
+      "tus_gain_nS_per_pa": 0.0,
+      "n_spikes": 1548,
+      "terminal_dose": {
+        "native_arrived_peak_sum_nS": 257.0,
+        "delivered_peak_sum_nS": 257.0,
+        "delivered_alpha_area_nS_ms": 526.7637099849064
+      },
+      "behavior": {
+        "beam_time_s": null,
+        "speed_cm_s": null,
+        "slips": 0,
+        "pauses": 0,
+        "drags": 0,
+        "falls": 0,
+        "refused": false,
+        "incomplete": true,
+        "valid_steps": 0
+      },
+      "tus_active_blocks": 0,
+      "tus_active_time_fraction": 0.0,
+      "tus_active_fraction": 0.0,
+      "evidence_label": "engineering_unparameterized_disease"
+    },
+    {
+      "model_id": "sca_lcn_tus_full_network",
+      "condition": "H_TUS",
+      "seed": 20261219,
+      "duration_ms": 20.0,
+      "manifest_total_cells": 2576,
+      "dynamic_backend_cells": 2576,
+      "dynamic_backend_edges": 70876,
+      "dynamic_backend_pathways": 50,
+      "registered_backend_edges": 46540,
+      "backend_status": "canonical",
+      "disease_profile": "healthy",
+      "disease_status": "healthy_reference",
+      "tus_route": "direct_lcn",
+      "tus_gain_nS_per_pa": 1e-05,
+      "n_spikes": 1550,
+      "terminal_dose": {
+        "native_arrived_peak_sum_nS": 257.0,
+        "delivered_peak_sum_nS": 257.0,
+        "delivered_alpha_area_nS_ms": 540.6682334910357
+      },
+      "behavior": {
+        "beam_time_s": null,
+        "speed_cm_s": null,
+        "slips": 0,
+        "pauses": 0,
+        "drags": 0,
+        "falls": 0,
+        "refused": false,
+        "incomplete": true,
+        "valid_steps": 0
+      },
+      "tus_active_blocks": 20,
+      "tus_active_time_fraction": 0.5,
+      "tus_active_fraction": 20.0,
+      "evidence_label": "engineering"
+    },
+    {
+      "model_id": "sca_lcn_tus_full_network",
+      "condition": "D_TUS",
+      "seed": 20261219,
+      "duration_ms": 20.0,
+      "manifest_total_cells": 2576,
+      "dynamic_backend_cells": 2576,
+      "dynamic_backend_edges": 70876,
+      "dynamic_backend_pathways": 50,
+      "registered_backend_edges": 46540,
+      "backend_status": "canonical",
+      "disease_profile": "SCA_unspecified",
+      "disease_status": "unparameterized_neutral",
+      "tus_route": "direct_lcn",
+      "tus_gain_nS_per_pa": 1e-05,
+      "n_spikes": 1550,
+      "terminal_dose": {
+        "native_arrived_peak_sum_nS": 257.0,
+        "delivered_peak_sum_nS": 257.0,
+        "delivered_alpha_area_nS_ms": 540.6682334910357
+      },
+      "behavior": {
+        "beam_time_s": null,
+        "speed_cm_s": null,
+        "slips": 0,
+        "pauses": 0,
+        "drags": 0,
+        "falls": 0,
+        "refused": false,
+        "incomplete": true,
+        "valid_steps": 0
+      },
+      "tus_active_blocks": 20,
+      "tus_active_time_fraction": 0.5,
+      "tus_active_fraction": 20.0,
+      "evidence_label": "engineering_unparameterized_disease"
+    }
+  ]
+}

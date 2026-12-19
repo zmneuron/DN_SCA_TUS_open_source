@@ -3,7 +3,17 @@ import json
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parent
-rows = json.loads((ROOT / 'smoke_receipts.json').read_text())
+payload = json.loads((ROOT / 'smoke_receipts.json').read_text())
+if isinstance(payload, dict):
+    rows = payload.get('receipts', [])
+else:
+    rows = payload
+if not isinstance(rows, list) or not rows:
+    raise ValueError('smoke_receipts.json contains no receipt rows')
+required = {'dt_ms', 'condition', 'n_spikes', 'terminal_dose'}
+missing = required - set(rows[0])
+if missing:
+    raise ValueError(f'smoke receipt rows are missing fields: {sorted(missing)}')
 dts = sorted({row['dt_ms'] for row in rows})
 conditions = ['H_sham', 'D_sham', 'H_TUS', 'D_TUS']
 colors = {'H_sham': '#6B7280', 'D_sham': '#C2410C', 'H_TUS': '#2563EB', 'D_TUS': '#7C3AED'}

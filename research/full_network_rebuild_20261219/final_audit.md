@@ -16,6 +16,9 @@
 - 已通过模型的可执行 prior loader 重新加载并校验现有超声 receipt。频率、mV 范围和颅骨
   衰减因子均能被程序读取，压力和细胞 transfer function 仍明确缺失。收据见
   `ultrasound_prior_load_receipt.json`。
+- 发现并修复了 smoke 诊断绘图脚本与当前收据格式不兼容的问题。现在图脚本可读取对象式
+  receipt，运行器也记录每行的 `dt_ms` 和 `exchange_ms`。PNG/SVG 诊断图已按三个时间步重建，
+  仍明确标注为工程 smoke 图。
 - 四状态机制交换 `DD`、`UD`、`DU`、`UU` 已实现，当前可输出全网和分群 spike count、发放率、active fraction、ISI-CV、CV2 与长暂停比例的工程分解。
 - EPSC/IPSC CSV 导入接口已建立，保留动物、细胞和受体标签，尚未导入真实事件数据。
 - 四条超声路线已在同一 scaffold 上完成工程对照收据，当前差异仍不能解释为生物学路线特异性。

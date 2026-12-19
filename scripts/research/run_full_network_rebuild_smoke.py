@@ -54,6 +54,8 @@ def main() -> int:
         receipts.append(
             {
                 **receipt.__dict__,
+                "dt_ms": args.dt_ms,
+                "exchange_ms": args.exchange_ms,
                 "terminal_dose": dict(receipt.terminal_dose),
                 "behavior": dict(receipt.behavior),
             }
