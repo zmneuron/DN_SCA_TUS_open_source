@@ -99,5 +99,5 @@
 
 在这些条件满足前，分支的正确状态是 `engineering scaffold; biological validation pending`。
 
-本轮独立重构分支最新提交为 `829bd400`。原始仓库、历史结果和自动同步配置均未修改，
+本轮独立重构分支的最新提交由 `receipt_index.json` 记录。原始仓库、历史结果和自动同步配置均未修改，
 上传的超声原始文件仍仅保存在未跟踪的 raw 目录中。

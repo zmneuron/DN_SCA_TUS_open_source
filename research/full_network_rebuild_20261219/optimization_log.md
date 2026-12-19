@@ -162,8 +162,8 @@ Before biological claims or dose optimization, add subtype- and age-matched anim
 
 ## Latest execution cycle
 
-At 2026-12-19 10:05 UTC, the branch contains commits through
-`829bd400`. The current rebuild acceptance set is 39 passed tests. The only
+At 2026-12-19 10:06 UTC, the current rebuild acceptance set is 39 passed tests.
+The latest indexed branch commit is recorded in `receipt_index.json`. The only
 untracked material is the preserved raw ultrasound attachment directory, which
 has not been staged or modified. No original repository files, historical
 results or synchronization settings were overwritten.
