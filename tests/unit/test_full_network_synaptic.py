@@ -4,6 +4,7 @@ import pytest
 from dn_sca_tus.full_network import (
     event_times_for_replay,
     load_synaptic_events,
+    split_synaptic_events,
     summarize_synaptic_events,
 )
 
@@ -30,6 +31,10 @@ def test_synaptic_event_import_preserves_receptor_and_source(tmp_path):
     assert summary["rows"][0]["event_count"] == 2
     assert summary["rows"][0]["source_labels"] == ["measured_unspecified_source"]
 
+    splits = split_synaptic_events(table, {"A01": "held_out"})
+    assert tuple(splits) == ("held_out",)
+    assert splits["held_out"].animals == ("A01",)
+
 
 def test_synaptic_event_import_rejects_missing_or_invalid_metadata(tmp_path):
     missing = tmp_path / "missing.csv"
@@ -45,3 +50,11 @@ def test_synaptic_event_import_rejects_missing_or_invalid_metadata(tmp_path):
     )
     with pytest.raises(ValueError, match="invalid synaptic event"):
         load_synaptic_events(invalid)
+
+    path = tmp_path / "valid.csv"
+    _write_events(path)
+    table = load_synaptic_events(path)
+    with pytest.raises(ValueError, match="missing animal split assignments"):
+        split_synaptic_events(table, {})
+    with pytest.raises(ValueError, match="unknown data split"):
+        split_synaptic_events(table, {"A01": "test"})

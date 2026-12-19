@@ -25,6 +25,7 @@ REQUIRED_COLUMNS = (
     "receptor",
 )
 RECEPTORS = {"EPSC", "IPSC"}
+DATA_SPLITS = {"train", "calibration", "held_out", "final_confirmatory"}
 
 
 @dataclass(frozen=True)
@@ -179,3 +180,30 @@ def event_times_for_replay(table: SynapticEventTable, *, animal_id: str, cell_id
         if event.animal_id == animal_id and event.cell_id == cell_id and event.receptor == receptor
     ]
     return np.sort(np.asarray(values, dtype=float))
+
+
+def split_synaptic_events(
+    table: SynapticEventTable,
+    animal_splits: Mapping[str, str],
+) -> dict[str, SynapticEventTable]:
+    """Split events by animal and reject animal-level leakage.
+
+    Every event from one animal is assigned to exactly one split. A cell or
+    event cannot be used to create a second split for the same animal.
+    """
+
+    table.validate()
+    unknown_splits = set(animal_splits.values()) - DATA_SPLITS
+    if unknown_splits:
+        raise ValueError(f"unknown data split: {sorted(unknown_splits)}")
+    missing = sorted(set(table.animals) - set(animal_splits))
+    if missing:
+        raise ValueError(f"missing animal split assignments: {missing}")
+    groups: dict[str, list[SynapticEvent]] = {split: [] for split in DATA_SPLITS}
+    for event in table.events:
+        groups[animal_splits[event.animal_id]].append(event)
+    return {
+        split: SynapticEventTable(tuple(events), table.source_path, table.source_kind, table.evidence_label)
+        for split, events in groups.items()
+        if events
+    }

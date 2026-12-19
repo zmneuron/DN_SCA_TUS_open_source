@@ -22,6 +22,8 @@ The dynamic conductance backend now instantiates the same populations declared b
 - Added a strict EPSC/IPSC CSV event importer and summary interface. It keeps
   animal/cell identity and measured receptor labels without assigning pathway
   origin. No real event file has been imported in this round.
+- Added animal-level split enforcement for `train`, `calibration`, `held_out`
+  and `final_confirmatory`, preventing cell/event-level leakage across splits.
 
 ## Engineering acceptance
 

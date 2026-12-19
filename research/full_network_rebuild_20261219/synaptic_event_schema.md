@@ -17,3 +17,7 @@ animal_id,cell_id,event_time_ms,peak_pA,rise_ms,decay_ms,receptor
 
 `charge_proxy_pA_ms` 只是峰值乘衰减时间的筛查代理，正式分析必须使用原始
 波形积分。当前分支没有真实 EPSC/IPSC 文件被导入，也没有用合成事件校准主模型。
+
+`split_synaptic_events()` 接受动物级 split mapping，支持 `train`、
+`calibration`、`held_out` 和 `final_confirmatory`。同一动物的所有细胞和事件
+必须进入同一个 split，缺少 assignment 或使用未知 split 都会报错。
