@@ -96,6 +96,10 @@ The dynamic conductance backend now instantiates the same populations declared b
   `exchange_ms` per row. Rebuilt the 0.1, 0.05 and 0.025 ms diagnostic figure
   in both PNG and SVG formats. The prior incompatible receipt is retained as
   `smoke_receipts_pre_figure_schema_fix_20261219.json`.
+- Ran a strict JSON parse over all 25 current audit receipts. One historical
+  mechanism multi-seed receipt contained non-standard `NaN` values, so it was
+  rewritten with JSON `null` for undefined metrics. The full receipt directory
+  now passes strict parsing with no non-standard constants.
 - TUS smoke injection now follows the supplied PRF and duty-cycle envelope and
   applies the exposure only to its declared target population. The 20 ms,
   1 kHz, 50% duty smoke run therefore reports 20 active blocks.
