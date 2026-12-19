@@ -22,7 +22,7 @@ The dynamic conductance backend now instantiates the same populations declared b
 
 - Dynamic backend inventory: 2,576 cells, 50 pathways, 70,876 generated edges.
 - Manifest inventory: 2,576 cells, 50 pathways in the dynamic backend, and 46,540 registered core edges.
-- Targeted test set: 30 passed, including the four-state exchange, route
+- Targeted test set: 31 passed, including the four-state exchange, route
   control, exposure validation and override
   validation tests.
 - Four conditions `H_sham`, `D_sham`, `H_TUS`, `D_TUS` completed 20 ms smoke runs at `dt=0.1 ms` with strict mode enabled.

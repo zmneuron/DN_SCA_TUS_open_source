@@ -122,3 +122,17 @@ def test_runner_can_execute_sensory_route_control_on_same_condition_scaffold():
     assert receipt.dynamic_backend_cells == 2576
     assert receipt.tus_active_blocks == 1
 
+
+def test_runner_can_execute_off_focus_route_control_on_same_condition_scaffold():
+    runner = FullNetworkRunner(build_default_manifest(), seed=4, strict=True)
+    receipt = runner.run(
+        "D_TUS",
+        duration_ms=1.0,
+        tus_route_override="off_focus",
+        exposure=AcousticExposure("off_focus", 100.0, 480.0, 1000.0, 0.5, "PC_L"),
+        tus_gain_nS_per_pa=1e-5,
+    )
+    assert receipt.tus_route == "off_focus"
+    assert receipt.dynamic_backend_pathways == 50
+    assert receipt.tus_active_blocks == 1
+
