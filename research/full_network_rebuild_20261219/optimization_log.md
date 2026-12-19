@@ -96,7 +96,7 @@ The dynamic conductance backend now instantiates the same populations declared b
   `exchange_ms` per row. Rebuilt the 0.1, 0.05 and 0.025 ms diagnostic figure
   in both PNG and SVG formats. The prior incompatible receipt is retained as
   `smoke_receipts_pre_figure_schema_fix_20261219.json`.
-- Ran a strict JSON parse over all 25 current audit receipts. One historical
+- Ran a strict JSON parse over all 26 current audit receipts. One historical
   mechanism multi-seed receipt contained non-standard `NaN` values, so it was
   rewritten with JSON `null` for undefined metrics. The full receipt directory
   now passes strict parsing with no non-standard constants.
@@ -162,8 +162,8 @@ Before biological claims or dose optimization, add subtype- and age-matched anim
 
 ## Latest execution cycle
 
-At 2026-12-19 10:01 UTC, the branch contains commits through
-`472c74de`. The current rebuild acceptance set is 39 passed tests. The only
+At 2026-12-19 10:05 UTC, the branch contains commits through
+`829bd400`. The current rebuild acceptance set is 39 passed tests. The only
 untracked material is the preserved raw ultrasound attachment directory, which
 has not been staged or modified. No original repository files, historical
 results or synchronization settings were overwritten.
