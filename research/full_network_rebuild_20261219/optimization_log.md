@@ -28,6 +28,9 @@ The dynamic conductance backend now instantiates the same populations declared b
 - Time-step smoke runs at `dt=0.1`, `0.05`, and `0.025 ms` were recorded in `smoke_receipts.json`.
 - A synthetic four-state exchange receipt is recorded in
   `mechanism_exchange_receipt.json`.
+- The four-condition runner is reproducible with
+  `PYTHONPATH=src python3 scripts/research/run_full_network_rebuild_smoke.py
+  --output <receipt.json>`.
 - An explicit, synthetic `hypothesis` disease profile smoke receipt is recorded
   in `hypothesis_profile_receipts.json`. The default `SCA_unspecified` path is
   intentionally neutral until subtype- and age-matched measurements exist.
