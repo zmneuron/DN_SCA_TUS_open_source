@@ -17,6 +17,7 @@ import numpy as np
 
 REQUIRED_BODY_COLUMNS = ("animal_id", "time_s", "limb", "position_cm", "velocity_cm_s", "contact")
 LIMBS = {"LF", "RF", "LH", "RH"}
+BODY_SPLITS = {"train", "calibration", "held_out", "final_confirmatory"}
 
 
 @dataclass(frozen=True)
@@ -100,4 +101,25 @@ def summarize_body_trace(trace: BodyTrace) -> dict[str, object]:
         "animal_ids": sorted({record.animal_id for record in trace.records}),
         "limbs": limbs,
         "claim_boundary": "Measured body trace summary only. No neural-to-body causal generation is implemented.",
+    }
+
+
+def split_body_trace(trace: BodyTrace, animal_splits: Mapping[str, str]) -> dict[str, BodyTrace]:
+    """Split measured body traces by animal without leakage."""
+
+    trace.validate()
+    unknown = set(animal_splits.values()) - BODY_SPLITS
+    if unknown:
+        raise ValueError(f"unknown body data split: {sorted(unknown)}")
+    animals = {record.animal_id for record in trace.records}
+    missing = sorted(animals - set(animal_splits))
+    if missing:
+        raise ValueError(f"missing body animal split assignments: {missing}")
+    groups: dict[str, list[BodyTraceRecord]] = {split: [] for split in BODY_SPLITS}
+    for record in trace.records:
+        groups[animal_splits[record.animal_id]].append(record)
+    return {
+        split: BodyTrace(tuple(records), trace.source_path, trace.evidence_label, trace.model_status)
+        for split, records in groups.items()
+        if records
     }

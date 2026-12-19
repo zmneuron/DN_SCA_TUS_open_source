@@ -1,6 +1,6 @@
 import pytest
 
-from dn_sca_tus.full_network import load_body_trace, summarize_body_trace
+from dn_sca_tus.full_network import load_body_trace, split_body_trace, summarize_body_trace
 
 
 def test_body_trace_import_is_measured_interface_only(tmp_path):
@@ -17,6 +17,8 @@ def test_body_trace_import_is_measured_interface_only(tmp_path):
     assert summary["model_status"] == "measured_trace_interface_only"
     assert summary["claim_boundary"].startswith("Measured body trace")
     assert summary["limbs"]["LF"]["sample_count"] == 2
+    splits = split_body_trace(trace, {"A01": "held_out"})
+    assert tuple(splits) == ("held_out",)
 
 
 def test_body_trace_rejects_unknown_limb(tmp_path):

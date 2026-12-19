@@ -39,7 +39,7 @@ The dynamic conductance backend now instantiates the same populations declared b
   replication and is not used as animal-level uncertainty.
 - Added a measured body-trace CSV contract for future balance-beam and gait
   data. It summarizes trajectories without claiming a neural-to-body causal
-  generator.
+  generator. Body traces also receive animal-level split enforcement.
 
 ## Engineering acceptance
 
