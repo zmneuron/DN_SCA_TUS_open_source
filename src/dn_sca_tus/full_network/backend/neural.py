@@ -19,6 +19,20 @@ PORTS = ("EX","IN","SLOW","LATIN")
 LIMBS = ("LF","RF","LH","RH")
 MUSCLES = ("protract","retract","flex","extend")
 MODES = {"M0":0,"MR":1,"MP":2}
+INTRINSIC_FIELD_INDEX = {
+    "C_pF": 0,
+    "gL_nS": 1,
+    "EL_mV": 2,
+    "Vth_mV": 3,
+    "Vreset_mV": 4,
+    "refractory_ms": 5,
+    "bias_pA": 6,
+    "tau_ex_ms": 7,
+    "tau_in_ms": 8,
+    "tau_mf_slow_ms": 9,
+    "init_mV": 10,
+    "oscillator_gain_pA": 11,
+}
 
 
 @lru_cache(maxsize=1)
@@ -59,7 +73,8 @@ class NeuralCircuit:
     """Fixed graph and causal synaptic state, common prehistory across switchable delivery modes."""
     population_names = POPULATIONS
 
-    def __init__(self, seed=1, mode="MP", dt_ms=.1, exchange_ms=.5, overrides=None, stance_fraction=None, swing_burst=None):
+    def __init__(self, seed=1, mode="MP", dt_ms=.1, exchange_ms=.5, overrides=None,
+                 stance_fraction=None, swing_burst=None, intrinsic_overrides=None):
         self._lib = _library()
         self._ctx = None
         self.dt_ms = float(dt_ms)
@@ -77,12 +92,30 @@ class NeuralCircuit:
         self._lookup = {}
         ips, fps = [], []
         initial_rng, structure_rng = [np.random.default_rng(s) for s in np.random.SeedSequence(seed).spawn(2)]
+        intrinsic_overrides = dict(intrinsic_overrides or {})
+        unknown_intrinsic = set(intrinsic_overrides) - set(POPULATIONS)
+        if unknown_intrinsic:
+            raise ValueError(f"Unknown intrinsic override population: {sorted(unknown_intrinsic)}")
+        for population, fields in intrinsic_overrides.items():
+            if not isinstance(fields, dict):
+                raise ValueError(f"Intrinsic overrides for {population} must be a mapping")
+            unknown_fields = set(fields) - set(INTRINSIC_FIELD_INDEX)
+            if unknown_fields:
+                raise ValueError(f"Unknown intrinsic override field: {sorted(unknown_fields)}")
+            if not all(np.isfinite(float(value)) for value in fields.values()):
+                raise ValueError(f"Non-finite intrinsic override for {population}")
         lat_index = POPULATIONS.index("Lat_E_L")
         candidate = set(structure_rng.choice(self.population_sizes[lat_index],64,replace=False).tolist())
         for kind,g in enumerate(POPULATIONS):
             n,cap,gl,el,th,reset,ref,bias,tex,tin,tslow,gain=par["populations"][g]
+            intrinsic = [cap, gl, el, th, reset, ref, bias, tex, tin, tslow, 0.0, gain]
+            for field, value in intrinsic_overrides.get(g, {}).items():
+                intrinsic[INTRINSIC_FIELD_INDEX[field]] = float(value)
+            cap, gl, el, th, reset, ref, bias, tex, tin, tslow, init_override, gain = intrinsic
             if min(cap,gl,ref,tex,tin,tslow)<=0 or reset>=th or el>=th:
                 raise ValueError(f"Invalid cell constants: {g}")
+            if "init_mV" in intrinsic_overrides.get(g, {}) and not min(reset, el) <= init_override < th:
+                raise ValueError(f"Invalid initial membrane potential override: {g}")
             self._lookup[g]=np.arange(self.starts[kind],self.starts[kind+1])
             for loc in range(n):
                 limb=muscle=-1
@@ -95,7 +128,7 @@ class NeuralCircuit:
                 ibias=bias*(1+initial_rng.uniform(-par["bias_relative_spread"],par["bias_relative_spread"]))
                 if g=="MN":
                     ibias=bias + (3.5-loc%8)*par["mn_rheobase_spread_pA"]/3.5
-                init=initial_rng.uniform(min(reset,el),th)
+                init=initial_rng.uniform(min(reset,el),th) if "init_mV" not in intrinsic_overrides.get(g, {}) else init_override
                 driver=gain
                 if g in ("Ia","Skin"):
                     spec=par["afferent_encoder"][g]

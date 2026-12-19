@@ -1,0 +1,37 @@
+{
+  "metric": "spike_count",
+  "readouts": {
+    "DD": 1547.0,
+    "UD": 1566.0,
+    "DU": 1574.0,
+    "UU": 1594.0
+  },
+  "terminal_dose": {
+    "DD": {
+      "native_arrived_peak_sum_nS": 257.0,
+      "delivered_peak_sum_nS": 257.0,
+      "delivered_alpha_area_nS_ms": 526.7637099849064
+    },
+    "UD": {
+      "native_arrived_peak_sum_nS": 257.0,
+      "delivered_peak_sum_nS": 257.0,
+      "delivered_alpha_area_nS_ms": 550.5868756210582
+    },
+    "DU": {
+      "native_arrived_peak_sum_nS": 294.0,
+      "delivered_peak_sum_nS": 294.0,
+      "delivered_alpha_area_nS_ms": 621.3749298611478
+    },
+    "UU": {
+      "native_arrived_peak_sum_nS": 317.0,
+      "delivered_peak_sum_nS": 317.0,
+      "delivered_alpha_area_nS_ms": 646.6157260524661
+    }
+  },
+  "delta_input": 19.0,
+  "delta_intrinsic": 27.0,
+  "delta_total": 47.0,
+  "interaction": 1.0,
+  "evidence_label": "engineering_decomposition",
+  "claim_boundary": "Engineering four-state exchange only. Disease and TUS overrides are synthetic placeholders until subtype- and age-matched measurements are available."
+}

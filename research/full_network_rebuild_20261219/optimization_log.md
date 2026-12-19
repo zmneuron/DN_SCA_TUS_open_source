@@ -13,18 +13,29 @@ The dynamic conductance backend now instantiates the same populations declared b
 - Kept the registered BSB core graph and all four condition runs on one scaffold.
 - Corrected the population parameter arrays to include the leading population count required by the backend schema.
 - Kept strict manifest/backend identity checking enabled.
+- Added a fixed-scaffold four-state exchange (`DD`, `UD`, `DU`, `UU`) with
+  separate pathway and intrinsic overrides. The interface reports input,
+  intrinsic, total and interaction terms for the engineering `spike_count`
+  readout.
 
 ## Engineering acceptance
 
 - Dynamic backend inventory: 2,576 cells, 49 pathways, 70,428 generated edges.
 - Manifest inventory: 2,576 cells, 49 pathways in the dynamic backend, and 46,540 registered core edges.
-- Targeted test set: 25 passed.
+- Targeted test set: 27 passed, including the four-state exchange and override
+  validation tests.
 - Four conditions `H_sham`, `D_sham`, `H_TUS`, `D_TUS` completed 20 ms smoke runs at `dt=0.1 ms` with strict mode enabled.
 - Time-step smoke runs at `dt=0.1`, `0.05`, and `0.025 ms` were recorded in `smoke_receipts.json`.
+- A synthetic four-state exchange receipt is recorded in
+  `mechanism_exchange_receipt.json`.
 
 ## Evidence boundary
 
 These are engineering smoke tests. They do not validate mouse cell counts, SCA biology, ultrasound cellular mechanisms, or behavioral efficacy. The disease profile remains `SCA_unspecified`. The ultrasound smoke exposure uses an explicitly synthetic pressure and gain only to test route plumbing. The uploaded ultrasound receipt is a measured field prior and is not converted from mV to Pa.
+
+The mechanism exchange uses synthetic pathway and intrinsic overrides to verify
+the decomposition algebra. Its `delta_input`, `delta_intrinsic` and
+`interaction` values are not estimates of biological contributions.
 
 ## Failed or unavailable checks
 
