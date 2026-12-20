@@ -1,5 +1,9 @@
 # 全网络独立工程审查动态记录
 
+## 第十轮工程入口
+
+[结构、参数和地址](backend_inventory.json) · [四条件与部分格门控](smoke_receipts.json) · [四态交换及分母](mechanism_exchange_receipt.json) · [回归测试](full_network_test_receipt.json) · [运行日志](optimization_log.md) · [分版本证据](receipt_index.json)。五项旧版可按[归档摘要](cycle_10/history/SHA256SUMS)核对。索引只覆盖所载提交中该审查目录的跟踪文件，排除索引自身及 raw。新增工作先写独立目录，再发布内部维护入口。后文按时间保留早期判断与订正。默认病种未参数化，没有动物、剂量、行为预测或疗效验证。
+
 ## 当前版本与可用范围
 
 第二轮在 2026-12-20 UTC 接续。分支为 `codex/full-network-rebuild-20261219`。首轮原文与后续订正均已归档，详见 [原文含 G0 订正](cycle_02/initial/final_audit_after_G0.md)。未接入本实验室动物电生理和行为数据。
@@ -8,7 +12,7 @@
 |---|---|---|
 | 核心图是否相同 | [20 组核心地址核查](cycle_02/checks/bsb_addresses.json)见 46,540 对。30 组工程连接共 24,336 对。共 22 群、2,576 单元 | 固定结构种子 20261219。保留原图的 29 条自连接和 448 条零权重边。Golgi 无上游。MF 经颗粒细胞及直接工程通路进入 PC 的双重驱动待拆分。 |
 | 动力学能否复算 | [独立求解器](solver/repaired_ABCD.json)通过恒流解析、DOP853、电路事件及 13 个输入合同反例 | 共享静态输入。只检验方程实现与有限窗数值解。 |
-| 参数干预能否隔离 | 修复 init_mV 覆盖引起的后续 15 群随机数错位。[清单](backend_inventory.json)保留逐群统计 | 同种子同背景，突触和内在机制在动物中是否可区分仍未知。 |
+| 参数干预能否隔离 | 修复 init_mV 覆盖引起的后续 15 群随机数错位。[当时清单](cycle_10/history/backend_inventory.json)保留逐群统计 | 同种子同背景，突触和内在机制在动物中是否可区分仍未知。 |
 | 超声输入是否按时投递 | [旧版](cycle_02/checks/delivery_before.json)随块长改变累计量。[新版](cycle_02/checks/delivery_repaired.json)24 个条件按实际神经步末端投递 | 合成峰值仅供测试，0.5 ms 为兼容参照。待测压力、温升、配准及细胞响应。terminal_dose 为 Lat→VL 投射读出。 |
 | 四条件是否独立存在疾病差异 | [短窗复算](smoke_receipts.json)中三种步长的 H 和 D 在相同输入下逐事件完全一致 | 这是 SCA_unspecified 中性负对照的预期结果，不能推断疾病无效。20 ms 的合成输入差值为 +2/+3/+3 个尖峰。无行为记录时 incomplete=true、valid_steps=0。 |
 
@@ -182,3 +186,13 @@
 事后核查见[按名单分解](cycle_10/selection_01/contributions.csv)及[间隔数对照](cycle_10/selection_01/gap_comparisons.csv)。保持同一 196 个 GID，若只取窗内最前或最后两个完整间隔，六种设置的 CV 平均交互都转为正。取相同间隔数会改变各细胞覆盖的物理时间，不能认作偏差已被消除。停止对交互和主效应的机制方向归因。
 
 当前四态入口允许指定 readout_population 和 readout_sample，默认总群、同格共同名单。历史各态可用口径显式使用 all。群大小、分母和适用范围在 readout_scope，缺测用 null。interval_support 的单格输出不能代表跨格名单。[多设置诊断](cycle_10/interface_02/joint.json)、[与原始独立读数核对](cycle_10/interface_02/receipt.json)复现了上述反例。改变展示与检查没有改变尖峰。多设置函数本身只接受向量，不能验真来源，必须先核图、种子、状态和窗口。未来独立动物无法按 GID 跨组相配。应冻结动物级可估标准、静默与低峰比例，保留全群频率及 CV 分母，独立评估复测稳定性。
+
+## 第十轮 · 计数相同仍有时刻偏移
+
+[固定图核对](cycle_10/entry_check_01/pathways.csv)中，70,876 个地址包含 70,428 个正权重和 448 个 IO 群内零权重，另有 29 个自连接。20 ms 时[实际到达](cycle_10/entry_check_01/arrivals.csv)只有 23/50 条通路出现非零接触。其余通路需要结合源峰、释放、延迟和观察时长核查。短时未传递不能推出长期无效。Golgi 缺少上游输入。
+
+[入口复算](cycle_10/entry_check_01/receipt.json)确认旧门控的 12 条逐事件与第二轮一致。9 对相同输入的 H/D 全部数组相同。三格 H_sham 与 D_sham 全网尖峰为 1548、1539、1540，H_TUS 与 D_TUS 为 1550、1542、1543。新门控 320 Hz、开通比例 0.37、起点 0.0875 ms 时，末门于 19.99375 ms 闭合，每靶仍有一个末步待发，未纳入末步积分。全部数值用于合成工程回归。无真实声压、发放响应或疾病预测。
+
+[同一 GID 的逐峰核对](cycle_10/timing_pairs_01/comparisons.csv)显示，两种门控在三种网格下全程每个 GID 的峰数均相等，逐事件却有 90、174、256 个双边不匹配，涉及 45、87、128 个 GID，其中 Lat_E_L 有 36、67、95 个。容差 0.1 ms 时全部能配对。按计数或该容差配对无法在本批区分两种输入。未发现变化早于图上最短时延下界。全体短程运动池均没有峰。[旧有指令的对照](cycle_10/entry_check_01/motor.csv)包含 18 条有非零运动事件的轨迹，逐块延迟与截尾核对相符，尚无肌肉、身体和动物行为闭环。
+
+[本轮工程回归](cycle_10/regression_01/pytest.txt)在 c81dcc65 上通过 1,133 项。历史 12 份资产可复核，旧 PC 抑制符号判据仍失败。测试套件的成功不能抵消该失败。维护入口的[组装来源](cycle_10/current_01/receipt.json)与[索引破坏检查](cycle_10/logs/index_checks_01.txt)均已保留。
