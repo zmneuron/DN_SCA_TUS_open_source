@@ -446,3 +446,9 @@ results or synchronization settings were overwritten.
 ### 2026-12-20 05:59 UTC · 第十二轮索引与下一轮的范围
 
 - 8540cb59 → 333d746b。按前述命令在 /tmp/receipt_cycle12.jiBgCfe7 构建并验收 4055 个文件共 323158926 字节。四个入口逐字节核对通过，旧索引对照历史与 HEAD 后单独更新并提交，再与 Git 及工作树核对通过。索引 SHA256 为 44ccd2da90eefed70500d6b075881f7b314e480a92d9bdd6e525a82bdd8e7f1a。后续加入新材料时用 --snapshot-only 核验这一版次。原始声场区未加入。U=research/full_network_rebuild_20261219/cycle_13。io_protocol.md 记录受控的工程逆推，复用 52 份历史档案，不重复仿真。
+
+### 2026-12-20 06:06 UTC · IO 地址反推及更换背景
+
+- e08f52e9 → b37a9e2e。python -m pytest -q -p no:cacheprovider tests/unit/test_research_io_sources.py --tb=short 的 20 项通过。python scripts/research/infer_network_io_sources.py --stage switch --output "$U/io_switch_01"，在候选函数中不传入 IO 对 PC 的地址，先计算 24 份 mf_01 的布尔集合。2d1ac473 锁定原掩码。已知先前审查的汇总数和图，此处只称重算。
+- 5252060d → 17c64e0e。python scripts/research/score_network_io_sources.py --output "$U/io_score_01"。按 BSB 登记对照，独立 48 位算术从源峰复核。360 个靶点均包含实际源。与同行 720 个候选数量匹配，对方未提交全掩码。接触数单独辨识 22 个，加峰和辨识 148 个。窗首重置使 130 个丢失真实源。A=C=0 的 6 格与全量给定非 IO 来源的联合掩码相同。2 s 内全档至多一峰的 60 个源对应 181 个靶点，保持度数的 16022 种单次对调在全史没有正脉冲差。固定第一对 PC 1222、1224 与 IO 1967、2025，未改图。
+- 使用同一候选脚本分别以 --stage bridge、other，输出 io_bridge_01、io_other_01。2ee8cd0c，python scripts/research/check_network_io_transfer.py --output "$U/io_transfer_01"。在追加汇总前已收到另一角色对指定见证的初步消息，判据和选择未改。4 个第二轮原条件的补档没有减少候选；另外动力学种子和时钟设置的 24 份历史 5 s 记录全数排除见证，第一处分离 226.3–229.525 ms。全部档案合并后唯一 315，仍有 45 个不唯一，760 对单次互换可保持计数与峰和容限。仅评估登记图内的可辨条件，不能解释动物来源。下一项优先核查预测材料和留出结局的角色混用。
