@@ -1,0 +1,29 @@
+F..F.....FF.............F.                                               [100%]
+=================================== FAILURES ===================================
+_________________ test_corrected_decimal_threshold[-1-6.4--1] __________________
+tests/unit/test_full_network_decimal_clamp.py:22: in test_corrected_decimal_threshold
+    assert result["event_count"]==expect
+E   assert 1 == 0
+_________________ test_corrected_decimal_threshold[-1--6.4-1] __________________
+tests/unit/test_full_network_decimal_clamp.py:22: in test_corrected_decimal_threshold
+    assert result["event_count"]==expect
+E   assert 1 == 0
+__________________ test_corrected_decimal_threshold[0-6.4-1] ___________________
+tests/unit/test_full_network_decimal_clamp.py:22: in test_corrected_decimal_threshold
+    assert result["event_count"]==expect
+E   assert 0 == 1
+_________________ test_corrected_decimal_threshold[0--6.4--1] __________________
+tests/unit/test_full_network_decimal_clamp.py:22: in test_corrected_decimal_threshold
+    assert result["event_count"]==expect
+E   assert 0 == 1
+________________ test_equal_baseline_contamination_is_rejected _________________
+tests/unit/test_full_network_decimal_clamp.py:28: in test_equal_baseline_contamination_is_rejected
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_decimal_clamp.py::test_corrected_decimal_threshold[-1-6.4--1]
+FAILED tests/unit/test_full_network_decimal_clamp.py::test_corrected_decimal_threshold[-1--6.4-1]
+FAILED tests/unit/test_full_network_decimal_clamp.py::test_corrected_decimal_threshold[0-6.4-1]
+FAILED tests/unit/test_full_network_decimal_clamp.py::test_corrected_decimal_threshold[0--6.4--1]
+FAILED tests/unit/test_full_network_decimal_clamp.py::test_equal_baseline_contamination_is_rejected
+5 failed, 21 passed in 0.35s
