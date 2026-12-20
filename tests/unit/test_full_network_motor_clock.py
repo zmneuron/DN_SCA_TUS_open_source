@@ -116,3 +116,13 @@ def test_motor_unit_exchange_with_identical_pool_sum_cannot_pass(monkeypatch):
     with pytest.raises(RuntimeError,match="GID"):
         FullNetworkRunner(build_default_manifest(),seed=5).run(
             "H_sham",duration_ms=20.,input_sampling="neural_step",input_provider=command)
+
+
+def test_default_samples_each_neural_step_for_a_changing_source():
+    runner=FullNetworkRunner(build_default_manifest(),seed=5,exchange_ms=.5)
+    implicit=runner.run("D_sham",duration_ms=20.,input_provider=command)
+    fine=runner.run("D_sham",duration_ms=20.,input_sampling="neural_step",input_provider=command)
+    assert implicit.command_clock["sampling"]=="neural_step"
+    assert implicit.command_clock["provider_calls"]==200
+    assert implicit.spike_sha256==fine.spike_sha256
+    assert implicit.motor_output==fine.motor_output

@@ -271,3 +271,8 @@ results or synchronization settings were overwritten.
 
 - 55615311 → 0217e69f。原检查接受 19 项参数、储存、肌群等故障和 4 个种子的未声明覆盖。在 C 接口保留实际数组，核对原地址、形状和类型。独立向量法逐单元重建 13 列，核对 33,488 个值及四肢肌群。python -m pytest -p no:cacheprovider -q tests/unit/test_full_network_{cell_contract,contract,disease,runner,mechanism}.py --tb=short 95 项通过，见 cycle_06/logs/cells_before.txt、cells_after.txt。python scripts/research/audit_network_graph.py --output research/full_network_rebuild_20261219/cycle_06/graph_01.json 复算原始 HDF5，20 条核心路径、46540 对地址均一致；29 自连接及 448 零权重地址保留。
 - 0217e69f。python scripts/research/audit_network_motor_paths.py --output research/full_network_rebuild_20261219/cycle_06/motor_paths_01。稀疏最短路径与独立遍历相符，种子 5、20261219、20261220，各完整图与两处单独切断，偏置合成夹具 185、250 pA，500 ms，dt=0.1，块 0.5。18 次运行的 562 项程序判据通过。完整图左前 MN 有 529、516、515 个不匹配的时刻与 GID 组合，左右后足与右前各为 0。任一切断后全部 MN 差为 0。保留原图，限制行为解释。下一项为输入采样与运动端口逐块核对。
+
+### 2026-12-20 02:38 UTC · 时间采样与运动事件交接
+
+- b224fc32 → 84d0040a。首轮 12 项故障未拦住，第二轮单测对漏采负对照的 MN 额外非零要求和事前保留零记录相冲突，实际核查 20 ms 三条件为 30、30、0，按事后回归保留精确值及旧失败。文件见 cycle_06/logs/clock_{before,after,first_spike,after_02}.txt。修改运动计数按块核对，包括每个 GID，记录归一化指令神经步展开摘要，提供严格的整块交接与待发记录。71 项通过。
+- python scripts/research/audit_network_motor_clock.py --output research/full_network_rebuild_20261219/cycle_06/clock_01。20261219，40 ms，dt 0.1、0.05、0.025 ms，交换 0.1、0.5、1、2 ms，各含逐步指令、左端持有、逐步及波形和合成分数刺激。36 次共 406 项通过。默认时钟曾漏采，见 logs/clock_default_before.txt，改成 neural_step 后 24 项专测通过。旧诊断脚本显式 exchange_hold，重复至 clock_02 和 motor_paths_02 共 55 个 NPZ 同哈希，见 logs/clock_repro.txt。0.1 ms 神经步下逐步指令 40 ms 总开通 12 ms、MN 97 个尖峰，旧 0.5 ms 保持漏采全部、MN 1 个。不同 dt 结果仍有差别。下一项是平衡木试次、缺失、登记和轨迹。

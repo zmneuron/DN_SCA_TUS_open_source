@@ -42,7 +42,7 @@ def fixtures(m):
 def run(m,*,folder,seed,dt,duration,key,overrides,driven,reference,rows,checks):
     profile=DiseaseProfile("diagnostic_"+key,overrides)
     runner=FullNetworkRunner(m,seed=seed,dt_ms=dt,disease_profiles={"SCA_unspecified":profile} if overrides else {})
-    r,raw=runner.run_raw("D_sham",duration_ms=duration,input_provider=drive if driven else None)
+    r,raw=runner.run_raw("D_sham",duration_ms=duration,input_sampling="exchange_hold",input_provider=drive if driven else None)
     groups=roster(raw)
     ev=np.column_stack((np.rint(raw["spike_times"]/dt),raw["spike_ids"])).astype("<i4")
     identifier=f"{key}_{'driven' if driven else 'rest'}_{seed}_{dt}_{duration}"

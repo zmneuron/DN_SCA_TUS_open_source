@@ -1,0 +1,12 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________ test_default_samples_each_neural_step_for_a_changing_source __________
+tests/unit/test_full_network_motor_clock.py:125: in test_default_samples_each_neural_step_for_a_changing_source
+    assert implicit.command_clock["sampling"]=="neural_step"
+E   AssertionError: assert 'exchange_hold' == 'neural_step'
+E     
+E     - neural_step
+E     + exchange_hold
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_motor_clock.py::test_default_samples_each_neural_step_for_a_changing_source
+1 failed, 23 deselected in 0.99s

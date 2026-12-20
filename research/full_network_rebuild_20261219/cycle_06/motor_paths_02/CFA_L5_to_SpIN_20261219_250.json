@@ -1,0 +1,206 @@
+{
+  "model_id": "sca_lcn_tus_full_network",
+  "condition": "D_sham",
+  "seed": 20261219,
+  "duration_ms": 500.0,
+  "manifest_total_cells": 2576,
+  "dynamic_backend_cells": 2576,
+  "dynamic_backend_edges": 70876,
+  "dynamic_backend_pathways": 50,
+  "registered_backend_edges": 46540,
+  "backend_status": "canonical",
+  "disease_profile": "SCA_unspecified",
+  "disease_status": "profiled_hypothesis",
+  "tus_route": "sham",
+  "tus_gain_nS_per_pa": 0.0,
+  "n_spikes": 57958,
+  "terminal_dose": {
+    "native_arrived_peak_sum_nS": 14227.0,
+    "delivered_peak_sum_nS": 14227.0,
+    "delivered_alpha_area_nS_ms": 38400.67339820943
+  },
+  "behavior": {
+    "beam_time_s": null,
+    "speed_cm_s": null,
+    "slips": 0,
+    "pauses": 0,
+    "drags": 0,
+    "falls": 0,
+    "refused": false,
+    "incomplete": true,
+    "valid_steps": 0
+  },
+  "tus_active_blocks": 0,
+  "tus_active_time_fraction": 0.0,
+  "tus_active_fraction": 0.0,
+  "tus_effective_blocks": 0.0,
+  "evidence_label": "hypothesis",
+  "graph": {
+    "verified_cell_fields": 33488,
+    "verified_native_buffers": 9,
+    "native_cell_index_sha256": "b98e7c146f39718717026ba67f2157ecd18220e0c23eaeba69f826ba46d63234",
+    "topology_sha256": "7b261bf52943237dd1ddf03eb1ea699381bae6c20954e3ad1c0d51ecfa634473",
+    "manifest_scaffold_sha256": "40647365d751479d0c29e033cd2aa1662c261e1f2a2fc44920957677e9d48a9a",
+    "structure_seed": 20261219,
+    "registered_pairs": 46540,
+    "engineered_pairs": 24336,
+    "effective_synapses_sha256": "ba439bcf660a2d00938c7a6711ee5513f5206b6ea375964bf56e0d1935d92224",
+    "effective_cells_sha256": "a8083b3e955190916fbdeb2823321c5596fb7f85d05ca082d69f8a1e762f1458",
+    "verified": true
+  },
+  "spike_sha256": "6d089223295f733b6f72f4e5214752169d783e661d4922bdbdd5531e86662745",
+  "dt_ms": 0.1,
+  "exchange_ms": 0.5,
+  "mode": "MP",
+  "exposure_delivery": {
+    "timing_schema": "gate-and-scheduled-drive/2",
+    "route": "sham",
+    "target_population": null,
+    "positive_drive_blocks": 0,
+    "positive_drive_time_fraction": 0.0,
+    "scheduled_target_count": 0,
+    "scheduled_gids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scheduled_spatial_tick_peak_sha256": "12afee7b75b015eb5a1f43f3eec593f5113acb31ef632b8d1acbd6f730bb75dd",
+    "exposure": null,
+    "status": "sham",
+    "pressure_calibrated": false,
+    "carrier_resolved": false,
+    "biological_validation": false,
+    "reference_ms": 0.5,
+    "gain_nS_per_pa": 0.0,
+    "on_ms": 0.0,
+    "active_blocks": 0,
+    "effective_blocks": 0.0,
+    "active_time_fraction": 0.0,
+    "arrival_convention": "right_edge_first_response_next_step",
+    "scheduled_events_per_cell": 0,
+    "first_arrival_tick": null,
+    "last_arrival_tick": null,
+    "pending_events_per_cell": 0,
+    "pending_peak_nS_per_cell": 0.0,
+    "scheduled_peak_sum_nS_per_cell": 0.0,
+    "integrated_peak_sum_nS_per_cell": 0.0,
+    "tick_peak_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "population_spike_counts": {
+    "MF_L": 731,
+    "Granule_L": 29272,
+    "Golgi_L": 0,
+    "Basket_L": 1253,
+    "Stellate_L": 1213,
+    "PC_L": 11770,
+    "Lat_E_L": 4281,
+    "Lat_I_local_L": 315,
+    "Lat_I_NO_L": 2488,
+    "IO_L": 53,
+    "IPN_L": 98,
+    "RF_BS": 137,
+    "VL_R": 903,
+    "TRN_R": 189,
+    "CFA_L23E_R": 815,
+    "CFA_L5ET_R": 397,
+    "CFA_L6CT_R": 393,
+    "CFA_I_R": 402,
+    "SpIN": 855,
+    "MN": 2288,
+    "Ia": 96,
+    "Skin": 9
+  },
+  "overrides": {
+    "pathways": {
+      "CFA_L5_to_SpIN": 0.0
+    },
+    "intrinsic": {
+      "Lat_E_L": {
+        "bias_pA": 250.0
+      }
+    },
+    "profile_name": "Lat_bias_probe",
+    "source": "named_hypothesis"
+  },
+  "external_input_sha256": "16d8b90ad91fb1b327cf3f99cb362dff37af28451756c11cff16ae975ef1696e",
+  "command_clock": {
+    "schema": "sampled-neural-commands/1",
+    "sampling": "exchange_hold",
+    "provider_calls": 1000,
+    "dt_ms": 0.1,
+    "ticks": 5000,
+    "held_steps": 5,
+    "engagement_integral_ms": 500.0,
+    "expanded_sha256": "dcd8851a11630c80a28e3ec12957ab3b9d279c5f20adc3bd54e20781b32d1829",
+    "columns": [
+      "phase_rad[4]",
+      "spindle[4,4]",
+      "load[4]",
+      "shear[4]",
+      "engagement"
+    ],
+    "sampling_convention": "left_edge_zero_order_hold",
+    "layout": "time-major little-endian float64",
+    "applied_scope": "sampled commands before internal rhythm and afferent transforms",
+    "substep_coverage_verified": false,
+    "generated_feedback": false
+  },
+  "motor_output": {
+    "schema": "motor-spike-blocks/1",
+    "limbs": [
+      "LF",
+      "RF",
+      "LH",
+      "RH"
+    ],
+    "muscles": [
+      "protract",
+      "retract",
+      "flex",
+      "extend"
+    ],
+    "blocks": 1000,
+    "block_ms": 0.5,
+    "units_per_pool": 8,
+    "motor_gid_start": 2400,
+    "spike_count": 2288,
+    "pools": [
+      [
+        152,
+        84,
+        86,
+        251
+      ],
+      [
+        148,
+        89,
+        83,
+        249
+      ],
+      [
+        151,
+        87,
+        83,
+        249
+      ],
+      [
+        152,
+        88,
+        84,
+        252
+      ]
+    ],
+    "units_sha256": "407f03a0fd06df183aedb32bd8391eef599694e007a72dd82e1aeb43edcc7093",
+    "layout": "block,limb,muscle,unit little-endian int32",
+    "verified_from_raster": true,
+    "interval": "(block_start,block_stop]",
+    "first_available_ms": 0.5,
+    "last_available_ms": 500.0,
+    "body_connected": false,
+    "behavioral_prediction": false,
+    "feedback_generated": false,
+    "neuromuscular_delay_ms": null,
+    "biological_validation": false
+  },
+  "port_observation": null,
+  "waveform_drive": null,
+  "terminal_readout": "Lat_E_L_to_VL_R_conductance_not_acoustic_dose",
+  "biological_validation": false,
+  "animal_count": 0
+}

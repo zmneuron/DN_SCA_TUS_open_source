@@ -130,7 +130,7 @@ class FullNetworkRunner:
         exposure: AcousticExposure | None = None,
         tus_gain_nS_per_pa: float = 0.0,
         input_provider: Callable[[float], tuple[np.ndarray, float, np.ndarray, np.ndarray]] | None = None,
-        input_sampling: str = "exchange_hold",
+        input_sampling: str = "neural_step",
         record_motor: bool = False,
         behavior_events: Sequence[Mapping[str, object]] = (),
         tus_route_override: str | None = None,
@@ -139,7 +139,12 @@ class FullNetworkRunner:
         record_inputs: bool = False,
         observation_start_ms: float = 0.,
     ) -> tuple[RunReceipt, dict]:
-        """Run one verified condition, with the event train available for independent replay."""
+        """Run one verified condition with raw events available for independent replay.
+
+        Changing external commands are sampled at neural left edges. Pass
+        input_sampling="exchange_hold" only for sources intentionally held for
+        a whole exchange block. No command samples imply no body coupling.
+        """
         condition = make_condition_run(self.manifest, condition_name)
         n_blocks = _ticks(duration_ms, self.exchange_ms)
         if n_blocks*self.ticks_per_block >= 2**31:

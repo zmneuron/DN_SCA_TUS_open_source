@@ -103,7 +103,7 @@ def run(folder,m,cut,seed,bias):
     overrides={} if cut=="intact" else {cut:0.}
     profile=DiseaseProfile("Lat_bias_probe",overrides,"hypothesis",{"Lat_E_L":{"bias_pA":bias}})
     runner=FullNetworkRunner(m,seed=seed,dt_ms=DT,exchange_ms=.5,disease_profiles={"SCA_unspecified":profile})
-    receipt,raw=runner.run_raw("D_sham",duration_ms=500.,input_provider=position)
+    receipt,raw=runner.run_raw("D_sham",duration_ms=500.,input_sampling="exchange_hold",input_provider=position)
     stem=f"{cut}_{seed}_{bias}"
     ev=np.column_stack((np.rint(raw["spike_times"]/DT),raw["spike_ids"])).astype("<i4")
     npz(folder/(stem+".npz"),events=ev)
