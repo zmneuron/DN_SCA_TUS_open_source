@@ -9,12 +9,12 @@ identify which mechanism is biologically true without independent data.
 """
 
 from dataclasses import asdict, dataclass
-from collections import defaultdict
 from typing import Mapping
 
 import numpy as np
 
 from .runner import FullNetworkRunner, DiseaseProfile
+from .endpoints import SPIKE_METRICS, cell_endpoints, decompose_cells, roster, summarize_cells
 from .spec import FullNetworkManifest
 from .tus import AcousticExposure
 
@@ -43,7 +43,12 @@ class NetworkMechanismResult:
     delta_intrinsic: float
     delta_total: float
     interaction: float
+    decompositions: Mapping[str, Mapping]
+    state_receipts: Mapping[str, Mapping]
+    analysis_window_ms: tuple[float, float]
     evidence_label: str = "engineering_decomposition"
+    biological_validation: bool = False
+    animal_count: int = 0
 
     def to_dict(self) -> dict[str, object]:
         """Return a JSON-safe receipt, preserving undefined metrics as null.
@@ -86,61 +91,16 @@ def _run_state(
     return raw,dict(receipt.terminal_dose)
 
 
-def _cell_metrics(times: np.ndarray) -> dict[str, float]:
-    """Compute interval metrics for one cell, retaining undefined values as NaN."""
-
-    if len(times) < 2:
-        return {"isi_cv": float("nan"), "cv2": float("nan"), "long_pause_fraction": float("nan")}
-    isi = np.diff(np.sort(times))
-    mean_isi = float(np.mean(isi))
-    if mean_isi <= 0:
-        return {"isi_cv": float("nan"), "cv2": float("nan"), "long_pause_fraction": float("nan")}
-    cv = float(np.std(isi, ddof=1) / mean_isi) if len(isi) > 1 else float("nan")
-    cv2 = float(np.mean(2.0 * np.abs(np.diff(isi)) / (isi[:-1] + isi[1:]))) if len(isi) > 1 else float("nan")
-    return {
-        "isi_cv": cv,
-        "cv2": cv2,
-        "long_pause_fraction": float(np.mean(isi > 100.0)),
-    }
+def _summarize_state(raw, start_ms=0., stop_ms=None):
+    return summarize_cells(cell_endpoints(raw,start_ms,stop_ms),roster(raw))
 
 
-def _summarize_state(raw: Mapping[str, object]) -> dict[str, Mapping[str, float]]:
-    """Aggregate total and population metrics without treating cells as animals."""
-
-    times = np.asarray(raw["spike_times"], dtype=float)
-    gids = np.asarray(raw["spike_ids"], dtype=int)
-    duration_ms = float(raw["duration_ms"])
-    populations = raw["population_gids"]
-
-    def summarize(gid_set: np.ndarray) -> dict[str, float]:
-        selected = np.isin(gids, gid_set)
-        selected_gids = gids[selected]
-        selected_times = times[selected]
-        cell_values = [_cell_metrics(selected_times[selected_gids == gid]) for gid in gid_set]
-        counts = float(len(selected_times))
-        active = float(sum(len(selected_times[selected_gids == gid]) > 0 for gid in gid_set))
-
-        def finite_mean(key: str) -> float:
-            values = [item[key] for item in cell_values if np.isfinite(item[key])]
-            return float(np.mean(values)) if values else float("nan")
-
-        return {
-            "spike_count": counts,
-            "firing_rate_hz": counts / (len(gid_set) * duration_ms / 1000.0),
-            "active_fraction": active / len(gid_set),
-            "isi_cv": finite_mean("isi_cv"),
-            "cv2": finite_mean("cv2"),
-            "long_pause_fraction": finite_mean("long_pause_fraction"),
-        }
-
-    all_gids = np.arange(int(raw["n_cells"]), dtype=int)
-    output: dict[str, Mapping[str, float]] = {"total": summarize(all_gids)}
-    for population, population_gids in populations.items():
-        output[str(population)] = summarize(np.asarray(population_gids, dtype=int))
-    return output
+def four_network_exchange(manifest: FullNetworkManifest, **kwargs) -> NetworkMechanismResult:
+    """Return all per-population endpoint contrasts. No data-derived disease effects."""
+    return four_network_exchange_raw(manifest, **kwargs)[0]
 
 
-def four_network_exchange(
+def four_network_exchange_raw(
     manifest: FullNetworkManifest,
     *,
     disease_input: NetworkState,
@@ -152,7 +112,8 @@ def four_network_exchange(
     dt_ms: float = 0.1,
     exchange_ms: float = 0.5,
     metric: str = "spike_count",
-) -> NetworkMechanismResult:
+    start_ms: float = 0.,
+) -> tuple[NetworkMechanismResult, dict]:
     """Run DD, UD, DU and UU with one fixed scaffold and one seed.
 
     ``disease_input`` and ``tus_input`` define the input-side state S.  The
@@ -163,8 +124,9 @@ def four_network_exchange(
     ``long_pause_fraction``. The algebra is exact for finite readouts and does
     not imply causal identification.
     """
-    valid_metrics = {"spike_count", "firing_rate_hz", "isi_cv", "cv2", "long_pause_fraction"}
-    if metric not in valid_metrics:
+    if disease_input.intrinsic_overrides or tus_input.intrinsic_overrides:
+        raise ValueError("declare intrinsic changes only on the intrinsic exchange axis")
+    if metric not in SPIKE_METRICS:
         raise ValueError(f"unsupported network mechanism metric: {metric}")
     manifest.validate()
     states = {
@@ -177,7 +139,7 @@ def four_network_exchange(
         "UU": NetworkState("UU", tus_input.pathway_overrides, tus_intrinsic,
                            tus_input.tus_route, tus_input.exposure, tus_input.tus_gain_nS_per_pa),
     }
-    readouts: dict[str, float] = {}
+    raws, cells, receipts = {}, {}, {}
     population_readouts: dict[str, Mapping[str, Mapping[str, float]]] = {}
     dose: dict[str, Mapping[str, float]] = {}
     for name, state in states.items():
@@ -189,24 +151,22 @@ def four_network_exchange(
             dt_ms=dt_ms,
             exchange_ms=exchange_ms,
         )
-        summaries = _summarize_state(raw)
-        readouts[name] = float(summaries["total"][metric])
-        population_readouts[name] = {
-            population: dict(values)
-            for population, values in summaries.items()
-            if population != "total"
-        }
-    delta_input = readouts["UD"] - readouts["DD"]
-    delta_intrinsic = readouts["DU"] - readouts["DD"]
-    delta_total = readouts["UU"] - readouts["DD"]
-    interaction = readouts["UU"] - readouts["UD"] - readouts["DU"] + readouts["DD"]
+        receipts[name]=raw["receipt"]
+        raws[name]=raw
+        cells[name]=cell_endpoints(raw,start_ms)
+        summaries=summarize_cells(cells[name],roster(raw))
+        population_readouts[name]={p:v for p,v in summaries.items() if p!="total"}
+    if len({r["graph"]["topology_sha256"] for r in receipts.values()})!=1:
+        raise ValueError("four states used different graphs")
+    for a,b,signature in (("DD","UD","effective_cells_sha256"),("DU","UU","effective_cells_sha256"),
+                          ("DD","DU","effective_synapses_sha256"),("UD","UU","effective_synapses_sha256")):
+        if receipts[a]["graph"][signature]!=receipts[b]["graph"][signature]:
+            raise ValueError("exchange did not isolate the declared axis")
+    decompositions=decompose_cells(cells,roster(raws["DD"]))
+    total=decompositions["total"][metric]["all"]
     return NetworkMechanismResult(
-        metric=metric,
-        readouts=readouts,
-        population_readouts=population_readouts,
-        terminal_dose=dose,
-        delta_input=delta_input,
-        delta_intrinsic=delta_intrinsic,
-        delta_total=delta_total,
-        interaction=interaction,
-    )
+        metric=metric,readouts=total["readouts"],population_readouts=population_readouts,
+        terminal_dose=dose,delta_input=total["delta_input"],delta_intrinsic=total["delta_intrinsic"],
+        delta_total=total["delta_total"],interaction=total["interaction"],
+        decompositions=decompositions,state_receipts=receipts,analysis_window_ms=(start_ms,duration_ms)
+    ),raws

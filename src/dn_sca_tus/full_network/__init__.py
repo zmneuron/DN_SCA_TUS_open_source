@@ -17,7 +17,8 @@ from .behavior import BehaviorMetrics, summarize_behavior
 from .conditions import ConditionRun, assert_same_scaffold, make_condition_run
 from .tus import AcousticExposure, MeasuredFieldPrior, TransferOutput, apply_transfer, load_measured_field_prior, pulse_overlap_fraction
 from .runner import DiseaseProfile, FullNetworkRunner, RunReceipt, TusGainProfile
-from .mechanism import NetworkMechanismResult, NetworkState, four_network_exchange
+from .mechanism import NetworkMechanismResult, NetworkState, four_network_exchange, four_network_exchange_raw
+from .endpoints import cell_endpoints, decompose_cells, roster, summarize_cells
 from .synaptic import DATA_SPLITS, SynapticEvent, SynapticEventTable, event_times_for_replay, load_synaptic_events, split_synaptic_events, summarize_synaptic_events
 from .route_controls import run_route_controls
 from .body import BODY_SPLITS, BodyTrace, BodyTraceRecord, load_body_trace, split_body_trace, summarize_body_trace
@@ -47,6 +48,8 @@ __all__ = [
     "NetworkState",
     "NetworkMechanismResult",
     "four_network_exchange",
+    "four_network_exchange_raw",
+    "cell_endpoints", "decompose_cells", "roster", "summarize_cells",
     "SynapticEvent",
     "SynapticEventTable",
     "load_synaptic_events",

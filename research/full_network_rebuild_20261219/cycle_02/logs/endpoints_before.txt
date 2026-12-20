@@ -1,0 +1,130 @@
+FFFFFFFFFFF                                                              [100%]
+=================================== FAILURES ===================================
+_________________ test_short_window_cannot_support_pause_claim _________________
+
+    def test_short_window_cannot_support_pause_claim():
+        state=_summarize_state(raw([1.,8.,15.],duration=20.))["demo"]
+>       assert math.isnan(state["long_pause_fraction"])
+E       assert False
+E        +  where False = <built-in function isnan>(0.0)
+E        +    where <built-in function isnan> = math.isnan
+
+tests/unit/test_full_network_endpoints.py:19: AssertionError
+__________ test_sample_cv_adjacent_cv2_and_strict_threshold_in_ticks ___________
+
+    def test_sample_cv_adjacent_cv2_and_strict_threshold_in_ticks():
+        state=_summarize_state(raw([.1,100.1,201.1],duration=250.))["demo"]
+>       assert state["n_isi_cv"]==1
+E       KeyError: 'n_isi_cv'
+
+tests/unit/test_full_network_endpoints.py:31: KeyError
+_________________ test_pooled_intervals_and_cell_means_differ __________________
+
+    def test_pooled_intervals_and_cell_means_differ():
+        demo=raw([10.,10.,11.,12.,13.,14.,20.,50.],gids=[0,1,0,0,0,0,1,1])
+        group=_summarize_state(demo)["demo"]
+        assert group["isi_cv"]==pytest.approx((math.sqrt(200.)/20.)/2.)
+        assert group["cv2"]==pytest.approx(.5)
+>       assert group["n_isi_cv"]==2
+E       KeyError: 'n_isi_cv'
+
+tests/unit/test_full_network_endpoints.py:46: KeyError
+_____ test_invalid_neural_events_are_never_silently_dropped[times0-gids0] ______
+
+times = [0.0], gids = [0]
+
+    @pytest.mark.parametrize("times,gids", [([0.],[0]), ([1.,1.],[0,0]), ([201.],[0]),
+                                             ([1.02],[0]),([1.],[2]), ([np.nan],[1])])
+    def test_invalid_neural_events_are_never_silently_dropped(times,gids):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/unit/test_full_network_endpoints.py:52: Failed
+_____ test_invalid_neural_events_are_never_silently_dropped[times1-gids1] ______
+
+times = [1.0, 1.0], gids = [0, 0]
+
+    @pytest.mark.parametrize("times,gids", [([0.],[0]), ([1.,1.],[0,0]), ([201.],[0]),
+                                             ([1.02],[0]),([1.],[2]), ([np.nan],[1])])
+    def test_invalid_neural_events_are_never_silently_dropped(times,gids):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/unit/test_full_network_endpoints.py:52: Failed
+_____ test_invalid_neural_events_are_never_silently_dropped[times2-gids2] ______
+
+times = [201.0], gids = [0]
+
+    @pytest.mark.parametrize("times,gids", [([0.],[0]), ([1.,1.],[0,0]), ([201.],[0]),
+                                             ([1.02],[0]),([1.],[2]), ([np.nan],[1])])
+    def test_invalid_neural_events_are_never_silently_dropped(times,gids):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/unit/test_full_network_endpoints.py:52: Failed
+_____ test_invalid_neural_events_are_never_silently_dropped[times3-gids3] ______
+
+times = [1.02], gids = [0]
+
+    @pytest.mark.parametrize("times,gids", [([0.],[0]), ([1.,1.],[0,0]), ([201.],[0]),
+                                             ([1.02],[0]),([1.],[2]), ([np.nan],[1])])
+    def test_invalid_neural_events_are_never_silently_dropped(times,gids):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/unit/test_full_network_endpoints.py:52: Failed
+_____ test_invalid_neural_events_are_never_silently_dropped[times4-gids4] ______
+
+times = [1.0], gids = [2]
+
+    @pytest.mark.parametrize("times,gids", [([0.],[0]), ([1.,1.],[0,0]), ([201.],[0]),
+                                             ([1.02],[0]),([1.],[2]), ([np.nan],[1])])
+    def test_invalid_neural_events_are_never_silently_dropped(times,gids):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/unit/test_full_network_endpoints.py:52: Failed
+_____ test_invalid_neural_events_are_never_silently_dropped[times5-gids5] ______
+
+times = [nan], gids = [1]
+
+    @pytest.mark.parametrize("times,gids", [([0.],[0]), ([1.,1.],[0,0]), ([201.],[0]),
+                                             ([1.02],[0]),([1.],[2]), ([np.nan],[1])])
+    def test_invalid_neural_events_are_never_silently_dropped(times,gids):
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/unit/test_full_network_endpoints.py:52: Failed
+______ test_state_input_cannot_silently_override_intrinsic_exchange_axis _______
+
+    def test_state_input_cannot_silently_override_intrinsic_exchange_axis():
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/unit/test_full_network_endpoints.py:57: Failed
+__________________ test_null_exchange_and_missing_common_set ___________________
+
+    def test_null_exchange_and_missing_common_set():
+        r=four_network_exchange(build_default_manifest(),disease_input=NetworkState("D",{},{}),
+                                tus_input=NetworkState("U",{},{}),disease_intrinsic={},tus_intrinsic={},
+                                duration_ms=1.,metric="isi_cv")
+        payload=r.to_dict()
+        json.dumps(payload,allow_nan=False)
+        for pop in ("total","Lat_E_L","Lat_I_local_L","Lat_I_NO_L","IO_L","PC_L"):
+>           group=payload["decompositions"][pop]
+E           KeyError: 'decompositions'
+
+tests/unit/test_full_network_endpoints.py:70: KeyError
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_endpoints.py::test_short_window_cannot_support_pause_claim
+FAILED tests/unit/test_full_network_endpoints.py::test_sample_cv_adjacent_cv2_and_strict_threshold_in_ticks
+FAILED tests/unit/test_full_network_endpoints.py::test_pooled_intervals_and_cell_means_differ
+FAILED tests/unit/test_full_network_endpoints.py::test_invalid_neural_events_are_never_silently_dropped[times0-gids0]
+FAILED tests/unit/test_full_network_endpoints.py::test_invalid_neural_events_are_never_silently_dropped[times1-gids1]
+FAILED tests/unit/test_full_network_endpoints.py::test_invalid_neural_events_are_never_silently_dropped[times2-gids2]
+FAILED tests/unit/test_full_network_endpoints.py::test_invalid_neural_events_are_never_silently_dropped[times3-gids3]
+FAILED tests/unit/test_full_network_endpoints.py::test_invalid_neural_events_are_never_silently_dropped[times4-gids4]
+FAILED tests/unit/test_full_network_endpoints.py::test_invalid_neural_events_are_never_silently_dropped[times5-gids5]
+FAILED tests/unit/test_full_network_endpoints.py::test_state_input_cannot_silently_override_intrinsic_exchange_axis
+FAILED tests/unit/test_full_network_endpoints.py::test_null_exchange_and_missing_common_set
+11 failed in 2.24s

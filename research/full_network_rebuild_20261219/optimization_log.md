@@ -193,3 +193,8 @@ results or synchronization settings were overwritten.
 
 - 执行 python scripts/research/audit_network_smoke_v2.py --output research/full_network_rebuild_20261219/cycle_02/smoke_v2，版本 9e8261e6。主种子 20261219，补查种子 1–5 的固定图。逐尖峰 NPZ、读数和独立校验文件见该目录，刷新顶层 backend_inventory.json 与 smoke_receipts.json 之前确认旧版字节已由 cycle_02/initial 保存。
 - 20 ms 条件对中 H 和 D 逐事件一致。0.1、0.05、0.025 ms 的无刺激计数为 1548、1539、1540，合成输入为 1550、1542、1543，差值随步长变化。无动物、无压力校准、无行为结果。小窗不能用于判定异常或回移。新增检查见 cycle_02/physiology_protocol.md。
+
+### 2026-12-20 01:31 UTC · 细胞与分群统计
+
+- 基于 19424011。新增回归测试首次出现 11 项失败，涉及短窗误报无暂停、分母缺失、静默接受异常事件、交换输入中内在参数被丢弃。修复后执行 python -m pytest -q tests/unit/test_full_network_{endpoints,mechanism,delivery}.py，共 24 通过，见 cycle_02/logs/endpoints_before.txt 和 endpoints_after.txt。新增两项共同分母和缺失传播用例待总回归。
+- cell_endpoints 按全体 GID 在 (start,stop] 汇总。每个状态可估计子集、跨状态共同子集及 ID 摘要分别输出。长暂停指完整 ISI >100 ms，短窗给缺失。主诊断群为 Lat_E_L。多种子、步长、路径、空对照和分析窗已在 cycle_02/physiology_protocol.md 登记，先执行原始输出保存，再执行独立复算。
