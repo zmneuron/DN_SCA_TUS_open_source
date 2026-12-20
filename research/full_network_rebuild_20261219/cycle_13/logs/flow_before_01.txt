@@ -1,0 +1,64 @@
+FFFFFFFFF..FFF                                                           [100%]
+=================================== FAILURES ===================================
+_______________ test_three_disjoint_sources_and_boundary_spikes ________________
+tests/unit/test_full_network_contact_flow.py:35: in test_three_disjoint_sources_and_boundary_spikes
+    r = x["window"]["contact_flow"]
+E   KeyError: 'contact_flow'
+________________ test_shorter_than_delay_tracks_both_boundaries ________________
+tests/unit/test_full_network_contact_flow.py:58: in test_shorter_than_delay_tracks_both_boundaries
+    r = x["window"]["contact_flow"]
+E   KeyError: 'contact_flow'
+_________ test_surrogates_distinguish_graph_events_from_drive[0.0-MP] __________
+tests/unit/test_full_network_contact_flow.py:69: in test_surrogates_distinguish_graph_events_from_drive
+    r = x["window"]["contact_flow"]
+E   KeyError: 'contact_flow'
+_________ test_surrogates_distinguish_graph_events_from_drive[0.0-MR] __________
+tests/unit/test_full_network_contact_flow.py:69: in test_surrogates_distinguish_graph_events_from_drive
+    r = x["window"]["contact_flow"]
+E   KeyError: 'contact_flow'
+_________ test_surrogates_distinguish_graph_events_from_drive[0.0-M0] __________
+tests/unit/test_full_network_contact_flow.py:69: in test_surrogates_distinguish_graph_events_from_drive
+    r = x["window"]["contact_flow"]
+E   KeyError: 'contact_flow'
+_________ test_surrogates_distinguish_graph_events_from_drive[0.25-MP] _________
+tests/unit/test_full_network_contact_flow.py:69: in test_surrogates_distinguish_graph_events_from_drive
+    r = x["window"]["contact_flow"]
+E   KeyError: 'contact_flow'
+_________ test_surrogates_distinguish_graph_events_from_drive[0.25-MR] _________
+tests/unit/test_full_network_contact_flow.py:69: in test_surrogates_distinguish_graph_events_from_drive
+    r = x["window"]["contact_flow"]
+E   KeyError: 'contact_flow'
+_________ test_surrogates_distinguish_graph_events_from_drive[0.25-M0] _________
+tests/unit/test_full_network_contact_flow.py:69: in test_surrogates_distinguish_graph_events_from_drive
+    r = x["window"]["contact_flow"]
+E   KeyError: 'contact_flow'
+____________________ test_pending_when_no_recorded_arrival _____________________
+tests/unit/test_full_network_contact_flow.py:79: in test_pending_when_no_recorded_arrival
+    full = record["full"]["contact_flow"]
+E   KeyError: 'contact_flow'
+________________ test_window_receipt_through_public_runner[MP] _________________
+tests/unit/test_full_network_contact_flow.py:97: in test_window_receipt_through_public_runner
+    a = v["window"]["contact_flow"]
+E   KeyError: 'contact_flow'
+________________ test_window_receipt_through_public_runner[MR] _________________
+tests/unit/test_full_network_contact_flow.py:97: in test_window_receipt_through_public_runner
+    a = v["window"]["contact_flow"]
+E   KeyError: 'contact_flow'
+________________ test_window_receipt_through_public_runner[M0] _________________
+tests/unit/test_full_network_contact_flow.py:97: in test_window_receipt_through_public_runner
+    a = v["window"]["contact_flow"]
+E   KeyError: 'contact_flow'
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_contact_flow.py::test_three_disjoint_sources_and_boundary_spikes
+FAILED tests/unit/test_full_network_contact_flow.py::test_shorter_than_delay_tracks_both_boundaries
+FAILED tests/unit/test_full_network_contact_flow.py::test_surrogates_distinguish_graph_events_from_drive[0.0-MP]
+FAILED tests/unit/test_full_network_contact_flow.py::test_surrogates_distinguish_graph_events_from_drive[0.0-MR]
+FAILED tests/unit/test_full_network_contact_flow.py::test_surrogates_distinguish_graph_events_from_drive[0.0-M0]
+FAILED tests/unit/test_full_network_contact_flow.py::test_surrogates_distinguish_graph_events_from_drive[0.25-MP]
+FAILED tests/unit/test_full_network_contact_flow.py::test_surrogates_distinguish_graph_events_from_drive[0.25-MR]
+FAILED tests/unit/test_full_network_contact_flow.py::test_surrogates_distinguish_graph_events_from_drive[0.25-M0]
+FAILED tests/unit/test_full_network_contact_flow.py::test_pending_when_no_recorded_arrival
+FAILED tests/unit/test_full_network_contact_flow.py::test_window_receipt_through_public_runner[MP]
+FAILED tests/unit/test_full_network_contact_flow.py::test_window_receipt_through_public_runner[MR]
+FAILED tests/unit/test_full_network_contact_flow.py::test_window_receipt_through_public_runner[M0]
+12 failed, 2 passed in 1.76s
