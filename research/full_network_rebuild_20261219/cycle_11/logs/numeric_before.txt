@@ -1,0 +1,178 @@
+FFFFFFFFFFFF.FFFFFFFFFF.FFFFFFFF                                         [100%]
+=================================== FAILURES ===================================
+___________ test_unrepresentable_or_outside_weight[snapshot-value0] ____________
+tests/unit/test_full_network_numeric_entry.py:22: in test_unrepresentable_or_outside_weight
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_unrepresentable_or_outside_weight[snapshot-value1] ____________
+tests/unit/test_full_network_numeric_entry.py:22: in test_unrepresentable_or_outside_weight
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_unrepresentable_or_outside_weight[snapshot-value2] ____________
+tests/unit/test_full_network_numeric_entry.py:22: in test_unrepresentable_or_outside_weight
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_unrepresentable_or_outside_weight[snapshot-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] _
+tests/unit/test_full_network_numeric_entry.py:24: in test_unrepresentable_or_outside_weight
+    DiseaseProfile("precision",cfg).snapshot(CASE)
+src/dn_sca_tus/full_network/disease.py:55: in snapshot
+    overrides = _scalars(self.pathway_overrides, paths, "pathway override")
+src/dn_sca_tus/full_network/disease.py:30: in _scalars
+    if not finite(value):
+src/dn_sca_tus/full_network/spec.py:21: in finite
+    return isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+E   OverflowError: int too large to convert to float
+____________ test_unrepresentable_or_outside_weight[backend-value0] ____________
+tests/unit/test_full_network_numeric_entry.py:22: in test_unrepresentable_or_outside_weight
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________ test_unrepresentable_or_outside_weight[backend-value1] ____________
+tests/unit/test_full_network_numeric_entry.py:22: in test_unrepresentable_or_outside_weight
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________ test_unrepresentable_or_outside_weight[backend-value2] ____________
+tests/unit/test_full_network_numeric_entry.py:22: in test_unrepresentable_or_outside_weight
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_unrepresentable_or_outside_weight[backend-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] _
+tests/unit/test_full_network_numeric_entry.py:28: in test_unrepresentable_or_outside_weight
+    circuit=NeuralCircuit(overrides=cfg)
+src/dn_sca_tus/full_network/backend/neural.py:266: in __init__
+    if not _finite(overrides.get(name,weight)):
+src/dn_sca_tus/full_network/backend/neural.py:85: in _finite
+    return isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+E   OverflowError: int too large to convert to float
+____________ test_unrepresentable_or_outside_weight[legacy-value0] _____________
+tests/unit/test_full_network_numeric_entry.py:22: in test_unrepresentable_or_outside_weight
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________ test_unrepresentable_or_outside_weight[legacy-value1] _____________
+tests/unit/test_full_network_numeric_entry.py:22: in test_unrepresentable_or_outside_weight
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________ test_unrepresentable_or_outside_weight[legacy-value2] _____________
+tests/unit/test_full_network_numeric_entry.py:22: in test_unrepresentable_or_outside_weight
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_unrepresentable_or_outside_weight[legacy-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000] _
+tests/unit/test_full_network_numeric_entry.py:26: in test_unrepresentable_or_outside_weight
+    FullNetworkRunner(CASE,disease_overrides=cfg)
+src/dn_sca_tus/full_network/runner.py:140: in __init__
+    profile, source = resolve_hypothesis(manifest, disease_profiles, disease_overrides)
+src/dn_sca_tus/full_network/disease.py:82: in resolve_hypothesis
+    return DiseaseProfile("legacy_pathway", legacy).snapshot(manifest), "legacy_pathway_hypothesis"
+src/dn_sca_tus/full_network/disease.py:55: in snapshot
+    overrides = _scalars(self.pathway_overrides, paths, "pathway override")
+src/dn_sca_tus/full_network/disease.py:30: in _scalars
+    if not finite(value):
+src/dn_sca_tus/full_network/spec.py:21: in finite
+    return isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+E   OverflowError: int too large to convert to float
+_________________ test_nonzero_intrinsic_field_disappears[-1] __________________
+tests/unit/test_full_network_numeric_entry.py:40: in test_nonzero_intrinsic_field_disappears
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________________ test_nonzero_intrinsic_field_disappears[1] __________________
+tests/unit/test_full_network_numeric_entry.py:40: in test_nonzero_intrinsic_field_disappears
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________ test_nonzero_injection_does_not_turn_into_sham ________________
+tests/unit/test_full_network_numeric_entry.py:47: in test_nonzero_injection_does_not_turn_into_sham
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_extended_exponent_rejected_before_step[weight] ______________
+tests/unit/test_full_network_numeric_entry.py:62: in test_extended_exponent_rejected_before_step
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_extended_exponent_rejected_before_step[current] _____________
+tests/unit/test_full_network_numeric_entry.py:68: in test_extended_exponent_rejected_before_step
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________ test_extended_exponent_rejected_before_step[phase] ______________
+tests/unit/test_full_network_numeric_entry.py:73: in test_extended_exponent_rejected_before_step
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_extended_exponent_rejected_before_step[spindle] _____________
+tests/unit/test_full_network_numeric_entry.py:73: in test_extended_exponent_rejected_before_step
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_underresolved_synapse_fails_at_construction[euler] ____________
+tests/unit/test_full_network_numeric_entry.py:84: in test_underresolved_synapse_fails_at_construction
+    with pytest.raises(ValueError,match="unresolved alpha"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____ test_underresolved_synapse_fails_at_construction[exponential_midpoint] ____
+tests/unit/test_full_network_numeric_entry.py:84: in test_underresolved_synapse_fails_at_construction
+    with pytest.raises(ValueError,match="unresolved alpha"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______________ test_masked_event_rejected_by_native_export[ids] _______________
+tests/unit/test_full_network_numeric_entry.py:107: in test_masked_event_rejected_by_native_export
+    with pytest.raises(RuntimeError):
+E   Failed: DID NOT RAISE <class 'RuntimeError'>
+_________________ test_order_and_identity_at_observer[masked] __________________
+tests/unit/test_full_network_numeric_entry.py:124: in test_order_and_identity_at_observer
+    with pytest.raises(ValueError,match="event"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________ test_order_and_identity_at_observer[duplicate] ________________
+tests/unit/test_full_network_numeric_entry.py:124: in test_order_and_identity_at_observer
+    with pytest.raises(ValueError,match="event"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________ test_order_and_identity_at_observer[reversed] _________________
+tests/unit/test_full_network_numeric_entry.py:124: in test_order_and_identity_at_observer
+    with pytest.raises(ValueError,match="event"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________________ test_order_and_identity_at_observer[before] __________________
+tests/unit/test_full_network_numeric_entry.py:124: in test_order_and_identity_at_observer
+    with pytest.raises(ValueError,match="event"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________________ test_order_and_identity_at_observer[late] ___________________
+tests/unit/test_full_network_numeric_entry.py:124: in test_order_and_identity_at_observer
+    with pytest.raises(ValueError,match="event"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________________ test_order_and_identity_at_observer[float] __________________
+tests/unit/test_full_network_numeric_entry.py:125: in test_order_and_identity_at_observer
+    obs.evaluate(broken,0,3,empty,empty)
+src/dn_sca_tus/full_network/terminal.py:78: in evaluate
+    per_spike = fanout[gids]
+E   IndexError: arrays used as indices must be of integer (or boolean) type
+________________ test_order_and_identity_at_observer[negative] _________________
+tests/unit/test_full_network_numeric_entry.py:124: in test_order_and_identity_at_observer
+    with pytest.raises(ValueError,match="event"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________ test_order_and_identity_at_observer[oversize] _________________
+tests/unit/test_full_network_numeric_entry.py:125: in test_order_and_identity_at_observer
+    obs.evaluate(broken,0,3,empty,empty)
+src/dn_sca_tus/full_network/terminal.py:78: in evaluate
+    per_spike = fanout[gids]
+E   IndexError: index 2 is out of bounds for axis 0 with size 2
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_numeric_entry.py::test_unrepresentable_or_outside_weight[snapshot-value0]
+FAILED tests/unit/test_full_network_numeric_entry.py::test_unrepresentable_or_outside_weight[snapshot-value1]
+FAILED tests/unit/test_full_network_numeric_entry.py::test_unrepresentable_or_outside_weight[snapshot-value2]
+FAILED tests/unit/test_full_network_numeric_entry.py::test_unrepresentable_or_outside_weight[snapshot-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]
+FAILED tests/unit/test_full_network_numeric_entry.py::test_unrepresentable_or_outside_weight[backend-value0]
+FAILED tests/unit/test_full_network_numeric_entry.py::test_unrepresentable_or_outside_weight[backend-value1]
+FAILED tests/unit/test_full_network_numeric_entry.py::test_unrepresentable_or_outside_weight[backend-value2]
+FAILED tests/unit/test_full_network_numeric_entry.py::test_unrepresentable_or_outside_weight[backend-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]
+FAILED tests/unit/test_full_network_numeric_entry.py::test_unrepresentable_or_outside_weight[legacy-value0]
+FAILED tests/unit/test_full_network_numeric_entry.py::test_unrepresentable_or_outside_weight[legacy-value1]
+FAILED tests/unit/test_full_network_numeric_entry.py::test_unrepresentable_or_outside_weight[legacy-value2]
+FAILED tests/unit/test_full_network_numeric_entry.py::test_unrepresentable_or_outside_weight[legacy-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]
+FAILED tests/unit/test_full_network_numeric_entry.py::test_nonzero_intrinsic_field_disappears[-1]
+FAILED tests/unit/test_full_network_numeric_entry.py::test_nonzero_intrinsic_field_disappears[1]
+FAILED tests/unit/test_full_network_numeric_entry.py::test_nonzero_injection_does_not_turn_into_sham
+FAILED tests/unit/test_full_network_numeric_entry.py::test_extended_exponent_rejected_before_step[weight]
+FAILED tests/unit/test_full_network_numeric_entry.py::test_extended_exponent_rejected_before_step[current]
+FAILED tests/unit/test_full_network_numeric_entry.py::test_extended_exponent_rejected_before_step[phase]
+FAILED tests/unit/test_full_network_numeric_entry.py::test_extended_exponent_rejected_before_step[spindle]
+FAILED tests/unit/test_full_network_numeric_entry.py::test_underresolved_synapse_fails_at_construction[euler]
+FAILED tests/unit/test_full_network_numeric_entry.py::test_underresolved_synapse_fails_at_construction[exponential_midpoint]
+FAILED tests/unit/test_full_network_numeric_entry.py::test_masked_event_rejected_by_native_export[ids]
+FAILED tests/unit/test_full_network_numeric_entry.py::test_order_and_identity_at_observer[masked]
+FAILED tests/unit/test_full_network_numeric_entry.py::test_order_and_identity_at_observer[duplicate]
+FAILED tests/unit/test_full_network_numeric_entry.py::test_order_and_identity_at_observer[reversed]
+FAILED tests/unit/test_full_network_numeric_entry.py::test_order_and_identity_at_observer[before]
+FAILED tests/unit/test_full_network_numeric_entry.py::test_order_and_identity_at_observer[late]
+FAILED tests/unit/test_full_network_numeric_entry.py::test_order_and_identity_at_observer[float]
+FAILED tests/unit/test_full_network_numeric_entry.py::test_order_and_identity_at_observer[negative]
+FAILED tests/unit/test_full_network_numeric_entry.py::test_order_and_identity_at_observer[oversize]
+30 failed, 2 passed in 3.10s
