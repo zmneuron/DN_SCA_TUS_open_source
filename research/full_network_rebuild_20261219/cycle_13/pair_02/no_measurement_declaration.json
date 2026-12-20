@@ -1,0 +1,30 @@
+{
+  "schema": "lcn-subtype-intake/1",
+  "evidence_label": "synthetic",
+  "registry_sha256": "2cd046f7211ad02b7fef729ec34ecdf8ac9dadfa0d644f72ad4a4792ea4b1474",
+  "source_locator": "synthetic:inventory-for-program-test",
+  "source_sha256": "064d52dac8d707f993522c5c41cba154cb80801f4cdea0f6aa3bd1822a21c35e",
+  "species": null,
+  "subtype": null,
+  "model_line": null,
+  "genotype": null,
+  "genetic_background": null,
+  "genotype_method": null,
+  "preparation": "terminal_slice",
+  "nucleus": "Lat",
+  "laterality": "left",
+  "cell_class": "glutamatergic",
+  "identity_method": null,
+  "training_subjects": [
+    {
+      "animal_id": "alias-a",
+      "age": null,
+      "age_unit": null,
+      "disease_stage": null
+    }
+  ],
+  "input_measurements": [],
+  "holdout_animal_ids": [
+    "alias-b"
+  ]
+}
