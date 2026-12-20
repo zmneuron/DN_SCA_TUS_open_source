@@ -1,0 +1,2475 @@
+{
+  "candidate": "bcdfd852a3c81eff32728b219eee35888b643459",
+  "source_sha256": {
+    "backend/neural.py": "45e1ed5f0138f8145fb1d2af41164b68c1359a2f302d4d32268049530ae21c05",
+    "spec.py": "93834e1f4cc42deb070d2c18ce9078065851936ea00de16c1e987763b2e264ff",
+    "tus.py": "3ffd42eacc4334a6eb0c1f86ee38315c6ffe4dd4c91414c9e240cfd84d76fb2b",
+    "ports.py": "2f901378eef84964bbcbcd29cd515da61bfc6753ff69807e945c3e4a8ee998f0",
+    "terminal.py": "dc7888a8497c8919144f819353e912554149db012a2730981f11e45fdbe5e836",
+    "source_ports.py": "bd58f5caa594ee919549aba626a11391f0e892c0590957b0279ffbba676fb0e8",
+    "backend/neural_parameters.json": "0f1ab174eaab45bf8a01a0ed316eaf0c4abf98424380a6ce9d38b2b5bc144883",
+    "backend/neural_kernel.c": "2373b5a1817373472b0cee74d80e0689b9ba2572bc0924cf9e68a971ea7c6289"
+  },
+  "system": "Linux-5.10.0-216.0.0.115.oe2203sp4.aarch64-aarch64-with-glibc2.34",
+  "python": "3.9.9 (main, Jun 25 2024, 14:40:03) \n[GCC 10.3.1]",
+  "numpy": "1.21.4",
+  "longdouble_bits": 113,
+  "compiler": "cc (GCC) 10.3.1",
+  "summary": {
+    "cases": 13,
+    "passed": 13,
+    "checks": 63,
+    "same_positive": 63,
+    "rtol_pass": 63,
+    "same_rounded": 51,
+    "max_rel_to_rounded": 8.234480851176639e-14,
+    "loss_checks": 13,
+    "loss_pass": 13
+  },
+  "cases": [
+    {
+      "id": 1,
+      "group": "fast",
+      "ok": true,
+      "mismatches": [],
+      "failed": [],
+      "reject": [],
+      "initial": {
+        "losses": [
+          0.09516258196404043,
+          0.04877057549928599,
+          0.0327838995179941,
+          1.0,
+          0.04877057549928599,
+          0.0327838995179941
+        ],
+        "rate_loss": 0.0009995001666250085,
+        "rate_low": [
+          0.0,
+          0.0
+        ],
+        "verified": 1
+      },
+      "checks": [
+        "measured",
+        "merged",
+        "gate_ref",
+        "term_right",
+        "term_exact"
+      ],
+      "detail": {
+        "dt": 0.1,
+        "tau": 0.00026809651474530834,
+        "start": 5,
+        "stop": 105,
+        "checked": "pass",
+        "w": 1.0,
+        "offset": 1,
+        "true_right": "2.1054736449321349027136400799187586862217283555720916831840398903831934271750373760606398043686013510168957146E-322",
+        "rounded_right": 2.1e-322,
+        "true_exact": "2.7772533697128973609635933821414875047858997341954503902069123069016789603521105636849714920539999963055616466E-163",
+        "rounded_exact": 2.7772533697128975e-163,
+        "receipt": {
+          "timing_schema": "gate-and-scheduled-drive/3",
+          "route": "direct_lcn",
+          "target_population": "Lat_E_L",
+          "complete_block_sequence": true,
+          "completed_blocks": 21,
+          "declared_bins_verified": true,
+          "gate_boundary_policy": "reject_one_ulp_slivers",
+          "consumed_alpha_resolution_checked": true,
+          "native_queue_verified": true,
+          "native_injection_count": 1,
+          "cycle_starts": 1,
+          "gate_onsets": 1,
+          "continuous_time_centroid_ms": 0.35,
+          "scheduled_peak_centroid_ms": 0.4,
+          "integrated_peak_centroid_ms": 0.4,
+          "integrated_events_per_cell": 1,
+          "positive_drive_blocks": 1,
+          "positive_drive_time_fraction": 0.009523809523809525,
+          "scheduled_target_count": 1,
+          "scheduled_gids_sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+          "scheduled_spatial_tick_peak_sha256": "2a429c4fe5e1cab57aa1f46e5af1b3c360138e85720482c1ca83c5d598ba41b9",
+          "exposure": {
+            "route": "direct_lcn",
+            "pressure_pa": 1.0,
+            "carrier_frequency_khz": 480.0,
+            "pulse_repetition_hz": 100.0,
+            "duty_cycle": 1.0,
+            "target_population": "Lat_E_L",
+            "onset_ms": 0.3,
+            "stop_ms": 0.4
+          },
+          "status": "synthetic_excitatory_conductance",
+          "pressure_calibrated": false,
+          "carrier_resolved": false,
+          "biological_validation": false,
+          "reference_ms": 0.5,
+          "gain_nS_per_pa": 5.0,
+          "on_ms": 0.1,
+          "active_blocks": 1,
+          "effective_blocks": 0.2,
+          "active_time_fraction": 0.009523809523809525,
+          "arrival_convention": "right_edge_first_response_next_step",
+          "scheduled_events_per_cell": 1,
+          "first_arrival_tick": 4,
+          "last_arrival_tick": 4,
+          "pending_events_per_cell": 0,
+          "pending_peak_nS_per_cell": 0.0,
+          "scheduled_peak_sum_nS_per_cell": 1.0,
+          "integrated_peak_sum_nS_per_cell": 1.0,
+          "tick_peak_sha256": "1f931ec53c20e1971bbdaedf4683e9b3989d7b0270b7381ece6d3bc91f6d7309"
+        },
+        "guard": [
+          2.4379719218079108e-245,
+          0.0,
+          2.4379719218079108e-245,
+          0.0
+        ],
+        "source_report": [
+          {
+            "schema": "native-source-observation/1",
+            "native_window_verified": true,
+            "small_areas_checked_before_rounding": 1,
+            "peak_bins": "Counts and peak sums use representable per-step deliveries",
+            "delivered_sources": [
+              "graph",
+              "injected",
+              "surrogate"
+            ],
+            "arrival_sources": [
+              "graph",
+              "injected"
+            ],
+            "arrival_ports": [
+              "ex",
+              "in",
+              "slow",
+              "latin"
+            ],
+            "arrival_columns": [
+              "positive_count",
+              "sum_peaks_nS"
+            ],
+            "start_tick": 5,
+            "stop_tick": 105,
+            "arrivals_sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+            "delivered_sha256": "792fbdf32cc8ee927df464cf95f6f5917ef3b374d4394fb12da859f9a92a4f0b",
+            "graph_positive_contacts": 0,
+            "injected_positive_calls": 0,
+            "aggregated_bins": 0,
+            "graph_bins": 0,
+            "injection_bins": 0,
+            "surrogate_bins": 0,
+            "graph_contacts_verified_from_spikes": true,
+            "synthetic_gate_history_checked": true,
+            "vl_latin": "included_in_fast_ex",
+            "current_command_excluded": true,
+            "physiological_event_rate": false,
+            "biological_validation": false
+          }
+        ],
+        "measured": {
+          "value": 2.1e-322,
+          "hex": "0x0.000000000002bp-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.009028197636659536,
+          "close_1e10": true
+        },
+        "merged": {
+          "value": 2.1e-322,
+          "hex": "0x0.000000000002bp-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.009028197636659536,
+          "close_1e10": true
+        },
+        "dtype": "float128",
+        "q": 1.0189626143857429e-162,
+        "delta_ln_q": "-1.663811924925341355515958693438389501675098634599351724814570783166190023387309860078579842228E-14",
+        "gate_ref": {
+          "value": 2.1e-322,
+          "hex": "0x0.000000000002bp-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.009028197636659536,
+          "close_1e10": true
+        },
+        "term_right": {
+          "value": 2.1e-322,
+          "hex": "0x0.000000000002bp-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.009028197636659536,
+          "close_1e10": true
+        },
+        "term_exact": {
+          "value": 2.7772533697128975e-163,
+          "hex": "0x1.ffc79f8e8b984p-541",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 4.577940040951952e-17,
+          "close_1e10": true
+        }
+      }
+    },
+    {
+      "id": 2,
+      "group": "fast",
+      "ok": true,
+      "mismatches": [],
+      "failed": [],
+      "reject": [],
+      "initial": {
+        "losses": [
+          0.09516258196404043,
+          0.04877057549928599,
+          0.0327838995179941,
+          1.0,
+          0.04877057549928599,
+          0.0327838995179941
+        ],
+        "rate_loss": 0.0009995001666250085,
+        "rate_low": [
+          0.0,
+          0.0
+        ],
+        "verified": 1
+      },
+      "checks": [
+        "measured",
+        "merged",
+        "gate_ref",
+        "term_right",
+        "term_exact"
+      ],
+      "detail": {
+        "dt": 0.1,
+        "tau": 0.0002666666666666667,
+        "start": 5,
+        "stop": 105,
+        "checked": "pass",
+        "w": 1.0,
+        "offset": 1,
+        "true_right": "3.8769867597509130463399494423102506818271248655981798013158370129630640576688452000387108115530173917365721437E-324",
+        "rounded_right": 5e-324,
+        "true_exact": "3.7585501154723078451416031382035576333021205951948062661253127939004868284150085505171420691767188063111101204E-164",
+        "rounded_exact": 3.758550115472308e-164,
+        "receipt": {
+          "timing_schema": "gate-and-scheduled-drive/3",
+          "route": "direct_lcn",
+          "target_population": "Lat_E_L",
+          "complete_block_sequence": true,
+          "completed_blocks": 21,
+          "declared_bins_verified": true,
+          "gate_boundary_policy": "reject_one_ulp_slivers",
+          "consumed_alpha_resolution_checked": true,
+          "native_queue_verified": true,
+          "native_injection_count": 1,
+          "cycle_starts": 1,
+          "gate_onsets": 1,
+          "continuous_time_centroid_ms": 0.35,
+          "scheduled_peak_centroid_ms": 0.4,
+          "integrated_peak_centroid_ms": 0.4,
+          "integrated_events_per_cell": 1,
+          "positive_drive_blocks": 1,
+          "positive_drive_time_fraction": 0.009523809523809525,
+          "scheduled_target_count": 1,
+          "scheduled_gids_sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+          "scheduled_spatial_tick_peak_sha256": "2a429c4fe5e1cab57aa1f46e5af1b3c360138e85720482c1ca83c5d598ba41b9",
+          "exposure": {
+            "route": "direct_lcn",
+            "pressure_pa": 1.0,
+            "carrier_frequency_khz": 480.0,
+            "pulse_repetition_hz": 100.0,
+            "duty_cycle": 1.0,
+            "target_population": "Lat_E_L",
+            "onset_ms": 0.3,
+            "stop_ms": 0.4
+          },
+          "status": "synthetic_excitatory_conductance",
+          "pressure_calibrated": false,
+          "carrier_resolved": false,
+          "biological_validation": false,
+          "reference_ms": 0.5,
+          "gain_nS_per_pa": 5.0,
+          "on_ms": 0.1,
+          "active_blocks": 1,
+          "effective_blocks": 0.2,
+          "active_time_fraction": 0.009523809523809525,
+          "arrival_convention": "right_edge_first_response_next_step",
+          "scheduled_events_per_cell": 1,
+          "first_arrival_tick": 4,
+          "last_arrival_tick": 4,
+          "pending_events_per_cell": 0,
+          "pending_peak_nS_per_cell": 0.0,
+          "scheduled_peak_sum_nS_per_cell": 1.0,
+          "integrated_peak_sum_nS_per_cell": 1.0,
+          "tick_peak_sha256": "1f931ec53c20e1971bbdaedf4683e9b3989d7b0270b7381ece6d3bc91f6d7309"
+        },
+        "guard": [
+          4.4892439685697364e-247,
+          0.0,
+          4.4892439685697364e-247,
+          0.0
+        ],
+        "source_report": [
+          {
+            "schema": "native-source-observation/1",
+            "native_window_verified": true,
+            "small_areas_checked_before_rounding": 1,
+            "peak_bins": "Counts and peak sums use representable per-step deliveries",
+            "delivered_sources": [
+              "graph",
+              "injected",
+              "surrogate"
+            ],
+            "arrival_sources": [
+              "graph",
+              "injected"
+            ],
+            "arrival_ports": [
+              "ex",
+              "in",
+              "slow",
+              "latin"
+            ],
+            "arrival_columns": [
+              "positive_count",
+              "sum_peaks_nS"
+            ],
+            "start_tick": 5,
+            "stop_tick": 105,
+            "arrivals_sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+            "delivered_sha256": "51981f3d0a30086218bc36b1d2b407768fc32be90aee260da0eac8c2c5a02689",
+            "graph_positive_contacts": 0,
+            "injected_positive_calls": 0,
+            "aggregated_bins": 0,
+            "graph_bins": 0,
+            "injection_bins": 0,
+            "surrogate_bins": 0,
+            "graph_contacts_verified_from_spikes": true,
+            "synthetic_gate_history_checked": true,
+            "vl_latin": "included_in_fast_ex",
+            "current_command_excluded": true,
+            "physiological_event_rate": false,
+            "biological_validation": false
+          }
+        ],
+        "measured": {
+          "value": 5e-324,
+          "hex": "0x0.0000000000001p-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.27435474108503033,
+          "close_1e10": true
+        },
+        "merged": {
+          "value": 5e-324,
+          "hex": "0x0.0000000000001p-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.27435474108503033,
+          "close_1e10": true
+        },
+        "dtype": "float128",
+        "q": 1.3790159402541388e-163,
+        "delta_ln_q": "2.87903789770674987939635436765884055264245669714023258133083570085810230528520715337167172414E-15",
+        "gate_ref": {
+          "value": 5e-324,
+          "hex": "0x0.0000000000001p-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.27435474108503033,
+          "close_1e10": true
+        },
+        "term_right": {
+          "value": 5e-324,
+          "hex": "0x0.0000000000001p-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.27435474108503033,
+          "close_1e10": true
+        },
+        "term_exact": {
+          "value": 3.758550115472308e-164,
+          "hex": "0x1.150b2271152eep-543",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 3.9914124511455794e-18,
+          "close_1e10": true
+        }
+      }
+    },
+    {
+      "id": 3,
+      "group": "fast",
+      "ok": true,
+      "mismatches": [],
+      "failed": [],
+      "reject": [],
+      "initial": {
+        "losses": [
+          0.09516258196404043,
+          0.04877057549928599,
+          0.0327838995179941,
+          1.0,
+          0.04877057549928599,
+          0.0327838995179941
+        ],
+        "rate_loss": 0.0009995001666250085,
+        "rate_low": [
+          0.0,
+          0.0
+        ],
+        "verified": 1
+      },
+      "checks": [
+        "measured",
+        "merged",
+        "gate_ref",
+        "term_right",
+        "term_exact"
+      ],
+      "detail": {
+        "dt": 0.1,
+        "tau": 0.0002631578947368421,
+        "start": 5,
+        "stop": 105,
+        "checked": "pass",
+        "w": 1e+30,
+        "offset": 1,
+        "true_right": "1.7836179227053596928427981769005550693465796029090609666708135566912160387586352681356719480094670587388586148E-298",
+        "rounded_right": 1.7836179227053596e-298,
+        "true_exact": "2.5324025241353609529898064536993680511464896214332767456855259488644711058986760028998354962303612579547362265E-136",
+        "rounded_exact": 2.532402524135361e-136,
+        "receipt": {
+          "timing_schema": "gate-and-scheduled-drive/3",
+          "route": "direct_lcn",
+          "target_population": "Lat_E_L",
+          "complete_block_sequence": true,
+          "completed_blocks": 21,
+          "declared_bins_verified": true,
+          "gate_boundary_policy": "reject_one_ulp_slivers",
+          "consumed_alpha_resolution_checked": true,
+          "native_queue_verified": true,
+          "native_injection_count": 1,
+          "cycle_starts": 1,
+          "gate_onsets": 1,
+          "continuous_time_centroid_ms": 0.35,
+          "scheduled_peak_centroid_ms": 0.4,
+          "integrated_peak_centroid_ms": 0.4,
+          "integrated_events_per_cell": 1,
+          "positive_drive_blocks": 1,
+          "positive_drive_time_fraction": 0.009523809523809525,
+          "scheduled_target_count": 1,
+          "scheduled_gids_sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+          "scheduled_spatial_tick_peak_sha256": "e64b41866cc30c50e05b268eeeb0c278267e094be7c92b4ac1a5821cba6aa228",
+          "exposure": {
+            "route": "direct_lcn",
+            "pressure_pa": 1.0,
+            "carrier_frequency_khz": 480.0,
+            "pulse_repetition_hz": 100.0,
+            "duty_cycle": 1.0,
+            "target_population": "Lat_E_L",
+            "onset_ms": 0.3,
+            "stop_ms": 0.4
+          },
+          "status": "synthetic_excitatory_conductance",
+          "pressure_calibrated": false,
+          "carrier_resolved": false,
+          "biological_validation": false,
+          "reference_ms": 0.5,
+          "gain_nS_per_pa": 5e+30,
+          "on_ms": 0.1,
+          "active_blocks": 1,
+          "effective_blocks": 0.2,
+          "active_time_fraction": 0.009523809523809525,
+          "arrival_convention": "right_edge_first_response_next_step",
+          "scheduled_events_per_cell": 1,
+          "first_arrival_tick": 4,
+          "last_arrival_tick": 4,
+          "pending_events_per_cell": 0,
+          "pending_peak_nS_per_cell": 0.0,
+          "scheduled_peak_sum_nS_per_cell": 1e+30,
+          "integrated_peak_sum_nS_per_cell": 1e+30,
+          "tick_peak_sha256": "19daab23299d6e44374fdeeb0f642bdc16928a63bb0e502460540c2c20e375e3"
+        },
+        "guard": [
+          2.0652884567116434e-221,
+          0.0,
+          2.0652884567116434e-221,
+          0.0
+        ],
+        "source_report": [
+          {
+            "schema": "native-source-observation/1",
+            "native_window_verified": true,
+            "small_areas_checked_before_rounding": 0,
+            "peak_bins": "Counts and peak sums use representable per-step deliveries",
+            "delivered_sources": [
+              "graph",
+              "injected",
+              "surrogate"
+            ],
+            "arrival_sources": [
+              "graph",
+              "injected"
+            ],
+            "arrival_ports": [
+              "ex",
+              "in",
+              "slow",
+              "latin"
+            ],
+            "arrival_columns": [
+              "positive_count",
+              "sum_peaks_nS"
+            ],
+            "start_tick": 5,
+            "stop_tick": 105,
+            "arrivals_sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+            "delivered_sha256": "62474885e3bbbe89b9ed5a36cd806bb46011c61e0c5cc831ff0391864afefaec",
+            "graph_positive_contacts": 0,
+            "injected_positive_calls": 0,
+            "aggregated_bins": 0,
+            "graph_bins": 0,
+            "injection_bins": 0,
+            "surrogate_bins": 0,
+            "graph_contacts_verified_from_spikes": true,
+            "synthetic_gate_history_checked": true,
+            "vl_latin": "included_in_fast_ex",
+            "current_command_excluded": true,
+            "physiological_event_rate": false,
+            "biological_validation": false
+          }
+        ],
+        "measured": {
+          "value": 1.7836179227052629e-298,
+          "hex": "0x1.ddca5d7d295dfp-990",
+          "same_positive": true,
+          "same_rounded": false,
+          "abs_err_ulp": 456.0,
+          "rel_to_float": 5.4250973168764766e-14,
+          "rel_to_real": 5.429266776000255e-14,
+          "close_1e10": true
+        },
+        "merged": {
+          "value": 1.7836179227052629e-298,
+          "hex": "0x1.ddca5d7d295dfp-990",
+          "same_positive": true,
+          "same_rounded": false,
+          "abs_err_ulp": 456.0,
+          "rel_to_float": 5.4250973168764766e-14,
+          "rel_to_real": 5.429266776000255e-14,
+          "close_1e10": true
+        },
+        "dtype": "float128",
+        "q": 9.29173631632587e-166,
+        "delta_ln_q": "-2.715986752679034318312900585710494175535292669626909297118494699419370793447715657227937350028E-14",
+        "gate_ref": {
+          "value": 1.7836179227053596e-298,
+          "hex": "0x1.ddca5d7d297a7p-990",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 4.1694591237786823e-17,
+          "close_1e10": true
+        },
+        "term_right": {
+          "value": 1.7836179227053596e-298,
+          "hex": "0x1.ddca5d7d297a7p-990",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 4.1694591237786823e-17,
+          "close_1e10": true
+        },
+        "term_exact": {
+          "value": 2.532402524135361e-136,
+          "hex": "0x1.78f6fa36d432bp-451",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 5.746080763127812e-17,
+          "close_1e10": true
+        }
+      }
+    },
+    {
+      "id": 4,
+      "group": "weak_MR",
+      "ok": true,
+      "mismatches": [],
+      "failed": [],
+      "reject": [],
+      "initial": {
+        "losses": [
+          0.09516258196404043,
+          0.04877057549928599,
+          0.0327838995179941,
+          0.09516258196404043,
+          0.04877057549928599,
+          0.0327838995179941
+        ],
+        "rate_loss": 0.0009995001666250085,
+        "rate_low": [
+          0.0,
+          6.947525354238972e-75
+        ],
+        "verified": 1
+      },
+      "checks": [
+        "source_read",
+        "native",
+        "combined",
+        "native_peak",
+        "analytical_peak",
+        "analytical_right"
+      ],
+      "detail": {
+        "case": "MR",
+        "dt": 0.1,
+        "tau": 1.0,
+        "w": 1e-150,
+        "start": 394000,
+        "stop": 394100,
+        "solver": 1,
+        "checked": "pass",
+        "verify_sources": "pass",
+        "events": [],
+        "true_right": "1.2207016994721183532948740842254917866604890951511178353459442998624320936452059576912853955499728819274648190E-321",
+        "rounded_right": 1.22e-321,
+        "true_peak": "4.4093485677901740327694442268459973522326864574014366810507104929479593461910545407095024718380025840154250459E-322",
+        "rounded_peak": 4.4e-322,
+        "source_read": {
+          "value": 1.22e-321,
+          "hex": "0x0.00000000000f7p-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.00029454718085087885,
+          "close_1e10": true
+        },
+        "native": {
+          "value": 1.22e-321,
+          "hex": "0x0.00000000000f7p-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.00029454718085087885,
+          "close_1e10": true
+        },
+        "combined": {
+          "value": 1.22e-321,
+          "hex": "0x0.00000000000f7p-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.00029454718085087885,
+          "close_1e10": true
+        },
+        "native_peak": {
+          "value": 4.4e-322,
+          "hex": "0x0.0000000000059p-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.002758756677106197,
+          "close_1e10": true
+        },
+        "analytical_peak": {
+          "value": 4.4e-322,
+          "hex": "0x0.0000000000059p-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.002758756677106197,
+          "close_1e10": true
+        },
+        "analytical_right": {
+          "value": 1.22e-321,
+          "hex": "0x0.00000000000f7p-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.00029454718085087885,
+          "close_1e10": true
+        },
+        "analytical_exact": null,
+        "true_exact": "None",
+        "rounded_exact": null,
+        "projection_reports": [
+          {
+            "schema": "terminal-projection/1",
+            "projection": "Lat_E_L_to_VL_R",
+            "mode": "MR",
+            "edge_count": 1,
+            "source_count": 1,
+            "target_count": 1,
+            "projection_edge_sha256": "isolated",
+            "delay_ticks": 30,
+            "dt_ms": 0.1,
+            "contact_peak_nS": 1e-150,
+            "alpha_tau_ms": 1.0,
+            "initial_filter_Hz": 60.0,
+            "initial_delivered_rate_nS_per_ms": 6e-152,
+            "rate_filter_tau_ms": 100.0,
+            "emitted_contacts": 0,
+            "pending_contacts": 0,
+            "pending_at_stop": 0,
+            "pending_peak_nS": 0.0,
+            "checked_from_spikes": true,
+            "is_acoustic_dose": false,
+            "trajectory_convergence_verified": false,
+            "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+            "peak_definition": "Sum projection contributions before final binary64 rounding",
+            "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+            "continuous_input_reconstructed": false,
+            "full": {
+              "start_tick": 0,
+              "stop_tick": 394100,
+              "arrived_contacts": 0,
+              "contacts_at_start": 0,
+              "arrived_peak_nS": 0.0,
+              "delivered_peak_nS": 5.997000499999991e-150,
+              "area_right_nS_ms": 1.6287959659452313e-149,
+              "area_exact_nS_ms": 1.6301537484409785e-149,
+              "right_minus_exact_nS_ms": -1.3577824957472174e-152,
+              "initial_fraction": 1.0,
+              "origins": {
+                "initial": {
+                  "delivered_peak_nS": 5.997000499999991e-150,
+                  "area_right_nS_ms": 1.6287959659452313e-149,
+                  "area_exact_nS_ms": 1.6301537484409785e-149
+                },
+                "before": {
+                  "delivered_peak_nS": 0.0,
+                  "area_right_nS_ms": 0.0,
+                  "area_exact_nS_ms": 0.0
+                },
+                "within": {
+                  "delivered_peak_nS": 0.0,
+                  "area_right_nS_ms": 0.0,
+                  "area_exact_nS_ms": 0.0
+                }
+              }
+            },
+            "window": {
+              "start_tick": 394000,
+              "stop_tick": 394100,
+              "arrived_contacts": 0,
+              "contacts_at_start": 0,
+              "arrived_peak_nS": 0.0,
+              "delivered_peak_nS": 4.4e-322,
+              "area_right_nS_ms": 1.22e-321,
+              "area_exact_nS_ms": 1.22e-321,
+              "right_minus_exact_nS_ms": 0.0,
+              "initial_fraction": 1.0,
+              "origins": {
+                "initial": {
+                  "delivered_peak_nS": 4.4e-322,
+                  "area_right_nS_ms": 1.22e-321,
+                  "area_exact_nS_ms": 1.22e-321
+                },
+                "before": {
+                  "delivered_peak_nS": 0.0,
+                  "area_right_nS_ms": 0.0,
+                  "area_exact_nS_ms": 0.0
+                },
+                "within": {
+                  "delivered_peak_nS": 0.0,
+                  "area_right_nS_ms": 0.0,
+                  "area_exact_nS_ms": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "full": {
+          "native_arrived_peak_sum_nS": 0.0,
+          "delivered_peak_sum_nS": 5.997000499999619e-150,
+          "delivered_alpha_area_nS_ms": 1.6287959659451362e-149
+        },
+        "window": {
+          "native_arrived_peak_sum_nS": 0.0,
+          "delivered_peak_sum_nS": 4.4e-322,
+          "delivered_alpha_area_nS_ms": 1.22e-321
+        },
+        "active_peaks": [
+          0.0,
+          0.0,
+          100.0
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "group": "weak_MR",
+      "ok": true,
+      "mismatches": [],
+      "failed": [],
+      "reject": [],
+      "initial": {
+        "losses": [
+          0.09516258196404043,
+          0.04877057549928599,
+          0.0327838995179941,
+          0.09516258196404043,
+          0.04877057549928599,
+          0.0327838995179941
+        ],
+        "rate_loss": 0.0009995001666250085,
+        "rate_low": [
+          0.0,
+          6.947525354238972e-75
+        ],
+        "verified": 1
+      },
+      "checks": [
+        "source_read",
+        "native",
+        "combined",
+        "native_peak",
+        "analytical_peak",
+        "analytical_right"
+      ],
+      "detail": {
+        "case": "MR",
+        "dt": 0.1,
+        "tau": 1.0,
+        "w": 1e-150,
+        "start": 395000,
+        "stop": 395100,
+        "solver": 1,
+        "checked": "pass",
+        "verify_sources": "pass",
+        "events": [],
+        "true_right": "4.4907105903883280330060863797220994266069609558466230145767222344943328939575255115725376438154073763653108751E-322",
+        "rounded_right": 4.5e-322,
+        "true_peak": "1.6221086870487486936086633439709827784417815592124189411368153249594683865248348930532269986220699925672748056E-322",
+        "rounded_peak": 1.63e-322,
+        "source_read": {
+          "value": 4.5e-322,
+          "hex": "0x0.000000000005bp-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.0011772717614738008,
+          "close_1e10": true
+        },
+        "native": {
+          "value": 4.5e-322,
+          "hex": "0x0.000000000005bp-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.0011772717614738008,
+          "close_1e10": true
+        },
+        "combined": {
+          "value": 4.5e-322,
+          "hex": "0x0.000000000005bp-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.0011772717614738008,
+          "close_1e10": true
+        },
+        "native_peak": {
+          "value": 1.63e-322,
+          "hex": "0x0.0000000000021p-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.005121693936847295,
+          "close_1e10": true
+        },
+        "analytical_peak": {
+          "value": 1.63e-322,
+          "hex": "0x0.0000000000021p-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.005121693936847295,
+          "close_1e10": true
+        },
+        "analytical_right": {
+          "value": 4.5e-322,
+          "hex": "0x0.000000000005bp-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.0011772717614738008,
+          "close_1e10": true
+        },
+        "analytical_exact": null,
+        "true_exact": "None",
+        "rounded_exact": null,
+        "projection_reports": [
+          {
+            "schema": "terminal-projection/1",
+            "projection": "Lat_E_L_to_VL_R",
+            "mode": "MR",
+            "edge_count": 1,
+            "source_count": 1,
+            "target_count": 1,
+            "projection_edge_sha256": "isolated",
+            "delay_ticks": 30,
+            "dt_ms": 0.1,
+            "contact_peak_nS": 1e-150,
+            "alpha_tau_ms": 1.0,
+            "initial_filter_Hz": 60.0,
+            "initial_delivered_rate_nS_per_ms": 6e-152,
+            "rate_filter_tau_ms": 100.0,
+            "emitted_contacts": 0,
+            "pending_contacts": 0,
+            "pending_at_stop": 0,
+            "pending_peak_nS": 0.0,
+            "checked_from_spikes": true,
+            "is_acoustic_dose": false,
+            "trajectory_convergence_verified": false,
+            "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+            "peak_definition": "Sum projection contributions before final binary64 rounding",
+            "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+            "continuous_input_reconstructed": false,
+            "full": {
+              "start_tick": 0,
+              "stop_tick": 395100,
+              "arrived_contacts": 0,
+              "contacts_at_start": 0,
+              "arrived_peak_nS": 0.0,
+              "delivered_peak_nS": 5.997000499999991e-150,
+              "area_right_nS_ms": 1.6287959659452313e-149,
+              "area_exact_nS_ms": 1.6301537484409785e-149,
+              "right_minus_exact_nS_ms": -1.3577824957472174e-152,
+              "initial_fraction": 1.0,
+              "origins": {
+                "initial": {
+                  "delivered_peak_nS": 5.997000499999991e-150,
+                  "area_right_nS_ms": 1.6287959659452313e-149,
+                  "area_exact_nS_ms": 1.6301537484409785e-149
+                },
+                "before": {
+                  "delivered_peak_nS": 0.0,
+                  "area_right_nS_ms": 0.0,
+                  "area_exact_nS_ms": 0.0
+                },
+                "within": {
+                  "delivered_peak_nS": 0.0,
+                  "area_right_nS_ms": 0.0,
+                  "area_exact_nS_ms": 0.0
+                }
+              }
+            },
+            "window": {
+              "start_tick": 395000,
+              "stop_tick": 395100,
+              "arrived_contacts": 0,
+              "contacts_at_start": 0,
+              "arrived_peak_nS": 0.0,
+              "delivered_peak_nS": 1.63e-322,
+              "area_right_nS_ms": 4.5e-322,
+              "area_exact_nS_ms": 4.5e-322,
+              "right_minus_exact_nS_ms": 0.0,
+              "initial_fraction": 1.0,
+              "origins": {
+                "initial": {
+                  "delivered_peak_nS": 1.63e-322,
+                  "area_right_nS_ms": 4.5e-322,
+                  "area_exact_nS_ms": 4.5e-322
+                },
+                "before": {
+                  "delivered_peak_nS": 0.0,
+                  "area_right_nS_ms": 0.0,
+                  "area_exact_nS_ms": 0.0
+                },
+                "within": {
+                  "delivered_peak_nS": 0.0,
+                  "area_right_nS_ms": 0.0,
+                  "area_exact_nS_ms": 0.0
+                }
+              }
+            }
+          }
+        ],
+        "full": {
+          "native_arrived_peak_sum_nS": 0.0,
+          "delivered_peak_sum_nS": 5.997000499999619e-150,
+          "delivered_alpha_area_nS_ms": 1.6287959659451362e-149
+        },
+        "window": {
+          "native_arrived_peak_sum_nS": 0.0,
+          "delivered_peak_sum_nS": 1.63e-322,
+          "delivered_alpha_area_nS_ms": 4.5e-322
+        },
+        "active_peaks": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "group": "fine",
+      "ok": true,
+      "mismatches": [],
+      "failed": [],
+      "reject": [],
+      "initial": {
+        "losses": [
+          0.0004998750208307294,
+          0.0002499687526040039,
+          0.00016665277854935057,
+          0.00013735320354752193,
+          0.0002499687526040039,
+          0.00016665277854935057
+        ],
+        "rate_loss": 4.999987500020834e-06,
+        "rate_low": [
+          0.0,
+          0.0
+        ],
+        "verified": 1
+      },
+      "checks": [
+        "measured",
+        "merged",
+        "gate_ref",
+        "term_right",
+        "term_exact"
+      ],
+      "detail": {
+        "dt": 0.0005,
+        "tau": 3.64,
+        "start": 2920000,
+        "stop": 2921000,
+        "checked": "pass",
+        "w": 1.0,
+        "offset": 2919999,
+        "true_right": "3.2515646226250030903579208548934155163204416161456582035395372642905843499842813460225989144888289602189222166E-172",
+        "rounded_right": 3.251564622625003e-172,
+        "true_exact": "3.2517873978640686674866453777449196047432375503007781759410794017033555124406238269096111702559413117962090141E-172",
+        "rounded_exact": 3.251787397864069e-172,
+        "receipt": {
+          "timing_schema": "gate-and-scheduled-drive/3",
+          "route": "direct_lcn",
+          "target_population": "Lat_I_NO_L",
+          "complete_block_sequence": true,
+          "completed_blocks": 2921,
+          "declared_bins_verified": true,
+          "gate_boundary_policy": "reject_one_ulp_slivers",
+          "consumed_alpha_resolution_checked": true,
+          "native_queue_verified": true,
+          "native_injection_count": 1,
+          "cycle_starts": 1,
+          "gate_onsets": 1,
+          "continuous_time_centroid_ms": 0.00025,
+          "scheduled_peak_centroid_ms": 0.0005,
+          "integrated_peak_centroid_ms": 0.0005,
+          "integrated_events_per_cell": 1,
+          "positive_drive_blocks": 1,
+          "positive_drive_time_fraction": 3.423485107839781e-07,
+          "scheduled_target_count": 1,
+          "scheduled_gids_sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+          "scheduled_spatial_tick_peak_sha256": "e03f86d9dda003b57bacdd9f4efc9b9bc6f162cd57a332a80479fe5c9b4723f1",
+          "exposure": {
+            "route": "direct_lcn",
+            "pressure_pa": 1.0,
+            "carrier_frequency_khz": 480.0,
+            "pulse_repetition_hz": 100.0,
+            "duty_cycle": 1.0,
+            "target_population": "Lat_I_NO_L",
+            "onset_ms": 0.0,
+            "stop_ms": 0.0005
+          },
+          "status": "synthetic_excitatory_conductance",
+          "pressure_calibrated": false,
+          "carrier_resolved": false,
+          "biological_validation": false,
+          "reference_ms": 0.5,
+          "gain_nS_per_pa": 1000.0,
+          "on_ms": 0.0005,
+          "active_blocks": 1,
+          "effective_blocks": 0.001,
+          "active_time_fraction": 3.423485107839781e-07,
+          "arrival_convention": "right_edge_first_response_next_step",
+          "scheduled_events_per_cell": 1,
+          "first_arrival_tick": 1,
+          "last_arrival_tick": 1,
+          "pending_events_per_cell": 0,
+          "pending_peak_nS_per_cell": 0.0,
+          "scheduled_peak_sum_nS_per_cell": 1.0,
+          "integrated_peak_sum_nS_per_cell": 1.0,
+          "tick_peak_sha256": "deba79ae42e24ae0ec753e347d299187cb8a4f0cf2ef58c646846237c1fc45df"
+        },
+        "guard": [
+          3.765054609439257e-95,
+          0.0,
+          3.765054609439257e-95,
+          0.0
+        ],
+        "source_report": [
+          {
+            "schema": "native-source-observation/1",
+            "native_window_verified": true,
+            "small_areas_checked_before_rounding": 0,
+            "peak_bins": "Counts and peak sums use representable per-step deliveries",
+            "delivered_sources": [
+              "graph",
+              "injected",
+              "surrogate"
+            ],
+            "arrival_sources": [
+              "graph",
+              "injected"
+            ],
+            "arrival_ports": [
+              "ex",
+              "in",
+              "slow",
+              "latin"
+            ],
+            "arrival_columns": [
+              "positive_count",
+              "sum_peaks_nS"
+            ],
+            "start_tick": 2920000,
+            "stop_tick": 2921000,
+            "arrivals_sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+            "delivered_sha256": "3283f2bcd0e815e35c56b10e62b05beac3625151fb559df433e0cab7f7c21268",
+            "graph_positive_contacts": 0,
+            "injected_positive_calls": 0,
+            "aggregated_bins": 0,
+            "graph_bins": 0,
+            "injection_bins": 0,
+            "surrogate_bins": 0,
+            "graph_contacts_verified_from_spikes": true,
+            "synthetic_gate_history_checked": true,
+            "vl_latin": "included_in_fast_ex",
+            "current_command_excluded": true,
+            "physiological_event_rate": false,
+            "biological_validation": false
+          }
+        ],
+        "measured": {
+          "value": 3.2515646226252706e-172,
+          "hex": "0x1.41af2f29ec27fp-570",
+          "same_positive": true,
+          "same_rounded": false,
+          "abs_err_ulp": 466.0,
+          "rel_to_float": 8.234480851176639e-14,
+          "rel_to_real": 8.227647182531326e-14,
+          "close_1e10": true
+        },
+        "merged": {
+          "value": 3.2515646226252706e-172,
+          "hex": "0x1.41af2f29ec27fp-570",
+          "same_positive": true,
+          "same_rounded": false,
+          "abs_err_ulp": 466.0,
+          "rel_to_float": 8.234480851176639e-14,
+          "rel_to_real": 8.227647182531326e-14,
+          "close_1e10": true
+        },
+        "dtype": "float64",
+        "q": 0.9998626467964524,
+        "delta_ln_q": "-5.247963887044184667651443554658174515516545986482065905952953622081851471659611619311884204645538E-17",
+        "gate_ref": {
+          "value": 3.251564622625038e-172,
+          "hex": "0x1.41af2f29ec0eap-570",
+          "same_positive": true,
+          "same_rounded": false,
+          "abs_err_ulp": 61.0,
+          "rel_to_float": 1.077904145754882e-14,
+          "rel_to_real": 1.071070477109569e-14,
+          "close_1e10": true
+        },
+        "term_right": {
+          "value": 3.251564622625038e-172,
+          "hex": "0x1.41af2f29ec0eap-570",
+          "same_positive": true,
+          "same_rounded": false,
+          "abs_err_ulp": 61.0,
+          "rel_to_float": 1.077904145754882e-14,
+          "rel_to_real": 1.071070477109569e-14,
+          "close_1e10": true
+        },
+        "term_exact": {
+          "value": 3.251787397864104e-172,
+          "hex": "0x1.41b4d38da6b7fp-570",
+          "same_positive": true,
+          "same_rounded": false,
+          "abs_err_ulp": 61.0,
+          "rel_to_float": 1.0778303001049731e-14,
+          "rel_to_real": 1.079977990551932e-14,
+          "close_1e10": true
+        }
+      }
+    },
+    {
+      "id": 7,
+      "group": "half_unit",
+      "ok": true,
+      "mismatches": [],
+      "failed": [],
+      "reject": [],
+      "initial": {
+        "losses": [
+          0.09516258196404043,
+          0.04877057549928599,
+          0.0327838995179941,
+          0.07995558537067676,
+          0.04877057549928599,
+          0.0327838995179941
+        ],
+        "rate_loss": 0.0009995001666250085,
+        "rate_low": [
+          0.0,
+          0.0
+        ],
+        "verified": 1
+      },
+      "checks": [
+        "measured",
+        "merged",
+        "gate_ref",
+        "term_right",
+        "term_exact"
+      ],
+      "detail": {
+        "dt": 0.1,
+        "tau": 1.2,
+        "start": 9040,
+        "stop": 9140,
+        "checked": "pass",
+        "w": 1.420314762060863,
+        "offset": 9039,
+        "true_right": "2.4703282267359043190649990713714932934357591647514841026078517717921250968539967067047865124872969044767861908E-324",
+        "rounded_right": 0.0,
+        "true_exact": "2.5760340353663755056003832718703981329729920128739990242827635641426716229822142214564698783232232999081630994E-324",
+        "rounded_exact": 5e-324,
+        "receipt": {
+          "timing_schema": "gate-and-scheduled-drive/3",
+          "route": "direct_lcn",
+          "target_population": "Lat_E_L",
+          "complete_block_sequence": true,
+          "completed_blocks": 1828,
+          "declared_bins_verified": true,
+          "gate_boundary_policy": "reject_one_ulp_slivers",
+          "consumed_alpha_resolution_checked": true,
+          "native_queue_verified": true,
+          "native_injection_count": 1,
+          "cycle_starts": 1,
+          "gate_onsets": 1,
+          "continuous_time_centroid_ms": 0.05,
+          "scheduled_peak_centroid_ms": 0.1,
+          "integrated_peak_centroid_ms": 0.1,
+          "integrated_events_per_cell": 1,
+          "positive_drive_blocks": 1,
+          "positive_drive_time_fraction": 0.00010940919037199125,
+          "scheduled_target_count": 1,
+          "scheduled_gids_sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+          "scheduled_spatial_tick_peak_sha256": "7e90cf4c3f7bdb234bdbaf3aa0d36718655c441fc16462c6adb597229a8ffcbd",
+          "exposure": {
+            "route": "direct_lcn",
+            "pressure_pa": 1.0,
+            "carrier_frequency_khz": 480.0,
+            "pulse_repetition_hz": 100.0,
+            "duty_cycle": 1.0,
+            "target_population": "Lat_E_L",
+            "onset_ms": 0.0,
+            "stop_ms": 0.1
+          },
+          "status": "synthetic_excitatory_conductance",
+          "pressure_calibrated": false,
+          "carrier_resolved": false,
+          "biological_validation": false,
+          "reference_ms": 0.5,
+          "gain_nS_per_pa": 7.1015738103043144,
+          "on_ms": 0.1,
+          "active_blocks": 1,
+          "effective_blocks": 0.2,
+          "active_time_fraction": 0.00010940919037199125,
+          "arrival_convention": "right_edge_first_response_next_step",
+          "scheduled_events_per_cell": 1,
+          "first_arrival_tick": 1,
+          "last_arrival_tick": 1,
+          "pending_events_per_cell": 0,
+          "pending_peak_nS_per_cell": 0.0,
+          "scheduled_peak_sum_nS_per_cell": 1.420314762060863,
+          "integrated_peak_sum_nS_per_cell": 1.420314762060863,
+          "tick_peak_sha256": "9ba7a4278b3db23adad1a75a9ceb9d7c10c0f93c02bfe2d1c5eae4731857171f"
+        },
+        "guard": [
+          2.8604446647566462e-247,
+          0.0,
+          2.8604446647566462e-247,
+          0.0
+        ],
+        "source_report": [
+          {
+            "schema": "native-source-observation/1",
+            "native_window_verified": true,
+            "small_areas_checked_before_rounding": 0,
+            "peak_bins": "Counts and peak sums use representable per-step deliveries",
+            "delivered_sources": [
+              "graph",
+              "injected",
+              "surrogate"
+            ],
+            "arrival_sources": [
+              "graph",
+              "injected"
+            ],
+            "arrival_ports": [
+              "ex",
+              "in",
+              "slow",
+              "latin"
+            ],
+            "arrival_columns": [
+              "positive_count",
+              "sum_peaks_nS"
+            ],
+            "start_tick": 9040,
+            "stop_tick": 9140,
+            "arrivals_sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+            "delivered_sha256": "a9e080790cc3b9e7a988324b4ec1cc1432a8f43cf897c78318943a0670f171f6",
+            "graph_positive_contacts": 0,
+            "injected_positive_calls": 0,
+            "aggregated_bins": 0,
+            "graph_bins": 0,
+            "injection_bins": 0,
+            "surrogate_bins": 0,
+            "graph_contacts_verified_from_spikes": true,
+            "synthetic_gate_history_checked": true,
+            "vl_latin": "included_in_fast_ex",
+            "current_command_excluded": true,
+            "physiological_event_rate": false,
+            "biological_validation": false
+          }
+        ],
+        "measured": {
+          "value": 0.0,
+          "hex": "0x0.0p+0",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": null,
+          "rel_to_real": 1.0,
+          "close_1e10": true
+        },
+        "merged": {
+          "value": 0.0,
+          "hex": "0x0.0p+0",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": null,
+          "rel_to_real": 1.0,
+          "close_1e10": true
+        },
+        "dtype": "float128",
+        "q": 0.9200444146293233,
+        "delta_ln_q": "5.6480940788995588745544892562123297223555020942608797517000374770326420057674019630162192446232E-17",
+        "gate_ref": {
+          "value": 0.0,
+          "hex": "0x0.0p+0",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": null,
+          "rel_to_real": 1.0,
+          "close_1e10": true
+        },
+        "term_right": {
+          "value": 0.0,
+          "hex": "0x0.0p+0",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": null,
+          "rel_to_real": 1.0,
+          "close_1e10": true
+        },
+        "term_exact": {
+          "value": 5e-324,
+          "hex": "0x0.0000000000001p-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.9179313590512334,
+          "close_1e10": true
+        }
+      }
+    },
+    {
+      "id": 8,
+      "group": "half_unit",
+      "ok": true,
+      "mismatches": [],
+      "failed": [],
+      "reject": [],
+      "initial": {
+        "losses": [
+          0.09516258196404043,
+          0.04877057549928599,
+          0.0327838995179941,
+          0.07995558537067676,
+          0.04877057549928599,
+          0.0327838995179941
+        ],
+        "rate_loss": 0.0009995001666250085,
+        "rate_low": [
+          0.0,
+          0.0
+        ],
+        "verified": 1
+      },
+      "checks": [
+        "measured",
+        "merged",
+        "gate_ref",
+        "term_right",
+        "term_exact"
+      ],
+      "detail": {
+        "dt": 0.1,
+        "tau": 1.2,
+        "start": 9040,
+        "stop": 9140,
+        "checked": "pass",
+        "w": 1.4203147634808937,
+        "offset": 9039,
+        "true_right": "2.4703282292057385854488425350694951448297511900038180155458010295278478961139469994076723458174714660418656876E-324",
+        "rounded_right": 0.0,
+        "true_exact": "2.5760340379418944439584913187330093614286617567962192049538820485808551296690356595569777202512108294801315573E-324",
+        "rounded_exact": 5e-324,
+        "receipt": {
+          "timing_schema": "gate-and-scheduled-drive/3",
+          "route": "direct_lcn",
+          "target_population": "Lat_E_L",
+          "complete_block_sequence": true,
+          "completed_blocks": 1828,
+          "declared_bins_verified": true,
+          "gate_boundary_policy": "reject_one_ulp_slivers",
+          "consumed_alpha_resolution_checked": true,
+          "native_queue_verified": true,
+          "native_injection_count": 1,
+          "cycle_starts": 1,
+          "gate_onsets": 1,
+          "continuous_time_centroid_ms": 0.05,
+          "scheduled_peak_centroid_ms": 0.1,
+          "integrated_peak_centroid_ms": 0.1,
+          "integrated_events_per_cell": 1,
+          "positive_drive_blocks": 1,
+          "positive_drive_time_fraction": 0.00010940919037199125,
+          "scheduled_target_count": 1,
+          "scheduled_gids_sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+          "scheduled_spatial_tick_peak_sha256": "a032a2b4bd8bbe427861dff12189899a5d9935805ffbb26d7e0ca9e0a90244a0",
+          "exposure": {
+            "route": "direct_lcn",
+            "pressure_pa": 1.0,
+            "carrier_frequency_khz": 480.0,
+            "pulse_repetition_hz": 100.0,
+            "duty_cycle": 1.0,
+            "target_population": "Lat_E_L",
+            "onset_ms": 0.0,
+            "stop_ms": 0.1
+          },
+          "status": "synthetic_excitatory_conductance",
+          "pressure_calibrated": false,
+          "carrier_resolved": false,
+          "biological_validation": false,
+          "reference_ms": 0.5,
+          "gain_nS_per_pa": 7.101573817404468,
+          "on_ms": 0.1,
+          "active_blocks": 1,
+          "effective_blocks": 0.2,
+          "active_time_fraction": 0.00010940919037199125,
+          "arrival_convention": "right_edge_first_response_next_step",
+          "scheduled_events_per_cell": 1,
+          "first_arrival_tick": 1,
+          "last_arrival_tick": 1,
+          "pending_events_per_cell": 0,
+          "pending_peak_nS_per_cell": 0.0,
+          "scheduled_peak_sum_nS_per_cell": 1.4203147634808937,
+          "integrated_peak_sum_nS_per_cell": 1.4203147634808937,
+          "tick_peak_sha256": "3bf2dd3166275c811666fd7a320968092519a12bdc3f9ce74a68bc2397abda35"
+        },
+        "guard": [
+          2.8604446676165093e-247,
+          0.0,
+          2.8604446676165093e-247,
+          0.0
+        ],
+        "source_report": [
+          {
+            "schema": "native-source-observation/1",
+            "native_window_verified": true,
+            "small_areas_checked_before_rounding": 0,
+            "peak_bins": "Counts and peak sums use representable per-step deliveries",
+            "delivered_sources": [
+              "graph",
+              "injected",
+              "surrogate"
+            ],
+            "arrival_sources": [
+              "graph",
+              "injected"
+            ],
+            "arrival_ports": [
+              "ex",
+              "in",
+              "slow",
+              "latin"
+            ],
+            "arrival_columns": [
+              "positive_count",
+              "sum_peaks_nS"
+            ],
+            "start_tick": 9040,
+            "stop_tick": 9140,
+            "arrivals_sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+            "delivered_sha256": "a9e080790cc3b9e7a988324b4ec1cc1432a8f43cf897c78318943a0670f171f6",
+            "graph_positive_contacts": 0,
+            "injected_positive_calls": 0,
+            "aggregated_bins": 0,
+            "graph_bins": 0,
+            "injection_bins": 0,
+            "surrogate_bins": 0,
+            "graph_contacts_verified_from_spikes": true,
+            "synthetic_gate_history_checked": true,
+            "vl_latin": "included_in_fast_ex",
+            "current_command_excluded": true,
+            "physiological_event_rate": false,
+            "biological_validation": false
+          }
+        ],
+        "measured": {
+          "value": 0.0,
+          "hex": "0x0.0p+0",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": null,
+          "rel_to_real": 1.0,
+          "close_1e10": true
+        },
+        "merged": {
+          "value": 0.0,
+          "hex": "0x0.0p+0",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": null,
+          "rel_to_real": 1.0,
+          "close_1e10": true
+        },
+        "dtype": "float128",
+        "q": 0.9200444146293233,
+        "delta_ln_q": "5.6480940788995588745544892562123297223555020942608797517000374770326420057674019630162192446232E-17",
+        "gate_ref": {
+          "value": 0.0,
+          "hex": "0x0.0p+0",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": null,
+          "rel_to_real": 1.0,
+          "close_1e10": true
+        },
+        "term_right": {
+          "value": 0.0,
+          "hex": "0x0.0p+0",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": null,
+          "rel_to_real": 1.0,
+          "close_1e10": true
+        },
+        "term_exact": {
+          "value": 5e-324,
+          "hex": "0x0.0000000000001p-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.9179313571336855,
+          "close_1e10": true
+        }
+      }
+    },
+    {
+      "id": 9,
+      "group": "half_unit",
+      "ok": true,
+      "mismatches": [],
+      "failed": [],
+      "reject": [],
+      "initial": {
+        "losses": [
+          0.09516258196404043,
+          0.04877057549928599,
+          0.0327838995179941,
+          0.07995558537067676,
+          0.04877057549928599,
+          0.0327838995179941
+        ],
+        "rate_loss": 0.0009995001666250085,
+        "rate_low": [
+          0.0,
+          0.0
+        ],
+        "verified": 1
+      },
+      "checks": [
+        "measured",
+        "merged",
+        "gate_ref",
+        "term_right",
+        "term_exact"
+      ],
+      "detail": {
+        "dt": 0.1,
+        "tau": 1.2,
+        "start": 9040,
+        "stop": 9140,
+        "checked": "pass",
+        "w": 1.420314763481462,
+        "offset": 9039,
+        "true_right": "2.4703282292067268667338081353859179878363134394221551755447390244694914150761933873986072873518120964633574257E-324",
+        "rounded_right": 5e-324,
+        "true_exact": "2.5760340379429250139851921355098236254736354574138177290838749952524750525170262113039929580554395492468607184E-324",
+        "rounded_exact": 5e-324,
+        "receipt": {
+          "timing_schema": "gate-and-scheduled-drive/3",
+          "route": "direct_lcn",
+          "target_population": "Lat_E_L",
+          "complete_block_sequence": true,
+          "completed_blocks": 1828,
+          "declared_bins_verified": true,
+          "gate_boundary_policy": "reject_one_ulp_slivers",
+          "consumed_alpha_resolution_checked": true,
+          "native_queue_verified": true,
+          "native_injection_count": 1,
+          "cycle_starts": 1,
+          "gate_onsets": 1,
+          "continuous_time_centroid_ms": 0.05,
+          "scheduled_peak_centroid_ms": 0.1,
+          "integrated_peak_centroid_ms": 0.1,
+          "integrated_events_per_cell": 1,
+          "positive_drive_blocks": 1,
+          "positive_drive_time_fraction": 0.00010940919037199125,
+          "scheduled_target_count": 1,
+          "scheduled_gids_sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+          "scheduled_spatial_tick_peak_sha256": "7b7f96f008b0ff054f3d021ebdb16e88ea5102e861e5c817772edce6fa43c97c",
+          "exposure": {
+            "route": "direct_lcn",
+            "pressure_pa": 1.0,
+            "carrier_frequency_khz": 480.0,
+            "pulse_repetition_hz": 100.0,
+            "duty_cycle": 1.0,
+            "target_population": "Lat_E_L",
+            "onset_ms": 0.0,
+            "stop_ms": 0.1
+          },
+          "status": "synthetic_excitatory_conductance",
+          "pressure_calibrated": false,
+          "carrier_resolved": false,
+          "biological_validation": false,
+          "reference_ms": 0.5,
+          "gain_nS_per_pa": 7.101573817407309,
+          "on_ms": 0.1,
+          "active_blocks": 1,
+          "effective_blocks": 0.2,
+          "active_time_fraction": 0.00010940919037199125,
+          "arrival_convention": "right_edge_first_response_next_step",
+          "scheduled_events_per_cell": 1,
+          "first_arrival_tick": 1,
+          "last_arrival_tick": 1,
+          "pending_events_per_cell": 0,
+          "pending_peak_nS_per_cell": 0.0,
+          "scheduled_peak_sum_nS_per_cell": 1.420314763481462,
+          "integrated_peak_sum_nS_per_cell": 1.420314763481462,
+          "tick_peak_sha256": "99e4820077dbd461c74e04c91e4909babf833712445d00e472c45f9a1334ff96"
+        },
+        "guard": [
+          2.8604446676176694e-247,
+          0.0,
+          2.8604446676176694e-247,
+          0.0
+        ],
+        "source_report": [
+          {
+            "schema": "native-source-observation/1",
+            "native_window_verified": true,
+            "small_areas_checked_before_rounding": 1,
+            "peak_bins": "Counts and peak sums use representable per-step deliveries",
+            "delivered_sources": [
+              "graph",
+              "injected",
+              "surrogate"
+            ],
+            "arrival_sources": [
+              "graph",
+              "injected"
+            ],
+            "arrival_ports": [
+              "ex",
+              "in",
+              "slow",
+              "latin"
+            ],
+            "arrival_columns": [
+              "positive_count",
+              "sum_peaks_nS"
+            ],
+            "start_tick": 9040,
+            "stop_tick": 9140,
+            "arrivals_sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+            "delivered_sha256": "51981f3d0a30086218bc36b1d2b407768fc32be90aee260da0eac8c2c5a02689",
+            "graph_positive_contacts": 0,
+            "injected_positive_calls": 0,
+            "aggregated_bins": 0,
+            "graph_bins": 0,
+            "injection_bins": 0,
+            "surrogate_bins": 0,
+            "graph_contacts_verified_from_spikes": true,
+            "synthetic_gate_history_checked": true,
+            "vl_latin": "included_in_fast_ex",
+            "current_command_excluded": true,
+            "physiological_event_rate": false,
+            "biological_validation": false
+          }
+        ],
+        "measured": {
+          "value": 5e-324,
+          "hex": "0x0.0000000000001p-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.9999999999996,
+          "close_1e10": true
+        },
+        "merged": {
+          "value": 5e-324,
+          "hex": "0x0.0000000000001p-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.9999999999996,
+          "close_1e10": true
+        },
+        "dtype": "float128",
+        "q": 0.9200444146293233,
+        "delta_ln_q": "5.6480940788995588745544892562123297223555020942608797517000374770326420057674019630162192446232E-17",
+        "gate_ref": {
+          "value": 5e-324,
+          "hex": "0x0.0000000000001p-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.9999999999996,
+          "close_1e10": true
+        },
+        "term_right": {
+          "value": 5e-324,
+          "hex": "0x0.0000000000001p-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.9999999999996,
+          "close_1e10": true
+        },
+        "term_exact": {
+          "value": 5e-324,
+          "hex": "0x0.0000000000001p-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.9179313571329182,
+          "close_1e10": true
+        }
+      }
+    },
+    {
+      "id": 10,
+      "group": "half_unit",
+      "ok": true,
+      "mismatches": [],
+      "failed": [],
+      "reject": [],
+      "initial": {
+        "losses": [
+          0.09516258196404043,
+          0.04877057549928599,
+          0.0327838995179941,
+          0.07995558537067676,
+          0.04877057549928599,
+          0.0327838995179941
+        ],
+        "rate_loss": 0.0009995001666250085,
+        "rate_low": [
+          0.0,
+          0.0
+        ],
+        "verified": 1
+      },
+      "checks": [
+        "measured",
+        "merged",
+        "gate_ref",
+        "term_right",
+        "term_exact"
+      ],
+      "detail": {
+        "dt": 0.1,
+        "tau": 1.2,
+        "start": 9040,
+        "stop": 9140,
+        "checked": "pass",
+        "w": 1.4203147649014927,
+        "offset": 9039,
+        "true_right": "2.4703282316765611331176515990839198392303054646744890884826882822052142143361436801014931206819866580284369225E-324",
+        "rounded_right": 5e-324,
+        "true_exact": "2.5760340405184439523433001823724348539293052013360379097549934796906585592038476494045007999834270788188291763E-324",
+        "rounded_exact": 5e-324,
+        "receipt": {
+          "timing_schema": "gate-and-scheduled-drive/3",
+          "route": "direct_lcn",
+          "target_population": "Lat_E_L",
+          "complete_block_sequence": true,
+          "completed_blocks": 1828,
+          "declared_bins_verified": true,
+          "gate_boundary_policy": "reject_one_ulp_slivers",
+          "consumed_alpha_resolution_checked": true,
+          "native_queue_verified": true,
+          "native_injection_count": 1,
+          "cycle_starts": 1,
+          "gate_onsets": 1,
+          "continuous_time_centroid_ms": 0.05,
+          "scheduled_peak_centroid_ms": 0.1,
+          "integrated_peak_centroid_ms": 0.1,
+          "integrated_events_per_cell": 1,
+          "positive_drive_blocks": 1,
+          "positive_drive_time_fraction": 0.00010940919037199125,
+          "scheduled_target_count": 1,
+          "scheduled_gids_sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+          "scheduled_spatial_tick_peak_sha256": "c7a7c0d503a49583033768f1c6aad2ba73e4ad5357fd24bf557726657525acad",
+          "exposure": {
+            "route": "direct_lcn",
+            "pressure_pa": 1.0,
+            "carrier_frequency_khz": 480.0,
+            "pulse_repetition_hz": 100.0,
+            "duty_cycle": 1.0,
+            "target_population": "Lat_E_L",
+            "onset_ms": 0.0,
+            "stop_ms": 0.1
+          },
+          "status": "synthetic_excitatory_conductance",
+          "pressure_calibrated": false,
+          "carrier_resolved": false,
+          "biological_validation": false,
+          "reference_ms": 0.5,
+          "gain_nS_per_pa": 7.101573824507463,
+          "on_ms": 0.1,
+          "active_blocks": 1,
+          "effective_blocks": 0.2,
+          "active_time_fraction": 0.00010940919037199125,
+          "arrival_convention": "right_edge_first_response_next_step",
+          "scheduled_events_per_cell": 1,
+          "first_arrival_tick": 1,
+          "last_arrival_tick": 1,
+          "pending_events_per_cell": 0,
+          "pending_peak_nS_per_cell": 0.0,
+          "scheduled_peak_sum_nS_per_cell": 1.4203147649014927,
+          "integrated_peak_sum_nS_per_cell": 1.4203147649014927,
+          "tick_peak_sha256": "2eb11daaaa1c541be97bbf258900df81f6d7f5c52cdf30582f0c359a68aee545"
+        },
+        "guard": [
+          2.8604446704775357e-247,
+          0.0,
+          2.8604446704775357e-247,
+          0.0
+        ],
+        "source_report": [
+          {
+            "schema": "native-source-observation/1",
+            "native_window_verified": true,
+            "small_areas_checked_before_rounding": 1,
+            "peak_bins": "Counts and peak sums use representable per-step deliveries",
+            "delivered_sources": [
+              "graph",
+              "injected",
+              "surrogate"
+            ],
+            "arrival_sources": [
+              "graph",
+              "injected"
+            ],
+            "arrival_ports": [
+              "ex",
+              "in",
+              "slow",
+              "latin"
+            ],
+            "arrival_columns": [
+              "positive_count",
+              "sum_peaks_nS"
+            ],
+            "start_tick": 9040,
+            "stop_tick": 9140,
+            "arrivals_sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+            "delivered_sha256": "51981f3d0a30086218bc36b1d2b407768fc32be90aee260da0eac8c2c5a02689",
+            "graph_positive_contacts": 0,
+            "injected_positive_calls": 0,
+            "aggregated_bins": 0,
+            "graph_bins": 0,
+            "injection_bins": 0,
+            "surrogate_bins": 0,
+            "graph_contacts_verified_from_spikes": true,
+            "synthetic_gate_history_checked": true,
+            "vl_latin": "included_in_fast_ex",
+            "current_command_excluded": true,
+            "physiological_event_rate": false,
+            "biological_validation": false
+          }
+        ],
+        "measured": {
+          "value": 5e-324,
+          "hex": "0x0.0000000000001p-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.9999999979999998,
+          "close_1e10": true
+        },
+        "merged": {
+          "value": 5e-324,
+          "hex": "0x0.0000000000001p-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.9999999979999998,
+          "close_1e10": true
+        },
+        "dtype": "float128",
+        "q": 0.9200444146293233,
+        "delta_ln_q": "5.6480940788995588745544892562123297223555020942608797517000374770326420057674019630162192446232E-17",
+        "gate_ref": {
+          "value": 5e-324,
+          "hex": "0x0.0000000000001p-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.9999999979999998,
+          "close_1e10": true
+        },
+        "term_right": {
+          "value": 5e-324,
+          "hex": "0x0.0000000000001p-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.9999999979999998,
+          "close_1e10": true
+        },
+        "term_exact": {
+          "value": 5e-324,
+          "hex": "0x0.0000000000001p-1022",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 0.9179313552153704,
+          "close_1e10": true
+        }
+      }
+    },
+    {
+      "id": 11,
+      "group": "graph",
+      "ok": true,
+      "mismatches": [],
+      "failed": [],
+      "reject": [],
+      "initial": {
+        "losses": [
+          0.09516258196404043,
+          0.04877057549928599,
+          0.0327838995179941,
+          0.07995558537067676,
+          0.04877057549928599,
+          0.0327838995179941
+        ],
+        "rate_loss": 0.0009995001666250085,
+        "rate_low": [
+          0.0,
+          0.0
+        ],
+        "verified": 1
+      },
+      "checks": [
+        "term_right",
+        "graph",
+        "merged"
+      ],
+      "detail": {
+        "dt": 0.1,
+        "tau": 1.2,
+        "weight": 1.4203147634808937,
+        "target": "Lat_E_L",
+        "arrival": 31,
+        "start": 9070,
+        "stop": 9170,
+        "events": [
+          [
+            1,
+            0
+          ]
+        ],
+        "term_right": {
+          "value": 0.0,
+          "hex": "0x0.0p+0",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": null,
+          "rel_to_real": 1.0,
+          "close_1e10": true
+        },
+        "true_right": "2.4703282292057385854488425350694951448297511900038180155458010295278478961139469994076723458174714660418656876E-324",
+        "rounded_right": 0.0,
+        "graph": {
+          "value": 0.0,
+          "hex": "0x0.0p+0",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": null,
+          "rel_to_real": 1.0,
+          "close_1e10": true
+        },
+        "merged": {
+          "value": 0.0,
+          "hex": "0x0.0p+0",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": null,
+          "rel_to_real": 1.0,
+          "close_1e10": true
+        },
+        "verify_sources": "pass",
+        "report": {
+          "schema": "native-source-observation/1",
+          "native_window_verified": true,
+          "small_areas_checked_before_rounding": 0,
+          "peak_bins": "Counts and peak sums use representable per-step deliveries",
+          "delivered_sources": [
+            "graph",
+            "injected",
+            "surrogate"
+          ],
+          "arrival_sources": [
+            "graph",
+            "injected"
+          ],
+          "arrival_ports": [
+            "ex",
+            "in",
+            "slow",
+            "latin"
+          ],
+          "arrival_columns": [
+            "positive_count",
+            "sum_peaks_nS"
+          ],
+          "start_tick": 9070,
+          "stop_tick": 9170,
+          "arrivals_sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+          "delivered_sha256": "a9e080790cc3b9e7a988324b4ec1cc1432a8f43cf897c78318943a0670f171f6",
+          "graph_positive_contacts": 0,
+          "injected_positive_calls": 0,
+          "aggregated_bins": 0,
+          "graph_bins": 0,
+          "injection_bins": 0,
+          "surrogate_bins": 0,
+          "graph_contacts_verified_from_spikes": true,
+          "synthetic_gate_history_checked": true,
+          "vl_latin": "included_in_fast_ex",
+          "current_command_excluded": true,
+          "physiological_event_rate": false,
+          "biological_validation": false
+        }
+      }
+    },
+    {
+      "id": 12,
+      "group": "graph",
+      "ok": true,
+      "mismatches": [],
+      "failed": [],
+      "reject": [],
+      "initial": {
+        "losses": [
+          0.0004998750208307294,
+          0.0002499687526040039,
+          0.00016665277854935057,
+          0.00013735320354752193,
+          0.0002499687526040039,
+          0.00016665277854935057
+        ],
+        "rate_loss": 4.999987500020834e-06,
+        "rate_low": [
+          0.0,
+          0.0
+        ],
+        "verified": 1
+      },
+      "checks": [
+        "term_right",
+        "graph",
+        "merged"
+      ],
+      "detail": {
+        "dt": 0.0005,
+        "tau": 3.64,
+        "weight": 1.0,
+        "target": "Lat_I_NO_L",
+        "arrival": 6001,
+        "start": 2926000,
+        "stop": 2927000,
+        "events": [
+          [
+            1,
+            0
+          ]
+        ],
+        "term_right": {
+          "value": 3.251564622625038e-172,
+          "hex": "0x1.41af2f29ec0eap-570",
+          "same_positive": true,
+          "same_rounded": false,
+          "abs_err_ulp": 61.0,
+          "rel_to_float": 1.077904145754882e-14,
+          "rel_to_real": 1.071070477109569e-14,
+          "close_1e10": true
+        },
+        "true_right": "3.2515646226250030903579208548934155163204416161456582035395372642905843499842813460225989144888289602189222166E-172",
+        "rounded_right": 3.251564622625003e-172,
+        "graph": {
+          "value": 3.2515646226252706e-172,
+          "hex": "0x1.41af2f29ec27fp-570",
+          "same_positive": true,
+          "same_rounded": false,
+          "abs_err_ulp": 466.0,
+          "rel_to_float": 8.234480851176639e-14,
+          "rel_to_real": 8.227647182531326e-14,
+          "close_1e10": true
+        },
+        "merged": {
+          "value": 3.2515646226252706e-172,
+          "hex": "0x1.41af2f29ec27fp-570",
+          "same_positive": true,
+          "same_rounded": false,
+          "abs_err_ulp": 466.0,
+          "rel_to_float": 8.234480851176639e-14,
+          "rel_to_real": 8.227647182531326e-14,
+          "close_1e10": true
+        },
+        "verify_sources": "pass",
+        "report": {
+          "schema": "native-source-observation/1",
+          "native_window_verified": true,
+          "small_areas_checked_before_rounding": 0,
+          "peak_bins": "Counts and peak sums use representable per-step deliveries",
+          "delivered_sources": [
+            "graph",
+            "injected",
+            "surrogate"
+          ],
+          "arrival_sources": [
+            "graph",
+            "injected"
+          ],
+          "arrival_ports": [
+            "ex",
+            "in",
+            "slow",
+            "latin"
+          ],
+          "arrival_columns": [
+            "positive_count",
+            "sum_peaks_nS"
+          ],
+          "start_tick": 2926000,
+          "stop_tick": 2927000,
+          "arrivals_sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+          "delivered_sha256": "427f103bd1a0333cfdff06f1072acb496c4a0a61c3481fc40873ea759bc8589f",
+          "graph_positive_contacts": 0,
+          "injected_positive_calls": 0,
+          "aggregated_bins": 0,
+          "graph_bins": 0,
+          "injection_bins": 0,
+          "surrogate_bins": 0,
+          "graph_contacts_verified_from_spikes": true,
+          "synthetic_gate_history_checked": true,
+          "vl_latin": "included_in_fast_ex",
+          "current_command_excluded": true,
+          "physiological_event_rate": false,
+          "biological_validation": false
+        }
+      }
+    },
+    {
+      "id": 13,
+      "group": "control",
+      "ok": true,
+      "mismatches": [],
+      "failed": [],
+      "reject": [],
+      "initial": {
+        "losses": [
+          0.09516258196404043,
+          0.04877057549928599,
+          0.0327838995179941,
+          0.07995558537067676,
+          0.04877057549928599,
+          0.0327838995179941
+        ],
+        "rate_loss": 0.0009995001666250085,
+        "rate_low": [
+          0.0,
+          0.0
+        ],
+        "verified": 1
+      },
+      "checks": [
+        "measured",
+        "merged",
+        "gate_ref",
+        "term_right",
+        "term_exact"
+      ],
+      "detail": {
+        "dt": 0.1,
+        "tau": 1.2,
+        "start": 10,
+        "stop": 110,
+        "checked": "pass",
+        "w": 1.0,
+        "offset": 9,
+        "true_right": "2.6444836245740698341513618168177511270263132186490774530756862005975452340777227631497014144314641987476200851",
+        "rounded_right": 2.64448362457407,
+        "true_exact": "2.6927188247871221096318848226719680666061130844332309822394654569859903571583592044854561005129170616464406819",
+        "rounded_exact": 2.6927188247871223,
+        "receipt": {
+          "timing_schema": "gate-and-scheduled-drive/3",
+          "route": "direct_lcn",
+          "target_population": "Lat_E_L",
+          "complete_block_sequence": true,
+          "completed_blocks": 22,
+          "declared_bins_verified": true,
+          "gate_boundary_policy": "reject_one_ulp_slivers",
+          "consumed_alpha_resolution_checked": true,
+          "native_queue_verified": true,
+          "native_injection_count": 1,
+          "cycle_starts": 1,
+          "gate_onsets": 1,
+          "continuous_time_centroid_ms": 0.05,
+          "scheduled_peak_centroid_ms": 0.1,
+          "integrated_peak_centroid_ms": 0.1,
+          "integrated_events_per_cell": 1,
+          "positive_drive_blocks": 1,
+          "positive_drive_time_fraction": 0.00909090909090909,
+          "scheduled_target_count": 1,
+          "scheduled_gids_sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+          "scheduled_spatial_tick_peak_sha256": "305de3d3268d80d534c6506e0d588ecb2c1b3a484c6121a874842acd146e991c",
+          "exposure": {
+            "route": "direct_lcn",
+            "pressure_pa": 1.0,
+            "carrier_frequency_khz": 480.0,
+            "pulse_repetition_hz": 100.0,
+            "duty_cycle": 1.0,
+            "target_population": "Lat_E_L",
+            "onset_ms": 0.0,
+            "stop_ms": 0.1
+          },
+          "status": "synthetic_excitatory_conductance",
+          "pressure_calibrated": false,
+          "carrier_resolved": false,
+          "biological_validation": false,
+          "reference_ms": 0.5,
+          "gain_nS_per_pa": 5.0,
+          "on_ms": 0.1,
+          "active_blocks": 1,
+          "effective_blocks": 0.2,
+          "active_time_fraction": 0.00909090909090909,
+          "arrival_convention": "right_edge_first_response_next_step",
+          "scheduled_events_per_cell": 1,
+          "first_arrival_tick": 1,
+          "last_arrival_tick": 1,
+          "pending_events_per_cell": 0,
+          "pending_peak_nS_per_cell": 0.0,
+          "scheduled_peak_sum_nS_per_cell": 1.0,
+          "integrated_peak_sum_nS_per_cell": 1.0,
+          "tick_peak_sha256": "deba79ae42e24ae0ec753e347d299187cb8a4f0cf2ef58c646846237c1fc45df"
+        },
+        "guard": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "source_report": [
+          {
+            "schema": "native-source-observation/1",
+            "native_window_verified": true,
+            "small_areas_checked_before_rounding": 0,
+            "peak_bins": "Counts and peak sums use representable per-step deliveries",
+            "delivered_sources": [
+              "graph",
+              "injected",
+              "surrogate"
+            ],
+            "arrival_sources": [
+              "graph",
+              "injected"
+            ],
+            "arrival_ports": [
+              "ex",
+              "in",
+              "slow",
+              "latin"
+            ],
+            "arrival_columns": [
+              "positive_count",
+              "sum_peaks_nS"
+            ],
+            "start_tick": 10,
+            "stop_tick": 110,
+            "arrivals_sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+            "delivered_sha256": "de0ddee7e121eadacf724ff629e05e9e56ca6f755b2ffc092c9164130de9621e",
+            "graph_positive_contacts": 0,
+            "injected_positive_calls": 0,
+            "aggregated_bins": 0,
+            "graph_bins": 0,
+            "injection_bins": 0,
+            "surrogate_bins": 0,
+            "graph_contacts_verified_from_spikes": true,
+            "synthetic_gate_history_checked": true,
+            "vl_latin": "included_in_fast_ex",
+            "current_command_excluded": true,
+            "physiological_event_rate": false,
+            "biological_validation": false
+          }
+        ],
+        "measured": {
+          "value": 2.644483624574074,
+          "hex": "0x1.527e707d2d355p+1",
+          "same_positive": true,
+          "same_rounded": false,
+          "abs_err_ulp": 9.0,
+          "rel_to_float": 1.511373657794649e-15,
+          "rel_to_real": 1.5496679854520253e-15,
+          "close_1e10": true
+        },
+        "merged": {
+          "value": 2.644483624574074,
+          "hex": "0x1.527e707d2d355p+1",
+          "same_positive": true,
+          "same_rounded": false,
+          "abs_err_ulp": 9.0,
+          "rel_to_float": 1.511373657794649e-15,
+          "rel_to_real": 1.5496679854520253e-15,
+          "close_1e10": true
+        },
+        "dtype": "float64",
+        "q": 0.9200444146293233,
+        "delta_ln_q": "5.6480940788995588745544892562123297223555020942608797517000374770326420057674019630162192446232E-17",
+        "gate_ref": {
+          "value": 2.64448362457407,
+          "hex": "0x1.527e707d2d34cp+1",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 3.829432765737616e-17,
+          "close_1e10": true
+        },
+        "term_right": {
+          "value": 2.64448362457407,
+          "hex": "0x1.527e707d2d34cp+1",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 3.829432765737616e-17,
+          "close_1e10": true
+        },
+        "term_exact": {
+          "value": 2.6927188247871223,
+          "hex": "0x1.58ab02ace4622p+1",
+          "same_positive": true,
+          "same_rounded": true,
+          "abs_err_ulp": 0.0,
+          "rel_to_float": 0.0,
+          "rel_to_real": 7.90760941825065e-17,
+          "close_1e10": true
+        }
+      }
+    }
+  ]
+}
