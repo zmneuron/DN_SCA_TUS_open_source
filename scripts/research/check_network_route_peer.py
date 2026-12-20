@@ -105,7 +105,33 @@ def main(out):
                 changed = r["differing" if w == "full" else "differing_suffix_only"]
                 require(int(delta) == sign*int(other["delta"]) and changed == other["changed_gids"]
                         and r["cells"] == other["N"], "signed count comparison")
-    require(len(keys) == 828 and numeric == 2484, "comparison coverage")
+    # The original native table also includes a pure label swap. It is absent
+    # from the two-history table. Do not silently reduce the 18-contrast check.
+    additional = 0
+    native_keys = set()
+    for r in read(BASE/"route_check_01", "paired"):
+        stem = f"{int(r['step_us']):03d}_"
+        a, b = stem+r["left"], stem+r["right"]
+        key = (a, b, label[r["window"]], r["population"])
+        rev = key not in pairs
+        chosen = (b, a, *key[2:]) if rev else key
+        other = pairs[chosen]
+        native_keys.add(chosen)
+        require(other["left_spikes"] == r["right_events" if rev else "left_events"] and
+                other["right_spikes"] == r["left_events" if rev else "right_events"] and
+                int(other["delta"]) == (-1 if rev else 1)*int(r["right_minus_left"]) and
+                other["changed_gids"] == r["changed_trains"] and
+                other["symmetric_difference"] == r["symmetric_difference"], "native counts")
+        if chosen not in keys:
+            require((a, b) == ("100_io", "100_io_label") and
+                    all(int(other[k]) == 0 for k in
+                        ("symmetric_difference", "unmatched_0p1ms", "unmatched_0p5ms")),
+                    "expected identical label control at every tolerance")
+            keys.add(chosen)
+            numeric += 3
+            additional += 1
+    require(native_keys == keys and additional == 46 and len(keys) == 828 and numeric == 2484,
+            "comparison coverage")
     for r in read(BASE/"route_check_01", "interactions"):
         other = interactions.pop((label[r["window"]], r["population"]))
         require(r["io_change"] == other["IO_high_low"] and r["cfa_change"] == other["CFA_high_low"]
@@ -124,7 +150,7 @@ def main(out):
     require(len(cutoff) == 3, "incomplete cutoff test")
     result = dict(verified=True, peer_git=PIN, peer_files=members, peer_sources=sources,
                   readout_rows=length, same_pair_rows=len(keys), reversed_pairs=len(order_changes),
-                  unmatched_cells_checked=numeric, interactions_normalized=46,
+                  unmatched_counts_checked=numeric, additional_label_rows=additional, interactions_normalized=46,
                   convention="(CFA high - low) minus (IO high - low), negative of peer report",
                   registered_cutoffs=len(cutoff), simulations_executed=0, new_biological_data=False,
                   scope="Independent algorithms on shared synthetic records")

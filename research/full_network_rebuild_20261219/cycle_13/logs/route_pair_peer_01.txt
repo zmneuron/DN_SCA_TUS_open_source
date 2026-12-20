@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/check_network_route_peer.py", line 140, in <module>
+    main(fresh(parser.parse_args().output))
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/check_network_route_peer.py", line 108, in main
+    require(len(keys) == 828 and numeric == 2484, "comparison coverage")
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/network_spike_support.py", line 17, in require
+    raise ValueError(message)
+ValueError: comparison coverage
