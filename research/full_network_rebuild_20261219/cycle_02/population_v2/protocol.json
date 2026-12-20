@@ -1,0 +1,179 @@
+{
+  "evidence_label": "engineering",
+  "animal_count": 0,
+  "biological_validation": false,
+  "git_base": "efad7e1835bce80af945b6eebe7c3a9505ed8901",
+  "command": [
+    "scripts/research/audit_network_population.py",
+    "--output",
+    "research/full_network_rebuild_20261219/cycle_02/population_v2"
+  ],
+  "python": "3.10.12",
+  "numpy": "1.26.4",
+  "platform": "Linux-5.10.0-216.0.0.115.oe2203sp4.aarch64-aarch64-with-glibc2.34",
+  "source_sha256": {
+    "research/full_network_rebuild_20261219/cycle_02/physiology_protocol.md": "41e4fa93885cd3f10006b61d867d1f4b839c5710fc0c132224b48995cdb32da6",
+    "scripts/research/audit_network_population.py": "7c11119909e0fd4bb5cb233b2e6d2dd456a09bf5c219c594e75057b9b9b48078",
+    "scripts/research/network_artifacts.py": "d6d1418fb7f9347cf6b98f9179b207d8818daaaf1d4ef0f8a397a88a84a7f744",
+    "src/dn_sca_tus/full_network/__init__.py": "00969498bb6f3d8ba92404ce015723f8b8f14cfc1c2702f9d55ed0c60eb7f22d",
+    "src/dn_sca_tus/full_network/backend/__init__.py": "4e2f37bd3a9cc4f85e17259576b621d196bc7d4077828b81a5eccfbcaa7bb47c",
+    "src/dn_sca_tus/full_network/backend/neural.py": "c4a8481474428b28cdffaef4c90d0ebdbfc56127e14dc3025e0cfba92787434c",
+    "src/dn_sca_tus/full_network/backend/neural_kernel.c": "57ed1aca430c8d53eebf33f0a4c9a27f94e131450a4da79c4f2ae63be5c27013",
+    "src/dn_sca_tus/full_network/backend/neural_parameters.json": "0f1ab174eaab45bf8a01a0ed316eaf0c4abf98424380a6ce9d38b2b5bc144883",
+    "src/dn_sca_tus/full_network/backend/scaffold_edges.npz": "d2ffc31a75129538990fc96886894e31148fe14402ee23f4a890707cd71f8c6f",
+    "src/dn_sca_tus/full_network/behavior.py": "13c22d55fb3e41a7344c07e8f2114bfad3f36bcbcf4c58e23118f0913a116661",
+    "src/dn_sca_tus/full_network/body.py": "b9b29cb73a4666f3dec9cde9403151be0033b58a15ba69b8f6612afc00e63feb",
+    "src/dn_sca_tus/full_network/cohort.py": "362f4a6e79df380f23e4d75c497037dbc3c9e74fd13af7c7b9ba9065a9115a1f",
+    "src/dn_sca_tus/full_network/conditions.py": "f6261c9aa233f2ba8c0f7d0bda26504871b6024061eaff91db99cec83dcfbcd0",
+    "src/dn_sca_tus/full_network/contract.py": "e961c505293dd652963d5be53740308b67b1210558a41f9afb290a8fcafa1d07",
+    "src/dn_sca_tus/full_network/endpoints.py": "4f20eb9bf45592fe011976dd4be01ecd78ff477879535b48b5ae24d3d3106a74",
+    "src/dn_sca_tus/full_network/manifest_v2.json": "3e257866a379731598cc63d7aad23a4afc866f3e423f19148897323aa77b609e",
+    "src/dn_sca_tus/full_network/mechanism.py": "6b33c18e94336b64d61cca04519ecb6b0827269646438431c60c1264dfc8e4bd",
+    "src/dn_sca_tus/full_network/replay.py": "0803de0c86c8c2ddfcabbff90fec95954fee97f7495b5dcb8fe35d3a0dc23716",
+    "src/dn_sca_tus/full_network/route_controls.py": "a659aade659dd94de84d440e43da43cb861db749e7676646b9e487adbedd3312",
+    "src/dn_sca_tus/full_network/runner.py": "0017cc2c9e90970a9fce0e779a691ea479e05f6be501e0e33e621a50b05189c6",
+    "src/dn_sca_tus/full_network/spec.py": "0910d8e9c9bbab92a807ee52a12a619db7c4be3d1ed9ec869ab256b5be89f26e",
+    "src/dn_sca_tus/full_network/synaptic.py": "f88aaa1ef266d128e2d3bf62ea8326bbfe0d690e3a8b41ca05397f021ce9d8ea",
+    "src/dn_sca_tus/full_network/tus.py": "2cfa984433e1eaca436c48e0a5782c37e8ed78aa2f627f30883cdbe0992d0290"
+  },
+  "grid": [
+    [
+      20261219,
+      0.1
+    ],
+    [
+      20261219,
+      0.05
+    ],
+    [
+      20261219,
+      0.025
+    ],
+    [
+      20261220,
+      0.1
+    ],
+    [
+      20261221,
+      0.1
+    ],
+    [
+      20261222,
+      0.1
+    ],
+    [
+      20261223,
+      0.1
+    ]
+  ],
+  "roster_half_open": {
+    "MF_L": [
+      0,
+      100
+    ],
+    "Granule_L": [
+      100,
+      1100
+    ],
+    "Golgi_L": [
+      1100,
+      1150
+    ],
+    "Basket_L": [
+      1150,
+      1186
+    ],
+    "Stellate_L": [
+      1186,
+      1222
+    ],
+    "PC_L": [
+      1222,
+      1582
+    ],
+    "Lat_E_L": [
+      1582,
+      1807
+    ],
+    "Lat_I_local_L": [
+      1807,
+      1844
+    ],
+    "Lat_I_NO_L": [
+      1844,
+      1956
+    ],
+    "IO_L": [
+      1956,
+      2068
+    ],
+    "IPN_L": [
+      2068,
+      2080
+    ],
+    "RF_BS": [
+      2080,
+      2096
+    ],
+    "VL_R": [
+      2096,
+      2160
+    ],
+    "TRN_R": [
+      2160,
+      2176
+    ],
+    "CFA_L23E_R": [
+      2176,
+      2240
+    ],
+    "CFA_L5ET_R": [
+      2240,
+      2272
+    ],
+    "CFA_L6CT_R": [
+      2272,
+      2304
+    ],
+    "CFA_I_R": [
+      2304,
+      2336
+    ],
+    "SpIN": [
+      2336,
+      2400
+    ],
+    "MN": [
+      2400,
+      2528
+    ],
+    "Ia": [
+      2528,
+      2560
+    ],
+    "Skin": [
+      2560,
+      2576
+    ]
+  },
+  "metrics": [
+    "spike_count",
+    "firing_rate_hz",
+    "active_fraction",
+    "isi_cv",
+    "cv2",
+    "long_pause_fraction",
+    "long_pause_time_fraction"
+  ],
+  "cell_matrix_rule": "unestimated cells use IEEE NaN in NPZ only",
+  "state_rule": "DD UD DU UU denote engineering swaps only; H/D disease is neutral in primary cases",
+  "primary_exposure": {
+    "route": "direct_lcn",
+    "pressure_pa": 500.0,
+    "carrier_frequency_khz": 480.0,
+    "pulse_repetition_hz": 1000.0,
+    "duty_cycle": 0.5,
+    "target_population": "Lat_E_L"
+  },
+  "primary_gain": 1e-05
+}

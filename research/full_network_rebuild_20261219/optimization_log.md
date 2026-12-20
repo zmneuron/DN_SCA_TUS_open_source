@@ -198,3 +198,9 @@ results or synchronization settings were overwritten.
 
 - 基于 19424011。新增回归测试首次出现 11 项失败，涉及短窗误报无暂停、分母缺失、静默接受异常事件、交换输入中内在参数被丢弃。修复后执行 python -m pytest -q tests/unit/test_full_network_{endpoints,mechanism,delivery}.py，共 24 通过，见 cycle_02/logs/endpoints_before.txt 和 endpoints_after.txt。新增两项共同分母和缺失传播用例待总回归。
 - cell_endpoints 按全体 GID 在 (start,stop] 汇总。每个状态可估计子集、跨状态共同子集及 ID 摘要分别输出。长暂停指完整 ISI >100 ms，短窗给缺失。主诊断群为 Lat_E_L。多种子、步长、路径、空对照和分析窗已在 cycle_02/physiology_protocol.md 登记，先执行原始输出保存，再执行独立复算。
+
+### 2026-12-20 01:35 UTC · 四状态和长启动窗
+
+- efad7e18。python scripts/research/audit_network_population.py --output research/full_network_rebuild_20261219/cycle_02/population_v2 完成 21 组、84 次运行。python scripts/research/check_network_population.py --input research/full_network_rebuild_20261219/cycle_02/population_v2 --output research/full_network_rebuild_20261219/cycle_02/checks/population_independent.json 独立读取逐尖峰，2,740,864 个单元指标值中最大差 4.45e-16 以内，未见分母或缺失不一致。顶层 mechanism_exchange_receipt.json 指向相同字节的 500 ms 无声学 PC × 偏置夹具，旧复合夹具保留在 cycle_02/initial。对照结果见 population_v2/populations.csv 与 contrasts.csv。
+- (100,500] ms 的中性 Lat_E_L 假刺激在五个种子中仅 0、5、1、8、6 个单元有可估计 CV，故登记事后诊断 cycle_02/lat_silence_protocol.md。python scripts/research/diagnose_network_silence.py --output research/full_network_rebuild_20261219/cycle_02/lat_v2 --reference research/full_network_rebuild_20261219/cycle_02/population_v2 完成 33 次观测，保留所有短窗，七个运行的头 500 ms 和前批次逐事件一致。
+- (2000,5000] ms 假刺激五个种子的 Lat_E_L 频率为 35.25–44.14 Hz，CV 可用 224–225/225。首种子 (1000,2000] ms 的完整图为 38.37 Hz，单独移除 MF 慢通路为 0，移除 PC→Lat_E 为 76.48，全部外侧核兴奋性单元传入断开为 34.58。局部 IN 与 PC 并非同一来源。敏感性只属于该工程实现，回路反馈和统计窗口均有影响。下一步核对慢输入的实现与历史来源，隔离 F–I 及延迟起始输入。

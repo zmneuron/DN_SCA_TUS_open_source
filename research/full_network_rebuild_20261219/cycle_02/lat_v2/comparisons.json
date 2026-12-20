@@ -1,0 +1,77 @@
+{
+  "engineering_checks": true,
+  "paired": [
+    {
+      "first": "drop_PC",
+      "second": "drop_both_inhibitory",
+      "input": "rest",
+      "events_identical": false,
+      "difference_Hz": -0.10222222222222399
+    },
+    {
+      "first": "isolate_Lat",
+      "second": "isolate_all",
+      "input": "rest",
+      "events_identical": true,
+      "difference_Hz": 0.0
+    },
+    {
+      "first": "drop_direct_MF_PC",
+      "second": "intact",
+      "input": "rest",
+      "events_identical": false,
+      "difference_Hz": 0.1599999999999966
+    },
+    {
+      "first": "drop_relay_PC",
+      "second": "intact",
+      "input": "rest",
+      "events_identical": false,
+      "difference_Hz": 0.68888888888889
+    },
+    {
+      "first": "drop_both_MF_PC",
+      "second": "intact",
+      "input": "rest",
+      "events_identical": false,
+      "difference_Hz": 0.7911111111111069
+    },
+    {
+      "first": "drop_PC",
+      "second": "drop_both_inhibitory",
+      "input": "driven",
+      "events_identical": false,
+      "difference_Hz": -0.06666666666667709
+    },
+    {
+      "first": "isolate_Lat",
+      "second": "isolate_all",
+      "input": "driven",
+      "events_identical": true,
+      "difference_Hz": 0.0
+    },
+    {
+      "first": "drop_direct_MF_PC",
+      "second": "intact",
+      "input": "driven",
+      "events_identical": false,
+      "difference_Hz": 0.2177777777777692
+    },
+    {
+      "first": "drop_relay_PC",
+      "second": "intact",
+      "input": "driven",
+      "events_identical": false,
+      "difference_Hz": 0.8399999999999892
+    },
+    {
+      "first": "drop_both_MF_PC",
+      "second": "intact",
+      "input": "driven",
+      "events_identical": false,
+      "difference_Hz": 1.1155555555555452
+    }
+  ],
+  "animal_count": 0,
+  "biological_validation": false
+}
