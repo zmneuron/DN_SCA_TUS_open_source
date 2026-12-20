@@ -1,0 +1,732 @@
+{
+  "algorithm_execution_verified": false,
+  "biological_validation": false,
+  "fresh/fresh": {
+    "fixtures": 152,
+    "opens_while_rejected": 0,
+    "operations": 224,
+    "persistent_ledger_differences_while_rejected": 0,
+    "rejected_by_operation": {
+      "freeze conditional": 78,
+      "freeze manual": 2,
+      "freeze ordinary": 42
+    },
+    "results": {
+      "D_TUS payload forbidden during prospective development": 4,
+      "algorithm payload and holdout differ in ephys preparation": 72,
+      "algorithm payload matches an undeclared development sample": 40,
+      "holdout payload reused in a development or algorithm role": 4,
+      "measured holdout requires a frozen measurement policy": 2,
+      "ok": 102
+    },
+    "score_receipts": [
+      {
+        "algorithm_overlap_with_declared_samples": 1,
+        "case": "declared_0_ordinary",
+        "declared_ephys": 1,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": false,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "matched_declared_ephys_only"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 1,
+        "case": "tworoles_0_ordinary",
+        "declared_ephys": 1,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": false,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "matched_declared_ephys_only"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 2,
+        "case": "twoids_0_ordinary",
+        "declared_ephys": 1,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": false,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "matched_declared_ephys_only"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 1,
+        "case": "beh_only_0_ordinary",
+        "declared_ephys": 0,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": false,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "no_development_ephys_declared"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 0,
+        "case": "none_0_ordinary",
+        "declared_ephys": 0,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": false,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "no_development_ephys_declared"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 0,
+        "case": "unused_clean_0_ordinary",
+        "declared_ephys": 1,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": false,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "matched_declared_ephys_only"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 0,
+        "case": "recoded_0_ordinary",
+        "declared_ephys": 1,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": false,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "matched_declared_ephys_only"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 1,
+        "case": "declared_0_conditional",
+        "declared_ephys": 1,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": true,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "matched_declared_ephys_only"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 1,
+        "case": "tworoles_0_conditional",
+        "declared_ephys": 1,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": true,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "matched_declared_ephys_only"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 2,
+        "case": "twoids_0_conditional",
+        "declared_ephys": 1,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": true,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "matched_declared_ephys_only"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 1,
+        "case": "beh_only_0_conditional",
+        "declared_ephys": 0,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": true,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "no_development_ephys_declared"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 0,
+        "case": "none_0_conditional",
+        "declared_ephys": 0,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": true,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "no_development_ephys_declared"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 0,
+        "case": "unused_clean_0_conditional",
+        "declared_ephys": 1,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": true,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "matched_declared_ephys_only"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 0,
+        "case": "recoded_0_conditional",
+        "declared_ephys": 1,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": true,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "matched_declared_ephys_only"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": null,
+        "case": "manual_0",
+        "declared_ephys": null,
+        "manual_iterator_reads": 1,
+        "measurement_frozen": false,
+        "opens": [],
+        "preparation_check": "no_measurement_policy_unchecked"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 1,
+        "case": "declared_1_ordinary",
+        "declared_ephys": 1,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": false,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "matched_declared_ephys_only"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 1,
+        "case": "tworoles_1_ordinary",
+        "declared_ephys": 1,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": false,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "matched_declared_ephys_only"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 2,
+        "case": "twoids_1_ordinary",
+        "declared_ephys": 1,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": false,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "matched_declared_ephys_only"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 1,
+        "case": "beh_only_1_ordinary",
+        "declared_ephys": 0,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": false,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "no_development_ephys_declared"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 0,
+        "case": "none_1_ordinary",
+        "declared_ephys": 0,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": false,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "no_development_ephys_declared"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 0,
+        "case": "unused_clean_1_ordinary",
+        "declared_ephys": 1,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": false,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "matched_declared_ephys_only"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 0,
+        "case": "recoded_1_ordinary",
+        "declared_ephys": 1,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": false,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "matched_declared_ephys_only"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 1,
+        "case": "declared_1_conditional",
+        "declared_ephys": 1,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": true,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "matched_declared_ephys_only"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 1,
+        "case": "tworoles_1_conditional",
+        "declared_ephys": 1,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": true,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "matched_declared_ephys_only"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 2,
+        "case": "twoids_1_conditional",
+        "declared_ephys": 1,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": true,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "matched_declared_ephys_only"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 1,
+        "case": "beh_only_1_conditional",
+        "declared_ephys": 0,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": true,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "no_development_ephys_declared"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 0,
+        "case": "none_1_conditional",
+        "declared_ephys": 0,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": true,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "no_development_ephys_declared"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 0,
+        "case": "unused_clean_1_conditional",
+        "declared_ephys": 1,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": true,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "matched_declared_ephys_only"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 0,
+        "case": "recoded_1_conditional",
+        "declared_ephys": 1,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": true,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "matched_declared_ephys_only"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": null,
+        "case": "manual_1",
+        "declared_ephys": null,
+        "manual_iterator_reads": 1,
+        "measurement_frozen": false,
+        "opens": [],
+        "preparation_check": "no_measurement_policy_unchecked"
+      }
+    ],
+    "sha256": "5a4ef5d3314b3f5d7e07f055052d5be0500bd529cd286feea05e9771dbff1582"
+  },
+  "legacy/check": {
+    "fixtures": 90,
+    "opens_while_rejected": 0,
+    "operations": 90,
+    "persistent_ledger_differences_while_rejected": 0,
+    "rejected_by_operation": {
+      "issue": 24,
+      "open conditional": 22,
+      "open ordinary": 14,
+      "submit": 20
+    },
+    "results": {
+      "algorithm payload and holdout differ in ephys preparation": 76,
+      "algorithm payload matches an undeclared development sample": 4,
+      "ok": 10
+    },
+    "score_receipts": [
+      {
+        "algorithm_overlap_with_declared_samples": 1,
+        "case": "declared_0_ordinary",
+        "declared_ephys": 1,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": false,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "matched_declared_ephys_only"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 0,
+        "case": "clean_0_ordinary",
+        "declared_ephys": 1,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": false,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "matched_declared_ephys_only"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 1,
+        "case": "declared_0_conditional",
+        "declared_ephys": 1,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": true,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "matched_declared_ephys_only"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 0,
+        "case": "clean_0_conditional",
+        "declared_ephys": 1,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": true,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "matched_declared_ephys_only"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": null,
+        "case": "manual_0",
+        "declared_ephys": null,
+        "manual_iterator_reads": 1,
+        "measurement_frozen": false,
+        "opens": [],
+        "preparation_check": "no_measurement_policy_unchecked"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 1,
+        "case": "declared_1_ordinary",
+        "declared_ephys": 1,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": false,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "matched_declared_ephys_only"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 0,
+        "case": "clean_1_ordinary",
+        "declared_ephys": 1,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": false,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "matched_declared_ephys_only"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 1,
+        "case": "declared_1_conditional",
+        "declared_ephys": 1,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": true,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "matched_declared_ephys_only"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": 0,
+        "case": "clean_1_conditional",
+        "declared_ephys": 1,
+        "manual_iterator_reads": 0,
+        "measurement_frozen": true,
+        "opens": [
+          {
+            "disclosure_reserved": true,
+            "feature_reserved": true,
+            "file": "target.csv"
+          }
+        ],
+        "preparation_check": "matched_declared_ephys_only"
+      },
+      {
+        "algorithm_overlap_with_declared_samples": null,
+        "case": "manual_1",
+        "declared_ephys": null,
+        "manual_iterator_reads": 1,
+        "measurement_frozen": false,
+        "opens": [],
+        "preparation_check": "no_measurement_policy_unchecked"
+      }
+    ],
+    "sha256": "21585a3d12cf11fcb3c222bb33fdaad68c7862387ee3c6d6659cd32bc273336f"
+  },
+  "legacy/prepare": {
+    "fixtures": 90,
+    "opens_while_rejected": 0,
+    "operations": 208,
+    "persistent_ledger_differences_while_rejected": 0,
+    "rejected_by_operation": {},
+    "results": {
+      "ok": 208
+    },
+    "score_receipts": [],
+    "sha256": "e8377b8848595d6501c228c8509ffef0a84b0db973a383bccdfdeab24bdf40ed"
+  },
+  "old_source_commit": "d811bc693d41b112778ab8c58954b2613ea5122c",
+  "real_sources_used": false,
+  "reencoded": [
+    {
+      "all_fields_equal": true,
+      "case": "recoded_0_conditional",
+      "recoded": "70d3d1f545b2b127647ebb8c480da43c45f93b5eae0ed43a0204de258985d42c",
+      "registered": "16164241fc936c640b2e7c8b9a9adb93eb9401321b45e245daee2be02e89179b",
+      "role": "parameters"
+    },
+    {
+      "all_fields_equal": true,
+      "case": "recoded_0_ordinary",
+      "recoded": "70d3d1f545b2b127647ebb8c480da43c45f93b5eae0ed43a0204de258985d42c",
+      "registered": "16164241fc936c640b2e7c8b9a9adb93eb9401321b45e245daee2be02e89179b",
+      "role": "model"
+    },
+    {
+      "all_fields_equal": true,
+      "case": "recoded_1_conditional",
+      "recoded": "1fdb0beb87a27c0b846492424d5db940f3396732edde3b2e47cfbbae63799d70",
+      "registered": "0f118ee49534e1e8e8f290d6ae8cb138af97f75be4d96663089cb8d75d2ee5ff",
+      "role": "parameters"
+    },
+    {
+      "all_fields_equal": true,
+      "case": "recoded_1_ordinary",
+      "recoded": "1fdb0beb87a27c0b846492424d5db940f3396732edde3b2e47cfbbae63799d70",
+      "registered": "0f118ee49534e1e8e8f290d6ae8cb138af97f75be4d96663089cb8d75d2ee5ff",
+      "role": "model"
+    }
+  ],
+  "shadow_unmodified_d811bc69_opens": [
+    {
+      "algorithm_execution_verified": false,
+      "biological_validation": false,
+      "case": "cross_bytes_ordinary",
+      "declared_ephys": 1,
+      "ledger_exists": true,
+      "mae": 3.0,
+      "manual_iterator_reads": 0,
+      "marker": "held_out.opened.json",
+      "marker_after": true,
+      "marker_before": false,
+      "measurement_frozen": true,
+      "opens": [
+        {
+          "disclosure_reserved": true,
+          "feature_reserved": false,
+          "file": "target.csv"
+        }
+      ],
+      "operation": "open ordinary",
+      "prediction_type": "no_conditional_inputs_declared",
+      "result": "ok"
+    },
+    {
+      "algorithm_execution_verified": false,
+      "biological_validation": false,
+      "case": "cross_bytes_conditional",
+      "declared_ephys": 1,
+      "ledger_exists": true,
+      "mae": 3.0,
+      "manual_iterator_reads": 0,
+      "marker": "held_out.opened.json",
+      "marker_after": true,
+      "marker_before": false,
+      "measurement_frozen": true,
+      "opens": [
+        {
+          "disclosure_reserved": true,
+          "feature_reserved": true,
+          "file": "target.csv"
+        }
+      ],
+      "operation": "open conditional",
+      "prediction_type": "conditional_on_joint_anonymous_inputs",
+      "result": "ok"
+    },
+    {
+      "algorithm_execution_verified": false,
+      "biological_validation": false,
+      "case": "manual_synthetic",
+      "declared_ephys": null,
+      "ledger_exists": true,
+      "mae": 3.0,
+      "manual_iterator_reads": 1,
+      "marker": "held_out.opened.json",
+      "marker_after": true,
+      "marker_before": false,
+      "measurement_frozen": false,
+      "opens": [],
+      "operation": "open manual",
+      "prediction_type": "no_conditional_inputs_declared",
+      "result": "ok"
+    }
+  ],
+  "source_commit": "dc532fc116c74965e1b10a6f9bb3c7c9bb8e8fff"
+}
