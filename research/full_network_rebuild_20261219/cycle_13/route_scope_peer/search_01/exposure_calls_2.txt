@@ -1,0 +1,20 @@
+audit_full_network_multiseed.py:20:    exposure = AcousticExposure("direct_lcn", 500.0, 480.0, 1000.0, 0.5, "Lat_E_L")
+audit_full_network_numerics.py:18:    exposure = AcousticExposure("direct_lcn", 500.0, 480.0, 1000.0, 0.5, "Lat_E_L")
+audit_full_network_numerics.py:44:        exposure = AcousticExposure("direct_lcn", 500.0, 480.0, prf_hz, duty_cycle, "Lat_E_L")
+audit_network_delivery.py:95:        exp=AcousticExposure("direct_lcn",pressure,480.,prf,duty,"Lat_E_L")
+audit_network_disease.py:77:                    exposure=AcousticExposure("direct_lcn",500.,480.,1000.,.5,"Lat_E_L"),tus_gain_nS_per_pa=1e-5)
+audit_network_entry.py:24:LEGACY = AcousticExposure("direct_lcn", 500., 480., 1000., .5, "Lat_E_L")
+audit_network_entry.py:25:FRACTIONAL = AcousticExposure("direct_lcn", 500., 480., 320., .37, "Lat_E_L", .0875, 20.)
+audit_network_field.py:109:            pulse=AcousticExposure("direct_lcn",0.,500.,1000.,.5,"Lat_E_L",onset,onset+300.)
+audit_network_field.py:110:            schedule=ExposureSchedule(spec,pulse,0.,dt,1,round(301./dt))
+audit_network_history.py:16:PULSE=AcousticExposure("direct_lcn",500.,480.,1000.,.5,"Lat_E_L",2000.,2500.)
+audit_network_late_gate.py:20:    pulse = AcousticExposure("direct_lcn",1.,480.,1000.,.5,"Lat_E_L",0.,.1)
+audit_network_motor_clock.py:47:    exp=AcousticExposure("direct_lcn",500.,480.,370. if paired else 1000.,.137 if paired else .5,
+audit_network_population.py:19:EXPOSURE=AcousticExposure("direct_lcn",500.,480.,1000.,.5,"Lat_E_L")
+audit_network_routes.py:44:    return "D_TUS",dict(tus_route_override=route,tus_gain_nS_per_pa=gain,
+audit_network_routes.py:45:                        exposure=AcousticExposure(route,p,freq,1000.,.5,pop,2000.,2500.))
+audit_network_run_clock.py:28:    exposure=AcousticExposure("direct_lcn",500.,480.,1000.,1.,"Lat_E_L",0.,1.)
+audit_network_smoke_v2.py:50:    exposure=AcousticExposure("direct_lcn",500.,480.,1000.,.5,"Lat_E_L")
+audit_network_sources.py:17:    spec=AcousticExposure("direct_lcn",500.,480.,1000.,.5,TARGET,20.,80.)
+run_full_network_rebuild_smoke.py:37:    exposure = AcousticExposure(
+run_tus_route_controls.py:19:    receipt = run_route_controls(

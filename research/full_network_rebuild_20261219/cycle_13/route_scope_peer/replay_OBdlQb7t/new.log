@@ -1,0 +1,32 @@
+{
+  "check_count": 87,
+  "failed_checks": [],
+  "unmatched_full_or_tail_sensitivity": 9,
+  "total_full_or_tail": 30,
+  "max_recurrence_error": "1.3974808104420451e-13",
+  "equal_tau_pairs": [
+    {
+      "target_A": "CFA_L23E_R",
+      "target_B": "IO_L",
+      "common_labels": "off_focus",
+      "equal_tau": true,
+      "equal_N": false,
+      "gain_B_over_A_equal_group_peak": "4/7",
+      "equal_group_full_wave_if_group_peak_scaled": true,
+      "equal_per_cell_and_group_wave": false
+    },
+    {
+      "target_A": "Lat_E_L",
+      "target_B": "Lat_I_local_L",
+      "common_labels": "direct_lcn",
+      "equal_tau": true,
+      "equal_N": false,
+      "gain_B_over_A_equal_group_peak": "225/37",
+      "equal_group_full_wave_if_group_peak_scaled": true,
+      "equal_per_cell_and_group_wave": false
+    }
+  ],
+  "network_runs": 0,
+  "animal_count": 0,
+  "biological_validation": false
+}

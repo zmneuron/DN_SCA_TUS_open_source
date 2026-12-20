@@ -1,0 +1,65 @@
+{
+  "all_default_pathways": 50,
+  "convention": "inclusive group closure and minimal hops, not causal effects or realized paths",
+  "default_positive_pathways": 49,
+  "fictitious_edge_control_only": [
+    "CFA_L23E_R",
+    "Lat_E_L"
+  ],
+  "lat_ancestors_including_self": [
+    "Basket_L",
+    "Golgi_L",
+    "Granule_L",
+    "IO_L",
+    "Ia",
+    "Lat_E_L",
+    "Lat_I_NO_L",
+    "Lat_I_local_L",
+    "MF_L",
+    "PC_L",
+    "Skin",
+    "Stellate_L"
+  ],
+  "paths_from_cfa": {
+    "CFA_I_R": [
+      "CFA_L23E_R",
+      "CFA_I_R"
+    ],
+    "CFA_L23E_R": [
+      "CFA_L23E_R"
+    ],
+    "CFA_L5ET_R": [
+      "CFA_L23E_R",
+      "CFA_L5ET_R"
+    ],
+    "CFA_L6CT_R": [
+      "CFA_L23E_R",
+      "CFA_L6CT_R"
+    ],
+    "MN": [
+      "CFA_L23E_R",
+      "CFA_L5ET_R",
+      "SpIN",
+      "MN"
+    ],
+    "SpIN": [
+      "CFA_L23E_R",
+      "CFA_L5ET_R",
+      "SpIN"
+    ],
+    "TRN_R": [
+      "CFA_L23E_R",
+      "CFA_L6CT_R",
+      "TRN_R"
+    ],
+    "VL_R": [
+      "CFA_L23E_R",
+      "CFA_L6CT_R",
+      "VL_R"
+    ]
+  },
+  "separation": [],
+  "skipped": [
+    "IO_IO"
+  ]
+}

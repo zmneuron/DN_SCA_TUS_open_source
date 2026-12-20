@@ -1,0 +1,8 @@
+target,N,tau_ex_ms,routes,Lat_E_L_reachable_inclusive,Lat_min_hop_chain,VL_R_reachable_inclusive,VL_min_hop_chain
+CFA_L23E_R,64,1,off_focus,False,,True,CFA_L23E_R>CFA_L6CT_R>VL_R
+IO_L,112,1.0,sensory_auditory|off_focus,True,IO_L>Lat_E_L,True,IO_L>Lat_E_L>VL_R
+Lat_E_L,225,1.2,direct_lcn,True,Lat_E_L,True,Lat_E_L>VL_R
+Lat_I_NO_L,112,3.64,direct_lcn,True,Lat_I_NO_L>IO_L>Lat_E_L,True,Lat_I_NO_L>IO_L>Lat_E_L>VL_R
+Lat_I_local_L,37,1.2,direct_lcn,True,Lat_I_local_L>Lat_E_L,True,Lat_I_local_L>Lat_E_L>VL_R
+MF_L,100,2,sensory_auditory,True,MF_L>Lat_E_L,True,MF_L>Lat_E_L>VL_R
+PC_L,360,1.1,off_focus,True,PC_L>Lat_E_L,True,PC_L>Lat_E_L>VL_R

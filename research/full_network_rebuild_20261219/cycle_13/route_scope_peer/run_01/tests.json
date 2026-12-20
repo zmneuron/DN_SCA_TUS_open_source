@@ -1,0 +1,380 @@
+[
+  {
+    "check": "default_graph",
+    "pass_check": true
+  },
+  {
+    "check": "manifest_vs_neural_N",
+    "pass_check": true
+  },
+  {
+    "check": "single_shared_target",
+    "pass_check": true
+  },
+  {
+    "check": "cfa_not_ancestor_of_lat",
+    "pass_check": true
+  },
+  {
+    "check": "cfa_can_reach_vl",
+    "pass_check": true
+  },
+  {
+    "check": "io_can_reach_lat",
+    "pass_check": true
+  },
+  {
+    "check": "synthetic_extra_edge_breaks_separation",
+    "pass_check": true
+  },
+  {
+    "check": "single_Lat_to_VL",
+    "pass_check": true
+  },
+  {
+    "check": "equal_tau_pairs",
+    "pass_check": true
+  },
+  {
+    "check": "no_distinct_targets_same_N_and_tau",
+    "pass_check": true
+  },
+  {
+    "check": "matched_group_cross_diagonal",
+    "pass_check": true
+  },
+  {
+    "check": "naive_equal_cell_does_not_equal_group",
+    "pass_check": true
+  },
+  {
+    "check": "same_timing_summaries_0.1",
+    "pass_check": true
+  },
+  {
+    "check": "different_schedule_0.1",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.1_1.0_A",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.1_1.0_A",
+    "max_error": "5.8286711118362779e-15",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.1_1.0_B",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.1_1.0_B",
+    "max_error": "4.0547928723875078e-15",
+    "pass_check": true
+  },
+  {
+    "check": "primary_equivalence_0.1_full",
+    "pass_check": true
+  },
+  {
+    "check": "primary_internal_difference_0.1",
+    "pass_check": true
+  },
+  {
+    "check": "primary_equivalence_0.1_tail",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.1_1.1_A",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.1_1.1_A",
+    "max_error": "5.0515179884919656e-15",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.1_1.1_B",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.1_1.1_B",
+    "max_error": "3.2751611522624583e-15",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.1_1.2_A",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.1_1.2_A",
+    "max_error": "1.4209226306458365e-15",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.1_1.2_B",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.1_1.2_B",
+    "max_error": "3.1972791431632201e-15",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.1_2_A",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.1_2_A",
+    "max_error": "8.5391566594418575e-15",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.1_2_B",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.1_2_B",
+    "max_error": "8.3286959763200904e-15",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.1_3.64_A",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.1_3.64_A",
+    "max_error": "4.4118073490584236e-14",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.1_3.64_B",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.1_3.64_B",
+    "max_error": "4.2810454157293965e-14",
+    "pass_check": true
+  },
+  {
+    "check": "same_timing_summaries_0.05",
+    "pass_check": true
+  },
+  {
+    "check": "different_schedule_0.05",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.05_1.0_A",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.05_1.0_A",
+    "max_error": "7.4199794414472712e-16",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.05_1.0_B",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.05_1.0_B",
+    "max_error": "3.4040531267741886e-15",
+    "pass_check": true
+  },
+  {
+    "check": "primary_equivalence_0.05_full",
+    "pass_check": true
+  },
+  {
+    "check": "primary_internal_difference_0.05",
+    "pass_check": true
+  },
+  {
+    "check": "primary_equivalence_0.05_tail",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.05_1.1_A",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.05_1.1_A",
+    "max_error": "6.2046386076930369e-15",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.05_1.1_B",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.05_1.1_B",
+    "max_error": "3.9841925616150471e-15",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.05_1.2_A",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.05_1.2_A",
+    "max_error": "2.8080410175247896e-15",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.05_1.2_B",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.05_1.2_B",
+    "max_error": "7.7768905205939288e-16",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.05_2_A",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.05_2_A",
+    "max_error": "3.2969472694137634e-14",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.05_2_B",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.05_2_B",
+    "max_error": "3.2144438898572251e-14",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.05_3.64_A",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.05_3.64_A",
+    "max_error": "1.1363392935523649e-13",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.05_3.64_B",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.05_3.64_B",
+    "max_error": "1.1072100216916490e-13",
+    "pass_check": true
+  },
+  {
+    "check": "same_timing_summaries_0.025",
+    "pass_check": true
+  },
+  {
+    "check": "different_schedule_0.025",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.025_1.0_A",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.025_1.0_A",
+    "max_error": "2.0742949804845555e-14",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.025_1.0_B",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.025_1.0_B",
+    "max_error": "1.7634325335907413e-14",
+    "pass_check": true
+  },
+  {
+    "check": "primary_equivalence_0.025_full",
+    "pass_check": true
+  },
+  {
+    "check": "primary_internal_difference_0.025",
+    "pass_check": true
+  },
+  {
+    "check": "primary_equivalence_0.025_tail",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.025_1.1_A",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.025_1.1_A",
+    "max_error": "1.9497689822238439e-15",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.025_1.1_B",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.025_1.1_B",
+    "max_error": "5.5024826578516264e-15",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.025_1.2_A",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.025_1.2_A",
+    "max_error": "3.2109918487317517e-14",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.025_1.2_B",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.025_1.2_B",
+    "max_error": "2.2784045407519627e-14",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.025_2_A",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.025_2_A",
+    "max_error": "3.3920621037531813e-14",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.025_2_B",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.025_2_B",
+    "max_error": "3.3847619288053078e-14",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.025_3.64_A",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.025_3.64_A",
+    "max_error": "1.3974808104420451e-13",
+    "pass_check": true
+  },
+  {
+    "check": "tail_origin_0.025_3.64_B",
+    "pass_check": true
+  },
+  {
+    "check": "additivity_and_recurrence_0.025_3.64_B",
+    "max_error": "1.3655265865408802e-13",
+    "pass_check": true
+  }
+]
