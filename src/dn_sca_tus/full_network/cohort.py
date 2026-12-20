@@ -272,11 +272,12 @@ class Registry:
                 if sample.unit_id is None:
                     raise ValueError("a registered independent unit is required for biological samples")
             if sample.component is not None:
-                if (sample.modality not in {"synaptic_current", "synaptic_events"}
+                if (sample.modality not in {"synaptic_current", "synaptic_events", "synaptic_summary"}
                         or sample.component not in {"EPSC", "IPSC"}):
                     raise ValueError("unexpected sample component")
-            elif (sample.evidence_label in {"animal", "public-neighbor"}
-                    and sample.modality in {"synaptic_current", "synaptic_events"}):
+            elif (sample.modality == "synaptic_summary"
+                  or (sample.evidence_label in {"animal", "public-neighbor"}
+                      and sample.modality in {"synaptic_current", "synaptic_events"})):
                 raise ValueError("synaptic recordings require an explicit EPSC or IPSC component")
             unit_id = sample.sample_id if sample.unit_id is None else sample.unit_id
             unit = (owner.animal_id, _key(sample.modality), _key(unit_id), sample.component)
@@ -401,6 +402,22 @@ def _ledger_guard(ledger: Path, registry_sha256: str, *, initialize: bool):
         lock.rmdir()
 
 
+def _development_lineage(registry, uses):
+    lineage, used, preparations = [], set(), {}
+    for use in uses:
+        sources = registry.authorize(use.action, use.sample_ids)
+        for source in sources:
+            key = (use.action, source.sample_id)
+            if key in used:
+                raise ValueError("duplicate development sample for action")
+            channel = (use.action, _key(source.modality))
+            if preparations.setdefault(channel, source.preparation) != source.preparation:
+                raise ValueError("mixed preparations across development uses")
+            used.add(key)
+        lineage.append({"action": use.action, "sample_ids": [s.sample_id for s in sources]})
+    return lineage
+
+
 def freeze_holdout(registry: Registry, *, ledger: Path, split: str,
                    endpoints: Iterable[Endpoint], predictions: Iterable[Prediction],
                    uses: Iterable[DevelopmentUse], model_sha256: str,
@@ -433,18 +450,7 @@ def freeze_holdout(registry: Registry, *, ledger: Path, split: str,
     measurement = measurement_policy.payload(targets) if measurement_policy is not None else None
     if measurement_policy is not None:
         measurement_policy.validate_roster(registry)
-    lineage, used, preparations = [], set(), {}
-    for use in uses:
-        sources = registry.authorize(use.action, use.sample_ids)
-        for source in sources:
-            key = (use.action, source.sample_id)
-            if key in used:
-                raise ValueError("duplicate development sample for action")
-            channel = (use.action, _key(source.modality))
-            if preparations.setdefault(channel, source.preparation) != source.preparation:
-                raise ValueError("mixed preparations across development uses")
-            used.add(key)
-        lineage.append({"action": use.action, "sample_ids": [s.sample_id for s in sources]})
+    lineage = _development_lineage(registry, uses)
     for pred in predictions:
         owner = registry.cohort.require(pred.animal_id, split=split)
         if pred.endpoint not in targets or owner in predicted[pred.endpoint]:
@@ -464,6 +470,8 @@ def freeze_holdout(registry: Registry, *, ledger: Path, split: str,
     ledger = Path(ledger)
     ledger.mkdir(parents=True, exist_ok=True)
     with _ledger_guard(ledger, registry.sha256, initialize=True):
+        from .conditional import verify_binding
+        verify_binding(ledger, custody, payload)
         return persist(ledger, split, payload, required, custody)
 
 
@@ -551,6 +559,14 @@ def unblind_holdout(registry: Registry, *, ledger: Path, split: str,
                "evidence_label": registry.cohort.evidence_label, "animal_confirmatory": False,
                "biological_validation": False}
     with _ledger_guard(ledger, registry.sha256, initialize=False):
+        from .conditional import verify_binding
+        verify_binding(ledger, custody, frozen)
+        receipt.update(
+            prediction_type=("conditional_on_independent_measurements"
+                             if frozen["input_receipt_sha256"] else "no_conditional_inputs_declared"),
+            input_receipt_sha256=frozen["input_receipt_sha256"],
+            acoustic_prediction_verified=False,
+        )
         reserve(ledger, split, required, custody, freeze_sha256, receipt)
     try:
         if policy is not None:

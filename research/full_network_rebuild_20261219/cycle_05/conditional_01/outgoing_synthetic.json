@@ -1,0 +1,50 @@
+{
+  "schema": "anonymous-conditional-inputs/1",
+  "seed": 20261219,
+  "artifacts": {
+    "code_sha256": "d336daf5cec1053d08adddbd9adcbf20a3d91ef39430439172c2d59c5fb8c6da",
+    "model_sha256": "db5edda98af10e0a683e439b126528f4947af21dbdab3a0ef1ff84af5de26bd1",
+    "parameters_sha256": "84dea91ccec6d3adc75421eb9b637afb129b110544c153d9d9b95e8a221b7f76",
+    "preprocessing_sha256": "b3b1df356792be5964cc98aaafb61a10301f1abc59df6526d0baed068d806817"
+  },
+  "units": {
+    "EPSC.event_rate": "Hz",
+    "EPSC.mean_abs_peak": "pA",
+    "IPSC.event_rate": "Hz",
+    "IPSC.mean_abs_peak": "pA",
+    "passive.input_resistance": "MOhm"
+  },
+  "targets": {
+    "firing_rate_hz": "Hz"
+  },
+  "rows": {
+    "1032e92d613dcfd84b60d4ade30254ae": {
+      "EPSC.event_rate": 5.0,
+      "EPSC.mean_abs_peak": 11.0,
+      "IPSC.event_rate": 4.0,
+      "IPSC.mean_abs_peak": 13.0,
+      "passive.input_resistance": 42.0
+    },
+    "3eb1e380af897b9b50d7162bae1531fb": {
+      "EPSC.event_rate": 6.0,
+      "EPSC.mean_abs_peak": 11.0,
+      "IPSC.event_rate": 5.0,
+      "IPSC.mean_abs_peak": 13.0,
+      "passive.input_resistance": 43.0
+    },
+    "4ed02bd2fecefd2786a2fe5627d0cac0": {
+      "EPSC.event_rate": 3.0,
+      "EPSC.mean_abs_peak": 11.0,
+      "IPSC.event_rate": 2.0,
+      "IPSC.mean_abs_peak": 13.0,
+      "passive.input_resistance": 40.0
+    },
+    "99d09cbc0e656f2c5f77b85ef972edb7": {
+      "EPSC.event_rate": 4.0,
+      "EPSC.mean_abs_peak": 11.0,
+      "IPSC.event_rate": 3.0,
+      "IPSC.mean_abs_peak": 13.0,
+      "passive.input_resistance": 41.0
+    }
+  }
+}

@@ -1,0 +1,333 @@
+"""Custodian-side conditional prediction. This module never reads spontaneous recordings.
+
+Stage 1 pins sources and algorithms before measurement access. Stage 2 sends
+only anonymous input medians. Stage 3 commits both splits before disclosure.
+Keep the ledger, custody files and originals outside the predictor's access.
+File checks cannot attest physical separation or actual model execution.
+"""
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass
+from hashlib import sha256
+import math
+from pathlib import Path
+from secrets import token_hex
+from statistics import median
+from types import MappingProxyType
+from typing import Mapping
+
+from .cohort import (
+    DevelopmentUse, Endpoint, HOLDOUTS, Prediction, Registry, _development_lineage,
+    _digest, _key, _ledger_guard, _number, _required, _sha, _value, freeze_holdout,
+)
+from .custody import Custody, _match, _read, write_once
+from .measurements import SpikePolicy, _check_row, exact_rows
+
+FEATURE_HEADER = (
+    "sample_id", "animal_id", "unit_id", "split", "condition", "evidence_label",
+    "preparation", "identity_status", "nucleus", "laterality", "cell_class",
+    "temperature_C", "recording_mode", "component", "holding_mV", "duration_ms",
+    "original_sha256", "preprocessing_sha256", "feature", "unit", "value",
+)
+PASSIVE = MappingProxyType({"input_resistance": "MOhm", "capacitance": "pF", "tau": "ms"})
+SYNAPTIC = MappingProxyType({"event_rate": "Hz", "mean_abs_peak": "pA", "mean_abs_charge": "pC",
+                              "rise": "ms", "decay": "ms", "iei_cv": "1"})
+ALGORITHMS = ("code_sha256", "model_sha256", "parameters_sha256", "preprocessing_sha256")
+PLAN = "inputs.plan.json"
+ACCESS = "inputs.opened.json"
+ISSUED = "inputs.issued.json"
+BOUND = "inputs.bound.json"
+
+
+@dataclass(frozen=True)
+class Channel:
+    """One acquisition protocol. EPSC and IPSC summaries retain separate clocks."""
+    name: str
+    features: tuple[str, ...]
+    duration_ms: float
+    holding_mV: float | None = None
+
+    def __post_init__(self):
+        if self.name not in {"passive", "EPSC", "IPSC"}:
+            raise ValueError("only independent passive membrane and synaptic measurements are allowed")
+        object.__setattr__(self, "features", tuple(self.features))
+        if (not self.features or len(set(self.features)) != len(self.features)
+                or set(self.features) - self.units.keys() or _number(self.duration_ms) <= 0):
+            raise ValueError("invalid input feature list or acquisition duration")
+        if self.name == "passive":
+            if self.holding_mV is not None:
+                raise ValueError("no voltage clamp holding value for passive current clamp")
+        else:
+            _number(self.holding_mV)
+
+    @property
+    def units(self):
+        return PASSIVE if self.name == "passive" else SYNAPTIC
+
+    @property
+    def pair(self):
+        if self.name == "passive":
+            return "passive_intrinsic", None
+        return "synaptic_summary", self.name
+
+
+def _layout(ledger, custody):
+    if type(custody) is not Custody:
+        raise ValueError("a separate custodian is required for conditional predictions")
+    ledger = Path(ledger).resolve()
+    root = custody.location
+    if ledger == root or ledger in root.parents or root in ledger.parents:
+        raise ValueError("keep study files separate from protected custody")
+    return ledger, root
+
+
+def _roster(registry, policy, channels):
+    pairs = {ch.pair:ch.name for ch in channels}
+    if not pairs or len(pairs) != len(channels):
+        raise ValueError("require unique declared channels")
+    owners = {a.animal_id for a in registry.cohort.animals if a.split in HOLDOUTS}
+    if not owners or registry.cohort.evidence_label not in {"animal", "synthetic", "public-neighbor"}:
+        raise ValueError("no eligible registered holdout")
+    rows = {owner:{ch.name:[] for ch in channels} for owner in sorted(owners)}
+    for sample in registry.samples:
+        if sample.animal_id not in rows:
+            continue
+        key = (_key(sample.modality), sample.component)
+        if key not in pairs:
+            continue
+        if (sample.modality != key[0] or sample.identity_status != "confirmed"
+                or sample.preparation != policy.preparation):
+            raise ValueError("ambiguous feature identity or preparation")
+        rows[sample.animal_id][pairs[key]].append(sample.sample_id)
+    if any(not ids for entry in rows.values() for ids in entry.values()):
+        raise ValueError("incomplete conditional inputs for the registered roster")
+    return rows
+
+
+def freeze_inputs(registry: Registry, *, ledger: Path, custody: Custody,
+                  measurement_policy: SpikePolicy, channels, endpoint_names, uses,
+                  code_sha256, model_sha256, parameters_sha256, preprocessing_sha256, seed: int) -> str:
+    """Custodian freezes one protocol for all splits, without opening recordings."""
+    ledger, root = _layout(ledger, custody)
+    required = _required(registry, custody)
+    if type(seed) is not int or not 0 <= seed < 2**64:
+        raise ValueError("invalid prediction seed")
+    if type(measurement_policy) is not SpikePolicy:
+        raise ValueError("spike measurement contract required")
+    measurement_policy.validate_roster(registry)
+    endpoints = {e.name:asdict(e) for e in measurement_policy.endpoints(endpoint_names)}
+    channels = tuple(channels)
+    if any(type(c) is not Channel for c in channels):
+        raise ValueError("unrecognized input channel")
+    records = _roster(registry, measurement_policy, channels)
+    plan = {
+        "schema":"conditional-plan/1", "ledger_sha256":_sha(str(ledger)),
+        "custody_sha256":custody.identity, "registry_sha256":registry.sha256,
+        "splits":required, "uses":_development_lineage(registry, uses),
+        "code_sha256":_digest(code_sha256), "model_sha256":_digest(model_sha256),
+        "parameters_sha256":_digest(parameters_sha256), "preprocessing_sha256":_digest(preprocessing_sha256),
+        "seed":seed, "channels":[asdict(c) for c in channels],
+        "endpoints":endpoints, "measurement":measurement_policy.payload(endpoints),
+        "records":records, "aggregator":"median_of_independent_cells_for_each_channel",
+        "score":"equal_mouse_mae", "evidence_label":registry.cohort.evidence_label,
+    }
+    ledger.mkdir(parents=True, exist_ok=True)
+    with _ledger_guard(ledger, registry.sha256, initialize=True):
+        if any((d/name).exists() for d in (ledger,root)
+               for name in (PLAN, ACCESS, ISSUED, BOUND, "protocol.json", "joint.json")):
+            raise ValueError("plan or predictions already frozen")
+        root.mkdir(parents=True,exist_ok=True)
+        digest = write_once(root/PLAN,plan)
+        write_once(ledger/PLAN,{"sha256":digest})
+        return digest
+
+
+def _plan(ledger, custody, registry_digest, digest):
+    ledger, root = _layout(ledger, custody)
+    plan = _read(root/PLAN)
+    if (_digest(digest) != _sha(plan) or plan["ledger_sha256"] != _sha(str(ledger))
+            or plan["registry_sha256"] != registry_digest or plan["custody_sha256"] != custody.identity):
+        raise ValueError("conditional plan, registry, custody or ledger changed")
+    _match(ledger/PLAN, {"sha256":digest}, False)
+    return plan
+
+
+def _features(path, registry, sample, channel, policy, preprocessing):
+    data = Path(path).read_bytes()
+    if sha256(data).hexdigest() != sample.source_sha256:
+        raise ValueError("conditional measurement source mismatch")
+    result = {}
+    identity = None
+    for row in exact_rows(data, FEATURE_HEADER):
+        _check_row(registry,sample,row)
+        fixed = tuple(row[k] for k in FEATURE_HEADER[:-3])
+        if identity is None:
+            identity = fixed
+        if identity != fixed:
+            raise ValueError("one feature file cannot mix acquisition conditions")
+        passive = channel.name == "passive"
+        mode = "current_clamp" if passive else "voltage_clamp"
+        if (row["recording_mode"] != mode or row["component"] != (sample.component or "")
+                or _digest(row["preprocessing_sha256"]) != preprocessing
+                or _digest(row["original_sha256"]) != sample.original_sha256
+                or any(row[k] != getattr(policy,k) for k in ("nucleus","laterality","cell_class"))
+                or not policy.min_temperature_C <= _number(float(row["temperature_C"])) <= policy.max_temperature_C
+                or _number(float(row["duration_ms"])) != channel.duration_ms
+                or (passive and row["holding_mV"])
+                or (not passive and _number(float(row["holding_mV"])) != channel.holding_mV)):
+            raise ValueError("independent input conflicts with frozen protocol")
+        key = row["feature"]
+        if key not in channel.features or row["unit"] != channel.units[key] or key in result:
+            raise ValueError("unexpected, duplicated or incorrectly scaled input")
+        x = _number(float(row["value"]))
+        if x < 0 or (x == 0 and key not in {"event_rate","iei_cv"}):
+            raise ValueError("measurement outside its domain")
+        if key == "event_rate":
+            count = x * channel.duration_ms / 1000.
+            if not math.isfinite(count) or abs(count-round(count)) > 1e-8:
+                raise ValueError("event rate conflicts with integer count and frozen duration")
+        result[key] = x
+    if set(result) != set(channel.features):
+        raise ValueError("incomplete recording features")
+    if "event_rate" in result:
+        n = round(result["event_rate"]*channel.duration_ms/1000.)
+        if (not n and len(result)>1) or (n<3 and "iei_cv" in result):
+            raise ValueError("statistics undefined for this event count")
+    return result
+
+
+def issue_inputs(registry: Registry, *, ledger: Path, custody: Custody, plan_sha256: str,
+                 files: Mapping[str, Path]) -> dict:
+    """Reserve once, then export de-identified medians. Never export the crosswalk."""
+    ledger, root = _layout(ledger,custody)
+    with _ledger_guard(ledger,registry.sha256,initialize=False):
+        plan = _plan(ledger,custody,registry.sha256,plan_sha256)
+        expected = {s for rows in plan["records"].values() for ids in rows.values() for s in ids}
+        files = dict(files)
+        if set(files) != expected:
+            raise ValueError("unexpected feature roster")
+        if any((root/name).exists() for name in (ACCESS, ISSUED, BOUND, "inputs.failed.json","protocol.json")):
+            raise ValueError("conditional inputs already attempted or locked")
+        write_once(root/ACCESS,{"plan_sha256":plan_sha256})
+    try:
+        policy = SpikePolicy(**plan["measurement"]["settings"])
+        channels = [Channel(**c) for c in plan["channels"]]
+        tokens, values = {}, {}
+        for owner, recordings in plan["records"].items():
+            token = token_hex(16)
+            if token in tokens:
+                raise ValueError("duplicate blind code")
+            tokens[token] = owner
+            row = {}
+            for ch in channels:
+                summaries = [_features(files[s],registry,registry.resolve(s),ch,policy,
+                                       plan["preprocessing_sha256"]) for s in recordings[ch.name]]
+                for key in ch.features:
+                    row[f"{ch.name}.{key}"] = _number(median(obs[key] for obs in summaries))
+            values[token] = row
+        packet = {
+            "schema":"anonymous-conditional-inputs/1", "seed":plan["seed"],
+            "artifacts":{k:plan[k] for k in ALGORITHMS},
+            "units":{f"{c.name}.{k}":c.units[k] for c in channels for k in c.features},
+            "targets":{k:e["unit"] for k,e in plan["endpoints"].items()},
+            "rows":{t:values[t] for t in sorted(values)},
+        }
+        issue = {"plan_sha256":plan_sha256,"packet_sha256":_sha(packet),"mapping":tokens}
+        write_once(root/ISSUED,issue)
+        return packet
+    except Exception as exc:
+        write_once(root/"inputs.failed.json",{"plan_sha256":plan_sha256,"error":type(exc).__name__})
+        raise
+
+
+def prediction_response(packet: dict, predictions: Mapping, *, artifacts: Mapping[str,Path]) -> dict:
+    """Predictor-side envelope. Verify artifact bytes, without requesting animal metadata."""
+    if packet.get("schema") != "anonymous-conditional-inputs/1" or set(artifacts) != set(ALGORITHMS):
+        raise ValueError("expected an anonymous feature packet and four frozen algorithm files")
+    actual = {k:sha256(Path(v).read_bytes()).hexdigest() for k,v in artifacts.items()}
+    if actual != packet["artifacts"]:
+        raise ValueError("algorithm version differs from plan")
+    return {"schema":"conditional-response/1", "packet_sha256":_sha(packet),
+            "seed":packet["seed"], "artifacts":actual, "predictions":dict(predictions)}
+
+
+def _issued(root, plan, digest):
+    _match(root/ACCESS, {"plan_sha256":digest}, False)
+    issued = _read(root/ISSUED)
+    owners = list(issued["mapping"].values())
+    if (issued.get("plan_sha256") != digest or len(owners) != len(set(owners))
+            or set(owners) != set(plan["records"]) or (root/"inputs.failed.json").exists()):
+        raise ValueError("conditional release provenance conflict")
+    return issued
+
+
+def seal_predictions(registry: Registry, *, ledger: Path, custody: Custody,
+                     plan_sha256: str, response: dict) -> dict[str, str]:
+    """Receive one response for the combined anonymous roster before any unblinding."""
+    ledger, root = _layout(ledger,custody)
+    with _ledger_guard(ledger,registry.sha256,initialize=False):
+        plan = _plan(ledger,custody,registry.sha256,plan_sha256)
+        issued = _issued(root, plan, plan_sha256)
+        if any((root/name).exists() for name in (BOUND,"inputs.submitted.json","protocol.json")):
+            raise ValueError("conditional prediction already submitted")
+        token = {"plan_sha256":plan_sha256, "issued_sha256":_sha(issued)}
+        write_once(root/"inputs.submitted.json",token)
+        try:
+            if (type(response) is not dict or set(response) !=
+                    {"schema","packet_sha256","seed","artifacts","predictions"}
+                    or response["schema"] != "conditional-response/1"
+                    or response["packet_sha256"] != issued["packet_sha256"]
+                    or type(response["seed"]) is not int or response["seed"] != plan["seed"]
+                    or response["artifacts"] != {k:plan[k] for k in ALGORITHMS}
+                    or type(response["predictions"]) is not dict
+                    or response["predictions"].keys() != issued["mapping"].keys()):
+                raise ValueError("response does not match the frozen feature packet")
+            by_split = {s:{name:{} for name in plan["endpoints"]} for s in plan["splits"]}
+            for blind_id,values in response["predictions"].items():
+                if type(values) is not dict or values.keys() != plan["endpoints"].keys():
+                    raise ValueError("prediction endpoints differ from plan")
+                owner = issued["mapping"][blind_id]
+                split = registry.cohort.split_for(owner)
+                for name,x in values.items():
+                    by_split[split][name][owner] = _value(Endpoint(**plan["endpoints"][name]),x)
+            binding = {**token, "response_sha256":_sha(response),
+                       "predictions_sha256":{s:_sha(v) for s,v in by_split.items()},
+                       "independent_custody_verified":False, "algorithm_execution_verified":False,
+                       "biological_validation":False}
+            bound = write_once(root/BOUND,binding)
+        except Exception as exc:
+            write_once(root/"inputs.prediction_failed.json",{**token,"error":type(exc).__name__})
+            raise
+    keys = {}
+    for split,rows in by_split.items():
+        keys[split] = freeze_holdout(
+            registry, ledger=ledger, custody=custody, split=split, input_receipt_sha256=bound,
+            endpoints=[Endpoint(**fields) for fields in plan["endpoints"].values()],
+            uses=[DevelopmentUse(**use) for use in plan["uses"]],
+            predictions=[Prediction(owner,name,x) for name,values in rows.items() for owner,x in values.items()],
+            model_sha256=plan["model_sha256"], preprocessing_sha256=plan["preprocessing_sha256"],
+            measurement_policy=SpikePolicy(**plan["measurement"]["settings"]),
+        )
+    return keys
+
+
+def verify_binding(ledger, custody, payload):
+    """Both freezing and single-use disclosure must match the same protected receipt."""
+    pinned = (ledger/PLAN).exists() or (custody is not None and (custody.location/PLAN).exists())
+    digest = payload["input_receipt_sha256"]
+    if not pinned and digest is None:
+        return
+    if not pinned or digest is None:
+        raise ValueError("missing protected conditional receipt or undeclared feature access")
+    ledger, root = _layout(ledger, custody)
+    binding = _read(root/BOUND)
+    if _digest(digest) != _sha(binding):
+        raise ValueError("conditional receipt changed")
+    plan = _plan(ledger,custody,payload["registry_sha256"],binding["plan_sha256"])
+    issued = _issued(root, plan, binding["plan_sha256"])
+    _match(root/"inputs.submitted.json",{"plan_sha256":_sha(plan),"issued_sha256":_sha(issued)},False)
+    if (_sha(issued) != binding["issued_sha256"] or (root/"inputs.prediction_failed.json").exists()
+            or any(plan[k] != payload[k] for k in ("uses","model_sha256","preprocessing_sha256",
+                                                    "measurement","endpoints","evidence_label"))
+            or _sha(payload["predictions"]) != binding["predictions_sha256"].get(payload["split"])):
+        raise ValueError("prediction or declared use differs from the fixed input lineage")

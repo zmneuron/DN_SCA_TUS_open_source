@@ -1,0 +1,14 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____________ test_unbound_input_receipt_cannot_label_a_prediction _____________
+tests/unit/test_full_network_holdout_access.py:201: in test_unbound_input_receipt_cannot_label_a_prediction
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________ test_first_fragment_replacement_caught_before_joint_commit __________
+tests/unit/test_full_network_holdout_access.py:214: in test_first_fragment_replacement_caught_before_joint_commit
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_holdout_access.py::test_unbound_input_receipt_cannot_label_a_prediction
+FAILED tests/unit/test_full_network_holdout_access.py::test_first_fragment_replacement_caught_before_joint_commit
+2 failed, 16 deselected in 0.26s

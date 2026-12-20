@@ -83,16 +83,25 @@ def _pairing(ledger, custody, protocol_hash, *, initialize):
     _match(root/"protocol.json", {"protocol_sha256":protocol_hash}, initialize)
 
 
-def _joint_freeze(ledger, protocol, required):
+def _fragment(ledger, split, protocol, custody):
+    path = ledger / f"{split}.freeze.json"
+    if not path.is_file():
+        raise ValueError("all registered holdouts must be frozen before access")
+    frozen = _read(path)
+    if frozen.get("protocol_sha256") != protocol or frozen.get("split") != split:
+        raise ValueError("sibling split protocol mismatch")
+    digest = _sha(frozen)
+    if path.read_bytes() != _encoded(frozen):
+        raise ValueError("noncanonical or altered frozen predictions")
+    root = custody.location if custody else ledger
+    _match(root / f"{split}.pin.json", {"sha256": digest}, False)
+    return digest
+
+
+def _joint_freeze(ledger, protocol, required, custody):
     entries={}
     for split in required:
-        path=ledger/f"{split}.freeze.json"
-        if not path.is_file():
-            raise ValueError("all registered holdouts must be frozen before access")
-        frozen=_read(path)
-        if frozen.get("protocol_sha256")!=protocol or frozen.get("split")!=split:
-            raise ValueError("sibling split protocol mismatch")
-        entries[split]=hashlib.sha256(path.read_bytes()).hexdigest()
+        entries[split]=_fragment(ledger,split,protocol,custody)
     return {"schema":"joint-holdout/1","protocol_sha256":protocol,"splits":entries}
 
 
@@ -101,18 +110,23 @@ def persist(ledger, split, payload, required, custody):
         raise ValueError("cannot freeze predictions after unblinding")
     if (ledger/f"{split}.freeze.json").exists():
         raise ValueError("ledger entry already exists for this split")
-    shared = {k:v for k,v in payload.items() if k not in {"split","predictions","input_receipt_sha256"}}
+    shared = {k:v for k,v in payload.items() if k not in {"split","predictions"}}
     protocol = dict(shared, ledger_sha256=_sha(str(ledger.resolve())), required_splits=required,
                     custody_sha256=custody.identity if custody else None)
     protocol_hash = _sha(protocol)
+    for other in required:
+        if (ledger / f"{other}.freeze.json").exists():
+            _fragment(ledger, other, protocol_hash, custody)
     _pairing(ledger,custody,protocol_hash,initialize=True)
     _match(ledger/"protocol.json",protocol,True)
     if (ledger/"joint.json").exists():
         raise ValueError("joint freeze already exists")
     record=dict(payload,protocol_sha256=protocol_hash)
     fragment_hash=write_once(ledger/f"{split}.freeze.json",record)
+    root = custody.location if custody else ledger
+    write_once(root / f"{split}.pin.json", {"sha256":fragment_hash})
     if all((ledger/f"{s}.freeze.json").is_file() for s in required):
-        joint=_joint_freeze(ledger,protocol_hash,required)
+        joint=_joint_freeze(ledger,protocol_hash,required,custody)
         write_once(ledger/"joint.json",joint)
         if custody:
             write_once(custody.location/"joint.json",joint)
@@ -130,12 +144,14 @@ def reserve(ledger, split, required, custody, digest, receipt):
         raise ValueError("unregistered ledger, custodian or split roster")
     protocol_hash=_sha(protocol)
     _pairing(ledger,custody,protocol_hash,initialize=False)
-    joint=_joint_freeze(ledger,protocol_hash,required)
+    joint=_joint_freeze(ledger,protocol_hash,required,custody)
     _match(ledger/"joint.json",joint,False)
     if joint["splits"][split]!=digest:
         raise ValueError("freeze digest mismatch inside lock")
     if custody:
         _match(custody.location/"joint.json",joint,False)
+        if spent(custody.location,split):
+            raise ValueError("disclosure already attempted in protected custody")
     if split=="final_confirmatory" and "held_out" in required:
         if (not (ledger/"held_out.opened.json").is_file() or
                 not (ledger/"held_out.scores.json").is_file() or
@@ -145,7 +161,11 @@ def reserve(ledger, split, required, custody, digest, receipt):
             if _read(ledger/f"held_out.{sheet}.json").get("freeze_sha256")!=joint["splits"]["held_out"]:
                 raise ValueError("invalid earlier disclosure")
         if custody:
-            _match(custody.location/"held_out.scores.json",_read(ledger/"held_out.scores.json"),False)
+            if (custody.location/"held_out.failed.json").exists():
+                raise ValueError("earlier protected disclosure failed")
+            for sheet in ("opened", "scores"):
+                name = f"held_out.{sheet}.json"
+                _match(custody.location/name,_read(ledger/name),False)
     receipt.update(protocol_sha256=protocol_hash,joint_sha256=_sha(joint),
                    separate_custody=bool(custody),external_custody_verified=False)
     if custody:

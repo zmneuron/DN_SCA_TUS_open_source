@@ -195,3 +195,23 @@ def test_measured_cohort_without_protected_root_cannot_reveal(tmp_path):
     with pytest.raises(ValueError,match="custodian"):
         put(tmp_path,measured)
     assert not list(tmp_path.iterdir())
+
+
+def test_unbound_input_receipt_cannot_label_a_prediction(tmp_path):
+    with pytest.raises(ValueError):
+        put(tmp_path,study(),input_receipt_sha256=h("arbitrary"))
+    assert not (tmp_path/"held_out.freeze.json").exists()
+
+
+def test_first_fragment_replacement_caught_before_joint_commit(tmp_path):
+    from dn_sca_tus.full_network.cohort import Custody
+    ledger=tmp_path/"ledger"
+    custody=Custody(tmp_path/"protected","test")
+    r=study()
+    put(ledger,r,custody=custody)
+    path=ledger/"held_out.freeze.json"
+    path.write_bytes(path.read_bytes().replace(b'10.0',b'11.0'))
+    with pytest.raises(ValueError):
+        put(ledger,r,"final_confirmatory",custody=custody)
+    assert not (ledger/"joint.json").exists()
+    assert not (ledger/"final_confirmatory.freeze.json").exists()
