@@ -73,3 +73,7 @@
 [独立审查原稿](cycle_05/cohort_peer2/REVIEW_zh.md)中的两项关键风险是发包后替换盲码、同鼠第二枚细胞因模态拼写错误被遗漏。[历史复算](cycle_05/logs/cohort_peer2_01.txt)复现 45 个测试与对照，未把重复观察作为更多证据。当前按首次发包时另存的摘要核验，主动拒绝错误模态，独立记录时钟、样本来源和事件计数，保留未验证来源及执行标志。[最新条件演示](cycle_05/conditional_02/receipt.json)仅以两个事件率相加检验接口，预测误差没有生理含义。自发记录、训练重放和留出条件特征是三种独立权限。[操作与边界](../../models/full_network/animal_data_templates/README.md)包括仍需独立托管的项目。
 
 [路线二次反例](cycle_04/drive_peer2/README.md)给出相同靶群的单、双脉冲在 2 ms 内同时匹配累计峰值与全群电导面积，尖峰和末梢相同，消费正格数 225 对 450。此现象只适用于该窗口和夹具。[主代理复算](cycle_04/logs/drive_peer2_03.txt)同时核对 150 项文件和 144 项判据。另有末格未消费、不同 PRF 在同一格平均后混叠，以及 0.5 ms 交换块漏掉窄指令的反例。比较路径时必须保存实际神经时钟下可用的输入。
+
+## 后足与外侧核的结构限制
+
+[独立行为审查](cycle_06/behavior_peer/README.md)、[逐 GID 有向最短路](cycle_06/motor_paths_01/sparse_paths.csv)与[三种子扰动](cycle_06/motor_paths_01/observations.csv)一致。固定图中 Lat_E_L 经 VL_R 和 CFA_L5ET_R 只能到达左前肢前伸和屈曲两池，共 16/128 个运动神经元。至其余三肢为零，双后足 Ia、Skin 至 Lat_E_L 也为零。IPN 和局部脊髓路径存在。切断 Lat_to_VL 或 CFA_L5_to_SpIN 后，合成偏置扰动的 MN 输出差异全部消失。观察只限制本图、给定驱动与任务，不能将缺路视为真实小鼠解剖阴性证据。拒绝根据预期行为结果新增投射。
