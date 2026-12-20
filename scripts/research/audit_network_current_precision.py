@@ -62,8 +62,8 @@ def cases():
     yield "unresolved_mean",[2.**36,0.,0.],10,0,30,30,False
     yield "unresolved_integral",[2.**35],100,0,100,100,False
     yield "accumulated",np.tile([2.**22,0.,0.],3000),10,0,30,90000,False
-    yield "future_extreme",[1.5,0.,3.,-6.,1.e308],25,0,100,100,True
-    yield "future_zero",[1.5,0.,3.,-6.,0.],25,0,100,100,True
+    yield "future_extreme",[1.5,0.,3.,-6.,1.e308],25,0,100,100,False
+    yield "future_zero",[1.5,0.,3.,-6.,0.],25,0,100,100,False
 
 
 def q(x):
@@ -127,6 +127,11 @@ def grids(folder):
                           rejection=str(exc),error_type=type(exc).__name__)
         rows[key]=record
         npz(folder/(key+".npz"),**arr)
+    for key in ("future_extreme","future_zero"):
+        row=rows[key]
+        with np.load(folder/(key+".npz"),allow_pickle=False) as z:
+            causal=row["accepted"] and z["observed"].tobytes()==np.array([-.375],dtype="<f8").tobytes()
+        row.update(causal=causal,passed=row["passed"] and causal)
     return rows
 
 
@@ -178,7 +183,7 @@ def parts():
     return rows
 
 
-def native_cases():
+def native_cases(match_old=False):
     for key,v,p,o,h,span,_ in cases():
         if key.startswith("cycle_"):
             yield key,v,p,span,span//100+5
@@ -188,13 +193,21 @@ def native_cases():
             v=np.full(n,c["amplitude_pA"])
             v[0]*=-1
             yield key,v,100,n*100,n+1
+    if match_old:
+        from network_rescore import verify_inputs
+        prior=BASE/"native_before_01"
+        verify_inputs(prior,"a69b60650d1085294b403f88d0fcc068a0e6b9a9c412a1d2527727cb48e77965")
+        for key in ["cycle_10","cycle_20","cycle_30"]:
+            with np.load(prior/key/"capture.npz",allow_pickle=False) as z:
+                cmd=z["received"]
+            yield "same_"+key,-cmd[1:-4],100,(len(cmd)-5)*100,len(cmd)
 
 
-def native(folder):
+def native(folder,match_old):
     rows={}
     harness=FullNetworkRunner(build_default_manifest(),seed=RUN_SEED,dt_ms=.1,exchange_ms=.5,
                               mode="MP",membrane_solver="euler")
-    for key,v,p,span,n in native_cases():
+    for key,v,p,span,n in native_cases(match_old):
         d=CurrentDrive(prepare(v,p,0,100,span),TARGET,0)
         row=dict(source_us=p,span_us=span,ticks=n)
         dest=fresh(folder/key)
@@ -222,13 +235,14 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--native",action="store_true")
+    parser.add_argument("--match-old",action="store_true")
     args=parser.parse_args()
     folder=fresh(args.output)
     cfg=context(__file__,BASE/"charge_decision.md",BASE/"replay_precision_protocol.md",
                 OLD/"probe.json",OLD/"binary.json",OLD.parent/"SHA256SUMS")
     if args.native:
         cfg.update(scope="synthetic native capture only, awaiting independent scoring",seed=RUN_SEED,
-                   native=native(folder),condition="D_sham",target=TARGET,local_id=0)
+                   native=native(folder,args.match_old),condition="D_sham",target=TARGET,local_id=0)
         ok=all(row["accepted"] for row in cfg["native"].values())
         cfg.update(all_completed=ok)
     else:
