@@ -130,6 +130,7 @@ def verify_backend(manifest: FullNetworkManifest, net: NeuralCircuit,
     _check(topology == cfg["default_graph_sha256"], "frozen address hash")
     fields.update(verify_initial(manifest,net,par))
     return {**fields,"topology_sha256": topology,"manifest_scaffold_sha256":manifest.scaffold_sha256,
+            "rate_filter_initial_Hz":par["rate_filter_initial_Hz"], "slow_rate_tau_ms":par["slow_rate_tau_ms"],
             "structure_seed":net.structure_seed, "registered_pairs":manifest.registered_core_edges,
             "engineered_pairs":len(net.edges)-manifest.registered_core_edges,
             "effective_synapses_sha256":sha256(net._paths.astype("<f8").tobytes()).hexdigest(),

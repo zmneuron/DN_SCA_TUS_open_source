@@ -23,6 +23,7 @@ from .contract import validate_manifest, verify_backend
 from .behavior import BehaviorMetrics
 from .ports import observe_meta
 from .source_ports import verify_sources
+from .terminal import Projection
 from .motor import CommandClock, MotorRecorder
 from .replay import CurrentDrive, verify_delivery
 from .disease import DiseaseProfile, resolve_hypothesis
@@ -75,6 +76,7 @@ class RunReceipt:
     terminal_scope: str = "terminal_dose full run, terminal_window arrivals [start,stop), area (start,stop]"
     biological_validation: bool = False
     animal_count: int = 0
+    terminal_projection: Mapping[str, object] | None = None
 
 
 @dataclass(frozen=True)
@@ -222,6 +224,7 @@ class FullNetworkRunner:
         backend = self._backend(overrides, intrinsic)
         try:
             self._verify_backend_settings(backend)
+            projection = Projection.capture(backend)
             wave_info=None
             if record_inputs:
                 backend.track_port_sources(source_start)
@@ -269,6 +272,9 @@ class FullNetworkRunner:
                 metadata["source_split"] = verify_sources(backend,events,schedule,stats,sources,source_start)
             if wave_info is not None:
                 delivered, excluded = verify_delivery(current_drive,backend,events,trace,wave_info)
+            total = backend.terminal_dose()
+            window = backend.terminal_dose(window=True)
+            diagnostics = projection.check(backend,events,source_start,n_ticks,total,window)
             receipt = RunReceipt(port_observation=metadata,waveform_drive=wave_info,
                 model_id=self.manifest.model_id,condition=condition.name,seed=self.seed,
                 duration_ms=float(duration_ms), manifest_total_cells=self.manifest.total_cells,
@@ -279,8 +285,8 @@ class FullNetworkRunner:
                 disease_status=("healthy_reference" if not disease else
                                 "profiled_hypothesis" if hypothesis else "unparameterized_neutral"),
                 tus_route=route,tus_gain_nS_per_pa=float(tus_gain_nS_per_pa),n_spikes=len(times),
-                terminal_dose=backend.terminal_dose(),behavior=behavior,
-                terminal_window=backend.terminal_dose(window=True),
+                terminal_dose=total,behavior=behavior,
+                terminal_window=window,terminal_projection=diagnostics,
                 terminal_window_ms=[float(observation_start_ms),float(duration_ms)],
                 numerics=backend.numerical_status(),
                 tus_active_blocks=delivery["active_blocks"],tus_active_time_fraction=delivery["active_time_fraction"],

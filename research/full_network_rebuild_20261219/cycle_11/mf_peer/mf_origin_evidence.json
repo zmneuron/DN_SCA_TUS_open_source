@@ -1,0 +1,1306 @@
+{
+  "commit": "a5de3c23f8f5e753cb42b97bf596347131f03ddf",
+  "method": "static topology and passive bounds only; no model imports or simulation",
+  "biological_validation": false,
+  "direct_mf_pc_pair_sha256": "e2e4300bcb86ea076482a47d8bebdf1b73140f8a7b36cf3b659013c5588c83ba",
+  "source_sha256_by_commit_path": {
+    "4400922c6f7a497b36943f8daa556b1391dc9c68:src/dn_sca_tus/full_network/backend/neural_parameters.json": "b0b060e8595833bdb100c1c03f2becb054e008cc70fc944b6ddd7ba416fbfa23",
+    "97a6f3d1a066acdc7713f0d11b51bf7ac1139a47:src/dn_sca_tus/full_network/backend/neural_parameters.json": "0f1ab174eaab45bf8a01a0ed316eaf0c4abf98424380a6ce9d38b2b5bc144883",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:assets/scaffolds/dentate_nucleus_normal_v2.hdf5": "a9278cba20d120111c9caa5badb98257f9e3b899da37d92482e6218a52f66b6d",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:docs/FINAL_FULL_NETWORK_REBUILD_SPEC.md": "5d60dcaf77e3ef5d79f144d4b21ab380a20847d049c79c3bcef552938cd95dd7",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:docs/current_model_architecture.md": "b414e6960d8221df2273d77fe03da6f4c59caf40e55dae2bd2547b5c52a7798f",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:healthy_mouse_closed_loop/docs/neural.md": "3b0db20d967069a1c21126535d10a406d2d134fb00377b83f7161a0d449cdaee",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:healthy_mouse_closed_loop/model/neural.py": "1a8949ef562ce3bf634388a96e188a9526f7c737c432c2092cab6d988ad99b16",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:healthy_mouse_closed_loop/model/neural_kernel.c": "ff764aca0c2c036b7c9ec99f55ef79be29f188f185283d05a885974849141230",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:healthy_mouse_closed_loop/model/neural_parameters.json": "35852067c8b61d37d973e56ed08154c507d69c6820817485b90102fed5173041",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:healthy_mouse_closed_loop/model/scaffold_edges.npz": "d2ffc31a75129538990fc96886894e31148fe14402ee23f4a890707cd71f8c6f",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:healthy_mouse_closed_loop/model/scaffold_provenance.json": "ec0a9ebca1d3c5c426f2ff1a9b8783b08eab5383552bb1f6586da19a0615e3f3",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:healthy_mouse_closed_loop/tools/extract_scaffold.py": "2de5f519efe9ee4f73d3d2e1e64b3eab0d7ac4d7cb3e04428f9dcd5f668eccab",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:healthy_mouse_closed_loop_precise/docs/neural.md": "3b0db20d967069a1c21126535d10a406d2d134fb00377b83f7161a0d449cdaee",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:healthy_mouse_closed_loop_precise/model/neural.py": "b41e3013d37dc234990785be8e3f1a23520f9614edda9a20be8bfd9ec3d845ea",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:healthy_mouse_closed_loop_precise/model/neural_kernel.c": "03116b797aae4670737864b856524aa2cbedbc8fab7d1809dd9a11fa45cc581a",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:healthy_mouse_closed_loop_precise/model/neural_parameters.json": "0199cdecfae6f92b97c1e07c81e5034af21207ad5be5605a0f6b37da90c9120b",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:healthy_mouse_closed_loop_precise/model/scaffold_edges.npz": "d2ffc31a75129538990fc96886894e31148fe14402ee23f4a890707cd71f8c6f",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:healthy_mouse_closed_loop_precise/model/scaffold_provenance.json": "ec0a9ebca1d3c5c426f2ff1a9b8783b08eab5383552bb1f6586da19a0615e3f3",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:legacy_runtime/cerebellar_models/connectome/glomerulus_golgi.py": "c6567f703f4471589dfaa7ee2c31b9a3af00fb5e08f5db53223b8465608efb97",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:legacy_runtime/cerebellar_models/connectome/glomerulus_granule.py": "bad60ced9661b86b6dd904ccd14512f629267d7fa7ad6b6588d902d16bcd872f",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:legacy_runtime/cerebellar_models/connectome/golgi_glomerulus.py": "1feaa1eb5fed652a3b00bb41ee81225db9656ffd9ae7abb532247d6d06408528",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:legacy_runtime/cerebellar_models/connectome/to_glomerulus.py": "a1ab54c48f82e63592d9850e7e5230faf1e404acb1de4abfc7a800a61a44f281",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:legacy_runtime/dentate_nucleus_20260107.yaml": "ffe1710345280e4c1d3f3b7e487a2222740ae89b7e0b9954508cdaa701889d31",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:legacy_runtime/dentate_nucleus_20260108SCA.yaml": "3656b54f3f8e9c0c359fb6b8dc34ac294d7d42464a62fabd19d0b6606b008f86",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:model_registry.yaml": "c7495ff49c9a57424f93210e310328a241c99b87376cbf58819e681b52f87ce8",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:models/full_network/full_network_v1.json": "b5bdae795744fa17d2cab6b4cbace35201ff754cd2df3ec0ca25c9a18ffebae3",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:models/full_network/full_network_v2.json": "305ad64ec2e51decc9b36ffef27beebd20dcb1191b6d4e9b3d55de3750966460",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:models/mainline/normal.yaml": "ffe1710345280e4c1d3f3b7e487a2222740ae89b7e0b9954508cdaa701889d31",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:models/mainline/normal_v2.yaml": "f1e4ad9bc228985efa35425da51b0a2c2b214ba75a12bd921468eefcd426363e",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:models/mainline/normal_v2_parameters.json": "c818cff72990a022f19215ad3536e780de73a3973f13b269c88ca8492938910e",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:models/mainline/sca.yaml": "3656b54f3f8e9c0c359fb6b8dc34ac294d7d42464a62fabd19d0b6606b008f86",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:research/modeling_revision_execution_v1/full_network_smoke/20261011T084316Z-mainline-normal_v2_candidate/data/input_scaffold.hdf5": "b9cfc48f162dc77de9f32ae1e5981cfa7d5655a828ed407c8cba60e84d74201c",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:scripts/generate_normal_v2_config.py": "e7dd2817d68ad14f15cb9c3563ceec432f48395299a9db0f5ebef99473dcf4b9",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:src/dn_sca_tus/full_network/backend/neural.py": "006d86da724d6a062261e2cca65721a369bc0e5739cd59555a3831fe28fef546",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:src/dn_sca_tus/full_network/backend/neural_kernel.c": "e7d509a07cc920100b6952188059ede98d4bc83a632e753fdd13c0a3e31fa294",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:src/dn_sca_tus/full_network/backend/neural_parameters.json": "0f1ab174eaab45bf8a01a0ed316eaf0c4abf98424380a6ce9d38b2b5bc144883",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:src/dn_sca_tus/full_network/backend/scaffold_edges.npz": "d2ffc31a75129538990fc96886894e31148fe14402ee23f4a890707cd71f8c6f",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:src/dn_sca_tus/full_network/contract.py": "bcb107b54a09298461dbb83546b65cccd401746bd03d5456b2ff04917d07af15",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:src/dn_sca_tus/full_network/manifest_v2.json": "3e257866a379731598cc63d7aad23a4afc866f3e423f19148897323aa77b609e",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:src/dn_sca_tus/full_network/route_controls.py": "a659aade659dd94de84d440e43da43cb861db749e7676646b9e487adbedd3312",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:src/dn_sca_tus/full_network/runner.py": "3000cb637d9603130e24ee2b635ee9a53522678dfd9276ad803106ad98259e8c",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:src/dn_sca_tus/full_network/source_ports.py": "2168564350a3587187ef3dfde6ea5f722f394fef154a89fb9471cf1ec134663d",
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf:src/dn_sca_tus/full_network/spec.py": "5a0b08835aa4903d0685876275db15020839d3ca24c51ef8b290f18bed0498df",
+    "df1c9d9d45baaf0b5c6e5467302e50f0ef946791:src/dn_sca_tus/full_network/backend/neural_parameters.json": "0199cdecfae6f92b97c1e07c81e5034af21207ad5be5605a0f6b37da90c9120b"
+  },
+  "direct_legacy_yaml_files": [
+    "legacy_runtime/dentate_nucleus_20260107.yaml",
+    "legacy_runtime/dentate_nucleus_20260108SCA.yaml",
+    "models/mainline/normal.yaml",
+    "models/mainline/normal_v2.yaml",
+    "models/mainline/sca.yaml"
+  ],
+  "direct_common_synapse": {
+    "model": "tsodyks2_synapse",
+    "U": 0.3,
+    "delay": 4.5,
+    "receptor_type": 1,
+    "tau_fac": 0.0,
+    "tau_rec": 400.0,
+    "weight": 0.5,
+    "x": 0.0
+  },
+  "same_legacy_hdf_direct_synapse": true,
+  "historical": {
+    "healthy_mouse_closed_loop": {
+      "line": 9,
+      "statement": "MF→PC 是颗粒层的等效输入",
+      "same_archive_bytes": true,
+      "n_old_populations": 18,
+      "extra_populations_in_rebuild": [
+        "Basket_L",
+        "Golgi_L",
+        "Granule_L",
+        "Stellate_L"
+      ],
+      "extra_core_in_rebuild": [
+        "olivary_to_olivary_registered"
+      ],
+      "extra_synthetic_in_rebuild": [
+        "Basket_to_PC",
+        "Golgi_to_Granule",
+        "Granule_to_Basket",
+        "Granule_to_PC",
+        "Granule_to_Stellate",
+        "MF_to_Granule",
+        "Stellate_to_PC"
+      ]
+    },
+    "healthy_mouse_closed_loop_precise": {
+      "line": 9,
+      "statement": "MF→PC 是颗粒层的等效输入",
+      "same_archive_bytes": true,
+      "n_old_populations": 18,
+      "extra_populations_in_rebuild": [
+        "Basket_L",
+        "Golgi_L",
+        "Granule_L",
+        "Stellate_L"
+      ],
+      "extra_core_in_rebuild": [
+        "olivary_to_olivary_registered"
+      ],
+      "extra_synthetic_in_rebuild": [
+        "Basket_to_PC",
+        "Golgi_to_Granule",
+        "Granule_to_Basket",
+        "Granule_to_PC",
+        "Granule_to_Stellate",
+        "MF_to_Granule",
+        "Stellate_to_PC"
+      ]
+    }
+  },
+  "revisions": {
+    "df1c9d9d45baaf0b5c6e5467302e50f0ef946791": {
+      "populations": 18,
+      "core": 19,
+      "synthetic": 23,
+      "direct_unchanged": true,
+      "missing_vs_baseline": [
+        "Basket_to_PC",
+        "Golgi_to_Granule",
+        "Granule_to_Basket",
+        "Granule_to_PC",
+        "Granule_to_Stellate",
+        "MF_to_Granule",
+        "Stellate_to_PC"
+      ]
+    },
+    "4400922c6f7a497b36943f8daa556b1391dc9c68": {
+      "populations": 22,
+      "core": 19,
+      "synthetic": 30,
+      "direct_unchanged": true,
+      "missing_vs_baseline": []
+    },
+    "97a6f3d1a066acdc7713f0d11b51bf7ac1139a47": {
+      "populations": 22,
+      "core": 20,
+      "synthetic": 30,
+      "direct_unchanged": true,
+      "missing_vs_baseline": []
+    },
+    "a5de3c23f8f5e753cb42b97bf596347131f03ddf": {
+      "populations": 22,
+      "core": 20,
+      "synthetic": 30,
+      "direct_unchanged": true,
+      "missing_vs_baseline": []
+    }
+  },
+  "worker_hdf": {
+    "sha256": "b9cfc48f162dc77de9f32ae1e5981cfa7d5655a828ed407c8cba60e84d74201c",
+    "bsb": "7.3.1",
+    "all_directions": {
+      "mf_pc": {
+        "n": 12600,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "mf_lat_fast": {
+        "n": 1125,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "mf_lat_slow": {
+        "n": 1125,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "pc_lat": {
+        "n": 11250,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "lat_local": {
+        "n": 1681,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "local_lat": {
+        "n": 1267,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "io_pc": {
+        "n": 360,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "noli_io": {
+        "n": 672,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "pc_noli": {
+        "n": 3920,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "lat_noli": {
+        "n": 2588,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "local_local": {
+        "n": 177,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "local_noli": {
+        "n": 391,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "lat_lat": {
+        "n": 4050,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "io_lat": {
+        "n": 2250,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "io_local": {
+        "n": 148,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "io_noli": {
+        "n": 448,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "io_io": {
+        "n": 448,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "mf_local": {
+        "n": 185,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "mf_noli": {
+        "n": 560,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "pc_local": {
+        "n": 1295,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      }
+    },
+    "PC_chunk_offsets": {
+      "0": 0,
+      "281470681743360": 213
+    }
+  },
+  "registry_hdf": {
+    "sha256": "a9278cba20d120111c9caa5badb98257f9e3b899da37d92482e6218a52f66b6d",
+    "bsb": "7.3.1",
+    "all_directions": {
+      "mf_pc": {
+        "n": 12600,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "mf_lat_fast": {
+        "n": 1125,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "mf_lat_slow": {
+        "n": 1125,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "pc_lat": {
+        "n": 11250,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "lat_local": {
+        "n": 1681,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "local_lat": {
+        "n": 1267,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "io_pc": {
+        "n": 360,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "noli_io": {
+        "n": 672,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "pc_noli": {
+        "n": 3920,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "lat_noli": {
+        "n": 2588,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "local_local": {
+        "n": 177,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "local_noli": {
+        "n": 391,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "lat_lat": {
+        "n": 4050,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "io_lat": {
+        "n": 2250,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "io_local": {
+        "n": 148,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "io_noli": {
+        "n": 448,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "io_io": {
+        "n": 448,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "mf_local": {
+        "n": 185,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "mf_noli": {
+        "n": 560,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      },
+      "pc_local": {
+        "n": 1295,
+        "both_multisets_equal": true,
+        "inc_same_order": true,
+        "out_same_order": true
+      }
+    },
+    "PC_chunk_offsets": {
+      "0": 0,
+      "281470681743360": 213
+    }
+  },
+  "embedded_json_diff_keys": [
+    "/components/0/module",
+    "/storage/root"
+  ],
+  "structural_graph": {
+    "seed": 20261219,
+    "topology_sha256": "7b261bf52943237dd1ddf03eb1ea699381bae6c20954e3ad1c0d51ecfa634473",
+    "n_rows": 70876,
+    "n_paths": 50,
+    "n_core": 20,
+    "n_core_rows": 46540,
+    "zero_weight_paths": [
+      "IO_IO"
+    ],
+    "local_pathways": {
+      "mossy_fibers_to_purkinje": {
+        "name": "MF_PC",
+        "source": "MF_L",
+        "target": "PC_L",
+        "sign": "excitatory",
+        "rule": "bsb_address_pairs",
+        "edge_count": 12600,
+        "delay_ms": 4.5,
+        "evidence_tier": "engineering",
+        "source_status": "registered_BSB_scaffold",
+        "backend_name": "mossy_fibers_to_purkinje",
+        "port": "EX",
+        "mask": null,
+        "indegree": null,
+        "peak_nS": 0.5,
+        "pair_key": "mf_pc",
+        "pair_sha256": "e2e4300bcb86ea076482a47d8bebdf1b73140f8a7b36cf3b659013c5588c83ba",
+        "per_target_min_max": [
+          35,
+          35
+        ],
+        "per_source_min_max": [
+          102,
+          148
+        ],
+        "distinct_sources": 100,
+        "distinct_targets": 360
+      },
+      "mossy_fibers_to_dn_excitatory_glutamatergic": {
+        "name": "MF_DN_fast",
+        "source": "MF_L",
+        "target": "Lat_E_L",
+        "sign": "excitatory",
+        "rule": "bsb_address_pairs",
+        "edge_count": 1125,
+        "delay_ms": 1.5,
+        "evidence_tier": "engineering",
+        "source_status": "registered_BSB_scaffold",
+        "backend_name": "mossy_fibers_to_dn_excitatory_glutamatergic",
+        "port": "EX",
+        "mask": null,
+        "indegree": null,
+        "peak_nS": 1.5,
+        "pair_key": "mf_lat_fast",
+        "pair_sha256": "4d67e0a91a2bcd43e53a472f5214911cb951347a71f65fe235b95f2ba11f443c",
+        "per_target_min_max": [
+          5,
+          5
+        ],
+        "per_source_min_max": [
+          4,
+          23
+        ],
+        "distinct_sources": 100,
+        "distinct_targets": 225
+      },
+      "mossy_fibers_to_dn_excitatory_glutamatergic_slow": {
+        "name": "MF_DN_slow",
+        "source": "MF_L",
+        "target": "Lat_E_L",
+        "sign": "excitatory",
+        "rule": "bsb_address_pairs",
+        "edge_count": 1125,
+        "delay_ms": 1.5,
+        "evidence_tier": "engineering",
+        "source_status": "registered_BSB_scaffold",
+        "backend_name": "mossy_fibers_to_dn_excitatory_glutamatergic_slow",
+        "port": "SLOW",
+        "mask": null,
+        "indegree": null,
+        "peak_nS": 1.5,
+        "pair_key": "mf_lat_slow",
+        "pair_sha256": "1ee8320ad2c990b63785aba6073cd180af9e0d00a4f156d6208ffb4cfffd665d",
+        "per_target_min_max": [
+          5,
+          5
+        ],
+        "per_source_min_max": [
+          2,
+          22
+        ],
+        "distinct_sources": 100,
+        "distinct_targets": 225
+      },
+      "purkinje_to_dn_excitatory_glutamatergic": {
+        "name": "PC_DN_E",
+        "source": "PC_L",
+        "target": "Lat_E_L",
+        "sign": "inhibitory",
+        "rule": "bsb_address_pairs",
+        "edge_count": 11250,
+        "delay_ms": 2.0,
+        "evidence_tier": "engineering",
+        "source_status": "registered_BSB_scaffold",
+        "backend_name": "purkinje_to_dn_excitatory_glutamatergic",
+        "port": "IN",
+        "mask": null,
+        "indegree": null,
+        "peak_nS": 0.8,
+        "pair_key": "pc_lat",
+        "pair_sha256": "194ad47e953b46cf45389772a8b88131151e409add360a4dad07fc0c0a3b8f3f",
+        "per_target_min_max": [
+          50,
+          50
+        ],
+        "per_source_min_max": [
+          13,
+          47
+        ],
+        "distinct_sources": 360,
+        "distinct_targets": 225
+      },
+      "io_to_purkinje": {
+        "name": "IO_PC",
+        "source": "IO_L",
+        "target": "PC_L",
+        "sign": "excitatory",
+        "rule": "bsb_address_pairs",
+        "edge_count": 360,
+        "delay_ms": 4.0,
+        "evidence_tier": "engineering",
+        "source_status": "registered_BSB_scaffold",
+        "backend_name": "io_to_purkinje",
+        "port": "EX",
+        "mask": null,
+        "indegree": null,
+        "peak_nS": 30.0,
+        "pair_key": "io_pc",
+        "pair_sha256": "554465262552578d2baed406ed3f3715491c14fe34b1d51798e77edb115f6a75",
+        "per_target_min_max": [
+          1,
+          1
+        ],
+        "per_source_min_max": [
+          0,
+          10
+        ],
+        "distinct_sources": 110,
+        "distinct_targets": 360
+      },
+      "purkinje_to_dn_inhibitory_nucleo_olivary": {
+        "name": "PC_DN_I_NO",
+        "source": "PC_L",
+        "target": "Lat_I_NO_L",
+        "sign": "inhibitory",
+        "rule": "bsb_address_pairs",
+        "edge_count": 3920,
+        "delay_ms": 3.5,
+        "evidence_tier": "engineering",
+        "source_status": "registered_BSB_scaffold",
+        "backend_name": "purkinje_to_dn_inhibitory_nucleo_olivary",
+        "port": "IN",
+        "mask": null,
+        "indegree": null,
+        "peak_nS": 0.15,
+        "pair_key": "pc_noli",
+        "pair_sha256": "6443c04e7267866cd05a7f044bcf2636fe69f25523daf5cca4d211546dd84a49",
+        "per_target_min_max": [
+          35,
+          35
+        ],
+        "per_source_min_max": [
+          4,
+          22
+        ],
+        "distinct_sources": 360,
+        "distinct_targets": 112
+      },
+      "mossy_fibers_to_dn_inhibitory_local": {
+        "name": "MF_DN_I_local",
+        "source": "MF_L",
+        "target": "Lat_I_local_L",
+        "sign": "excitatory",
+        "rule": "bsb_address_pairs",
+        "edge_count": 185,
+        "delay_ms": 1.5,
+        "evidence_tier": "engineering",
+        "source_status": "registered_BSB_scaffold",
+        "backend_name": "mossy_fibers_to_dn_inhibitory_local",
+        "port": "EX",
+        "mask": null,
+        "indegree": null,
+        "peak_nS": 1.0,
+        "pair_key": "mf_local",
+        "pair_sha256": "f0c0e135131514ec35ae3473dbc36fddf9ff2641c8b7830cf91c7cd80020e009",
+        "per_target_min_max": [
+          5,
+          5
+        ],
+        "per_source_min_max": [
+          0,
+          7
+        ],
+        "distinct_sources": 81,
+        "distinct_targets": 37
+      },
+      "mossy_fibers_to_dn_inhibitory_nucleo_olivary": {
+        "name": "MF_DN_I_NO",
+        "source": "MF_L",
+        "target": "Lat_I_NO_L",
+        "sign": "excitatory",
+        "rule": "bsb_address_pairs",
+        "edge_count": 560,
+        "delay_ms": 1.5,
+        "evidence_tier": "engineering",
+        "source_status": "registered_BSB_scaffold",
+        "backend_name": "mossy_fibers_to_dn_inhibitory_nucleo_olivary",
+        "port": "EX",
+        "mask": null,
+        "indegree": null,
+        "peak_nS": 0.5,
+        "pair_key": "mf_noli",
+        "pair_sha256": "c910989f53bafe22a28920a8f7d95a42d740fd1c7f054e38775ca0d63b86df0f",
+        "per_target_min_max": [
+          5,
+          5
+        ],
+        "per_source_min_max": [
+          1,
+          10
+        ],
+        "distinct_sources": 100,
+        "distinct_targets": 112
+      },
+      "purkinje_to_dn_inhibitory_local": {
+        "name": "PC_DN_I_local",
+        "source": "PC_L",
+        "target": "Lat_I_local_L",
+        "sign": "inhibitory",
+        "rule": "bsb_address_pairs",
+        "edge_count": 1295,
+        "delay_ms": 3.0,
+        "evidence_tier": "engineering",
+        "source_status": "registered_BSB_scaffold",
+        "backend_name": "purkinje_to_dn_inhibitory_local",
+        "port": "IN",
+        "mask": null,
+        "indegree": null,
+        "peak_nS": 0.02,
+        "pair_key": "pc_local",
+        "pair_sha256": "cf19983568d39f883a810a358a0a0b0a85ab73c964f1ba1799b989f95b78093e",
+        "per_target_min_max": [
+          35,
+          35
+        ],
+        "per_source_min_max": [
+          0,
+          9
+        ],
+        "distinct_sources": 354,
+        "distinct_targets": 37
+      },
+      "Ia_to_MF": {
+        "name": "Ia_MF",
+        "source": "Ia",
+        "target": "MF_L",
+        "sign": "excitatory",
+        "rule": "fixed_indegree",
+        "edge_count": 400,
+        "delay_ms": 7,
+        "evidence_tier": "engineering",
+        "source_status": "engineering_closed_loop",
+        "backend_name": "Ia_to_MF",
+        "port": "EX",
+        "mask": "LF",
+        "indegree": 4,
+        "peak_nS": 0.22,
+        "per_target_min_max": [
+          4,
+          4
+        ],
+        "per_source_min_max": [
+          0,
+          64
+        ],
+        "distinct_sources": 8,
+        "distinct_targets": 100
+      },
+      "Skin_to_MF": {
+        "name": "Skin_MF",
+        "source": "Skin",
+        "target": "MF_L",
+        "sign": "excitatory",
+        "rule": "fixed_indegree",
+        "edge_count": 200,
+        "delay_ms": 6,
+        "evidence_tier": "engineering",
+        "source_status": "engineering_closed_loop",
+        "backend_name": "Skin_to_MF",
+        "port": "EX",
+        "mask": "LF",
+        "indegree": 2,
+        "peak_nS": 0.38,
+        "per_target_min_max": [
+          2,
+          2
+        ],
+        "per_source_min_max": [
+          0,
+          52
+        ],
+        "distinct_sources": 4,
+        "distinct_targets": 100
+      },
+      "MF_to_Granule": {
+        "name": "MF_Granule",
+        "source": "MF_L",
+        "target": "Granule_L",
+        "sign": "excitatory",
+        "rule": "fixed_indegree",
+        "edge_count": 8000,
+        "delay_ms": 2,
+        "evidence_tier": "engineering",
+        "source_status": "engineering_closed_loop",
+        "backend_name": "MF_to_Granule",
+        "port": "EX",
+        "mask": "all",
+        "indegree": 8,
+        "peak_nS": 0.5,
+        "per_target_min_max": [
+          8,
+          8
+        ],
+        "per_source_min_max": [
+          60,
+          100
+        ],
+        "distinct_sources": 100,
+        "distinct_targets": 1000
+      },
+      "Golgi_to_Granule": {
+        "name": "Golgi_Granule",
+        "source": "Golgi_L",
+        "target": "Granule_L",
+        "sign": "inhibitory",
+        "rule": "fixed_indegree",
+        "edge_count": 4000,
+        "delay_ms": 2,
+        "evidence_tier": "engineering",
+        "source_status": "engineering_closed_loop",
+        "backend_name": "Golgi_to_Granule",
+        "port": "IN",
+        "mask": "all",
+        "indegree": 4,
+        "peak_nS": 0.2,
+        "per_target_min_max": [
+          4,
+          4
+        ],
+        "per_source_min_max": [
+          54,
+          100
+        ],
+        "distinct_sources": 50,
+        "distinct_targets": 1000
+      },
+      "Granule_to_PC": {
+        "name": "Granule_PC",
+        "source": "Granule_L",
+        "target": "PC_L",
+        "sign": "excitatory",
+        "rule": "fixed_indegree",
+        "edge_count": 2160,
+        "delay_ms": 2,
+        "evidence_tier": "engineering",
+        "source_status": "engineering_closed_loop",
+        "backend_name": "Granule_to_PC",
+        "port": "EX",
+        "mask": "all",
+        "indegree": 6,
+        "peak_nS": 0.5,
+        "per_target_min_max": [
+          6,
+          6
+        ],
+        "per_source_min_max": [
+          0,
+          8
+        ],
+        "distinct_sources": 890,
+        "distinct_targets": 360
+      },
+      "Granule_to_Basket": {
+        "name": "Granule_Basket",
+        "source": "Granule_L",
+        "target": "Basket_L",
+        "sign": "excitatory",
+        "rule": "fixed_indegree",
+        "edge_count": 360,
+        "delay_ms": 2,
+        "evidence_tier": "engineering",
+        "source_status": "engineering_closed_loop",
+        "backend_name": "Granule_to_Basket",
+        "port": "EX",
+        "mask": "all",
+        "indegree": 10,
+        "peak_nS": 0.3,
+        "per_target_min_max": [
+          10,
+          10
+        ],
+        "per_source_min_max": [
+          0,
+          3
+        ],
+        "distinct_sources": 301,
+        "distinct_targets": 36
+      },
+      "Granule_to_Stellate": {
+        "name": "Granule_Stellate",
+        "source": "Granule_L",
+        "target": "Stellate_L",
+        "sign": "excitatory",
+        "rule": "fixed_indegree",
+        "edge_count": 360,
+        "delay_ms": 2,
+        "evidence_tier": "engineering",
+        "source_status": "engineering_closed_loop",
+        "backend_name": "Granule_to_Stellate",
+        "port": "EX",
+        "mask": "all",
+        "indegree": 10,
+        "peak_nS": 0.3,
+        "per_target_min_max": [
+          10,
+          10
+        ],
+        "per_source_min_max": [
+          0,
+          4
+        ],
+        "distinct_sources": 299,
+        "distinct_targets": 36
+      },
+      "Basket_to_PC": {
+        "name": "Basket_PC",
+        "source": "Basket_L",
+        "target": "PC_L",
+        "sign": "inhibitory",
+        "rule": "fixed_indegree",
+        "edge_count": 1800,
+        "delay_ms": 2,
+        "evidence_tier": "engineering",
+        "source_status": "engineering_closed_loop",
+        "backend_name": "Basket_to_PC",
+        "port": "IN",
+        "mask": "all",
+        "indegree": 5,
+        "peak_nS": 0.1,
+        "per_target_min_max": [
+          5,
+          5
+        ],
+        "per_source_min_max": [
+          30,
+          68
+        ],
+        "distinct_sources": 36,
+        "distinct_targets": 360
+      },
+      "Stellate_to_PC": {
+        "name": "Stellate_PC",
+        "source": "Stellate_L",
+        "target": "PC_L",
+        "sign": "inhibitory",
+        "rule": "fixed_indegree",
+        "edge_count": 1800,
+        "delay_ms": 2,
+        "evidence_tier": "engineering",
+        "source_status": "engineering_closed_loop",
+        "backend_name": "Stellate_to_PC",
+        "port": "IN",
+        "mask": "all",
+        "indegree": 5,
+        "peak_nS": 0.1,
+        "per_target_min_max": [
+          5,
+          5
+        ],
+        "per_source_min_max": [
+          39,
+          63
+        ],
+        "distinct_sources": 36,
+        "distinct_targets": 360
+      }
+    }
+  },
+  "structural_overlap": {
+    "Granule": {
+      "structural_walks_including_multiplicity": 17280,
+      "distinct_MF_PC_pairs": 14111,
+      "both": 4936,
+      "direct_only_relative_to_route": 7664,
+      "route_only_relative_to_direct": 9175,
+      "neither": 14225,
+      "PC_with_shared_MF": 360,
+      "MF_reaching_same_PC_both_ways": 100,
+      "MF_per_PC_min_max": [
+        33,
+        45
+      ],
+      "shared_MF_per_PC_min_max": [
+        6,
+        21
+      ],
+      "mean_shared_MF_per_PC": 13.71111111111111,
+      "expected_shared_pairs_if_direct_uniform_given_route": 4938.849999999999,
+      "fraction_direct_pairs_also_reachable": 0.39174603174603173,
+      "fraction_route_pairs_also_direct": 0.34979802990574727,
+      "pairs_reached_by_multiple_walks": 2839,
+      "max_walks_per_pair": 5,
+      "walk_matrix_sha256_i4_mf_by_pc": "d8e188dcf5979862c8fd9afebdf784075df5da7c1c6b743b8309d5a167b43153"
+    },
+    "Basket": {
+      "structural_walks_including_multiplicity": 144000,
+      "distinct_MF_PC_pairs": 35374,
+      "both": 12381,
+      "direct_only_relative_to_route": 219,
+      "route_only_relative_to_direct": 22993,
+      "neither": 407,
+      "PC_with_shared_MF": 360,
+      "MF_reaching_same_PC_both_ways": 100,
+      "MF_per_PC_min_max": [
+        94,
+        100
+      ],
+      "shared_MF_per_PC_min_max": [
+        32,
+        35
+      ],
+      "mean_shared_MF_per_PC": 34.391666666666666,
+      "expected_shared_pairs_if_direct_uniform_given_route": 12380.9,
+      "fraction_direct_pairs_also_reachable": 0.9826190476190476,
+      "fraction_route_pairs_also_direct": 0.35000282693503704,
+      "pairs_reached_by_multiple_walks": 32780,
+      "max_walks_per_pair": 14,
+      "walk_matrix_sha256_i4_mf_by_pc": "b78b564bfdcb1e44b43b31b94fa1b9cde58ed095b1434ea39d5650ab8c86963b"
+    },
+    "Stellate": {
+      "structural_walks_including_multiplicity": 144000,
+      "distinct_MF_PC_pairs": 35335,
+      "both": 12377,
+      "direct_only_relative_to_route": 223,
+      "route_only_relative_to_direct": 22958,
+      "neither": 442,
+      "PC_with_shared_MF": 360,
+      "MF_reaching_same_PC_both_ways": 100,
+      "MF_per_PC_min_max": [
+        93,
+        100
+      ],
+      "shared_MF_per_PC_min_max": [
+        32,
+        35
+      ],
+      "mean_shared_MF_per_PC": 34.38055555555555,
+      "expected_shared_pairs_if_direct_uniform_given_route": 12367.25,
+      "fraction_direct_pairs_also_reachable": 0.9823015873015873,
+      "fraction_route_pairs_also_direct": 0.3502759303806424,
+      "pairs_reached_by_multiple_walks": 32671,
+      "max_walks_per_pair": 14,
+      "walk_matrix_sha256_i4_mf_by_pc": "879e8bd0d41333849fe19df9759e8bb33ea26cc1c09b13e1811eb1f511e4b60f"
+    },
+    "PC0_example": {
+      "direct_MFs": [
+        1,
+        2,
+        6,
+        11,
+        18,
+        21,
+        22,
+        23,
+        29,
+        32,
+        34,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        50,
+        53,
+        54,
+        55,
+        58,
+        60,
+        64,
+        70,
+        71,
+        72,
+        75,
+        78,
+        79,
+        82,
+        89,
+        92,
+        94,
+        99
+      ],
+      "via_granule_MFs": [
+        1,
+        4,
+        7,
+        8,
+        10,
+        13,
+        16,
+        18,
+        19,
+        20,
+        27,
+        32,
+        33,
+        34,
+        36,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        46,
+        52,
+        54,
+        56,
+        58,
+        63,
+        64,
+        65,
+        67,
+        69,
+        73,
+        74,
+        78,
+        80,
+        83,
+        86,
+        88,
+        91,
+        93,
+        94
+      ],
+      "shared_MFs": [
+        1,
+        18,
+        32,
+        34,
+        36,
+        39,
+        40,
+        41,
+        54,
+        58,
+        64,
+        78,
+        94
+      ],
+      "PC0_granule_afferents": [
+        30,
+        274,
+        350,
+        441,
+        912,
+        968
+      ],
+      "MFs_per_granule": {
+        "30": [
+          18,
+          32,
+          36,
+          39,
+          46,
+          67,
+          73,
+          88
+        ],
+        "274": [
+          7,
+          8,
+          33,
+          40,
+          41,
+          42,
+          65,
+          91
+        ],
+        "350": [
+          13,
+          18,
+          27,
+          44,
+          52,
+          58,
+          63,
+          74
+        ],
+        "441": [
+          1,
+          10,
+          16,
+          19,
+          20,
+          36,
+          58,
+          80
+        ],
+        "912": [
+          41,
+          54,
+          56,
+          64,
+          69,
+          78,
+          93,
+          94
+        ],
+        "968": [
+          4,
+          34,
+          36,
+          43,
+          67,
+          80,
+          83,
+          86
+        ]
+      }
+    },
+    "Granule_targets": {
+      "projecting_to_any_PC": 890,
+      "projecting_to_no_PC": 110,
+      "projecting_to_no_PC_Basket_Stellate": 54
+    }
+  },
+  "passive_bounds": {
+    "MF_L": {
+      "bias_pA_without_extra_current": [
+        114.075,
+        119.925
+      ],
+      "passive_rheobase_pA": 120,
+      "passive_equilibrium_mV": [
+        -50.740625,
+        -50.009375
+      ],
+      "Vth_mV": -50,
+      "declared_oscillator_gain_pA": 12,
+      "oscillator_applied": true,
+      "incoming": [
+        "Ia_to_MF",
+        "Skin_to_MF"
+      ],
+      "outgoing": [
+        "mossy_fibers_to_purkinje",
+        "mossy_fibers_to_dn_excitatory_glutamatergic",
+        "mossy_fibers_to_dn_excitatory_glutamatergic_slow",
+        "mossy_fibers_to_dn_inhibitory_local",
+        "mossy_fibers_to_dn_inhibitory_nucleo_olivary",
+        "MF_to_Granule"
+      ]
+    },
+    "Granule_L": {
+      "bias_pA_without_extra_current": [
+        175.5,
+        184.5
+      ],
+      "passive_rheobase_pA": 160.0,
+      "passive_equilibrium_mV": [
+        -48.0625,
+        -46.9375
+      ],
+      "Vth_mV": -50.0,
+      "declared_oscillator_gain_pA": 1.0,
+      "oscillator_applied": false,
+      "incoming": [
+        "MF_to_Granule",
+        "Golgi_to_Granule"
+      ],
+      "outgoing": [
+        "Granule_to_PC",
+        "Granule_to_Basket",
+        "Granule_to_Stellate"
+      ]
+    },
+    "Golgi_L": {
+      "bias_pA_without_extra_current": [
+        117.0,
+        123.0
+      ],
+      "passive_rheobase_pA": 200.0,
+      "passive_equilibrium_mV": [
+        -53.3,
+        -52.7
+      ],
+      "Vth_mV": -45.0,
+      "declared_oscillator_gain_pA": 1.0,
+      "oscillator_applied": false,
+      "incoming": [],
+      "outgoing": [
+        "Golgi_to_Granule"
+      ]
+    },
+    "Basket_L": {
+      "bias_pA_without_extra_current": [
+        97.5,
+        102.5
+      ],
+      "passive_rheobase_pA": 108.0,
+      "passive_equilibrium_mV": [
+        -51.75,
+        -50.91666667
+      ],
+      "Vth_mV": -50.0,
+      "declared_oscillator_gain_pA": 1.0,
+      "oscillator_applied": false,
+      "incoming": [
+        "Granule_to_Basket"
+      ],
+      "outgoing": [
+        "Basket_to_PC"
+      ]
+    },
+    "Stellate_L": {
+      "bias_pA_without_extra_current": [
+        97.5,
+        102.5
+      ],
+      "passive_rheobase_pA": 108.0,
+      "passive_equilibrium_mV": [
+        -51.75,
+        -50.91666667
+      ],
+      "Vth_mV": -50.0,
+      "declared_oscillator_gain_pA": 1.0,
+      "oscillator_applied": false,
+      "incoming": [
+        "Granule_to_Stellate"
+      ],
+      "outgoing": [
+        "Stellate_to_PC"
+      ]
+    },
+    "PC_L": {
+      "bias_pA_without_extra_current": [
+        550.875,
+        579.125
+      ],
+      "passive_rheobase_pA": 250.5,
+      "passive_equilibrium_mV": [
+        -32.01347305,
+        -30.32185629
+      ],
+      "Vth_mV": -50.0,
+      "declared_oscillator_gain_pA": 0,
+      "oscillator_applied": false,
+      "incoming": [
+        "mossy_fibers_to_purkinje",
+        "io_to_purkinje",
+        "Granule_to_PC",
+        "Basket_to_PC",
+        "Stellate_to_PC"
+      ],
+      "outgoing": [
+        "purkinje_to_dn_excitatory_glutamatergic",
+        "purkinje_to_dn_inhibitory_nucleo_olivary",
+        "purkinje_to_dn_inhibitory_local"
+      ]
+    }
+  },
+  "pc_csv_sha256": "b6f3d372ad4186b41a8b65de3982a4406d9e1b8af9cda8575d4d810823ee53d6"
+}

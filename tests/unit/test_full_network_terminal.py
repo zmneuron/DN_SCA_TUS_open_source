@@ -98,3 +98,45 @@ def test_modified_static_projection_table(tmp_path,monkeypatch,key):
     with pytest.raises((ValueError,ArithmeticError,RuntimeError),match="projection|terminal"):
         FullNetworkRunner(build_default_manifest()).run("H_sham",duration_ms=1.,output=f)
     assert not f.exists()
+
+@pytest.mark.parametrize("tau",[.005, .17,1.,7.,1e5,1e10,1e14])
+@pytest.mark.parametrize("start,stop,at",[(0,1,0),(1,8,1),(73,88,25),(500,502,70),(5000,5010,3)])
+def test_alpha_analytic_weights_against_decimal(tau,start,stop,at):
+    import decimal as dec
+    from dn_sca_tus.full_network.terminal import _alpha_weights
+    right,exact = _alpha_weights(np.array([at]),.1,tau,start,stop)
+    with dec.localcontext() as ctx:
+        ctx.prec=80
+        h,t = dec.Decimal(".1"),dec.Decimal(str(tau))
+        def tail(j):
+            x = max(0,j-at)*h/t
+            return t*(1+x)*(1-x).exp()
+        ref = tail(start)-tail(stop)
+        sampled = dec.Decimal(0)
+        for k in range(max(start,at)+1,stop+1):
+            x = (k-at)*h/t
+            sampled += h*x*(1-x).exp()
+        for obs,expected in ((right[0],float(sampled)),(exact[0],float(ref))):
+            assert obs==pytest.approx(expected,rel=1e-11,abs=1e-312)
+
+
+@pytest.mark.parametrize("mode",["MP","MR","M0"])
+def test_pending_edge_and_split_window_accounting(mode):
+    from dn_sca_tus.full_network.terminal import Projection
+    # Artificial two-source channel, of which only GID 0 projects.
+    spec = Projection(mode,.1,2,1.,1.,0.,100.,2,(2,0),"test")
+    events = np.array([[1,0],[1,1],[2,0],[3,0],[4,0],[5,0]],dtype=np.int32)
+    p = np.array([0.,0.,0.,2.,2.])
+    if mode=="MR":
+        d = math.exp(-.1/100.)
+        p = (1-d)*np.convolve(p,d**np.arange(5))[:5]
+    if mode=="M0":
+        p[:] = 0.
+    grid = np.arange(1,6)*.1
+    obs = np.convolve(p,grid*np.exp(1.-grid))[:5]
+    def fixture(a):
+        return dict(zip(KEYS,(4. if a==0 else 2.,float(p[a:].sum()),float(.1*obs[a:].sum()))))
+    x = spec.evaluate(events,4,5,fixture(0),fixture(4))
+    assert (x["emitted_contacts"],x["pending_contacts"],x["pending_at_stop"])==(10,6,2)
+    assert x["window"]["contacts_at_start"]==2
+    assert (x["window"]["origins"]["before"]["area_right_nS_ms"]>0)==(mode!="M0")
