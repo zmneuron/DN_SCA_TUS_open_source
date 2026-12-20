@@ -18,6 +18,7 @@ from .endpoints import SPIKE_METRICS, cell_endpoints, decompose_cells, roster, s
 from .spec import FullNetworkManifest
 from .tus import AcousticExposure
 from .replay import CurrentDrive
+from . import exchange_origin
 from .ports import PORT_METRICS, port_endpoints
 
 
@@ -49,6 +50,7 @@ class NetworkMechanismResult:
     decompositions: Mapping[str, Mapping]
     state_receipts: Mapping[str, Mapping]
     analysis_window_ms: tuple[float, float]
+    input_comparison: Mapping[str, object]
     evidence_label: str = "engineering_decomposition"
     biological_validation: bool = False
     animal_count: int = 0
@@ -125,6 +127,7 @@ def four_network_exchange_raw(
     start_ms: float = 0.,
     record_inputs: bool = True,
     membrane_solver: str = "euler",
+    comparison_mode: str = "engineering",
 ) -> tuple[NetworkMechanismResult, dict]:
     """Run DD, UD, DU and UU with one fixed scaffold and one seed.
 
@@ -134,13 +137,16 @@ def four_network_exchange_raw(
     ``UU=F(S_U,M_U)``. Supported readouts are total or population-level
     ``spike_count``, ``firing_rate_hz``, ``isi_cv``, ``cv2`` and
     ``long_pause_fraction``. The algebra is exact for finite readouts and does
-    not imply causal identification.
+    not imply causal identification. The optional same_replay mode requires
+    an identical command on both arms. isolated_synthetic_exposure requires
+    a nonzero synthetic drive integrated against a matched sham control.
     """
     if disease_input.intrinsic_overrides or tus_input.intrinsic_overrides:
         raise ValueError("declare intrinsic changes only on the intrinsic exchange axis")
     if metric not in SPIKE_METRICS and not (record_inputs and metric in PORT_METRICS):
         raise ValueError(f"unsupported network mechanism metric: {metric}")
     manifest.validate()
+    declarations=exchange_origin.declare(comparison_mode,disease_input,tus_input)
     states = {
         "DD": NetworkState("DD", disease_input.pathway_overrides, disease_intrinsic,
                            disease_input.tus_route, disease_input.exposure, disease_input.tus_gain_nS_per_pa,disease_input.current_drive),
@@ -180,11 +186,13 @@ def four_network_exchange_raw(
                           ("DD","DU","effective_synapses_sha256"),("UD","UU","effective_synapses_sha256")):
         if receipts[a]["graph"][signature]!=receipts[b]["graph"][signature]:
             raise ValueError("exchange did not isolate the declared axis")
+    comparison=exchange_origin.compare(comparison_mode,states,declarations,receipts,raws)
     decompositions=decompose_cells(cells,roster(raws["DD"]))
     total=decompositions["total"][metric]["all"]
     return NetworkMechanismResult(
         metric=metric,readouts=total["readouts"],population_readouts=population_readouts,
         terminal_dose=dose,delta_input=total["delta_input"],delta_intrinsic=total["delta_intrinsic"],
         delta_total=total["delta_total"],interaction=total["interaction"],
-        decompositions=decompositions,state_receipts=receipts,analysis_window_ms=(start_ms,duration_ms)
+        decompositions=decompositions,state_receipts=receipts,analysis_window_ms=(start_ms,duration_ms),
+        input_comparison=comparison,
     ),raws
