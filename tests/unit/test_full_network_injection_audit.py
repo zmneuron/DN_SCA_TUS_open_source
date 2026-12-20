@@ -102,3 +102,33 @@ def test_unexpected_gate_without_exposure_detected(monkeypatch):
     monkeypatch.setattr(NeuralCircuit,"advance",extra)
     with pytest.raises(RuntimeError):
         FullNetworkRunner(build_default_manifest()).run("D_sham",duration_ms=1.)
+
+
+def test_positive_pressure_times_positive_gain_may_not_silently_underflow_to_zero():
+    with pytest.raises(ValueError):
+        run(replace(BASE,pressure_pa=1e-200),gain=1e-200)
+
+
+@pytest.mark.parametrize("roster",["empty","cut"])
+def test_scheduled_population_cannot_be_its_own_only_address_reference(monkeypatch,roster):
+    gids=NeuralCircuit.population_gids
+    def drop(net,pop):
+        values=gids(net,pop)
+        return values[:0 if roster=="empty" else -1] if pop=="Lat_E_L" else values
+    monkeypatch.setattr(NeuralCircuit,"population_gids",drop)
+    with pytest.raises((RuntimeError,ValueError)):
+        run()
+
+
+def test_incomplete_target_after_graph_verification(monkeypatch):
+    verified=FullNetworkRunner._backend
+    def setup(*args,**kw):
+        net=verified(*args,**kw)
+        gids=net.population_gids
+        def truncate(pop):
+            return gids(pop)[:-1] if pop=="Lat_E_L" else gids(pop)
+        net.population_gids=truncate
+        return net
+    monkeypatch.setattr(FullNetworkRunner,"_backend",setup)
+    with pytest.raises((RuntimeError,ValueError)):
+        run()

@@ -1,0 +1,9 @@
+F..                                                                      [100%]
+=================================== FAILURES ===================================
+_ test_positive_pressure_times_positive_gain_may_not_silently_underflow_to_zero _
+tests/unit/test_full_network_injection_audit.py:108: in test_positive_pressure_times_positive_gain_may_not_silently_underflow_to_zero
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_injection_audit.py::test_positive_pressure_times_positive_gain_may_not_silently_underflow_to_zero
+1 failed, 2 passed, 17 deselected in 1.20s

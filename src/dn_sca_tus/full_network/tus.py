@@ -166,8 +166,8 @@ class ExposureSchedule:
                 raise ValueError("acoustic exposure target is not in the selected TUS route")
             self.target = exposure.target_population
             self.peak = float(exposure.pressure_pa)*self.gain
-            if not finite(self.peak):
-                raise ValueError("non-finite synthetic drive")
+            if not finite(self.peak) or (exposure.pressure_pa>0 and gain>0 and self.peak==0):
+                raise ValueError("unrepresentable synthetic drive")
             self.scale, self.step, self.period, self.on, _, self.onset, self.stop = _integer_grid(dt_ms, exposure)
             if self.onset >= self.total_ticks*self.step or self.stop > self.total_ticks*self.step:
                 raise ValueError("exposure gate lies outside simulation window")
@@ -203,6 +203,10 @@ class ExposureSchedule:
             return
         if self.target_gids is None:
             self.target_gids = backend.population_gids(self.target).astype("<i4")
+            if self.verify_native:
+                declared = [cell["gid"] for cell in backend.cells if cell["population"] == self.target]
+                if not declared or self.target_gids.tolist() != declared:
+                    raise RuntimeError("scheduled targets differ from the verified cell table")
         count = len(self.target_gids)
         for future in range(1,self.steps+1):
             tick = first+future

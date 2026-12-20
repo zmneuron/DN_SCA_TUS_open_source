@@ -1,0 +1,23 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________ test_incomplete_target_after_graph_verification ________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xffffafd076d0>
+
+    def test_incomplete_target_after_graph_verification(monkeypatch):
+        verified=FullNetworkRunner._backend
+        def setup(*args,**kw):
+            net=verified(*args,**kw)
+            gids=net.population_gids
+            def truncate(pop):
+                return gids(pop)[:-1] if pop=="Lat_E_L" else gids(pop)
+            net.population_gids=truncate
+            return net
+        monkeypatch.setattr(FullNetworkRunner,"_backend",setup)
+>       with pytest.raises((RuntimeError,ValueError)):
+E       Failed: DID NOT RAISE (<class 'RuntimeError'>, <class 'ValueError'>)
+
+tests/unit/test_full_network_injection_audit.py:133: Failed
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_injection_audit.py::test_incomplete_target_after_graph_verification
+1 failed, 20 deselected in 1.07s
