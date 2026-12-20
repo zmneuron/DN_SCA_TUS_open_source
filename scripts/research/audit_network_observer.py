@@ -34,7 +34,7 @@ def retain(content):
 
 def local(doc, code, clip):
     form = {k:doc[k] for k in intake.FORM if k in doc}
-    form.update(schema="beam-observer/1", clip_code=code, clip_sha256=clip, observer_id="reader-7")
+    form.update(schema="beam-observer/1", clip_code=code, clip_sha256=clip)
     origin = doc["release_s"]
     def relative(x):
         return None if x is None else float(Q(str(x))-origin)
@@ -67,6 +67,8 @@ def prepare(root, *, shift=0, change_form=None, change_links=None):
     for i,slot in enumerate(slots):
         owner = group.resolve(slot.animal_id)
         row = document(CASES[i//4][2][i%4], slot, owner, plan_hash, shift, True)
+        if row["observer_id"] is not None:
+            row["observer_id"] = "reader-7"
         truth[slot.sample_id] = json.loads(json.dumps(row))
         link = {k:row[k] for k in ("original_sha256","sample_id","identity_status")}
         if row["terminal"] in ("technical_failure", "not_collected"):
