@@ -1,0 +1,281 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                                    [100%]
+=================================== FAILURES ===================================
+_________ test_invalid_terminal_export_never_publishes[arrived-False] __________
+tests/unit/test_full_network_terminal.py:38: in test_invalid_terminal_export_never_publishes
+    with pytest.raises((ValueError,ArithmeticError,RuntimeError),match="projection|terminal"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'ArithmeticError'>, <class 'RuntimeError'>)
+__________ test_invalid_terminal_export_never_publishes[arrived-True] __________
+tests/unit/test_full_network_terminal.py:38: in test_invalid_terminal_export_never_publishes
+    with pytest.raises((ValueError,ArithmeticError,RuntimeError),match="projection|terminal"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'ArithmeticError'>, <class 'RuntimeError'>)
+________ test_invalid_terminal_export_never_publishes[delivered-False] _________
+tests/unit/test_full_network_terminal.py:38: in test_invalid_terminal_export_never_publishes
+    with pytest.raises((ValueError,ArithmeticError,RuntimeError),match="projection|terminal"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'ArithmeticError'>, <class 'RuntimeError'>)
+_________ test_invalid_terminal_export_never_publishes[delivered-True] _________
+tests/unit/test_full_network_terminal.py:38: in test_invalid_terminal_export_never_publishes
+    with pytest.raises((ValueError,ArithmeticError,RuntimeError),match="projection|terminal"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'ArithmeticError'>, <class 'RuntimeError'>)
+___________ test_invalid_terminal_export_never_publishes[area-False] ___________
+tests/unit/test_full_network_terminal.py:38: in test_invalid_terminal_export_never_publishes
+    with pytest.raises((ValueError,ArithmeticError,RuntimeError),match="projection|terminal"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'ArithmeticError'>, <class 'RuntimeError'>)
+___________ test_invalid_terminal_export_never_publishes[area-True] ____________
+tests/unit/test_full_network_terminal.py:38: in test_invalid_terminal_export_never_publishes
+    with pytest.raises((ValueError,ArithmeticError,RuntimeError),match="projection|terminal"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'ArithmeticError'>, <class 'RuntimeError'>)
+_______ test_invalid_terminal_export_never_publishes[other_window-False] _______
+tests/unit/test_full_network_terminal.py:38: in test_invalid_terminal_export_never_publishes
+    with pytest.raises((ValueError,ArithmeticError,RuntimeError),match="projection|terminal"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'ArithmeticError'>, <class 'RuntimeError'>)
+_______ test_invalid_terminal_export_never_publishes[other_window-True] ________
+tests/unit/test_full_network_terminal.py:38: in test_invalid_terminal_export_never_publishes
+    with pytest.raises((ValueError,ArithmeticError,RuntimeError),match="projection|terminal"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'ArithmeticError'>, <class 'RuntimeError'>)
+_________ test_invalid_terminal_export_never_publishes[omitted-False] __________
+tests/unit/test_full_network_terminal.py:38: in test_invalid_terminal_export_never_publishes
+    with pytest.raises((ValueError,ArithmeticError,RuntimeError),match="projection|terminal"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'ArithmeticError'>, <class 'RuntimeError'>)
+__________ test_invalid_terminal_export_never_publishes[omitted-True] __________
+tests/unit/test_full_network_terminal.py:38: in test_invalid_terminal_export_never_publishes
+    with pytest.raises((ValueError,ArithmeticError,RuntimeError),match="projection|terminal"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'ArithmeticError'>, <class 'RuntimeError'>)
+__________ test_invalid_terminal_export_never_publishes[extra-False] ___________
+tests/unit/test_full_network_terminal.py:38: in test_invalid_terminal_export_never_publishes
+    with pytest.raises((ValueError,ArithmeticError,RuntimeError),match="projection|terminal"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'ArithmeticError'>, <class 'RuntimeError'>)
+___________ test_invalid_terminal_export_never_publishes[extra-True] ___________
+tests/unit/test_full_network_terminal.py:38: in test_invalid_terminal_export_never_publishes
+    with pytest.raises((ValueError,ArithmeticError,RuntimeError),match="projection|terminal"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'ArithmeticError'>, <class 'RuntimeError'>)
+_________ test_invalid_terminal_export_never_publishes[negative-False] _________
+tests/unit/test_full_network_terminal.py:38: in test_invalid_terminal_export_never_publishes
+    with pytest.raises((ValueError,ArithmeticError,RuntimeError),match="projection|terminal"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'ArithmeticError'>, <class 'RuntimeError'>)
+_________ test_invalid_terminal_export_never_publishes[negative-True] __________
+tests/unit/test_full_network_terminal.py:38: in test_invalid_terminal_export_never_publishes
+    with pytest.raises((ValueError,ArithmeticError,RuntimeError),match="projection|terminal"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'ArithmeticError'>, <class 'RuntimeError'>)
+___________ test_invalid_terminal_export_never_publishes[flag-False] ___________
+tests/unit/test_full_network_terminal.py:38: in test_invalid_terminal_export_never_publishes
+    with pytest.raises((ValueError,ArithmeticError,RuntimeError),match="projection|terminal"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'ArithmeticError'>, <class 'RuntimeError'>)
+___________ test_invalid_terminal_export_never_publishes[flag-True] ____________
+tests/unit/test_full_network_terminal.py:38: in test_invalid_terminal_export_never_publishes
+    with pytest.raises((ValueError,ArithmeticError,RuntimeError),match="projection|terminal"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'ArithmeticError'>, <class 'RuntimeError'>)
+_________ test_invalid_terminal_export_never_publishes[infinite-False] _________
+tests/unit/test_full_network_terminal.py:39: in test_invalid_terminal_export_never_publishes
+    runner.run("H_sham",duration_ms=1.5,observation_start_ms=1.,output=path)
+src/dn_sca_tus/full_network/runner.py:164: in run
+    return self.run_raw(condition_name, **kwargs)[0]
+src/dn_sca_tus/full_network/runner.py:312: in run_raw
+    encoded = json.dumps(asdict(receipt),indent=2,ensure_ascii=False,allow_nan=False)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/json/__init__.py:238: in dumps
+    **kw).encode(obj)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/json/encoder.py:201: in encode
+    chunks = list(chunks)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/json/encoder.py:431: in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/json/encoder.py:405: in _iterencode_dict
+    yield from chunks
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/json/encoder.py:397: in _iterencode_dict
+    yield _floatstr(value)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/json/encoder.py:239: in floatstr
+    raise ValueError(
+E   ValueError: Out of range float values are not JSON compliant: inf
+
+During handling of the above exception, another exception occurred:
+tests/unit/test_full_network_terminal.py:38: in test_invalid_terminal_export_never_publishes
+    with pytest.raises((ValueError,ArithmeticError,RuntimeError),match="projection|terminal"):
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'projection|terminal'
+E    Input: 'Out of range float values are not JSON compliant: inf'
+_________ test_invalid_terminal_export_never_publishes[infinite-True] __________
+tests/unit/test_full_network_terminal.py:39: in test_invalid_terminal_export_never_publishes
+    runner.run("H_sham",duration_ms=1.5,observation_start_ms=1.,output=path)
+src/dn_sca_tus/full_network/runner.py:164: in run
+    return self.run_raw(condition_name, **kwargs)[0]
+src/dn_sca_tus/full_network/runner.py:312: in run_raw
+    encoded = json.dumps(asdict(receipt),indent=2,ensure_ascii=False,allow_nan=False)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/json/__init__.py:238: in dumps
+    **kw).encode(obj)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/json/encoder.py:201: in encode
+    chunks = list(chunks)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/json/encoder.py:431: in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/json/encoder.py:405: in _iterencode_dict
+    yield from chunks
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/json/encoder.py:397: in _iterencode_dict
+    yield _floatstr(value)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/json/encoder.py:239: in floatstr
+    raise ValueError(
+E   ValueError: Out of range float values are not JSON compliant: inf
+
+During handling of the above exception, another exception occurred:
+tests/unit/test_full_network_terminal.py:38: in test_invalid_terminal_export_never_publishes
+    with pytest.raises((ValueError,ArithmeticError,RuntimeError),match="projection|terminal"):
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'projection|terminal'
+E    Input: 'Out of range float values are not JSON compliant: inf'
+___________ test_invalid_terminal_export_never_publishes[nan-False] ____________
+tests/unit/test_full_network_terminal.py:39: in test_invalid_terminal_export_never_publishes
+    runner.run("H_sham",duration_ms=1.5,observation_start_ms=1.,output=path)
+src/dn_sca_tus/full_network/runner.py:164: in run
+    return self.run_raw(condition_name, **kwargs)[0]
+src/dn_sca_tus/full_network/runner.py:312: in run_raw
+    encoded = json.dumps(asdict(receipt),indent=2,ensure_ascii=False,allow_nan=False)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/json/__init__.py:238: in dumps
+    **kw).encode(obj)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/json/encoder.py:201: in encode
+    chunks = list(chunks)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/json/encoder.py:431: in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/json/encoder.py:405: in _iterencode_dict
+    yield from chunks
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/json/encoder.py:397: in _iterencode_dict
+    yield _floatstr(value)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/json/encoder.py:239: in floatstr
+    raise ValueError(
+E   ValueError: Out of range float values are not JSON compliant: nan
+
+During handling of the above exception, another exception occurred:
+tests/unit/test_full_network_terminal.py:38: in test_invalid_terminal_export_never_publishes
+    with pytest.raises((ValueError,ArithmeticError,RuntimeError),match="projection|terminal"):
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'projection|terminal'
+E    Input: 'Out of range float values are not JSON compliant: nan'
+____________ test_invalid_terminal_export_never_publishes[nan-True] ____________
+tests/unit/test_full_network_terminal.py:39: in test_invalid_terminal_export_never_publishes
+    runner.run("H_sham",duration_ms=1.5,observation_start_ms=1.,output=path)
+src/dn_sca_tus/full_network/runner.py:164: in run
+    return self.run_raw(condition_name, **kwargs)[0]
+src/dn_sca_tus/full_network/runner.py:312: in run_raw
+    encoded = json.dumps(asdict(receipt),indent=2,ensure_ascii=False,allow_nan=False)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/json/__init__.py:238: in dumps
+    **kw).encode(obj)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/json/encoder.py:201: in encode
+    chunks = list(chunks)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/json/encoder.py:431: in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/json/encoder.py:405: in _iterencode_dict
+    yield from chunks
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/json/encoder.py:397: in _iterencode_dict
+    yield _floatstr(value)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/json/encoder.py:239: in floatstr
+    raise ValueError(
+E   ValueError: Out of range float values are not JSON compliant: nan
+
+During handling of the above exception, another exception occurred:
+tests/unit/test_full_network_terminal.py:38: in test_invalid_terminal_export_never_publishes
+    with pytest.raises((ValueError,ArithmeticError,RuntimeError),match="projection|terminal"):
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'projection|terminal'
+E    Input: 'Out of range float values are not JSON compliant: nan'
+______ test_invalid_terminal_export_never_publishes[false_positive-False] ______
+tests/unit/test_full_network_terminal.py:38: in test_invalid_terminal_export_never_publishes
+    with pytest.raises((ValueError,ArithmeticError,RuntimeError),match="projection|terminal"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'ArithmeticError'>, <class 'RuntimeError'>)
+______ test_invalid_terminal_export_never_publishes[false_positive-True] _______
+tests/unit/test_full_network_terminal.py:38: in test_invalid_terminal_export_never_publishes
+    with pytest.raises((ValueError,ArithmeticError,RuntimeError),match="projection|terminal"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'ArithmeticError'>, <class 'RuntimeError'>)
+________ test_cold_receptor_projection_is_not_a_zero_control[euler-M0] _________
+tests/unit/test_full_network_terminal.py:49: in test_cold_receptor_projection_is_not_a_zero_control
+    d = r.terminal_projection
+E   AttributeError: 'RunReceipt' object has no attribute 'terminal_projection'
+________ test_cold_receptor_projection_is_not_a_zero_control[euler-MR] _________
+tests/unit/test_full_network_terminal.py:49: in test_cold_receptor_projection_is_not_a_zero_control
+    d = r.terminal_projection
+E   AttributeError: 'RunReceipt' object has no attribute 'terminal_projection'
+________ test_cold_receptor_projection_is_not_a_zero_control[euler-MP] _________
+tests/unit/test_full_network_terminal.py:49: in test_cold_receptor_projection_is_not_a_zero_control
+    d = r.terminal_projection
+E   AttributeError: 'RunReceipt' object has no attribute 'terminal_projection'
+_ test_cold_receptor_projection_is_not_a_zero_control[exponential_midpoint-M0] _
+tests/unit/test_full_network_terminal.py:49: in test_cold_receptor_projection_is_not_a_zero_control
+    d = r.terminal_projection
+E   AttributeError: 'RunReceipt' object has no attribute 'terminal_projection'
+_ test_cold_receptor_projection_is_not_a_zero_control[exponential_midpoint-MR] _
+tests/unit/test_full_network_terminal.py:49: in test_cold_receptor_projection_is_not_a_zero_control
+    d = r.terminal_projection
+E   AttributeError: 'RunReceipt' object has no attribute 'terminal_projection'
+_ test_cold_receptor_projection_is_not_a_zero_control[exponential_midpoint-MP] _
+tests/unit/test_full_network_terminal.py:49: in test_cold_receptor_projection_is_not_a_zero_control
+    d = r.terminal_projection
+E   AttributeError: 'RunReceipt' object has no attribute 'terminal_projection'
+____ test_different_tau_and_zero_override_with_and_without_tracking[0.0-M0] ____
+tests/unit/test_full_network_terminal.py:70: in test_different_tau_and_zero_override_with_and_without_tracking
+    assert r.spike_sha256==r2.spike_sha256 and r.terminal_projection==r2.terminal_projection
+E   AttributeError: 'RunReceipt' object has no attribute 'terminal_projection'
+____ test_different_tau_and_zero_override_with_and_without_tracking[0.0-MR] ____
+tests/unit/test_full_network_terminal.py:70: in test_different_tau_and_zero_override_with_and_without_tracking
+    assert r.spike_sha256==r2.spike_sha256 and r.terminal_projection==r2.terminal_projection
+E   AttributeError: 'RunReceipt' object has no attribute 'terminal_projection'
+____ test_different_tau_and_zero_override_with_and_without_tracking[0.0-MP] ____
+tests/unit/test_full_network_terminal.py:70: in test_different_tau_and_zero_override_with_and_without_tracking
+    assert r.spike_sha256==r2.spike_sha256 and r.terminal_projection==r2.terminal_projection
+E   AttributeError: 'RunReceipt' object has no attribute 'terminal_projection'
+___ test_different_tau_and_zero_override_with_and_without_tracking[0.41-M0] ____
+tests/unit/test_full_network_terminal.py:70: in test_different_tau_and_zero_override_with_and_without_tracking
+    assert r.spike_sha256==r2.spike_sha256 and r.terminal_projection==r2.terminal_projection
+E   AttributeError: 'RunReceipt' object has no attribute 'terminal_projection'
+___ test_different_tau_and_zero_override_with_and_without_tracking[0.41-MR] ____
+tests/unit/test_full_network_terminal.py:70: in test_different_tau_and_zero_override_with_and_without_tracking
+    assert r.spike_sha256==r2.spike_sha256 and r.terminal_projection==r2.terminal_projection
+E   AttributeError: 'RunReceipt' object has no attribute 'terminal_projection'
+___ test_different_tau_and_zero_override_with_and_without_tracking[0.41-MP] ____
+tests/unit/test_full_network_terminal.py:70: in test_different_tau_and_zero_override_with_and_without_tracking
+    assert r.spike_sha256==r2.spike_sha256 and r.terminal_projection==r2.terminal_projection
+E   AttributeError: 'RunReceipt' object has no attribute 'terminal_projection'
+________________ test_modified_static_projection_table[_paths] _________________
+tests/unit/test_full_network_terminal.py:98: in test_modified_static_projection_table
+    with pytest.raises((ValueError,ArithmeticError,RuntimeError),match="projection|terminal"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'ArithmeticError'>, <class 'RuntimeError'>)
+__________________ test_modified_static_projection_table[_fp] __________________
+tests/unit/test_full_network_terminal.py:98: in test_modified_static_projection_table
+    with pytest.raises((ValueError,ArithmeticError,RuntimeError),match="projection|terminal"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'ArithmeticError'>, <class 'RuntimeError'>)
+_________________ test_modified_static_projection_table[edges] _________________
+tests/unit/test_full_network_terminal.py:98: in test_modified_static_projection_table
+    with pytest.raises((ValueError,ArithmeticError,RuntimeError),match="projection|terminal"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'ArithmeticError'>, <class 'RuntimeError'>)
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_terminal.py::test_invalid_terminal_export_never_publishes[arrived-False]
+FAILED tests/unit/test_full_network_terminal.py::test_invalid_terminal_export_never_publishes[arrived-True]
+FAILED tests/unit/test_full_network_terminal.py::test_invalid_terminal_export_never_publishes[delivered-False]
+FAILED tests/unit/test_full_network_terminal.py::test_invalid_terminal_export_never_publishes[delivered-True]
+FAILED tests/unit/test_full_network_terminal.py::test_invalid_terminal_export_never_publishes[area-False]
+FAILED tests/unit/test_full_network_terminal.py::test_invalid_terminal_export_never_publishes[area-True]
+FAILED tests/unit/test_full_network_terminal.py::test_invalid_terminal_export_never_publishes[other_window-False]
+FAILED tests/unit/test_full_network_terminal.py::test_invalid_terminal_export_never_publishes[other_window-True]
+FAILED tests/unit/test_full_network_terminal.py::test_invalid_terminal_export_never_publishes[omitted-False]
+FAILED tests/unit/test_full_network_terminal.py::test_invalid_terminal_export_never_publishes[omitted-True]
+FAILED tests/unit/test_full_network_terminal.py::test_invalid_terminal_export_never_publishes[extra-False]
+FAILED tests/unit/test_full_network_terminal.py::test_invalid_terminal_export_never_publishes[extra-True]
+FAILED tests/unit/test_full_network_terminal.py::test_invalid_terminal_export_never_publishes[negative-False]
+FAILED tests/unit/test_full_network_terminal.py::test_invalid_terminal_export_never_publishes[negative-True]
+FAILED tests/unit/test_full_network_terminal.py::test_invalid_terminal_export_never_publishes[flag-False]
+FAILED tests/unit/test_full_network_terminal.py::test_invalid_terminal_export_never_publishes[flag-True]
+FAILED tests/unit/test_full_network_terminal.py::test_invalid_terminal_export_never_publishes[infinite-False]
+FAILED tests/unit/test_full_network_terminal.py::test_invalid_terminal_export_never_publishes[infinite-True]
+FAILED tests/unit/test_full_network_terminal.py::test_invalid_terminal_export_never_publishes[nan-False]
+FAILED tests/unit/test_full_network_terminal.py::test_invalid_terminal_export_never_publishes[nan-True]
+FAILED tests/unit/test_full_network_terminal.py::test_invalid_terminal_export_never_publishes[false_positive-False]
+FAILED tests/unit/test_full_network_terminal.py::test_invalid_terminal_export_never_publishes[false_positive-True]
+FAILED tests/unit/test_full_network_terminal.py::test_cold_receptor_projection_is_not_a_zero_control[euler-M0]
+FAILED tests/unit/test_full_network_terminal.py::test_cold_receptor_projection_is_not_a_zero_control[euler-MR]
+FAILED tests/unit/test_full_network_terminal.py::test_cold_receptor_projection_is_not_a_zero_control[euler-MP]
+FAILED tests/unit/test_full_network_terminal.py::test_cold_receptor_projection_is_not_a_zero_control[exponential_midpoint-M0]
+FAILED tests/unit/test_full_network_terminal.py::test_cold_receptor_projection_is_not_a_zero_control[exponential_midpoint-MR]
+FAILED tests/unit/test_full_network_terminal.py::test_cold_receptor_projection_is_not_a_zero_control[exponential_midpoint-MP]
+FAILED tests/unit/test_full_network_terminal.py::test_different_tau_and_zero_override_with_and_without_tracking[0.0-M0]
+FAILED tests/unit/test_full_network_terminal.py::test_different_tau_and_zero_override_with_and_without_tracking[0.0-MR]
+FAILED tests/unit/test_full_network_terminal.py::test_different_tau_and_zero_override_with_and_without_tracking[0.0-MP]
+FAILED tests/unit/test_full_network_terminal.py::test_different_tau_and_zero_override_with_and_without_tracking[0.41-M0]
+FAILED tests/unit/test_full_network_terminal.py::test_different_tau_and_zero_override_with_and_without_tracking[0.41-MR]
+FAILED tests/unit/test_full_network_terminal.py::test_different_tau_and_zero_override_with_and_without_tracking[0.41-MP]
+FAILED tests/unit/test_full_network_terminal.py::test_modified_static_projection_table[_paths]
+FAILED tests/unit/test_full_network_terminal.py::test_modified_static_projection_table[_fp]
+FAILED tests/unit/test_full_network_terminal.py::test_modified_static_projection_table[edges]
+37 failed in 15.77s
