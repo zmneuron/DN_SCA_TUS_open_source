@@ -1,0 +1,395 @@
+{
+  "additional_final_feature_original_rejected": [
+    "detector_sha256",
+    "preprocessing_sha256",
+    "code_sha256",
+    "parameters_sha256",
+    "model_sha256"
+  ],
+  "all_path_map_rejected_reads": 0,
+  "bad_or_missing_handoff_rejected": 2,
+  "current_commit": "ce8112409475bbaaa57b04b1d21d4ae08442c7f3",
+  "fixtures": "synthetic, including any animal-label fixtures",
+  "legacy_commit": "2d1ac473c8cb4654a9c39eecf233f2d10b594cde",
+  "legacy_state_transitions": [
+    {
+      "attempt_marker": true,
+      "changed_bound_sources": [
+        "cohort.py",
+        "conditional.py",
+        "measurements.py"
+      ],
+      "conflict": false,
+      "error": "preprocessing artifact differs from declared input verification",
+      "failed_marker": true,
+      "issued": false,
+      "protected_opens": 0,
+      "retry": "conditional inputs already attempted or locked",
+      "stage": "issue",
+      "status": "legacy_preprocessing_mismatch_spends_release"
+    },
+    {
+      "attempt_marker": false,
+      "conflict": true,
+      "error": "holdout payload reused in a development or algorithm role",
+      "protected_opens": 0,
+      "stage": "issue",
+      "status": "role_conflict_rejected"
+    },
+    {
+      "attempt_marker": true,
+      "conflict": false,
+      "protected_opens": 0,
+      "stage": "submit",
+      "status": "clean_legacy_submission_accepted"
+    },
+    {
+      "attempt_marker": false,
+      "conflict": true,
+      "error": "holdout payload reused in a development or algorithm role",
+      "protected_opens": 0,
+      "stage": "submit",
+      "status": "role_conflict_rejected"
+    },
+    {
+      "attempt_marker": true,
+      "conflict": false,
+      "prediction_type": "conditional_on_joint_anonymous_inputs",
+      "stage": "unblind",
+      "status": "clean_legacy_open_accepted",
+      "unexpected_opens": 0
+    },
+    {
+      "attempt_marker": false,
+      "conflict": true,
+      "error": "holdout payload reused in a development or algorithm role",
+      "protected_opens": 0,
+      "stage": "unblind",
+      "status": "role_conflict_rejected"
+    },
+    {
+      "attempt_marker": true,
+      "conflict": false,
+      "prediction_type": "no_conditional_inputs_declared",
+      "stage": "direct",
+      "status": "clean_legacy_open_accepted",
+      "unexpected_opens": 0
+    },
+    {
+      "attempt_marker": false,
+      "conflict": true,
+      "error": "holdout payload reused in a development or algorithm role",
+      "protected_opens": 0,
+      "stage": "direct",
+      "status": "role_conflict_rejected"
+    }
+  ],
+  "mock_external_clean": {
+    "final_confirmatory": {
+      "algorithm_execution_verified": false,
+      "animal_confirmatory": false,
+      "biological_validation": false,
+      "declared_origin": "animal",
+      "derived_input_lineage_verified": false,
+      "feature_roster": "joint_across_registered_splits",
+      "independent_origin_verified": false,
+      "input_verification": {
+        "passive": "summary_only"
+      },
+      "mae_hz": 7.0,
+      "prediction_type": "conditional_on_joint_anonymous_inputs",
+      "registered_holdout_overlap_checked": true,
+      "row_independence_verified": false,
+      "source_handoff_mode": "external_inventory_matched",
+      "verified_origin": null
+    },
+    "held_out": {
+      "algorithm_execution_verified": false,
+      "animal_confirmatory": false,
+      "biological_validation": false,
+      "declared_origin": "animal",
+      "derived_input_lineage_verified": false,
+      "feature_roster": "joint_across_registered_splits",
+      "independent_origin_verified": false,
+      "input_verification": {
+        "passive": "summary_only"
+      },
+      "mae_hz": 3.0,
+      "prediction_type": "conditional_on_joint_anonymous_inputs",
+      "registered_holdout_overlap_checked": true,
+      "row_independence_verified": false,
+      "source_handoff_mode": "external_inventory_matched",
+      "verified_origin": null
+    }
+  },
+  "network_runs": 0,
+  "plain_rejected_before_ledger": [
+    "model_sha256",
+    "preprocessing_sha256"
+  ],
+  "primary_6_plus_1": [
+    {
+      "data_opens": 0,
+      "field": "source_sha256",
+      "ledger_created": false,
+      "role": "code_sha256",
+      "stopped_at": "freeze_inputs",
+      "target": "held_out"
+    },
+    {
+      "data_opens": 0,
+      "field": "original_sha256",
+      "ledger_created": false,
+      "role": "code_sha256",
+      "stopped_at": "freeze_inputs",
+      "target": "held_out"
+    },
+    {
+      "data_opens": 0,
+      "field": "source_sha256",
+      "ledger_created": false,
+      "role": "model_sha256",
+      "stopped_at": "freeze_inputs",
+      "target": "held_out"
+    },
+    {
+      "data_opens": 0,
+      "field": "original_sha256",
+      "ledger_created": false,
+      "role": "model_sha256",
+      "stopped_at": "freeze_inputs",
+      "target": "held_out"
+    },
+    {
+      "data_opens": 0,
+      "field": "source_sha256",
+      "ledger_created": false,
+      "role": "parameters_sha256",
+      "stopped_at": "freeze_inputs",
+      "target": "held_out"
+    },
+    {
+      "data_opens": 0,
+      "field": "original_sha256",
+      "ledger_created": false,
+      "role": "parameters_sha256",
+      "stopped_at": "freeze_inputs",
+      "target": "held_out"
+    },
+    {
+      "data_opens": 0,
+      "field": "source_sha256",
+      "handoff": "matching_inventory_supplied",
+      "ledger_created": false,
+      "role": "parameters_sha256",
+      "stopped_at": "freeze_inputs",
+      "target": "final_confirmatory"
+    }
+  ],
+  "registered_nonholdout_roles": [
+    {
+      "condition": "D_TUS",
+      "fit": "D_TUS outcomes forbidden during prospective development",
+      "held": {
+        "algorithm_execution_verified": false,
+        "animal_confirmatory": false,
+        "biological_validation": false,
+        "declared_origin": "animal",
+        "derived_input_lineage_verified": false,
+        "feature_roster": "joint_across_registered_splits",
+        "independent_origin_verified": false,
+        "input_verification": {
+          "passive": "summary_only"
+        },
+        "mae_hz": 3.0,
+        "prediction_type": "conditional_on_joint_anonymous_inputs",
+        "registered_holdout_overlap_checked": true,
+        "row_independence_verified": false,
+        "source_handoff_mode": "external_inventory_matched",
+        "verified_origin": null
+      },
+      "outcome_freeze_and_score": "accepted",
+      "registered_source_as_parameters": true,
+      "split": "train"
+    },
+    {
+      "condition": "D_sham",
+      "fit": "fit allowed",
+      "held": {
+        "algorithm_execution_verified": false,
+        "animal_confirmatory": false,
+        "biological_validation": false,
+        "declared_origin": "animal",
+        "derived_input_lineage_verified": false,
+        "feature_roster": "joint_across_registered_splits",
+        "independent_origin_verified": false,
+        "input_verification": {
+          "passive": "summary_only"
+        },
+        "mae_hz": 3.0,
+        "prediction_type": "conditional_on_joint_anonymous_inputs",
+        "registered_holdout_overlap_checked": true,
+        "row_independence_verified": false,
+        "source_handoff_mode": "external_inventory_matched",
+        "verified_origin": null
+      },
+      "outcome_freeze_and_score": "accepted",
+      "registered_source_as_parameters": true,
+      "split": "train"
+    }
+  ],
+  "summary_only_known_target_copy": {
+    "final_confirmatory": {
+      "algorithm_execution_verified": false,
+      "animal_confirmatory": false,
+      "biological_validation": false,
+      "declared_origin": "synthetic",
+      "derived_input_lineage_verified": false,
+      "feature_roster": "joint_across_registered_splits",
+      "independent_origin_verified": false,
+      "input_verification": {
+        "EPSC": "summary_only"
+      },
+      "mae_hz": 0.0,
+      "prediction_type": "conditional_on_joint_anonymous_inputs",
+      "registered_holdout_overlap_checked": true,
+      "row_independence_verified": false,
+      "source_handoff_mode": "engineering_sample_filenames",
+      "verified_origin": null
+    },
+    "held_out": {
+      "algorithm_execution_verified": false,
+      "animal_confirmatory": false,
+      "biological_validation": false,
+      "declared_origin": "synthetic",
+      "derived_input_lineage_verified": false,
+      "feature_roster": "joint_across_registered_splits",
+      "independent_origin_verified": false,
+      "input_verification": {
+        "EPSC": "summary_only"
+      },
+      "mae_hz": 0.0,
+      "prediction_type": "conditional_on_joint_anonymous_inputs",
+      "registered_holdout_overlap_checked": true,
+      "row_independence_verified": false,
+      "source_handoff_mode": "engineering_sample_filenames",
+      "verified_origin": null
+    }
+  },
+  "transductive_control": [
+    {
+      "final_input": 80,
+      "held_input": 80,
+      "held_mae": 1.0,
+      "held_prediction": 4.0,
+      "row_independence_verified": false,
+      "tag": "conditional_on_joint_anonymous_inputs"
+    },
+    {
+      "final_input": 160,
+      "held_input": 80,
+      "held_mae": 3.0,
+      "held_prediction": 6.0,
+      "row_independence_verified": false,
+      "tag": "conditional_on_joint_anonymous_inputs"
+    }
+  ],
+  "wrong_artifacts": [
+    {
+      "file_opens": 0,
+      "rejection": "expected an anonymous packet and four frozen algorithm byte strings",
+      "role": "code_sha256",
+      "value_type": "PosixPath"
+    },
+    {
+      "file_opens": 0,
+      "rejection": "expected an anonymous packet and four frozen algorithm byte strings",
+      "role": "code_sha256",
+      "value_type": "str"
+    },
+    {
+      "file_opens": 0,
+      "rejection": "expected an anonymous packet and four frozen algorithm byte strings",
+      "role": "code_sha256",
+      "value_type": "bytearray"
+    },
+    {
+      "file_opens": 0,
+      "rejection": "algorithm version differs from plan",
+      "role": "code_sha256",
+      "value_type": "bytes"
+    },
+    {
+      "file_opens": 0,
+      "rejection": "expected an anonymous packet and four frozen algorithm byte strings",
+      "role": "model_sha256",
+      "value_type": "PosixPath"
+    },
+    {
+      "file_opens": 0,
+      "rejection": "expected an anonymous packet and four frozen algorithm byte strings",
+      "role": "model_sha256",
+      "value_type": "str"
+    },
+    {
+      "file_opens": 0,
+      "rejection": "expected an anonymous packet and four frozen algorithm byte strings",
+      "role": "model_sha256",
+      "value_type": "bytearray"
+    },
+    {
+      "file_opens": 0,
+      "rejection": "algorithm version differs from plan",
+      "role": "model_sha256",
+      "value_type": "bytes"
+    },
+    {
+      "file_opens": 0,
+      "rejection": "expected an anonymous packet and four frozen algorithm byte strings",
+      "role": "parameters_sha256",
+      "value_type": "PosixPath"
+    },
+    {
+      "file_opens": 0,
+      "rejection": "expected an anonymous packet and four frozen algorithm byte strings",
+      "role": "parameters_sha256",
+      "value_type": "str"
+    },
+    {
+      "file_opens": 0,
+      "rejection": "expected an anonymous packet and four frozen algorithm byte strings",
+      "role": "parameters_sha256",
+      "value_type": "bytearray"
+    },
+    {
+      "file_opens": 0,
+      "rejection": "algorithm version differs from plan",
+      "role": "parameters_sha256",
+      "value_type": "bytes"
+    },
+    {
+      "file_opens": 0,
+      "rejection": "expected an anonymous packet and four frozen algorithm byte strings",
+      "role": "preprocessing_sha256",
+      "value_type": "PosixPath"
+    },
+    {
+      "file_opens": 0,
+      "rejection": "expected an anonymous packet and four frozen algorithm byte strings",
+      "role": "preprocessing_sha256",
+      "value_type": "str"
+    },
+    {
+      "file_opens": 0,
+      "rejection": "expected an anonymous packet and four frozen algorithm byte strings",
+      "role": "preprocessing_sha256",
+      "value_type": "bytearray"
+    },
+    {
+      "file_opens": 0,
+      "rejection": "algorithm version differs from plan",
+      "role": "preprocessing_sha256",
+      "value_type": "bytes"
+    }
+  ]
+}
