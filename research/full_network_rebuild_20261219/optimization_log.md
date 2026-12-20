@@ -307,3 +307,8 @@ results or synchronization settings were overwritten.
 
 - 642bd580 → c1d840f9。沿用 cycle_07/protocol.md 事前判据。改前 20 项失败、1 项通过，既有原生电荷误差，也有新字段尚不存在的失败，见 logs/replay_charge_before.txt。修改后 python -m pytest -p no:cacheprovider -q tests/unit/test_full_network_{delivery_audit,origin,replay,synaptic,conditional,motor_clock,native,mechanism}.py --tb=short，213 项通过，见 logs/replay_charge_after_01.txt。未放宽 1e−9 pA·ms 界。单元名使用登记值并保留原拼写，零幅事件、缺值、观测窗外推均拒绝。容许格式差以内的频率从整数计数重算。
 - 初拟脚本与既有声场核验同名，防覆盖保护拒写，另取名。python scripts/research/audit_network_current_balance.py --output research/full_network_rebuild_20261219/cycle_07/delivery_01，种子 20261219，0.1 ms，8 组合成电流。再以同一脚本 --check research/full_network_rebuild_20261219/cycle_07/delivery_01 --output research/full_network_rebuild_20261219/cycle_07/delivery_check_01 直接读取导出数组，用独立十进制积分、尖峰栅格与原始参数核对 185 项，全部通过。按原夹具保留同图同种子的中性 D_sham，历史 H_sham 的算术误差另列。下一项针对四态配对和原始电流到盲包的证据链。
+
+### 2026-12-20 03:14 UTC · 四态来源与配对
+
+- b1fda537 → a163dec4 → 180e204a。cycle_07/exchange_protocol.md 在执行前区分通用对照、同记录复用与仅改变合成暴露。原版新增 27 项未通过，部分原因为尚无接口，见 logs/exchange_origin_before.txt。python -m pytest -p no:cacheprovider -q tests/unit/test_full_network_{exchange_origin,mechanism,port_observer,integration,replay}.py --tb=short，修复后 81 项通过，见 logs/exchange_origin_after_01.txt。
+- python scripts/research/audit_network_exchange_origin.py --output research/full_network_rebuild_20261219/cycle_07/exchange_origin_01。沿用审查夹具，18 项通过。跨分区双假刺激的 +1 输入项保留并拒绝配对标签，完全同源命令四态计数均为 1625。python scripts/research/audit_network_replay.py --output research/full_network_rebuild_20261219/cycle_07/replay_01，24 组有理分箱最大误差 7.11e−15 pA，三个膜电压时钟最大误差 2.14e−13 mV 以内，12 项故障均拒绝。下一项为保管端按冻结规则复核钳制原件。
