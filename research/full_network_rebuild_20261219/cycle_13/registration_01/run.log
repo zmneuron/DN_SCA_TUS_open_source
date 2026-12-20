@@ -1,0 +1,96 @@
+{
+  "synthetic": {
+    "matched": true,
+    "spelling": true,
+    "wrong_cell": false,
+    "wrong_component": false,
+    "both_wrong": false
+  },
+  "registered": {
+    "official": [
+      true,
+      true,
+      true
+    ],
+    "known_variant": [
+      true,
+      true,
+      true
+    ],
+    "other_sample": [
+      false,
+      false,
+      false
+    ],
+    "unknown": [
+      false,
+      false,
+      false
+    ],
+    "missing": [
+      false,
+      false,
+      false
+    ]
+  },
+  "queries": {
+    "official": {
+      "accepted": true,
+      "value": [
+        0.05,
+        0.4
+      ]
+    },
+    "alias": {
+      "accepted": true,
+      "value": [
+        0.05,
+        0.4
+      ]
+    },
+    "cell_spelling": {
+      "accepted": true,
+      "value": [
+        0.05,
+        0.4
+      ]
+    },
+    "record_spelling": {
+      "accepted": true,
+      "value": [
+        0.05,
+        0.4
+      ]
+    },
+    "unknown": {
+      "accepted": true,
+      "value": []
+    },
+    "alias_match": true,
+    "summary_counts": [
+      2
+    ],
+    "partition_count": 2
+  },
+  "polarity": {
+    "int_minus": true,
+    "np_int_minus": true,
+    "int_plus": true,
+    "np_int_plus": true,
+    "python_true": false,
+    "python_false": false,
+    "numpy_true": false,
+    "numpy_false": false,
+    "beyond_one": false,
+    "below_minus_one": false
+  }
+}
+{
+  "commit": "1b3bd39b017dbfdb1e9d0bd7068caf2a986edbdc",
+  "regression_count": 254,
+  "regression_failures": [],
+  "new_counterexample_cases": [],
+  "synthetic_only": true,
+  "network_runs": 0,
+  "biological_validation": false
+}

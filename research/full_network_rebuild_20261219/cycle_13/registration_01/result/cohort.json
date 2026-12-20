@@ -1,0 +1,54 @@
+{
+  "known": {
+    "authorized": true,
+    "duplicate": {
+      "accepted": false,
+      "detail": "duplicate or unordered event on one recording",
+      "error": "ValueError"
+    },
+    "mapping": {
+      "accepted": true,
+      "value": [
+        {
+          "n": 1,
+          "owner": "known"
+        },
+        {
+          "n": 1,
+          "owner": "mouse"
+        }
+      ]
+    },
+    "scoped": {
+      "accepted": true,
+      "value": [
+        {
+          "n": 2,
+          "owner": "mouse"
+        }
+      ]
+    }
+  },
+  "ＭＯＵＳＥ": {
+    "authorized": true,
+    "duplicate": {
+      "accepted": false,
+      "detail": "duplicate or unordered event on one recording",
+      "error": "ValueError"
+    },
+    "mapping": {
+      "accepted": false,
+      "detail": "multiple spellings of one normalized event identity",
+      "error": "ValueError"
+    },
+    "scoped": {
+      "accepted": true,
+      "value": [
+        {
+          "n": 2,
+          "owner": "mouse"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "both_wrong": {
+    "component": "IPSC",
+    "plan": {
+      "accepted": false,
+      "detail": "replay provenance conflicts with registered sample",
+      "error": "ValueError"
+    },
+    "same": {
+      "accepted": false,
+      "detail": "replay provenance conflicts with registered sample",
+      "error": "ValueError"
+    },
+    "source_sha256": "11077d89031eaf2bbefe255f8f65a1982221ee5c1ae4209f55aa92ae0e80f0ef",
+    "unit": "other"
+  },
+  "matched": {
+    "component": "EPSC",
+    "plan": {
+      "accepted": true,
+      "value": {
+        "cmd": [
+          0.0,
+          24.0,
+          36.0,
+          0.0,
+          0.0
+        ],
+        "component": "EPSC",
+        "gid": 1582,
+        "inward": 6.0,
+        "rebinned": false,
+        "registry_sha256": "2041723d3aee8fe7382c9279f25cb4a04e33beee10aeb88c8efa38bb1250b606",
+        "sample": "wave",
+        "source_sha256": "11077d89031eaf2bbefe255f8f65a1982221ee5c1ae4209f55aa92ae0e80f0ef",
+        "unit": "ＣＥＬＬ"
+      }
+    },
+    "same": {
+      "accepted": true,
+      "value": {
+        "id": "wave",
+        "registry_sha256": "2041723d3aee8fe7382c9279f25cb4a04e33beee10aeb88c8efa38bb1250b606"
+      }
+    },
+    "source_sha256": "11077d89031eaf2bbefe255f8f65a1982221ee5c1ae4209f55aa92ae0e80f0ef",
+    "unit": "cell"
+  },
+  "no_registration": {
+    "accepted": true,
+    "value": {
+      "cmd": [
+        0.0,
+        24.0,
+        36.0,
+        0.0,
+        0.0
+      ],
+      "component": "EPSC",
+      "gid": 1582,
+      "inward": 6.0,
+      "rebinned": false,
+      "registry_sha256": null,
+      "sample": null,
+      "source_sha256": "11077d89031eaf2bbefe255f8f65a1982221ee5c1ae4209f55aa92ae0e80f0ef",
+      "unit": "ＣＥＬＬ"
+    }
+  },
+  "spelling": {
+    "component": "EPSC",
+    "plan": {
+      "accepted": true,
+      "value": {
+        "cmd": [
+          0.0,
+          24.0,
+          36.0,
+          0.0,
+          0.0
+        ],
+        "component": "EPSC",
+        "gid": 1582,
+        "inward": 6.0,
+        "rebinned": false,
+        "registry_sha256": "e7b30d715d7cbee1800c91553c27d8298961cc935b314eda4ad79eb51987fc77",
+        "sample": "wave",
+        "source_sha256": "11077d89031eaf2bbefe255f8f65a1982221ee5c1ae4209f55aa92ae0e80f0ef",
+        "unit": "ＣＥＬＬ"
+      }
+    },
+    "same": {
+      "accepted": true,
+      "value": {
+        "id": "wave",
+        "registry_sha256": "e7b30d715d7cbee1800c91553c27d8298961cc935b314eda4ad79eb51987fc77"
+      }
+    },
+    "source_sha256": "11077d89031eaf2bbefe255f8f65a1982221ee5c1ae4209f55aa92ae0e80f0ef",
+    "unit": "ＣＥＬＬ"
+  },
+  "wrong_cell": {
+    "component": "EPSC",
+    "plan": {
+      "accepted": false,
+      "detail": "replay provenance conflicts with registered sample",
+      "error": "ValueError"
+    },
+    "same": {
+      "accepted": false,
+      "detail": "replay provenance conflicts with registered sample",
+      "error": "ValueError"
+    },
+    "source_sha256": "11077d89031eaf2bbefe255f8f65a1982221ee5c1ae4209f55aa92ae0e80f0ef",
+    "unit": "other"
+  },
+  "wrong_component": {
+    "component": "IPSC",
+    "plan": {
+      "accepted": false,
+      "detail": "replay provenance conflicts with registered sample",
+      "error": "ValueError"
+    },
+    "same": {
+      "accepted": false,
+      "detail": "replay provenance conflicts with registered sample",
+      "error": "ValueError"
+    },
+    "source_sha256": "11077d89031eaf2bbefe255f8f65a1982221ee5c1ae4209f55aa92ae0e80f0ef",
+    "unit": "cell"
+  }
+}
