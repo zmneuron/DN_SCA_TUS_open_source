@@ -486,3 +486,9 @@ U=research/full_network_rebuild_20261219/cycle_13。本节只处理合成登记�
 - bdd3f20f。mf_grid_peer 固定 f4469143 的独立复读，17 件文件验收，另锁 mf_compare.md。f2623485 运行 python scripts/research/compare_network_mf_grid.py --output "$U/mf_grid_compare_01"，核对样本 CV、CV2、分母和事件。37440 个 PC 及 Lat_E 单元窗口、1408 个群窗口、704 个配对、240 个上游比较，81728 个数值及 256 个共同缺测，最大缩放误差小于 9.67e−15。Lat_E 的 I 在新版两种子分别为 −2 与 +26。未将旧档当作独立验证。
 - e351d8fb 锁定 plot_protocol.md。系统旧 libstdc++ 不满足绘图子进程依赖，仅使用本地已有环境的库路径核对，见 logs/plot_environment_01.txt。恢复核对后没有遗留求解器或仿真任务。指定两项第七轮任务已归并，未重复启动。
 - algo_domain_peer 独立复核 dc532fc1。sha256sum -c --quiet SHA256SUMS、bash verify_sources.sh 和四份新旧过程与汇总文件的跨两轮 cmp 均通过。14982 件压缩前后逐项核对见 logs/algo_domain_peer_01.txt。每轮 202 个违规拒绝、40 个评分，含 4 个未检验手工对照和 4 个换行符改变后仍能评分的边界例。未验证派生关系或执行。下一步复读五幅图的分母与反例，另建受控逐行的合成预报核对。
+
+### 2026-12-20 06:41–06:44 及 08:06–08:13 UTC · 结果图和坐标复核
+
+- ab52ae36 → 54edf23b。network_figure_tables.BUILD 在临时目录诊断 5 个入口。logs/plot_data_01.txt 保留 4 项通过和 1 项字符串比较失败。账号恢复时上次 30178 句柄已不存在，日志 plot_data_02.txt 含 5 项 PASS，进程和 Git 核对后没有重做已完成仿真。此日志不单独证明进程退出码。之后加入 180 项共同 GID 摘要复核，日志 plot_roster_01.txt 和下述实际出图均通过。
+- 894016b5。python scripts/research/prepare_network_fonts.py --source /tmp/dn_network_fonts_J8Kr3ABj --output "$U/fonts_01" --script scripts/research/plot_network_evidence.py，433 个字形。f4c738f5 五图首版，468f674e 归档。d594782e 仅重画四张，36861863 归档。姓名、参数与种子均指历史合成记录，无新仿真。命令、来源与采用版本见 figure_index.md。首版 routes 几何碰撞失败保留。
+- 518714eb 冻结 vector_protocol.md。04689244 执行 python scripts/research/check_network_evidence_figures.py --output "$U/vector_01"。269 个点和柱、五份源表集合、图件、Git 源、像素和六个故障均核对。下一项先处理合成重放截窗和零电荷误差。独立算术检查发现改标签可误用旧数组，另有相同输入时钟的等面积反例，均未做生物推断。
