@@ -21,6 +21,7 @@ from .replay import CurrentDrive
 from . import exchange_origin
 from .ports import PORT_METRICS, port_endpoints
 from .source_ports import SOURCE_METRICS, source_endpoints
+from .interval_support import interval_support
 
 
 @dataclass(frozen=True)
@@ -52,6 +53,8 @@ class NetworkMechanismResult:
     state_receipts: Mapping[str, Mapping]
     analysis_window_ms: tuple[float, float]
     input_comparison: Mapping[str, object]
+    readout_scope: Mapping[str, object]
+    interval_support: Mapping[str, object]
     evidence_label: str = "engineering_decomposition"
     biological_validation: bool = False
     animal_count: int = 0
@@ -108,6 +111,23 @@ def _summarize_state(raw, start_ms=0., stop_ms=None):
     return summarize_cells(cell_endpoints(raw,start_ms,stop_ms),roster(raw))
 
 
+def describe_readout(decompositions, population, metric, sample, n_cells):
+    """Label the headline denominator, including equal-size but non-identical support."""
+    group = decompositions[population][metric]
+    common = group["common"]
+    by_state = group["all"]["n"]
+    aligned = all(n == common["n"] for n in by_state.values())
+    selected = dict.fromkeys(by_state, common["n"]) if sample == "common" else dict(by_state)
+    return dict(schema="four-state-readout/2", population=population, metric=metric, sample=sample,
+                n_cells=n_cells, state_denominators=by_state, selected_denominators=selected,
+                n_common=common["n"], common_gid_sha256=common["gid_sha256"],
+                same_available_gids=aligned,
+                comparable_as_same_cells=common["n"]>0 and (sample=="common" or aligned),
+                all_cells_included=common["n"]==n_cells,
+                scope="within_one_setting", independent_animal_inference=False,
+                causal_identification=False)
+
+
 def four_network_exchange(manifest: FullNetworkManifest, **kwargs) -> NetworkMechanismResult:
     """Return all per-population endpoint contrasts. No data-derived disease effects."""
     return four_network_exchange_raw(manifest, **kwargs)[0]
@@ -129,6 +149,8 @@ def four_network_exchange_raw(
     record_inputs: bool = True,
     membrane_solver: str = "euler",
     comparison_mode: str = "engineering",
+    readout_population: str = "total",
+    readout_sample: str = "common",
 ) -> tuple[NetworkMechanismResult, dict]:
     """Run DD, UD, DU and UU with one fixed scaffold and one seed.
 
@@ -138,7 +160,11 @@ def four_network_exchange_raw(
     ``UU=F(S_U,M_U)``. Supported readouts are total or population-level
     ``spike_count``, ``firing_rate_hz``, ``isi_cv``, ``cv2`` and
     ``long_pause_fraction``. The algebra is exact for finite readouts and does
-    not imply causal identification. The optional same_replay mode requires
+    not imply causal identification. The headline uses the four-way
+    intersection for the selected population within this setting. Specify
+    readout_sample="all" to reproduce the legacy state-wise estimates. Both
+    remain available under decompositions even when the intersection is empty.
+    The optional same_replay mode requires
     an identical command on both arms. isolated_synthetic_exposure requires
     a nonzero synthetic drive integrated against a matched sham control.
     """
@@ -147,6 +173,10 @@ def four_network_exchange_raw(
     if metric not in SPIKE_METRICS and not (record_inputs and metric in PORT_METRICS+SOURCE_METRICS):
         raise ValueError(f"unsupported network mechanism metric: {metric}")
     manifest.validate()
+    if (not isinstance(readout_population, str)
+            or readout_population not in ("total", *manifest.population_counts)
+            or not isinstance(readout_sample, str) or readout_sample not in ("common", "all")):
+        raise ValueError("choose a registered readout population and common or all sample")
     declarations=exchange_origin.declare(comparison_mode,disease_input,tus_input)
     states = {
         "DD": NetworkState("DD", disease_input.pathway_overrides, disease_intrinsic,
@@ -189,12 +219,19 @@ def four_network_exchange_raw(
         if receipts[a]["graph"][signature]!=receipts[b]["graph"][signature]:
             raise ValueError("exchange did not isolate the declared axis")
     comparison=exchange_origin.compare(comparison_mode,states,declarations,receipts,raws)
-    decompositions=decompose_cells(cells,roster(raws["DD"]))
-    total=decompositions["total"][metric]["all"]
+    groups=roster(raws["DD"])
+    for state,raw in raws.items():
+        other=roster(raw)
+        if other.keys()!=groups.keys() or any(not np.array_equal(other[k],ids) for k,ids in groups.items()):
+            raise ValueError(f"{state} GID roster differs from the reference")
+    decompositions=decompose_cells(cells,groups)
+    selected=decompositions[readout_population][metric][readout_sample]
+    scope=describe_readout(decompositions,readout_population,metric,readout_sample,len(groups[readout_population]))
+    support=interval_support({(membrane_solver,dt_ms):cells},groups)
     return NetworkMechanismResult(
-        metric=metric,readouts=total["readouts"],population_readouts=population_readouts,
-        terminal_dose=dose,delta_input=total["delta_input"],delta_intrinsic=total["delta_intrinsic"],
-        delta_total=total["delta_total"],interaction=total["interaction"],
+        metric=metric,readouts=selected["readouts"],population_readouts=population_readouts,
+        terminal_dose=dose,delta_input=selected["delta_input"],delta_intrinsic=selected["delta_intrinsic"],
+        delta_total=selected["delta_total"],interaction=selected["interaction"],
         decompositions=decompositions,state_receipts=receipts,analysis_window_ms=(start_ms,duration_ms),
-        input_comparison=comparison,
+        input_comparison=comparison,readout_scope=scope,interval_support=support,
     ),raws

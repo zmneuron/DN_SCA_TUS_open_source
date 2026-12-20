@@ -21,6 +21,7 @@ from .disease import DiseaseProfile, IntakeReview, load_subtype_intake
 from .runner import FullNetworkRunner, RunReceipt, TusGainProfile
 from .mechanism import NetworkMechanismResult, NetworkState, four_network_exchange, four_network_exchange_raw
 from .endpoints import cell_endpoints, decompose_cells, roster, summarize_cells
+from .interval_support import interval_support
 from .synaptic import DATA_SPLITS, SynapticEvent, SynapticEventTable, event_times_for_replay, load_synaptic_events, split_synaptic_events, summarize_synaptic_events
 from .replay import (CurrentWaveform, CurrentReplay, CurrentDrive, load_current_waveform,
                      make_synthetic_waveform, replay_current, synthesize_events)
@@ -57,6 +58,7 @@ __all__ = [
     "four_network_exchange",
     "four_network_exchange_raw",
     "cell_endpoints", "decompose_cells", "roster", "summarize_cells",
+    "interval_support",
     "SynapticEvent",
     "SynapticEventTable",
     "load_synaptic_events",

@@ -130,3 +130,15 @@ def test_receipt_exposes_selected_population_and_missingness(sample):
     assert all(v is None for v in out["readouts"].values()) and out["interaction"] is None
     assert out["interval_support"]["scope"]=="within_one_setting"
     assert not meta["comparable_as_same_cells"]
+
+
+def test_late_archive_only_early_eligible_lat_unit_includes_right_edge():
+    from dn_sca_tus.full_network import cell_endpoints
+    # GID 1679 in the exponential_midpoint, h=.1, UU registry. Only its in-window spikes.
+    raw=dict(spike_times=np.array([426.3,468.8,500.0]),spike_ids=np.array([0,0,0]),
+             receipt={"dt_ms":.1},duration_ms=5000.,n_cells=1)
+    complete=cell_endpoints(raw,100.,500.)
+    truncated=cell_endpoints(raw,100.,499.9)
+    assert complete["spike_count"][0]==3 and truncated["spike_count"][0]==2
+    assert complete["isi_cv"][0]==pytest.approx(abs(425-312)*2**.5/(425+312))
+    assert np.isnan(truncated["isi_cv"][0])

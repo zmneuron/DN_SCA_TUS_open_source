@@ -1,0 +1,42 @@
+{
+  "commit": "f1bcbc2204198b41a184609b96684df3758d5b2e",
+  "sha256_json": "8fbd80feac9b6f929c79e4b002a8b186d8958469513c482752455c9310938fe3",
+  "checked_files": 44,
+  "protocol_sha256": "e12a4a5e9c865d1e2357cd048e6d55ebf0a46377c4f664f930b665fa5d938b92",
+  "manifest_sha256": "3e257866a379731598cc63d7aad23a4afc866f3e423f19148897323aa77b609e",
+  "python": "3.10.12",
+  "numpy": "1.26.4",
+  "events": 12010016,
+  "main_events": 7323403,
+  "lat_main_events": 351211,
+  "window_count": 23,
+  "settings": {
+    "E100": [
+      "euler",
+      0.1
+    ],
+    "E50": [
+      "euler",
+      0.05
+    ],
+    "E25": [
+      "euler",
+      0.025
+    ],
+    "M100": [
+      "exponential_midpoint",
+      0.1
+    ],
+    "M50": [
+      "exponential_midpoint",
+      0.05
+    ],
+    "M25": [
+      "exponential_midpoint",
+      0.025
+    ]
+  },
+  "seed": 202612271,
+  "animal_count": 0,
+  "biological_validation": false
+}
