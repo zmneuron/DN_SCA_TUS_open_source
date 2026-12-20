@@ -131,7 +131,7 @@ static inline void observe(double *s,int tick,double peak,double g,double dt) {
 }
 
 int neural_advance(Net *c,int nsteps,int mode,double engagement,
-                   const double *dc,int wave_gid,const double *wave,double *stats) {
+                   const double *dc,int wave_gid,const double *wave,double *stats,double *wave_charge) {
     double rhythm[16],afferent[24];
     for(int k=0;k<4;k++){
         double phase=c->input[k]+c->fp[12];
@@ -194,6 +194,11 @@ int neural_advance(Net *c,int nsteps,int mode,double engagement,
                 observe(s0,start,a[EX],v[2],dt);
                 observe(s0+NSTAT,start,a[IN],v[4],dt);
                 if(kind==LAT)observe(s0+2*NSTAT,start,a[SLOW],v[6],dt);
+            }
+            if(i==wave_gid && wave && wave_charge){
+                /* Signed commanded charge, partitioned by refractory exclusion. */
+                wave_charge[c->refr[i] ? 1 : 0]+=wave[s]*dt;
+                wave_charge[c->refr[i] ? 3 : 2]+=fabs(wave[s])*dt;
             }
             if(c->refr[i]){c->refr[i]--;continue;}
             double current=p[6];

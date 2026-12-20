@@ -1,0 +1,47 @@
+....................F...FF                                               [100%]
+=================================== FAILURES ===================================
+__ test_synaptic_table_cannot_retain_duplicate_events_or_fabricated_evidence ___
+
+    def test_synaptic_table_cannot_retain_duplicate_events_or_fabricated_evidence():
+        t=events()
+        for bad in (replace(t,events=(t.events[0],)*2),
+                    replace(t,events=tuple(replace(e,evidence_label="animal-confirmatory") for e in t.events),
+                            evidence_label="animal-confirmatory"),
+                    replace(t,events=tuple(replace(e,evidence_label="animal") for e in t.events),
+                            evidence_label="animal")):
+>           with pytest.raises(ValueError):
+E           Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/unit/test_full_network_replay.py:127: Failed
+_________ test_real_data_cannot_be_authorized_by_an_unscoped_split_map _________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-332/test_real_data_cannot_be_autho0')
+
+    def test_real_data_cannot_be_authorized_by_an_unscoped_split_map(tmp_path):
+        rows=make_records()
+        for r in rows:
+            r.update(evidence_label="animal",preparation="terminal_slice")
+>       with pytest.raises(ValueError,match="registry"):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/unit/test_full_network_replay.py:173: Failed
+______ test_ingestion_conflict_cannot_be_hidden_by_absent_event_condition ______
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-332/test_ingestion_conflict_cannot0')
+
+    def test_ingestion_conflict_cannot_be_hidden_by_absent_event_condition(tmp_path):
+        e=tmp_path/"e.csv"
+        e.write_text("animal_id,cell_id,event_time_ms,peak_pA,rise_ms,decay_ms,receptor,split,evidence_label\n"
+                     "a,c,0.5,1,1,2,EPSC,train,synthetic\n")
+        c=Cohort((Animal("a","l","train","H_sham","b"),))
+        table=load_synaptic_events(e,source_kind="synthetic",evidence_label="synthetic",animal_splits=c)
+>       assert table.events[0].condition=="H_sham"
+E       AssertionError: assert None == 'H_sham'
+E        +  where None = SynapticEvent(animal_id='a', cell_id='c', event_time_ms=0.5, peak_pA=1.0, rise_ms=1.0, decay_ms=2.0, receptor='EPSC', source_label='measured_unspecified_source', evidence_label='synthetic', recording_id=None, split='train', condition=None).condition
+
+tests/unit/test_full_network_replay.py:183: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_replay.py::test_synaptic_table_cannot_retain_duplicate_events_or_fabricated_evidence
+FAILED tests/unit/test_full_network_replay.py::test_real_data_cannot_be_authorized_by_an_unscoped_split_map
+FAILED tests/unit/test_full_network_replay.py::test_ingestion_conflict_cannot_be_hidden_by_absent_event_condition
+3 failed, 23 passed in 0.43s

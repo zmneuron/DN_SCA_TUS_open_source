@@ -387,3 +387,67 @@ def synthesize_events(
         "events": [asdict(event) for event in table.events],
     })
     return _waveform(current, metadata)
+
+
+@dataclass(frozen=True)
+class CurrentDrive:
+    """One explicitly addressed current command and one verified recording clock.
+
+    A measurement must be present in the common sample registry. Each replay
+    is a conditional engineering input, never a measured treatment response.
+    """
+    replay: CurrentReplay
+    population: str
+    local_id: int
+    onset_ms: float = 0.
+    registry: object | None = None
+    sample_id: str | None = None
+
+    def plan(self,backend,condition,duration_ms):
+        from .cohort import Registry
+        from .backend.neural import _integer
+        if not isinstance(self.replay,CurrentReplay):
+            raise ValueError("one current recording required")
+        r=self.replay
+        r.validate()
+        if _ps(r.dt_ms,"dt_ms")!=_ps(backend.dt_ms,"backend.dt_ms"):
+            raise ValueError("current and neural step differ")
+        if r.condition not in {"synthetic",condition}:
+            raise ValueError("current source condition differs from model condition")
+        registry_sha=None
+        if r.evidence_label!="synthetic" or self.registry is not None or self.sample_id is not None:
+            if not isinstance(self.registry,Registry) or not self.sample_id:
+                raise ValueError("a registered measurement requires sample and registry")
+            sample,=self.registry.authorize(_DEVELOPMENT[r.split],[self.sample_id])
+            owner=self.registry.cohort.require(r.animal_id,split=r.split,condition=r.condition)
+            if (sample.animal_id!=owner or sample.modality!="synaptic_current"
+                    or sample.source_sha256!=r.source_sha256 or sample.preparation!=r.preparation
+                    or sample.evidence_label!=r.evidence_label):
+                raise ValueError("replay provenance conflicts with registered sample")
+            registry_sha=self.registry.sha256
+        dt=_ps(backend.dt_ms,"dt_ms")
+        onset=_ps(self.onset_ms,"onset_ms")
+        if onset<0 or onset%dt:
+            raise ValueError("onset must be a nonnegative neural tick")
+        n=_steps(_ps(duration_ms,"duration_ms"),dt)
+        count=len(r.mean_current_pA)
+        if onset//dt+count>n:
+            raise ValueError("replay window cannot be truncated")
+        if self.population in {"Ia","Skin"}:
+            raise ValueError("phase encoders cannot receive current")
+        gids=backend.population_gids(self.population)
+        gid=int(gids[_integer(self.local_id,"local_id",0,len(gids))])
+        # Bin k is not known until the start of step k+1. Outward positive to inward positive.
+        first=onset//dt+1
+        stop=min(n,first+count)
+        commanded=stop-first
+        trace=np.zeros(n,dtype="<f8")
+        trace[first:stop]=-r.mean_current_pA[:commanded]
+        info=dict(recording=r.receipt(),population=self.population,local_id=int(self.local_id),gid=gid,
+                  sample_id=self.sample_id,registry_sha256=registry_sha,onset_ms=float(self.onset_ms),
+                  delay_ticks=1,sign="inward_pA = -outward_pA",source_ticks=count,
+                  scheduled_ticks=commanded,pending_ticks=count-commanded,
+                  pending_outward_pA_ms=math.fsum(r.mean_current_pA[commanded:])*r.dt_ms,
+                  scheduled_inward_pA_ms=math.fsum(trace)*r.dt_ms,
+                  command_sha256=_sha(trace),biological_validation=False)
+        return gid,trace,info

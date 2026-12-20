@@ -48,7 +48,7 @@ def _library():
     ptr, integer, real = ct.c_void_p, ct.c_int, ct.c_double
     lib.neural_new.argtypes = [integer,integer,integer,real,real,real]+[ptr]*9
     lib.neural_new.restype = ptr
-    lib.neural_advance.argtypes = [ptr,integer,integer,real,ptr,integer,ptr,ptr]
+    lib.neural_advance.argtypes = [ptr,integer,integer,real,ptr,integer,ptr,ptr,ptr]
     lib.neural_set_io_escape.argtypes = [ptr,ct.c_uint64,real,real]
     lib.neural_free.argtypes = [ptr]
     lib.neural_set_stance.argtypes = [ptr,real,integer]
@@ -100,6 +100,7 @@ class NeuralCircuit:
         self.mode = mode
         self._tick = 0
         self._observation = None
+        self._wave_charge = np.zeros(4, dtype=np.float64)
         self.seed = _integer(seed, "seed", 0, 2**64)
         self.structure_seed = _integer(structure_seed, "structure_seed", 0, 2**64)
         par = json.loads((HERE/"neural_parameters.json").read_text(encoding="utf-8"))
@@ -313,7 +314,7 @@ class NeuralCircuit:
         if self._observation is not None:
             stats_ptr = self._observation.ctypes.data
         ok = self._lib.neural_advance(self._ctx,self._nstep,MODES[self.mode],float(engagement),
-                                      dc_ptr,wave_gid,wave_ptr,stats_ptr)
+                                      dc_ptr,wave_gid,wave_ptr,stats_ptr,self._wave_charge.ctypes.data)
         if ok != 1:
             self.close()
             if ok < 0:
@@ -321,6 +322,16 @@ class NeuralCircuit:
             raise MemoryError("Cannot save spike events")
         self._tick+=self._nstep
         return self._motor.astype(np.int32)
+
+    def waveform_charge(self):
+        """Signed and absolute inward pA ms since t=0 for the waveform channel only."""
+        if not self._ctx:
+            raise RuntimeError("Closed circuit")
+        if not np.isfinite(self._wave_charge).all():
+            raise FloatingPointError("non-finite delivered waveform charge")
+        keys=("applied_inward_pA_ms","refractory_excluded_inward_pA_ms",
+              "applied_absolute_pA_ms","refractory_excluded_absolute_pA_ms")
+        return dict(zip(keys,map(float,self._wave_charge)))
 
     @property
     def recent_motor_unit_counts(self):

@@ -216,3 +216,9 @@ results or synchronization settings were overwritten.
 - 在 aa714f55 首次执行 scripts/research/audit_network_ports.py --output research/full_network_rebuild_20261219/cycle_03/ports，文件名 dt0.1_T500 的小数被 Path.with_suffix 误截。失败见 cycle_03/logs/ports.txt，保留目录。修复拼接后用 --output research/full_network_rebuild_20261219/cycle_03/ports_02 重跑。16 个状态全部逐尖峰、终末读数一致，实际消费的每格峰值计数、时间矩、电导面积与独立递推相符。第二轮存档的 5 s 主种子慢通路跨 5 个窗口的最大归一化差约 1.04e−13，见 ports_02/long_lat.csv。顶层机制收据同步到含端口端点的 PC × 偏置交换，前版保存在 cycle_02/population_v2。
 - 首 100 ms 慢电导均值为 0，100–500 ms 为 0.429 nS，2–5 s 达 2.218 nS。该通路与启动时间的关联需要进一步用共同历史检查。EX 包含外源工程投递，等效钳制电荷只作单位检查，不能冒充实测 EPSC 或 IPSC。
 - 先用八个新测试复现起止窗口接口的缺失，再加入 onset_ms 和 stop_ms 与分数边界，旧接口默认从零时刻覆盖全程。运行 python -m pytest -q tests/unit/test_full_network_{exposure_window,delivery,spec,route_controls}.py，30 项通过，失败和复测存于 cycle_03/logs/window_*。下一步运行延后开始的同历史比较。
+
+### 2026-12-20 01:46 UTC · 显式历史与电流重放
+
+- db73c2b6。python scripts/research/audit_network_history.py --output research/full_network_rebuild_20261219/cycle_03/history 共 7 个种子与步长组合，各 4 条件，另做零增益及三个不同块长。各次刺激前 2 秒与冻结轨迹逐事件一致，未刺激轨迹完整匹配。合成 EX 输入只在 [2,2.5) 秒开启。刺激期与刺激后读数见 history/contrasts.csv。主种子暂停比例变化在最小步长变号，停止后 0.5 s 的 CV 和 Hz 差在不同种子间变号。不能外推持续性效应。
+- 电流 CSV 加载、合成事件触发及单细胞注入继承 replay/preregistration.md。失败 3 项见 cycle_03/logs/replay_before.txt。已补主登记表身份、整表先查权限、证据冲突、重复事件、时钟窗口及原始哈希。95% 置信区间和动物推断均未执行。python -m pytest -q tests/unit/test_full_network_{replay,synaptic,cohort,port_observer,mechanism}.py 首次通过 94 项，含模拟元数据拒绝试验。未导入实验动物记录。
+- python scripts/research/audit_network_replay.py --output research/full_network_rebuild_20261219/replay/run_01，种子 20261219。24 个电荷与采样网格比较、12 个反例、峰值和波形叠加、等事件数置乱和有限窗等电荷、三个步长膜解、一个独立目标的电流×偏置交换均通过。电流和电导不共用输入通道，未声称细胞来源。后续需查实验文件授权、数据使用及不确定性。

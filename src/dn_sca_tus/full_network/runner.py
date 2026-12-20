@@ -21,6 +21,7 @@ from .backend.neural import _integer, _ticks
 from .contract import validate_manifest, verify_backend
 from .behavior import summarize_behavior
 from .ports import observe_meta
+from .replay import CurrentDrive
 from .conditions import assert_same_scaffold, make_condition_run
 from .spec import FullNetworkManifest
 from .tus import AcousticExposure, ExposureSchedule
@@ -59,6 +60,7 @@ class RunReceipt:
     overrides: Mapping[str, object]
     external_input_sha256: str
     port_observation: Mapping[str, object] | None
+    waveform_drive: Mapping[str, object] | None
     terminal_readout: str = "Lat_E_L_to_VL_R_conductance_not_acoustic_dose"
     biological_validation: bool = False
     animal_count: int = 0
@@ -138,6 +140,7 @@ class FullNetworkRunner:
         behavior_events: Sequence[Mapping[str, object]] = (),
         tus_route_override: str | None = None,
         output: str | Path | None = None,
+        current_drive: CurrentDrive | None = None,
         record_inputs: bool = False,
         observation_start_ms: float = 0.,
     ) -> tuple[RunReceipt, dict]:
@@ -175,13 +178,22 @@ class FullNetworkRunner:
         backend = self._backend(overrides, intrinsic)
         inputs = sha256()
         try:
+            wave_info=None
+            if current_drive is not None:
+                if not isinstance(current_drive,CurrentDrive):
+                    raise ValueError("only a single validated CurrentDrive is accepted")
+                gid,trace,wave_info=current_drive.plan(backend,condition.name,duration_ms)
             zero = (np.zeros(4), 0., np.zeros((4,4)), np.zeros(4))
             for block in range(n_blocks):
                 if record_inputs and block==observe_at:
                     backend.observe_ports()
                 args = input_provider(block*self.exchange_ms) if input_provider is not None else zero
                 schedule.deliver(backend,block)
-                backend.advance(*args)
+                wave=None
+                if current_drive is not None:
+                    offset=block*self.ticks_per_block
+                    wave=(gid,trace[offset:offset+self.ticks_per_block])
+                backend.advance(*args,step_current_pA=wave)
                 inputs.update(backend._input.astype("<f8").tobytes())
                 inputs.update(np.asarray([args[1]],dtype="<f8").tobytes())
             delivery = schedule.receipt()
@@ -192,7 +204,14 @@ class FullNetworkRunner:
                 raise RuntimeError("population count differs from native event count")
             stats = backend.port_stats() if record_inputs else None
             metadata = observe_meta(stats,start_ms=observation_start_ms,stop_ms=duration_ms) if record_inputs else None
-            receipt = RunReceipt(port_observation=metadata,
+            if wave_info is not None:
+                wave_info.update(backend.waveform_charge())
+                residual=(wave_info["scheduled_inward_pA_ms"]-wave_info["applied_inward_pA_ms"]
+                          -wave_info["refractory_excluded_inward_pA_ms"])
+                wave_info["charge_balance_residual_pA_ms"]=residual
+                if abs(residual)>1e-9:
+                    raise ArithmeticError("waveform charge accounting failed")
+            receipt = RunReceipt(port_observation=metadata,waveform_drive=wave_info,
                 model_id=self.manifest.model_id,condition=condition.name,seed=self.seed,
                 duration_ms=float(duration_ms), manifest_total_cells=self.manifest.total_cells,
                 dynamic_backend_cells=len(backend.cells),dynamic_backend_edges=len(backend.edges),

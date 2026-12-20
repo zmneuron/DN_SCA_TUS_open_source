@@ -17,6 +17,7 @@ from .runner import FullNetworkRunner, DiseaseProfile
 from .endpoints import SPIKE_METRICS, cell_endpoints, decompose_cells, roster, summarize_cells
 from .spec import FullNetworkManifest
 from .tus import AcousticExposure
+from .replay import CurrentDrive
 from .ports import PORT_METRICS, port_endpoints
 
 
@@ -30,6 +31,7 @@ class NetworkState:
     tus_route: str = "sham"
     exposure: AcousticExposure | None = None
     tus_gain_nS_per_pa: float = 0.0
+    current_drive: CurrentDrive | None = None
 
 
 @dataclass(frozen=True)
@@ -91,7 +93,7 @@ def _run_state(
     condition = "D_sham" if state.tus_route=="sham" else "D_TUS"
     receipt, raw = runner.run_raw(condition,duration_ms=duration_ms,tus_route_override=state.tus_route,
                                   exposure=state.exposure,tus_gain_nS_per_pa=state.tus_gain_nS_per_pa,
-                                  record_inputs=record_inputs,observation_start_ms=start_ms if record_inputs else 0.)
+                                  current_drive=state.current_drive,record_inputs=record_inputs,observation_start_ms=start_ms if record_inputs else 0.)
     return raw,dict(receipt.terminal_dose)
 
 
@@ -136,13 +138,13 @@ def four_network_exchange_raw(
     manifest.validate()
     states = {
         "DD": NetworkState("DD", disease_input.pathway_overrides, disease_intrinsic,
-                           disease_input.tus_route, disease_input.exposure, disease_input.tus_gain_nS_per_pa),
+                           disease_input.tus_route, disease_input.exposure, disease_input.tus_gain_nS_per_pa,disease_input.current_drive),
         "UD": NetworkState("UD", tus_input.pathway_overrides, disease_intrinsic,
-                           tus_input.tus_route, tus_input.exposure, tus_input.tus_gain_nS_per_pa),
+                           tus_input.tus_route, tus_input.exposure, tus_input.tus_gain_nS_per_pa,tus_input.current_drive),
         "DU": NetworkState("DU", disease_input.pathway_overrides, tus_intrinsic,
-                           disease_input.tus_route, disease_input.exposure, disease_input.tus_gain_nS_per_pa),
+                           disease_input.tus_route, disease_input.exposure, disease_input.tus_gain_nS_per_pa,disease_input.current_drive),
         "UU": NetworkState("UU", tus_input.pathway_overrides, tus_intrinsic,
-                           tus_input.tus_route, tus_input.exposure, tus_input.tus_gain_nS_per_pa),
+                           tus_input.tus_route, tus_input.exposure, tus_input.tus_gain_nS_per_pa,tus_input.current_drive),
     }
     raws, cells, receipts = {}, {}, {}
     population_readouts: dict[str, Mapping[str, Mapping[str, float]]] = {}
