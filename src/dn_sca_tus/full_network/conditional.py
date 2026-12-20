@@ -173,6 +173,8 @@ def freeze_inputs(registry: Registry, *, ledger: Path, custody: Custody,
             raise ValueError("need one distinct original per synaptic summary")
     _check_preprocessing(channels,rules,preprocessing_sha256)
     registry.check_development_sources(*(rule.acquisition_filter_sha256 for rule in rules))
+    lineage = _development_lineage(registry, uses)
+    measurement_policy.validate_development(registry, lineage)
     pins, origin = stage_sources(registry,handoff,outcome_files=outcome_files,
                                  feature_files=feature_files,clamp_files=raw)
     plan = {
@@ -181,7 +183,7 @@ def freeze_inputs(registry: Registry, *, ledger: Path, custody: Custody,
         "schema":"conditional-plan/4", "ledger_sha256":_sha(str(ledger)),
         "input_verification":_levels((ch.name for ch in channels),bool(rules)),
         "custody_sha256":custody.identity, "registry_sha256":registry.sha256,
-        "splits":required, "uses":_development_lineage(registry, uses),
+        "splits":required, "uses":lineage,
         "code_sha256":_digest(code_sha256), "model_sha256":_digest(model_sha256),
         "parameters_sha256":_digest(parameters_sha256), "preprocessing_sha256":_digest(preprocessing_sha256),
         "seed":seed, "channels":[asdict(c) for c in channels],
@@ -215,6 +217,9 @@ def _plan(ledger, custody, registry, digest):
     registry.check_development_sources(
         plan["measurement"]["settings"]["detector_sha256"], *(plan[k] for k in ALGORITHMS),
         *(rule["acquisition_filter_sha256"] for rule in plan.get("clamp_rules", ())))
+    policy = SpikePolicy(**plan["measurement"]["settings"])
+    policy.validate_roster(registry)
+    policy.validate_development(registry, plan["uses"])
     return plan
 
 

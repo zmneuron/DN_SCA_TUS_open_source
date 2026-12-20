@@ -484,6 +484,8 @@ def freeze_holdout(registry: Registry, *, ledger: Path, split: str,
     if (sealed_files is not None or handoff is not None) and pins is None:
         raise ValueError("unexpected staged files or conflict with protected input plan")
     lineage = _development_lineage(registry, uses)
+    if measurement_policy is not None:
+        measurement_policy.validate_development(registry, lineage)
     for pred in predictions:
         owner = registry.cohort.require(pred.animal_id, split=split)
         if pred.endpoint not in targets or owner in predicted[pred.endpoint]:
@@ -591,11 +593,13 @@ def unblind_holdout(registry: Registry, *, ledger: Path, split: str,
     endpoints = {name: Endpoint(**fields) for name, fields in frozen["endpoints"].items()}
     from .measurements import SpikePolicy, SealedSpikeFiles, _read_reserved_spikes
     policy=None
+    declared_ephys = None
     if frozen["measurement"] is not None:
         if type(outcomes) is not SealedSpikeFiles:
             raise ValueError("frozen spike policy requires sealed files")
         policy=SpikePolicy(**frozen["measurement"]["settings"])
         policy.validate_roster(registry)
+        declared_ephys = policy.validate_development(registry, frozen["uses"])
         if policy.payload(frozen["endpoints"])!=frozen["measurement"]:
             raise ValueError("altered measurement policy")
     elif registry.cohort.evidence_label in {"animal","public-neighbor"}:
@@ -615,6 +619,8 @@ def unblind_holdout(registry: Registry, *, ledger: Path, split: str,
             feature_roster=("joint_across_registered_splits" if binding is not None else None),
             row_independence_verified=False, derived_input_lineage_verified=False,
             registered_holdout_overlap_checked=True,
+            declared_ephys_development_samples=declared_ephys,
+            training_acquisition_verified=False,
             input_receipt_sha256=frozen["input_receipt_sha256"],
             source_handoff=frozen["source_handoff"],
             input_verification=frozen["input_verification"],

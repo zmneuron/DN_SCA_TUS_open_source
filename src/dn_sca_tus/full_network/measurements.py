@@ -45,10 +45,11 @@ MEASUREMENTS = MappingProxyType({
 })
 PASSIVE_UNITS = MappingProxyType({m.passive_feature: m.unit for m in MEASUREMENTS.values()
                                   if m.passive_feature is not None})
-FILE_MODALITIES = frozenset({
-    "spontaneous", "synaptic_events", "synaptic_summary", "beam_trial", "body_trace",
+EPHYS_MODALITIES = frozenset({
+    "spontaneous", "synaptic_events", "synaptic_summary",
     *(m.modality for m in MEASUREMENTS.values()),
 })
+FILE_MODALITIES = EPHYS_MODALITIES | {"beam_trial", "body_trace"}
 ANIMAL_HEADER = ("animal_id","litter_id","split","condition","batch_id","aliases_json","evidence_label")
 SAMPLE_HEADER = ("sample_id","animal_id","modality","preparation","source_sha256","identity_status",
                  "evidence_label","unit_id","component","original_sha256")
@@ -163,6 +164,17 @@ class SpikePolicy:
                     and _key(sample.modality) == "spontaneous"
                     and (sample.modality != "spontaneous" or sample.preparation != self.preparation)):
                 raise ValueError("separate holdout preparations before freezing spontaneous data")
+
+    def validate_development(self, registry, uses):
+        """Count declared ephys samples once across actions for this same-preparation design."""
+        seen = set()
+        for use in uses:
+            for sample in registry.authorize(use["action"], use["sample_ids"]):
+                if sample.modality in EPHYS_MODALITIES:
+                    if sample.preparation != self.preparation:
+                        raise ValueError("development and holdout ephys differ in preparation")
+                    seen.add(sample.sample_id)
+        return len(seen)
 
     def payload(self,endpoints):
         by_name={e.name:asdict(e) for e in self.endpoints(endpoints)}
