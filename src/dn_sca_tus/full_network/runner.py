@@ -21,6 +21,7 @@ from .backend.neural import _integer, _ticks
 from .contract import validate_manifest, verify_backend
 from .behavior import summarize_behavior
 from .ports import observe_meta
+from .motor import CommandClock, MotorRecorder
 from .replay import CurrentDrive
 from .disease import DiseaseProfile, resolve_hypothesis
 from .conditions import assert_same_scaffold, make_condition_run
@@ -61,6 +62,8 @@ class RunReceipt:
     population_spike_counts: Mapping[str, int]
     overrides: Mapping[str, object]
     external_input_sha256: str
+    command_clock: Mapping[str, object]
+    motor_output: Mapping[str, object]
     port_observation: Mapping[str, object] | None
     waveform_drive: Mapping[str, object] | None
     terminal_readout: str = "Lat_E_L_to_VL_R_conductance_not_acoustic_dose"
@@ -127,6 +130,8 @@ class FullNetworkRunner:
         exposure: AcousticExposure | None = None,
         tus_gain_nS_per_pa: float = 0.0,
         input_provider: Callable[[float], tuple[np.ndarray, float, np.ndarray, np.ndarray]] | None = None,
+        input_sampling: str = "exchange_hold",
+        record_motor: bool = False,
         behavior_events: Sequence[Mapping[str, object]] = (),
         tus_route_override: str | None = None,
         output: str | Path | None = None,
@@ -139,6 +144,8 @@ class FullNetworkRunner:
         n_blocks = _ticks(duration_ms, self.exchange_ms)
         if n_blocks*self.ticks_per_block >= 2**31:
             raise ValueError("duration exceeds the event clock range")
+        if not isinstance(record_motor,bool):
+            raise ValueError("record_motor must be a boolean")
         if not isinstance(record_inputs,bool):
             raise ValueError("record_inputs must be a boolean")
         if observation_start_ms and not record_inputs:
@@ -160,30 +167,32 @@ class FullNetworkRunner:
         if output is not None and Path(output).exists():
             raise FileExistsError(output)
         behavior = asdict(summarize_behavior(behavior_events))
+        clock = CommandClock(input_provider,input_sampling,self.ticks_per_block,self.dt_ms)
+        motor = MotorRecorder(n_blocks,self.ticks_per_block,record_motor)
         backend = self._backend(overrides, intrinsic)
-        inputs = sha256()
         try:
             wave_info=None
             if current_drive is not None:
                 if not isinstance(current_drive,CurrentDrive):
                     raise ValueError("only a single validated CurrentDrive is accepted")
                 gid,trace,wave_info=current_drive.plan(backend,condition.name,duration_ms)
-            zero = (np.zeros(4), 0., np.zeros((4,4)), np.zeros(4))
             for block in range(n_blocks):
                 if record_inputs and block==observe_at:
                     backend.observe_ports()
-                args = input_provider(block*self.exchange_ms) if input_provider is not None else zero
                 schedule.deliver(backend,block)
-                wave=None
-                if current_drive is not None:
-                    offset=block*self.ticks_per_block
-                    wave=(gid,trace[offset:offset+self.ticks_per_block])
-                backend.advance(*args,step_current_pA=wave)
-                inputs.update(backend._input.astype("<f8").tobytes())
-                inputs.update(np.asarray([args[1]],dtype="<f8").tobytes())
+                for _ in range(self.ticks_per_block//clock.span):
+                    offset=backend._tick
+                    args=clock.request(offset)
+                    wave=None if current_drive is None else (gid,trace[offset:offset+clock.span])
+                    pools=backend.advance(*args,step_current_pA=wave,neural_steps=clock.span)
+                    clock.applied(backend._input,args[1])
+                    motor.consume(pools,backend.recent_motor_unit_counts,clock.span)
+                motor.complete(block)
+            input_digest,clock_info=clock.receipt(n_blocks*self.ticks_per_block)
             delivery = schedule.receipt()
             times, gids = backend.spikes()
             events = np.column_stack((np.rint(times/self.dt_ms),gids)).astype("<i4")
+            motor_info=motor.receipt(events,backend.population_gids("MN"),self.exchange_ms)
             counts = dict(zip(backend.population_names,map(int,backend.population_counts)))
             if sum(counts.values()) != len(times):
                 raise RuntimeError("population count differs from native event count")
@@ -215,7 +224,7 @@ class FullNetworkRunner:
                 dt_ms=self.dt_ms,exchange_ms=self.exchange_ms,mode=self.mode,exposure_delivery=delivery,
                 population_spike_counts=counts,overrides=dict(pathways=overrides,intrinsic=intrinsic,
                     profile_name=profile.name if profile else None, source=self._profile_source if profile else None),
-                external_input_sha256=inputs.hexdigest())
+                external_input_sha256=input_digest,command_clock=clock_info,motor_output=motor_info)
             raw = dict(spike_count=len(times),duration_ms=float(duration_ms),n_cells=len(backend.cells),
                        spike_times=times,spike_ids=gids,population_gids={
                            name:backend.population_gids(name) for name in backend.population_names},
@@ -223,6 +232,9 @@ class FullNetworkRunner:
                        effective_tus_blocks=receipt.tus_effective_blocks,receipt=asdict(receipt))
             if stats is not None:
                 raw["port_stats"]=stats
+            if record_motor:
+                raw["motor_units"]=motor.rows
+                raw["motor_pools"]=motor.rows.sum(axis=-1)
         finally:
             backend.close()
         if output is not None:

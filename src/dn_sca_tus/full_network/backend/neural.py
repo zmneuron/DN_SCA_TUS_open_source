@@ -69,6 +69,18 @@ def _finite(value):
     return isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
 
 
+def _command(values, shape, *, lower=None):
+    # Inspect Python containers before NumPy can coerce bool entries to numbers.
+    if not isinstance(values, np.ndarray) and not all(
+            _finite(x) for x in np.asarray(values,dtype=object).flat):
+        raise ValueError("invalid external command value")
+    a=np.asarray(values)
+    if (a.shape!=shape or a.dtype.kind not in "fiu" or not np.all(np.isfinite(a))
+            or (lower is not None and (np.any(a<lower) or np.any(a>1.)))):
+        raise ValueError("invalid external command shape, units or range")
+    return a
+
+
 def _integer(value, name, lower, stop):
     if isinstance(value, bool) or not isinstance(value, Integral) or not lower <= value < stop:
         raise ValueError(f"{name} must be an integer in [{lower},{stop})")
@@ -286,23 +298,22 @@ class NeuralCircuit:
             raise ValueError("unrepresentable current in pA")
         return array
 
-    def advance(self,phase_rad,engagement,spindle,load,shear=None,*,dc_pA=None,step_current_pA=None):
+    def advance(self,phase_rad,engagement,spindle,load,shear=None,*,dc_pA=None,step_current_pA=None,neural_steps=None):
         """Integrate one block. Optional inward-positive currents are additive, never conductances.
 
         dc_pA is one value per GID. step_current_pA is (gid, vector of values known
         at the left edges of this block). The caller handles acquisition latency.
         Both arrays live only through the synchronous native call.
         """
-        if np.shape(phase_rad)!=(4,) or np.shape(spindle)!=(4,4) or np.shape(load)!=(4,) or (shear is not None and np.shape(shear)!=(4,)):
-            raise ValueError("Neural input shapes must match the registered four limbs and four muscle pools")
-        self._input[:4]=phase_rad
-        self._input[4:20]=np.asarray(spindle).reshape(16)
-        self._input[20:24]=load
-        self._input[24:28]=0 if shear is None else shear
+        steps=self._nstep if neural_steps is None else _integer(neural_steps,"neural steps",1,self._nstep+1)
+        self._input[:4]=_command(phase_rad,(4,))
+        self._input[4:20]=_command(spindle,(4,4),lower=0.).reshape(16)
+        self._input[20:24]=_command(load,(4,),lower=0.)
+        self._input[24:28]=0 if shear is None else _command(shear,(4,),lower=-1.)
         if not np.isfinite(self._input).all() or not _finite(engagement) or not 0<=engagement<=1:
             raise ValueError("Invalid neural inputs")
         if not self._ctx: raise RuntimeError("Closed circuit")
-        if self._tick + self._nstep + self._nslots >= 2**31:
+        if self._tick + steps + self._nslots >= 2**31:
             raise OverflowError("tick exceeds native event clock range")
         dc_ptr = wave_ptr = stats_ptr = None
         wave_gid = -1
@@ -314,18 +325,18 @@ class NeuralCircuit:
         if step_current_pA is not None:
             gid, values = step_current_pA
             wave_gid = _integer(gid,"current target",0,self.starts[POPULATIONS.index("Ia")])
-            wave = self._current_array(values, self._nstep)
+            wave = self._current_array(values, steps)
             wave_ptr = wave.ctypes.data
         if self._observation is not None:
             stats_ptr = self._observation.ctypes.data
-        ok = self._lib.neural_advance(self._ctx,self._nstep,MODES[self.mode],float(engagement),
+        ok = self._lib.neural_advance(self._ctx,steps,MODES[self.mode],float(engagement),
                                       dc_ptr,wave_gid,wave_ptr,stats_ptr,self._wave_charge.ctypes.data)
         if ok != 1:
             self.close()
             if ok < 0:
                 raise FloatingPointError("non-finite neural state")
             raise MemoryError("Cannot save spike events")
-        self._tick+=self._nstep
+        self._tick+=steps
         return self._motor.astype(np.int32)
 
     def waveform_charge(self):

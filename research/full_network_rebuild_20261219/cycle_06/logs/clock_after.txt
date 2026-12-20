@@ -1,0 +1,11 @@
+.........F....................................................           [100%]
+=================================== FAILURES ===================================
+____________ test_sampling_schedule_and_counts_at_block_boundaries _____________
+tests/unit/test_full_network_motor_clock.py:54: in test_sampling_schedule_and_counts_at_block_boundaries
+    assert raw["motor_units"].sum()>0
+E   assert 0 > 0
+E    +  where 0 = <built-in method sum of numpy.ndarray object at 0xffffa2665830>()
+E    +    where <built-in method sum of numpy.ndarray object at 0xffffa2665830> = array([[[[0, 0, 0, ..., 0, 0, 0],\n         [0, 0, 0, ..., 0, 0, 0],\n         [0, 0, 0, ..., 0, 0, 0],\n         [0, 0, ...,\n         [0, 0, 0, ..., 0, 0, 0],\n         [0, 0, 0, ..., 0, 0, 0],\n         [0, 0, 0, ..., 0, 0, 0]]]], dtype=int32).sum
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_motor_clock.py::test_sampling_schedule_and_counts_at_block_boundaries
+1 failed, 61 passed in 20.82s
