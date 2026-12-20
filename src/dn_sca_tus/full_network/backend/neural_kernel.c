@@ -35,6 +35,9 @@ typedef struct {
     int audit_gid, audit_ticks;
     double *received;
     uint8_t *excluded;
+    uint64_t injections;
+    int injected_gid, injected_receptor, injected_tick;
+    double injected_peak;
 } Net;
 
 void neural_free(Net *c) {
@@ -388,7 +391,18 @@ int neural_inject(Net *c,int gid,int ticks_ahead,int receptor,double weight){
     if(kind==IA||kind==SKIN||(receptor==SLOW&&kind!=LAT)||(receptor==LATIN&&kind!=VL))return 0;
     size_t slot=(((size_t)c->tick+ticks_ahead)%c->nslots)*c->n*4;
     double *value=c->queue+slot+4*gid+receptor;
-    if(!isfinite(*value+weight))return 0;
+    if(!isfinite(*value+weight) || c->tick>INT32_MAX-ticks_ahead || c->injections==UINT64_MAX)return 0;
     *value+=weight;
+    c->injections++;
+    c->injected_gid=gid;
+    c->injected_receptor=receptor;
+    c->injected_tick=c->tick+ticks_ahead;
+    c->injected_peak=weight;
     return 1;
+}
+
+uint64_t neural_injections(const Net *c){return c->injections;}
+int neural_check_injection(const Net *c,uint64_t serial,int gid,int tick,int receptor,double peak){
+    return c && serial>0 && c->injections==serial && c->injected_gid==gid &&
+           c->injected_tick==tick && c->injected_receptor==receptor && c->injected_peak==peak;
 }

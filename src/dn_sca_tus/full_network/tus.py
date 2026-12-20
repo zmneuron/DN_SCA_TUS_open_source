@@ -144,7 +144,7 @@ class ExposureSchedule:
     """Causal right-edge delivery, separating queued and integrated peaks per targeted cell."""
 
     def __init__(self, spec: TUSSpec, exposure: AcousticExposure | None, gain: float,
-                 dt_ms: float, ticks_per_block: int, blocks: int):
+                 dt_ms: float, ticks_per_block: int, blocks: int, *, verify_native: bool = False):
         if not finite(gain) or gain < 0:
             raise ValueError("tus_gain_nS_per_pa must be finite and non-negative")
         if exposure is None and gain != 0:
@@ -179,6 +179,10 @@ class ExposureSchedule:
         self.peaks = []
         self.hasher = sha256()
         self.target_gids = None
+        self.verify_native = verify_native
+        self.native_calls = 0
+        self.weighted_ticks = 0
+        self.pending_width = 0
 
     def _cumulative(self, tick):
         return _cum_on(tick*self.step, self.period, self.on, self.onset, self.stop)
@@ -211,28 +215,63 @@ class ExposureSchedule:
             if not finite(weight) or weight <= 0:
                 raise ValueError("unrepresentable per-step gain")
             for local_id in range(count):
-                backend.inject(self.target, local_id, future, 0, weight)
+                gid = backend.inject(self.target, local_id, future, 0, weight)
+                if self.verify_native:
+                    expected_gid = int(self.target_gids[local_id])
+                    if gid != expected_gid:
+                        raise RuntimeError("injection returned an unexpected target")
+                    self.native_calls += 1
+                    backend.check_injection(self.native_calls, expected_gid, tick, 0, weight)
             self.hasher.update(struct.pack("<qd", tick, weight))
             if self.first_arrival is None:
                 self.first_arrival = tick
             self.last_arrival = tick
             self.scheduled += 1
+            self.weighted_ticks += tick * width
             self.peaks.append(weight)
             if tick == self.total_ticks:
                 self.pending = weight
+                self.pending_width = width
 
-    def receipt(self):
+    def _gate_geometry(self, width):
+        """First moment of all occupied intervals on the exact integer time grid."""
+        if not width:
+            return 0, 0, None
+        end = self.stop or self.total_ticks*self.step
+        whole, rem = divmod(end-self.onset, self.period)
+        part = min(rem,self.on)
+        cycles = whole + int(part > 0)
+        moment2 = (whole*self.on*(2*self.onset+self.on+(whole-1)*self.period)
+                   + part*(2*(self.onset+whole*self.period)+part))
+        return cycles, (1 if self.on == self.period else cycles), moment2/(2*width*self.scale)
+
+    def receipt(self, backend=None):
         expected = self._cumulative(self.total_ticks)
         if self.on_ticks != expected:
             raise RuntimeError("incomplete exposure schedule")
         total = math.fsum(self.peaks)
         addresses = self.target_gids.tobytes() if self.target_gids is not None else b""
         n_targets = len(addresses) // 4
+        if self.verify_native and (backend is None or backend._tick != self.total_ticks
+                or self.native_calls != n_targets*self.scheduled
+                or backend.injection_count != self.native_calls):
+            raise RuntimeError("native injection count or final clock conflicts with schedule")
+        periods, openings, centroid = self._gate_geometry(expected)
+        integrated_width = expected-self.pending_width
+        integrated_moment = self.weighted_ticks-self.pending_width*self.total_ticks
         # Common EX waveform at each listed address. Route and carrier labels
         # intentionally do not distinguish physically identical model inputs.
         delivery_hash = sha256(struct.pack("<dq", self.dt_ms, n_targets) + addresses + self.hasher.digest()).hexdigest()
         fraction = expected/(self.step*self.total_ticks)
         return dict(timing_schema="gate-and-scheduled-drive/2", route=self.route, target_population=self.target,
+                    native_queue_verified=self.verify_native,
+                    native_injection_count=self.native_calls if self.verify_native else None,
+                    cycle_starts=periods,gate_onsets=openings,continuous_time_centroid_ms=centroid,
+                    scheduled_peak_centroid_ms=(self.weighted_ticks*self.step/(expected*self.scale)
+                                                if self.scheduled else None),
+                    integrated_peak_centroid_ms=(integrated_moment*self.step/(integrated_width*self.scale)
+                                                 if self.scheduled and integrated_width else None),
+                    integrated_events_per_cell=self.scheduled-int(self.pending>0),
                     positive_drive_blocks=self.active_blocks if self.peak else 0,
                     positive_drive_time_fraction=fraction if self.peak else 0.,
                     scheduled_target_count=n_targets, scheduled_gids_sha256=sha256(addresses).hexdigest(),

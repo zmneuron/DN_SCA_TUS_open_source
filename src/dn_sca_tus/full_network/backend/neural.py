@@ -64,6 +64,9 @@ def _library():
     lib.neural_set_stance.restype = None
     lib.neural_inject.argtypes = [ptr,integer,integer,integer,real]
     lib.neural_inject.restype = integer
+    lib.neural_injections.argtypes = [ptr]
+    lib.neural_injections.restype = ct.c_uint64
+    lib.neural_check_injection.argtypes = [ptr,ct.c_uint64,integer,integer,integer,real]
     lib.neural_nevents.argtypes = [ptr]
     lib.neural_nevents.restype = ct.c_size_t
     lib.neural_dose.argtypes = [ptr,ptr]
@@ -517,6 +520,17 @@ class NeuralCircuit:
         if population not in self._lookup:
             raise ValueError(f"Unknown population {population}")
         return self._lookup[population].copy()
+
+    @property
+    def injection_count(self):
+        if not self._ctx:
+            raise RuntimeError("Closed circuit")
+        return int(self._lib.neural_injections(self._ctx))
+
+    def check_injection(self, serial, gid, tick, receptor, peak):
+        if not self._ctx or not self._lib.neural_check_injection(
+                self._ctx, serial, gid, tick, receptor, peak):
+            raise RuntimeError("native queue differs from scheduled injection")
 
     def inject_conductance(self, population, local_id, ticks_ahead, receptor, weight):
         """Queue one future conductance event without changing graph weights."""

@@ -173,7 +173,7 @@ class FullNetworkRunner:
         if route not in routes or (route == "sham") != condition.name.endswith("_sham"):
             raise ValueError("unknown route or sham/TUS mismatch")
         schedule = ExposureSchedule(routes[route], exposure, tus_gain_nS_per_pa, self.dt_ms,
-                                    self.ticks_per_block, n_blocks)
+                                    self.ticks_per_block, n_blocks, verify_native=True)
         disease = condition.name.startswith("D_")
         profile = self._profile if disease else None
         overrides = dict(profile.pathway_overrides) if profile else {}
@@ -209,7 +209,7 @@ class FullNetworkRunner:
                     motor.consume(pools,backend.recent_motor_unit_counts,clock.span)
                 motor.complete(block)
             input_digest,clock_info=clock.receipt(n_blocks*self.ticks_per_block)
-            delivery = schedule.receipt()
+            delivery = schedule.receipt(backend)
             times, gids = backend.spikes()
             events = backend.verified_events(times, gids)
             clock_info.update(native_intervals_verified=True, native_events_verified=len(events),
