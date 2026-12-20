@@ -1,0 +1,14 @@
+{
+  "verifier_sha256": "f6d3275571397d7b4a89ec028110e53c3876348da058b6a96ec068ed8b4fd494",
+  "numpy": "1.26.4",
+  "command": [
+    "scripts/research/verify_route_archive.py",
+    "--output",
+    "research/full_network_rebuild_20261219/cycle_04/route_peer/check_01"
+  ],
+  "python": "3.10.12",
+  "engineering_checks": false,
+  "biological_validation": false,
+  "animal_count": 0,
+  "error": "ValueError ('20261219', 'sham', '2000', 'total').isi_cv expected 0.029381000805562503, received '0.10719762823455087'"
+}

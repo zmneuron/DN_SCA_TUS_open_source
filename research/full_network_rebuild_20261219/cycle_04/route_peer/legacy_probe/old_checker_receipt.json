@@ -1,0 +1,299 @@
+{
+  "evidence_label": "engineering",
+  "animal_count": 0,
+  "biological_validation": false,
+  "git_base": "bff1f4ed31b538e460d77a4b8f797d0ab6d939e4",
+  "command": [
+    "scripts/research/check_network_routes.py",
+    "--input",
+    "/tmp/dn-routes-dbb41501-TvxNJP/probe",
+    "--output",
+    "/tmp/dn-routes-dbb41501-TvxNJP/mutation_receipt"
+  ],
+  "python": "3.10.12",
+  "numpy": "1.26.4",
+  "platform": "Linux-5.10.0-216.0.0.115.oe2203sp4.aarch64-aarch64-with-glibc2.34",
+  "source_sha256": {
+    "probe/sha256.json": "29a7fc69115fad43bbe390aaaf73d3c2baddf08b5a9256a71c2b0c310c43ebe7",
+    "scripts/research/check_network_routes.py": "d785aa8205e0dbb99cfdaa936f29f8d7e76b5d73220c6ae8e6f6675ec0d27308",
+    "scripts/research/network_artifacts.py": "d6d1418fb7f9347cf6b98f9179b207d8818daaaf1d4ef0f8a397a88a84a7f744",
+    "src/dn_sca_tus/full_network/manifest_v2.json": "3e257866a379731598cc63d7aad23a4afc866f3e423f19148897323aa77b609e"
+  },
+  "raw_rasters": 50,
+  "main_route_pairs": {
+    "MF_L": {
+      "total": 60,
+      "events_identical": 30,
+      "equal_count_different_events": 3
+    },
+    "Granule_L": {
+      "total": 60,
+      "events_identical": 30,
+      "equal_count_different_events": 0
+    },
+    "Golgi_L": {
+      "total": 60,
+      "events_identical": 60,
+      "equal_count_different_events": 0
+    },
+    "Basket_L": {
+      "total": 60,
+      "events_identical": 30,
+      "equal_count_different_events": 0
+    },
+    "Stellate_L": {
+      "total": 60,
+      "events_identical": 30,
+      "equal_count_different_events": 0
+    },
+    "PC_L": {
+      "total": 60,
+      "events_identical": 0,
+      "equal_count_different_events": 5
+    },
+    "Lat_E_L": {
+      "total": 60,
+      "events_identical": 0,
+      "equal_count_different_events": 0
+    },
+    "Lat_I_local_L": {
+      "total": 60,
+      "events_identical": 0,
+      "equal_count_different_events": 5
+    },
+    "Lat_I_NO_L": {
+      "total": 60,
+      "events_identical": 0,
+      "equal_count_different_events": 3
+    },
+    "IO_L": {
+      "total": 60,
+      "events_identical": 0,
+      "equal_count_different_events": 39
+    },
+    "IPN_L": {
+      "total": 60,
+      "events_identical": 60,
+      "equal_count_different_events": 0
+    },
+    "RF_BS": {
+      "total": 60,
+      "events_identical": 60,
+      "equal_count_different_events": 0
+    },
+    "VL_R": {
+      "total": 60,
+      "events_identical": 0,
+      "equal_count_different_events": 1
+    },
+    "TRN_R": {
+      "total": 60,
+      "events_identical": 0,
+      "equal_count_different_events": 42
+    },
+    "CFA_L23E_R": {
+      "total": 60,
+      "events_identical": 0,
+      "equal_count_different_events": 29
+    },
+    "CFA_L5ET_R": {
+      "total": 60,
+      "events_identical": 0,
+      "equal_count_different_events": 27
+    },
+    "CFA_L6CT_R": {
+      "total": 60,
+      "events_identical": 0,
+      "equal_count_different_events": 38
+    },
+    "CFA_I_R": {
+      "total": 60,
+      "events_identical": 0,
+      "equal_count_different_events": 40
+    },
+    "SpIN": {
+      "total": 60,
+      "events_identical": 0,
+      "equal_count_different_events": 10
+    },
+    "MN": {
+      "total": 60,
+      "events_identical": 0,
+      "equal_count_different_events": 7
+    },
+    "Ia": {
+      "total": 60,
+      "events_identical": 60,
+      "equal_count_different_events": 0
+    },
+    "Skin": {
+      "total": 60,
+      "events_identical": 60,
+      "equal_count_different_events": 0
+    },
+    "total": {
+      "total": 60,
+      "events_identical": 0,
+      "equal_count_different_events": 1
+    }
+  },
+  "predicted_identical": [
+    {
+      "seed": 20261219,
+      "left": "direct",
+      "right": "same_product",
+      "identical": true
+    },
+    {
+      "seed": 20261219,
+      "left": "direct",
+      "right": "carrier_only",
+      "identical": true
+    },
+    {
+      "seed": 20261219,
+      "left": "sham",
+      "right": "zero_pressure",
+      "identical": true
+    },
+    {
+      "seed": 20261219,
+      "left": "sham",
+      "right": "zero_gain",
+      "identical": true
+    },
+    {
+      "seed": 20261219,
+      "left": "sensory_io",
+      "right": "off_focus_io",
+      "identical": true
+    },
+    {
+      "seed": 20261220,
+      "left": "direct",
+      "right": "same_product",
+      "identical": true
+    },
+    {
+      "seed": 20261220,
+      "left": "direct",
+      "right": "carrier_only",
+      "identical": true
+    },
+    {
+      "seed": 20261220,
+      "left": "sham",
+      "right": "zero_pressure",
+      "identical": true
+    },
+    {
+      "seed": 20261220,
+      "left": "sham",
+      "right": "zero_gain",
+      "identical": true
+    },
+    {
+      "seed": 20261220,
+      "left": "sensory_io",
+      "right": "off_focus_io",
+      "identical": true
+    },
+    {
+      "seed": 20261221,
+      "left": "direct",
+      "right": "same_product",
+      "identical": true
+    },
+    {
+      "seed": 20261221,
+      "left": "direct",
+      "right": "carrier_only",
+      "identical": true
+    },
+    {
+      "seed": 20261221,
+      "left": "sham",
+      "right": "zero_pressure",
+      "identical": true
+    },
+    {
+      "seed": 20261221,
+      "left": "sham",
+      "right": "zero_gain",
+      "identical": true
+    },
+    {
+      "seed": 20261221,
+      "left": "sensory_io",
+      "right": "off_focus_io",
+      "identical": true
+    },
+    {
+      "seed": 20261222,
+      "left": "direct",
+      "right": "same_product",
+      "identical": true
+    },
+    {
+      "seed": 20261222,
+      "left": "direct",
+      "right": "carrier_only",
+      "identical": true
+    },
+    {
+      "seed": 20261222,
+      "left": "sham",
+      "right": "zero_pressure",
+      "identical": true
+    },
+    {
+      "seed": 20261222,
+      "left": "sham",
+      "right": "zero_gain",
+      "identical": true
+    },
+    {
+      "seed": 20261222,
+      "left": "sensory_io",
+      "right": "off_focus_io",
+      "identical": true
+    },
+    {
+      "seed": 20261223,
+      "left": "direct",
+      "right": "same_product",
+      "identical": true
+    },
+    {
+      "seed": 20261223,
+      "left": "direct",
+      "right": "carrier_only",
+      "identical": true
+    },
+    {
+      "seed": 20261223,
+      "left": "sham",
+      "right": "zero_pressure",
+      "identical": true
+    },
+    {
+      "seed": 20261223,
+      "left": "sham",
+      "right": "zero_gain",
+      "identical": true
+    },
+    {
+      "seed": 20261223,
+      "left": "sensory_io",
+      "right": "off_focus_io",
+      "identical": true
+    }
+  ],
+  "n_summaries": 2300,
+  "n_comparisons": 10350,
+  "n_float_checks": 23763,
+  "max_error": 2.842170943040401e-14,
+  "failures": [],
+  "engineering_checks": true,
+  "limits": "Recount on the same files. Counterexamples disallow unique inference from the tested outputs."
+}

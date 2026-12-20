@@ -1,0 +1,16 @@
+{
+  "verifier_sha256": "03bc41b7c1a67c6296f9ea5ec8fc88b414d1fa51c3f6c6b8e25392bd7d0fde2d",
+  "numpy": "1.26.4",
+  "command": [
+    "scripts/research/verify_route_archive.py",
+    "--input",
+    "/tmp/dn-routes-dbb41501-TvxNJP/probe",
+    "--output",
+    "research/full_network_rebuild_20261219/cycle_04/route_peer/rejected_legacy_probe_02"
+  ],
+  "python": "3.10.12",
+  "engineering_checks": false,
+  "biological_validation": false,
+  "animal_count": 0,
+  "error": "ValueError checks.passed expected True, received False"
+}

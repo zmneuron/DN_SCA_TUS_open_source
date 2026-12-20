@@ -1,0 +1,11 @@
+--- check_01/verify_route_archive.py
++++ check_02/verify_route_archive.py
+@@ -253,7 +253,7 @@
+         if n >= 2:
+             # Integer moments avoid subtracting nearly equal floating-point sums.
+             squares = sum(v*v for v in gaps)
+-            values[gid, 0] = math.sqrt((n*squares - span*span)/(n-1)) / span
++            values[gid, 0] = math.sqrt(n*(n*squares - span*span)/(n-1)) / span
+             values[gid, 1] = math.fsum(2*abs(a-b)/(a+b) for a, b in zip(gaps, gaps[1:])) / (n-1)
+         pauses = [v for v in gaps if v > 1000]
+         values[gid, 2:] = len(pauses)/n, sum(pauses)/span

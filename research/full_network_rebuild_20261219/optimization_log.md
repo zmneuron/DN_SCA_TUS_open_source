@@ -245,3 +245,7 @@ results or synchronization settings were overwritten.
 
 - 39bca211。真实或公开样本新增 unit_id，突触记录另有 EPSC/IPSC component，同一鼠、同一模态、同一统计单元、同一输入类型不能重复登记。必须先汇总技术重复。拒绝将体模作为动物材料。既有动物标签夹具原来先从文件计算再自行登记摘要，严格入口下 1 项迁移失败，保留于 cycle_05/logs/provenance_migration.txt。已改为读前登记原件，旧路径加入拒绝断言。七列表例改标 synthetic，公开近邻首次加入有登记和无登记的正反测试。
 - python -m pytest -q tests/unit/test_full_network_{origin,replay,synaptic,disease,cohort}.py 137 项通过，含双换数组与摘要、记录号、细胞、受体、原件改动、重复匿名标识、未分类导出及留出前置封锁。python scripts/research/audit_network_replay.py --output research/full_network_rebuild_20261219/cycle_05/replay_02 和 audit_subtype_intake.py --output research/full_network_rebuild_20261219/cycle_05/intake_02 重跑通过。合成重放与独立电荷计算最大差 7.11e−15 pA。受体列进一步与资料约束配对。下一步校验全队列冻结、存档与一次性揭盲。
+
+### 2026-12-20 02:08 UTC · 路线独立反方检查
+
+- 独立角色以 dbb41501 存档复算，材料与可重建差异保存在 cycle_04/route_peer。check_01 的 CV 矩公式错误未通过，按定义修正后 check_02、check_03 全字段通过，46 项专项测试记录见 tests_02.log。旧版初筛器放过了重建索引后多项标签冲突的样例。旧文件保留用于复现，后续以 verify_route_archive.py 及 check_03 为历史验收依据。主代理复核 23 个文件摘要。单细胞 EX 峰值之和相同不代表全群输入相同，后续匹配群体峰值和电导面积。

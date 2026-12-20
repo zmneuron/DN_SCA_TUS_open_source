@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/verify_route_archive.py", line 452, in <module>
+    run(args.input, args.output)
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/verify_route_archive.py", line 432, in run
+    result, rows = verify(folder)
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/verify_route_archive.py", line 403, in verify
+    sources = check_archive(folder)
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/verify_route_archive.py", line 121, in check_archive
+    exact(load(folder / "checks.json"),
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/verify_route_archive.py", line 81, in exact
+    exact(actual[name], value, f"{key}.{name}")
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/verify_route_archive.py", line 87, in exact
+    require(actual == expected, f"{key} expected {expected!r}, received {actual!r}")
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/verify_route_archive.py", line 52, in require
+    raise ValueError(message)
+ValueError: checks.passed expected True, received False

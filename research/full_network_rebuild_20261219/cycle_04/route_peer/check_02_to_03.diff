@@ -1,0 +1,36 @@
+--- check_02/verify_route_archive.py
++++ check_03/verify_route_archive.py
+@@ -197,0 +198,28 @@
++
++
++def isolated_ex_budget(groups):
++    """Superpose the scheduled pulses alone. No recurrent activity or membrane current."""
++    parameters = json.loads(frozen("src/dn_sca_tus/full_network/backend/neural_parameters.json"))
++    result = {}
++    for case in ("direct", "sensory", "off_focus", "sensory_io"):
++        target = CASES[case][1]
++        size = groups[target].stop - groups[target].start
++        tau = parameters["populations"][target][8]
++        u = .1 / tau
++        # A peak w entering at tick t contributes w*e*k*u*exp(-k*u) at
++        # sample t+k, k>=1. Sum the closed-form tail over retained samples.
++        decay = math.exp(-u)
++        def tail(n):
++            return (decay**(n+1))*(1 + n*(1-decay))/(1-decay)**2
++
++        starts = [tick for tick in range(20001, 25001) if (tick - 20001) % 10 < 5]
++        def area(start):
++            terms = (tail(max(0, start-t)) - tail(30000-t) for t in starts)
++            return math.fsum(terms)*.001*math.e*u*.1
++
++        result[case] = dict(target=target, cells=size, tau_ex_ms=tau,
++                            population_peak_sum_nS=size*len(starts)*.001,
++                            isolated_area_nS_ms_per_cell=area(20000),
++                            isolated_post_gate_area_nS_ms_per_cell=area(25000),
++                            isolated_population_area_nS_ms=size*area(20000))
++    return result
+@@ -419 +447,3 @@
+-                  envelope_on_ms=250., gate_fraction_of_run=1/12, gate_ms=[2000, 2500],
++                  active_fixture_timing=dict(outer_gate_ms=[2000, 2500], outer_gate_fraction_of_run=1/6,
++                                             envelope_on_ms=250., envelope_on_fraction_of_run=1/12),
++                  scheduled_ex_only=isolated_ex_budget(groups),

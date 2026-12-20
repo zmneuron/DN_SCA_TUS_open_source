@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/verify_route_archive.py", line 452, in <module>
+    run(args.input, args.output)
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/verify_route_archive.py", line 432, in run
+    result, rows = verify(folder)
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/verify_route_archive.py", line 407, in verify
+    populations = compare_csv(folder / "populations.csv", summaries, ("seed", "case", "start", "population"))
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/verify_route_archive.py", line 318, in compare_csv
+    errors.extend(compare_row(row, expected[key], key))
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/verify_route_archive.py", line 303, in compare_row
+    require(ok, f"{key}.{field} expected {value!r}, received {raw!r}")
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/verify_route_archive.py", line 52, in require
+    raise ValueError(message)
+ValueError: ('20261219', 'sham', '2000', 'total').isi_cv expected 0.029381000805562503, received '0.10719762823455087'
