@@ -1,0 +1,86 @@
+FFFFFFFFFFFFFFFF                                                         [100%]
+=================================== FAILURES ===================================
+_ test_same_tick_contacts_are_not_bins_and_external_trace_is_not_a_subtraction[0.25] _
+tests/unit/test_full_network_source_ports.py:21: in test_same_tick_contacts_are_not_bins_and_external_trace_is_not_a_subtraction
+    net.track_port_sources(0)
+E   AttributeError: 'NeuralCircuit' object has no attribute 'track_port_sources'
+_ test_same_tick_contacts_are_not_bins_and_external_trace_is_not_a_subtraction[1e-100] _
+tests/unit/test_full_network_source_ports.py:21: in test_same_tick_contacts_are_not_bins_and_external_trace_is_not_a_subtraction
+    net.track_port_sources(0)
+E   AttributeError: 'NeuralCircuit' object has no attribute 'track_port_sources'
+_______ test_sources_retain_tails_and_distinguish_vl_rate_surrogates[MP] _______
+tests/unit/test_full_network_source_ports.py:48: in test_sources_retain_tails_and_distinguish_vl_rate_surrogates
+    net.track_port_sources(5)
+E   AttributeError: 'NeuralCircuit' object has no attribute 'track_port_sources'
+_______ test_sources_retain_tails_and_distinguish_vl_rate_surrogates[MR] _______
+tests/unit/test_full_network_source_ports.py:48: in test_sources_retain_tails_and_distinguish_vl_rate_surrogates
+    net.track_port_sources(5)
+E   AttributeError: 'NeuralCircuit' object has no attribute 'track_port_sources'
+_______ test_sources_retain_tails_and_distinguish_vl_rate_surrogates[M0] _______
+tests/unit/test_full_network_source_ports.py:48: in test_sources_retain_tails_and_distinguish_vl_rate_surrogates
+    net.track_port_sources(5)
+E   AttributeError: 'NeuralCircuit' object has no attribute 'track_port_sources'
+_______________ test_no_late_registration_or_duplicate_observer ________________
+tests/unit/test_full_network_source_ports.py:84: in test_no_late_registration_or_duplicate_observer
+    net.track_port_sources(0)
+E   AttributeError: 'NeuralCircuit' object has no attribute 'track_port_sources'
+__ test_four_state_retains_both_aggregate_and_distinct_observation_endpoints ___
+tests/unit/test_full_network_source_ports.py:90: in test_four_state_retains_both_aggregate_and_distinct_observation_endpoints
+    out,raws=four_network_exchange_raw(build_default_manifest(),duration_ms=2.,
+src/dn_sca_tus/full_network/mechanism.py:147: in four_network_exchange_raw
+    raise ValueError(f"unsupported network mechanism metric: {metric}")
+E   ValueError: unsupported network mechanism metric: injected_ex_positive_bins
+______________ test_inconsistent_source_exports_are_rejected[nan] ______________
+tests/unit/test_full_network_source_ports.py:109: in test_inconsistent_source_exports_are_rejected
+    original=NeuralCircuit.port_sources
+E   AttributeError: type object 'NeuralCircuit' has no attribute 'port_sources'
+_________ test_inconsistent_source_exports_are_rejected[wrong_target] __________
+tests/unit/test_full_network_source_ports.py:109: in test_inconsistent_source_exports_are_rejected
+    original=NeuralCircuit.port_sources
+E   AttributeError: type object 'NeuralCircuit' has no attribute 'port_sources'
+_____________ test_inconsistent_source_exports_are_rejected[count] _____________
+tests/unit/test_full_network_source_ports.py:109: in test_inconsistent_source_exports_are_rejected
+    original=NeuralCircuit.port_sources
+E   AttributeError: type object 'NeuralCircuit' has no attribute 'port_sources'
+____________ test_inconsistent_source_exports_are_rejected[merged] _____________
+tests/unit/test_full_network_source_ports.py:109: in test_inconsistent_source_exports_are_rejected
+    original=NeuralCircuit.port_sources
+E   AttributeError: type object 'NeuralCircuit' has no attribute 'port_sources'
+_____________ test_inconsistent_source_exports_are_rejected[area] ______________
+tests/unit/test_full_network_source_ports.py:109: in test_inconsistent_source_exports_are_rejected
+    original=NeuralCircuit.port_sources
+E   AttributeError: type object 'NeuralCircuit' has no attribute 'port_sources'
+_____________ test_inconsistent_source_exports_are_rejected[calls] _____________
+tests/unit/test_full_network_source_ports.py:109: in test_inconsistent_source_exports_are_rejected
+    original=NeuralCircuit.port_sources
+E   AttributeError: type object 'NeuralCircuit' has no attribute 'port_sources'
+____________ test_inconsistent_source_exports_are_rejected[history] ____________
+tests/unit/test_full_network_source_ports.py:109: in test_inconsistent_source_exports_are_rejected
+    original=NeuralCircuit.port_sources
+E   AttributeError: type object 'NeuralCircuit' has no attribute 'port_sources'
+_____________ test_inconsistent_source_exports_are_rejected[last] ______________
+tests/unit/test_full_network_source_ports.py:109: in test_inconsistent_source_exports_are_rejected
+    original=NeuralCircuit.port_sources
+E   AttributeError: type object 'NeuralCircuit' has no attribute 'port_sources'
+_____________ test_inconsistent_source_exports_are_rejected[tiny] ______________
+tests/unit/test_full_network_source_ports.py:109: in test_inconsistent_source_exports_are_rejected
+    original=NeuralCircuit.port_sources
+E   AttributeError: type object 'NeuralCircuit' has no attribute 'port_sources'
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_source_ports.py::test_same_tick_contacts_are_not_bins_and_external_trace_is_not_a_subtraction[0.25]
+FAILED tests/unit/test_full_network_source_ports.py::test_same_tick_contacts_are_not_bins_and_external_trace_is_not_a_subtraction[1e-100]
+FAILED tests/unit/test_full_network_source_ports.py::test_sources_retain_tails_and_distinguish_vl_rate_surrogates[MP]
+FAILED tests/unit/test_full_network_source_ports.py::test_sources_retain_tails_and_distinguish_vl_rate_surrogates[MR]
+FAILED tests/unit/test_full_network_source_ports.py::test_sources_retain_tails_and_distinguish_vl_rate_surrogates[M0]
+FAILED tests/unit/test_full_network_source_ports.py::test_no_late_registration_or_duplicate_observer
+FAILED tests/unit/test_full_network_source_ports.py::test_four_state_retains_both_aggregate_and_distinct_observation_endpoints
+FAILED tests/unit/test_full_network_source_ports.py::test_inconsistent_source_exports_are_rejected[nan]
+FAILED tests/unit/test_full_network_source_ports.py::test_inconsistent_source_exports_are_rejected[wrong_target]
+FAILED tests/unit/test_full_network_source_ports.py::test_inconsistent_source_exports_are_rejected[count]
+FAILED tests/unit/test_full_network_source_ports.py::test_inconsistent_source_exports_are_rejected[merged]
+FAILED tests/unit/test_full_network_source_ports.py::test_inconsistent_source_exports_are_rejected[area]
+FAILED tests/unit/test_full_network_source_ports.py::test_inconsistent_source_exports_are_rejected[calls]
+FAILED tests/unit/test_full_network_source_ports.py::test_inconsistent_source_exports_are_rejected[history]
+FAILED tests/unit/test_full_network_source_ports.py::test_inconsistent_source_exports_are_rejected[last]
+FAILED tests/unit/test_full_network_source_ports.py::test_inconsistent_source_exports_are_rejected[tiny]
+16 failed in 2.63s
