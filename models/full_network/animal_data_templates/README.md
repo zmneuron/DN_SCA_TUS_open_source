@@ -33,7 +33,22 @@ inventory_digest = sha256(inventory).hexdigest()
 
 独立保存 inventory_digest，登记唯一研究编号与原存储快照。接收方用 `SourceHandoff(inventory_path.read_bytes(), independently_retained_digest)` 构造对象，把它通过 handoff 参数传给 `conditional.freeze_inputs` 或单独的 `cohort.freeze_holdout`。animal、public-neighbor 均要求此证据。签发函数只检查元数据，引用名单内现有摘要。不能从待审核的同一份提交临时自签并据此声称独立。未经独立确认的初始清单仍可能映射错误。合成调试可按 sample_id.csv 和 sample_id.json 命名并省略 handoff。清单与路径、设备、inode、字节数、时间戳及原始摘要绑定，不可随目录搬移复用。清单和保管端所有逐记录文件不得发给预测端。
 
-保管方运行 `issue_inputs`，只把返回的匿名包交给预测端。预测端不应能访问保管目录、密钥、路径、完整登记表或任何结局。匿名包含随机排序代号、允许特征、单位、版本标识和来源边界。输入由每鼠每通道独立细胞中位数构成，不能恢复瞬时相关。预测端出具 `prediction_response`，保管方通过 `seal_predictions` 一次性冻结所有预排留出动物和终点。验证算法确曾执行仍需独立运行环境和外部记录。
+保管方运行 `issue_inputs`，只把返回的匿名包交给预测端。预测端不应能访问保管目录、密钥、路径、完整登记表或任何结局。匿名包含随机排序代号、允许特征、单位、版本标识和来源边界。输入为每鼠每通道已登记细胞的中位数，不能恢复瞬时相关。保管方在冻结前排查两类留出分区的所有样本摘要及原件摘要。它们不能兼作代码、模型、参数、预处理、尖峰检测器或电压钳采集滤波器的文件摘要。旧计划在继续发包、绑定和揭盲前也要复查对应身份。逐字节查重不能发现改写表头、复制数值、预先拟合或其他派生关系，实际处理链和权限仍须独立核验。
+
+第十三轮起，`prediction_response` 的 `artifacts` 参数只接受四项原始字节组成的普通字典。旧的文件路径参数在读取前即拒绝。请在隔离环境内从事前核准的算法制品取得字节。摘要应与保管端预先冻结的内容对应，不向预测端披露结局清单。
+
+```python
+from dn_sca_tus.full_network.conditional import prediction_response
+
+reply = prediction_response(packet, predictions, artifacts={
+    "code_sha256": code_bytes,
+    "model_sha256": model_bytes,
+    "parameters_sha256": parameter_bytes,
+    "preprocessing_sha256": preprocessing_bytes,
+})
+```
+
+保管方通过 `seal_predictions` 一次性冻结所有预排留出动物和终点。现行联合匿名包同时含两个分区的输入。即使模型不见任何结局，也可能用其他动物的特征改变本行预测。评分的 `conditional_on_joint_anonymous_inputs` 标识这种条件预测，`row_independence_verified=false`。历史 `conditional_on_independent_measurements` 只代表输入和目标声明为不同记录。面向新个体的逐鼠预测还需要训练端冻结变换、逐行隔离执行、保留执行收据及跨行扰动测试。未取得这些证据前不能把联合评分当作个体外推验证。新版来源摘要变化时不得重新签发已开启的旧留出批次。
 
 保管方使用 `cohort.unblind_holdout` 先评分 held_out。只允许单独的 held_out 或两阶段共同冻结。每次取得访问许可即核销，失败也不重开。各终点先取每鼠合格细胞的中位数，再逐鼠等权计算平均绝对误差。每个单元分别存身份和质量状态，统计缺测只计一次。默认所有冻结终点均为必需项，若有辅助终点则预先通过 required_endpoints 指定非空必需子集。开启 final_confirmatory 前必须满足首批评分凭据完整且每个必需终点至少有一只可测对象。误差大小与方向不影响准入。该最小软件检查不保证效能或平衡。仍须单列缺组、批次混杂和未知来源。新保管根可以绕过本地账本，真实分析应有独立的唯一签发与不可篡改的记录。新版本不能用作旧版解盲的重试入口。
 

@@ -171,6 +171,7 @@ def freeze_inputs(registry: Registry, *, ledger: Path, custody: Custody,
                 registry.resolve(s).original_sha256 == registry.resolve(s).source_sha256 for s in raw)):
             raise ValueError("need one distinct original per synaptic summary")
     _check_preprocessing(channels,rules,preprocessing_sha256)
+    registry.exclude_holdout_payloads(*(rule.acquisition_filter_sha256 for rule in rules))
     pins, origin = stage_sources(registry,handoff,outcome_files=outcome_files,
                                  feature_files=feature_files,clamp_files=raw)
     plan = {
@@ -210,8 +211,9 @@ def _plan(ledger, custody, registry, digest):
         raise ValueError("conditional plan, registry, custody or ledger changed")
     _match(ledger/PLAN, {"sha256":digest}, False)
     # Old, not-yet-opened plans must meet the same separation rule as newly created ones.
-    registry.exclude_holdout_payloads(*(plan[k] for k in ALGORITHMS),
-                                      plan["measurement"]["settings"]["detector_sha256"])
+    registry.exclude_holdout_payloads(
+        plan["measurement"]["settings"]["detector_sha256"], *(plan[k] for k in ALGORITHMS),
+        *(rule["acquisition_filter_sha256"] for rule in plan.get("clamp_rules", ())))
     return plan
 
 
