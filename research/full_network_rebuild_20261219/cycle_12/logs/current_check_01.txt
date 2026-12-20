@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/verify_network_cycle12.py", line 127, in <module>
+    run(cmd.parse_args().aliases)
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/verify_network_cycle12.py", line 93, in run
+    logical(rows)
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/verify_network_cycle12.py", line 79, in logical
+    check(sum(p["count"] for p in inv["source_table"])==2576 and
+TypeError: unsupported operand type(s) for +: 'int' and 'str'
