@@ -1,0 +1,223 @@
+{
+  "one_step": {
+    "MN": 0.0,
+    "Ia": 0.0,
+    "Skin": 0.0
+  },
+  "deliberate_single_units": [
+    {
+      "span": 1,
+      "events": 128,
+      "ticks_mapped": true,
+      "units": true,
+      "first": [
+        1,
+        2400
+      ],
+      "last": [
+        150,
+        2475
+      ],
+      "native_blocks": true,
+      "delay_0": 128,
+      "delay_1": 128,
+      "delay_2": 128,
+      "delay_5": 128,
+      "delay_150": 128
+    },
+    {
+      "span": 3,
+      "events": 128,
+      "ticks_mapped": true,
+      "units": true,
+      "first": [
+        1,
+        2400
+      ],
+      "last": [
+        150,
+        2475
+      ],
+      "native_blocks": true,
+      "delay_0": 128,
+      "delay_1": 128,
+      "delay_2": 128,
+      "delay_5": 128,
+      "delay_150": 128
+    },
+    {
+      "span": 5,
+      "events": 128,
+      "ticks_mapped": true,
+      "units": true,
+      "first": [
+        1,
+        2400
+      ],
+      "last": [
+        150,
+        2475
+      ],
+      "native_blocks": true,
+      "delay_0": 128,
+      "delay_1": 128,
+      "delay_2": 128,
+      "delay_5": 128,
+      "delay_150": 128
+    },
+    {
+      "span": 15,
+      "events": 128,
+      "ticks_mapped": true,
+      "units": true,
+      "first": [
+        1,
+        2400
+      ],
+      "last": [
+        150,
+        2475
+      ],
+      "native_blocks": true,
+      "delay_0": 128,
+      "delay_1": 128,
+      "delay_2": 128,
+      "delay_5": 128,
+      "delay_150": 128
+    }
+  ],
+  "cross_blocks": [
+    {
+      "dt": 0.1,
+      "block_steps": 1,
+      "callback_exact": true,
+      "digest_exact": true,
+      "same_events": true,
+      "same_units": true,
+      "same_ports": true,
+      "same_terminal": true,
+      "mn_spikes": 104
+    },
+    {
+      "dt": 0.1,
+      "block_steps": 3,
+      "callback_exact": true,
+      "digest_exact": true,
+      "same_events": true,
+      "same_units": true,
+      "same_ports": true,
+      "same_terminal": true,
+      "mn_spikes": 104
+    },
+    {
+      "dt": 0.1,
+      "block_steps": 5,
+      "callback_exact": true,
+      "digest_exact": true,
+      "same_events": true,
+      "same_units": true,
+      "same_ports": true,
+      "same_terminal": true,
+      "mn_spikes": 104
+    },
+    {
+      "dt": 0.1,
+      "block_steps": 15,
+      "callback_exact": true,
+      "digest_exact": true,
+      "same_events": true,
+      "same_units": true,
+      "same_ports": true,
+      "same_terminal": true,
+      "mn_spikes": 104
+    },
+    {
+      "dt": 0.05,
+      "block_steps": 1,
+      "callback_exact": true,
+      "digest_exact": true,
+      "same_events": true,
+      "same_units": true,
+      "same_ports": true,
+      "same_terminal": true,
+      "mn_spikes": 104
+    },
+    {
+      "dt": 0.05,
+      "block_steps": 3,
+      "callback_exact": true,
+      "digest_exact": true,
+      "same_events": true,
+      "same_units": true,
+      "same_ports": true,
+      "same_terminal": true,
+      "mn_spikes": 104
+    },
+    {
+      "dt": 0.05,
+      "block_steps": 5,
+      "callback_exact": true,
+      "digest_exact": true,
+      "same_events": true,
+      "same_units": true,
+      "same_ports": true,
+      "same_terminal": true,
+      "mn_spikes": 104
+    },
+    {
+      "dt": 0.05,
+      "block_steps": 15,
+      "callback_exact": true,
+      "digest_exact": true,
+      "same_events": true,
+      "same_units": true,
+      "same_ports": true,
+      "same_terminal": true,
+      "mn_spikes": 104
+    },
+    {
+      "dt": 0.025,
+      "block_steps": 1,
+      "callback_exact": true,
+      "digest_exact": true,
+      "same_events": true,
+      "same_units": true,
+      "same_ports": true,
+      "same_terminal": true,
+      "mn_spikes": 102
+    },
+    {
+      "dt": 0.025,
+      "block_steps": 3,
+      "callback_exact": true,
+      "digest_exact": true,
+      "same_events": true,
+      "same_units": true,
+      "same_ports": true,
+      "same_terminal": true,
+      "mn_spikes": 102
+    },
+    {
+      "dt": 0.025,
+      "block_steps": 5,
+      "callback_exact": true,
+      "digest_exact": true,
+      "same_events": true,
+      "same_units": true,
+      "same_ports": true,
+      "same_terminal": true,
+      "mn_spikes": 102
+    },
+    {
+      "dt": 0.025,
+      "block_steps": 15,
+      "callback_exact": true,
+      "digest_exact": true,
+      "same_events": true,
+      "same_units": true,
+      "same_ports": true,
+      "same_terminal": true,
+      "mn_spikes": 102
+    }
+  ]
+}

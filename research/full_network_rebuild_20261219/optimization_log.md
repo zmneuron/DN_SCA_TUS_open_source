@@ -281,3 +281,8 @@ results or synchronization settings were overwritten.
 
 - 基于 db8fef56。独立审查发现同样的尖峰仅凭另附事件就从未完成改为完成。先加 16 个反例全部失败，改为主运行器拒绝外部事件。缺测保留 incomplete=true、valid_steps=0，其他未观察到的计数留空，匿名事件不作后足分母。开始于 10 s、完成于 14 s 的过梁时间修正为 4 s。
 - python -m pytest -p no:cacheprovider -q tests/unit/test_full_network_{behavior,spec,runner}.py --tb=short。第一次复测 32 项通过，增加非法标签后 37 项通过。见 cycle_06/logs/behavior_{before,after,typed}.txt。下一项先核验神经步实际完结与掩码数据，再接入按分配试次登记的平衡木标注和轨迹。未引入动物、机体或肌肉参数。
+
+### 2026-12-20 02:50 UTC · 切换后接续
+
+- 核对分支 codex/full-network-rebuild-20261219、HEAD abeb18e7 和进程，未发现本任务在途的模拟或测试。切换时保留的 cycle_06/motor_peer 与 logs/motor_peer_01.txt 已完成。此前在固定的 84d0040a 上用 bash reproduce.sh 重建，通过 46 项旧测试及 7 组 JSON 比对，包含注入的失配。未重跑。两个原审查任务已按原标识唤回，沿用原缓存。未触碰实测原件。
+- 独立程序定位到 C 端与 Python 声明可脱节，另有纯抑制高电导伪尖峰和非整数恒电流记账失败。先按已登记的第六轮方案检查原生核验，再检验数值方案。已见的注入结果仅供回归，不能指认默认运行实际发生过同样故障。
