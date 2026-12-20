@@ -31,3 +31,22 @@ python scripts/research/audit_network_cohort.py --output "$out/ledger"
 ```
 
 条件示例把两个合成事件率相加以检查字段传递。该算式没有生理解释。比较两次运行时应核对解码后的结果和分母，临时路径、文件身份、盲码及相应摘要会变化。
+
+## 电压钳原始样值的保管端复算
+
+每个 synaptic_summary 样本在 conditional.csv 基础上可附一份 clamp.samples.template.json 所示的连续样值导出。登记 source_sha256 指向汇总 CSV，original_sha256 指向单记录 JSON。设备原生文件与导出程序须另行保留并由实验方核对。该入口只能复查导出后的数值，不能证明采集或物理隔离。空模板不能直接运行。样本标识、登记单位、动物、阶段、条件、来源、温度和核团等字段必须与汇总表一致。EPSC 和 IPSC 各自有独立时钟。
+
+1. 每个电压钳通道冻结一份 clamp.rule.template.json 的完整参数，实例化 clamp.ClampRule。极性取 +1 或 −1，必须与校正后保持电位减离子反转电位的符号相同。持有电位的定义为 command_mV 减 junction_mV，反转电位和电极液接校正依据均需实验记录。定义采集滤波器说明文件的 SHA-256，每条记录同时填同一摘要。当前离线滤波仅接受 none，串联电阻补偿仅接受布尔 false，不能将其他采集方式改名通过。记录串联电阻前后值，限值和允许相对变化须在独立先导中确定。保守误差界为最大绝对电流 pA 乘前后较大电阻 MΩ 后除 1000，单位 mV。space_clamp_review 仅接收经实验人员独立审核的 qualified 声明，软件无法据此保证空间钳制充分。
+2. 采样索引是整数数组。前置基线为 −baseline_samples 到 −1，分析窗从 0 至 N−1，N 等于时长 ms 乘采样率 Hz 除 1000。current_pA 同长，以向外为正。禁止补零、补帧、从独立记录合成瞬时相关。电流减去前置基线中位数，按指定极性寻找连续达到阈值的片段。保存可见事件及被剔除的过短片段。拒绝疑似污染基线、右端未闭合事件、间隔不足及无法核对的元数据。未分开重叠事件。电荷绝对值仅积分可见的阈上片段，pA·ms 除以 1000 得 pC。此检测器在无事件的平滑漂移下可出现误检，不能当作已验证的实验检测方法。
+3. 使用 clamp.preprocessing_bytes(channels,rules) 生成冻结制品，原样保存为二进制文件，供登记与预测端核对。可复算特征为 event_rate、mean_abs_peak、mean_abs_charge 和 iei_cv。无事件只支持频率，间隔 CV 至少需要三个事件。若已冻结的特征不可估，则该批不发包，保留失败及整批名单。原有仅汇总模式还可接收声明的动力学特征，但没有原件验证。被动参数没有从电压钳推断。
+4. 在 freeze_inputs 中同时传入 clamp_files 与 clamp_rules，前者按所有突触汇总样本编号指向 JSON，后者为逐通道规则。issue_inputs 传入同一个 clamp_files。保管端在 inputs.clamp.json 留存逐事件结果、规则、原件与导出摘要。此文件及保管身份表绝不可交给预测端。发包时只使用重算的逐细胞特征再取逐鼠中位数。匿名包仍保留 verified_origin=null、algorithm_execution_verified=false。没有原件时，两参数均不传，保持摘要核对模式。
+
+从新的空目录运行以下合成实例。它仅用事件率复制作为评分算术检查，未验证网络的条件预测。
+
+```bash
+export PYTHONPATH=.:src PYTHONDONTWRITEBYTECODE=1
+out="$(mktemp -d)"
+python scripts/research/audit_network_clamp.py --output "$out/clamp"
+python scripts/research/check_network_clamp.py --data "$out/clamp" --output "$out/check"
+python scripts/research/audit_network_detection.py --output "$out/bias"
+```
