@@ -492,3 +492,9 @@ U=research/full_network_rebuild_20261219/cycle_13。本节只处理合成登记�
 - ab52ae36 → 54edf23b。network_figure_tables.BUILD 在临时目录诊断 5 个入口。logs/plot_data_01.txt 保留 4 项通过和 1 项字符串比较失败。账号恢复时上次 30178 句柄已不存在，日志 plot_data_02.txt 含 5 项 PASS，进程和 Git 核对后没有重做已完成仿真。此日志不单独证明进程退出码。之后加入 180 项共同 GID 摘要复核，日志 plot_roster_01.txt 和下述实际出图均通过。
 - 894016b5。python scripts/research/prepare_network_fonts.py --source /tmp/dn_network_fonts_J8Kr3ABj --output "$U/fonts_01" --script scripts/research/plot_network_evidence.py，433 个字形。f4c738f5 五图首版，468f674e 归档。d594782e 仅重画四张，36861863 归档。姓名、参数与种子均指历史合成记录，无新仿真。命令、来源与采用版本见 figure_index.md。首版 routes 几何碰撞失败保留。
 - 518714eb 冻结 vector_protocol.md。04689244 执行 python scripts/research/check_network_evidence_figures.py --output "$U/vector_01"。269 个点和柱、五份源表集合、图件、Git 源、像素和六个故障均核对。下一项先处理合成重放截窗和零电荷误差。独立算术检查发现改标签可误用旧数组，另有相同输入时钟的等面积反例，均未做生物推断。
+
+### 2026-12-20 08:14–08:19 UTC · 波形创建、截窗和事件身份
+
+- 9bb171ca 固定两份 ab52ae36 独立复读。对 replay_scope_peer 的完整压缩包（SHA-256 529d4dbb610fa240ba1f2fd563e1991c46abe41f96d7aafcd80277a1567dabdf）和解包的 145 项清单运行 sha256sum -c --quiet SHA256SUMS 及 bash verify_sources.sh，94 个 Git 来源。目录只平铺常用部分，完整复算须在新临时目录解包。route_scope_peer 的 75 个条目、22 个 Git 来源、diff -qr run_01 run_02 及两个 CSV 的跨次 cmp 也通过。见 cycle_13/logs/scope_peers_01.txt。这两份均未推进网络。
+- 同次冻结 replay_binding_protocol.md 与 replay_precision_protocol.md。48ddc0a6 的 python -m pytest -q -p no:cacheprovider tests/unit/test_full_network_replay_binding.py --tb=short 保留 64 项未按要求阻断、12 项通过。dbf13032 将合成与登记重放绑定到创建时元数据、窗口、时钟、数组摘要，并对事件拼写歧义和 NumPy 布尔极性加检查。python -m pytest -q -p no:cacheprovider tests/unit/test_full_network_{replay_binding,replay,origin,synaptic,delivery_audit,exchange_origin}.py --tb=short 通过 179 项。见 logs/binding_before_01.txt 和 logs/binding_group_01.txt。固定合成数组，无新网络种子或任何真实样本。
+- logs/charge_reference_01.txt 为已知例的事后诊断。Fraction.from_float(A) 按首样 −A、余下 n−1 样 +A 的有符号及绝对向内全窗、排除 6 拍及其差分别按 1/10 ms 核对。994 拍有一项旧原生绝对分组误差 1.118e−9 pA·ms，849 拍二进制例的各项均未越界但重组差越界。保留两个问题。下一步先复核新发现的外层登记和查询歧义，再按原界分别核计电荷与原生回读。
