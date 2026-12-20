@@ -4,6 +4,8 @@
 
 [平衡木盲标与试次接入](BEAM.md)单列了五份模板、时钟、可判后足步、失败记录和开发权限。不要把含组别的保管端文件交给观察员。
 
+[疾病资料、七种测量与放电策略配对](SUBTYPE.md)提供独立来源清单、训练单元去重、同制备检查及合成复算。旧版通用 intrinsic 标签的历史档案保持原样。
+
 ## 文件层次
 
 - `animals.csv` 每只动物一行。动物、窝、批次、条件、分区由保管方预登记，别名列为 JSON 数组。分区可用 pilot、train、calibration、internal_validation、held_out、final_confirmatory。整窝只进一个分区。H_sham、H_TUS、D_sham、D_TUS 是实验条件，登记时不推断亚型。来源显式选择 animal、public-neighbor 或 synthetic，空表可以 pending 打开。
