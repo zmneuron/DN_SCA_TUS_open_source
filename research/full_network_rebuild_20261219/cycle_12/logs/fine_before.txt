@@ -1,0 +1,44 @@
+F.......F.F....F                                                         [100%]
+=================================== FAILURES ===================================
+_____________ test_small_loss_recurrence[0.0005-3.64-2920000-1000] _____________
+tests/unit/test_full_network_decay_precision.py:25: in test_small_loss_recurrence
+    same(x,ref)
+tests/unit/test_full_network_decay_precision.py:13: in same
+    assert math.isclose(actual,float(expected),rel_tol=1e-10,abs_tol=0.)
+E   AssertionError: assert False
+E    +  where False = <built-in function isclose>(3.251564622126612e-172, 3.251564622625003e-172, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+E    +    and   3.251564622625003e-172 = float(Decimal('3.251564622625003090357920854893415516320441616145658203539537264290584349984281346022426E-172'))
+_________ test_two_sides_of_a_rounding_midpoint[0-1.4203147634808937] __________
+tests/unit/test_full_network_decay_precision.py:40: in test_two_sides_of_a_rounding_midpoint
+    same(x,ref)
+tests/unit/test_full_network_decay_precision.py:12: in same
+    assert bool(actual>0)==bool(float(expected)>0)
+E   AssertionError: assert True == False
+E    +  where True = bool(5e-324 > 0)
+E    +  and   False = bool(0.0 > 0)
+E    +    where 0.0 = float(Decimal('2.470328229205738585448842535069495144829751190003818015545801029527847896113946999407830E-324'))
+_________ test_two_sides_of_a_rounding_midpoint[1-1.4203147634808937] __________
+tests/unit/test_full_network_decay_precision.py:40: in test_two_sides_of_a_rounding_midpoint
+    same(x,ref)
+tests/unit/test_full_network_decay_precision.py:12: in same
+    assert bool(actual>0)==bool(float(expected)>0)
+E   AssertionError: assert True == False
+E    +  where True = bool(5e-324 > 0)
+E    +  and   False = bool(0.0 > 0)
+E    +    where 0.0 = float(Decimal('2.470328229205738585448842535069495144829751190003818015545801029527847896113946999407830E-324'))
+___________________ test_long_silent_mr_clock[0.005-8000000] ___________________
+tests/unit/test_full_network_decay_precision.py:51: in test_long_silent_mr_clock
+    same(trial.terminal[1],ref)
+tests/unit/test_full_network_decay_precision.py:13: in same
+    assert math.isclose(actual,float(expected),rel_tol=1e-10,abs_tol=0.)
+E   AssertionError: assert False
+E    +  where False = <built-in function isclose>(5.731025648304477e-176, 5.7310256498627444e-176, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+E    +    and   5.7310256498627444e-176 = float(Decimal('5.7310256498627442497363649037557843307894582010439503154456084954394701762439795E-176'))
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_decay_precision.py::test_small_loss_recurrence[0.0005-3.64-2920000-1000]
+FAILED tests/unit/test_full_network_decay_precision.py::test_two_sides_of_a_rounding_midpoint[0-1.4203147634808937]
+FAILED tests/unit/test_full_network_decay_precision.py::test_two_sides_of_a_rounding_midpoint[1-1.4203147634808937]
+FAILED tests/unit/test_full_network_decay_precision.py::test_long_silent_mr_clock[0.005-8000000]
+4 failed, 12 passed in 2.61s

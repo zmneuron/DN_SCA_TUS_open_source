@@ -1,0 +1,160 @@
+[
+  {
+    "dt": 0.1,
+    "tau": 1.2,
+    "weight": 1.4203147634808937,
+    "target": "Lat_E_L",
+    "arrival": 31,
+    "start": 9070,
+    "stop": 9170,
+    "events": [
+      [
+        1,
+        0
+      ]
+    ],
+    "true_right": "2.4703282292057385854488425350694951448297511900038180155458010295278478961139469994076723458174714660418656876E-324",
+    "rounded_right": 0.0,
+    "graph": {
+      "value": 5e-324,
+      "hex": "0x0.0000000000001p-1022",
+      "same_positive": false,
+      "same_rounded": false,
+      "abs_err_ulp": 1.0,
+      "rel_to_float": null,
+      "rel_to_real": 1.0000000000004001,
+      "close_1e10": false
+    },
+    "merged": {
+      "value": 5e-324,
+      "hex": "0x0.0000000000001p-1022",
+      "same_positive": false,
+      "same_rounded": false,
+      "abs_err_ulp": 1.0,
+      "rel_to_float": null,
+      "rel_to_real": 1.0000000000004001,
+      "close_1e10": false
+    },
+    "verify_sources": "pass",
+    "report": {
+      "schema": "native-source-observation/1",
+      "native_window_verified": true,
+      "small_areas_checked_before_rounding": 1,
+      "peak_bins": "Counts and peak sums use representable per-step deliveries",
+      "delivered_sources": [
+        "graph",
+        "injected",
+        "surrogate"
+      ],
+      "arrival_sources": [
+        "graph",
+        "injected"
+      ],
+      "arrival_ports": [
+        "ex",
+        "in",
+        "slow",
+        "latin"
+      ],
+      "arrival_columns": [
+        "positive_count",
+        "sum_peaks_nS"
+      ],
+      "start_tick": 9070,
+      "stop_tick": 9170,
+      "arrivals_sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+      "delivered_sha256": "5fc8171c12a810d4ecbf57bc640460708e88048acceab448b2b14b761705a576",
+      "graph_positive_contacts": 0,
+      "injected_positive_calls": 0,
+      "aggregated_bins": 0,
+      "graph_bins": 0,
+      "injection_bins": 0,
+      "surrogate_bins": 0,
+      "graph_contacts_verified_from_spikes": true,
+      "synthetic_gate_history_checked": true,
+      "vl_latin": "included_in_fast_ex",
+      "current_command_excluded": true,
+      "physiological_event_rate": false,
+      "biological_validation": false
+    }
+  },
+  {
+    "dt": 0.0005,
+    "tau": 3.64,
+    "weight": 1.0,
+    "target": "Lat_I_NO_L",
+    "arrival": 6001,
+    "start": 2926000,
+    "stop": 2927000,
+    "events": [
+      [
+        1,
+        0
+      ]
+    ],
+    "true_right": "3.2515646226250030903579208548934155163204416161456582035395372642905843499842813460225989144888289602189222166E-172",
+    "rounded_right": 3.251564622625003e-172,
+    "graph": {
+      "value": 3.251564622126612e-172,
+      "hex": "0x1.41af2f2918455p-570",
+      "same_positive": true,
+      "same_rounded": false,
+      "abs_err_ulp": 867416.0,
+      "rel_to_float": 1.5327726270395355e-10,
+      "rel_to_real": 1.5327733104063998e-10,
+      "close_1e10": false
+    },
+    "merged": {
+      "value": 3.251564622126612e-172,
+      "hex": "0x1.41af2f2918455p-570",
+      "same_positive": true,
+      "same_rounded": false,
+      "abs_err_ulp": 867416.0,
+      "rel_to_float": 1.5327726270395355e-10,
+      "rel_to_real": 1.5327733104063998e-10,
+      "close_1e10": false
+    },
+    "verify_sources": "pass",
+    "report": {
+      "schema": "native-source-observation/1",
+      "native_window_verified": true,
+      "small_areas_checked_before_rounding": 0,
+      "peak_bins": "Counts and peak sums use representable per-step deliveries",
+      "delivered_sources": [
+        "graph",
+        "injected",
+        "surrogate"
+      ],
+      "arrival_sources": [
+        "graph",
+        "injected"
+      ],
+      "arrival_ports": [
+        "ex",
+        "in",
+        "slow",
+        "latin"
+      ],
+      "arrival_columns": [
+        "positive_count",
+        "sum_peaks_nS"
+      ],
+      "start_tick": 2926000,
+      "stop_tick": 2927000,
+      "arrivals_sha256": "5341e6b2646979a70e57653007a1f310169421ec9bdd9f1a5648f75ade005af1",
+      "delivered_sha256": "eaafde4ecfe2fe179e547fd898ab575f190c67ab5fd95e726388fedf14142b5d",
+      "graph_positive_contacts": 0,
+      "injected_positive_calls": 0,
+      "aggregated_bins": 0,
+      "graph_bins": 0,
+      "injection_bins": 0,
+      "surrogate_bins": 0,
+      "graph_contacts_verified_from_spikes": true,
+      "synthetic_gate_history_checked": true,
+      "vl_latin": "included_in_fast_ex",
+      "current_command_excluded": true,
+      "physiological_event_rate": false,
+      "biological_validation": false
+    }
+  }
+]
