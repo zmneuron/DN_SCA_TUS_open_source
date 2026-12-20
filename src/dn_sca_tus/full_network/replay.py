@@ -63,12 +63,17 @@ def _steps(duration: int, interval: int) -> int:
 
 
 def _freeze(values) -> np.ndarray:
+    from .backend.neural import _check_observed
+    _check_observed(values)
     array = np.asarray(values)
     if (array.ndim != 1 or not array.size or array.dtype.kind not in "iuf"
             or not np.isfinite(array).all()):
         raise ValueError("expected a nonempty finite one-dimensional current in pA")
     # A bytes base prevents undoing read-only protection with setflags(write=True).
-    return np.frombuffer(array.astype(_FLOAT, copy=False).tobytes(), dtype=_FLOAT)
+    converted = array.astype(_FLOAT, copy=False)
+    if not np.isfinite(converted).all():
+        raise ValueError("current exceeds float64 range")
+    return np.frombuffer(converted.tobytes(), dtype=_FLOAT)
 
 
 def _sha(array):
@@ -104,6 +109,7 @@ class _Recording:
     event_polarity: int | None
     event_count: int | None
 
+    reported_cell_id: str | None = field(default=None, kw_only=True)
     _source: RegisteredSource | None = field(default=None, kw_only=True, repr=False, compare=False)
 
     def _metadata(self):
@@ -133,6 +139,8 @@ class _Recording:
             raise ValueError("unconfirmed identity cannot enter current replay")
         for name in ("animal_id", "cell_id", "recording_id"):
             _identifier(getattr(self, name), name)
+        if self.reported_cell_id is not None:
+            _identifier(self.reported_cell_id, "reported_cell_id")
         if self.receptor not in RECEPTORS:
             raise ValueError("expected one EPSC or IPSC recording")
         if self.clamp_mode != "voltage_clamp" or self.sign_convention != "outward_positive":
@@ -148,7 +156,7 @@ class _Recording:
 
 
 def _validate_array(array, size, digest):
-    if (not isinstance(array, np.ndarray) or array.shape != (size,) or array.dtype != _FLOAT
+    if (type(array) is not np.ndarray or array.shape != (size,) or array.dtype != _FLOAT
             or not array.flags.c_contiguous or array.flags.writeable
             or not np.isfinite(array).all() or _sha(array) != digest):
         raise ValueError("current array or its SHA-256 digest is invalid")
@@ -246,9 +254,10 @@ def load_current_waveform(path: str | Path, *, animal_splits: Mapping[str, str] 
                     raise ValueError("non-synthetic waveforms require a sample and registry")
                 owner = _authorize_replay(animal_splits, info["animal_id"], info["split"],
                                            info["condition"], info["evidence_label"])
+                cell = info["cell_id"]
                 if source is not None:
-                    source.check_cell("synaptic_current", owner, info["cell_id"], info["receptor"],
-                                      info["evidence_label"], info["preparation"])
+                    cell = source.check_cell("synaptic_current", owner, cell, info["receptor"],
+                                             info["evidence_label"], info["preparation"])
                 metadata = info
             elif metadata != info:
                 raise ValueError(f"multiple recordings or changing metadata at row {i}")
@@ -258,6 +267,8 @@ def load_current_waveform(path: str | Path, *, animal_splits: Mapping[str, str] 
     if not tokens:
         raise ValueError("empty waveform")
     metadata["animal_id"] = owner
+    metadata["reported_cell_id"] = metadata["cell_id"]
+    metadata["cell_id"] = cell
     for key in ("holding_mV", "record_start_ms", "record_stop_ms", "sample_interval_ms"):
         metadata[key] = _number(float(metadata[key]), key)
     start = _ps(metadata["record_start_ms"], "record_start_ms")
@@ -370,6 +381,10 @@ def synthesize_events(
     step = _ps(sample_interval_ms, "sample_interval_ms")
     duration = _ps(duration_ms, "duration_ms")
     count = _steps(duration, step)
+    if first.record_start_ms is not None and (
+            start < _ps(first.record_start_ms, "record_start_ms")
+            or start + duration > _ps(first.record_stop_ms, "record_stop_ms")):
+        raise ValueError("synthetic command extends beyond declared recording")
     grid = np.arange(count, dtype=np.int64) * step
     current = np.zeros(count)
     previous = -1
@@ -475,3 +490,73 @@ class CurrentDrive:
                   scheduled_inward_pA_ms=math.fsum(trace)*r.dt_ms,
                   command_sha256=_sha(trace),biological_validation=False)
         return gid,trace,info
+
+
+def verify_delivery(drive: CurrentDrive, backend, events, trace, info):
+    """Rebuild the scheduled command from bins, then split by the exported spike raster.
+
+    A spike dated t at the right edge leaves step t-1 applied. The following
+    refractory steps start at t. Samples outside the command must still arrive
+    as padding, but those steps are not part of either reported denominator.
+    """
+    r = drive.replay
+    dt = backend.dt_ms
+    n = backend._tick
+    gid = int(backend.population_gids(drive.population)[drive.local_id])
+    first = _ps(drive.onset_ms, "onset_ms") // _ps(dt, "dt_ms") + 1
+    count = len(r.mean_current_pA)
+    stop = min(n, first + count)
+    scheduled = stop - first
+    pending = count - scheduled
+    if (info["gid"] != gid or info["population"] != drive.population or info["local_id"] != drive.local_id
+            or info["delay_ticks"] != 1 or info["source_ticks"] != count
+            or info["scheduled_ticks"] != scheduled or info["pending_ticks"] != pending
+            or pending not in (0, 1) or info["onset_ms"] != drive.onset_ms
+            or info["recording"] != r.receipt()):
+        raise RuntimeError("current command identity or recording clock changed")
+    expected = np.zeros(n, dtype=_FLOAT)
+    expected[first:stop] = -r.mean_current_pA[:scheduled]
+    received, removed = backend.waveform_samples()
+    digest = _sha(expected)
+    if (info["command_sha256"] != digest or _sha(trace) != digest or _sha(received) != digest
+            or not np.array_equal(received, expected) or not np.array_equal(trace, expected)):
+        raise RuntimeError("native command differs from delayed, signed recording")
+    refractory = np.zeros(n, dtype=np.uint8)
+    ref_ticks = math.floor(backend._fp[gid, 5] / dt + .5)
+    for tick in events[events[:, 1] == gid, 0]:
+        tick = int(tick)
+        if refractory[tick - 1]:
+            raise RuntimeError("target fired during a refractory step")
+        refractory[tick:tick + ref_ticks] = 1
+    if removed.dtype != np.uint8 or not np.array_equal(removed, refractory):
+        raise RuntimeError("waveform refractory split disagrees with target events")
+    excluded = int(refractory[first:stop].sum())
+    charges = backend.waveform_charge()
+
+    def checked(observed, reference):
+        if (not math.isfinite(observed) or not math.isfinite(reference)
+                or abs(observed - reference) > 1e-9):
+            raise ArithmeticError("waveform charge accounting failed")
+        return float(observed - reference)
+
+    checked(info["pending_outward_pA_ms"], math.fsum(r.mean_current_pA[scheduled:]) * dt)
+    signed = math.fsum(expected) * dt
+    absolute = math.fsum(abs(expected)) * dt
+    checked(info["scheduled_inward_pA_ms"], signed)
+    for mask, name in enumerate(("applied", "refractory_excluded")):
+        samples = expected[refractory == mask]
+        checked(charges[name + "_inward_pA_ms"], math.fsum(samples) * dt)
+        if charges[name + "_absolute_pA_ms"] < 0:
+            raise ArithmeticError("negative absolute waveform charge")
+        checked(charges[name + "_absolute_pA_ms"], math.fsum(abs(samples)) * dt)
+    balance = checked(signed, math.fsum((charges["applied_inward_pA_ms"],
+                                        charges["refractory_excluded_inward_pA_ms"])))
+    abs_balance = checked(absolute, math.fsum((charges["applied_absolute_pA_ms"],
+                                              charges["refractory_excluded_absolute_pA_ms"])))
+    info.update(charges, scheduled_absolute_pA_ms=absolute, charge_balance_residual_pA_ms=balance,
+                absolute_charge_residual_pA_ms=abs_balance, native_waveform_sha256=digest,
+                native_drive_verified=True, refractory_raster_verified=True,
+                refractory_mask_sha256=_sha(removed), refractory_duration_ticks=ref_ticks,
+                refractory_excluded_ticks=excluded, applied_ticks=scheduled - excluded,
+                command_step_range_half_open=[first, stop], native_steps_including_padding=n)
+    return received, removed

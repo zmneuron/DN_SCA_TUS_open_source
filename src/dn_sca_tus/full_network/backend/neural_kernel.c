@@ -31,6 +31,10 @@ typedef struct {
     int solver, q_tick, q_gid;
     double *half, max_q, updates, over_one;
     double window_in, window_out, window_area;
+    double wave_sum[4], wave_correction[4];
+    int audit_gid, audit_ticks;
+    double *received;
+    uint8_t *excluded;
 } Net;
 
 void neural_free(Net *c) {
@@ -198,6 +202,24 @@ int neural_check_events(const Net *c,size_t n,const int32_t *events){
     return 1;
 }
 
+int neural_watch_waveform(Net *c,int gid,int ticks,double *received,uint8_t *excluded){
+    if(!c || c->tick || c->received || !received || !excluded || ticks<1 ||
+       gid<0 || gid>=c->n || c->ip[gid*NIP]>=IA)return 0;
+    c->audit_gid=gid;
+    c->audit_ticks=ticks;
+    c->received=received;
+    c->excluded=excluded;
+    return 1;
+}
+
+/* Neumaier compensation in pA, converted once using the fixed step in ms. */
+static inline void accumulate_current(Net *c,int k,double value,double *charge){
+    double s=c->wave_sum[k], next=s+value;
+    c->wave_correction[k]+=fabs(s)>=fabs(value) ? ((s-next)+value) : ((value-next)+s);
+    c->wave_sum[k]=next;
+    charge[k]=(next+c->wave_correction[k])*c->dt;
+}
+
 /* Optional non-intervening observation of consumed port peaks and alpha state.
  * A non-empty bin can contain several simultaneous presynaptic events. */
 enum { BIN_COUNT, PEAK_SUM, G_AREA, LAST_TICK, GAP_SUM, GAP_SQUARE_SUM, MAX_PEAK, NSTAT };
@@ -217,6 +239,8 @@ static inline void observe(double *s,int tick,double peak,double g,double dt) {
 
 int neural_advance(Net *c,int nsteps,int mode,double engagement,
                    const double *dc,int wave_gid,const double *wave,double *stats,double *wave_charge) {
+    if(c->received && (wave_gid!=c->audit_gid || !wave || !wave_charge ||
+                       nsteps>c->audit_ticks-c->tick))return -3;
     c->interval_start=c->tick;
     c->engagement=engagement;
     memcpy(c->commands,c->input,sizeof(c->commands));
@@ -294,9 +318,13 @@ int neural_advance(Net *c,int nsteps,int mode,double engagement,
                 if(kind==LAT)observe(s0+2*NSTAT,start,a[SLOW],v[6],dt);
             }
             if(i==wave_gid && wave && wave_charge){
-                /* Signed commanded charge, partitioned by refractory exclusion. */
-                wave_charge[c->refr[i] ? 1 : 0]+=wave[s]*dt;
-                wave_charge[c->refr[i] ? 3 : 2]+=fabs(wave[s])*dt;
+                int excluded=c->refr[i] ? 1 : 0;
+                if(c->received){
+                    c->received[start]=wave[s];
+                    c->excluded[start]=(uint8_t)excluded;
+                }
+                accumulate_current(c,excluded,wave[s],wave_charge);
+                accumulate_current(c,2+excluded,fabs(wave[s]),wave_charge);
             }
             if(c->refr[i]){c->refr[i]--;continue;}
             double current=p[6];

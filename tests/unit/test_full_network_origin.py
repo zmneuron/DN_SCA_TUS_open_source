@@ -108,6 +108,19 @@ def test_aliased_duplicate_recording_cannot_inflate_counts(tmp_path):
         load_synaptic_events(path,registry=registry,sample_id="s")
 
 
+def test_waveform_identity_is_canonical_and_original_is_retained(tmp_path):
+    path, registry = fixture(tmp_path, "synaptic_current")
+    path.write_text(path.read_text().replace(",c1,", ",Ｃ１,"))
+    sample = replace(registry.resolve("s"), source_sha256=sha(path))
+    registry = registry.cohort.register([sample])
+    waveform = load_current_waveform(path, registry=registry, sample_id="s")
+    assert waveform.cell_id == "c1" and waveform.reported_cell_id == "Ｃ１"
+    replay = replay_current(waveform, dt_ms=.1, duration_ms=.1)
+    assert replay.receipt()["reported_cell_id"] == "Ｃ１"
+    with pytest.raises(ValueError):
+        replace(replay, reported_cell_id="c1").validate()
+
+
 def test_pending_and_handcrafted_measurements_have_no_export(tmp_path):
     path=tmp_path/"unknown.csv"
     path.write_text("animal_id,cell_id,event_time_ms,peak_pA,rise_ms,decay_ms,receptor\n"

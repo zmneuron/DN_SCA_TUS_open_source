@@ -57,6 +57,7 @@ def _library():
     lib.neural_numerics.argtypes = [ptr,ptr]
     lib.neural_reset_window.argtypes = [ptr]
     lib.neural_window.argtypes = [ptr,ptr]
+    lib.neural_watch_waveform.argtypes = [ptr,integer,integer,ptr,ptr]
     lib.neural_set_io_escape.argtypes = [ptr,ct.c_uint64,real,real]
     lib.neural_free.argtypes = [ptr]
     lib.neural_set_stance.argtypes = [ptr,real,integer]
@@ -145,6 +146,7 @@ class NeuralCircuit:
         self._tick = 0
         self._observation = None
         self._wave_charge = np.zeros(4, dtype=np.float64)
+        self._wave_audit = None
         self.seed = _integer(seed, "seed", 0, 2**64)
         self.structure_seed = _integer(structure_seed, "structure_seed", 0, 2**64)
         par = json.loads((HERE/"neural_parameters.json").read_text(encoding="utf-8"))
@@ -391,6 +393,8 @@ class NeuralCircuit:
             self.close()
             if ok == -2:
                 raise MonotonicityError(diagnostics)
+            if ok == -3:
+                raise RuntimeError("native waveform target, step count or command missing")
             if ok < 0:
                 raise FloatingPointError("non-finite neural state")
             raise MemoryError("Cannot save spike events")
@@ -400,6 +404,27 @@ class NeuralCircuit:
             raise RuntimeError("native interval, mode or command differs from requested update")
         self._tick+=steps
         return self._motor.astype(np.int32)
+
+    def observe_waveform(self, gid, ticks):
+        """Register one complete replay and keep both native destinations alive."""
+        gid = _integer(gid, "waveform GID", 0, self.starts[POPULATIONS.index("Ia")])
+        ticks = _integer(ticks, "waveform duration", 1, 2**31)
+        if not self._ctx or self._wave_audit is not None or self._tick:
+            raise RuntimeError("waveform observer must be registered once before stepping")
+        received = np.full(ticks, np.nan)
+        excluded = np.full(ticks, 255, np.uint8)
+        if not self._lib.neural_watch_waveform(self._ctx, gid, ticks, received.ctypes.data,
+                                                excluded.ctypes.data):
+            raise RuntimeError("native waveform audit could not be initialized")
+        self._wave_audit = (received, excluded)
+
+    def waveform_samples(self):
+        if not self._ctx or self._wave_audit is None:
+            raise RuntimeError("waveform observation not enabled")
+        received, excluded = self._wave_audit
+        if len(received)!=self._tick or not np.isfinite(received).all() or np.any(excluded>1):
+            raise RuntimeError("native waveform observation incomplete")
+        return received.copy(), excluded.copy()
 
     def waveform_charge(self):
         """Signed and absolute inward pA ms since t=0 for the waveform channel only."""

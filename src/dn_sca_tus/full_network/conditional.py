@@ -205,11 +205,13 @@ def _features(path, registry, sample, channel, policy, preprocessing, pin):
             count = x * channel.duration_ms / 1000.
             if not math.isfinite(count) or abs(count-n) > 1e-8:
                 raise ValueError("event rate conflicts with integer count and frozen duration")
+            # A formatting tolerance must never become a predictor-side group code.
+            x = _number(n * 1000. / channel.duration_ms)
         if not passive and key != "event_rate" and not n:
             raise ValueError("no peak or interval statistics at zero events")
         if key == "iei_cv" and (n<3 or x>=math.sqrt(n-1)):
             raise ValueError("IEI CV incompatible with positive intervals and sample count")
-        result[key] = x
+        result[key] = x if x else 0.
     if set(result) != set(channel.features):
         raise ValueError("incomplete recording features")
     return result

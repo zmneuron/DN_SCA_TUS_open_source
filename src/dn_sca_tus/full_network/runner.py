@@ -22,7 +22,7 @@ from .contract import validate_manifest, verify_backend
 from .behavior import BehaviorMetrics
 from .ports import observe_meta
 from .motor import CommandClock, MotorRecorder
-from .replay import CurrentDrive
+from .replay import CurrentDrive, verify_delivery
 from .disease import DiseaseProfile, resolve_hypothesis
 from .conditions import assert_same_scaffold, make_condition_run
 from .spec import FullNetworkManifest
@@ -193,6 +193,7 @@ class FullNetworkRunner:
                 if not isinstance(current_drive,CurrentDrive):
                     raise ValueError("only a single validated CurrentDrive is accepted")
                 gid,trace,wave_info=current_drive.plan(backend,condition.name,duration_ms)
+                backend.observe_waveform(gid,len(trace))
             for block in range(n_blocks):
                 if block == observe_at:
                     backend.begin_terminal_window()
@@ -220,12 +221,7 @@ class FullNetworkRunner:
             stats = backend.port_stats() if record_inputs else None
             metadata = observe_meta(stats,start_ms=observation_start_ms,stop_ms=duration_ms) if record_inputs else None
             if wave_info is not None:
-                wave_info.update(backend.waveform_charge())
-                residual=(wave_info["scheduled_inward_pA_ms"]-wave_info["applied_inward_pA_ms"]
-                          -wave_info["refractory_excluded_inward_pA_ms"])
-                wave_info["charge_balance_residual_pA_ms"]=residual
-                if abs(residual)>1e-9:
-                    raise ArithmeticError("waveform charge accounting failed")
+                delivered, excluded = verify_delivery(current_drive,backend,events,trace,wave_info)
             receipt = RunReceipt(port_observation=metadata,waveform_drive=wave_info,
                 model_id=self.manifest.model_id,condition=condition.name,seed=self.seed,
                 duration_ms=float(duration_ms), manifest_total_cells=self.manifest.total_cells,
@@ -256,6 +252,9 @@ class FullNetworkRunner:
                        effective_tus_blocks=receipt.tus_effective_blocks,receipt=asdict(receipt))
             if stats is not None:
                 raw["port_stats"]=stats
+            if wave_info is not None:
+                raw["native_waveform_pA"]=delivered
+                raw["waveform_refractory_mask"]=excluded
             if record_motor:
                 raw["motor_units"]=motor.rows
                 raw["motor_pools"]=motor.rows.sum(axis=-1)

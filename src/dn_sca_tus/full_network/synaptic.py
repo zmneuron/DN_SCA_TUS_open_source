@@ -101,7 +101,7 @@ class SynapticEvent:
         values = (self.event_time_ms, self.peak_pA, self.rise_ms, self.decay_ms)
         if not all(finite(value) for value in values):
             raise ValueError("synaptic event values must be finite")
-        if self.event_time_ms < 0 or self.peak_pA < 0 or self.rise_ms <= 0 or self.decay_ms <= 0:
+        if self.event_time_ms < 0 or self.peak_pA <= 0 or self.rise_ms <= 0 or self.decay_ms <= 0:
             raise ValueError("synaptic event times, amplitudes and kinetics are invalid")
         if self.receptor not in RECEPTORS:
             raise ValueError(f"receptor must be EPSC or IPSC, got {self.receptor!r}")
