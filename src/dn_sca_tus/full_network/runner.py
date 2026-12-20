@@ -20,6 +20,7 @@ from .backend import NeuralCircuit
 from .backend.neural import _integer, _ticks
 from .contract import validate_manifest, verify_backend
 from .behavior import summarize_behavior
+from .ports import observe_meta
 from .conditions import assert_same_scaffold, make_condition_run
 from .spec import FullNetworkManifest
 from .tus import AcousticExposure, ExposureSchedule
@@ -57,6 +58,7 @@ class RunReceipt:
     population_spike_counts: Mapping[str, int]
     overrides: Mapping[str, object]
     external_input_sha256: str
+    port_observation: Mapping[str, object] | None
     terminal_readout: str = "Lat_E_L_to_VL_R_conductance_not_acoustic_dose"
     biological_validation: bool = False
     animal_count: int = 0
@@ -136,12 +138,21 @@ class FullNetworkRunner:
         behavior_events: Sequence[Mapping[str, object]] = (),
         tus_route_override: str | None = None,
         output: str | Path | None = None,
+        record_inputs: bool = False,
+        observation_start_ms: float = 0.,
     ) -> tuple[RunReceipt, dict]:
         """Run one verified condition, with the event train available for independent replay."""
         condition = make_condition_run(self.manifest, condition_name)
         n_blocks = _ticks(duration_ms, self.exchange_ms)
         if n_blocks*self.ticks_per_block >= 2**31:
             raise ValueError("duration exceeds the event clock range")
+        if not isinstance(record_inputs,bool):
+            raise ValueError("record_inputs must be a boolean")
+        if observation_start_ms and not record_inputs:
+            raise ValueError("observation window specified without recording")
+        observe_at = _ticks(observation_start_ms,self.exchange_ms) if observation_start_ms else 0
+        if observe_at>=n_blocks:
+            raise ValueError("input recording window must have positive duration")
         route = condition.tus_route if tus_route_override is None else tus_route_override
         routes = {r.route:r for r in self.manifest.tus_routes}
         if route not in routes or (route == "sham") != condition.name.endswith("_sham"):
@@ -166,6 +177,8 @@ class FullNetworkRunner:
         try:
             zero = (np.zeros(4), 0., np.zeros((4,4)), np.zeros(4))
             for block in range(n_blocks):
+                if record_inputs and block==observe_at:
+                    backend.observe_ports()
                 args = input_provider(block*self.exchange_ms) if input_provider is not None else zero
                 schedule.deliver(backend,block)
                 backend.advance(*args)
@@ -177,7 +190,9 @@ class FullNetworkRunner:
             counts = dict(zip(backend.population_names,map(int,backend.population_counts)))
             if sum(counts.values()) != len(times):
                 raise RuntimeError("population count differs from native event count")
-            receipt = RunReceipt(
+            stats = backend.port_stats() if record_inputs else None
+            metadata = observe_meta(stats,start_ms=observation_start_ms,stop_ms=duration_ms) if record_inputs else None
+            receipt = RunReceipt(port_observation=metadata,
                 model_id=self.manifest.model_id,condition=condition.name,seed=self.seed,
                 duration_ms=float(duration_ms), manifest_total_cells=self.manifest.total_cells,
                 dynamic_backend_cells=len(backend.cells),dynamic_backend_edges=len(backend.edges),
@@ -201,6 +216,8 @@ class FullNetworkRunner:
                            name:backend.population_gids(name) for name in backend.population_names},
                        active_tus_blocks=receipt.tus_active_blocks,active_tus_fraction=receipt.tus_active_fraction,
                        receipt=asdict(receipt))
+            if stats is not None:
+                raw["port_stats"]=stats
         finally:
             backend.close()
         if output is not None:

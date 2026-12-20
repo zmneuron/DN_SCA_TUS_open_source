@@ -48,7 +48,7 @@ def _library():
     ptr, integer, real = ct.c_void_p, ct.c_int, ct.c_double
     lib.neural_new.argtypes = [integer,integer,integer,real,real,real]+[ptr]*9
     lib.neural_new.restype = ptr
-    lib.neural_advance.argtypes = [ptr,integer,integer,real]
+    lib.neural_advance.argtypes = [ptr,integer,integer,real,ptr,integer,ptr,ptr]
     lib.neural_set_io_escape.argtypes = [ptr,ct.c_uint64,real,real]
     lib.neural_free.argtypes = [ptr]
     lib.neural_set_stance.argtypes = [ptr,real,integer]
@@ -99,6 +99,7 @@ class NeuralCircuit:
         self.exchange_ms = float(exchange_ms)
         self.mode = mode
         self._tick = 0
+        self._observation = None
         self.seed = _integer(seed, "seed", 0, 2**64)
         self.structure_seed = _integer(structure_seed, "structure_seed", 0, 2**64)
         par = json.loads((HERE/"neural_parameters.json").read_text(encoding="utf-8"))
@@ -254,8 +255,38 @@ class NeuralCircuit:
     def time_ms(self):
         return self._tick*self.dt_ms
 
-    def advance(self,phase_rad,engagement,spindle,load,shear=None):
-        """Integrate one exchange block with inputs from its already completed predecessor."""
+    def observe_ports(self):
+        """Begin a new observation window without resetting any synaptic or neural states."""
+        if not self._ctx:
+            raise RuntimeError("Closed circuit")
+        self._observation = np.zeros((len(self.cells),3,7),dtype=np.float64)
+        self._observation_start = self._tick
+
+    def port_stats(self):
+        """Return per GID x (EX,IN,SLOW) sums for [window_start,current_tick)."""
+        if not self._ctx or self._observation is None or self._tick <= self._observation_start:
+            raise RuntimeError("No completed input observation")
+        if not np.isfinite(self._observation).all():
+            raise FloatingPointError("non-finite input observations")
+        return self._observation.copy()
+
+    @staticmethod
+    def _current_array(values, size):
+        data = np.asarray(values)
+        if data.shape != (size,) or data.dtype.kind not in "fiu" or not np.isfinite(data).all():
+            raise ValueError("invalid current array in pA")
+        array = np.ascontiguousarray(data, dtype=np.float64)
+        if not np.isfinite(array).all():
+            raise ValueError("unrepresentable current in pA")
+        return array
+
+    def advance(self,phase_rad,engagement,spindle,load,shear=None,*,dc_pA=None,step_current_pA=None):
+        """Integrate one block. Optional inward-positive currents are additive, never conductances.
+
+        dc_pA is one value per GID. step_current_pA is (gid, vector of values known
+        at the left edges of this block). The caller handles acquisition latency.
+        Both arrays live only through the synchronous native call.
+        """
         if np.shape(phase_rad)!=(4,) or np.shape(spindle)!=(4,4) or np.shape(load)!=(4,) or (shear is not None and np.shape(shear)!=(4,)):
             raise ValueError("Neural input shapes must match the registered four limbs and four muscle pools")
         self._input[:4]=phase_rad
@@ -267,7 +298,22 @@ class NeuralCircuit:
         if not self._ctx: raise RuntimeError("Closed circuit")
         if self._tick + self._nstep + self._nslots >= 2**31:
             raise OverflowError("tick exceeds native event clock range")
-        ok = self._lib.neural_advance(self._ctx,self._nstep,MODES[self.mode],float(engagement))
+        dc_ptr = wave_ptr = stats_ptr = None
+        wave_gid = -1
+        if dc_pA is not None:
+            dc = self._current_array(dc_pA, len(self.cells))
+            if np.any(dc[self.starts[POPULATIONS.index("Ia")]:] != 0):
+                raise ValueError("phase encoders have no current input")
+            dc_ptr = dc.ctypes.data
+        if step_current_pA is not None:
+            gid, values = step_current_pA
+            wave_gid = _integer(gid,"current target",0,self.starts[POPULATIONS.index("Ia")])
+            wave = self._current_array(values, self._nstep)
+            wave_ptr = wave.ctypes.data
+        if self._observation is not None:
+            stats_ptr = self._observation.ctypes.data
+        ok = self._lib.neural_advance(self._ctx,self._nstep,MODES[self.mode],float(engagement),
+                                      dc_ptr,wave_gid,wave_ptr,stats_ptr)
         if ok != 1:
             self.close()
             if ok < 0:

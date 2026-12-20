@@ -113,7 +113,25 @@ static int emit(Net *c,int tick,int gid) {
 static inline double clip(double x,double lo,double hi){return fmax(lo,fmin(hi,x));}
 void neural_set_stance(Net *c,double duty,int burst){c->stance_fraction=duty;c->swing_burst=burst;}
 
-int neural_advance(Net *c,int nsteps,int mode,double engagement) {
+/* Optional non-intervening observation of consumed port peaks and alpha state.
+ * A non-empty bin can contain several simultaneous presynaptic events. */
+enum { BIN_COUNT, PEAK_SUM, G_AREA, LAST_TICK, GAP_SUM, GAP_SQUARE_SUM, MAX_PEAK, NSTAT };
+static inline void observe(double *s,int tick,double peak,double g,double dt) {
+    s[G_AREA]+=g*dt;
+    if(peak<=0.)return;
+    if(s[BIN_COUNT]>0.){
+        double gap=tick-s[LAST_TICK];
+        s[GAP_SUM]+=gap;
+        s[GAP_SQUARE_SUM]+=gap*gap;
+    }
+    s[BIN_COUNT]+=1.;
+    s[PEAK_SUM]+=peak;
+    s[LAST_TICK]=tick;
+    if(peak>s[MAX_PEAK])s[MAX_PEAK]=peak;
+}
+
+int neural_advance(Net *c,int nsteps,int mode,double engagement,
+                   const double *dc,int wave_gid,const double *wave,double *stats) {
     double rhythm[16],afferent[24];
     for(int k=0;k<4;k++){
         double phase=c->input[k]+c->fp[12];
@@ -171,8 +189,16 @@ int neural_advance(Net *c,int nsteps,int mode,double engagement) {
             double ge=v[2];
             if(kind==LAT){v[5]+=ep*a[2];v[6]=dec[4]*v[6]+dec[5]*v[5];v[5]*=dec[4];ge+=v[6];}
             if(!isfinite(ge) || !isfinite(v[4]))return -1;
+            if(stats){
+                double *s0=stats+i*3*NSTAT;
+                observe(s0,start,a[EX],v[2],dt);
+                observe(s0+NSTAT,start,a[IN],v[4],dt);
+                if(kind==LAT)observe(s0+2*NSTAT,start,a[SLOW],v[6],dt);
+            }
             if(c->refr[i]){c->refr[i]--;continue;}
             double current=p[6];
+            if(dc)current+=dc[i];
+            if(i==wave_gid && wave)current+=wave[s];
             if(kind==MN||kind==SPIN||kind==MF)current+=p[11]*rhythm[4*limb+muscle];
             double old=v[0];
             v[0]+=dt/p[0]*(p[1]*(p[2]-old)+current-ge*old+v[4]*(-80.-old));

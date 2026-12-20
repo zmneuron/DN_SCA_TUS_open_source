@@ -1,0 +1,425 @@
+{
+  "evidence_label": "engineering",
+  "animal_count": 0,
+  "biological_validation": false,
+  "git_base": "969dafe8aa3a5163998cf5219382ddc3343e0f16",
+  "command": [
+    "scripts/research/verify_network_release.py",
+    "--output",
+    "research/full_network_rebuild_20261219/cycle_03/nest_release"
+  ],
+  "python": "3.10.12",
+  "numpy": "1.26.4",
+  "platform": "Linux-5.10.0-216.0.0.115.oe2203sp4.aarch64-aarch64-with-glibc2.34",
+  "source_sha256": {
+    "healthy_mouse_closed_loop_precise/docs/research/legacy_readback.json": "b810228cb0a33049bc8ad0a75f1bd01400681328c84bef828cf36d364677197f",
+    "research/full_network_rebuild_20261219/cycle_03/protocol.md": "35a6ad68915691b6d3da8a35d5bd1852c74ae3bec7792cd5fa1de2b43d3af9eb",
+    "scripts/research/network_artifacts.py": "d6d1418fb7f9347cf6b98f9179b207d8818daaaf1d4ef0f8a397a88a84a7f744",
+    "scripts/research/verify_network_release.py": "925b890fe94749a13ae48b355eff46ac42fa589f1a15c8de3dc69408ead72fa2",
+    "src/dn_sca_tus/full_network/__init__.py": "00969498bb6f3d8ba92404ce015723f8b8f14cfc1c2702f9d55ed0c60eb7f22d",
+    "src/dn_sca_tus/full_network/backend/__init__.py": "4e2f37bd3a9cc4f85e17259576b621d196bc7d4077828b81a5eccfbcaa7bb47c",
+    "src/dn_sca_tus/full_network/backend/neural.py": "c4a8481474428b28cdffaef4c90d0ebdbfc56127e14dc3025e0cfba92787434c",
+    "src/dn_sca_tus/full_network/backend/neural_kernel.c": "57ed1aca430c8d53eebf33f0a4c9a27f94e131450a4da79c4f2ae63be5c27013",
+    "src/dn_sca_tus/full_network/backend/neural_parameters.json": "0f1ab174eaab45bf8a01a0ed316eaf0c4abf98424380a6ce9d38b2b5bc144883",
+    "src/dn_sca_tus/full_network/backend/scaffold_edges.npz": "d2ffc31a75129538990fc96886894e31148fe14402ee23f4a890707cd71f8c6f",
+    "src/dn_sca_tus/full_network/behavior.py": "13c22d55fb3e41a7344c07e8f2114bfad3f36bcbcf4c58e23118f0913a116661",
+    "src/dn_sca_tus/full_network/body.py": "b9b29cb73a4666f3dec9cde9403151be0033b58a15ba69b8f6612afc00e63feb",
+    "src/dn_sca_tus/full_network/cohort.py": "362f4a6e79df380f23e4d75c497037dbc3c9e74fd13af7c7b9ba9065a9115a1f",
+    "src/dn_sca_tus/full_network/conditions.py": "f6261c9aa233f2ba8c0f7d0bda26504871b6024061eaff91db99cec83dcfbcd0",
+    "src/dn_sca_tus/full_network/contract.py": "e961c505293dd652963d5be53740308b67b1210558a41f9afb290a8fcafa1d07",
+    "src/dn_sca_tus/full_network/endpoints.py": "4f20eb9bf45592fe011976dd4be01ecd78ff477879535b48b5ae24d3d3106a74",
+    "src/dn_sca_tus/full_network/manifest_v2.json": "3e257866a379731598cc63d7aad23a4afc866f3e423f19148897323aa77b609e",
+    "src/dn_sca_tus/full_network/mechanism.py": "6b33c18e94336b64d61cca04519ecb6b0827269646438431c60c1264dfc8e4bd",
+    "src/dn_sca_tus/full_network/replay.py": "0803de0c86c8c2ddfcabbff90fec95954fee97f7495b5dcb8fe35d3a0dc23716",
+    "src/dn_sca_tus/full_network/route_controls.py": "a659aade659dd94de84d440e43da43cb861db749e7676646b9e487adbedd3312",
+    "src/dn_sca_tus/full_network/runner.py": "0017cc2c9e90970a9fce0e779a691ea479e05f6be501e0e33e621a50b05189c6",
+    "src/dn_sca_tus/full_network/spec.py": "0910d8e9c9bbab92a807ee52a12a619db7c4be3d1ed9ec869ab256b5be89f26e",
+    "src/dn_sca_tus/full_network/synaptic.py": "f88aaa1ef266d128e2d3bf62ea8326bbfe0d690e3a8b41ca05397f021ce9d8ea",
+    "src/dn_sca_tus/full_network/tus.py": "2cfa984433e1eaca436c48e0a5782c37e8ed78aa2f627f30883cdbe0992d0290"
+  },
+  "nest": "3.9.0",
+  "header": "tsodyks2_synapse.h",
+  "header_sha256": "2a5fe0f7a904b9977d66d53ab7f4b2720ccf688551c82d08f7894f74c4860f11",
+  "source_lines": [
+    237,
+    258,
+    265,
+    272
+  ],
+  "chemical_paths": 19,
+  "excluded_gap_path": {
+    "historical": {
+      "yaml_receptor_type": 1,
+      "count": 448,
+      "receptor": {
+        "0": 448
+      },
+      "weight": {
+        "0.15": 448
+      },
+      "delay": {
+        "0.1": 448
+      },
+      "synapse_model": {
+        "static_synapse": 448
+      }
+    },
+    "reduced": [
+      "IO_L",
+      "IO_L",
+      "io_io",
+      "EX",
+      2.0,
+      0.0,
+      0.5,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "test_scope": "NEST isolated release weights only. No postsynaptic or animal validation.",
+  "comparisons": {
+    "mossy_fibers_to_purkinje": {
+      "reduced": {
+        "receptor": 0,
+        "delay": 4.5,
+        "weight": 0.5,
+        "U": 0.3,
+        "u": 0.5,
+        "x": 0.0,
+        "tau_rec": 400.0,
+        "tau_fac": 0.0
+      },
+      "n": 12600,
+      "different_fields": {},
+      "model": {
+        "tsodyks2_synapse": 12600
+      },
+      "matches": true
+    },
+    "mossy_fibers_to_dn_excitatory_glutamatergic": {
+      "reduced": {
+        "receptor": 0,
+        "delay": 1.5,
+        "weight": 1.5,
+        "U": 0.35,
+        "u": 0.5,
+        "x": 0.0,
+        "tau_rec": 500.0,
+        "tau_fac": 250.0
+      },
+      "n": 1125,
+      "different_fields": {},
+      "model": {
+        "tsodyks2_synapse": 1125
+      },
+      "matches": true
+    },
+    "mossy_fibers_to_dn_excitatory_glutamatergic_slow": {
+      "reduced": {
+        "receptor": 2,
+        "delay": 1.5,
+        "weight": 1.5,
+        "U": 0.35,
+        "u": 0.5,
+        "x": 0.0,
+        "tau_rec": 500.0,
+        "tau_fac": 0.0
+      },
+      "n": 1125,
+      "different_fields": {},
+      "model": {
+        "tsodyks2_synapse": 1125
+      },
+      "matches": true
+    },
+    "purkinje_to_dn_excitatory_glutamatergic": {
+      "reduced": {
+        "receptor": 1,
+        "delay": 2.0,
+        "weight": -0.8,
+        "U": 0.5,
+        "u": 0.5,
+        "x": 0.0,
+        "tau_rec": 50.0,
+        "tau_fac": 0.0
+      },
+      "n": 11250,
+      "different_fields": {},
+      "model": {
+        "tsodyks2_synapse": 11250
+      },
+      "matches": true
+    },
+    "dn_inhibitory_local_to_excitatory": {
+      "reduced": {
+        "receptor": 1,
+        "delay": 2.0,
+        "weight": -0.05,
+        "U": 0.5,
+        "u": 0.5,
+        "x": 1.0,
+        "tau_rec": 50.0,
+        "tau_fac": 0.0
+      },
+      "n": 1267,
+      "different_fields": {},
+      "model": {
+        "tsodyks2_synapse": 1267
+      },
+      "matches": true
+    },
+    "dn_excitatory_to_inhibitory_local": {
+      "reduced": {
+        "receptor": 0,
+        "delay": 2.0,
+        "weight": 0.3,
+        "U": 0.5,
+        "u": 0.5,
+        "x": 1.0,
+        "tau_rec": 50.0,
+        "tau_fac": 0.0
+      },
+      "n": 1681,
+      "different_fields": {},
+      "model": {
+        "tsodyks2_synapse": 1681
+      },
+      "matches": true
+    },
+    "io_to_purkinje": {
+      "reduced": {
+        "receptor": 0,
+        "delay": 4.0,
+        "weight": 30.0,
+        "U": 0.9,
+        "u": 0.5,
+        "x": 0.0,
+        "tau_rec": 100.0,
+        "tau_fac": 0.0
+      },
+      "n": 360,
+      "different_fields": {},
+      "model": {
+        "tsodyks2_synapse": 360
+      },
+      "matches": true
+    },
+    "dn_inhibitory_nucleo_olivary_to_io": {
+      "reduced": {
+        "receptor": 1,
+        "delay": 3.0,
+        "weight": -0.045,
+        "U": 0.5,
+        "u": 0.5,
+        "x": 1.0,
+        "tau_rec": 50.0,
+        "tau_fac": 0.0
+      },
+      "n": 672,
+      "different_fields": {},
+      "model": {
+        "tsodyks2_synapse": 672
+      },
+      "matches": true
+    },
+    "purkinje_to_dn_inhibitory_nucleo_olivary": {
+      "reduced": {
+        "receptor": 1,
+        "delay": 3.5,
+        "weight": -0.15,
+        "U": 0.5,
+        "u": 0.5,
+        "x": 1.0,
+        "tau_rec": 50.0,
+        "tau_fac": 0.0
+      },
+      "n": 3920,
+      "different_fields": {},
+      "model": {
+        "tsodyks2_synapse": 3920
+      },
+      "matches": true
+    },
+    "dn_excitatory_to_inhibitory_nucleo_olivary": {
+      "reduced": {
+        "receptor": 0,
+        "delay": 2.0,
+        "weight": 0.2,
+        "U": 0.5,
+        "u": 0.5,
+        "x": 1.0,
+        "tau_rec": 50.0,
+        "tau_fac": 0.0
+      },
+      "n": 2588,
+      "different_fields": {},
+      "model": {
+        "tsodyks2_synapse": 2588
+      },
+      "matches": true
+    },
+    "dn_inhibitory_local_to_local": {
+      "reduced": {
+        "receptor": 1,
+        "delay": 2.0,
+        "weight": -0.5,
+        "U": 0.5,
+        "u": 0.5,
+        "x": 1.0,
+        "tau_rec": 25.0,
+        "tau_fac": 0.0
+      },
+      "n": 177,
+      "different_fields": {},
+      "model": {
+        "tsodyks2_synapse": 177
+      },
+      "matches": true
+    },
+    "dn_inhibitory_local_to_nucleo_olivary": {
+      "reduced": {
+        "receptor": 1,
+        "delay": 2.0,
+        "weight": -0.1,
+        "U": 0.5,
+        "u": 0.5,
+        "x": 1.0,
+        "tau_rec": 50.0,
+        "tau_fac": 0.0
+      },
+      "n": 391,
+      "different_fields": {},
+      "model": {
+        "tsodyks2_synapse": 391
+      },
+      "matches": true
+    },
+    "dn_rim_excitatory_to_excitatory": {
+      "reduced": {
+        "receptor": 0,
+        "delay": 1.5,
+        "weight": 0.4,
+        "U": 0.5,
+        "u": 0.5,
+        "x": 0.0,
+        "tau_rec": 100.0,
+        "tau_fac": 0.0
+      },
+      "n": 4050,
+      "different_fields": {},
+      "model": {
+        "tsodyks2_synapse": 4050
+      },
+      "matches": true
+    },
+    "io_to_dn_excitatory_glutamatergic": {
+      "reduced": {
+        "receptor": 0,
+        "delay": 4.0,
+        "weight": 0.4,
+        "U": 0.7,
+        "u": 0.5,
+        "x": 0.0,
+        "tau_rec": 400.0,
+        "tau_fac": 0.0
+      },
+      "n": 2250,
+      "different_fields": {},
+      "model": {
+        "tsodyks2_synapse": 2250
+      },
+      "matches": true
+    },
+    "io_to_dn_inhibitory_local": {
+      "reduced": {
+        "receptor": 0,
+        "delay": 4.0,
+        "weight": 0.4,
+        "U": 0.7,
+        "u": 0.5,
+        "x": 1.0,
+        "tau_rec": 400.0,
+        "tau_fac": 0.0
+      },
+      "n": 148,
+      "different_fields": {},
+      "model": {
+        "tsodyks2_synapse": 148
+      },
+      "matches": true
+    },
+    "io_to_dn_inhibitory_nucleo_olivary": {
+      "reduced": {
+        "receptor": 0,
+        "delay": 4.0,
+        "weight": 0.4,
+        "U": 0.7,
+        "u": 0.5,
+        "x": 1.0,
+        "tau_rec": 400.0,
+        "tau_fac": 0.0
+      },
+      "n": 448,
+      "different_fields": {},
+      "model": {
+        "tsodyks2_synapse": 448
+      },
+      "matches": true
+    },
+    "mossy_fibers_to_dn_inhibitory_local": {
+      "reduced": {
+        "receptor": 0,
+        "delay": 1.5,
+        "weight": 1.0,
+        "U": 0.4,
+        "u": 0.5,
+        "x": 1.0,
+        "tau_rec": 500.0,
+        "tau_fac": 0.0
+      },
+      "n": 185,
+      "different_fields": {},
+      "model": {
+        "tsodyks2_synapse": 185
+      },
+      "matches": true
+    },
+    "mossy_fibers_to_dn_inhibitory_nucleo_olivary": {
+      "reduced": {
+        "receptor": 0,
+        "delay": 1.5,
+        "weight": 0.5,
+        "U": 0.4,
+        "u": 0.5,
+        "x": 1.0,
+        "tau_rec": 500.0,
+        "tau_fac": 0.0
+      },
+      "n": 560,
+      "different_fields": {},
+      "model": {
+        "tsodyks2_synapse": 560
+      },
+      "matches": true
+    },
+    "purkinje_to_dn_inhibitory_local": {
+      "reduced": {
+        "receptor": 1,
+        "delay": 3.0,
+        "weight": -0.02,
+        "U": 0.5,
+        "u": 0.5,
+        "x": 1.0,
+        "tau_rec": 50.0,
+        "tau_fac": 0.0
+      },
+      "n": 1295,
+      "different_fields": {},
+      "model": {
+        "tsodyks2_synapse": 1295
+      },
+      "matches": true
+    }
+  }
+}

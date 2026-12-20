@@ -17,6 +17,7 @@ from .runner import FullNetworkRunner, DiseaseProfile
 from .endpoints import SPIKE_METRICS, cell_endpoints, decompose_cells, roster, summarize_cells
 from .spec import FullNetworkManifest
 from .tus import AcousticExposure
+from .ports import PORT_METRICS, port_endpoints
 
 
 @dataclass(frozen=True)
@@ -79,6 +80,8 @@ def _run_state(
     duration_ms: float,
     dt_ms: float,
     exchange_ms: float,
+    record_inputs: bool = False,
+    start_ms: float = 0.,
 ) -> tuple[dict[str, object], dict[str, float]]:
     if any(c.parameter_overrides for c in manifest.conditions):
         raise ValueError("explicit exchange states cannot inherit implicit disease overrides")
@@ -87,7 +90,8 @@ def _run_state(
                                disease_profiles={"SCA_unspecified":profile})
     condition = "D_sham" if state.tus_route=="sham" else "D_TUS"
     receipt, raw = runner.run_raw(condition,duration_ms=duration_ms,tus_route_override=state.tus_route,
-                                  exposure=state.exposure,tus_gain_nS_per_pa=state.tus_gain_nS_per_pa)
+                                  exposure=state.exposure,tus_gain_nS_per_pa=state.tus_gain_nS_per_pa,
+                                  record_inputs=record_inputs,observation_start_ms=start_ms if record_inputs else 0.)
     return raw,dict(receipt.terminal_dose)
 
 
@@ -113,6 +117,7 @@ def four_network_exchange_raw(
     exchange_ms: float = 0.5,
     metric: str = "spike_count",
     start_ms: float = 0.,
+    record_inputs: bool = True,
 ) -> tuple[NetworkMechanismResult, dict]:
     """Run DD, UD, DU and UU with one fixed scaffold and one seed.
 
@@ -126,7 +131,7 @@ def four_network_exchange_raw(
     """
     if disease_input.intrinsic_overrides or tus_input.intrinsic_overrides:
         raise ValueError("declare intrinsic changes only on the intrinsic exchange axis")
-    if metric not in SPIKE_METRICS:
+    if metric not in SPIKE_METRICS and not (record_inputs and metric in PORT_METRICS):
         raise ValueError(f"unsupported network mechanism metric: {metric}")
     manifest.validate()
     states = {
@@ -149,11 +154,13 @@ def four_network_exchange_raw(
             seed=seed,
             duration_ms=duration_ms,
             dt_ms=dt_ms,
-            exchange_ms=exchange_ms,
+            exchange_ms=exchange_ms,record_inputs=record_inputs,start_ms=start_ms,
         )
         receipts[name]=raw["receipt"]
         raws[name]=raw
         cells[name]=cell_endpoints(raw,start_ms)
+        if record_inputs:
+            cells[name].update(port_endpoints(raw["port_stats"],roster(raw),dt_ms,duration_ms-start_ms))
         summaries=summarize_cells(cells[name],roster(raw))
         population_readouts[name]={p:v for p,v in summaries.items() if p!="total"}
     if len({r["graph"]["topology_sha256"] for r in receipts.values()})!=1:
