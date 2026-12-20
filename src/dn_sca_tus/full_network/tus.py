@@ -177,6 +177,7 @@ class ExposureSchedule:
         self.on_ticks = 0
         self.pending = 0.
         self.peaks = []
+        self.arrival_ticks = []
         self.hasher = sha256()
         self.target_gids = None
         self.verify_native = verify_native
@@ -233,6 +234,7 @@ class ExposureSchedule:
             self.scheduled += 1
             self.weighted_ticks += tick * width
             self.peaks.append(weight)
+            self.arrival_ticks.append(tick)
             if tick == self.total_ticks:
                 self.pending = weight
                 self.pending_width = width

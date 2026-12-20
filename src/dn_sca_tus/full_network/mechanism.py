@@ -20,6 +20,7 @@ from .tus import AcousticExposure
 from .replay import CurrentDrive
 from . import exchange_origin
 from .ports import PORT_METRICS, port_endpoints
+from .source_ports import SOURCE_METRICS, source_endpoints
 
 
 @dataclass(frozen=True)
@@ -143,7 +144,7 @@ def four_network_exchange_raw(
     """
     if disease_input.intrinsic_overrides or tus_input.intrinsic_overrides:
         raise ValueError("declare intrinsic changes only on the intrinsic exchange axis")
-    if metric not in SPIKE_METRICS and not (record_inputs and metric in PORT_METRICS):
+    if metric not in SPIKE_METRICS and not (record_inputs and metric in PORT_METRICS+SOURCE_METRICS):
         raise ValueError(f"unsupported network mechanism metric: {metric}")
     manifest.validate()
     declarations=exchange_origin.declare(comparison_mode,disease_input,tus_input)
@@ -178,6 +179,7 @@ def four_network_exchange_raw(
         cells[name]=cell_endpoints(raw,start_ms)
         if record_inputs:
             cells[name].update(port_endpoints(raw["port_stats"],roster(raw),dt_ms,duration_ms-start_ms))
+            cells[name].update(source_endpoints(raw["port_sources"],roster(raw),dt_ms,duration_ms-start_ms))
         summaries=summarize_cells(cells[name],roster(raw))
         population_readouts[name]={p:v for p,v in summaries.items() if p!="total"}
     if len({r["graph"]["topology_sha256"] for r in receipts.values()})!=1:

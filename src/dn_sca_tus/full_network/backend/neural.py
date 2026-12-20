@@ -58,6 +58,8 @@ def _library():
     lib.neural_reset_window.argtypes = [ptr]
     lib.neural_window.argtypes = [ptr,ptr]
     lib.neural_watch_waveform.argtypes = [ptr,integer,integer,ptr,ptr]
+    lib.neural_track_sources.argtypes = [ptr,integer]
+    lib.neural_source_stats.argtypes = [ptr,integer,integer,integer,ptr,ptr]
     lib.neural_set_io_escape.argtypes = [ptr,ct.c_uint64,real,real]
     lib.neural_free.argtypes = [ptr]
     lib.neural_set_stance.argtypes = [ptr,real,integer]
@@ -148,6 +150,7 @@ class NeuralCircuit:
         self.mode = mode
         self._tick = 0
         self._observation = None
+        self._source_start = None
         self._wave_charge = np.zeros(4, dtype=np.float64)
         self._wave_audit = None
         self.seed = _integer(seed, "seed", 0, 2**64)
@@ -345,6 +348,38 @@ class NeuralCircuit:
         if not np.isfinite(self._observation).all():
             raise FloatingPointError("non-finite input observations")
         return self._observation.copy()
+
+    def track_port_sources(self, start_tick):
+        """Install shadow queues before t=0 to keep pre-window alpha history."""
+        start_tick = _integer(start_tick, "source observation start", 0, 2**31)
+        if (not self._ctx or self._source_start is not None
+                or not self._lib.neural_track_sources(self._ctx,start_tick)):
+            raise RuntimeError("source monitoring requires a fresh, unqueued circuit")
+        self._source_start = start_tick
+
+    def port_sources(self):
+        """Separate positive call counts before merging and delivered alpha stats by source."""
+        return self._read_source_stats()
+
+    def _read_source_stats(self):
+        n = len(self.cells)
+        delivered = np.empty((3,n,3,7),dtype=np.float64)
+        arrivals = np.empty((2,n,4,2),dtype=np.float64)
+        if (not self._ctx or self._source_start is None or not self._lib.neural_source_stats(
+                self._ctx,n,self._source_start,self._tick,delivered.ctypes.data,arrivals.ctypes.data)):
+            raise RuntimeError("no completed source observation")
+        return {"delivered":delivered,"arrivals":arrivals}
+
+    def verify_port_export(self, stats, sources, start_tick):
+        """Catch a lost axis, an altered array or a stale window at the Python boundary."""
+        if (type(sources) is not dict or sources.keys()!={"delivered","arrivals"}
+                or self._observation_start!=start_tick or self._source_start!=start_tick
+                or type(stats) is not np.ndarray or not np.array_equal(stats,self._observation)):
+            raise RuntimeError("port observer window or combined export changed")
+        for name, raw in self._read_source_stats().items():
+            out=sources[name]
+            if (type(out) is not np.ndarray or out.dtype!=raw.dtype or not np.array_equal(raw,out)):
+                raise RuntimeError("source observation differs from the native record")
 
     @staticmethod
     def _current_array(values, size):

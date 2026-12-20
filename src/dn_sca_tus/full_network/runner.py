@@ -21,6 +21,7 @@ from .backend.neural import MEMBRANE_SOLVERS, _finite, _integer, _ticks
 from .contract import validate_manifest, verify_backend
 from .behavior import BehaviorMetrics
 from .ports import observe_meta
+from .source_ports import verify_sources
 from .motor import CommandClock, MotorRecorder
 from .replay import CurrentDrive, verify_delivery
 from .disease import DiseaseProfile, resolve_hypothesis
@@ -189,6 +190,9 @@ class FullNetworkRunner:
         backend = self._backend(overrides, intrinsic)
         try:
             wave_info=None
+            source_start = observe_at*self.ticks_per_block
+            if record_inputs:
+                backend.track_port_sources(source_start)
             if current_drive is not None:
                 if not isinstance(current_drive,CurrentDrive):
                     raise ValueError("only a single validated CurrentDrive is accepted")
@@ -220,6 +224,9 @@ class FullNetworkRunner:
                 raise RuntimeError("population count differs from native event count")
             stats = backend.port_stats() if record_inputs else None
             metadata = observe_meta(stats,start_ms=observation_start_ms,stop_ms=duration_ms) if record_inputs else None
+            if record_inputs:
+                sources = backend.port_sources()
+                metadata["source_split"] = verify_sources(backend,events,schedule,stats,sources,source_start)
             if wave_info is not None:
                 delivered, excluded = verify_delivery(current_drive,backend,events,trace,wave_info)
             receipt = RunReceipt(port_observation=metadata,waveform_drive=wave_info,
@@ -252,6 +259,7 @@ class FullNetworkRunner:
                        effective_tus_blocks=receipt.tus_effective_blocks,receipt=asdict(receipt))
             if stats is not None:
                 raw["port_stats"]=stats
+                raw["port_sources"]=sources
             if wave_info is not None:
                 raw["native_waveform_pA"]=delivered
                 raw["waveform_refractory_mask"]=excluded

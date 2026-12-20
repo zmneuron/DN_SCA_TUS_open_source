@@ -9,6 +9,10 @@ enum {MF,GRANULE,GOLGI,BASKET,STELLATE,PC,LAT,LOCAL,NO,IO,IPN,RF,VL,TRN,C23,C5,C
 enum {EX,IN,SLOW,LATIN}; /* LATIN = labeled excitatory Lat to VL */
 enum {NFP=13,NIP=4,NEI=4,NPP=5};
 typedef struct {int tick, gid;} Event;
+/* Shadow queues count graph contacts and injected calls before any merging.
+ * They never drive the membrane. Each alpha history starts at simulation t=0. */
+typedef struct {double peak[2]; uint32_t count[2];} Origin;
+typedef struct {double x, g, moments[7];} SourceAlpha;
 typedef struct {
     int n, npath, tick, nslots, mode, first_vl, last_vl;
     double stance_fraction;
@@ -38,12 +42,49 @@ typedef struct {
     uint64_t injections;
     int injected_gid, injected_receptor, injected_tick;
     double injected_peak;
+    int source_start;
+    Origin *origins;
+    SourceAlpha *source_alpha;
+    double *source_contacts;
 } Net;
 
 void neural_free(Net *c) {
     if(!c) return;
+    free(c->origins); free(c->source_alpha); free(c->source_contacts);
     free(c->state); free(c->dec); free(c->half); free(c->io_threshold);free(c->io_rng);free(c->queue); free(c->rate); free(c->frozen);
     free(c->refr); free(c->last); free(c->res); free(c->use); free(c->events); free(c);
+}
+
+int neural_track_sources(Net *c,int start){
+    if(!c || c->origins || c->tick || c->injections || start<0)return 0;
+    c->origins=calloc((size_t)c->n*c->nslots*4,sizeof(Origin));
+    c->source_alpha=calloc((size_t)c->n*3*3,sizeof(SourceAlpha));
+    c->source_contacts=calloc((size_t)c->n*2*4*2,sizeof(double));
+    if(!c->origins || !c->source_alpha || !c->source_contacts){
+        free(c->origins); free(c->source_alpha); free(c->source_contacts);
+        c->origins=NULL; c->source_alpha=NULL; c->source_contacts=NULL;
+        return 0;
+    }
+    c->source_start=start;
+    return 1;
+}
+
+int neural_source_stats(const Net *c,int n,int start,int stop,double *out,double *raw){
+    if(!c || !c->origins || !out || !raw || n!=c->n ||
+       c->source_start!=start || c->tick!=stop || stop<=start)return 0;
+    for(size_t k=0;k<(size_t)n*3*3;k++)
+        memcpy(out+k*7,c->source_alpha[k].moments,7*sizeof(double));
+    memcpy(raw,c->source_contacts,(size_t)n*2*4*2*sizeof(double));
+    return 1;
+}
+
+static inline int track_peak(Net *c,size_t idx,int src,double value){
+    if(!c->origins || value==0.)return 1;
+    Origin *o=c->origins+idx;
+    if(!(value>0.) || o->count[src]==UINT32_MAX || !isfinite(o->peak[src]+value))return 0;
+    o->peak[src]+=value;
+    o->count[src]++;
+    return 1;
 }
 Net *neural_new(int n,int np,int nslots,double dt,double rate_tau,double initial_rate_hz,
                 const int *ip,const double *fp,const int *offset,const int *edges,const double *path,
@@ -120,6 +161,7 @@ static int emit(Net *c,int tick,int gid) {
             }
         }
         size_t slot=(size_t)((tick+delay)%c->nslots)*c->n*4;
+        if(!track_peak(c,slot+4*target+receptor,0,w))return 0;
         c->queue[slot+4*target+receptor]+=w;
     }
     return 1;
@@ -240,6 +282,34 @@ static inline void observe(double *s,int tick,double peak,double g,double dt) {
     if(peak>s[MAX_PEAK])s[MAX_PEAK]=peak;
 }
 
+static inline void shadow_alpha(Net *c,int src,int i,int channel,int tick,double peak){
+    SourceAlpha *a=c->source_alpha+((size_t)src*c->n+i)*3+channel;
+    if(!peak && !a->x && !a->g)return;
+    const double *dec=c->dec+6*i+2*channel;
+    a->x+=2.718281828459045*peak;
+    a->g=dec[0]*a->g+dec[1]*a->x;
+    a->x*=dec[0];
+    if(tick>=c->source_start)observe(a->moments,tick,peak,a->g,c->dt);
+}
+
+static inline void observe_sources(Net *c,Origin *o,int i,int kind,int tick,double surrogate){
+    for(int src=0;src<2;src++){
+        if(tick>=c->source_start){
+            double *row=c->source_contacts+((size_t)src*c->n+i)*8;
+            for(int k=0;k<4;k++)if(o[k].count[src]){
+                row[2*k]+=o[k].count[src];
+                row[2*k+1]+=o[k].peak[src];
+            }
+        }
+        double ex=o[EX].peak[src];
+        if(kind==VL && c->mode==2)ex+=o[LATIN].peak[src];
+        shadow_alpha(c,src,i,EX,tick,ex);
+        shadow_alpha(c,src,i,IN,tick,o[IN].peak[src]);
+        if(kind==LAT)shadow_alpha(c,src,i,SLOW,tick,o[SLOW].peak[src]);
+    }
+    if(kind==VL)shadow_alpha(c,2,i,EX,tick,surrogate);
+}
+
 int neural_advance(Net *c,int nsteps,int mode,double engagement,
                    const double *dc,int wave_gid,const double *wave,double *stats,double *wave_charge) {
     if(c->received && (wave_gid!=c->audit_gid || !wave || !wave_charge ||
@@ -281,6 +351,7 @@ int neural_advance(Net *c,int nsteps,int mode,double engagement,
     for(int s=0;s<nsteps;s++){
         int start=c->tick++,end=c->tick;
         double *arrival=c->queue+((size_t)(start%c->nslots)*c->n*4);
+        Origin *origins=c->origins ? c->origins+(arrival-c->queue) : NULL;
         double latent_impulse=0.;
         for(int i=0;i<c->n;i++){
             const int *d=c->ip+i*NIP;const double *p=c->fp+i*NFP;
@@ -292,13 +363,16 @@ int neural_advance(Net *c,int nsteps,int mode,double engagement,
                 if(v[0]>=1){v[0]-=1;if(!emit(c,end,i))return 0;}
                 continue;
             }
+            double surrogate=0.;
             if(kind==VL){
                 /* slow and constant surrogates are driven by past, arrived, weighted Lat spikes;
                  * normalization preserves stationary expected alpha-conductance area. */
                 c->rate[i]=c->slow_decay*c->rate[i]+(1.-c->slow_decay)*a[3]/dt;
                 double delivered=(mode==2?a[3]:dt*(mode==1?c->rate[i]:c->frozen[i]));
+                if(mode!=2)surrogate=delivered;
                 a[0]+=delivered; c->impulse_in+=a[3]; c->window_in+=a[3]; latent_impulse+=delivered;
             }
+            if(origins)observe_sources(c,origins+4*i,i,kind,start,surrogate);
             const double *dec=c->dec+6*i;
             v[1]+=ep*a[0];v[3]+=ep*a[1];
             if(kind==LAT)v[5]+=ep*a[2];
@@ -370,6 +444,7 @@ int neural_advance(Net *c,int nsteps,int mode,double engagement,
             c->window_area+=c->lat_g*dt;
         }
         memset(arrival,0,(size_t)c->n*4*sizeof(double));
+        if(origins)memset(origins,0,(size_t)c->n*4*sizeof(Origin));
     }
     return 1;
 }
@@ -392,6 +467,7 @@ int neural_inject(Net *c,int gid,int ticks_ahead,int receptor,double weight){
     size_t slot=(((size_t)c->tick+ticks_ahead)%c->nslots)*c->n*4;
     double *value=c->queue+slot+4*gid+receptor;
     if(!isfinite(*value+weight) || c->tick>INT32_MAX-ticks_ahead || c->injections==UINT64_MAX)return 0;
+    if(!track_peak(c,slot+4*gid+receptor,1,weight))return 0;
     *value+=weight;
     c->injections++;
     c->injected_gid=gid;
