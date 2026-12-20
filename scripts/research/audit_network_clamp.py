@@ -1,8 +1,5 @@
 """Synthetic custodian-side waveform fixtures, isolated predictor and independent checks."""
-from dataclasses import asdict, replace
 import argparse
-import csv
-from fractions import Fraction
 import json
 from pathlib import Path
 import subprocess
@@ -121,3 +118,78 @@ def fixture(folder, *, edit=None, features=FEATURES, duration_ms=100., events=Tr
                  clamp_files=originals,clamp_rules=rules,uses=(),seed=20261219,**pins)
     shared=dict(ledger=folder/"ledger",custody=Custody(folder/"private","synthetic"))
     return reg,options,shared,artifacts,{s:SealedSpikeFiles(o) for s,o in outcomes.items()}
+
+
+def execute(packet,artifacts):
+    # The invocation below runs only this file's fixed local arithmetic fixture.
+    code=artifacts["code_sha256"]
+    if hash_file(code)!=digest(PREDICTOR) or hash_file(code)!=packet["artifacts"]["code_sha256"]:
+        raise ValueError("fixture code changed")
+    result=subprocess.run([sys.executable,"-I",str(code.resolve())],input=json.dumps(packet),text=True,
+                          capture_output=True,check=True,cwd=code.parent)
+    return prediction_response(packet,json.loads(result.stdout),artifacts=artifacts)
+
+
+def case(folder,kind):
+    folder=fresh(folder/kind)
+    def edit(i,j,raw,rows):
+        if i%2==0:
+            return
+        if kind=="threshold" and j==0:
+            for row in rows:
+                row["event_count"]=1
+                row["value"]={"event_rate":1.,"mean_abs_peak":35.,"mean_abs_charge":.035}[row["feature"]]
+        elif kind=="unit" and j==1:
+            rows[2]["value"]=27.5
+        elif kind=="valid":
+            rows[0]["value"]+=5e-9
+            rows[2]["value"]+=1e-11
+    reg,opts,shared,artifacts,outcomes=fixture(folder,edit=edit,duration_ms=1000.)
+    plan=freeze_inputs(reg,**opts,**shared)
+    root=shared["custody"].location
+    try:
+        packet=issue_inputs(reg,**shared,plan_sha256=plan,files=opts["feature_files"],
+                            clamp_files=opts["clamp_files"])
+    except ValueError as exc:
+        if kind=="valid":
+            raise
+        closed=(root/"inputs.failed.json").exists() and not (root/"inputs.issued.json").exists()
+        return dict(plan_sha256=plan,private=root.relative_to(folder).as_posix(),error=str(exc),
+                    failed_closed=closed,passed=closed and ("count" if kind=="threshold" else "feature") in str(exc))
+    save(folder/"outgoing.json",packet)
+    if kind!="valid":
+        return dict(passed=False,error="unexpected release")
+    response=execute(packet,artifacts)
+    save(folder/"response.json",response)
+    keys=seal_predictions(reg,**shared,plan_sha256=plan,response=response)
+    scores={}
+    for split in ("held_out","final_confirmatory"):
+        report=unblind_holdout(reg,**shared,split=split,freeze_sha256=keys[split],outcomes=outcomes[split])
+        save(folder/(split+".json"),report)
+        scores[split]=report["endpoints"]["firing_rate_hz"]["mae"]
+    redacted=all(text not in json.dumps(packet) for text in (
+        "CLAMP-MOUSE","H_sham","D_TUS","held_out","final_confirmatory","original_sha256","sample_index"))
+    return dict(plan_sha256=plan,private=root.relative_to(folder).as_posix(),keys=keys,mae=scores,
+                passed=redacted and all(x==1. for x in scores.values()) and len(packet["rows"])==4)
+
+
+def run(folder):
+    folder=fresh(folder)
+    results={}
+    for name in ("valid","threshold","unit"):
+        results[name]=case(folder,name)
+        save(folder/name/"case.json",results[name])
+        print(name,results[name].get("error",""),results[name]["passed"],flush=True)
+    ok=all(r["passed"] for r in results.values())
+    save(folder/"receipt.json",dict(context(__file__,D/"clamp_protocol.md",
+        Path(__file__).with_name("audit_network_conditional.py")),cases=results,seed=20261219,
+        scope="synthetic threshold and unit examples, no network prediction",passed=ok,
+        external_separation_verified=False,acquisition_verified=False))
+    index(folder)
+    return int(not ok)
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--output",type=Path,required=True)
+    raise SystemExit(run(p.parse_args().output))

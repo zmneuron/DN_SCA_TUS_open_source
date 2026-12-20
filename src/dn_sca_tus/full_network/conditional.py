@@ -21,6 +21,7 @@ from .cohort import (
     _digest, _key, _ledger_guard, _number, _required, _sha, _value, freeze_holdout,
 )
 from .custody import Custody, _match, _read, write_once
+from . import clamp
 from .file_access import ensure_paths, pin_paths, read_pinned
 from .measurements import SpikePolicy, _check_row, acquisition_samples, exact_rows, observation_ids
 
@@ -112,7 +113,8 @@ def _roster(registry, policy, channels):
 
 def freeze_inputs(registry: Registry, *, ledger: Path, custody: Custody,
                   measurement_policy: SpikePolicy, channels, endpoint_names, uses, feature_files, outcome_files,
-                  code_sha256, model_sha256, parameters_sha256, preprocessing_sha256, seed: int) -> str:
+                  code_sha256, model_sha256, parameters_sha256, preprocessing_sha256, seed: int,
+                  clamp_files: Mapping[str, Path] | None = None, clamp_rules=()) -> str:
     """Custodian freezes one protocol for all splits, without opening recordings."""
     ledger, root = _layout(ledger, custody)
     required = _required(registry, custody)
@@ -130,7 +132,20 @@ def freeze_inputs(registry: Registry, *, ledger: Path, custody: Custody,
     targets = observation_ids(registry, measurement_policy)
     if set(feature_files) != inputs or set(outcome_files) != targets or inputs & targets:
         raise ValueError("staged inputs and outcomes must be complete and disjoint")
-    pins = pin_paths({**feature_files, **outcome_files}, inputs | targets)
+    rules = tuple(clamp_rules)
+    if (clamp_files is None) != (not rules):
+        raise ValueError("stage all voltage-clamp originals together with their rules")
+    raw = {} if clamp_files is None else dict(clamp_files)
+    if rules:
+        required_raw = {s for s in inputs if registry.resolve(s).modality == "synaptic_summary"}
+        if (set(raw) != required_raw or not required_raw or any(
+                registry.resolve(s).original_sha256 == registry.resolve(s).source_sha256 for s in raw)):
+            raise ValueError("need one distinct original per synaptic summary")
+        if sha256(clamp.preprocessing_bytes(channels,rules)).hexdigest() != _digest(preprocessing_sha256):
+            raise ValueError("clamp rules differ from the preprocessing artifact")
+    # Tuple keys prevent a raw file from shadowing its summary or an outcome.
+    staged = {**feature_files, **outcome_files, **{("clamp",s):p for s,p in raw.items()}}
+    pins = pin_paths(staged, staged.keys())
     plan = {
         "feature_pins":{k:pins[k] for k in inputs}, "outcome_pins":{k:pins[k] for k in targets},
         "schema":"conditional-plan/2", "ledger_sha256":_sha(str(ledger)),
@@ -143,6 +158,9 @@ def freeze_inputs(registry: Registry, *, ledger: Path, custody: Custody,
         "records":records, "aggregator":"median_of_independent_cells_for_each_channel",
         "score":"equal_mouse_mae", "evidence_label":registry.cohort.evidence_label,
     }
+    if rules:
+        plan.update(schema="conditional-plan/3", clamp_rules=[asdict(r) for r in rules],
+                    clamp_pins={s:pins[("clamp",s)] for s in raw})
     ledger.mkdir(parents=True, exist_ok=True)
     with _ledger_guard(ledger, registry.sha256, initialize=True):
         if any((d/name).exists() for d in (ledger,root)
@@ -214,11 +232,11 @@ def _features(path, registry, sample, channel, policy, preprocessing, pin):
         result[key] = x if x else 0.
     if set(result) != set(channel.features):
         raise ValueError("incomplete recording features")
-    return result
+    return result, row
 
 
 def issue_inputs(registry: Registry, *, ledger: Path, custody: Custody, plan_sha256: str,
-                 files: Mapping[str, Path]) -> dict:
+                 files: Mapping[str, Path], clamp_files: Mapping[str, Path] | None = None) -> dict:
     """Reserve once, then export de-identified medians. Never export the crosswalk."""
     ledger, root = _layout(ledger,custody)
     with _ledger_guard(ledger,registry.sha256,initialize=False):
@@ -228,12 +246,20 @@ def issue_inputs(registry: Registry, *, ledger: Path, custody: Custody, plan_sha
         if set(files) != expected:
             raise ValueError("unexpected feature roster")
         ensure_paths(files, plan["feature_pins"])
+        if ("clamp_pins" in plan) != (clamp_files is not None):
+            raise ValueError("clamp originals differ from the frozen release mode")
+        originals = {} if clamp_files is None else dict(clamp_files)
+        ensure_paths(originals,plan.get("clamp_pins",{}))
         if any((root/name).exists() for name in (ACCESS, ISSUED, BOUND, "inputs.failed.json","protocol.json")):
             raise ValueError("conditional inputs already attempted or locked")
         write_once(root/ACCESS,{"plan_sha256":plan_sha256})
     try:
         policy = SpikePolicy(**plan["measurement"]["settings"])
         channels = [Channel(**c) for c in plan["channels"]]
+        rules = {r["component"]:clamp.ClampRule(**r) for r in plan.get("clamp_rules",())}
+        if rules and sha256(clamp.preprocessing_bytes(channels,rules.values())).hexdigest() != plan["preprocessing_sha256"]:
+            raise ValueError("clamp implementation changed after freeze")
+        audits = {}
         tokens, values = {}, {}
         for owner, recordings in plan["records"].items():
             token = token_hex(16)
@@ -242,9 +268,15 @@ def issue_inputs(registry: Registry, *, ledger: Path, custody: Custody, plan_sha
             tokens[token] = owner
             row = {}
             for ch in channels:
-                summaries = [_features(files[s],registry,registry.resolve(s),ch,policy,
-                                       plan["preprocessing_sha256"], plan["feature_pins"][s])
-                             for s in recordings[ch.name]]
+                summaries = []
+                for s in recordings[ch.name]:
+                    sample = registry.resolve(s)
+                    obs, metadata = _features(files[s],registry,sample,ch,policy,
+                                              plan["preprocessing_sha256"],plan["feature_pins"][s])
+                    if ch.name in rules:
+                        obs, audits[s] = clamp.recompute(originals[s],plan["clamp_pins"][s],registry,
+                                                        sample,ch,rules[ch.name],metadata,obs)
+                    summaries.append(obs)
                 for key in ch.features:
                     row[f"{ch.name}.{key}"] = _number(median(obs[key] for obs in summaries))
             values[token] = row
@@ -258,6 +290,14 @@ def issue_inputs(registry: Registry, *, ledger: Path, custody: Custody, plan_sha
             "rows":{t:values[t] for t in sorted(values)},
         }
         issue = {"plan_sha256":plan_sha256,"packet_sha256":_sha(packet),"mapping":tokens}
+        if rules:
+            if audits.keys() != originals.keys():
+                raise ValueError("incomplete clamp recomputation")
+            private = dict(schema="custodian-threshold-runs/1",plan_sha256=plan_sha256,
+                packet_sha256=issue["packet_sha256"],preprocessing_sha256=plan["preprocessing_sha256"],
+                recordings=audits,verified_acquisition=False,passive_recomputed=False,
+                algorithm_execution_verified=False,biological_validation=False)
+            issue["clamp_audit_sha256"] = write_once(root/clamp.AUDIT,private)
         issue["nonce"] = token_hex(32)
         released = write_once(root/ISSUED,issue)
         write_once(ledger/ISSUED,{"issued_sha256":released})
@@ -286,6 +326,15 @@ def _issued(ledger, root, plan, digest):
     if (issued.get("plan_sha256") != digest or len(owners) != len(set(owners))
             or set(owners) != set(plan["records"]) or (root/"inputs.failed.json").exists()):
         raise ValueError("conditional release provenance conflict")
+    if ("clamp_pins" in plan) != ("clamp_audit_sha256" in issued):
+        raise ValueError("clamp recomputation mode changed")
+    if "clamp_pins" in plan:
+        raw = _read(root/clamp.AUDIT)
+        _match(root/clamp.AUDIT,raw,False)
+        if (_sha(raw) != issued["clamp_audit_sha256"] or raw["plan_sha256"] != digest
+                or raw["packet_sha256"] != issued["packet_sha256"]
+                or raw["recordings"].keys() != plan["clamp_pins"].keys()):
+            raise ValueError("private voltage-clamp evidence changed")
     return issued
 
 
