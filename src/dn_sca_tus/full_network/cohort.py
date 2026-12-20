@@ -22,7 +22,8 @@ from types import MappingProxyType
 import unicodedata
 
 from .spec import CONDITIONS
-from .custody import Custody, persist, reserve, write_once as _write_once
+from .custody import (Custody, disclosure_policy, finish, persist, progression, reserve,
+                      write_once as _write_once)
 
 
 SPLITS = frozenset({"pilot", "train", "calibration", "internal_validation",
@@ -364,7 +365,10 @@ def _required(registry, custody):
         raise ValueError("invalid custody service")
     if registry.cohort.evidence_label in {"animal", "public-neighbor"} and custody is None:
         raise ValueError("measured evidence needs a separate custodian")
-    return sorted({a.split for a in registry.cohort.animals if a.split in HOLDOUTS})
+    splits = sorted({a.split for a in registry.cohort.animals if a.split in HOLDOUTS})
+    if "final_confirmatory" in splits and "held_out" not in splits:
+        raise ValueError("final_confirmatory requires a registered held_out cohort")
+    return splits
 
 
 def _value(endpoint, value):
@@ -423,7 +427,7 @@ def freeze_holdout(registry: Registry, *, ledger: Path, split: str,
                    uses: Iterable[DevelopmentUse], model_sha256: str,
                    preprocessing_sha256: str, custody: Custody | None = None,
                    input_receipt_sha256: str | None = None, measurement_policy=None,
-                   sealed_files=None) -> str:
+                   sealed_files=None, required_endpoints=None) -> str:
     """Freeze all endpoints and all predictions together, without outcomes.
 
     Keep the returned digest outside the custodian's ledger. Each split has one
@@ -468,7 +472,8 @@ def freeze_holdout(registry: Registry, *, ledger: Path, split: str,
     if any(set(rows) != {a.animal_id for a in animals} for rows in predicted.values()):
         raise ValueError("incomplete prediction roster")
     payload = {
-        "schema": "animal-freeze/4", "registry_sha256": registry.sha256,
+        "schema": "animal-freeze/5", "registry_sha256": registry.sha256,
+        "disclosure_policy":disclosure_policy(targets,required_endpoints),
         "input_receipt_sha256": None if input_receipt_sha256 is None else _digest(input_receipt_sha256),
         "evidence_label": registry.cohort.evidence_label, "split": split,
         "model_sha256": _digest(model_sha256), "uses": lineage,
@@ -495,16 +500,23 @@ def _score_endpoint(registry: Registry, animals: tuple[Animal, ...],
     for animal in animals:
         units = samples[animal.animal_id]
         reasons, values = Counter(), []
+        unit_status, combinations = [], Counter()
         if not units:
             reasons["no_registered_sample"] += 1
         for sample in units:
             result = observed.get((sample.sample_id, endpoint.name))
+            status = result.status if result is not None else "no_outcome"
+            excluded = []
             if sample.identity_status != "confirmed":
-                reasons["identity_" + sample.identity_status] += 1
-            elif result is None:
-                reasons["no_outcome"] += 1
-            elif result.status != "measured":
-                reasons[result.status] += 1
+                excluded.append("identity_" + sample.identity_status)
+            if status != "measured":
+                excluded.append(status)
+            unit_status.append(dict(sample_id=sample.sample_id,unit_id=sample.unit_id,
+                                    identity_status=sample.identity_status,outcome_status=status,
+                                    eligible=not excluded))
+            if excluded:
+                reasons[excluded[0]] += 1
+                combinations["+".join(excluded)] += 1
             else:
                 values.append(float(result.value))
         measured = _number(median(values)) if values else None
@@ -514,6 +526,7 @@ def _score_endpoint(registry: Registry, animals: tuple[Animal, ...],
         rows.append({
             "animal_id": animal.animal_id, "condition": animal.condition,
             "n_registered_samples": len(units), "n_eligible": len(values),
+            "unit_status":unit_status, "exclusion_combinations":dict(combinations),
             "missing_reasons": dict(reasons), "observed": measured,
             "prediction": prediction,
             "absolute_error": _number(abs(measured - prediction)) if values else None,
@@ -550,7 +563,7 @@ def unblind_holdout(registry: Registry, *, ledger: Path, split: str,
     if hashlib.sha256(content).hexdigest() != _digest(freeze_sha256):
         raise ValueError("freeze digest mismatch")
     frozen = json.loads(content)
-    if (frozen.get("schema") != "animal-freeze/4" or frozen["split"] != split
+    if (frozen.get("schema") != "animal-freeze/5" or frozen["split"] != split
             or frozen["registry_sha256"] != registry.sha256):
         raise ValueError("frozen registry or split mismatch")
     endpoints = {name: Endpoint(**fields) for name, fields in frozen["endpoints"].items()}
@@ -605,10 +618,9 @@ def unblind_holdout(registry: Registry, *, ledger: Path, split: str,
                   for name, endpoint in endpoints.items()}
         result = {**receipt, "registered_balance": _balance(animals), "endpoints": scores,
                   "measurement":frozen["measurement"],
+                  "progression":progression(frozen["disclosure_policy"],scores),
                   "scored_values_sha256":_sha([asdict(o) for o in observed.values()])}
-        if custody:
-            _write_once(custody.location / f"{split}.scores.json", result)
-        _write_once(ledger / f"{split}.scores.json", result)
+        finish(ledger,custody,receipt,result)
         return result
     except Exception as exc:
         failure = {**receipt, "error": type(exc).__name__}

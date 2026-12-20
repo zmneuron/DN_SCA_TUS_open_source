@@ -236,7 +236,7 @@ def test_distinct_holdouts_must_be_precommitted(tmp_path):
     held = freeze(tmp_path, registry)
     args = dict(split="final_confirmatory", predictions=(Prediction("SYN-G", "score", 2.),))
     digest = freeze(tmp_path, registry, **args)
-    reveal(tmp_path, held, registry=registry)
+    reveal(tmp_path, held, (Outcome("b","score",0.),), registry=registry)
     with pytest.raises(ValueError, match="after unblinding"):
         freeze(tmp_path, registry, **args)
     final_score = unblind_holdout(registry, ledger=tmp_path, split="final_confirmatory",
@@ -246,13 +246,12 @@ def test_distinct_holdouts_must_be_precommitted(tmp_path):
 
 
 def test_one_registry_across_holdout_and_final_confirmatory(tmp_path):
-    switched = Cohort(tuple(
-        replace(a, split="final_confirmatory") if a.split == "held_out" else a
-        for a in COHORT.animals
+    switched = Cohort(COHORT.animals + (
+        Animal("SYN-G", "L6", "final_confirmatory", "D_TUS", "B3"),
     )).register(REGISTRY.samples)
     freeze(tmp_path)
     with pytest.raises(ValueError, match="ledger registry mismatch"):
-        freeze(tmp_path, switched, split="final_confirmatory")
+        freeze(tmp_path, switched, split="final_confirmatory", predictions=(Prediction("SYN-G","score",0.),))
     assert not (tmp_path / "final_confirmatory.freeze.json").exists()
 
 

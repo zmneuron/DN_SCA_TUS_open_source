@@ -1,0 +1,127 @@
+FFFFFFFFFFFF.F.FFFF                                                      [100%]
+=================================== FAILURES ===================================
+______ test_empty_or_only_one_estimable_cannot_consume_final[False-False] ______
+tests/unit/test_full_network_progression.py:57: in test_empty_or_only_one_estimable_cannot_consume_final
+    no_last(reg,opts,final)
+tests/unit/test_full_network_progression.py:43: in no_last
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______ test_empty_or_only_one_estimable_cannot_consume_final[False-True] _______
+tests/unit/test_full_network_progression.py:57: in test_empty_or_only_one_estimable_cannot_consume_final
+    no_last(reg,opts,final)
+tests/unit/test_full_network_progression.py:43: in no_last
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______ test_empty_or_only_one_estimable_cannot_consume_final[True-False] _______
+tests/unit/test_full_network_progression.py:57: in test_empty_or_only_one_estimable_cannot_consume_final
+    no_last(reg,opts,final)
+tests/unit/test_full_network_progression.py:43: in no_last
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______ test_empty_or_only_one_estimable_cannot_consume_final[True-True] _______
+tests/unit/test_full_network_progression.py:57: in test_empty_or_only_one_estimable_cannot_consume_final
+    no_last(reg,opts,final)
+tests/unit/test_full_network_progression.py:43: in no_last
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________________________ test_no_final_only_study ___________________________
+tests/unit/test_full_network_progression.py:68: in test_no_final_only_study
+    with pytest.raises(ValueError,match="held_out"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________________ test_must_freeze_nonempty_subset[bad0] ____________________
+tests/unit/test_full_network_progression.py:76: in test_must_freeze_nonempty_subset
+    put(reg,opts,FIRST,required_endpoints=bad)
+tests/unit/test_full_network_progression.py:29: in put
+    return freeze_holdout(reg,**opts,split=split,endpoints=ENDPOINTS,uses=(),
+E   TypeError: freeze_holdout() got an unexpected keyword argument 'required_endpoints'
+____________________ test_must_freeze_nonempty_subset[bad1] ____________________
+tests/unit/test_full_network_progression.py:76: in test_must_freeze_nonempty_subset
+    put(reg,opts,FIRST,required_endpoints=bad)
+tests/unit/test_full_network_progression.py:29: in put
+    return freeze_holdout(reg,**opts,split=split,endpoints=ENDPOINTS,uses=(),
+E   TypeError: freeze_holdout() got an unexpected keyword argument 'required_endpoints'
+____________________ test_must_freeze_nonempty_subset[bad2] ____________________
+tests/unit/test_full_network_progression.py:76: in test_must_freeze_nonempty_subset
+    put(reg,opts,FIRST,required_endpoints=bad)
+tests/unit/test_full_network_progression.py:29: in put
+    return freeze_holdout(reg,**opts,split=split,endpoints=ENDPOINTS,uses=(),
+E   TypeError: freeze_holdout() got an unexpected keyword argument 'required_endpoints'
+____________________ test_must_freeze_nonempty_subset[rate] ____________________
+tests/unit/test_full_network_progression.py:76: in test_must_freeze_nonempty_subset
+    put(reg,opts,FIRST,required_endpoints=bad)
+tests/unit/test_full_network_progression.py:29: in put
+    return freeze_holdout(reg,**opts,split=split,endpoints=ENDPOINTS,uses=(),
+E   TypeError: freeze_holdout() got an unexpected keyword argument 'required_endpoints'
+____________ test_no_switch_of_required_endpoints_between_fragments ____________
+tests/unit/test_full_network_progression.py:81: in test_no_switch_of_required_endpoints_between_fragments
+    put(reg,opts,FIRST,required_endpoints=("rate",))
+tests/unit/test_full_network_progression.py:29: in put
+    return freeze_holdout(reg,**opts,split=split,endpoints=ENDPOINTS,uses=(),
+E   TypeError: freeze_holdout() got an unexpected keyword argument 'required_endpoints'
+___________ test_estimable_not_accuracy_allows_later_disclosure[0.0] ___________
+tests/unit/test_full_network_progression.py:89: in test_estimable_not_accuracy_allows_later_disclosure
+    first,final=[put(reg,opts,s,required_endpoints=("rate",)) for s in (FIRST,FINAL)]
+tests/unit/test_full_network_progression.py:89: in <listcomp>
+    first,final=[put(reg,opts,s,required_endpoints=("rate",)) for s in (FIRST,FINAL)]
+tests/unit/test_full_network_progression.py:29: in put
+    return freeze_holdout(reg,**opts,split=split,endpoints=ENDPOINTS,uses=(),
+E   TypeError: freeze_holdout() got an unexpected keyword argument 'required_endpoints'
+________ test_estimable_not_accuracy_allows_later_disclosure[1000000.0] ________
+tests/unit/test_full_network_progression.py:89: in test_estimable_not_accuracy_allows_later_disclosure
+    first,final=[put(reg,opts,s,required_endpoints=("rate",)) for s in (FIRST,FINAL)]
+tests/unit/test_full_network_progression.py:89: in <listcomp>
+    first,final=[put(reg,opts,s,required_endpoints=("rate",)) for s in (FIRST,FINAL)]
+tests/unit/test_full_network_progression.py:29: in put
+    return freeze_holdout(reg,**opts,split=split,endpoints=ENDPOINTS,uses=(),
+E   TypeError: freeze_holdout() got an unexpected keyword argument 'required_endpoints'
+_________ test_altered_first_records_block_second_reader[opened-False] _________
+tests/unit/test_full_network_progression.py:108: in test_altered_first_records_block_second_reader
+    no_last(reg,opts,final)
+tests/unit/test_full_network_progression.py:43: in no_last
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________ test_altered_first_records_block_second_reader[scores-False] _________
+tests/unit/test_full_network_progression.py:108: in test_altered_first_records_block_second_reader
+    no_last(reg,opts,final)
+tests/unit/test_full_network_progression.py:43: in no_last
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______ test_altered_first_records_block_second_reader[completion-True] ________
+tests/unit/test_full_network_progression.py:105: in test_altered_first_records_block_second_reader
+    doc=json.loads(path.read_bytes())
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/pathlib.py:1126: in read_bytes
+    with self.open(mode='rb') as f:
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/pathlib.py:1119: in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-390/test_altered_first_records_blo4/ledger/held_out.completion.json'
+_______ test_altered_first_records_block_second_reader[completion-False] _______
+tests/unit/test_full_network_progression.py:105: in test_altered_first_records_block_second_reader
+    doc=json.loads(path.read_bytes())
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/pathlib.py:1126: in read_bytes
+    with self.open(mode='rb') as f:
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/pathlib.py:1119: in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-390/test_altered_first_records_blo5/ledger/held_out.completion.json'
+_____________ test_joint_exclusion_is_one_sample_with_both_reasons _____________
+tests/unit/test_full_network_progression.py:116: in test_joint_exclusion_is_one_sample_with_both_reasons
+    assert row["unit_status"]==[dict(sample_id="first",unit_id="one",identity_status="uncertain",
+E   KeyError: 'unit_status'
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_progression.py::test_empty_or_only_one_estimable_cannot_consume_final[False-False]
+FAILED tests/unit/test_full_network_progression.py::test_empty_or_only_one_estimable_cannot_consume_final[False-True]
+FAILED tests/unit/test_full_network_progression.py::test_empty_or_only_one_estimable_cannot_consume_final[True-False]
+FAILED tests/unit/test_full_network_progression.py::test_empty_or_only_one_estimable_cannot_consume_final[True-True]
+FAILED tests/unit/test_full_network_progression.py::test_no_final_only_study
+FAILED tests/unit/test_full_network_progression.py::test_must_freeze_nonempty_subset[bad0]
+FAILED tests/unit/test_full_network_progression.py::test_must_freeze_nonempty_subset[bad1]
+FAILED tests/unit/test_full_network_progression.py::test_must_freeze_nonempty_subset[bad2]
+FAILED tests/unit/test_full_network_progression.py::test_must_freeze_nonempty_subset[rate]
+FAILED tests/unit/test_full_network_progression.py::test_no_switch_of_required_endpoints_between_fragments
+FAILED tests/unit/test_full_network_progression.py::test_estimable_not_accuracy_allows_later_disclosure[0.0]
+FAILED tests/unit/test_full_network_progression.py::test_estimable_not_accuracy_allows_later_disclosure[1000000.0]
+FAILED tests/unit/test_full_network_progression.py::test_altered_first_records_block_second_reader[opened-False]
+FAILED tests/unit/test_full_network_progression.py::test_altered_first_records_block_second_reader[scores-False]
+FAILED tests/unit/test_full_network_progression.py::test_altered_first_records_block_second_reader[completion-True]
+FAILED tests/unit/test_full_network_progression.py::test_altered_first_records_block_second_reader[completion-False]
+FAILED tests/unit/test_full_network_progression.py::test_joint_exclusion_is_one_sample_with_both_reasons
+17 failed, 2 passed in 0.51s

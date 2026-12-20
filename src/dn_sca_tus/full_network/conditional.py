@@ -20,7 +20,7 @@ from .cohort import (
     DevelopmentUse, Endpoint, HOLDOUTS, Prediction, Registry, _development_lineage,
     _digest, _key, _ledger_guard, _number, _required, _sha, _value, freeze_holdout,
 )
-from .custody import Custody, _match, _read, write_once
+from .custody import Custody, _match, _read, disclosure_policy, write_once
 from . import clamp
 from .file_access import ensure_paths, pin_paths, read_pinned
 from .measurements import SpikePolicy, _check_row, acquisition_samples, exact_rows, observation_ids
@@ -114,7 +114,8 @@ def _roster(registry, policy, channels):
 def freeze_inputs(registry: Registry, *, ledger: Path, custody: Custody,
                   measurement_policy: SpikePolicy, channels, endpoint_names, uses, feature_files, outcome_files,
                   code_sha256, model_sha256, parameters_sha256, preprocessing_sha256, seed: int,
-                  clamp_files: Mapping[str, Path] | None = None, clamp_rules=()) -> str:
+                  clamp_files: Mapping[str, Path] | None = None, clamp_rules=(),
+                  required_endpoints=None) -> str:
     """Custodian freezes one protocol for all splits, without opening recordings."""
     ledger, root = _layout(ledger, custody)
     required = _required(registry, custody)
@@ -155,6 +156,7 @@ def freeze_inputs(registry: Registry, *, ledger: Path, custody: Custody,
         "parameters_sha256":_digest(parameters_sha256), "preprocessing_sha256":_digest(preprocessing_sha256),
         "seed":seed, "channels":[asdict(c) for c in channels],
         "endpoints":endpoints, "measurement":measurement_policy.payload(endpoints),
+        "disclosure_policy":disclosure_policy(endpoints,required_endpoints),
         "records":records, "aggregator":"median_of_independent_cells_for_each_channel",
         "score":"equal_mouse_mae", "evidence_label":registry.cohort.evidence_label,
     }
@@ -384,6 +386,7 @@ def seal_predictions(registry: Registry, *, ledger: Path, custody: Custody,
             predictions=[Prediction(owner,name,x) for name,values in rows.items() for owner,x in values.items()],
             model_sha256=plan["model_sha256"], preprocessing_sha256=plan["preprocessing_sha256"],
             measurement_policy=SpikePolicy(**plan["measurement"]["settings"]),
+            required_endpoints=plan["disclosure_policy"]["required_endpoints"],
         )
     return keys
 
@@ -405,7 +408,7 @@ def verify_binding(ledger, custody, payload):
     _match(root/"inputs.submitted.json",{"plan_sha256":_sha(plan),"issued_sha256":_sha(issued)},False)
     if (_sha(issued) != binding["issued_sha256"] or (root/"inputs.prediction_failed.json").exists()
             or any(plan[k] != payload[k] for k in ("uses","model_sha256","preprocessing_sha256",
-                                                    "measurement","endpoints","evidence_label"))
+                                                    "measurement","endpoints","evidence_label","disclosure_policy"))
             or _sha(payload["predictions"]) != binding["predictions_sha256"].get(payload["split"])):
         raise ValueError("prediction or declared use differs from the fixed input lineage")
     return plan["outcome_pins"]

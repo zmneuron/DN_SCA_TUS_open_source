@@ -69,7 +69,75 @@ class Custody:
 
 
 def spent(ledger, split):
-    return any((ledger / f"{split}.{kind}.json").exists() for kind in ("opened","failed","scores"))
+    return any((ledger / f"{split}.{kind}.json").exists()
+               for kind in ("opened","failed","scores","completion"))
+
+
+def disclosure_policy(endpoints, required_endpoints=None):
+    """Freeze mandatory coverage before access; never threshold prediction accuracy."""
+    if isinstance(required_endpoints, (str, bytes)):
+        raise ValueError("expected a collection of required endpoint names")
+    required = tuple(endpoints if required_endpoints is None else required_endpoints)
+    if (not required or any(type(name) is not str or name not in endpoints for name in required)
+            or len(required) != len(set(required))):
+        raise ValueError("require a nonempty, unique subset of frozen endpoints")
+    return {"schema":"estimability-gate/1", "required_endpoints":sorted(required),
+            "minimum_estimable_per_required_endpoint":1, "accuracy_gate":False}
+
+
+def progression(policy, endpoints):
+    """Distinguish a completed evaluation from enough observations for the next stage."""
+    if disclosure_policy(endpoints,policy["required_endpoints"]) != policy:
+        raise ValueError("unknown disclosure rule")
+    counts = {}
+    for name, score in endpoints.items():
+        n = sum(row["observed"] is not None for row in score["animals"])
+        if (n != score["n_estimable"] or (score["mae"] is None) != (not n)
+                or len(score["animals"]) != score["n_registered"]
+                or score["n_missing"] != score["n_registered"]-n):
+            raise ValueError("inconsistent scoring denominators")
+        counts[name] = n
+    missing = [k for k in policy["required_endpoints"] if not counts[k]]
+    return {"scoring_completed":True, "required_estimable":not missing,
+            "unavailable_required":missing, "n_estimable":counts,
+            "policy":policy, "scientific_validation":False}
+
+
+def _completion(opened, scores):
+    return {"schema":"scored-disclosure/1", "opened_sha256":_sha(opened),
+            "scores_sha256":_sha(scores), "split":opened["split"],
+            "freeze_sha256":opened["freeze_sha256"]}
+
+
+def finish(ledger, custody, receipt, result):
+    """Publish the completion marker last. An interruption still consumes access."""
+    split = receipt["split"]
+    completion = _completion(receipt, result)
+    for root in ([custody.location, ledger] if custody else [ledger]):
+        _match(root/f"{split}.opened.json",receipt,False)
+        write_once(root/f"{split}.scores.json",result)
+        write_once(root/f"{split}.completion.json",completion)
+
+
+def _earlier_disclosure(ledger, custody, protocol, joint):
+    opened = _read(ledger/"held_out.opened.json")
+    scores = _read(ledger/"held_out.scores.json")
+    if (opened.get("freeze_sha256") != joint["splits"]["held_out"]
+            or opened.get("split") != "held_out" or opened.get("joint_sha256") != _sha(joint)
+            or opened.get("protocol_sha256") != _sha(protocol)
+            or any(scores.get(k) != v for k,v in opened.items())):
+        raise ValueError("invalid earlier disclosure")
+    documents = {"opened":opened, "scores":scores, "completion":_completion(opened,scores)}
+    for root in ([custody.location, ledger] if custody else [ledger]):
+        if (root/"held_out.failed.json").exists():
+            raise ValueError("earlier disclosure failed")
+        for sheet, document in documents.items():
+            _match(root/f"held_out.{sheet}.json",document,False)
+    if scores.get("endpoints",{}).keys() != protocol["endpoints"].keys():
+        raise ValueError("missing earlier endpoint")
+    gate = progression(protocol["disclosure_policy"],scores["endpoints"])
+    if scores.get("progression") != gate or not gate["required_estimable"]:
+        raise ValueError("held_out required endpoints must be estimable before final disclosure")
 
 
 def _pairing(ledger, custody, protocol_hash, *, initialize):
@@ -152,20 +220,10 @@ def reserve(ledger, split, required, custody, digest, receipt):
         _match(custody.location/"joint.json",joint,False)
         if spent(custody.location,split):
             raise ValueError("disclosure already attempted in protected custody")
-    if split=="final_confirmatory" and "held_out" in required:
-        if (not (ledger/"held_out.opened.json").is_file() or
-                not (ledger/"held_out.scores.json").is_file() or
-                (ledger/"held_out.failed.json").exists()):
-            raise ValueError("held_out scoring must succeed first")
-        for sheet in ("opened","scores"):
-            if _read(ledger/f"held_out.{sheet}.json").get("freeze_sha256")!=joint["splits"]["held_out"]:
-                raise ValueError("invalid earlier disclosure")
-        if custody:
-            if (custody.location/"held_out.failed.json").exists():
-                raise ValueError("earlier protected disclosure failed")
-            for sheet in ("opened", "scores"):
-                name = f"held_out.{sheet}.json"
-                _match(custody.location/name,_read(ledger/name),False)
+    if split=="final_confirmatory":
+        if "held_out" not in required:
+            raise ValueError("final_confirmatory requires held_out")
+        _earlier_disclosure(ledger,custody,protocol,joint)
     receipt.update(protocol_sha256=protocol_hash,joint_sha256=_sha(joint),
                    separate_custody=bool(custody),external_custody_verified=False)
     if custody:
