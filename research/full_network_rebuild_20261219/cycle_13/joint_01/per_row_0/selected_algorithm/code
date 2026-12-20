@@ -1,0 +1,8 @@
+def predict(rows,method,scale):
+    values = {uid:row["passive.input_resistance"] for uid,row in rows.items()}
+    if method=="per_row":
+        return {k:{"firing_rate_hz":v/scale} for k,v in values.items()}
+    if method=="pooled":
+        pooled = sum(values.values())/len(values)
+        return {k:{"firing_rate_hz":pooled/scale} for k in values}
+    raise ValueError("unknown method")

@@ -1,0 +1,59 @@
+{
+  "schema": "anonymous-conditional-inputs/3",
+  "seed": 20261219,
+  "input_verification": {
+    "EPSC": "summary_only",
+    "IPSC": "summary_only",
+    "passive": "summary_only"
+  },
+  "declared_origin": "synthetic",
+  "verified_origin": null,
+  "biological_validation": false,
+  "algorithm_execution_verified": false,
+  "artifacts": {
+    "code_sha256": "65a9d940b6bcd651d0c1000c48e6d29fba6e21b21bc7712c63d5b059d7557c24",
+    "model_sha256": "1e7eda566c762add60e1a5794cdeff8a293d4cf4f64bbfaad9cda1b7845f2118",
+    "parameters_sha256": "b4a0ecb5791c1a6126a7ee5bd064333e3a4b680390772e13201ba553ce8a07dd",
+    "preprocessing_sha256": "8b08c407787a7295c721b3dddb7f5845f16ef0d477a4af0bb24828a1d49b407f"
+  },
+  "units": {
+    "EPSC.event_rate": "Hz",
+    "EPSC.mean_abs_peak": "pA",
+    "IPSC.event_rate": "Hz",
+    "IPSC.mean_abs_peak": "pA",
+    "passive.input_resistance": "MOhm"
+  },
+  "targets": {
+    "firing_rate_hz": "Hz"
+  },
+  "rows": {
+    "6df3d2d5ca3515c9040bc647ba95601d": {
+      "EPSC.event_rate": 3.0,
+      "EPSC.mean_abs_peak": 11.0,
+      "IPSC.event_rate": 2.0,
+      "IPSC.mean_abs_peak": 13.0,
+      "passive.input_resistance": 40.0
+    },
+    "7bb985aad69914268c22f4b3a185591c": {
+      "EPSC.event_rate": 4.0,
+      "EPSC.mean_abs_peak": 11.0,
+      "IPSC.event_rate": 3.0,
+      "IPSC.mean_abs_peak": 13.0,
+      "passive.input_resistance": 41.0
+    },
+    "d65fbae4f30e5c817f96306b39708316": {
+      "EPSC.event_rate": 6.0,
+      "EPSC.mean_abs_peak": 11.0,
+      "IPSC.event_rate": 5.0,
+      "IPSC.mean_abs_peak": 13.0,
+      "passive.input_resistance": 43.0
+    },
+    "f04af16fe636e16d20a9c4efd9a046ac": {
+      "EPSC.event_rate": 5.0,
+      "EPSC.mean_abs_peak": 11.0,
+      "IPSC.event_rate": 4.0,
+      "IPSC.mean_abs_peak": 13.0,
+      "passive.input_resistance": 42.0
+    }
+  }
+}
