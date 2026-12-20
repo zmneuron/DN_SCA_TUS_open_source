@@ -6,7 +6,7 @@ import pytest
 
 from dn_sca_tus.full_network import check_subtype_pair, subtype_inventory_bytes
 from dn_sca_tus.full_network.file_access import SourceHandoff
-from scripts.research.audit_network_subtype_pair import FAULTS, alter, demo, encode, issue
+from scripts.research.audit_network_subtype_pair import FAULTS, alter, demo, encode, issue, run
 
 
 def test_pair_receipt_is_not_an_outcome_or_a_model(tmp_path):
@@ -84,3 +84,11 @@ def test_typed_inputs_and_duplicate_fields(tmp_path):
             check_subtype_pair(payload, registry=r, policy=policy, handoff=invalid)
     with pytest.raises(ValueError):
         subtype_inventory_bytes(payload, registry=r, policy=policy)
+
+
+def test_audit_retains_policy_and_all_faults(tmp_path):
+    assert run(tmp_path) == 0
+    assert set(tmp_path.glob("fault_*.json")) == {tmp_path/f"fault_{k}.json" for k in FAULTS}
+    base = json.loads((tmp_path/"policy.json").read_text())
+    fault = json.loads((tmp_path/"fault_policy.json").read_text())["policy"]
+    assert base["stop_ms"] == 1000 and fault["stop_ms"] == 2000

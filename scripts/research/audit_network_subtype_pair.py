@@ -109,7 +109,7 @@ def run(folder):
     for fault in FAULTS:
         changed, declaration, strategy = alter(reg, row, policy, fault)
         detail = dict(registry=asdict(changed), declaration=declaration, policy=asdict(strategy))
-        save(folder/(fault+".json"), detail)
+        save(folder/("fault_"+fault+".json"), detail)
         stages = {}
         for label, method in (
             ("declaration", lambda:cases.review(folder, changed, declaration, fault+"_declaration")),
