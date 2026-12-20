@@ -11,10 +11,11 @@ from __future__ import annotations
 import csv
 import io
 from dataclasses import asdict, dataclass, field, fields, replace
+from decimal import Decimal
 import hashlib
 import json
 import math
-from numbers import Real
+from numbers import Rational, Real
 from pathlib import Path
 from typing import Mapping
 
@@ -45,16 +46,36 @@ def _number(value, name: str) -> float:
 
 
 def _ps(value, name: str) -> int:
-    """Resolve declared grid boundaries to integer picoseconds, avoiding tick drift."""
+    """Round once to the nearest unambiguous integer ps on a binary64 clock."""
+    original=value
     value = _number(value, name)
     if abs(value) > np.iinfo(np.int64).max / _PS_PER_MS:
         raise ValueError(f"{name} exceeds the clock range")
-    ticks = round(value * _PS_PER_MS)
+    # Rounding the *product* in binary64 before rounding to an integer can
+    # move a half-open boundary into the next sample on long recordings.
+    num,den=value.as_integer_ratio()
+    lower,rem=divmod(num*_PS_PER_MS,den)
+    ticks=lower+int(2*rem>den)
+    if 2*rem==den or any((ticks+d)/_PS_PER_MS==ticks/_PS_PER_MS for d in (-1,1)):
+        raise ValueError(f"{name} is ambiguous at picosecond resolution")
+    if isinstance(original,Rational) and (
+            int(original.numerator)*_PS_PER_MS!=ticks*int(original.denominator)):
+        raise ValueError(f"{name} exact rational is off the stored picosecond grid")
     if abs(ticks) > np.iinfo(np.int64).max or not math.isclose(
         ticks / _PS_PER_MS, value, rel_tol=1e-15, abs_tol=1e-15
     ):
         raise ValueError(f"{name} must be resolvable to a picosecond")
     return ticks
+
+
+def _csv_clock(token, name):
+    """The original decimal and the stored time must select the same tick."""
+    value=_number(float(token),name)
+    ticks=_ps(value,name)
+    stamp=Decimal(token)
+    if not Decimal(f"{ticks*10-5}e-10") < stamp < Decimal(f"{ticks*10+5}e-10"):
+        raise ValueError(f"{name} changed during clock conversion")
+    return ticks/_PS_PER_MS
 
 
 def _steps(duration: int, interval: int) -> int:
@@ -294,19 +315,22 @@ def load_current_waveform(path: str | Path, *, animal_splits: Mapping[str, str] 
     metadata["animal_id"] = owner
     metadata["reported_cell_id"] = metadata["cell_id"]
     metadata["cell_id"] = cell
-    for key in ("holding_mV", "record_start_ms", "record_stop_ms", "sample_interval_ms"):
-        metadata[key] = _number(float(metadata[key]), key)
+    metadata["holding_mV"] = _number(float(metadata["holding_mV"]), "holding_mV")
+    for key in ("record_start_ms", "record_stop_ms", "sample_interval_ms"):
+        metadata[key] = _csv_clock(metadata[key],key)
     start = _ps(metadata["record_start_ms"], "record_start_ms")
     stop = _ps(metadata["record_stop_ms"], "record_stop_ms")
     step = _ps(metadata["sample_interval_ms"], "sample_interval_ms")
     if len(tokens) != _steps(stop - start, step):
         raise ValueError("missing samples or inconsistent record boundaries")
     values = np.empty(len(tokens))
-    previous = -math.inf
+    previous = Decimal("-Infinity")
     for i, (time, value) in enumerate(tokens):
-        stamp = _number(float(time), "time_ms")
-        expected = (start + i * step) / _PS_PER_MS
-        if stamp <= previous or abs(stamp - expected) > 1e-9:
+        _number(float(time), "time_ms")
+        stamp = Decimal(time)
+        expected = start + i * step
+        if (stamp <= previous or
+                not Decimal(f"{expected-1}e-9") <= stamp <= Decimal(f"{expected+1}e-9")):
             raise ValueError(f"gap, duplicate or irregular time at row {i + 2}")
         values[i] = _number(float(value), "current_pA")
         previous = stamp

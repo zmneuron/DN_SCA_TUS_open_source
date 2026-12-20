@@ -78,3 +78,16 @@ def test_csv_time_tolerance_is_absolute_on_declared_decimals(tmp_path,base,delta
 def test_csv_declaration_cannot_change_nearest_ps(tmp_path,shift):
     with pytest.raises(ValueError):
         csv_source(tmp_path,Decimal("4200000"),Decimal(0),shift=Decimal(shift))
+
+
+@pytest.mark.parametrize("base",[0,4200000,-4200000])
+def test_adjacent_windows_agree_with_joint_replay_for_all_declared_phases(base):
+    for k in range(65):
+        start=base*PS+k
+        w=make_synthetic_waveform([0.,0.,0.,0.,100.,-20.,40.,20.],sample_interval_ms=.03,
+                                  receptor="EPSC",holding_mV=-60.,start_ms=start/PS)
+        def take(dt,count):
+            return replay_current(w,start_ms=(start+dt)/PS,dt_ms=.1,duration_ms=count/10)
+        a,b,c=take(20000000,1),take(120000000,1),take(20000000,2)
+        assert c.mean_current_pA.tolist()==[0.,38.]
+        assert a.mean_current_pA.tobytes()+b.mean_current_pA.tobytes()==c.mean_current_pA.tobytes()
