@@ -22,8 +22,8 @@ TEAL="#07796D"
 LIGHT="#DCE6EA"
 MID="exponential_midpoint"
 FONTS="/usr/share/fonts/google-noto-cjk/NotoSansCJK-"
-plain=FontProperties(fname=FONTS+"Regular.ttc")
-bold=FontProperties(fname=FONTS+"Bold.ttc")
+plain=FontProperties(fname=FONTS+"Regular.ttc",family="Noto Sans CJK SC")
+bold=FontProperties(fname=FONTS+"Bold.ttc",family="Noto Sans CJK SC",weight="bold")
 plt.rcParams.update({"font.family":"DejaVu Sans","font.size":10,"text.color":DARK,
     "axes.edgecolor":"#9CB0BC","axes.labelcolor":GRAY,"xtick.color":GRAY,"ytick.color":GRAY,
     "axes.spines.top":False,"axes.spines.right":False,"pdf.fonttype":42,
@@ -77,7 +77,7 @@ def render(folder):
     ticks(a,4)
     a.text(.04,.855,"Euler 前两档越界中止",transform=a.transAxes,fontproperties=plain,fontsize=10,color=COOL)
     a.text(.04,.08,"参照解  DOP853",transform=a.transAxes,fontproperties=plain,fontsize=9,color=GRAY)
-    head(b,"B    外侧核至丘脑的投射读数","到达峰值与接触数的加权和  (nS)")
+    head(b,"B    外侧核至丘脑的投射读数","到达的突触峰值电导之和  (nS)")
     sample={x["state"]:x for x in term if x["solver"]=="euler"}
     order=["DD","UD","DU","UU"]
     for offset,column,color,name in ((-.19,"full_peak_nS","#9AAEBA","全程"),(.19,"observation_peak_nS",TEAL,"分析窗")):
@@ -99,9 +99,9 @@ def render(folder):
         ax.set_ylim(-225,355)
     handles=[Line2D([0],[0],color=COOL,marker="o",lw=1.9),Line2D([0],[0],color=WARM,marker="s",lw=1.9)]
     fig.legend(handles,["Euler","指数中点"],loc="upper right",bbox_to_anchor=(.98,.955),ncol=2,
-               frameon=False,prop=FontProperties(fname=FONTS+"Regular.ttc",size=12))
-    label(.055,.058,"B–F    全程 0–500 ms，分析窗 100–500 ms。交互项 = UU − UD − DU + DD。每个点为同一固定图上的计算结果。",fontsize=10,color=GRAY)
-    label(.055,.027,"三枚种子的外侧核兴奋性群均无四态、跨步长和跨算法共同可估的 ISI CV。缺失值保留为空。",fontsize=10,color=GRAY)
+               frameon=False,prop=FontProperties(fname=FONTS+"Regular.ttc",size=12,family="Noto Sans CJK SC"))
+    label(.055,.058,"B–F    全程 0–500 ms，分析窗 100–500 ms。交互项 = UU − UD − DU + DD。B、C 使用种子 20261219。",fontsize=10,color=GRAY)
+    label(.055,.027,"三个随机种子下，外侧核兴奋性群中均无同时满足四态、全部步长和两种算法的 ISI CV 可估条件的单元。",fontsize=10,color=GRAY)
     for ext,dpi in (("png",300),("svg",144),("pdf",180)):
         meta={"Date":None} if ext=="svg" else {"CreationDate":None,"ModDate":None} if ext=="pdf" else {}
         fig.savefig(folder/("integration."+ext),dpi=dpi,metadata=meta,facecolor="white")

@@ -93,3 +93,9 @@
 ## 强抑制反例与积分方法
 
 [独立反例](cycle_07/solver_peer/REPORT.md)在合成高电导下给出 112 次违背被动膜边界的尖峰。该错误未在 51 份常规缓存中复现。[新核验](cycle_07/pressure_check_01/receipt.json)中，默认 Euler 在 0.1 和 0.05 ms 分别于第 38 和第 79 步首次越过单调界并拒绝输出。后者在旧版虽未放电，仍违反单调要求。其余两档 Euler 和四档指数中点均为 0 次。指数中点在 1,750 nS 隔离抑制例的最大电压误差随减半步长为 0.10410、0.02609、0.00662、0.00166 mV。0.025 ms Euler 虽未越界，最大误差仍达 2.68 mV。单调性和离散算术复现都无法单独证明机制差值收敛。该基准仅涉及给定参数与解析输入。[原始收据生成失败](cycle_07/logs/pressure_01.txt)保留，采用有摘要的离线核验。
+
+## 同一输入交换对步长和积分器敏感
+
+[主核验图](cycle_07/figure_02/integration.pdf)及[可编辑矢量](cycle_07/figure_02/integration.svg)使用两种数值方法、保持同一张图且没有超声。DD、UD、DU、UU 分别为 PC 峰值与外侧核偏置的 (1.1,185)、(0.9,185)、(1.1,190)、(0.9,190)，单位 nS 与 pA。字母仅标记交换轴。B 图给出主种子 0.1 ms Euler 全程峰值和 433、444、476、519 nS，与 100–500 ms 窗内 0、0、0、35 nS。[逐例解析重算](cycle_07/integrators_check_01/terminal.csv)保留窗前电导的后续衰减。入口 RunReceipt.terminal_dose 保留全程累计，terminal_window 与新交换顶层 terminal_dose 属于标注的窗。旧交换顶层只能按全程解读。
+
+[共同单元表](cycle_07/integrators_check_01/fixed_rosters.csv)与[方向检查](cycle_07/integrators_check_01/screens.csv)对每枚种子、指标、群体分别保留全体分母和四态同 GID 交集。20261219 的 225 个 Lat_E_L 的输入计数差总是 0，另两个种子为 11–12 和 6。三枚种子的短窗 Lat_E_L 共同可估 ISI CV 分母都是 0。VL_R 仅看相同 28 个单元，20261219 的 CV 输入项仍然变号。未设置实际意义的等效带或生理精度目标，同号也不作收敛认证。全网计数方向不足以裁决机制。所有时间步结果及早期失败均保留。
