@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
 from hashlib import sha256
+import json
 import math
 from pathlib import Path
 from secrets import token_hex
@@ -39,6 +40,32 @@ PLAN = "inputs.plan.json"
 ACCESS = "inputs.opened.json"
 ISSUED = "inputs.issued.json"
 BOUND = "inputs.bound.json"
+
+
+def _levels(names, originals):
+    return {name:("sampled_clamp_recomputed" if originals and name!="passive" else "summary_only")
+            for name in names}
+
+
+def _check_preprocessing(channels, rules, digest):
+    expected = (clamp.preprocessing_bytes(channels,rules) if rules
+                else clamp.summary_preprocessing_bytes())
+    if sha256(expected).hexdigest() != _digest(digest):
+        raise ValueError("preprocessing artifact differs from declared input verification")
+
+
+def _check_repeated_signals(audits, root, digest):
+    groups = {}
+    for key,audit in audits.items():
+        groups.setdefault(audit["signal_sha256"],[]).append(key)
+    collisions = [dict(signal_sha256=k,samples=sorted(ids))
+                  for k,ids in sorted(groups.items()) if len(ids)>1]
+    if collisions:
+        write_once(root/"inputs.signal_conflict.json",dict(
+            schema="signal-collision/1",plan_sha256=digest,groups=collisions,
+            duplicate_acquisition_proven=False,automatic_exclusion=False,
+            status="requires_independent_acquisition_review"))
+        raise ValueError("identical sampled waveform and clock require independent source review")
 
 
 @dataclass(frozen=True)
@@ -142,14 +169,14 @@ def freeze_inputs(registry: Registry, *, ledger: Path, custody: Custody,
         if (set(raw) != required_raw or not required_raw or any(
                 registry.resolve(s).original_sha256 == registry.resolve(s).source_sha256 for s in raw)):
             raise ValueError("need one distinct original per synaptic summary")
-        if sha256(clamp.preprocessing_bytes(channels,rules)).hexdigest() != _digest(preprocessing_sha256):
-            raise ValueError("clamp rules differ from the preprocessing artifact")
+    _check_preprocessing(channels,rules,preprocessing_sha256)
     pins, origin = stage_sources(registry,handoff,outcome_files=outcome_files,
                                  feature_files=feature_files,clamp_files=raw)
     plan = {
         "feature_pins":{k:pins["feature",k] for k in inputs},
         "outcome_pins":{k:pins["observation",k] for k in targets}, "source_handoff":origin,
-        "schema":"conditional-plan/2", "ledger_sha256":_sha(str(ledger)),
+        "schema":"conditional-plan/4", "ledger_sha256":_sha(str(ledger)),
+        "input_verification":_levels((ch.name for ch in channels),bool(rules)),
         "custody_sha256":custody.identity, "registry_sha256":registry.sha256,
         "splits":required, "uses":_development_lineage(registry, uses),
         "code_sha256":_digest(code_sha256), "model_sha256":_digest(model_sha256),
@@ -161,7 +188,7 @@ def freeze_inputs(registry: Registry, *, ledger: Path, custody: Custody,
         "score":"equal_mouse_mae", "evidence_label":registry.cohort.evidence_label,
     }
     if rules:
-        plan.update(schema="conditional-plan/3", clamp_rules=[asdict(r) for r in rules],
+        plan.update(clamp_rules=[asdict(r) for r in rules],
                     clamp_pins={s:pins[("clamp",s)] for s in raw})
     ledger.mkdir(parents=True, exist_ok=True)
     with _ledger_guard(ledger, registry.sha256, initialize=True):
@@ -261,8 +288,9 @@ def issue_inputs(registry: Registry, *, ledger: Path, custody: Custody, plan_sha
         policy = SpikePolicy(**plan["measurement"]["settings"])
         channels = [Channel(**c) for c in plan["channels"]]
         rules = {r["component"]:clamp.ClampRule(**r) for r in plan.get("clamp_rules",())}
-        if rules and sha256(clamp.preprocessing_bytes(channels,rules.values())).hexdigest() != plan["preprocessing_sha256"]:
-            raise ValueError("clamp implementation changed after freeze")
+        _check_preprocessing(channels,tuple(rules.values()),plan["preprocessing_sha256"])
+        if plan["input_verification"] != _levels((c.name for c in channels),bool(rules)):
+            raise ValueError("inconsistent input verification")
         audits = {}
         tokens, values = {}, {}
         for owner, recordings in plan["records"].items():
@@ -284,8 +312,10 @@ def issue_inputs(registry: Registry, *, ledger: Path, custody: Custody, plan_sha
                 for key in ch.features:
                     row[f"{ch.name}.{key}"] = _number(median(obs[key] for obs in summaries))
             values[token] = row
+        _check_repeated_signals(audits,root,plan_sha256)
         packet = {
-            "schema":"anonymous-conditional-inputs/2", "seed":plan["seed"],
+            "schema":"anonymous-conditional-inputs/3", "seed":plan["seed"],
+            "input_verification":plan["input_verification"],
             "declared_origin":plan["evidence_label"], "verified_origin":None,
             "biological_validation":False, "algorithm_execution_verified":False,
             "artifacts":{k:plan[k] for k in ALGORITHMS},
@@ -293,7 +323,8 @@ def issue_inputs(registry: Registry, *, ledger: Path, custody: Custody, plan_sha
             "targets":{k:e["unit"] for k,e in plan["endpoints"].items()},
             "rows":{t:values[t] for t in sorted(values)},
         }
-        issue = {"plan_sha256":plan_sha256,"packet_sha256":_sha(packet),"mapping":tokens}
+        issue = {"plan_sha256":plan_sha256,"packet_sha256":_sha(packet),"mapping":tokens,
+                 "input_verification":plan["input_verification"]}
         if rules:
             if audits.keys() != originals.keys():
                 raise ValueError("incomplete clamp recomputation")
@@ -313,12 +344,19 @@ def issue_inputs(registry: Registry, *, ledger: Path, custody: Custody, plan_sha
 
 def prediction_response(packet: dict, predictions: Mapping, *, artifacts: Mapping[str,Path]) -> dict:
     """Predictor-side envelope. Verify artifact bytes, without requesting animal metadata."""
-    if packet.get("schema") != "anonymous-conditional-inputs/2" or set(artifacts) != set(ALGORITHMS):
+    if packet.get("schema") != "anonymous-conditional-inputs/3" or set(artifacts) != set(ALGORITHMS):
         raise ValueError("expected an anonymous feature packet and four frozen algorithm files")
-    actual = {k:sha256(Path(v).read_bytes()).hexdigest() for k,v in artifacts.items()}
+    preprocessing = Path(artifacts["preprocessing_sha256"]).read_bytes()
+    actual = {k:sha256(preprocessing if k=="preprocessing_sha256" else Path(v).read_bytes()).hexdigest()
+              for k,v in artifacts.items()}
     if actual != packet["artifacts"]:
         raise ValueError("algorithm version differs from plan")
-    return {"schema":"conditional-response/1", "packet_sha256":_sha(packet),
+    schema = json.loads(preprocessing).get("schema")
+    names = {k.split(".")[0] for k in packet["units"]}
+    levels = _levels(names,schema=="threshold-run-clamp/3")
+    if schema not in {"threshold-run-clamp/3","declared-summaries/1"} or packet.get("input_verification")!=levels:
+        raise ValueError("packet verification levels differ from the preprocessing artifact")
+    return {"schema":"conditional-response/2", "packet_sha256":_sha(packet),"input_verification":levels,
             "seed":packet["seed"], "artifacts":actual, "predictions":dict(predictions)}
 
 
@@ -330,7 +368,8 @@ def _issued(ledger, root, plan, digest):
     if (issued.get("plan_sha256") != digest or len(owners) != len(set(owners))
             or set(owners) != set(plan["records"]) or (root/"inputs.failed.json").exists()):
         raise ValueError("conditional release provenance conflict")
-    if ("clamp_pins" in plan) != ("clamp_audit_sha256" in issued):
+    if (("clamp_pins" in plan) != ("clamp_audit_sha256" in issued)
+            or issued.get("input_verification") != plan["input_verification"]):
         raise ValueError("clamp recomputation mode changed")
     if "clamp_pins" in plan:
         raw = _read(root/clamp.AUDIT)
@@ -355,8 +394,9 @@ def seal_predictions(registry: Registry, *, ledger: Path, custody: Custody,
         write_once(root/"inputs.submitted.json",token)
         try:
             if (type(response) is not dict or set(response) !=
-                    {"schema","packet_sha256","seed","artifacts","predictions"}
-                    or response["schema"] != "conditional-response/1"
+                    {"schema","packet_sha256","seed","artifacts","predictions","input_verification"}
+                    or response["schema"] != "conditional-response/2"
+                    or response["input_verification"] != plan["input_verification"]
                     or response["packet_sha256"] != issued["packet_sha256"]
                     or type(response["seed"]) is not int or response["seed"] != plan["seed"]
                     or response["artifacts"] != {k:plan[k] for k in ALGORITHMS}
@@ -372,6 +412,7 @@ def seal_predictions(registry: Registry, *, ledger: Path, custody: Custody,
                 for name,x in values.items():
                     by_split[split][name][owner] = _value(Endpoint(**plan["endpoints"][name]),x)
             binding = {**token, "response_sha256":_sha(response),
+                       "input_verification":plan["input_verification"],
                        "predictions_sha256":{s:_sha(v) for s,v in by_split.items()},
                        "independent_custody_verified":False, "algorithm_execution_verified":False,
                        "biological_validation":False}
@@ -409,8 +450,9 @@ def verify_binding(ledger, custody, payload):
     issued = _issued(ledger, root, plan, binding["plan_sha256"])
     _match(root/"inputs.submitted.json",{"plan_sha256":_sha(plan),"issued_sha256":_sha(issued)},False)
     if (_sha(issued) != binding["issued_sha256"] or (root/"inputs.prediction_failed.json").exists()
+            or plan["input_verification"] != binding["input_verification"]
             or any(plan[k] != payload[k] for k in ("uses","model_sha256","preprocessing_sha256",
                                                     "measurement","endpoints","evidence_label","disclosure_policy"))
             or _sha(payload["predictions"]) != binding["predictions_sha256"].get(payload["split"])):
         raise ValueError("prediction or declared use differs from the fixed input lineage")
-    return {k:plan[k] for k in ("outcome_pins","source_handoff")}
+    return {k:plan[k] for k in ("outcome_pins","source_handoff","input_verification")}

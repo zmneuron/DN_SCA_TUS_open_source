@@ -490,7 +490,8 @@ def freeze_holdout(registry: Registry, *, ledger: Path, split: str,
     with _ledger_guard(ledger, registry.sha256, initialize=True):
         from .conditional import verify_binding
         binding = verify_binding(ledger, custody, payload)
-        payload.update(binding if binding is not None else dict(outcome_pins=pins,source_handoff=origin))
+        payload.update(binding if binding is not None else dict(
+            outcome_pins=pins,source_handoff=origin,input_verification={}))
         return persist(ledger, split, payload, required, custody)
 
 
@@ -596,6 +597,7 @@ def unblind_holdout(registry: Registry, *, ledger: Path, split: str,
                              if frozen["input_receipt_sha256"] else "no_conditional_inputs_declared"),
             input_receipt_sha256=frozen["input_receipt_sha256"],
             source_handoff=frozen["source_handoff"],
+            input_verification=frozen["input_verification"],
             acoustic_prediction_verified=False, algorithm_execution_verified=False,
         )
         reserve(ledger, split, required, custody, freeze_sha256, receipt)

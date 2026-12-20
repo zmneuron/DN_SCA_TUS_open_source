@@ -11,6 +11,7 @@ from decimal import Decimal, localcontext
 from hashlib import sha256
 import json
 import math
+import struct
 from pathlib import Path
 from statistics import median, stdev
 
@@ -57,6 +58,18 @@ class ClampRule:
             raise ValueError("invalid voltage-clamp detection rule")
 
 
+def _source_files():
+    files = ("clamp.py", "conditional.py", "file_access.py", "measurements.py", "cohort.py")
+    return {f:sha256(Path(__file__).with_name(f).read_bytes()).hexdigest() for f in files}
+
+
+def summary_preprocessing_bytes():
+    """An explicit summary-only contract. No original recording has been recomputed."""
+    return _encode(dict(schema="declared-summaries/1",source_files=_source_files(),
+                        mode="summary_only",acquisition_verified=False,
+                        raw_detection_verified=False))
+
+
 def preprocessing_bytes(channels, rules):
     """Canonical preprocessing artifact to freeze alongside the predictor's other files."""
     channels, rules = tuple(channels), tuple(rules)
@@ -73,14 +86,14 @@ def preprocessing_bytes(channels, rules):
         force = _number(ch.holding_mV - rule.reversal_mV)
         if force * rule.polarity <= 0 or set(ch.features) - VISIBLE:
             raise ValueError("invalid driving force, polarity or unsupported waveform feature")
-    files = ("clamp.py", "conditional.py", "file_access.py", "measurements.py")
-    return _encode(dict(schema="threshold-run-clamp/2", rules=[asdict(r) for r in rules],
+    return _encode(dict(schema="threshold-run-clamp/3", rules=[asdict(r) for r in rules],
         comparison="exact_decimal_declarations_no_epsilon", sample_encoding="finite_decimal_roundtrip",
         channels=[asdict(ch) for ch in channels], baseline="preceding_median",
         segment="contiguous_at_or_above_threshold", charge="suprathreshold_left_hold_pA_ms_div_1000",
         incomplete_event="reject", overlap="no_splitting", interval_sd="sample",
-        passive="summary_only_unverified", source_files={
-            f:sha256(Path(__file__).with_name(f).read_bytes()).hexdigest() for f in files}))
+        force="strictly_above_uncompensated_error_bound",
+        collision="hold_if_same_pA_vector_and_clock",passive="summary_only_unverified",
+        source_files=_source_files()))
 
 
 def _literal(text):
@@ -177,13 +190,22 @@ def _quality(raw, values, channel, rule):
         series = max(before, after)
         error = series * Decimal(str(max(abs(_number(v)) for v in values))) / 1000
         if (hold != Decimal(str(channel.holding_mV)) or value("reversal_mV") != Decimal(str(rule.reversal_mV))
-                or (hold-value("reversal_mV"))*rule.polarity <= 0 or min(before,after)<=0
+                or (hold-value("reversal_mV"))*rule.polarity <= error or min(before,after)<=0
                 or series>Decimal(str(rule.max_series_MOhm))
                 or abs(after-before)>before*Decimal(str(rule.max_series_change_fraction))
                 or error>Decimal(str(rule.max_uncompensated_error_mV)) or raw["compensated"] is not False
                 or raw["space_clamp_review"] != "qualified"):
             raise ValueError("clamp quality, corrected holding potential or polarity inconsistent")
         return tuple(map(float,(hold,before,after,error)))
+
+
+def _signal_digest(values, baseline, hz):
+    """Canonical sampled data only. A collision is a review flag, not proof of duplication."""
+    h = sha256(b"sampled-pA-clock/1")
+    h.update(struct.pack("<QQd",len(values),baseline,hz))
+    for value in values:
+        h.update(struct.pack("<d",float(value) if value else 0.))
+    return h.hexdigest()
 
 
 def recompute(path, pin, registry, sample, channel, rule, summary_row, summary):
@@ -225,6 +247,7 @@ def recompute(path, pin, registry, sample, channel, rule, summary_row, summary):
             raise ValueError("unavailable or inconsistent recomputed feature")
         verified[key] = value if value else 0.
     audit.update(original_sha256=sha256(payload).hexdigest(),source_sha256=sample.source_sha256,
+                 signal_sha256=_signal_digest(values,rule.baseline_samples,channel.sampling_rate_hz),
                  corrected_holding_mV=hold,driving_force_mV=hold-rule.reversal_mV,
                  series_before_MOhm=before,series_after_MOhm=after,max_uncompensated_error_mV=error,
                  reviewed_space_clamp_declared=True,space_clamp_verified=False,

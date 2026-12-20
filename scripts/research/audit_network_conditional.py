@@ -13,6 +13,7 @@ import subprocess
 import sys
 
 from dn_sca_tus.full_network.cohort import Custody, unblind_holdout
+from dn_sca_tus.full_network.clamp import summary_preprocessing_bytes
 from dn_sca_tus.full_network.conditional import (
     FEATURE_HEADER, Channel, freeze_inputs, issue_inputs, prediction_response, seal_predictions,
 )
@@ -42,7 +43,7 @@ def fixture(folder, *, edit=None):
     sources = {
         "code": '''import json,sys
 packet = json.load(sys.stdin)
-assert packet["schema"] == "anonymous-conditional-inputs/2"
+assert packet["schema"] == "anonymous-conditional-inputs/3"
 for token, row in packet["rows"].items():
     assert set(row) == {"passive.input_resistance", "EPSC.event_rate", "IPSC.event_rate",
                         "EPSC.mean_abs_peak", "IPSC.mean_abs_peak"}
@@ -51,7 +52,7 @@ print(json.dumps({token:{"firing_rate_hz":x["EPSC.event_rate"]+x["IPSC.event_rat
 ''',
         "model":"synthetic arithmetic check only, no network prediction",
         "parameters":"no fit or coefficients",
-        "preprocessing":"synthetic features, cell median",
+        "preprocessing":summary_preprocessing_bytes().decode(),
     }
     for path in artifacts.values():
         with path.open("x") as f:

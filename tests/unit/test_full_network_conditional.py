@@ -63,7 +63,7 @@ def test_blinded_rows_are_the_only_predictor_input(tmp_path,monkeypatch):
     r,opts,kw,files,artifacts,outcomes=prepare(tmp_path)
     calls=access_log(monkeypatch,{path for f in outcomes.values() for path in f.files.values()})
     packet=issue_inputs(r,**kw,files=files)
-    assert set(packet)=={"schema","targets","units","rows","artifacts","seed",
+    assert set(packet)=={"schema","targets","units","rows","artifacts","seed","input_verification",
                          "declared_origin","verified_origin","biological_validation","algorithm_execution_verified"}
     assert packet["declared_origin"]=="synthetic" and packet["verified_origin"] is None
     assert len(packet["rows"])==4 and list(packet["rows"])==sorted(packet["rows"])

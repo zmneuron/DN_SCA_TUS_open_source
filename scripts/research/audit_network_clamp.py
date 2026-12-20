@@ -36,14 +36,14 @@ def make_rule(name):
                      max_uncompensated_error_mV=1., acquisition_filter_sha256=digest("fixture filter only"))
 
 
-def fixture(folder, *, edit=None, features=FEATURES, duration_ms=100., events=True):
+def fixture(folder, *, edit=None, features=FEATURES, duration_ms=100., events=True, epsc_holding_mV=-60.):
     """One invented animal per condition and split. Origins are synthetic in every file."""
     raw_dir=fresh(folder/"originals")
     inputs=fresh(folder/"summaries")
     sealed=fresh(folder/"sealed")
     algorithms=fresh(folder/"algorithms")
     channels=tuple(Channel(c,features,duration_ms,h,sampling_rate_hz=10000.)
-                   for c,h in (("EPSC",-60.),("IPSC",0.)))
+                   for c,h in (("EPSC",epsc_holding_mV),("IPSC",0.)))
     rules=tuple(make_rule(c.name) for c in channels)
     policy=SpikePolicy("synthetic","Lat","left","glutamatergic","cell_attached",33.,35.,0.,1000.,
                        digest("outcome fixture"),sampling_rate_hz=20000.)
@@ -81,7 +81,8 @@ def fixture(folder, *, edit=None, features=FEATURES, duration_ms=100., events=Tr
                 n=int(duration_ms*10)
                 offset=rule.baseline_samples
                 polarity=rule.polarity
-                base=1.5+i
+                # Distinct blank captures remain eventless without duplicating an entire file.
+                base=1.5+i+(0.25*j if not events else 0.)
                 values=[base]*(offset+n)
                 if events:
                     for a,amp in [(100,20.),(500,35.)]:
