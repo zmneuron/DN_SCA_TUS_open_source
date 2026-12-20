@@ -1,0 +1,87 @@
+{
+  "end_s": 11.0,
+  "start_s": 1.0,
+  "status_reason": null,
+  "progress_cm": 15,
+  "schema": "beam-observer/1",
+  "steps": [
+    {
+      "step_id": 1,
+      "limb": "LH",
+      "attempt_s": 1.0,
+      "contact_s": null,
+      "off_s": null,
+      "outcome": "miss",
+      "slip_times_s": [],
+      "missing_reason": null
+    },
+    {
+      "step_id": 2,
+      "limb": "LF",
+      "attempt_s": 4.0,
+      "contact_s": 4.01,
+      "off_s": 4.2,
+      "outcome": "slip",
+      "slip_times_s": [
+        4.1,
+        4.15
+      ],
+      "missing_reason": null
+    }
+  ],
+  "intervals": [
+    {
+      "kind": "pause",
+      "limb": null,
+      "start_s": 2.0,
+      "stop_s": 2.5
+    },
+    {
+      "kind": "drag",
+      "limb": "LH",
+      "start_s": 1.5,
+      "stop_s": 2.5
+    },
+    {
+      "kind": "drag",
+      "limb": "RH",
+      "start_s": 2.0,
+      "stop_s": 3.0
+    }
+  ],
+  "frames": [
+    {
+      "contact": 1,
+      "frame": 0,
+      "limb": "LH",
+      "missing_reason": null,
+      "position_cm": 0,
+      "time_s": 0.0,
+      "velocity_cm_s": 2
+    },
+    {
+      "contact": 0,
+      "frame": 1,
+      "limb": "LH",
+      "missing_reason": null,
+      "position_cm": 1,
+      "time_s": 0.1,
+      "velocity_cm_s": -2
+    },
+    {
+      "contact": 1,
+      "frame": 2,
+      "limb": "LH",
+      "missing_reason": null,
+      "position_cm": 2,
+      "time_s": 0.4,
+      "velocity_cm_s": 7
+    }
+  ],
+  "blinded": true,
+  "release_s": 0.0,
+  "terminal": "timeout",
+  "observer_id": "reader-7",
+  "clip_code": "7e126540252307f46340eb5525c77023",
+  "clip_sha256": "8e44d0d70d54272bc0fd6ca4065ddd4dc49a06b6ded2b9756a6a82e370978eb2"
+}

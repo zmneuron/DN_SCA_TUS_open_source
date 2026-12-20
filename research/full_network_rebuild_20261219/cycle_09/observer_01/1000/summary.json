@@ -1,0 +1,2079 @@
+{
+  "schema": "external-beam/2",
+  "plan_sha256": "33fcfc22a021cd959e29ee3c9116c3747aea3edfb1334ba863c8418afdc74b8f",
+  "registry_sha256": "af9b98ab0340a9d6e0d4b6cd6afa08a440bdfa91618e744e24b4d0ea741f59d1",
+  "source_handoff": {
+    "schema": "source-handoff/1",
+    "mode": "external_inventory_matched",
+    "sha256": "f34cbd87d1c6aab485174691540d223c1968246edcfa96e75d0ef50d55ba269e",
+    "independent_origin_verified": false,
+    "records": 8
+  },
+  "split": "pilot",
+  "action": "synthetic_audit",
+  "declared_origin": "synthetic",
+  "verified_origin": null,
+  "independent_videos_verified": false,
+  "blinding_verified": false,
+  "biological_validation": false,
+  "generated": false,
+  "neural_prediction": false,
+  "trials": [
+    {
+      "schema": "beam-trial/2",
+      "plan_sha256": "33fcfc22a021cd959e29ee3c9116c3747aea3edfb1334ba863c8418afdc74b8f",
+      "animal_id": "controlled_ID_A",
+      "phase": "pre",
+      "ordinal": 1,
+      "sample_id": "controlled_ID_A-pre-1",
+      "unit_id": "attempt-pre-1",
+      "original_sha256": "86067fc253d991b4da433dbe2ebc5e0cd08172088bca9a3a298d4fc05b3da650",
+      "split": "pilot",
+      "condition": "H_sham",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "dbbfa52021e9e053fef6db595c2baec23089bf2812cc65e61750edb1e1b57fc0",
+      "clock_id": "camera-controlled_ID_A",
+      "intervention_start_s": 1060,
+      "intervention_stop_s": 1080,
+      "sync_error_s": 0.005,
+      "observer_id": "reader-7",
+      "blinded": true,
+      "release_s": 1009.0,
+      "start_s": 1010.0,
+      "end_s": 1014.0,
+      "progress_cm": 100,
+      "source_sha256": "14c9a9927f3fc5962398a18a523717b3400d730873cb0d15d85427f4fa4543e1",
+      "terminal": "completed",
+      "status_reason": null,
+      "observed": true,
+      "started": true,
+      "completed": true,
+      "observed_s": 5.0,
+      "crossing_s": 4.0,
+      "speed_cm_s": 25.0,
+      "release_relative_s": -51.0,
+      "trajectory": {
+        "LF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "LH": {
+          "sample_count": 3,
+          "visible_samples": 3,
+          "valid_intervals": 2,
+          "covered_s": 0.4,
+          "uncovered_s": 4.6,
+          "coverage": 0.08,
+          "contact_s": 0.1,
+          "contact_fraction": 0.25,
+          "mean_velocity_cm_s": -1.0
+        },
+        "RH": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        }
+      },
+      "comparable_frame_pairs": 0,
+      "hind_candidates": 1,
+      "valid_steps": 1,
+      "unjudgeable": 0,
+      "missed_contacts": 0,
+      "slipped_steps": 1,
+      "slip_events": 2,
+      "affected_steps": 1,
+      "fore_candidates": 1,
+      "pauses": 1,
+      "pause_s": 0.5,
+      "drags": 2,
+      "drag_limb_s": 2.0,
+      "drag_union_s": 1.5
+    },
+    {
+      "schema": "beam-trial/2",
+      "plan_sha256": "33fcfc22a021cd959e29ee3c9116c3747aea3edfb1334ba863c8418afdc74b8f",
+      "animal_id": "controlled_ID_A",
+      "phase": "pre",
+      "ordinal": 2,
+      "sample_id": "controlled_ID_A-pre-2",
+      "unit_id": "attempt-pre-2",
+      "original_sha256": "e6cd8e37f1219e8db088f9d2416c941ec407eb4aac16cfb3516d465a016d5b28",
+      "split": "pilot",
+      "condition": "H_sham",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "dbbfa52021e9e053fef6db595c2baec23089bf2812cc65e61750edb1e1b57fc0",
+      "clock_id": "camera-controlled_ID_A",
+      "intervention_start_s": 1060,
+      "intervention_stop_s": 1080,
+      "sync_error_s": 0.005,
+      "observer_id": "reader-7",
+      "blinded": true,
+      "release_s": 1029.0,
+      "start_s": null,
+      "end_s": 1034.0,
+      "progress_cm": null,
+      "source_sha256": "383f2c1580ece10fab343f44475f84ade9043e6f61a68427e1ccb88234f5a807",
+      "terminal": "refused",
+      "status_reason": null,
+      "observed": true,
+      "started": false,
+      "completed": false,
+      "observed_s": 5.0,
+      "crossing_s": null,
+      "speed_cm_s": null,
+      "release_relative_s": -31.0,
+      "trajectory": {
+        "LF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "LH": {
+          "sample_count": 3,
+          "visible_samples": 3,
+          "valid_intervals": 2,
+          "covered_s": 0.4,
+          "uncovered_s": 4.6,
+          "coverage": 0.08,
+          "contact_s": 0.1,
+          "contact_fraction": 0.25,
+          "mean_velocity_cm_s": -1.0
+        },
+        "RH": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        }
+      },
+      "comparable_frame_pairs": 0,
+      "hind_candidates": 0,
+      "valid_steps": 0,
+      "unjudgeable": 0,
+      "missed_contacts": null,
+      "slipped_steps": null,
+      "slip_events": null,
+      "affected_steps": null,
+      "fore_candidates": 0,
+      "pauses": 0,
+      "pause_s": 0.0,
+      "drags": 0,
+      "drag_limb_s": 0.0,
+      "drag_union_s": 0.0
+    },
+    {
+      "schema": "beam-trial/2",
+      "plan_sha256": "33fcfc22a021cd959e29ee3c9116c3747aea3edfb1334ba863c8418afdc74b8f",
+      "animal_id": "controlled_ID_A",
+      "phase": "post",
+      "ordinal": 1,
+      "sample_id": "controlled_ID_A-post-1",
+      "unit_id": "attempt-post-1",
+      "original_sha256": "57e5124f477defe245cd70f8c1a6be0f306e9ac3d20247fd479158b1d2d0a2fb",
+      "split": "pilot",
+      "condition": "H_sham",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "dbbfa52021e9e053fef6db595c2baec23089bf2812cc65e61750edb1e1b57fc0",
+      "clock_id": "camera-controlled_ID_A",
+      "intervention_start_s": 1060,
+      "intervention_stop_s": 1080,
+      "sync_error_s": 0.005,
+      "observer_id": "reader-7",
+      "blinded": true,
+      "release_s": 1109.0,
+      "start_s": 1110.0,
+      "end_s": 1114.0,
+      "progress_cm": 15,
+      "source_sha256": "3d1ca071a7a6e964cbe460be6ff56cb5b2f731de9e4c81663173222f44819d22",
+      "terminal": "fall",
+      "status_reason": null,
+      "observed": true,
+      "started": true,
+      "completed": false,
+      "observed_s": 5.0,
+      "crossing_s": null,
+      "speed_cm_s": null,
+      "release_relative_s": 29.0,
+      "trajectory": {
+        "LF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "LH": {
+          "sample_count": 3,
+          "visible_samples": 3,
+          "valid_intervals": 2,
+          "covered_s": 0.4,
+          "uncovered_s": 4.6,
+          "coverage": 0.08,
+          "contact_s": 0.1,
+          "contact_fraction": 0.25,
+          "mean_velocity_cm_s": -1.0
+        },
+        "RH": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        }
+      },
+      "comparable_frame_pairs": 0,
+      "hind_candidates": 2,
+      "valid_steps": 2,
+      "unjudgeable": 0,
+      "missed_contacts": 1,
+      "slipped_steps": 0,
+      "slip_events": 0,
+      "affected_steps": 1,
+      "fore_candidates": 1,
+      "pauses": 1,
+      "pause_s": 0.5,
+      "drags": 2,
+      "drag_limb_s": 2.0,
+      "drag_union_s": 1.5
+    },
+    {
+      "schema": "beam-trial/2",
+      "plan_sha256": "33fcfc22a021cd959e29ee3c9116c3747aea3edfb1334ba863c8418afdc74b8f",
+      "animal_id": "controlled_ID_A",
+      "phase": "post",
+      "ordinal": 2,
+      "sample_id": "controlled_ID_A-post-2",
+      "unit_id": "attempt-post-2",
+      "original_sha256": "c07945e0f028b09b539e7334b3619647287035ded8b781fd761336f7441faa00",
+      "split": "pilot",
+      "condition": "H_sham",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "dbbfa52021e9e053fef6db595c2baec23089bf2812cc65e61750edb1e1b57fc0",
+      "clock_id": null,
+      "intervention_start_s": null,
+      "intervention_stop_s": null,
+      "sync_error_s": null,
+      "observer_id": null,
+      "blinded": null,
+      "release_s": null,
+      "start_s": null,
+      "end_s": null,
+      "progress_cm": null,
+      "source_sha256": "57eb557da2bdd8448a38bcfe2d1d1907a9507157fb96eea68739f906947c2af9",
+      "terminal": "not_collected",
+      "status_reason": "not_collected",
+      "observed": false,
+      "started": null,
+      "completed": null,
+      "observed_s": null,
+      "crossing_s": null,
+      "speed_cm_s": null,
+      "release_relative_s": null,
+      "trajectory": null,
+      "comparable_frame_pairs": null,
+      "hind_candidates": null,
+      "valid_steps": null,
+      "unjudgeable": null,
+      "missed_contacts": null,
+      "slipped_steps": null,
+      "slip_events": null,
+      "affected_steps": null,
+      "fore_candidates": null,
+      "pauses": null,
+      "pause_s": null,
+      "drags": null,
+      "drag_limb_s": null,
+      "drag_union_s": null
+    },
+    {
+      "schema": "beam-trial/2",
+      "plan_sha256": "33fcfc22a021cd959e29ee3c9116c3747aea3edfb1334ba863c8418afdc74b8f",
+      "animal_id": "controlled_ID_B",
+      "phase": "pre",
+      "ordinal": 1,
+      "sample_id": "controlled_ID_B-pre-1",
+      "unit_id": "attempt-pre-1",
+      "original_sha256": "210ed3011b56fa66b154d2a0a25a59ec5b422c9d3b02c10e0bc5b55ebc013a59",
+      "split": "pilot",
+      "condition": "D_sham",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "dbbfa52021e9e053fef6db595c2baec23089bf2812cc65e61750edb1e1b57fc0",
+      "clock_id": "camera-controlled_ID_B",
+      "intervention_start_s": 1060,
+      "intervention_stop_s": 1080,
+      "sync_error_s": 0.005,
+      "observer_id": "reader-7",
+      "blinded": true,
+      "release_s": 1009.0,
+      "start_s": 1010.0,
+      "end_s": 1020.0,
+      "progress_cm": 15,
+      "source_sha256": "c7b5fb87a5afc207c26ba67bdad7843cc1e72e93f927802ee322541cb43b00b8",
+      "terminal": "timeout",
+      "status_reason": null,
+      "observed": true,
+      "started": true,
+      "completed": false,
+      "observed_s": 11.0,
+      "crossing_s": null,
+      "speed_cm_s": null,
+      "release_relative_s": -51.0,
+      "trajectory": {
+        "LF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 11.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 11.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "LH": {
+          "sample_count": 3,
+          "visible_samples": 3,
+          "valid_intervals": 2,
+          "covered_s": 0.4,
+          "uncovered_s": 10.6,
+          "coverage": 0.03636363636363636,
+          "contact_s": 0.1,
+          "contact_fraction": 0.25,
+          "mean_velocity_cm_s": -1.0
+        },
+        "RH": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 11.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        }
+      },
+      "comparable_frame_pairs": 0,
+      "hind_candidates": 1,
+      "valid_steps": 1,
+      "unjudgeable": 0,
+      "missed_contacts": 1,
+      "slipped_steps": 0,
+      "slip_events": 0,
+      "affected_steps": 1,
+      "fore_candidates": 1,
+      "pauses": 1,
+      "pause_s": 0.5,
+      "drags": 2,
+      "drag_limb_s": 2.0,
+      "drag_union_s": 1.5
+    },
+    {
+      "schema": "beam-trial/2",
+      "plan_sha256": "33fcfc22a021cd959e29ee3c9116c3747aea3edfb1334ba863c8418afdc74b8f",
+      "animal_id": "controlled_ID_B",
+      "phase": "pre",
+      "ordinal": 2,
+      "sample_id": "controlled_ID_B-pre-2",
+      "unit_id": "attempt-pre-2",
+      "original_sha256": "bfc9c00c45418a4db6faa692649d5d94effc4959aba58dd0d463859dd1ca2cf8",
+      "split": "pilot",
+      "condition": "D_sham",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "dbbfa52021e9e053fef6db595c2baec23089bf2812cc65e61750edb1e1b57fc0",
+      "clock_id": "camera-controlled_ID_B",
+      "intervention_start_s": 1060,
+      "intervention_stop_s": 1080,
+      "sync_error_s": 0.005,
+      "observer_id": "reader-7",
+      "blinded": true,
+      "release_s": 1029.0,
+      "start_s": 1030.0,
+      "end_s": 1034.0,
+      "progress_cm": 15,
+      "source_sha256": "aa6c25f5e538168f36643a373554e995fccb091f49280c0fe2e109d3b74c7115",
+      "terminal": "incomplete",
+      "status_reason": "incomplete",
+      "observed": true,
+      "started": true,
+      "completed": false,
+      "observed_s": 5.0,
+      "crossing_s": null,
+      "speed_cm_s": null,
+      "release_relative_s": -31.0,
+      "trajectory": {
+        "LF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "LH": {
+          "sample_count": 3,
+          "visible_samples": 3,
+          "valid_intervals": 2,
+          "covered_s": 0.4,
+          "uncovered_s": 4.6,
+          "coverage": 0.08,
+          "contact_s": 0.1,
+          "contact_fraction": 0.25,
+          "mean_velocity_cm_s": -1.0
+        },
+        "RH": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        }
+      },
+      "comparable_frame_pairs": 0,
+      "hind_candidates": 1,
+      "valid_steps": 0,
+      "unjudgeable": 1,
+      "missed_contacts": null,
+      "slipped_steps": null,
+      "slip_events": null,
+      "affected_steps": null,
+      "fore_candidates": 1,
+      "pauses": 1,
+      "pause_s": 0.5,
+      "drags": 2,
+      "drag_limb_s": 2.0,
+      "drag_union_s": 1.5
+    },
+    {
+      "schema": "beam-trial/2",
+      "plan_sha256": "33fcfc22a021cd959e29ee3c9116c3747aea3edfb1334ba863c8418afdc74b8f",
+      "animal_id": "controlled_ID_B",
+      "phase": "post",
+      "ordinal": 1,
+      "sample_id": "controlled_ID_B-post-1",
+      "unit_id": "attempt-post-1",
+      "original_sha256": "0a0e4335b0de64a919c4d5ebab78f3f2153a0c1ee64d7438359d7498ca534a6e",
+      "split": "pilot",
+      "condition": "D_sham",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "dbbfa52021e9e053fef6db595c2baec23089bf2812cc65e61750edb1e1b57fc0",
+      "clock_id": "camera-controlled_ID_B",
+      "intervention_start_s": 1060,
+      "intervention_stop_s": 1080,
+      "sync_error_s": 0.005,
+      "observer_id": "reader-7",
+      "blinded": true,
+      "release_s": 1109.0,
+      "start_s": 1110.0,
+      "end_s": 1114.0,
+      "progress_cm": 15,
+      "source_sha256": "22d50f6cbc5e19ee5128f8f27279c2acfbbedd72a780caeb01c51fcfd2d82d93",
+      "terminal": "other_failure",
+      "status_reason": "other_failure",
+      "observed": true,
+      "started": true,
+      "completed": false,
+      "observed_s": 5.0,
+      "crossing_s": null,
+      "speed_cm_s": null,
+      "release_relative_s": 29.0,
+      "trajectory": {
+        "LF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "LH": {
+          "sample_count": 3,
+          "visible_samples": 3,
+          "valid_intervals": 2,
+          "covered_s": 0.4,
+          "uncovered_s": 4.6,
+          "coverage": 0.08,
+          "contact_s": 0.1,
+          "contact_fraction": 0.25,
+          "mean_velocity_cm_s": -1.0
+        },
+        "RH": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        }
+      },
+      "comparable_frame_pairs": 0,
+      "hind_candidates": 1,
+      "valid_steps": 1,
+      "unjudgeable": 0,
+      "missed_contacts": 0,
+      "slipped_steps": 1,
+      "slip_events": 2,
+      "affected_steps": 1,
+      "fore_candidates": 1,
+      "pauses": 1,
+      "pause_s": 0.5,
+      "drags": 2,
+      "drag_limb_s": 2.0,
+      "drag_union_s": 1.5
+    },
+    {
+      "schema": "beam-trial/2",
+      "plan_sha256": "33fcfc22a021cd959e29ee3c9116c3747aea3edfb1334ba863c8418afdc74b8f",
+      "animal_id": "controlled_ID_B",
+      "phase": "post",
+      "ordinal": 2,
+      "sample_id": "controlled_ID_B-post-2",
+      "unit_id": "attempt-post-2",
+      "original_sha256": "701d697b692f86f52061559d1296bf2b86aff7a61cd5aa301b1be7cc676c5cb3",
+      "split": "pilot",
+      "condition": "D_sham",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "dbbfa52021e9e053fef6db595c2baec23089bf2812cc65e61750edb1e1b57fc0",
+      "clock_id": null,
+      "intervention_start_s": null,
+      "intervention_stop_s": null,
+      "sync_error_s": null,
+      "observer_id": null,
+      "blinded": null,
+      "release_s": null,
+      "start_s": null,
+      "end_s": null,
+      "progress_cm": null,
+      "source_sha256": "a317d8c2cd39ceebee2b7af6eed9fa60043bfe202d698832a7d626f18636f9f8",
+      "terminal": "technical_failure",
+      "status_reason": "technical_failure",
+      "observed": false,
+      "started": null,
+      "completed": null,
+      "observed_s": null,
+      "crossing_s": null,
+      "speed_cm_s": null,
+      "release_relative_s": null,
+      "trajectory": null,
+      "comparable_frame_pairs": null,
+      "hind_candidates": null,
+      "valid_steps": null,
+      "unjudgeable": null,
+      "missed_contacts": null,
+      "slipped_steps": null,
+      "slip_events": null,
+      "affected_steps": null,
+      "fore_candidates": null,
+      "pauses": null,
+      "pause_s": null,
+      "drags": null,
+      "drag_limb_s": null,
+      "drag_union_s": null
+    }
+  ],
+  "animals": [
+    {
+      "animal_id": "controlled_ID_A",
+      "condition": "H_sham",
+      "batch_id": "acquisition-1",
+      "litter_id": "litter-controlled_ID_A",
+      "pre": {
+        "n_assigned": 2,
+        "n_observed": 2,
+        "n_started": 1,
+        "n_completed": 1,
+        "n_missing": 0,
+        "n_observed_noncompletion": 1,
+        "terminal_counts": {
+          "completed": 1,
+          "fall": 0,
+          "refused": 1,
+          "timeout": 0,
+          "incomplete": 0,
+          "other_failure": 0,
+          "technical_failure": 0,
+          "not_collected": 0
+        },
+        "hind_candidates": 1,
+        "valid_steps": 1,
+        "unjudgeable": 0,
+        "affected_steps": 1,
+        "affected_bounds": [
+          1.0,
+          1.0
+        ],
+        "counts": {
+          "slipped_steps": 1,
+          "missed_contacts": 0,
+          "slip_events": 2,
+          "fore_candidates": 1,
+          "drags": 2,
+          "pauses": 1
+        },
+        "duration_s": {
+          "pause_s": 0.5,
+          "drag_limb_s": 2.0,
+          "drag_union_s": 1.5
+        },
+        "missing_reasons": {},
+        "metrics": {
+          "affected_fraction": 1.0,
+          "judgeable_fraction": 1.0,
+          "completion_fraction": 0.5,
+          "refusal_fraction": 0.5,
+          "fall_given_start": 0.0,
+          "median_crossing_s": 4.0,
+          "median_speed_cm_s": 25.0,
+          "pause_s_per_start": 0.5,
+          "drag_union_s_per_start": 1.5
+        }
+      },
+      "post": {
+        "n_assigned": 2,
+        "n_observed": 1,
+        "n_started": 1,
+        "n_completed": 0,
+        "n_missing": 1,
+        "n_observed_noncompletion": 1,
+        "terminal_counts": {
+          "completed": 0,
+          "fall": 1,
+          "refused": 0,
+          "timeout": 0,
+          "incomplete": 0,
+          "other_failure": 0,
+          "technical_failure": 0,
+          "not_collected": 1
+        },
+        "hind_candidates": 2,
+        "valid_steps": 2,
+        "unjudgeable": 0,
+        "affected_steps": 1,
+        "affected_bounds": [
+          0.5,
+          0.5
+        ],
+        "counts": {
+          "slipped_steps": 0,
+          "missed_contacts": 1,
+          "slip_events": 0,
+          "fore_candidates": 1,
+          "drags": 2,
+          "pauses": 1
+        },
+        "duration_s": {
+          "pause_s": 0.5,
+          "drag_limb_s": 2.0,
+          "drag_union_s": 1.5
+        },
+        "missing_reasons": {
+          "median_crossing_s": "no_completed_trials",
+          "median_speed_cm_s": "no_completed_trials"
+        },
+        "metrics": {
+          "affected_fraction": 0.5,
+          "judgeable_fraction": 1.0,
+          "completion_fraction": 0.0,
+          "refusal_fraction": 0.0,
+          "fall_given_start": 1.0,
+          "median_crossing_s": null,
+          "median_speed_cm_s": null,
+          "pause_s_per_start": 0.5,
+          "drag_union_s_per_start": 1.5
+        }
+      },
+      "change": {
+        "affected_fraction": -0.5,
+        "completion_fraction": -0.5,
+        "refusal_fraction": -0.5,
+        "fall_given_start": 1.0,
+        "judgeable_fraction": 0.0,
+        "median_crossing_s": null,
+        "median_speed_cm_s": null,
+        "pause_s_per_start": 0.0,
+        "drag_union_s_per_start": 0.0
+      },
+      "affected_change_bounds": [
+        -0.5,
+        -0.5
+      ],
+      "missing": {
+        "median_crossing_s": {
+          "post": "no_completed_trials"
+        },
+        "median_speed_cm_s": {
+          "post": "no_completed_trials"
+        }
+      }
+    },
+    {
+      "animal_id": "controlled_ID_B",
+      "condition": "D_sham",
+      "batch_id": "acquisition-1",
+      "litter_id": "litter-controlled_ID_B",
+      "pre": {
+        "n_assigned": 2,
+        "n_observed": 2,
+        "n_started": 2,
+        "n_completed": 0,
+        "n_missing": 0,
+        "n_observed_noncompletion": 2,
+        "terminal_counts": {
+          "completed": 0,
+          "fall": 0,
+          "refused": 0,
+          "timeout": 1,
+          "incomplete": 1,
+          "other_failure": 0,
+          "technical_failure": 0,
+          "not_collected": 0
+        },
+        "hind_candidates": 2,
+        "valid_steps": 1,
+        "unjudgeable": 1,
+        "affected_steps": 1,
+        "affected_bounds": [
+          0.5,
+          1.0
+        ],
+        "counts": {
+          "slipped_steps": 0,
+          "missed_contacts": 1,
+          "slip_events": 0,
+          "fore_candidates": 2,
+          "drags": 4,
+          "pauses": 2
+        },
+        "duration_s": {
+          "pause_s": 1.0,
+          "drag_limb_s": 4.0,
+          "drag_union_s": 3.0
+        },
+        "missing_reasons": {
+          "median_crossing_s": "no_completed_trials",
+          "median_speed_cm_s": "no_completed_trials"
+        },
+        "metrics": {
+          "affected_fraction": 1.0,
+          "judgeable_fraction": 0.5,
+          "completion_fraction": 0.0,
+          "refusal_fraction": 0.0,
+          "fall_given_start": 0.0,
+          "median_crossing_s": null,
+          "median_speed_cm_s": null,
+          "pause_s_per_start": 0.5,
+          "drag_union_s_per_start": 1.5
+        }
+      },
+      "post": {
+        "n_assigned": 2,
+        "n_observed": 1,
+        "n_started": 1,
+        "n_completed": 0,
+        "n_missing": 1,
+        "n_observed_noncompletion": 1,
+        "terminal_counts": {
+          "completed": 0,
+          "fall": 0,
+          "refused": 0,
+          "timeout": 0,
+          "incomplete": 0,
+          "other_failure": 1,
+          "technical_failure": 1,
+          "not_collected": 0
+        },
+        "hind_candidates": 1,
+        "valid_steps": 1,
+        "unjudgeable": 0,
+        "affected_steps": 1,
+        "affected_bounds": [
+          1.0,
+          1.0
+        ],
+        "counts": {
+          "slipped_steps": 1,
+          "missed_contacts": 0,
+          "slip_events": 2,
+          "fore_candidates": 1,
+          "drags": 2,
+          "pauses": 1
+        },
+        "duration_s": {
+          "pause_s": 0.5,
+          "drag_limb_s": 2.0,
+          "drag_union_s": 1.5
+        },
+        "missing_reasons": {
+          "median_crossing_s": "no_completed_trials",
+          "median_speed_cm_s": "no_completed_trials"
+        },
+        "metrics": {
+          "affected_fraction": 1.0,
+          "judgeable_fraction": 1.0,
+          "completion_fraction": 0.0,
+          "refusal_fraction": 0.0,
+          "fall_given_start": 0.0,
+          "median_crossing_s": null,
+          "median_speed_cm_s": null,
+          "pause_s_per_start": 0.5,
+          "drag_union_s_per_start": 1.5
+        }
+      },
+      "change": {
+        "affected_fraction": 0.0,
+        "completion_fraction": 0.0,
+        "refusal_fraction": 0.0,
+        "fall_given_start": 0.0,
+        "judgeable_fraction": 0.5,
+        "median_crossing_s": null,
+        "median_speed_cm_s": null,
+        "pause_s_per_start": 0.0,
+        "drag_union_s_per_start": 0.0
+      },
+      "affected_change_bounds": [
+        0.0,
+        0.5
+      ],
+      "missing": {
+        "median_crossing_s": {
+          "pre": "no_completed_trials",
+          "post": "no_completed_trials"
+        },
+        "median_speed_cm_s": {
+          "pre": "no_completed_trials",
+          "post": "no_completed_trials"
+        }
+      }
+    }
+  ],
+  "by_condition": {
+    "D_TUS": {
+      "n_registered": 0,
+      "metrics": {
+        "affected_fraction": {
+          "pre": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "post": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "n_paired": 0,
+          "n_unpaired": 0,
+          "mean_paired_change": null,
+          "paired_ids": [],
+          "unpaired": {}
+        },
+        "completion_fraction": {
+          "pre": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "post": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "n_paired": 0,
+          "n_unpaired": 0,
+          "mean_paired_change": null,
+          "paired_ids": [],
+          "unpaired": {}
+        },
+        "refusal_fraction": {
+          "pre": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "post": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "n_paired": 0,
+          "n_unpaired": 0,
+          "mean_paired_change": null,
+          "paired_ids": [],
+          "unpaired": {}
+        },
+        "fall_given_start": {
+          "pre": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "post": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "n_paired": 0,
+          "n_unpaired": 0,
+          "mean_paired_change": null,
+          "paired_ids": [],
+          "unpaired": {}
+        },
+        "judgeable_fraction": {
+          "pre": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "post": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "n_paired": 0,
+          "n_unpaired": 0,
+          "mean_paired_change": null,
+          "paired_ids": [],
+          "unpaired": {}
+        },
+        "median_crossing_s": {
+          "pre": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "post": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "n_paired": 0,
+          "n_unpaired": 0,
+          "mean_paired_change": null,
+          "paired_ids": [],
+          "unpaired": {}
+        },
+        "median_speed_cm_s": {
+          "pre": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "post": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "n_paired": 0,
+          "n_unpaired": 0,
+          "mean_paired_change": null,
+          "paired_ids": [],
+          "unpaired": {}
+        },
+        "pause_s_per_start": {
+          "pre": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "post": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "n_paired": 0,
+          "n_unpaired": 0,
+          "mean_paired_change": null,
+          "paired_ids": [],
+          "unpaired": {}
+        },
+        "drag_union_s_per_start": {
+          "pre": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "post": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "n_paired": 0,
+          "n_unpaired": 0,
+          "mean_paired_change": null,
+          "paired_ids": [],
+          "unpaired": {}
+        }
+      },
+      "n_with_bounds": 0,
+      "bounded_ids": [],
+      "affected_change_bounds": null
+    },
+    "D_sham": {
+      "n_registered": 1,
+      "metrics": {
+        "affected_fraction": {
+          "pre": {
+            "n": 1,
+            "mean": 1.0,
+            "paired_mean": 1.0
+          },
+          "post": {
+            "n": 1,
+            "mean": 1.0,
+            "paired_mean": 1.0
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": 0.0,
+          "paired_ids": [
+            "controlled_ID_B"
+          ],
+          "unpaired": {}
+        },
+        "completion_fraction": {
+          "pre": {
+            "n": 1,
+            "mean": 0.0,
+            "paired_mean": 0.0
+          },
+          "post": {
+            "n": 1,
+            "mean": 0.0,
+            "paired_mean": 0.0
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": 0.0,
+          "paired_ids": [
+            "controlled_ID_B"
+          ],
+          "unpaired": {}
+        },
+        "refusal_fraction": {
+          "pre": {
+            "n": 1,
+            "mean": 0.0,
+            "paired_mean": 0.0
+          },
+          "post": {
+            "n": 1,
+            "mean": 0.0,
+            "paired_mean": 0.0
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": 0.0,
+          "paired_ids": [
+            "controlled_ID_B"
+          ],
+          "unpaired": {}
+        },
+        "fall_given_start": {
+          "pre": {
+            "n": 1,
+            "mean": 0.0,
+            "paired_mean": 0.0
+          },
+          "post": {
+            "n": 1,
+            "mean": 0.0,
+            "paired_mean": 0.0
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": 0.0,
+          "paired_ids": [
+            "controlled_ID_B"
+          ],
+          "unpaired": {}
+        },
+        "judgeable_fraction": {
+          "pre": {
+            "n": 1,
+            "mean": 0.5,
+            "paired_mean": 0.5
+          },
+          "post": {
+            "n": 1,
+            "mean": 1.0,
+            "paired_mean": 1.0
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": 0.5,
+          "paired_ids": [
+            "controlled_ID_B"
+          ],
+          "unpaired": {}
+        },
+        "median_crossing_s": {
+          "pre": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "post": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "n_paired": 0,
+          "n_unpaired": 1,
+          "mean_paired_change": null,
+          "paired_ids": [],
+          "unpaired": {
+            "controlled_ID_B": {
+              "pre": "no_completed_trials",
+              "post": "no_completed_trials"
+            }
+          }
+        },
+        "median_speed_cm_s": {
+          "pre": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "post": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "n_paired": 0,
+          "n_unpaired": 1,
+          "mean_paired_change": null,
+          "paired_ids": [],
+          "unpaired": {
+            "controlled_ID_B": {
+              "pre": "no_completed_trials",
+              "post": "no_completed_trials"
+            }
+          }
+        },
+        "pause_s_per_start": {
+          "pre": {
+            "n": 1,
+            "mean": 0.5,
+            "paired_mean": 0.5
+          },
+          "post": {
+            "n": 1,
+            "mean": 0.5,
+            "paired_mean": 0.5
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": 0.0,
+          "paired_ids": [
+            "controlled_ID_B"
+          ],
+          "unpaired": {}
+        },
+        "drag_union_s_per_start": {
+          "pre": {
+            "n": 1,
+            "mean": 1.5,
+            "paired_mean": 1.5
+          },
+          "post": {
+            "n": 1,
+            "mean": 1.5,
+            "paired_mean": 1.5
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": 0.0,
+          "paired_ids": [
+            "controlled_ID_B"
+          ],
+          "unpaired": {}
+        }
+      },
+      "n_with_bounds": 1,
+      "bounded_ids": [
+        "controlled_ID_B"
+      ],
+      "affected_change_bounds": [
+        0.0,
+        0.5
+      ]
+    },
+    "H_TUS": {
+      "n_registered": 0,
+      "metrics": {
+        "affected_fraction": {
+          "pre": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "post": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "n_paired": 0,
+          "n_unpaired": 0,
+          "mean_paired_change": null,
+          "paired_ids": [],
+          "unpaired": {}
+        },
+        "completion_fraction": {
+          "pre": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "post": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "n_paired": 0,
+          "n_unpaired": 0,
+          "mean_paired_change": null,
+          "paired_ids": [],
+          "unpaired": {}
+        },
+        "refusal_fraction": {
+          "pre": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "post": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "n_paired": 0,
+          "n_unpaired": 0,
+          "mean_paired_change": null,
+          "paired_ids": [],
+          "unpaired": {}
+        },
+        "fall_given_start": {
+          "pre": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "post": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "n_paired": 0,
+          "n_unpaired": 0,
+          "mean_paired_change": null,
+          "paired_ids": [],
+          "unpaired": {}
+        },
+        "judgeable_fraction": {
+          "pre": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "post": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "n_paired": 0,
+          "n_unpaired": 0,
+          "mean_paired_change": null,
+          "paired_ids": [],
+          "unpaired": {}
+        },
+        "median_crossing_s": {
+          "pre": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "post": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "n_paired": 0,
+          "n_unpaired": 0,
+          "mean_paired_change": null,
+          "paired_ids": [],
+          "unpaired": {}
+        },
+        "median_speed_cm_s": {
+          "pre": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "post": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "n_paired": 0,
+          "n_unpaired": 0,
+          "mean_paired_change": null,
+          "paired_ids": [],
+          "unpaired": {}
+        },
+        "pause_s_per_start": {
+          "pre": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "post": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "n_paired": 0,
+          "n_unpaired": 0,
+          "mean_paired_change": null,
+          "paired_ids": [],
+          "unpaired": {}
+        },
+        "drag_union_s_per_start": {
+          "pre": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "post": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "n_paired": 0,
+          "n_unpaired": 0,
+          "mean_paired_change": null,
+          "paired_ids": [],
+          "unpaired": {}
+        }
+      },
+      "n_with_bounds": 0,
+      "bounded_ids": [],
+      "affected_change_bounds": null
+    },
+    "H_sham": {
+      "n_registered": 1,
+      "metrics": {
+        "affected_fraction": {
+          "pre": {
+            "n": 1,
+            "mean": 1.0,
+            "paired_mean": 1.0
+          },
+          "post": {
+            "n": 1,
+            "mean": 0.5,
+            "paired_mean": 0.5
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": -0.5,
+          "paired_ids": [
+            "controlled_ID_A"
+          ],
+          "unpaired": {}
+        },
+        "completion_fraction": {
+          "pre": {
+            "n": 1,
+            "mean": 0.5,
+            "paired_mean": 0.5
+          },
+          "post": {
+            "n": 1,
+            "mean": 0.0,
+            "paired_mean": 0.0
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": -0.5,
+          "paired_ids": [
+            "controlled_ID_A"
+          ],
+          "unpaired": {}
+        },
+        "refusal_fraction": {
+          "pre": {
+            "n": 1,
+            "mean": 0.5,
+            "paired_mean": 0.5
+          },
+          "post": {
+            "n": 1,
+            "mean": 0.0,
+            "paired_mean": 0.0
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": -0.5,
+          "paired_ids": [
+            "controlled_ID_A"
+          ],
+          "unpaired": {}
+        },
+        "fall_given_start": {
+          "pre": {
+            "n": 1,
+            "mean": 0.0,
+            "paired_mean": 0.0
+          },
+          "post": {
+            "n": 1,
+            "mean": 1.0,
+            "paired_mean": 1.0
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": 1.0,
+          "paired_ids": [
+            "controlled_ID_A"
+          ],
+          "unpaired": {}
+        },
+        "judgeable_fraction": {
+          "pre": {
+            "n": 1,
+            "mean": 1.0,
+            "paired_mean": 1.0
+          },
+          "post": {
+            "n": 1,
+            "mean": 1.0,
+            "paired_mean": 1.0
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": 0.0,
+          "paired_ids": [
+            "controlled_ID_A"
+          ],
+          "unpaired": {}
+        },
+        "median_crossing_s": {
+          "pre": {
+            "n": 1,
+            "mean": 4.0,
+            "paired_mean": null
+          },
+          "post": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "n_paired": 0,
+          "n_unpaired": 1,
+          "mean_paired_change": null,
+          "paired_ids": [],
+          "unpaired": {
+            "controlled_ID_A": {
+              "post": "no_completed_trials"
+            }
+          }
+        },
+        "median_speed_cm_s": {
+          "pre": {
+            "n": 1,
+            "mean": 25.0,
+            "paired_mean": null
+          },
+          "post": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "n_paired": 0,
+          "n_unpaired": 1,
+          "mean_paired_change": null,
+          "paired_ids": [],
+          "unpaired": {
+            "controlled_ID_A": {
+              "post": "no_completed_trials"
+            }
+          }
+        },
+        "pause_s_per_start": {
+          "pre": {
+            "n": 1,
+            "mean": 0.5,
+            "paired_mean": 0.5
+          },
+          "post": {
+            "n": 1,
+            "mean": 0.5,
+            "paired_mean": 0.5
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": 0.0,
+          "paired_ids": [
+            "controlled_ID_A"
+          ],
+          "unpaired": {}
+        },
+        "drag_union_s_per_start": {
+          "pre": {
+            "n": 1,
+            "mean": 1.5,
+            "paired_mean": 1.5
+          },
+          "post": {
+            "n": 1,
+            "mean": 1.5,
+            "paired_mean": 1.5
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": 0.0,
+          "paired_ids": [
+            "controlled_ID_A"
+          ],
+          "unpaired": {}
+        }
+      },
+      "n_with_bounds": 1,
+      "bounded_ids": [
+        "controlled_ID_A"
+      ],
+      "affected_change_bounds": [
+        -0.5,
+        -0.5
+      ]
+    }
+  },
+  "n_registered": 2,
+  "contrasts": {
+    "H": {
+      "affected_fraction": {
+        "n_active": 0,
+        "n_sham": 1,
+        "active_minus_sham_change": null
+      },
+      "completion_fraction": {
+        "n_active": 0,
+        "n_sham": 1,
+        "active_minus_sham_change": null
+      },
+      "refusal_fraction": {
+        "n_active": 0,
+        "n_sham": 1,
+        "active_minus_sham_change": null
+      },
+      "fall_given_start": {
+        "n_active": 0,
+        "n_sham": 1,
+        "active_minus_sham_change": null
+      },
+      "judgeable_fraction": {
+        "n_active": 0,
+        "n_sham": 1,
+        "active_minus_sham_change": null
+      },
+      "median_crossing_s": {
+        "n_active": 0,
+        "n_sham": 0,
+        "active_minus_sham_change": null
+      },
+      "median_speed_cm_s": {
+        "n_active": 0,
+        "n_sham": 0,
+        "active_minus_sham_change": null
+      },
+      "pause_s_per_start": {
+        "n_active": 0,
+        "n_sham": 1,
+        "active_minus_sham_change": null
+      },
+      "drag_union_s_per_start": {
+        "n_active": 0,
+        "n_sham": 1,
+        "active_minus_sham_change": null
+      }
+    },
+    "D": {
+      "affected_fraction": {
+        "n_active": 0,
+        "n_sham": 1,
+        "active_minus_sham_change": null
+      },
+      "completion_fraction": {
+        "n_active": 0,
+        "n_sham": 1,
+        "active_minus_sham_change": null
+      },
+      "refusal_fraction": {
+        "n_active": 0,
+        "n_sham": 1,
+        "active_minus_sham_change": null
+      },
+      "fall_given_start": {
+        "n_active": 0,
+        "n_sham": 1,
+        "active_minus_sham_change": null
+      },
+      "judgeable_fraction": {
+        "n_active": 0,
+        "n_sham": 1,
+        "active_minus_sham_change": null
+      },
+      "median_crossing_s": {
+        "n_active": 0,
+        "n_sham": 0,
+        "active_minus_sham_change": null
+      },
+      "median_speed_cm_s": {
+        "n_active": 0,
+        "n_sham": 0,
+        "active_minus_sham_change": null
+      },
+      "pause_s_per_start": {
+        "n_active": 0,
+        "n_sham": 1,
+        "active_minus_sham_change": null
+      },
+      "drag_union_s_per_start": {
+        "n_active": 0,
+        "n_sham": 1,
+        "active_minus_sham_change": null
+      }
+    }
+  },
+  "unit": "animal",
+  "descriptive_only": true,
+  "registered_balance": {
+    "status": "missing_conditions",
+    "n_animals": 2,
+    "n_litters": 2,
+    "by_condition": {
+      "D_TUS": 0,
+      "D_sham": 1,
+      "H_TUS": 0,
+      "H_sham": 1
+    },
+    "litters_by_condition": {
+      "D_TUS": 0,
+      "D_sham": 1,
+      "H_TUS": 0,
+      "H_sham": 1
+    },
+    "batch_by_condition": {
+      "acquisition-1": {
+        "D_TUS": 0,
+        "D_sham": 1,
+        "H_TUS": 0,
+        "H_sham": 1
+      }
+    },
+    "missing_conditions": [
+      "D_TUS",
+      "H_TUS"
+    ],
+    "batch_adjusted_identifiable": false
+  },
+  "paired_balance": {
+    "affected_fraction": {
+      "status": "missing_conditions",
+      "n_animals": 2,
+      "n_litters": 2,
+      "by_condition": {
+        "D_TUS": 0,
+        "D_sham": 1,
+        "H_TUS": 0,
+        "H_sham": 1
+      },
+      "litters_by_condition": {
+        "D_TUS": 0,
+        "D_sham": 1,
+        "H_TUS": 0,
+        "H_sham": 1
+      },
+      "batch_by_condition": {
+        "acquisition-1": {
+          "D_TUS": 0,
+          "D_sham": 1,
+          "H_TUS": 0,
+          "H_sham": 1
+        }
+      },
+      "missing_conditions": [
+        "D_TUS",
+        "H_TUS"
+      ],
+      "batch_adjusted_identifiable": false
+    },
+    "completion_fraction": {
+      "status": "missing_conditions",
+      "n_animals": 2,
+      "n_litters": 2,
+      "by_condition": {
+        "D_TUS": 0,
+        "D_sham": 1,
+        "H_TUS": 0,
+        "H_sham": 1
+      },
+      "litters_by_condition": {
+        "D_TUS": 0,
+        "D_sham": 1,
+        "H_TUS": 0,
+        "H_sham": 1
+      },
+      "batch_by_condition": {
+        "acquisition-1": {
+          "D_TUS": 0,
+          "D_sham": 1,
+          "H_TUS": 0,
+          "H_sham": 1
+        }
+      },
+      "missing_conditions": [
+        "D_TUS",
+        "H_TUS"
+      ],
+      "batch_adjusted_identifiable": false
+    },
+    "refusal_fraction": {
+      "status": "missing_conditions",
+      "n_animals": 2,
+      "n_litters": 2,
+      "by_condition": {
+        "D_TUS": 0,
+        "D_sham": 1,
+        "H_TUS": 0,
+        "H_sham": 1
+      },
+      "litters_by_condition": {
+        "D_TUS": 0,
+        "D_sham": 1,
+        "H_TUS": 0,
+        "H_sham": 1
+      },
+      "batch_by_condition": {
+        "acquisition-1": {
+          "D_TUS": 0,
+          "D_sham": 1,
+          "H_TUS": 0,
+          "H_sham": 1
+        }
+      },
+      "missing_conditions": [
+        "D_TUS",
+        "H_TUS"
+      ],
+      "batch_adjusted_identifiable": false
+    },
+    "fall_given_start": {
+      "status": "missing_conditions",
+      "n_animals": 2,
+      "n_litters": 2,
+      "by_condition": {
+        "D_TUS": 0,
+        "D_sham": 1,
+        "H_TUS": 0,
+        "H_sham": 1
+      },
+      "litters_by_condition": {
+        "D_TUS": 0,
+        "D_sham": 1,
+        "H_TUS": 0,
+        "H_sham": 1
+      },
+      "batch_by_condition": {
+        "acquisition-1": {
+          "D_TUS": 0,
+          "D_sham": 1,
+          "H_TUS": 0,
+          "H_sham": 1
+        }
+      },
+      "missing_conditions": [
+        "D_TUS",
+        "H_TUS"
+      ],
+      "batch_adjusted_identifiable": false
+    },
+    "judgeable_fraction": {
+      "status": "missing_conditions",
+      "n_animals": 2,
+      "n_litters": 2,
+      "by_condition": {
+        "D_TUS": 0,
+        "D_sham": 1,
+        "H_TUS": 0,
+        "H_sham": 1
+      },
+      "litters_by_condition": {
+        "D_TUS": 0,
+        "D_sham": 1,
+        "H_TUS": 0,
+        "H_sham": 1
+      },
+      "batch_by_condition": {
+        "acquisition-1": {
+          "D_TUS": 0,
+          "D_sham": 1,
+          "H_TUS": 0,
+          "H_sham": 1
+        }
+      },
+      "missing_conditions": [
+        "D_TUS",
+        "H_TUS"
+      ],
+      "batch_adjusted_identifiable": false
+    },
+    "median_crossing_s": {
+      "status": "missing_conditions",
+      "n_animals": 0,
+      "n_litters": 0,
+      "by_condition": {
+        "D_TUS": 0,
+        "D_sham": 0,
+        "H_TUS": 0,
+        "H_sham": 0
+      },
+      "litters_by_condition": {
+        "D_TUS": 0,
+        "D_sham": 0,
+        "H_TUS": 0,
+        "H_sham": 0
+      },
+      "batch_by_condition": {},
+      "missing_conditions": [
+        "D_TUS",
+        "D_sham",
+        "H_TUS",
+        "H_sham"
+      ],
+      "batch_adjusted_identifiable": false
+    },
+    "median_speed_cm_s": {
+      "status": "missing_conditions",
+      "n_animals": 0,
+      "n_litters": 0,
+      "by_condition": {
+        "D_TUS": 0,
+        "D_sham": 0,
+        "H_TUS": 0,
+        "H_sham": 0
+      },
+      "litters_by_condition": {
+        "D_TUS": 0,
+        "D_sham": 0,
+        "H_TUS": 0,
+        "H_sham": 0
+      },
+      "batch_by_condition": {},
+      "missing_conditions": [
+        "D_TUS",
+        "D_sham",
+        "H_TUS",
+        "H_sham"
+      ],
+      "batch_adjusted_identifiable": false
+    },
+    "pause_s_per_start": {
+      "status": "missing_conditions",
+      "n_animals": 2,
+      "n_litters": 2,
+      "by_condition": {
+        "D_TUS": 0,
+        "D_sham": 1,
+        "H_TUS": 0,
+        "H_sham": 1
+      },
+      "litters_by_condition": {
+        "D_TUS": 0,
+        "D_sham": 1,
+        "H_TUS": 0,
+        "H_sham": 1
+      },
+      "batch_by_condition": {
+        "acquisition-1": {
+          "D_TUS": 0,
+          "D_sham": 1,
+          "H_TUS": 0,
+          "H_sham": 1
+        }
+      },
+      "missing_conditions": [
+        "D_TUS",
+        "H_TUS"
+      ],
+      "batch_adjusted_identifiable": false
+    },
+    "drag_union_s_per_start": {
+      "status": "missing_conditions",
+      "n_animals": 2,
+      "n_litters": 2,
+      "by_condition": {
+        "D_TUS": 0,
+        "D_sham": 1,
+        "H_TUS": 0,
+        "H_sham": 1
+      },
+      "litters_by_condition": {
+        "D_TUS": 0,
+        "D_sham": 1,
+        "H_TUS": 0,
+        "H_sham": 1
+      },
+      "batch_by_condition": {
+        "acquisition-1": {
+          "D_TUS": 0,
+          "D_sham": 1,
+          "H_TUS": 0,
+          "H_sham": 1
+        }
+      },
+      "missing_conditions": [
+        "D_TUS",
+        "H_TUS"
+      ],
+      "batch_adjusted_identifiable": false
+    }
+  },
+  "missing_trial_bounds_inferred": false,
+  "causal_effect_estimated": false
+}
