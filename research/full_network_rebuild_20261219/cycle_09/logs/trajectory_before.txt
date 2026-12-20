@@ -1,0 +1,236 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                                     [100%]
+=================================== FAILURES ===================================
+_______________________ test_contact_is_a_duration_ratio _______________________
+tests/unit/test_full_network_trajectory.py:32: in test_contact_is_a_duration_ratio
+    values=report(rows)
+tests/unit/test_full_network_trajectory.py:21: in report
+    return body.frame_summary(rows,**{"identity":KEY,"begin_s":0.,"stop_s":.4,"max_gap_s":.3,**kwargs})
+E   AttributeError: module 'dn_sca_tus.full_network.body' has no attribute 'frame_summary'
+__________ test_visibility_gaps_do_not_manufacture_stance_time[rows0] __________
+tests/unit/test_full_network_trajectory.py:45: in test_visibility_gaps_do_not_manufacture_stance_time
+    row=report(rows)["LH"]
+tests/unit/test_full_network_trajectory.py:21: in report
+    return body.frame_summary(rows,**{"identity":KEY,"begin_s":0.,"stop_s":.4,"max_gap_s":.3,**kwargs})
+E   AttributeError: module 'dn_sca_tus.full_network.body' has no attribute 'frame_summary'
+__________ test_visibility_gaps_do_not_manufacture_stance_time[rows1] __________
+tests/unit/test_full_network_trajectory.py:45: in test_visibility_gaps_do_not_manufacture_stance_time
+    row=report(rows)["LH"]
+tests/unit/test_full_network_trajectory.py:21: in report
+    return body.frame_summary(rows,**{"identity":KEY,"begin_s":0.,"stop_s":.4,"max_gap_s":.3,**kwargs})
+E   AttributeError: module 'dn_sca_tus.full_network.body' has no attribute 'frame_summary'
+__________ test_visibility_gaps_do_not_manufacture_stance_time[rows2] __________
+tests/unit/test_full_network_trajectory.py:45: in test_visibility_gaps_do_not_manufacture_stance_time
+    row=report(rows)["LH"]
+tests/unit/test_full_network_trajectory.py:21: in report
+    return body.frame_summary(rows,**{"identity":KEY,"begin_s":0.,"stop_s":.4,"max_gap_s":.3,**kwargs})
+E   AttributeError: module 'dn_sca_tus.full_network.body' has no attribute 'frame_summary'
+__________ test_visibility_gaps_do_not_manufacture_stance_time[rows3] __________
+tests/unit/test_full_network_trajectory.py:45: in test_visibility_gaps_do_not_manufacture_stance_time
+    row=report(rows)["LH"]
+tests/unit/test_full_network_trajectory.py:21: in report
+    return body.frame_summary(rows,**{"identity":KEY,"begin_s":0.,"stop_s":.4,"max_gap_s":.3,**kwargs})
+E   AttributeError: module 'dn_sca_tus.full_network.body' has no attribute 'frame_summary'
+__________ test_visibility_gaps_do_not_manufacture_stance_time[rows4] __________
+tests/unit/test_full_network_trajectory.py:45: in test_visibility_gaps_do_not_manufacture_stance_time
+    row=report(rows)["LH"]
+tests/unit/test_full_network_trajectory.py:21: in report
+    return body.frame_summary(rows,**{"identity":KEY,"begin_s":0.,"stop_s":.4,"max_gap_s":.3,**kwargs})
+E   AttributeError: module 'dn_sca_tus.full_network.body' has no attribute 'frame_summary'
+__________________ test_frame_conflicts_are_not_ignored[bad0] __________________
+tests/unit/test_full_network_trajectory.py:59: in test_frame_conflicts_are_not_ignored
+    report([frame(0,0.,1),second])
+tests/unit/test_full_network_trajectory.py:21: in report
+    return body.frame_summary(rows,**{"identity":KEY,"begin_s":0.,"stop_s":.4,"max_gap_s":.3,**kwargs})
+E   AttributeError: module 'dn_sca_tus.full_network.body' has no attribute 'frame_summary'
+__________________ test_frame_conflicts_are_not_ignored[bad1] __________________
+tests/unit/test_full_network_trajectory.py:59: in test_frame_conflicts_are_not_ignored
+    report([frame(0,0.,1),second])
+tests/unit/test_full_network_trajectory.py:21: in report
+    return body.frame_summary(rows,**{"identity":KEY,"begin_s":0.,"stop_s":.4,"max_gap_s":.3,**kwargs})
+E   AttributeError: module 'dn_sca_tus.full_network.body' has no attribute 'frame_summary'
+__________________ test_frame_conflicts_are_not_ignored[bad2] __________________
+tests/unit/test_full_network_trajectory.py:59: in test_frame_conflicts_are_not_ignored
+    report([frame(0,0.,1),second])
+tests/unit/test_full_network_trajectory.py:21: in report
+    return body.frame_summary(rows,**{"identity":KEY,"begin_s":0.,"stop_s":.4,"max_gap_s":.3,**kwargs})
+E   AttributeError: module 'dn_sca_tus.full_network.body' has no attribute 'frame_summary'
+__________________ test_frame_conflicts_are_not_ignored[bad3] __________________
+tests/unit/test_full_network_trajectory.py:59: in test_frame_conflicts_are_not_ignored
+    report([frame(0,0.,1),second])
+tests/unit/test_full_network_trajectory.py:21: in report
+    return body.frame_summary(rows,**{"identity":KEY,"begin_s":0.,"stop_s":.4,"max_gap_s":.3,**kwargs})
+E   AttributeError: module 'dn_sca_tus.full_network.body' has no attribute 'frame_summary'
+__________________ test_frame_conflicts_are_not_ignored[bad4] __________________
+tests/unit/test_full_network_trajectory.py:59: in test_frame_conflicts_are_not_ignored
+    report([frame(0,0.,1),second])
+tests/unit/test_full_network_trajectory.py:21: in report
+    return body.frame_summary(rows,**{"identity":KEY,"begin_s":0.,"stop_s":.4,"max_gap_s":.3,**kwargs})
+E   AttributeError: module 'dn_sca_tus.full_network.body' has no attribute 'frame_summary'
+__________________ test_frame_conflicts_are_not_ignored[bad5] __________________
+tests/unit/test_full_network_trajectory.py:59: in test_frame_conflicts_are_not_ignored
+    report([frame(0,0.,1),second])
+tests/unit/test_full_network_trajectory.py:21: in report
+    return body.frame_summary(rows,**{"identity":KEY,"begin_s":0.,"stop_s":.4,"max_gap_s":.3,**kwargs})
+E   AttributeError: module 'dn_sca_tus.full_network.body' has no attribute 'frame_summary'
+__________________ test_frame_conflicts_are_not_ignored[bad6] __________________
+tests/unit/test_full_network_trajectory.py:59: in test_frame_conflicts_are_not_ignored
+    report([frame(0,0.,1),second])
+tests/unit/test_full_network_trajectory.py:21: in report
+    return body.frame_summary(rows,**{"identity":KEY,"begin_s":0.,"stop_s":.4,"max_gap_s":.3,**kwargs})
+E   AttributeError: module 'dn_sca_tus.full_network.body' has no attribute 'frame_summary'
+__________________ test_frame_conflicts_are_not_ignored[bad7] __________________
+tests/unit/test_full_network_trajectory.py:59: in test_frame_conflicts_are_not_ignored
+    report([frame(0,0.,1),second])
+tests/unit/test_full_network_trajectory.py:21: in report
+    return body.frame_summary(rows,**{"identity":KEY,"begin_s":0.,"stop_s":.4,"max_gap_s":.3,**kwargs})
+E   AttributeError: module 'dn_sca_tus.full_network.body' has no attribute 'frame_summary'
+__________________ test_frame_conflicts_are_not_ignored[bad8] __________________
+tests/unit/test_full_network_trajectory.py:59: in test_frame_conflicts_are_not_ignored
+    report([frame(0,0.,1),second])
+tests/unit/test_full_network_trajectory.py:21: in report
+    return body.frame_summary(rows,**{"identity":KEY,"begin_s":0.,"stop_s":.4,"max_gap_s":.3,**kwargs})
+E   AttributeError: module 'dn_sca_tus.full_network.body' has no attribute 'frame_summary'
+__________________ test_frame_conflicts_are_not_ignored[bad9] __________________
+tests/unit/test_full_network_trajectory.py:59: in test_frame_conflicts_are_not_ignored
+    report([frame(0,0.,1),second])
+tests/unit/test_full_network_trajectory.py:21: in report
+    return body.frame_summary(rows,**{"identity":KEY,"begin_s":0.,"stop_s":.4,"max_gap_s":.3,**kwargs})
+E   AttributeError: module 'dn_sca_tus.full_network.body' has no attribute 'frame_summary'
+_________________ test_frame_conflicts_are_not_ignored[bad10] __________________
+tests/unit/test_full_network_trajectory.py:59: in test_frame_conflicts_are_not_ignored
+    report([frame(0,0.,1),second])
+tests/unit/test_full_network_trajectory.py:21: in report
+    return body.frame_summary(rows,**{"identity":KEY,"begin_s":0.,"stop_s":.4,"max_gap_s":.3,**kwargs})
+E   AttributeError: module 'dn_sca_tus.full_network.body' has no attribute 'frame_summary'
+_________________ test_frame_conflicts_are_not_ignored[bad11] __________________
+tests/unit/test_full_network_trajectory.py:59: in test_frame_conflicts_are_not_ignored
+    report([frame(0,0.,1),second])
+tests/unit/test_full_network_trajectory.py:21: in report
+    return body.frame_summary(rows,**{"identity":KEY,"begin_s":0.,"stop_s":.4,"max_gap_s":.3,**kwargs})
+E   AttributeError: module 'dn_sca_tus.full_network.body' has no attribute 'frame_summary'
+_________________ test_frame_conflicts_are_not_ignored[bad12] __________________
+tests/unit/test_full_network_trajectory.py:59: in test_frame_conflicts_are_not_ignored
+    report([frame(0,0.,1),second])
+tests/unit/test_full_network_trajectory.py:21: in report
+    return body.frame_summary(rows,**{"identity":KEY,"begin_s":0.,"stop_s":.4,"max_gap_s":.3,**kwargs})
+E   AttributeError: module 'dn_sca_tus.full_network.body' has no attribute 'frame_summary'
+_________________ test_frame_conflicts_are_not_ignored[bad13] __________________
+tests/unit/test_full_network_trajectory.py:59: in test_frame_conflicts_are_not_ignored
+    report([frame(0,0.,1),second])
+tests/unit/test_full_network_trajectory.py:21: in report
+    return body.frame_summary(rows,**{"identity":KEY,"begin_s":0.,"stop_s":.4,"max_gap_s":.3,**kwargs})
+E   AttributeError: module 'dn_sca_tus.full_network.body' has no attribute 'frame_summary'
+_________________ test_frame_conflicts_are_not_ignored[bad14] __________________
+tests/unit/test_full_network_trajectory.py:59: in test_frame_conflicts_are_not_ignored
+    report([frame(0,0.,1),second])
+tests/unit/test_full_network_trajectory.py:21: in report
+    return body.frame_summary(rows,**{"identity":KEY,"begin_s":0.,"stop_s":.4,"max_gap_s":.3,**kwargs})
+E   AttributeError: module 'dn_sca_tus.full_network.body' has no attribute 'frame_summary'
+_________________ test_frame_conflicts_are_not_ignored[bad15] __________________
+tests/unit/test_full_network_trajectory.py:59: in test_frame_conflicts_are_not_ignored
+    report([frame(0,0.,1),second])
+tests/unit/test_full_network_trajectory.py:21: in report
+    return body.frame_summary(rows,**{"identity":KEY,"begin_s":0.,"stop_s":.4,"max_gap_s":.3,**kwargs})
+E   AttributeError: module 'dn_sca_tus.full_network.body' has no attribute 'frame_summary'
+_________________ test_frame_conflicts_are_not_ignored[bad16] __________________
+tests/unit/test_full_network_trajectory.py:59: in test_frame_conflicts_are_not_ignored
+    report([frame(0,0.,1),second])
+tests/unit/test_full_network_trajectory.py:21: in report
+    return body.frame_summary(rows,**{"identity":KEY,"begin_s":0.,"stop_s":.4,"max_gap_s":.3,**kwargs})
+E   AttributeError: module 'dn_sca_tus.full_network.body' has no attribute 'frame_summary'
+_________________ test_frame_conflicts_are_not_ignored[bad17] __________________
+tests/unit/test_full_network_trajectory.py:59: in test_frame_conflicts_are_not_ignored
+    report([frame(0,0.,1),second])
+tests/unit/test_full_network_trajectory.py:21: in report
+    return body.frame_summary(rows,**{"identity":KEY,"begin_s":0.,"stop_s":.4,"max_gap_s":.3,**kwargs})
+E   AttributeError: module 'dn_sca_tus.full_network.body' has no attribute 'frame_summary'
+_________________ test_frame_conflicts_are_not_ignored[bad18] __________________
+tests/unit/test_full_network_trajectory.py:59: in test_frame_conflicts_are_not_ignored
+    report([frame(0,0.,1),second])
+tests/unit/test_full_network_trajectory.py:21: in report
+    return body.frame_summary(rows,**{"identity":KEY,"begin_s":0.,"stop_s":.4,"max_gap_s":.3,**kwargs})
+E   AttributeError: module 'dn_sca_tus.full_network.body' has no attribute 'frame_summary'
+________________ test_valid_frames_across_limbs_share_one_clock ________________
+tests/unit/test_full_network_trajectory.py:65: in test_valid_frames_across_limbs_share_one_clock
+    report([a,frame(0,.2,1,limb="RH")])
+tests/unit/test_full_network_trajectory.py:21: in report
+    return body.frame_summary(rows,**{"identity":KEY,"begin_s":0.,"stop_s":.4,"max_gap_s":.3,**kwargs})
+E   AttributeError: module 'dn_sca_tus.full_network.body' has no attribute 'frame_summary'
+_______________ test_legacy_reader_cannot_upgrade_itself[animal] _______________
+tests/unit/test_full_network_trajectory.py:76: in test_legacy_reader_cannot_upgrade_itself
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________ test_legacy_reader_cannot_upgrade_itself[animal-confirmatory] _________
+tests/unit/test_full_network_trajectory.py:76: in test_legacy_reader_cannot_upgrade_itself
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________ test_legacy_reader_cannot_upgrade_itself[public-neighbor] ___________
+tests/unit/test_full_network_trajectory.py:76: in test_legacy_reader_cannot_upgrade_itself
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________ test_legacy_reader_cannot_upgrade_itself[measured] ______________
+tests/unit/test_full_network_trajectory.py:76: in test_legacy_reader_cannot_upgrade_itself
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_legacy_reader_cannot_upgrade_itself[unverified] _____________
+tests/unit/test_full_network_trajectory.py:76: in test_legacy_reader_cannot_upgrade_itself
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_legacy_reader_rejects_mixed_or_ambiguous_rows[A,0,LH,0,2,1\nB,1,LH,0,2,0\n] _
+tests/unit/test_full_network_trajectory.py:84: in test_legacy_reader_rejects_mixed_or_ambiguous_rows
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_legacy_reader_rejects_mixed_or_ambiguous_rows[A,0,LH,0,2,1\nA,0,LH,0,2,0\n] _
+tests/unit/test_full_network_trajectory.py:84: in test_legacy_reader_rejects_mixed_or_ambiguous_rows
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_legacy_reader_rejects_mixed_or_ambiguous_rows[A,1,LH,0,2,1\nA,0,LH,0,2,0\n] _
+tests/unit/test_full_network_trajectory.py:84: in test_legacy_reader_rejects_mixed_or_ambiguous_rows
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_legacy_reader_rejects_mixed_or_ambiguous_rows[A,0,LH,0,2,1,additional\n] _
+tests/unit/test_full_network_trajectory.py:84: in test_legacy_reader_rejects_mixed_or_ambiguous_rows
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________ test_legacy_splits_cannot_override_the_cohort _________________
+tests/unit/test_full_network_trajectory.py:90: in test_legacy_splits_cannot_override_the_cohort
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_trajectory.py::test_contact_is_a_duration_ratio
+FAILED tests/unit/test_full_network_trajectory.py::test_visibility_gaps_do_not_manufacture_stance_time[rows0]
+FAILED tests/unit/test_full_network_trajectory.py::test_visibility_gaps_do_not_manufacture_stance_time[rows1]
+FAILED tests/unit/test_full_network_trajectory.py::test_visibility_gaps_do_not_manufacture_stance_time[rows2]
+FAILED tests/unit/test_full_network_trajectory.py::test_visibility_gaps_do_not_manufacture_stance_time[rows3]
+FAILED tests/unit/test_full_network_trajectory.py::test_visibility_gaps_do_not_manufacture_stance_time[rows4]
+FAILED tests/unit/test_full_network_trajectory.py::test_frame_conflicts_are_not_ignored[bad0]
+FAILED tests/unit/test_full_network_trajectory.py::test_frame_conflicts_are_not_ignored[bad1]
+FAILED tests/unit/test_full_network_trajectory.py::test_frame_conflicts_are_not_ignored[bad2]
+FAILED tests/unit/test_full_network_trajectory.py::test_frame_conflicts_are_not_ignored[bad3]
+FAILED tests/unit/test_full_network_trajectory.py::test_frame_conflicts_are_not_ignored[bad4]
+FAILED tests/unit/test_full_network_trajectory.py::test_frame_conflicts_are_not_ignored[bad5]
+FAILED tests/unit/test_full_network_trajectory.py::test_frame_conflicts_are_not_ignored[bad6]
+FAILED tests/unit/test_full_network_trajectory.py::test_frame_conflicts_are_not_ignored[bad7]
+FAILED tests/unit/test_full_network_trajectory.py::test_frame_conflicts_are_not_ignored[bad8]
+FAILED tests/unit/test_full_network_trajectory.py::test_frame_conflicts_are_not_ignored[bad9]
+FAILED tests/unit/test_full_network_trajectory.py::test_frame_conflicts_are_not_ignored[bad10]
+FAILED tests/unit/test_full_network_trajectory.py::test_frame_conflicts_are_not_ignored[bad11]
+FAILED tests/unit/test_full_network_trajectory.py::test_frame_conflicts_are_not_ignored[bad12]
+FAILED tests/unit/test_full_network_trajectory.py::test_frame_conflicts_are_not_ignored[bad13]
+FAILED tests/unit/test_full_network_trajectory.py::test_frame_conflicts_are_not_ignored[bad14]
+FAILED tests/unit/test_full_network_trajectory.py::test_frame_conflicts_are_not_ignored[bad15]
+FAILED tests/unit/test_full_network_trajectory.py::test_frame_conflicts_are_not_ignored[bad16]
+FAILED tests/unit/test_full_network_trajectory.py::test_frame_conflicts_are_not_ignored[bad17]
+FAILED tests/unit/test_full_network_trajectory.py::test_frame_conflicts_are_not_ignored[bad18]
+FAILED tests/unit/test_full_network_trajectory.py::test_valid_frames_across_limbs_share_one_clock
+FAILED tests/unit/test_full_network_trajectory.py::test_legacy_reader_cannot_upgrade_itself[animal]
+FAILED tests/unit/test_full_network_trajectory.py::test_legacy_reader_cannot_upgrade_itself[animal-confirmatory]
+FAILED tests/unit/test_full_network_trajectory.py::test_legacy_reader_cannot_upgrade_itself[public-neighbor]
+FAILED tests/unit/test_full_network_trajectory.py::test_legacy_reader_cannot_upgrade_itself[measured]
+FAILED tests/unit/test_full_network_trajectory.py::test_legacy_reader_cannot_upgrade_itself[unverified]
+FAILED tests/unit/test_full_network_trajectory.py::test_legacy_reader_rejects_mixed_or_ambiguous_rows[A,0,LH,0,2,1\nB,1,LH,0,2,0\n]
+FAILED tests/unit/test_full_network_trajectory.py::test_legacy_reader_rejects_mixed_or_ambiguous_rows[A,0,LH,0,2,1\nA,0,LH,0,2,0\n]
+FAILED tests/unit/test_full_network_trajectory.py::test_legacy_reader_rejects_mixed_or_ambiguous_rows[A,1,LH,0,2,1\nA,0,LH,0,2,0\n]
+FAILED tests/unit/test_full_network_trajectory.py::test_legacy_reader_rejects_mixed_or_ambiguous_rows[A,0,LH,0,2,1,additional\n]
+FAILED tests/unit/test_full_network_trajectory.py::test_legacy_splits_cannot_override_the_cohort
+36 failed in 0.51s
