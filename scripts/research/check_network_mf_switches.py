@@ -215,17 +215,31 @@ BRIDGE = HERE/"bridge_01"
 HASHES[BRIDGE] = "f95d2e305cf0d3b28e7eb85ebd666fdc2ef41ff082b4ca9e2928ebad02d554b5"
 
 
+def port_differences(x,y,kind):
+    """Do not let a small absolute error hide a missing or spurious positive."""
+    require(x.shape==y.shape and np.isfinite(x).all() and np.all(x>=0),"port shape or value")
+    delta = np.abs(x-y)/np.maximum(1.,np.abs(y))
+    presence = (x>0)!=(y>0)
+    failures = presence|(delta>1.e-10)
+    if kind=="arrivals":
+        failures[:,:,0] |= x[:,:,0]!=y[:,:,0]
+    entries = []
+    for gid,port,k in np.argwhere(failures):
+        pos = gid,port,k
+        entries.append(dict(kind=kind,gid=int(gid),port=int(port),column=int(k),
+            reference=float(x[pos]),native=float(y[pos]),presence_failure=bool(presence[pos]),
+            scaled_error=float(delta[pos])))
+    return float(np.max(delta)),entries
+
+
 def observations(path,r,events,hits,alpha):
     with np.load(path,allow_pickle=False) as z:
         require(np.array_equal(z["events"],events), "raster changed")
         stats,delivered,arrivals = z["stats"],z["delivered"],z["arrivals"]
         archive.check_ports(r,stats,delivered,arrivals,STEP,1000,2000)
-        errors = []
-        for x,y in ((hits,arrivals[0]),(alpha,delivered[0,:,:,1:3])):
-            require(x.shape==y.shape and np.array_equal(x>0,y>0),"port presence or shape")
-            errors.append(float(np.max(np.abs(x-y)/np.maximum(1.,np.abs(y)))))
-        require(np.array_equal(hits[:,:,0],arrivals[0,:,:,0]) and max(errors)<=1e-10,"port mismatch")
-        return max(errors)
+        e0,f0 = port_differences(hits,arrivals[0],"arrivals")
+        e1,f1 = port_differences(alpha,delivered[0,:,:,1:3],"delivered")
+        return max(e0,e1),f0+f1
 
 
 def one_trial(src,key,r,path,drive,bits,graph,groups,edges,paths,params,fp_hash,commands,detached,old_rows):
@@ -247,8 +261,9 @@ def one_trial(src,key,r,path,drive,bits,graph,groups,edges,paths,params,fp_hash,
             v.append(dict(**meta,start_ms=a*STEP,stop_ms=b*STEP,**row))
     ref_type = "legacy_raster_only"
     deviation = None
+    failed = []
     if bits not in ANCHORS:
-        deviation = observations(path,r,ev,*obs)
+        deviation,failed = observations(path,r,ev,*obs)
         ref_type = "new_observer"
     elif bits in ("1111","0111"):
         p = BRIDGE/(drive+"_"+bits)
@@ -260,14 +275,17 @@ def one_trial(src,key,r,path,drive,bits,graph,groups,edges,paths,params,fp_hash,
                 observed["terminal_window_ms"]==[1000.,2000.] and
                 observed["numerics"]["membrane_solver"]=="euler","ineligible active bridge")
         pathaudit.verify_events(observed,ev,graph,groups)
-        deviation = observations(p/"ports.npz",observed,ev,*obs)
+        deviation,failed = observations(p/"ports.npz",observed,ev,*obs)
         ref_type = "new_port_observer_on_old_raster"
     check = dict(**meta,n_events=len(ev),spike_sha256=r["spike_sha256"],commands=commands[0],
                  expanded_commands=commands[1] if deviation is not None else None,
                  cell_sha256=fp_hash,synapse_sha256=r["graph"]["effective_synapses_sha256"],
                  reference=ref_type,max_scaled_error=deviation,
-                 passive_granule_exact=bits[1]=="0" or None)
-    return ids,check,v,{span:score_window(ev,2576,*span,STEP) for span in SPANS}
+                 passive_granule_exact=bits[1]=="0" or None,
+                 strict_port_ok=not failed if deviation is not None else None,
+                 failed_values=len(failed) if deviation is not None else None)
+    return (ids,check,v,{span:score_window(ev,2576,*span,STEP) for span in SPANS},
+            [dict(**meta,**row) for row in failed])
 
 
 def audit(out,src,digest):
@@ -292,18 +310,21 @@ def audit(out,src,digest):
                 first_ms=t*STEP,period_ms=d*STEP,initial_mV=fp[i,10],bias_pA=fp[i,6]) for
                 i,t,d in zip(granule,first,cycle)])
     all_cells,packets,checks,paths_out,control = {},{},{},[],[]
+    failures = []
     for drive in DRIVES:
         commands = input_bytes(drive)
         for bits in CELLS:
             key,r,path = locate(src,drive,bits)
-            sig,check,v,scores = one_trial(src,key,r,path,drive,bits,graph,groups,edges,paths,
+            sig,check,v,scores,errors = one_trial(src,key,r,path,drive,bits,graph,groups,edges,paths,
                                            params,fp_hash,commands,ref,old)
+            failures.extend(errors)
             all_cells[drive,bits] = sig
             packets[drive,bits] = scores
             checks[drive,bits] = check
             paths_out.extend(v)
             print(key,len(v),check["max_scaled_error"],flush=True)
     write_table(out/"checks.csv",list(checks.values()))
+    save(out/"port_failures.json",failures)
     write_table(out/"paths.csv",paths_out)
     good = verify_bridge(all_cells,control)
     write_table(out/"controls.csv",control)
@@ -323,16 +344,21 @@ def audit(out,src,digest):
     require(len(main)==2*2*2*7 and len(summary)==22*32*3 and len(contrasts)==2*3*2*66*14,
             "incomplete factorial table")
     write_table(out/"primary.csv",main)
-    verify = dict(context(__file__,HERE/"mf_protocol.md",HERE/"bridge_protocol.md",tables.__file__,
+    covered = [r for r in checks.values() if r["strict_port_ok"] is not None]
+    require(len(covered)==28,"unexpected number of observed cases")
+    verify = dict(context(__file__,HERE/"mf_protocol.md",HERE/"bridge_protocol.md",
+                  HERE/"tail_protocol.md",tables.__file__,
                   archive.__file__,pathaudit.__file__,archive.ARCHIVE,
                   *(p/"sha256.json" for p in [*HASHES,src])),checked_file_counts=audited,
         controls=len(control),new_conditions=24,reused_conditions=8,active_bridge_cases=4,
-        simulations_executed=0,complete_conditions=len(checks),matched_port_archives=28,
+        simulations_executed=0,complete_conditions=len(checks),checked_port_archives=len(covered),
+        matched_port_archives=sum(r["strict_port_ok"] for r in covered),port_failure_count=len(failures),
+        strict_port_checks_passed=not failures,spike_controls_passed=good,
         reconstructed_from_raster_only=4,passive_granule_spikes_per_B0_run=len(ref),
         passive_granule_gids=len(granule),B0_runs=16,paths_by_window=len(paths_out),
         max_scaled_error=max(r["max_scaled_error"] for r in checks.values() if not r["bits"] in ("1100","0100")),
         population_rows=len(summary),contrast_rows=len(contrasts),primary_rows=len(main),
-        checks_passed=True,all_seeds_validated=False,trajectory_convergence_verified=False,
+        checks_passed=good and not failures,all_seeds_validated=False,trajectory_convergence_verified=False,
         mechanistic_identification=False,spontaneous_animal_prediction=False)
     save(out/"receipt.json",verify)
     index(out)
@@ -340,6 +366,7 @@ def audit(out,src,digest):
     for r in main:
         if r["metric"]=="firing_rate_hz":
             print(r["drive"],r["population"],r["term"],r["pattern"],r["value"])
+    return verify
 
 
 if __name__=="__main__":
@@ -348,4 +375,6 @@ if __name__=="__main__":
     parser.add_argument("--sha256",required=True)
     parser.add_argument("--output",type=Path,required=True)
     args = parser.parse_args()
-    audit(fresh(args.output),args.source,args.sha256)
+    receipt = audit(fresh(args.output),args.source,args.sha256)
+    if not receipt["checks_passed"]:
+        raise SystemExit(f"Strict port audit failed for {receipt['port_failure_count']} values")

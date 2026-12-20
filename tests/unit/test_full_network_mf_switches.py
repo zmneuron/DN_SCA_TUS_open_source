@@ -56,3 +56,20 @@ def test_reject_one_hidden_spike_mismatch_across_version():
     assert check.verify_bridge(z,[])
     z["driven","1100"]["outside_relays"]="another"
     assert not check.verify_bridge(z,[])
+
+
+def test_preserve_nonzero_history_and_strict_count_failures():
+    native = np.zeros((3,3,2))
+    expected = native.copy()
+    assert check.port_differences(expected,native,"delivered")== (0.,[])
+    native[0,0,1] = float.fromhex("0x1p-1074")
+    expected[1,0,1] = 4.94e-320
+    native[2,0,0],expected[2,0,0] = 2**40,2**40-1
+    error,rows = check.port_differences(expected,native,"arrivals")
+    assert error<1.e-10
+    assert [r["presence_failure"] for r in rows]==[True,True,False]
+    assert [r["gid"] for r in rows]==[0,1,2]
+    expected[0,0,1] = 1.
+    assert check.port_differences(expected,native,"delivered")[1][0]["scaled_error"]==1.
+    with pytest.raises(ValueError):
+        check.port_differences(expected[:2],native,"delivered")
