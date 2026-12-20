@@ -76,6 +76,10 @@ def logical(rows):
         for k,pair in value["limits"].items():
             x = list(map(int,(row[k] for row in subset)))
             check(pair==[min(x),max(x)],"range "+k)
+    for p,group in zip(inv["source_table"],inv["populations"],strict=True):
+        check(p["generated_body_feedback"] is False and type(p["base_min"]) is float and
+              type(p["base_max"]) is float and type(p["units_without_incoming"]) is int and
+              all(type(p[k]) is type(v) and p[k]==v for k,v in group.items()),"input types")
     check(sum(p["count"] for p in inv["source_table"])==2576 and
           sum(p["outgoing_addresses"] for p in inv["source_table"])==70876 and
           inv["pathway_activity"]["unused_intact_ids"]==[19,44],"address scope")
@@ -95,6 +99,8 @@ def run(aliases):
     print("checked pinned entries",len(rows),"links",len(links),"unique",len(set(links)),"aliases",aliases)
     # Field-level errors, independently of the outer immutable hash.
     bad_values = (
+        ((0,"source_table",0,"count"),"100"),
+        ((0,"source_table",0,"generated_body_feedback"),"False"),
         ((0,"pathway_activity","reference","entry_full","limits","active_paths"),[50,50]),
         ((0,"pathway_activity","unused_intact_ids"),[]),
         ((1,"receipts",1,"behavior","valid_steps"),12),

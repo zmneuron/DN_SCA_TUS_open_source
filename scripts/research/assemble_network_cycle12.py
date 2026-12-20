@@ -205,13 +205,16 @@ def assemble(out):
              *(d/"sha256.json" for d in FIXED),*(d/"SHA256SUMS" for d in LISTS))
     meta = dict(assembly_base=provenance["git_base"],evidence_label="engineering",biological_validation=False,
                 origin_and_counts=ref(W/"inventory_01/receipt.json"),prior_aliases=ref(HISTORY/"SHA256SUMS"))
+    table = census.populations(inv)
+    require([{k:str(v) for k,v in row.items()} for row in table]==census.table(W/"inventory_01/populations.csv"),
+            "typed input sources disagree with recorded text")
     save(out/NAMES[0],dict(inv,maintenance=meta,archived_original=ref(census.NEW/NAMES[0]),
         supporting=refs("entry_01/backend.npz","entry_check_01/receipt.json","entry_check_01/pathways.csv",
             "entry_check_01/arrivals.csv","inventory_01/pathways.csv",
             "inventory_01/populations.csv","inventory_01/windows.csv","path_01/paths.csv",
             "path_01/receipt.json","history/backend_inventory.json")+
             [ref(RESEARCH/"cycle_11/mf_peer/mf_origin_review_zh.md")],
-        pathway_activity=report["activity"],source_table=census.table(W/"inventory_01/populations.csv"),
+        pathway_activity=report["activity"],source_table=table,
         address_count_scope="Address rows include 448 disabled IO rows. MF to PC is a legacy granule proxy.",
         delivery_scope="IO self-population pathway disabled. Golgi lacks graph inputs. Encoders lack generated feedback."))
     save(out/NAMES[1],dict(smoke,maintenance=meta,independent_check=True,passed=True,
