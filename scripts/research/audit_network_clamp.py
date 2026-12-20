@@ -173,10 +173,10 @@ def case(folder,kind):
                 passed=redacted and all(x==1. for x in scores.values()) and len(packet["rows"])==4)
 
 
-def run(folder):
-    folder=fresh(folder)
+def run(folder, *, controls_only=False):
+    folder=fresh(folder).resolve()
     results={}
-    for name in ("valid","threshold","unit"):
+    for name in (("threshold","unit") if controls_only else ("valid","threshold","unit")):
         results[name]=case(folder,name)
         save(folder/name/"case.json",results[name])
         print(name,results[name].get("error",""),results[name]["passed"],flush=True)
@@ -184,7 +184,7 @@ def run(folder):
     save(folder/"receipt.json",dict(context(__file__,D/"clamp_protocol.md",
         Path(__file__).with_name("audit_network_conditional.py")),cases=results,seed=20261219,
         scope="synthetic threshold and unit examples, no network prediction",passed=ok,
-        external_separation_verified=False,acquisition_verified=False))
+        controls_only=controls_only,external_separation_verified=False,acquisition_verified=False))
     index(folder)
     return int(not ok)
 
@@ -192,4 +192,6 @@ def run(folder):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output",type=Path,required=True)
-    raise SystemExit(run(p.parse_args().output))
+    p.add_argument("--controls-only",action="store_true")
+    args=p.parse_args()
+    raise SystemExit(run(args.output,controls_only=args.controls_only))
