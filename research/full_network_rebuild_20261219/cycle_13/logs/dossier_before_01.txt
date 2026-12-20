@@ -1,0 +1,352 @@
+None failures ['undeclared sample modality']
+status=1
+FFFFF..FF...F......F......F...FFFFFFFFFFFFFFFFFFFFFFFFFF.                [100%]
+=================================== FAILURES ===================================
+_______________ test_individual_constraint_from_csv[capacitance] _______________
+tests/unit/test_full_network_dossier.py:23: in test_individual_constraint_from_csv
+    summary = review(tmp_path, reg, dossier(reg, [metric]))
+scripts/research/audit_network_dossier.py:92: in review
+    return load_subtype_intake(path, registry=registry).receipt()
+src/dn_sca_tus/full_network/disease.py:226: in load_subtype_intake
+    samples = _training_inputs(row["input_measurements"], registry, subjects, row["preparation"], missing)
+src/dn_sca_tus/full_network/disease.py:180: in _training_inputs
+    raise ValueError("unregistered measurement, unit or constraint")
+E   ValueError: unregistered measurement, unit or constraint
+____________ test_individual_constraint_from_csv[input_resistance] _____________
+tests/unit/test_full_network_dossier.py:23: in test_individual_constraint_from_csv
+    summary = review(tmp_path, reg, dossier(reg, [metric]))
+scripts/research/audit_network_dossier.py:92: in review
+    return load_subtype_intake(path, registry=registry).receipt()
+src/dn_sca_tus/full_network/disease.py:226: in load_subtype_intake
+    samples = _training_inputs(row["input_measurements"], registry, subjects, row["preparation"], missing)
+src/dn_sca_tus/full_network/disease.py:180: in _training_inputs
+    raise ValueError("unregistered measurement, unit or constraint")
+E   ValueError: unregistered measurement, unit or constraint
+______________ test_individual_constraint_from_csv[time_constant] ______________
+tests/unit/test_full_network_dossier.py:23: in test_individual_constraint_from_csv
+    summary = review(tmp_path, reg, dossier(reg, [metric]))
+scripts/research/audit_network_dossier.py:92: in review
+    return load_subtype_intake(path, registry=registry).receipt()
+src/dn_sca_tus/full_network/disease.py:226: in load_subtype_intake
+    samples = _training_inputs(row["input_measurements"], registry, subjects, row["preparation"], missing)
+src/dn_sca_tus/full_network/disease.py:180: in _training_inputs
+    raise ValueError("unregistered measurement, unit or constraint")
+E   ValueError: unregistered measurement, unit or constraint
+________________ test_individual_constraint_from_csv[threshold] ________________
+tests/unit/test_full_network_dossier.py:21: in test_individual_constraint_from_csv
+    reg = subset(tmp_path, metric)
+tests/unit/test_full_network_dossier.py:16: in subset
+    return files(tmp_path, animals, [row for row in samples if row["sample_id"] in ids])
+scripts/research/audit_network_dossier.py:67: in files
+    return load_registry(folder/"animals.csv", folder/"samples.csv", evidence_label="synthetic")
+src/dn_sca_tus/full_network/measurements.py:70: in load_registry
+    raise ValueError("undeclared sample modality")
+E   ValueError: undeclared sample modality
+________________ test_individual_constraint_from_csv[fi_curve] _________________
+tests/unit/test_full_network_dossier.py:23: in test_individual_constraint_from_csv
+    summary = review(tmp_path, reg, dossier(reg, [metric]))
+scripts/research/audit_network_dossier.py:92: in review
+    return load_subtype_intake(path, registry=registry).receipt()
+src/dn_sca_tus/full_network/disease.py:226: in load_subtype_intake
+    samples = _training_inputs(row["input_measurements"], registry, subjects, row["preparation"], missing)
+src/dn_sca_tus/full_network/disease.py:180: in _training_inputs
+    raise ValueError("unregistered measurement, unit or constraint")
+E   ValueError: unregistered measurement, unit or constraint
+______________ test_seven_constraints_from_two_units_one_subject _______________
+tests/unit/test_full_network_dossier.py:30: in test_seven_constraints_from_two_units_one_subject
+    reg = subset(tmp_path, *CASES)
+tests/unit/test_full_network_dossier.py:16: in subset
+    return files(tmp_path, animals, [row for row in samples if row["sample_id"] in ids])
+scripts/research/audit_network_dossier.py:67: in files
+    return load_registry(folder/"animals.csv", folder/"samples.csv", evidence_label="synthetic")
+src/dn_sca_tus/full_network/measurements.py:70: in load_registry
+    raise ValueError("undeclared sample modality")
+E   ValueError: undeclared sample modality
+________________ test_same_local_cell_name_in_distinct_animals _________________
+tests/unit/test_full_network_dossier.py:49: in test_same_local_cell_name_in_distinct_animals
+    reg = files(tmp_path, animals, samples)
+scripts/research/audit_network_dossier.py:67: in files
+    return load_registry(folder/"animals.csv", folder/"samples.csv", evidence_label="synthetic")
+src/dn_sca_tus/full_network/measurements.py:70: in load_registry
+    raise ValueError("undeclared sample modality")
+E   ValueError: undeclared sample modality
+____________ test_each_constraint_rejects_mismatch[unit-threshold] _____________
+tests/unit/test_full_network_dossier.py:62: in test_each_constraint_rejects_mismatch
+    reg = subset(tmp_path, metric)
+tests/unit/test_full_network_dossier.py:16: in subset
+    return files(tmp_path, animals, [row for row in samples if row["sample_id"] in ids])
+scripts/research/audit_network_dossier.py:67: in files
+    return load_registry(folder/"animals.csv", folder/"samples.csv", evidence_label="synthetic")
+src/dn_sca_tus/full_network/measurements.py:70: in load_registry
+    raise ValueError("undeclared sample modality")
+E   ValueError: undeclared sample modality
+_________ test_each_constraint_rejects_mismatch[constraint-threshold] __________
+tests/unit/test_full_network_dossier.py:62: in test_each_constraint_rejects_mismatch
+    reg = subset(tmp_path, metric)
+tests/unit/test_full_network_dossier.py:16: in subset
+    return files(tmp_path, animals, [row for row in samples if row["sample_id"] in ids])
+scripts/research/audit_network_dossier.py:67: in files
+    return load_registry(folder/"animals.csv", folder/"samples.csv", evidence_label="synthetic")
+src/dn_sca_tus/full_network/measurements.py:70: in load_registry
+    raise ValueError("undeclared sample modality")
+E   ValueError: undeclared sample modality
+__________ test_each_constraint_rejects_mismatch[modality-threshold] ___________
+tests/unit/test_full_network_dossier.py:62: in test_each_constraint_rejects_mismatch
+    reg = subset(tmp_path, metric)
+tests/unit/test_full_network_dossier.py:16: in subset
+    return files(tmp_path, animals, [row for row in samples if row["sample_id"] in ids])
+scripts/research/audit_network_dossier.py:67: in files
+    return load_registry(folder/"animals.csv", folder/"samples.csv", evidence_label="synthetic")
+src/dn_sca_tus/full_network/measurements.py:70: in load_registry
+    raise ValueError("undeclared sample modality")
+E   ValueError: undeclared sample modality
+_______________ test_no_ambiguous_in_memory_shortcut[threshold] ________________
+tests/unit/test_full_network_dossier.py:85: in test_no_ambiguous_in_memory_shortcut
+    with pytest.raises(ValueError, match="measurement|constraint|component"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________ test_no_ambiguous_in_memory_shortcut[capacitance] _______________
+tests/unit/test_full_network_dossier.py:85: in test_no_ambiguous_in_memory_shortcut
+    with pytest.raises(ValueError, match="measurement|constraint|component"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________ test_no_ambiguous_in_memory_shortcut[input_resistance] ____________
+tests/unit/test_full_network_dossier.py:85: in test_no_ambiguous_in_memory_shortcut
+    with pytest.raises(ValueError, match="measurement|constraint|component"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_no_ambiguous_in_memory_shortcut[time_constant] ______________
+tests/unit/test_full_network_dossier.py:85: in test_no_ambiguous_in_memory_shortcut
+    with pytest.raises(ValueError, match="measurement|constraint|component"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________ test_no_ambiguous_in_memory_shortcut[fi_curve] ________________
+tests/unit/test_full_network_dossier.py:85: in test_no_ambiguous_in_memory_shortcut
+    with pytest.raises(ValueError, match="measurement|constraint|component"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________________ test_no_ambiguous_in_memory_shortcut[epsc] __________________
+tests/unit/test_full_network_dossier.py:85: in test_no_ambiguous_in_memory_shortcut
+    with pytest.raises(ValueError, match="measurement|constraint|component"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________________ test_no_ambiguous_in_memory_shortcut[ipsc] __________________
+tests/unit/test_full_network_dossier.py:85: in test_no_ambiguous_in_memory_shortcut
+    with pytest.raises(ValueError, match="measurement|constraint|component"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________ test_rebinding_valid_digest_is_insufficient[epsc-inh] _____________
+tests/unit/test_full_network_dossier.py:94: in test_rebinding_valid_digest_is_insufficient
+    reg = subset(tmp_path, *CASES)
+tests/unit/test_full_network_dossier.py:16: in subset
+    return files(tmp_path, animals, [row for row in samples if row["sample_id"] in ids])
+scripts/research/audit_network_dossier.py:67: in files
+    return load_registry(folder/"animals.csv", folder/"samples.csv", evidence_label="synthetic")
+src/dn_sca_tus/full_network/measurements.py:70: in load_registry
+    raise ValueError("undeclared sample modality")
+E   ValueError: undeclared sample modality
+____________ test_rebinding_valid_digest_is_insufficient[ipsc-exc] _____________
+tests/unit/test_full_network_dossier.py:94: in test_rebinding_valid_digest_is_insufficient
+    reg = subset(tmp_path, *CASES)
+tests/unit/test_full_network_dossier.py:16: in subset
+    return files(tmp_path, animals, [row for row in samples if row["sample_id"] in ids])
+scripts/research/audit_network_dossier.py:67: in files
+    return load_registry(folder/"animals.csv", folder/"samples.csv", evidence_label="synthetic")
+src/dn_sca_tus/full_network/measurements.py:70: in load_registry
+    raise ValueError("undeclared sample modality")
+E   ValueError: undeclared sample modality
+_________ test_rebinding_valid_digest_is_insufficient[threshold-pass] __________
+tests/unit/test_full_network_dossier.py:94: in test_rebinding_valid_digest_is_insufficient
+    reg = subset(tmp_path, *CASES)
+tests/unit/test_full_network_dossier.py:16: in subset
+    return files(tmp_path, animals, [row for row in samples if row["sample_id"] in ids])
+scripts/research/audit_network_dossier.py:67: in files
+    return load_registry(folder/"animals.csv", folder/"samples.csv", evidence_label="synthetic")
+src/dn_sca_tus/full_network/measurements.py:70: in load_registry
+    raise ValueError("undeclared sample modality")
+E   ValueError: undeclared sample modality
+__________ test_rebinding_valid_digest_is_insufficient[threshold-fi] ___________
+tests/unit/test_full_network_dossier.py:94: in test_rebinding_valid_digest_is_insufficient
+    reg = subset(tmp_path, *CASES)
+tests/unit/test_full_network_dossier.py:16: in subset
+    return files(tmp_path, animals, [row for row in samples if row["sample_id"] in ids])
+scripts/research/audit_network_dossier.py:67: in files
+    return load_registry(folder/"animals.csv", folder/"samples.csv", evidence_label="synthetic")
+src/dn_sca_tus/full_network/measurements.py:70: in load_registry
+    raise ValueError("undeclared sample modality")
+E   ValueError: undeclared sample modality
+__________ test_rebinding_valid_digest_is_insufficient[fi_curve-thr] ___________
+tests/unit/test_full_network_dossier.py:94: in test_rebinding_valid_digest_is_insufficient
+    reg = subset(tmp_path, *CASES)
+tests/unit/test_full_network_dossier.py:16: in subset
+    return files(tmp_path, animals, [row for row in samples if row["sample_id"] in ids])
+scripts/research/audit_network_dossier.py:67: in files
+    return load_registry(folder/"animals.csv", folder/"samples.csv", evidence_label="synthetic")
+src/dn_sca_tus/full_network/measurements.py:70: in load_registry
+    raise ValueError("undeclared sample modality")
+E   ValueError: undeclared sample modality
+________ test_rebinding_valid_digest_is_insufficient[time_constant-fi] _________
+tests/unit/test_full_network_dossier.py:94: in test_rebinding_valid_digest_is_insufficient
+    reg = subset(tmp_path, *CASES)
+tests/unit/test_full_network_dossier.py:16: in subset
+    return files(tmp_path, animals, [row for row in samples if row["sample_id"] in ids])
+scripts/research/audit_network_dossier.py:67: in files
+    return load_registry(folder/"animals.csv", folder/"samples.csv", evidence_label="synthetic")
+src/dn_sca_tus/full_network/measurements.py:70: in load_registry
+    raise ValueError("undeclared sample modality")
+E   ValueError: undeclared sample modality
+____ test_rebinding_valid_digest_is_insufficient[time_constant-held-input] _____
+tests/unit/test_full_network_dossier.py:94: in test_rebinding_valid_digest_is_insufficient
+    reg = subset(tmp_path, *CASES)
+tests/unit/test_full_network_dossier.py:16: in subset
+    return files(tmp_path, animals, [row for row in samples if row["sample_id"] in ids])
+scripts/research/audit_network_dossier.py:67: in files
+    return load_registry(folder/"animals.csv", folder/"samples.csv", evidence_label="synthetic")
+src/dn_sca_tus/full_network/measurements.py:70: in load_registry
+    raise ValueError("undeclared sample modality")
+E   ValueError: undeclared sample modality
+_____ test_rebinding_valid_digest_is_insufficient[time_constant-response] ______
+tests/unit/test_full_network_dossier.py:94: in test_rebinding_valid_digest_is_insufficient
+    reg = subset(tmp_path, *CASES)
+tests/unit/test_full_network_dossier.py:16: in subset
+    return files(tmp_path, animals, [row for row in samples if row["sample_id"] in ids])
+scripts/research/audit_network_dossier.py:67: in files
+    return load_registry(folder/"animals.csv", folder/"samples.csv", evidence_label="synthetic")
+src/dn_sca_tus/full_network/measurements.py:70: in load_registry
+    raise ValueError("undeclared sample modality")
+E   ValueError: undeclared sample modality
+______ test_rebinding_valid_digest_is_insufficient[time_constant-outcome] ______
+tests/unit/test_full_network_dossier.py:94: in test_rebinding_valid_digest_is_insufficient
+    reg = subset(tmp_path, *CASES)
+tests/unit/test_full_network_dossier.py:16: in subset
+    return files(tmp_path, animals, [row for row in samples if row["sample_id"] in ids])
+scripts/research/audit_network_dossier.py:67: in files
+    return load_registry(folder/"animals.csv", folder/"samples.csv", evidence_label="synthetic")
+src/dn_sca_tus/full_network/measurements.py:70: in load_registry
+    raise ValueError("undeclared sample modality")
+E   ValueError: undeclared sample modality
+____________________ test_sources_and_preparation[identity] ____________________
+tests/unit/test_full_network_dossier.py:118: in test_sources_and_preparation
+    reg = files(tmp_path, animals, samples)
+scripts/research/audit_network_dossier.py:67: in files
+    return load_registry(folder/"animals.csv", folder/"samples.csv", evidence_label="synthetic")
+src/dn_sca_tus/full_network/measurements.py:70: in load_registry
+    raise ValueError("undeclared sample modality")
+E   ValueError: undeclared sample modality
+________________ test_sources_and_preparation[shared_original] _________________
+tests/unit/test_full_network_dossier.py:110: in test_sources_and_preparation
+    files(tmp_path, animals, samples)
+scripts/research/audit_network_dossier.py:67: in files
+    return load_registry(folder/"animals.csv", folder/"samples.csv", evidence_label="synthetic")
+src/dn_sca_tus/full_network/measurements.py:70: in load_registry
+    raise ValueError("undeclared sample modality")
+E   ValueError: undeclared sample modality
+
+During handling of the above exception, another exception occurred:
+tests/unit/test_full_network_dossier.py:109: in test_sources_and_preparation
+    with pytest.raises(ValueError, match="duplicate source"):
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'duplicate source'
+E    Input: 'undeclared sample modality'
+_________________ test_sources_and_preparation[shared_export] __________________
+tests/unit/test_full_network_dossier.py:110: in test_sources_and_preparation
+    files(tmp_path, animals, samples)
+scripts/research/audit_network_dossier.py:67: in files
+    return load_registry(folder/"animals.csv", folder/"samples.csv", evidence_label="synthetic")
+src/dn_sca_tus/full_network/measurements.py:70: in load_registry
+    raise ValueError("undeclared sample modality")
+E   ValueError: undeclared sample modality
+
+During handling of the above exception, another exception occurred:
+tests/unit/test_full_network_dossier.py:109: in test_sources_and_preparation
+    with pytest.raises(ValueError, match="duplicate source"):
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'duplicate source'
+E    Input: 'undeclared sample modality'
+__________________ test_sources_and_preparation[preparation] ___________________
+tests/unit/test_full_network_dossier.py:118: in test_sources_and_preparation
+    reg = files(tmp_path, animals, samples)
+scripts/research/audit_network_dossier.py:67: in files
+    return load_registry(folder/"animals.csv", folder/"samples.csv", evidence_label="synthetic")
+src/dn_sca_tus/full_network/measurements.py:70: in load_registry
+    raise ValueError("undeclared sample modality")
+E   ValueError: undeclared sample modality
+_____________________ test_sources_and_preparation[reuse] ______________________
+tests/unit/test_full_network_dossier.py:118: in test_sources_and_preparation
+    reg = files(tmp_path, animals, samples)
+scripts/research/audit_network_dossier.py:67: in files
+    return load_registry(folder/"animals.csv", folder/"samples.csv", evidence_label="synthetic")
+src/dn_sca_tus/full_network/measurements.py:70: in load_registry
+    raise ValueError("undeclared sample modality")
+E   ValueError: undeclared sample modality
+______________________ test_sources_and_preparation[age] _______________________
+tests/unit/test_full_network_dossier.py:118: in test_sources_and_preparation
+    reg = files(tmp_path, animals, samples)
+scripts/research/audit_network_dossier.py:67: in files
+    return load_registry(folder/"animals.csv", folder/"samples.csv", evidence_label="synthetic")
+src/dn_sca_tus/full_network/measurements.py:70: in load_registry
+    raise ValueError("undeclared sample modality")
+E   ValueError: undeclared sample modality
+_____________________ test_sources_and_preparation[roster] _____________________
+tests/unit/test_full_network_dossier.py:118: in test_sources_and_preparation
+    reg = files(tmp_path, animals, samples)
+scripts/research/audit_network_dossier.py:67: in files
+    return load_registry(folder/"animals.csv", folder/"samples.csv", evidence_label="synthetic")
+src/dn_sca_tus/full_network/measurements.py:70: in load_registry
+    raise ValueError("undeclared sample modality")
+E   ValueError: undeclared sample modality
+_____________________ test_sources_and_preparation[origin] _____________________
+tests/unit/test_full_network_dossier.py:118: in test_sources_and_preparation
+    reg = files(tmp_path, animals, samples)
+scripts/research/audit_network_dossier.py:67: in files
+    return load_registry(folder/"animals.csv", folder/"samples.csv", evidence_label="synthetic")
+src/dn_sca_tus/full_network/measurements.py:70: in load_registry
+    raise ValueError("undeclared sample modality")
+E   ValueError: undeclared sample modality
+_________________ test_sources_and_preparation[invalid_split] __________________
+tests/unit/test_full_network_dossier.py:118: in test_sources_and_preparation
+    reg = files(tmp_path, animals, samples)
+scripts/research/audit_network_dossier.py:67: in files
+    return load_registry(folder/"animals.csv", folder/"samples.csv", evidence_label="synthetic")
+src/dn_sca_tus/full_network/measurements.py:70: in load_registry
+    raise ValueError("undeclared sample modality")
+E   ValueError: undeclared sample modality
+___________________ test_sources_and_preparation[new_target] ___________________
+tests/unit/test_full_network_dossier.py:118: in test_sources_and_preparation
+    reg = files(tmp_path, animals, samples)
+scripts/research/audit_network_dossier.py:67: in files
+    return load_registry(folder/"animals.csv", folder/"samples.csv", evidence_label="synthetic")
+src/dn_sca_tus/full_network/measurements.py:70: in load_registry
+    raise ValueError("undeclared sample modality")
+E   ValueError: undeclared sample modality
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_dossier.py::test_individual_constraint_from_csv[capacitance]
+FAILED tests/unit/test_full_network_dossier.py::test_individual_constraint_from_csv[input_resistance]
+FAILED tests/unit/test_full_network_dossier.py::test_individual_constraint_from_csv[time_constant]
+FAILED tests/unit/test_full_network_dossier.py::test_individual_constraint_from_csv[threshold]
+FAILED tests/unit/test_full_network_dossier.py::test_individual_constraint_from_csv[fi_curve]
+FAILED tests/unit/test_full_network_dossier.py::test_seven_constraints_from_two_units_one_subject
+FAILED tests/unit/test_full_network_dossier.py::test_same_local_cell_name_in_distinct_animals
+FAILED tests/unit/test_full_network_dossier.py::test_each_constraint_rejects_mismatch[unit-threshold]
+FAILED tests/unit/test_full_network_dossier.py::test_each_constraint_rejects_mismatch[constraint-threshold]
+FAILED tests/unit/test_full_network_dossier.py::test_each_constraint_rejects_mismatch[modality-threshold]
+FAILED tests/unit/test_full_network_dossier.py::test_no_ambiguous_in_memory_shortcut[threshold]
+FAILED tests/unit/test_full_network_dossier.py::test_no_ambiguous_in_memory_shortcut[capacitance]
+FAILED tests/unit/test_full_network_dossier.py::test_no_ambiguous_in_memory_shortcut[input_resistance]
+FAILED tests/unit/test_full_network_dossier.py::test_no_ambiguous_in_memory_shortcut[time_constant]
+FAILED tests/unit/test_full_network_dossier.py::test_no_ambiguous_in_memory_shortcut[fi_curve]
+FAILED tests/unit/test_full_network_dossier.py::test_no_ambiguous_in_memory_shortcut[epsc]
+FAILED tests/unit/test_full_network_dossier.py::test_no_ambiguous_in_memory_shortcut[ipsc]
+FAILED tests/unit/test_full_network_dossier.py::test_rebinding_valid_digest_is_insufficient[epsc-inh]
+FAILED tests/unit/test_full_network_dossier.py::test_rebinding_valid_digest_is_insufficient[ipsc-exc]
+FAILED tests/unit/test_full_network_dossier.py::test_rebinding_valid_digest_is_insufficient[threshold-pass]
+FAILED tests/unit/test_full_network_dossier.py::test_rebinding_valid_digest_is_insufficient[threshold-fi]
+FAILED tests/unit/test_full_network_dossier.py::test_rebinding_valid_digest_is_insufficient[fi_curve-thr]
+FAILED tests/unit/test_full_network_dossier.py::test_rebinding_valid_digest_is_insufficient[time_constant-fi]
+FAILED tests/unit/test_full_network_dossier.py::test_rebinding_valid_digest_is_insufficient[time_constant-held-input]
+FAILED tests/unit/test_full_network_dossier.py::test_rebinding_valid_digest_is_insufficient[time_constant-response]
+FAILED tests/unit/test_full_network_dossier.py::test_rebinding_valid_digest_is_insufficient[time_constant-outcome]
+FAILED tests/unit/test_full_network_dossier.py::test_sources_and_preparation[identity]
+FAILED tests/unit/test_full_network_dossier.py::test_sources_and_preparation[shared_original]
+FAILED tests/unit/test_full_network_dossier.py::test_sources_and_preparation[shared_export]
+FAILED tests/unit/test_full_network_dossier.py::test_sources_and_preparation[preparation]
+FAILED tests/unit/test_full_network_dossier.py::test_sources_and_preparation[reuse]
+FAILED tests/unit/test_full_network_dossier.py::test_sources_and_preparation[age]
+FAILED tests/unit/test_full_network_dossier.py::test_sources_and_preparation[roster]
+FAILED tests/unit/test_full_network_dossier.py::test_sources_and_preparation[origin]
+FAILED tests/unit/test_full_network_dossier.py::test_sources_and_preparation[invalid_split]
+FAILED tests/unit/test_full_network_dossier.py::test_sources_and_preparation[new_target]
+36 failed, 21 passed in 1.23s
