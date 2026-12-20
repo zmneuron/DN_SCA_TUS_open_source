@@ -1,0 +1,219 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFF                                              [100%]
+=================================== FAILURES ===================================
+___________ test_default_must_disclose_cross_source_and_double_sham ____________
+tests/unit/test_full_network_exchange_origin.py:36: in test_default_must_disclose_cross_source_and_double_sham
+    audit=result.input_comparison
+E   AttributeError: 'NetworkMechanismResult' object has no attribute 'input_comparison'
+_______ test_exact_same_replay_without_other_changes_closes_spike_digest _______
+tests/unit/test_full_network_exchange_origin.py:46: in test_exact_same_replay_without_other_changes_closes_spike_digest
+    result=compare(arm(cmd()),arm(cmd()),"same_replay")
+tests/unit/test_full_network_exchange_origin.py:30: in compare
+    return four_network_exchange(build_default_manifest(),duration_ms=1.,disease_input=d,tus_input=u,
+src/dn_sca_tus/full_network/mechanism.py:110: in four_network_exchange
+    return four_network_exchange_raw(manifest, **kwargs)[0]
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'comparison_mode'
+________ test_same_replay_refuses_unmatched_sources_or_schedules[None] _________
+tests/unit/test_full_network_exchange_origin.py:59: in test_same_replay_refuses_unmatched_sources_or_schedules
+    compare(arm(cmd()),arm(other),"same_replay")
+tests/unit/test_full_network_exchange_origin.py:30: in compare
+    return four_network_exchange(build_default_manifest(),duration_ms=1.,disease_input=d,tus_input=u,
+src/dn_sca_tus/full_network/mechanism.py:110: in four_network_exchange
+    return four_network_exchange_raw(manifest, **kwargs)[0]
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'comparison_mode'
+_______ test_same_replay_refuses_unmatched_sources_or_schedules[other1] ________
+tests/unit/test_full_network_exchange_origin.py:59: in test_same_replay_refuses_unmatched_sources_or_schedules
+    compare(arm(cmd()),arm(other),"same_replay")
+tests/unit/test_full_network_exchange_origin.py:30: in compare
+    return four_network_exchange(build_default_manifest(),duration_ms=1.,disease_input=d,tus_input=u,
+src/dn_sca_tus/full_network/mechanism.py:110: in four_network_exchange
+    return four_network_exchange_raw(manifest, **kwargs)[0]
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'comparison_mode'
+_______ test_same_replay_refuses_unmatched_sources_or_schedules[other2] ________
+tests/unit/test_full_network_exchange_origin.py:59: in test_same_replay_refuses_unmatched_sources_or_schedules
+    compare(arm(cmd()),arm(other),"same_replay")
+tests/unit/test_full_network_exchange_origin.py:30: in compare
+    return four_network_exchange(build_default_manifest(),duration_ms=1.,disease_input=d,tus_input=u,
+src/dn_sca_tus/full_network/mechanism.py:110: in four_network_exchange
+    return four_network_exchange_raw(manifest, **kwargs)[0]
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'comparison_mode'
+_______ test_same_replay_refuses_unmatched_sources_or_schedules[other3] ________
+tests/unit/test_full_network_exchange_origin.py:59: in test_same_replay_refuses_unmatched_sources_or_schedules
+    compare(arm(cmd()),arm(other),"same_replay")
+tests/unit/test_full_network_exchange_origin.py:30: in compare
+    return four_network_exchange(build_default_manifest(),duration_ms=1.,disease_input=d,tus_input=u,
+src/dn_sca_tus/full_network/mechanism.py:110: in four_network_exchange
+    return four_network_exchange_raw(manifest, **kwargs)[0]
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'comparison_mode'
+_______ test_same_replay_refuses_unmatched_sources_or_schedules[other4] ________
+tests/unit/test_full_network_exchange_origin.py:59: in test_same_replay_refuses_unmatched_sources_or_schedules
+    compare(arm(cmd()),arm(other),"same_replay")
+tests/unit/test_full_network_exchange_origin.py:30: in compare
+    return four_network_exchange(build_default_manifest(),duration_ms=1.,disease_input=d,tus_input=u,
+src/dn_sca_tus/full_network/mechanism.py:110: in four_network_exchange
+    return four_network_exchange_raw(manifest, **kwargs)[0]
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'comparison_mode'
+_______ test_same_replay_refuses_unmatched_sources_or_schedules[other5] ________
+tests/unit/test_full_network_exchange_origin.py:59: in test_same_replay_refuses_unmatched_sources_or_schedules
+    compare(arm(cmd()),arm(other),"same_replay")
+tests/unit/test_full_network_exchange_origin.py:30: in compare
+    return four_network_exchange(build_default_manifest(),duration_ms=1.,disease_input=d,tus_input=u,
+src/dn_sca_tus/full_network/mechanism.py:110: in four_network_exchange
+    return four_network_exchange_raw(manifest, **kwargs)[0]
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'comparison_mode'
+_______ test_same_replay_refuses_unmatched_sources_or_schedules[other6] ________
+tests/unit/test_full_network_exchange_origin.py:59: in test_same_replay_refuses_unmatched_sources_or_schedules
+    compare(arm(cmd()),arm(other),"same_replay")
+tests/unit/test_full_network_exchange_origin.py:30: in compare
+    return four_network_exchange(build_default_manifest(),duration_ms=1.,disease_input=d,tus_input=u,
+src/dn_sca_tus/full_network/mechanism.py:110: in four_network_exchange
+    return four_network_exchange_raw(manifest, **kwargs)[0]
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'comparison_mode'
+_______ test_same_replay_refuses_unmatched_sources_or_schedules[other7] ________
+tests/unit/test_full_network_exchange_origin.py:59: in test_same_replay_refuses_unmatched_sources_or_schedules
+    compare(arm(cmd()),arm(other),"same_replay")
+tests/unit/test_full_network_exchange_origin.py:30: in compare
+    return four_network_exchange(build_default_manifest(),duration_ms=1.,disease_input=d,tus_input=u,
+src/dn_sca_tus/full_network/mechanism.py:110: in four_network_exchange
+    return four_network_exchange_raw(manifest, **kwargs)[0]
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'comparison_mode'
+_______ test_same_replay_refuses_unmatched_sources_or_schedules[other8] ________
+tests/unit/test_full_network_exchange_origin.py:59: in test_same_replay_refuses_unmatched_sources_or_schedules
+    compare(arm(cmd()),arm(other),"same_replay")
+tests/unit/test_full_network_exchange_origin.py:30: in compare
+    return four_network_exchange(build_default_manifest(),duration_ms=1.,disease_input=d,tus_input=u,
+src/dn_sca_tus/full_network/mechanism.py:110: in four_network_exchange
+    return four_network_exchange_raw(manifest, **kwargs)[0]
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'comparison_mode'
+___________________ test_only_active_exposure_changed[None] ____________________
+tests/unit/test_full_network_exchange_origin.py:64: in test_only_active_exposure_changed
+    result=compare(arm(drive),active(drive),"isolated_synthetic_exposure")
+tests/unit/test_full_network_exchange_origin.py:30: in compare
+    return four_network_exchange(build_default_manifest(),duration_ms=1.,disease_input=d,tus_input=u,
+src/dn_sca_tus/full_network/mechanism.py:110: in four_network_exchange
+    return four_network_exchange_raw(manifest, **kwargs)[0]
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'comparison_mode'
+__________________ test_only_active_exposure_changed[drive1] ___________________
+tests/unit/test_full_network_exchange_origin.py:64: in test_only_active_exposure_changed
+    result=compare(arm(drive),active(drive),"isolated_synthetic_exposure")
+tests/unit/test_full_network_exchange_origin.py:30: in compare
+    return four_network_exchange(build_default_manifest(),duration_ms=1.,disease_input=d,tus_input=u,
+src/dn_sca_tus/full_network/mechanism.py:110: in four_network_exchange
+    return four_network_exchange_raw(manifest, **kwargs)[0]
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'comparison_mode'
+___________ test_refuse_unisolated_or_unearned_exposure_claim[sham] ____________
+tests/unit/test_full_network_exchange_origin.py:94: in test_refuse_unisolated_or_unearned_exposure_claim
+    compare(d,u,mode)
+tests/unit/test_full_network_exchange_origin.py:30: in compare
+    return four_network_exchange(build_default_manifest(),duration_ms=1.,disease_input=d,tus_input=u,
+src/dn_sca_tus/full_network/mechanism.py:110: in four_network_exchange
+    return four_network_exchange_raw(manifest, **kwargs)[0]
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'comparison_mode'
+___________ test_refuse_unisolated_or_unearned_exposure_claim[zero] ____________
+tests/unit/test_full_network_exchange_origin.py:94: in test_refuse_unisolated_or_unearned_exposure_claim
+    compare(d,u,mode)
+tests/unit/test_full_network_exchange_origin.py:30: in compare
+    return four_network_exchange(build_default_manifest(),duration_ms=1.,disease_input=d,tus_input=u,
+src/dn_sca_tus/full_network/mechanism.py:110: in four_network_exchange
+    return four_network_exchange_raw(manifest, **kwargs)[0]
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'comparison_mode'
+__________ test_refuse_unisolated_or_unearned_exposure_claim[pending] __________
+tests/unit/test_full_network_exchange_origin.py:94: in test_refuse_unisolated_or_unearned_exposure_claim
+    compare(d,u,mode)
+tests/unit/test_full_network_exchange_origin.py:30: in compare
+    return four_network_exchange(build_default_manifest(),duration_ms=1.,disease_input=d,tus_input=u,
+src/dn_sca_tus/full_network/mechanism.py:110: in four_network_exchange
+    return four_network_exchange_raw(manifest, **kwargs)[0]
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'comparison_mode'
+___________ test_refuse_unisolated_or_unearned_exposure_claim[path] ____________
+tests/unit/test_full_network_exchange_origin.py:94: in test_refuse_unisolated_or_unearned_exposure_claim
+    compare(d,u,mode)
+tests/unit/test_full_network_exchange_origin.py:30: in compare
+    return four_network_exchange(build_default_manifest(),duration_ms=1.,disease_input=d,tus_input=u,
+src/dn_sca_tus/full_network/mechanism.py:110: in four_network_exchange
+    return four_network_exchange_raw(manifest, **kwargs)[0]
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'comparison_mode'
+__________ test_refuse_unisolated_or_unearned_exposure_claim[one_arm] __________
+tests/unit/test_full_network_exchange_origin.py:94: in test_refuse_unisolated_or_unearned_exposure_claim
+    compare(d,u,mode)
+tests/unit/test_full_network_exchange_origin.py:30: in compare
+    return four_network_exchange(build_default_manifest(),duration_ms=1.,disease_input=d,tus_input=u,
+src/dn_sca_tus/full_network/mechanism.py:110: in four_network_exchange
+    return four_network_exchange_raw(manifest, **kwargs)[0]
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'comparison_mode'
+_______ test_refuse_unisolated_or_unearned_exposure_claim[other_target] ________
+tests/unit/test_full_network_exchange_origin.py:94: in test_refuse_unisolated_or_unearned_exposure_claim
+    compare(d,u,mode)
+tests/unit/test_full_network_exchange_origin.py:30: in compare
+    return four_network_exchange(build_default_manifest(),duration_ms=1.,disease_input=d,tus_input=u,
+src/dn_sca_tus/full_network/mechanism.py:110: in four_network_exchange
+    return four_network_exchange_raw(manifest, **kwargs)[0]
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'comparison_mode'
+__________ test_refuse_unisolated_or_unearned_exposure_claim[natural] __________
+tests/unit/test_full_network_exchange_origin.py:94: in test_refuse_unisolated_or_unearned_exposure_claim
+    compare(d,u,mode)
+tests/unit/test_full_network_exchange_origin.py:30: in compare
+    return four_network_exchange(build_default_manifest(),duration_ms=1.,disease_input=d,tus_input=u,
+src/dn_sca_tus/full_network/mechanism.py:110: in four_network_exchange
+    return four_network_exchange_raw(manifest, **kwargs)[0]
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'comparison_mode'
+_________ test_refuse_unisolated_or_unearned_exposure_claim[treatment] _________
+tests/unit/test_full_network_exchange_origin.py:94: in test_refuse_unisolated_or_unearned_exposure_claim
+    compare(d,u,mode)
+tests/unit/test_full_network_exchange_origin.py:30: in compare
+    return four_network_exchange(build_default_manifest(),duration_ms=1.,disease_input=d,tus_input=u,
+src/dn_sca_tus/full_network/mechanism.py:110: in four_network_exchange
+    return four_network_exchange_raw(manifest, **kwargs)[0]
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'comparison_mode'
+____________ test_inconsistent_receipt_cannot_pass_axis_check[hash] ____________
+tests/unit/test_full_network_exchange_origin.py:118: in test_inconsistent_receipt_cannot_pass_axis_check
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+___________ test_inconsistent_receipt_cannot_pass_axis_check[record] ___________
+tests/unit/test_full_network_exchange_origin.py:118: in test_inconsistent_receipt_cannot_pass_axis_check
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+__________ test_inconsistent_receipt_cannot_pass_axis_check[outside] ___________
+tests/unit/test_full_network_exchange_origin.py:118: in test_inconsistent_receipt_cannot_pass_axis_check
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+__________ test_inconsistent_receipt_cannot_pass_axis_check[delivery] __________
+tests/unit/test_full_network_exchange_origin.py:118: in test_inconsistent_receipt_cannot_pass_axis_check
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+___________ test_inconsistent_receipt_cannot_pass_axis_check[route] ____________
+tests/unit/test_full_network_exchange_origin.py:118: in test_inconsistent_receipt_cannot_pass_axis_check
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+___________ test_inconsistent_receipt_cannot_pass_axis_check[firing] ___________
+tests/unit/test_full_network_exchange_origin.py:118: in test_inconsistent_receipt_cannot_pass_axis_check
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_exchange_origin.py::test_default_must_disclose_cross_source_and_double_sham
+FAILED tests/unit/test_full_network_exchange_origin.py::test_exact_same_replay_without_other_changes_closes_spike_digest
+FAILED tests/unit/test_full_network_exchange_origin.py::test_same_replay_refuses_unmatched_sources_or_schedules[None]
+FAILED tests/unit/test_full_network_exchange_origin.py::test_same_replay_refuses_unmatched_sources_or_schedules[other1]
+FAILED tests/unit/test_full_network_exchange_origin.py::test_same_replay_refuses_unmatched_sources_or_schedules[other2]
+FAILED tests/unit/test_full_network_exchange_origin.py::test_same_replay_refuses_unmatched_sources_or_schedules[other3]
+FAILED tests/unit/test_full_network_exchange_origin.py::test_same_replay_refuses_unmatched_sources_or_schedules[other4]
+FAILED tests/unit/test_full_network_exchange_origin.py::test_same_replay_refuses_unmatched_sources_or_schedules[other5]
+FAILED tests/unit/test_full_network_exchange_origin.py::test_same_replay_refuses_unmatched_sources_or_schedules[other6]
+FAILED tests/unit/test_full_network_exchange_origin.py::test_same_replay_refuses_unmatched_sources_or_schedules[other7]
+FAILED tests/unit/test_full_network_exchange_origin.py::test_same_replay_refuses_unmatched_sources_or_schedules[other8]
+FAILED tests/unit/test_full_network_exchange_origin.py::test_only_active_exposure_changed[None]
+FAILED tests/unit/test_full_network_exchange_origin.py::test_only_active_exposure_changed[drive1]
+FAILED tests/unit/test_full_network_exchange_origin.py::test_refuse_unisolated_or_unearned_exposure_claim[sham]
+FAILED tests/unit/test_full_network_exchange_origin.py::test_refuse_unisolated_or_unearned_exposure_claim[zero]
+FAILED tests/unit/test_full_network_exchange_origin.py::test_refuse_unisolated_or_unearned_exposure_claim[pending]
+FAILED tests/unit/test_full_network_exchange_origin.py::test_refuse_unisolated_or_unearned_exposure_claim[path]
+FAILED tests/unit/test_full_network_exchange_origin.py::test_refuse_unisolated_or_unearned_exposure_claim[one_arm]
+FAILED tests/unit/test_full_network_exchange_origin.py::test_refuse_unisolated_or_unearned_exposure_claim[other_target]
+FAILED tests/unit/test_full_network_exchange_origin.py::test_refuse_unisolated_or_unearned_exposure_claim[natural]
+FAILED tests/unit/test_full_network_exchange_origin.py::test_refuse_unisolated_or_unearned_exposure_claim[treatment]
+FAILED tests/unit/test_full_network_exchange_origin.py::test_inconsistent_receipt_cannot_pass_axis_check[hash]
+FAILED tests/unit/test_full_network_exchange_origin.py::test_inconsistent_receipt_cannot_pass_axis_check[record]
+FAILED tests/unit/test_full_network_exchange_origin.py::test_inconsistent_receipt_cannot_pass_axis_check[outside]
+FAILED tests/unit/test_full_network_exchange_origin.py::test_inconsistent_receipt_cannot_pass_axis_check[delivery]
+FAILED tests/unit/test_full_network_exchange_origin.py::test_inconsistent_receipt_cannot_pass_axis_check[route]
+FAILED tests/unit/test_full_network_exchange_origin.py::test_inconsistent_receipt_cannot_pass_axis_check[firing]
+27 failed in 7.33s
