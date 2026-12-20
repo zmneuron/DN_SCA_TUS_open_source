@@ -1,0 +1,89 @@
+FFFFFFFFFFFFFFFFF                                                        [100%]
+=================================== FAILURES ===================================
+_ test_physical_onsets_and_observed_native_arrivals_are_distinct[1000.0-0.5-0.0-2.0] _
+tests/unit/test_full_network_injection_audit.py:32: in test_physical_onsets_and_observed_native_arrivals_are_distinct
+    assert r["cycle_starts"]==len(times)
+E   KeyError: 'cycle_starts'
+_ test_physical_onsets_and_observed_native_arrivals_are_distinct[1000.0-1.0-0.025-1.05] _
+tests/unit/test_full_network_injection_audit.py:32: in test_physical_onsets_and_observed_native_arrivals_are_distinct
+    assert r["cycle_starts"]==len(times)
+E   KeyError: 'cycle_starts'
+_ test_physical_onsets_and_observed_native_arrivals_are_distinct[1370.0-0.075-0.01-1.6] _
+tests/unit/test_full_network_injection_audit.py:32: in test_physical_onsets_and_observed_native_arrivals_are_distinct
+    assert r["cycle_starts"]==len(times)
+E   KeyError: 'cycle_starts'
+_ test_physical_onsets_and_observed_native_arrivals_are_distinct[30700.0-0.3-0.0-1.55] _
+tests/unit/test_full_network_injection_audit.py:32: in test_physical_onsets_and_observed_native_arrivals_are_distinct
+    assert r["cycle_starts"]==len(times)
+E   KeyError: 'cycle_starts'
+_ test_physical_onsets_and_observed_native_arrivals_are_distinct[1000.0-0.1-1.9-2.0] _
+tests/unit/test_full_network_injection_audit.py:32: in test_physical_onsets_and_observed_native_arrivals_are_distinct
+    assert r["cycle_starts"]==len(times)
+E   KeyError: 'cycle_starts'
+_ test_physical_onsets_and_observed_native_arrivals_are_distinct[700.0-0.5-0.35-1.943] _
+tests/unit/test_full_network_injection_audit.py:32: in test_physical_onsets_and_observed_native_arrivals_are_distinct
+    assert r["cycle_starts"]==len(times)
+E   KeyError: 'cycle_starts'
+_______________ test_no_gain_cannot_be_conflated_with_no_periods _______________
+tests/unit/test_full_network_injection_audit.py:50: in test_no_gain_cannot_be_conflated_with_no_periods
+    assert r["cycle_starts"]==r["gate_onsets"]==2
+E   KeyError: 'cycle_starts'
+______________ test_analytic_scheduler_has_no_native_confirmation ______________
+tests/unit/test_full_network_injection_audit.py:61: in test_analytic_scheduler_has_no_native_confirmation
+    assert not r["native_queue_verified"] and r["native_injection_count"] is None
+E   KeyError: 'native_queue_verified'
+________________ test_forged_injection_receipt_rejected[first] _________________
+tests/unit/test_full_network_injection_audit.py:91: in test_forged_injection_receipt_rejected
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+_______________ test_forged_injection_receipt_rejected[wrong_id] _______________
+tests/unit/test_full_network_injection_audit.py:91: in test_forged_injection_receipt_rejected
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+_______________ test_forged_injection_receipt_rejected[receptor] _______________
+tests/unit/test_full_network_injection_audit.py:91: in test_forged_injection_receipt_rejected
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+_________________ test_forged_injection_receipt_rejected[time] _________________
+tests/unit/test_full_network_injection_audit.py:91: in test_forged_injection_receipt_rejected
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+________________ test_forged_injection_receipt_rejected[weight] ________________
+tests/unit/test_full_network_injection_audit.py:91: in test_forged_injection_receipt_rejected
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+________________ test_forged_injection_receipt_rejected[twice] _________________
+tests/unit/test_full_network_injection_audit.py:91: in test_forged_injection_receipt_rejected
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+_______________ test_forged_injection_receipt_rejected[pending] ________________
+tests/unit/test_full_network_injection_audit.py:91: in test_forged_injection_receipt_rejected
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+______________ test_forged_injection_receipt_rejected[false_gid] _______________
+tests/unit/test_full_network_injection_audit.py:91: in test_forged_injection_receipt_rejected
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+________________ test_unexpected_gate_without_exposure_detected ________________
+tests/unit/test_full_network_injection_audit.py:103: in test_unexpected_gate_without_exposure_detected
+    with pytest.raises(RuntimeError):
+E   Failed: DID NOT RAISE <class 'RuntimeError'>
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_injection_audit.py::test_physical_onsets_and_observed_native_arrivals_are_distinct[1000.0-0.5-0.0-2.0]
+FAILED tests/unit/test_full_network_injection_audit.py::test_physical_onsets_and_observed_native_arrivals_are_distinct[1000.0-1.0-0.025-1.05]
+FAILED tests/unit/test_full_network_injection_audit.py::test_physical_onsets_and_observed_native_arrivals_are_distinct[1370.0-0.075-0.01-1.6]
+FAILED tests/unit/test_full_network_injection_audit.py::test_physical_onsets_and_observed_native_arrivals_are_distinct[30700.0-0.3-0.0-1.55]
+FAILED tests/unit/test_full_network_injection_audit.py::test_physical_onsets_and_observed_native_arrivals_are_distinct[1000.0-0.1-1.9-2.0]
+FAILED tests/unit/test_full_network_injection_audit.py::test_physical_onsets_and_observed_native_arrivals_are_distinct[700.0-0.5-0.35-1.943]
+FAILED tests/unit/test_full_network_injection_audit.py::test_no_gain_cannot_be_conflated_with_no_periods
+FAILED tests/unit/test_full_network_injection_audit.py::test_analytic_scheduler_has_no_native_confirmation
+FAILED tests/unit/test_full_network_injection_audit.py::test_forged_injection_receipt_rejected[first]
+FAILED tests/unit/test_full_network_injection_audit.py::test_forged_injection_receipt_rejected[wrong_id]
+FAILED tests/unit/test_full_network_injection_audit.py::test_forged_injection_receipt_rejected[receptor]
+FAILED tests/unit/test_full_network_injection_audit.py::test_forged_injection_receipt_rejected[time]
+FAILED tests/unit/test_full_network_injection_audit.py::test_forged_injection_receipt_rejected[weight]
+FAILED tests/unit/test_full_network_injection_audit.py::test_forged_injection_receipt_rejected[twice]
+FAILED tests/unit/test_full_network_injection_audit.py::test_forged_injection_receipt_rejected[pending]
+FAILED tests/unit/test_full_network_injection_audit.py::test_forged_injection_receipt_rejected[false_gid]
+FAILED tests/unit/test_full_network_injection_audit.py::test_unexpected_gate_without_exposure_detected
+17 failed in 4.81s
