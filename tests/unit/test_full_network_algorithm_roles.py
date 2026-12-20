@@ -191,3 +191,44 @@ def test_training_hash_does_not_implicate_other_records():
     both.exclude_holdout_payloads(registry.samples[0].source_sha256)
     with pytest.raises(ValueError,match="holdout"):
         both.exclude_holdout_payloads(held.source_sha256)
+
+@pytest.mark.parametrize("split",["train","pilot","calibration","internal_validation"])
+@pytest.mark.parametrize("identity",["source_sha256","original_sha256"])
+def test_prospective_tus_sources_cannot_become_algorithm_inputs(tmp_path,split,identity):
+    from dn_sca_tus.full_network.cohort import Animal,Cohort
+    reg,opts,kw,*_ = fixture(tmp_path)
+    owner = Animal("extra","litter-extra",split,"D_TUS","synthetic")
+    sample = Sample("additional-treatment","extra","spontaneous","synthetic",digest("treated"),
+                    "confirmed",original_sha256=digest("original-treated"))
+    ext = Cohort((*reg.cohort.animals,owner)).register([*reg.samples,sample])
+    action = {"train":"fit","pilot":"pilot","internal_validation":"select","calibration":"calibrate"}[split]
+    with pytest.raises(ValueError,match="D_TUS"):
+        ext.authorize(action,[sample.sample_id])
+    opts["parameters_sha256"] = getattr(sample,identity).upper()
+    with pytest.raises(ValueError,match="D_TUS"):
+        freeze_inputs(ext,**kw,**opts)
+    assert not kw["ledger"].exists()
+
+
+@pytest.mark.parametrize("with_current",[True,False])
+def test_version_preflight_does_not_consume_measurement_access(tmp_path,monkeypatch,with_current):
+    from dn_sca_tus.full_network import clamp
+    if with_current:
+        from scripts.research.audit_network_clamp import fixture as current_fixture
+        r,opts,kw,_,_ = current_fixture(tmp_path)
+    else:
+        r,opts,kw,*_ = fixture(tmp_path)
+    plan = freeze_inputs(r,**kw,**opts)
+    requests = dict(**kw,plan_sha256=plan,files=opts["feature_files"],clamp_files=opts.get("clamp_files"))
+    roles = ["feature_files","outcome_files","clamp_files"]
+    reads = track_reads(monkeypatch,{p for role in roles for p in opts.get(role,{}).values()})
+    root = kw["custody"].location
+    with monkeypatch.context() as changed:
+        changed.setattr(clamp,"_source_files",lambda:{"conditional.py":digest("changed")})
+        with pytest.raises(ValueError,match="preprocessing artifact"):
+            issue_inputs(r,**requests)
+    assert not reads and not (root/ACCESS).exists() and not (root/"inputs.failed.json").exists()
+    assert issue_inputs(r,**requests)["rows"]
+    assert reads and set(reads).isdisjoint(opts["outcome_files"].values())
+    with pytest.raises(ValueError,match="attempted"):
+        issue_inputs(r,**requests)

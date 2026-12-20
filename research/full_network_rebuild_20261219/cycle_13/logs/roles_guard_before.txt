@@ -1,0 +1,58 @@
+FFFFFFFFFF                                                               [100%]
+=================================== FAILURES ===================================
+_ test_prospective_tus_sources_cannot_become_algorithm_inputs[source_sha256-train] _
+tests/unit/test_full_network_algorithm_roles.py:208: in test_prospective_tus_sources_cannot_become_algorithm_inputs
+    with pytest.raises(ValueError,match="D_TUS"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_prospective_tus_sources_cannot_become_algorithm_inputs[source_sha256-pilot] _
+tests/unit/test_full_network_algorithm_roles.py:208: in test_prospective_tus_sources_cannot_become_algorithm_inputs
+    with pytest.raises(ValueError,match="D_TUS"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_prospective_tus_sources_cannot_become_algorithm_inputs[source_sha256-calibration] _
+tests/unit/test_full_network_algorithm_roles.py:208: in test_prospective_tus_sources_cannot_become_algorithm_inputs
+    with pytest.raises(ValueError,match="D_TUS"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_prospective_tus_sources_cannot_become_algorithm_inputs[source_sha256-internal_validation] _
+tests/unit/test_full_network_algorithm_roles.py:208: in test_prospective_tus_sources_cannot_become_algorithm_inputs
+    with pytest.raises(ValueError,match="D_TUS"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_prospective_tus_sources_cannot_become_algorithm_inputs[original_sha256-train] _
+tests/unit/test_full_network_algorithm_roles.py:208: in test_prospective_tus_sources_cannot_become_algorithm_inputs
+    with pytest.raises(ValueError,match="D_TUS"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_prospective_tus_sources_cannot_become_algorithm_inputs[original_sha256-pilot] _
+tests/unit/test_full_network_algorithm_roles.py:208: in test_prospective_tus_sources_cannot_become_algorithm_inputs
+    with pytest.raises(ValueError,match="D_TUS"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_prospective_tus_sources_cannot_become_algorithm_inputs[original_sha256-calibration] _
+tests/unit/test_full_network_algorithm_roles.py:208: in test_prospective_tus_sources_cannot_become_algorithm_inputs
+    with pytest.raises(ValueError,match="D_TUS"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_prospective_tus_sources_cannot_become_algorithm_inputs[original_sha256-internal_validation] _
+tests/unit/test_full_network_algorithm_roles.py:208: in test_prospective_tus_sources_cannot_become_algorithm_inputs
+    with pytest.raises(ValueError,match="D_TUS"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______ test_version_preflight_does_not_consume_measurement_access[True] _______
+tests/unit/test_full_network_algorithm_roles.py:230: in test_version_preflight_does_not_consume_measurement_access
+    assert not reads and not (root/ACCESS).exists() and not (root/"inputs.failed.json").exists()
+E   AssertionError: assert (not [] and not True)
+E    +  where True = exists()
+E    +    where exists = (PosixPath('/tmp/pytest-of-root/pytest-433/test_version_preflight_does_no0/private/85da8434c70bf817c2ac9335166317668a0ec40e2b135919aa200edbd2e9d23a') / 'inputs.opened.json').exists
+______ test_version_preflight_does_not_consume_measurement_access[False] _______
+tests/unit/test_full_network_algorithm_roles.py:230: in test_version_preflight_does_not_consume_measurement_access
+    assert not reads and not (root/ACCESS).exists() and not (root/"inputs.failed.json").exists()
+E   AssertionError: assert (not [] and not True)
+E    +  where True = exists()
+E    +    where exists = (PosixPath('/tmp/pytest-of-root/pytest-433/test_version_preflight_does_no1/private/85da8434c70bf817c2ac9335166317668a0ec40e2b135919aa200edbd2e9d23a') / 'inputs.opened.json').exists
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_prospective_tus_sources_cannot_become_algorithm_inputs[source_sha256-train]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_prospective_tus_sources_cannot_become_algorithm_inputs[source_sha256-pilot]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_prospective_tus_sources_cannot_become_algorithm_inputs[source_sha256-calibration]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_prospective_tus_sources_cannot_become_algorithm_inputs[source_sha256-internal_validation]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_prospective_tus_sources_cannot_become_algorithm_inputs[original_sha256-train]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_prospective_tus_sources_cannot_become_algorithm_inputs[original_sha256-pilot]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_prospective_tus_sources_cannot_become_algorithm_inputs[original_sha256-calibration]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_prospective_tus_sources_cannot_become_algorithm_inputs[original_sha256-internal_validation]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_version_preflight_does_not_consume_measurement_access[True]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_version_preflight_does_not_consume_measurement_access[False]
+10 failed, 70 deselected in 0.76s
