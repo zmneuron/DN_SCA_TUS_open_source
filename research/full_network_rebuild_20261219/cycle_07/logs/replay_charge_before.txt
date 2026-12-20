@@ -1,0 +1,122 @@
+FFFFFFFFFFFFFFFFFFFF.                                                    [100%]
+=================================== FAILURES ===================================
+_______________________ test_compensated_constant[100.0] _______________________
+tests/unit/test_full_network_delivery_audit.py:27: in test_compensated_constant
+    assert abs(info["absolute_charge_residual_pA_ms"])<=1e-9
+E   KeyError: 'absolute_charge_residual_pA_ms'
+_______________________ test_compensated_constant[100.1] _______________________
+tests/unit/test_full_network_delivery_audit.py:24: in test_compensated_constant
+    info=runner.run("D_sham",duration_ms=500.5,current_drive=drive(np.full(5000,amplitude))).waveform_drive
+src/dn_sca_tus/full_network/runner.py:133: in run
+    return self.run_raw(condition_name, **kwargs)[0]
+src/dn_sca_tus/full_network/runner.py:228: in run_raw
+    raise ArithmeticError("waveform charge accounting failed")
+E   ArithmeticError: waveform charge accounting failed
+______________________ test_compensated_constant[100.01] _______________________
+tests/unit/test_full_network_delivery_audit.py:24: in test_compensated_constant
+    info=runner.run("D_sham",duration_ms=500.5,current_drive=drive(np.full(5000,amplitude))).waveform_drive
+src/dn_sca_tus/full_network/runner.py:133: in run
+    return self.run_raw(condition_name, **kwargs)[0]
+src/dn_sca_tus/full_network/runner.py:228: in run_raw
+    raise ArithmeticError("waveform charge accounting failed")
+E   ArithmeticError: waveform charge accounting failed
+______________________ test_compensated_constant[100.001] ______________________
+tests/unit/test_full_network_delivery_audit.py:24: in test_compensated_constant
+    info=runner.run("D_sham",duration_ms=500.5,current_drive=drive(np.full(5000,amplitude))).waveform_drive
+src/dn_sca_tus/full_network/runner.py:133: in run
+    return self.run_raw(condition_name, **kwargs)[0]
+src/dn_sca_tus/full_network/runner.py:228: in run_raw
+    raise ArithmeticError("waveform charge accounting failed")
+E   ArithmeticError: waveform charge accounting failed
+_ test_cancelling_current_has_nonzero_absolute_integral_and_verified_refractory _
+tests/unit/test_full_network_delivery_audit.py:39: in test_cancelling_current_has_nonzero_absolute_integral_and_verified_refractory
+    assert info["scheduled_absolute_pA_ms"]==pytest.approx(200002.,abs=1e-9,rel=0)
+E   KeyError: 'scheduled_absolute_pA_ms'
+________________ test_no_balanced_delivery_forgery[permutation] ________________
+tests/unit/test_full_network_delivery_audit.py:78: in test_no_balanced_delivery_forgery
+    with pytest.raises((RuntimeError,ArithmeticError,ValueError)):
+E   Failed: DID NOT RAISE (<class 'RuntimeError'>, <class 'ArithmeticError'>, <class 'ValueError'>)
+_________________ test_no_balanced_delivery_forgery[lost_zero] _________________
+tests/unit/test_full_network_delivery_audit.py:78: in test_no_balanced_delivery_forgery
+    with pytest.raises((RuntimeError,ArithmeticError,ValueError)):
+E   Failed: DID NOT RAISE (<class 'RuntimeError'>, <class 'ArithmeticError'>, <class 'ValueError'>)
+__________________ test_no_balanced_delivery_forgery[absent] ___________________
+tests/unit/test_full_network_delivery_audit.py:78: in test_no_balanced_delivery_forgery
+    with pytest.raises((RuntimeError,ArithmeticError,ValueError)):
+E   Failed: DID NOT RAISE (<class 'RuntimeError'>, <class 'ArithmeticError'>, <class 'ValueError'>)
+________________ test_no_balanced_delivery_forgery[wrong_cell] _________________
+tests/unit/test_full_network_delivery_audit.py:78: in test_no_balanced_delivery_forgery
+    with pytest.raises((RuntimeError,ArithmeticError,ValueError)):
+E   Failed: DID NOT RAISE (<class 'RuntimeError'>, <class 'ArithmeticError'>, <class 'ValueError'>)
+________________ test_no_balanced_delivery_forgery[refractory] _________________
+tests/unit/test_full_network_delivery_audit.py:78: in test_no_balanced_delivery_forgery
+    with pytest.raises((RuntimeError,ArithmeticError,ValueError)):
+E   Failed: DID NOT RAISE (<class 'RuntimeError'>, <class 'ArithmeticError'>, <class 'ValueError'>)
+_______________ test_no_balanced_delivery_forgery[absolute_sign] _______________
+tests/unit/test_full_network_delivery_audit.py:78: in test_no_balanced_delivery_forgery
+    with pytest.raises((RuntimeError,ArithmeticError,ValueError)):
+E   Failed: DID NOT RAISE (<class 'RuntimeError'>, <class 'ArithmeticError'>, <class 'ValueError'>)
+________________ test_no_balanced_delivery_forgery[split_swap] _________________
+tests/unit/test_full_network_delivery_audit.py:78: in test_no_balanced_delivery_forgery
+    with pytest.raises((RuntimeError,ArithmeticError,ValueError)):
+E   Failed: DID NOT RAISE (<class 'RuntimeError'>, <class 'ArithmeticError'>, <class 'ValueError'>)
+_______________ test_no_boolean_or_missing_measurements[values0] _______________
+tests/unit/test_full_network_delivery_audit.py:86: in test_no_boolean_or_missing_measurements
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______________ test_no_boolean_or_missing_measurements[values1] _______________
+tests/unit/test_full_network_delivery_audit.py:86: in test_no_boolean_or_missing_measurements
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________________ test_zero_peak_does_not_enter_frequency ____________________
+tests/unit/test_full_network_delivery_audit.py:92: in test_zero_peak_does_not_enter_frequency
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________ test_declared_window_no_silent_extrapolation[0.0-2.0] _____________
+tests/unit/test_full_network_delivery_audit.py:100: in test_declared_window_no_silent_extrapolation
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________ test_declared_window_no_silent_extrapolation[0.1-1.0] _____________
+tests/unit/test_full_network_delivery_audit.py:100: in test_declared_window_no_silent_extrapolation
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________ test_declared_window_no_silent_extrapolation[-0.1-1.0] ____________
+tests/unit/test_full_network_delivery_audit.py:100: in test_declared_window_no_silent_extrapolation
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_rate_is_reconstructed_from_counts_and_cannot_carry_a_group_code[5e-09] __
+tests/unit/test_full_network_delivery_audit.py:119: in test_rate_is_reconstructed_from_counts_and_cannot_carry_a_group_code
+    assert sorted(row["EPSC.event_rate"] for row in packet["rows"].values())==[3.,4.,5.,6.]
+E   assert [3.000000005,...00000005, 6.0] == [3.0, 4.0, 5.0, 6.0]
+E     
+E     At index 0 diff: 3.000000005 != 3.0
+E     Use -v to get more diff
+_ test_rate_is_reconstructed_from_counts_and_cannot_carry_a_group_code[-5e-09] _
+tests/unit/test_full_network_delivery_audit.py:119: in test_rate_is_reconstructed_from_counts_and_cannot_carry_a_group_code
+    assert sorted(row["EPSC.event_rate"] for row in packet["rows"].values())==[3.,4.,5.,6.]
+E   assert [2.999999995,...99999995, 6.0] == [3.0, 4.0, 5.0, 6.0]
+E     
+E     At index 0 diff: 2.999999995 != 3.0
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_delivery_audit.py::test_compensated_constant[100.0]
+FAILED tests/unit/test_full_network_delivery_audit.py::test_compensated_constant[100.1]
+FAILED tests/unit/test_full_network_delivery_audit.py::test_compensated_constant[100.01]
+FAILED tests/unit/test_full_network_delivery_audit.py::test_compensated_constant[100.001]
+FAILED tests/unit/test_full_network_delivery_audit.py::test_cancelling_current_has_nonzero_absolute_integral_and_verified_refractory
+FAILED tests/unit/test_full_network_delivery_audit.py::test_no_balanced_delivery_forgery[permutation]
+FAILED tests/unit/test_full_network_delivery_audit.py::test_no_balanced_delivery_forgery[lost_zero]
+FAILED tests/unit/test_full_network_delivery_audit.py::test_no_balanced_delivery_forgery[absent]
+FAILED tests/unit/test_full_network_delivery_audit.py::test_no_balanced_delivery_forgery[wrong_cell]
+FAILED tests/unit/test_full_network_delivery_audit.py::test_no_balanced_delivery_forgery[refractory]
+FAILED tests/unit/test_full_network_delivery_audit.py::test_no_balanced_delivery_forgery[absolute_sign]
+FAILED tests/unit/test_full_network_delivery_audit.py::test_no_balanced_delivery_forgery[split_swap]
+FAILED tests/unit/test_full_network_delivery_audit.py::test_no_boolean_or_missing_measurements[values0]
+FAILED tests/unit/test_full_network_delivery_audit.py::test_no_boolean_or_missing_measurements[values1]
+FAILED tests/unit/test_full_network_delivery_audit.py::test_zero_peak_does_not_enter_frequency
+FAILED tests/unit/test_full_network_delivery_audit.py::test_declared_window_no_silent_extrapolation[0.0-2.0]
+FAILED tests/unit/test_full_network_delivery_audit.py::test_declared_window_no_silent_extrapolation[0.1-1.0]
+FAILED tests/unit/test_full_network_delivery_audit.py::test_declared_window_no_silent_extrapolation[-0.1-1.0]
+FAILED tests/unit/test_full_network_delivery_audit.py::test_rate_is_reconstructed_from_counts_and_cannot_carry_a_group_code[5e-09]
+FAILED tests/unit/test_full_network_delivery_audit.py::test_rate_is_reconstructed_from_counts_and_cannot_carry_a_group_code[-5e-09]
+20 failed, 1 passed in 4.88s
