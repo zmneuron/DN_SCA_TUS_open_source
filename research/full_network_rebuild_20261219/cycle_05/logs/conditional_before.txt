@@ -1,0 +1,20 @@
+FF.........................................................              [100%]
+=================================== FAILURES ===================================
+_____________________ test_feature_path_swap_before_bytes ______________________
+tests/unit/test_full_network_conditional.py:46: in test_feature_path_swap_before_bytes
+    assert calls==[]
+E   AssertionError: assert [PosixPath('/...rce-0-5.csv')] == []
+E     
+E     Left contains one more item: PosixPath('/tmp/pytest-of-root/pytest-352/test_feature_path_swap_before_0/sealed/source-0-5.csv')
+E     Use -v to get more diff
+____________________ test_sibling_outcome_swap_before_bytes ____________________
+tests/unit/test_full_network_conditional.py:59: in test_sibling_outcome_swap_before_bytes
+    assert calls==[]
+E   AssertionError: assert [PosixPath('/...rce-2-5.csv')] == []
+E     
+E     Left contains one more item: PosixPath('/tmp/pytest-of-root/pytest-352/test_sibling_outcome_swap_befo0/sealed/source-2-5.csv')
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_conditional.py::test_feature_path_swap_before_bytes
+FAILED tests/unit/test_full_network_conditional.py::test_sibling_outcome_swap_before_bytes
+2 failed, 57 passed in 1.61s

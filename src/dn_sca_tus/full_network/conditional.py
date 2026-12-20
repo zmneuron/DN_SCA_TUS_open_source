@@ -21,7 +21,8 @@ from .cohort import (
     _digest, _key, _ledger_guard, _number, _required, _sha, _value, freeze_holdout,
 )
 from .custody import Custody, _match, _read, write_once
-from .measurements import SpikePolicy, _check_row, exact_rows
+from .file_access import ensure_paths, pin_paths, read_pinned
+from .measurements import SpikePolicy, _check_row, exact_rows, observation_ids
 
 FEATURE_HEADER = (
     "sample_id", "animal_id", "unit_id", "split", "condition", "evidence_label",
@@ -105,7 +106,7 @@ def _roster(registry, policy, channels):
 
 
 def freeze_inputs(registry: Registry, *, ledger: Path, custody: Custody,
-                  measurement_policy: SpikePolicy, channels, endpoint_names, uses,
+                  measurement_policy: SpikePolicy, channels, endpoint_names, uses, feature_files, outcome_files,
                   code_sha256, model_sha256, parameters_sha256, preprocessing_sha256, seed: int) -> str:
     """Custodian freezes one protocol for all splits, without opening recordings."""
     ledger, root = _layout(ledger, custody)
@@ -120,8 +121,14 @@ def freeze_inputs(registry: Registry, *, ledger: Path, custody: Custody,
     if any(type(c) is not Channel for c in channels):
         raise ValueError("unrecognized input channel")
     records = _roster(registry, measurement_policy, channels)
+    inputs = {s for rows in records.values() for ids in rows.values() for s in ids}
+    targets = observation_ids(registry, measurement_policy)
+    if set(feature_files) != inputs or set(outcome_files) != targets or inputs & targets:
+        raise ValueError("staged inputs and outcomes must be complete and disjoint")
+    pins = pin_paths({**feature_files, **outcome_files}, inputs | targets)
     plan = {
-        "schema":"conditional-plan/1", "ledger_sha256":_sha(str(ledger)),
+        "feature_pins":{k:pins[k] for k in inputs}, "outcome_pins":{k:pins[k] for k in targets},
+        "schema":"conditional-plan/2", "ledger_sha256":_sha(str(ledger)),
         "custody_sha256":custody.identity, "registry_sha256":registry.sha256,
         "splits":required, "uses":_development_lineage(registry, uses),
         "code_sha256":_digest(code_sha256), "model_sha256":_digest(model_sha256),
@@ -152,10 +159,8 @@ def _plan(ledger, custody, registry_digest, digest):
     return plan
 
 
-def _features(path, registry, sample, channel, policy, preprocessing):
-    data = Path(path).read_bytes()
-    if sha256(data).hexdigest() != sample.source_sha256:
-        raise ValueError("conditional measurement source mismatch")
+def _features(path, registry, sample, channel, policy, preprocessing, pin):
+    data = read_pinned(path, pin, sample.source_sha256)
     result = {}
     identity = None
     for row in exact_rows(data, FEATURE_HEADER):
@@ -206,6 +211,7 @@ def issue_inputs(registry: Registry, *, ledger: Path, custody: Custody, plan_sha
         files = dict(files)
         if set(files) != expected:
             raise ValueError("unexpected feature roster")
+        ensure_paths(files, plan["feature_pins"])
         if any((root/name).exists() for name in (ACCESS, ISSUED, BOUND, "inputs.failed.json","protocol.json")):
             raise ValueError("conditional inputs already attempted or locked")
         write_once(root/ACCESS,{"plan_sha256":plan_sha256})
@@ -221,7 +227,8 @@ def issue_inputs(registry: Registry, *, ledger: Path, custody: Custody, plan_sha
             row = {}
             for ch in channels:
                 summaries = [_features(files[s],registry,registry.resolve(s),ch,policy,
-                                       plan["preprocessing_sha256"]) for s in recordings[ch.name]]
+                                       plan["preprocessing_sha256"], plan["feature_pins"][s])
+                             for s in recordings[ch.name]]
                 for key in ch.features:
                     row[f"{ch.name}.{key}"] = _number(median(obs[key] for obs in summaries))
             values[token] = row
@@ -316,7 +323,7 @@ def verify_binding(ledger, custody, payload):
     pinned = (ledger/PLAN).exists() or (custody is not None and (custody.location/PLAN).exists())
     digest = payload["input_receipt_sha256"]
     if not pinned and digest is None:
-        return
+        return None
     if not pinned or digest is None:
         raise ValueError("missing protected conditional receipt or undeclared feature access")
     ledger, root = _layout(ledger, custody)
@@ -331,3 +338,4 @@ def verify_binding(ledger, custody, payload):
                                                     "measurement","endpoints","evidence_label"))
             or _sha(payload["predictions"]) != binding["predictions_sha256"].get(payload["split"])):
         raise ValueError("prediction or declared use differs from the fixed input lineage")
+    return plan["outcome_pins"]

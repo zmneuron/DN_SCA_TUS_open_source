@@ -83,6 +83,7 @@ def main(folder):
     args=dict(ledger=folder/"ledger", split="held_out",custody=Custody(folder/"protected","file-tests"))
     key=freeze_holdout(registry,**args,model_sha256=digest("constant zero synthetic comparator"),
                preprocessing_sha256=digest("none"),measurement_policy=policy,uses=(),endpoints=policy.endpoints(),
+               sealed_files=SealedSpikeFiles(paths),
                predictions=[Prediction(a.animal_id,k,0.) for a in registry.cohort.animals for k in SPIKE_UNITS])
     scores=unblind_holdout(registry,**args,freeze_sha256=key,outcomes=SealedSpikeFiles(paths))["endpoints"]
     ordered=sorted(events)

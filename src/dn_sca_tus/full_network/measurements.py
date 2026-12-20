@@ -9,7 +9,6 @@ from __future__ import annotations
 import csv
 from dataclasses import asdict, dataclass
 from decimal import Decimal
-from hashlib import sha256
 import io
 import json
 import math
@@ -21,6 +20,7 @@ from typing import Mapping
 from .cohort import (Animal, Cohort, Endpoint, HOLDOUTS, Outcome, Registry, Sample, _digest,
                      _key, _number)
 from .spec import finite
+from .file_access import ensure_paths, read_pinned
 
 ANIMAL_HEADER = ("animal_id","litter_id","split","condition","batch_id","aliases_json","evidence_label")
 SAMPLE_HEADER = ("sample_id","animal_id","modality","preparation","source_sha256","identity_status",
@@ -168,10 +168,8 @@ def _check_row(registry, sample, row):
         raise ValueError("source metadata conflicts with registered roster")
 
 
-def _observe_cell(registry, sample, path, policy):
-    payload=path.read_bytes()
-    if sha256(payload).hexdigest()!=sample.source_sha256:
-        raise ValueError("spike source digest mismatch")
+def _observe_cell(registry, sample, path, policy, pin):
+    payload=read_pinned(path, pin, sample.source_sha256)
     row, = exact_rows(payload,SPIKE_HEADER)
     _check_row(registry,sample,row)
     if _digest(row["original_sha256"]) != sample.original_sha256:
@@ -199,14 +197,20 @@ def _observe_cell(registry, sample, path, policy):
     return "silent" if not times else "not_estimable", values
 
 
-def _read_reserved_spikes(registry, split, files, policy, endpoints):
+def observation_ids(registry, policy):
+    return {s.sample_id for s in registry.samples if s.modality == "spontaneous"
+            and s.preparation == policy.preparation and registry.cohort.split_for(s.animal_id) in HOLDOUTS}
+
+
+def _read_reserved_spikes(registry, split, files, policy, endpoints, pins):
     """Called by the disclosure gate only after the split is reserved."""
     expected={s.sample_id:s for s in registry.samples if s.modality=="spontaneous"
               and s.preparation==policy.preparation and registry.cohort.split_for(s.animal_id)==split}
     if set(files.files)!=set(expected):
         raise ValueError("outcome file roster not identical to the registered sample list")
+    ensure_paths(files.files, {name:pins[name] for name in expected})
     for name,sample in expected.items():
-        status,values=_observe_cell(registry,sample,files.files[name],policy)
+        status,values=_observe_cell(registry,sample,files.files[name],policy,pins[name])
         for endpoint in endpoints:
             value=values.get(endpoint)
             yield Outcome(name,endpoint,value,"measured" if value is not None else status)

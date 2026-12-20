@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 
 import pytest
@@ -67,7 +68,9 @@ def fixture(folder, *, label="synthetic", specs=None, mutate=None):
 
 def freeze(folder,r, **changes):
     p=policy()
+    staged=SealedSpikeFiles({s.sample_id:folder/(s.sample_id+".csv") for s in r.samples})
     args=dict(ledger=folder/"ledger",split="held_out",measurement_policy=p,endpoints=p.endpoints(),
+              sealed_files=staged,
               predictions=[Prediction(a.animal_id,k,0.) for a in r.cohort.animals for k in SPIKE_UNITS],
               uses=(), model_sha256=h("zero"),preprocessing_sha256=h("proc"),
               custody=Custody(folder/"secure","test"))
@@ -91,13 +94,13 @@ def test_exact_template_columns():
 def test_sealed_file_score_and_preflight_before_file_read(tmp_path,monkeypatch,label):
     r,files=fixture(tmp_path,label=label)
     calls=[]
-    original=Path.read_bytes
-    def read(path):
+    original=os.open
+    def read(path,*args,**kwargs):
         if path in files.files.values():
             calls.append(path)
             assert (tmp_path/"ledger"/"held_out.opened.json").exists()
-        return original(path)
-    monkeypatch.setattr(Path,"read_bytes",read)
+        return original(path,*args,**kwargs)
+    monkeypatch.setattr(os,"open",read)
     key=freeze(tmp_path,r)
     with pytest.raises(ValueError):
         unblind(tmp_path,r,files,h("bad"))

@@ -110,6 +110,7 @@ print(json.dumps({token:{"firing_rate_hz":x["EPSC.event_rate"]+x["IPSC.event_rat
     csvfile(folder/"samples.csv",SAMPLE_HEADER,samples)
     registry=load_registry(folder/"animals.csv",folder/"samples.csv",evidence_label="synthetic")
     options=dict(measurement_policy=policy,channels=channels,endpoint_names=("firing_rate_hz",),
+                 feature_files=files,outcome_files={k:p for f in outcomes.values() for k,p in f.items()},
                  uses=(),seed=20261219,**pins)
     shared=dict(ledger=folder/"ledger",custody=Custody(folder/"private","synthetic"))
     return registry,options,shared,files,artifacts,{s:SealedSpikeFiles(o) for s,o in outcomes.items()}
