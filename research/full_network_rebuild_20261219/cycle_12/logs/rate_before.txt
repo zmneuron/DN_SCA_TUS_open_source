@@ -1,0 +1,107 @@
+..FFFFF.FF..FFF.FFF                                                      [100%]
+=================================== FAILURES ===================================
+_______________ test_silent_filter_native_history[100.0-720000] ________________
+tests/unit/test_full_network_rate_tail.py:42: in test_silent_filter_native_history
+    close(w.terminal[1],mass)
+tests/unit/test_full_network_rate_tail.py:15: in close
+    assert math.isclose(actual,ref,rel_tol=1e-10,abs_tol=0.)
+E   assert False
+E    +  where False = <built-in function isclose>(1.1597738953e-313, 1.15977390155e-313, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+_______________ test_silent_filter_native_history[100.0-725000] ________________
+tests/unit/test_full_network_rate_tail.py:42: in test_silent_filter_native_history
+    close(w.terminal[1],mass)
+tests/unit/test_full_network_rate_tail.py:15: in close
+    assert math.isclose(actual,ref,rel_tol=1e-10,abs_tol=0.)
+E   assert False
+E    +  where False = <built-in function isclose>(7.8144969e-316, 7.81449507e-316, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+_______________ test_silent_filter_native_history[100.0-734000] ________________
+tests/unit/test_full_network_rate_tail.py:42: in test_silent_filter_native_history
+    close(w.terminal[1],mass)
+tests/unit/test_full_network_rate_tail.py:15: in close
+    assert math.isclose(actual,ref,rel_tol=1e-10,abs_tol=0.)
+E   assert False
+E    +  where False = <built-in function isclose>(9.837e-320, 9.6437e-320, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+_______________ test_silent_filter_native_history[100.0-742000] ________________
+tests/unit/test_full_network_rate_tail.py:42: in test_silent_filter_native_history
+    close(w.terminal[1],mass)
+tests/unit/test_full_network_rate_tail.py:15: in close
+    assert math.isclose(actual,ref,rel_tol=1e-10,abs_tol=0.)
+E   assert False
+E    +  where False = <built-in function isclose>(2.4703e-320, 3.5e-323, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+_______________ test_silent_filter_native_history[100.0-750000] ________________
+tests/unit/test_full_network_rate_tail.py:42: in test_silent_filter_native_history
+    close(w.terminal[1],mass)
+tests/unit/test_full_network_rate_tail.py:14: in close
+    assert (actual>0)==(ref>0)
+E   assert (2.4703e-320 > 0) == (0.0 > 0)
+_________________ test_silent_filter_native_history[2.0-14600] _________________
+tests/unit/test_full_network_rate_tail.py:42: in test_silent_filter_native_history
+    close(w.terminal[1],mass)
+tests/unit/test_full_network_rate_tail.py:15: in close
+    assert math.isclose(actual,ref,rel_tol=1e-10,abs_tol=0.)
+E   assert False
+E    +  where False = <built-in function isclose>(1.07245e-318, 1.072434e-318, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+_________________ test_silent_filter_native_history[2.0-15000] _________________
+tests/unit/test_full_network_rate_tail.py:42: in test_silent_filter_native_history
+    close(w.terminal[1],mass)
+tests/unit/test_full_network_rate_tail.py:14: in close
+    assert (actual>0)==(ref>0)
+E   assert (4.94e-322 > 0) == (0.0 > 0)
+__________________ test_silent_filter_analytic_history[14400] __________________
+tests/unit/test_full_network_rate_tail.py:54: in test_silent_filter_analytic_history
+    close(volumes["delivered_peak_nS"],mass)
+tests/unit/test_full_network_rate_tail.py:15: in close
+    assert math.isclose(actual,ref,rel_tol=1e-10,abs_tol=0.)
+E   assert False
+E    +  where False = <built-in function isclose>(2.3621937675e-314, 2.362193768e-314, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+__________________ test_silent_filter_analytic_history[14600] __________________
+tests/unit/test_full_network_rate_tail.py:54: in test_silent_filter_analytic_history
+    close(volumes["delivered_peak_nS"],mass)
+tests/unit/test_full_network_rate_tail.py:15: in close
+    assert math.isclose(actual,ref,rel_tol=1e-10,abs_tol=0.)
+E   assert False
+E    +  where False = <built-in function isclose>(1.07244e-318, 1.072434e-318, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+__________________ test_silent_filter_analytic_history[14800] __________________
+tests/unit/test_full_network_rate_tail.py:54: in test_silent_filter_analytic_history
+    close(volumes["delivered_peak_nS"],mass)
+tests/unit/test_full_network_rate_tail.py:14: in close
+    assert (actual>0)==(ref>0)
+E   assert (0.0 > 0) == (5e-323 > 0)
+________________ test_mr_first_contact_after_quiescence[False] _________________
+tests/unit/test_full_network_rate_tail.py:67: in test_mr_first_contact_after_quiescence
+    assert w.terminal[2]>0 and w.delivered[2,0,0]==99
+E   assert (2.64437424469691 > 0 and 100.0 == 99)
+_________________ test_mr_first_contact_after_quiescence[True] _________________
+tests/unit/test_full_network_rate_tail.py:64: in test_mr_first_contact_after_quiescence
+    assert w.terminal[1]==w.terminal[2]==w.state[2]==0.
+E   assert 4.94e-322 == 1.344e-321
+________ test_mr_freeze_preserves_low_rate_and_quantized_sample_counts _________
+tests/unit/test_full_network_rate_tail.py:76: in test_mr_freeze_preserves_low_rate_and_quantized_sample_counts
+    close(w.terminal[1],peak*(end-start))
+tests/unit/test_full_network_rate_tail.py:15: in close
+    assert math.isclose(actual,ref,rel_tol=1e-10,abs_tol=0.)
+E   assert False
+E    +  where False = <built-in function isclose>(4.94e-322, 2.5e-322, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_rate_tail.py::test_silent_filter_native_history[100.0-720000]
+FAILED tests/unit/test_full_network_rate_tail.py::test_silent_filter_native_history[100.0-725000]
+FAILED tests/unit/test_full_network_rate_tail.py::test_silent_filter_native_history[100.0-734000]
+FAILED tests/unit/test_full_network_rate_tail.py::test_silent_filter_native_history[100.0-742000]
+FAILED tests/unit/test_full_network_rate_tail.py::test_silent_filter_native_history[100.0-750000]
+FAILED tests/unit/test_full_network_rate_tail.py::test_silent_filter_native_history[2.0-14600]
+FAILED tests/unit/test_full_network_rate_tail.py::test_silent_filter_native_history[2.0-15000]
+FAILED tests/unit/test_full_network_rate_tail.py::test_silent_filter_analytic_history[14400]
+FAILED tests/unit/test_full_network_rate_tail.py::test_silent_filter_analytic_history[14600]
+FAILED tests/unit/test_full_network_rate_tail.py::test_silent_filter_analytic_history[14800]
+FAILED tests/unit/test_full_network_rate_tail.py::test_mr_first_contact_after_quiescence[False]
+FAILED tests/unit/test_full_network_rate_tail.py::test_mr_first_contact_after_quiescence[True]
+FAILED tests/unit/test_full_network_rate_tail.py::test_mr_freeze_preserves_low_rate_and_quantized_sample_counts
+13 failed, 6 passed in 1.67s
