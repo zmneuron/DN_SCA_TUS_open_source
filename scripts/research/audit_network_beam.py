@@ -30,7 +30,7 @@ TABLE=(
 
 def policy():
     return BeamPolicy(2,2,110.,1.,20.,5.,105.,5.,10.,10.,.31,.01,
-                      digest("synthetic coordinates"),digest("synthetic scoring manual"))
+                      digest("synthetic coordinates"),hash_file(G/"agreement_protocol.md"))
 
 
 def step(n,label,time,leg):
