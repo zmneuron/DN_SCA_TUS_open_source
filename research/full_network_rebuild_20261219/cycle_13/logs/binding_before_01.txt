@@ -1,0 +1,325 @@
+FF.FFFFFFFFFFFFFFFFFFFFFF.FFFFFFFFFF.FFF.F..FFFFFFFFFFFFFFFFF.FFFFFFFFF. [ 94%]
+....                                                                     [100%]
+=================================== FAILURES ===================================
+__________________ test_regenerate_on_window_change[samples] ___________________
+tests/unit/test_full_network_replay_binding.py:68: in test_regenerate_on_window_change
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________________ test_regenerate_on_window_change[csv] _____________________
+tests/unit/test_full_network_replay_binding.py:68: in test_regenerate_on_window_change
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_stale_object_rejected_before_plan[start-<lambda>0] ____________
+tests/unit/test_full_network_replay_binding.py:81: in test_stale_object_rejected_before_plan
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_stale_object_rejected_before_plan[start-<lambda>1] ____________
+tests/unit/test_full_network_replay_binding.py:81: in test_stale_object_rejected_before_plan
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________ test_stale_object_rejected_before_plan[start-plan] ______________
+tests/unit/test_full_network_replay_binding.py:81: in test_stale_object_rejected_before_plan
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________ test_stale_object_rejected_before_plan[start-same] ______________
+tests/unit/test_full_network_replay_binding.py:81: in test_stale_object_rejected_before_plan
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________ test_stale_object_rejected_before_plan[receptor-<lambda>0] __________
+tests/unit/test_full_network_replay_binding.py:81: in test_stale_object_rejected_before_plan
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________ test_stale_object_rejected_before_plan[receptor-<lambda>1] __________
+tests/unit/test_full_network_replay_binding.py:81: in test_stale_object_rejected_before_plan
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________ test_stale_object_rejected_before_plan[receptor-plan] _____________
+tests/unit/test_full_network_replay_binding.py:81: in test_stale_object_rejected_before_plan
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________ test_stale_object_rejected_before_plan[receptor-same] _____________
+tests/unit/test_full_network_replay_binding.py:81: in test_stale_object_rejected_before_plan
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________ test_stale_object_rejected_before_plan[channel-<lambda>0] ___________
+tests/unit/test_full_network_replay_binding.py:81: in test_stale_object_rejected_before_plan
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________ test_stale_object_rejected_before_plan[channel-<lambda>1] ___________
+tests/unit/test_full_network_replay_binding.py:81: in test_stale_object_rejected_before_plan
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_stale_object_rejected_before_plan[channel-plan] _____________
+tests/unit/test_full_network_replay_binding.py:81: in test_stale_object_rejected_before_plan
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_stale_object_rejected_before_plan[channel-same] _____________
+tests/unit/test_full_network_replay_binding.py:81: in test_stale_object_rejected_before_plan
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________ test_stale_object_rejected_before_plan[metadata-<lambda>0] __________
+tests/unit/test_full_network_replay_binding.py:81: in test_stale_object_rejected_before_plan
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________ test_stale_object_rejected_before_plan[metadata-<lambda>1] __________
+tests/unit/test_full_network_replay_binding.py:81: in test_stale_object_rejected_before_plan
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________ test_stale_object_rejected_before_plan[metadata-plan] _____________
+tests/unit/test_full_network_replay_binding.py:81: in test_stale_object_rejected_before_plan
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________ test_stale_object_rejected_before_plan[metadata-same] _____________
+tests/unit/test_full_network_replay_binding.py:81: in test_stale_object_rejected_before_plan
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________ test_stale_object_rejected_before_plan[bins-<lambda>0] ____________
+tests/unit/test_full_network_replay_binding.py:81: in test_stale_object_rejected_before_plan
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________ test_stale_object_rejected_before_plan[bins-<lambda>1] ____________
+tests/unit/test_full_network_replay_binding.py:81: in test_stale_object_rejected_before_plan
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________ test_stale_object_rejected_before_plan[bins-plan] _______________
+tests/unit/test_full_network_replay_binding.py:81: in test_stale_object_rejected_before_plan
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________ test_stale_object_rejected_before_plan[bins-same] _______________
+tests/unit/test_full_network_replay_binding.py:81: in test_stale_object_rejected_before_plan
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_stale_object_rejected_before_plan[clock-<lambda>0] ____________
+tests/unit/test_full_network_replay_binding.py:81: in test_stale_object_rejected_before_plan
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_stale_object_rejected_before_plan[clock-<lambda>1] ____________
+tests/unit/test_full_network_replay_binding.py:81: in test_stale_object_rejected_before_plan
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________ test_stale_object_rejected_before_plan[clock-same] ______________
+tests/unit/test_full_network_replay_binding.py:81: in test_stale_object_rejected_before_plan
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_stale_object_rejected_before_plan[digest-<lambda>0] ___________
+tests/unit/test_full_network_replay_binding.py:81: in test_stale_object_rejected_before_plan
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_stale_object_rejected_before_plan[digest-<lambda>1] ___________
+tests/unit/test_full_network_replay_binding.py:81: in test_stale_object_rejected_before_plan
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_stale_object_rejected_before_plan[digest-plan] ______________
+tests/unit/test_full_network_replay_binding.py:81: in test_stale_object_rejected_before_plan
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_stale_object_rejected_before_plan[digest-same] ______________
+tests/unit/test_full_network_replay_binding.py:81: in test_stale_object_rejected_before_plan
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______________ test_cannot_relabel_original_waveform[receptor] ________________
+tests/unit/test_full_network_replay_binding.py:95: in test_cannot_relabel_original_waveform
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________ test_cannot_relabel_original_waveform[holding_mV] _______________
+tests/unit/test_full_network_replay_binding.py:95: in test_cannot_relabel_original_waveform
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______________ test_cannot_relabel_original_waveform[animal_id] _______________
+tests/unit/test_full_network_replay_binding.py:95: in test_cannot_relabel_original_waveform
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_cannot_relabel_original_waveform[recording_id] ______________
+tests/unit/test_full_network_replay_binding.py:95: in test_cannot_relabel_original_waveform
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______________ test_cannot_relabel_original_waveform[condition] _______________
+tests/unit/test_full_network_replay_binding.py:95: in test_cannot_relabel_original_waveform
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_cannot_relabel_original_waveform[source_sha256] _____________
+tests/unit/test_full_network_replay_binding.py:95: in test_cannot_relabel_original_waveform
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________________ test_cannot_relabel_original_waveform[array] _________________
+tests/unit/test_full_network_replay_binding.py:95: in test_cannot_relabel_original_waveform
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________ test_unchanged_bins_do_not_authorize_swapping_time_labels ___________
+tests/unit/test_full_network_replay_binding.py:105: in test_unchanged_bins_do_not_authorize_swapping_time_labels
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________ test_boolean_is_not_an_explicit_current_polarity[invalid1] __________
+tests/unit/test_full_network_replay_binding.py:122: in test_boolean_is_not_an_explicit_current_polarity
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________________ test_relabel_synthetic_recipe[fault0] _____________________
+tests/unit/test_full_network_replay_binding.py:131: in test_relabel_synthetic_recipe
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________________ test_relabel_synthetic_recipe[fault1] _____________________
+tests/unit/test_full_network_replay_binding.py:131: in test_relabel_synthetic_recipe
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________________ test_relabel_synthetic_recipe[fault2] _____________________
+tests/unit/test_full_network_replay_binding.py:131: in test_relabel_synthetic_recipe
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_mixed_unregistered_spelling_must_not_change_denominator[check-change0] __
+tests/unit/test_full_network_replay_binding.py:146: in test_mixed_unregistered_spelling_must_not_change_denominator
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_mixed_unregistered_spelling_must_not_change_denominator[check-change1] __
+tests/unit/test_full_network_replay_binding.py:146: in test_mixed_unregistered_spelling_must_not_change_denominator
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_mixed_unregistered_spelling_must_not_change_denominator[check-change2] __
+tests/unit/test_full_network_replay_binding.py:146: in test_mixed_unregistered_spelling_must_not_change_denominator
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_mixed_unregistered_spelling_must_not_change_denominator[check-change3] __
+tests/unit/test_full_network_replay_binding.py:146: in test_mixed_unregistered_spelling_must_not_change_denominator
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_mixed_unregistered_spelling_must_not_change_denominator[check-change4] __
+tests/unit/test_full_network_replay_binding.py:146: in test_mixed_unregistered_spelling_must_not_change_denominator
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_mixed_unregistered_spelling_must_not_change_denominator[check-change5] __
+tests/unit/test_full_network_replay_binding.py:146: in test_mixed_unregistered_spelling_must_not_change_denominator
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_mixed_unregistered_spelling_must_not_change_denominator[summary-change0] _
+tests/unit/test_full_network_replay_binding.py:146: in test_mixed_unregistered_spelling_must_not_change_denominator
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_mixed_unregistered_spelling_must_not_change_denominator[summary-change1] _
+tests/unit/test_full_network_replay_binding.py:146: in test_mixed_unregistered_spelling_must_not_change_denominator
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_mixed_unregistered_spelling_must_not_change_denominator[summary-change2] _
+tests/unit/test_full_network_replay_binding.py:146: in test_mixed_unregistered_spelling_must_not_change_denominator
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_mixed_unregistered_spelling_must_not_change_denominator[summary-change3] _
+tests/unit/test_full_network_replay_binding.py:146: in test_mixed_unregistered_spelling_must_not_change_denominator
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_mixed_unregistered_spelling_must_not_change_denominator[summary-change4] _
+tests/unit/test_full_network_replay_binding.py:146: in test_mixed_unregistered_spelling_must_not_change_denominator
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_mixed_unregistered_spelling_must_not_change_denominator[summary-change5] _
+tests/unit/test_full_network_replay_binding.py:146: in test_mixed_unregistered_spelling_must_not_change_denominator
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_mixed_unregistered_spelling_must_not_change_denominator[query-change0] __
+tests/unit/test_full_network_replay_binding.py:146: in test_mixed_unregistered_spelling_must_not_change_denominator
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_mixed_unregistered_spelling_must_not_change_denominator[query-change1] __
+tests/unit/test_full_network_replay_binding.py:146: in test_mixed_unregistered_spelling_must_not_change_denominator
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_mixed_unregistered_spelling_must_not_change_denominator[query-change3] __
+tests/unit/test_full_network_replay_binding.py:146: in test_mixed_unregistered_spelling_must_not_change_denominator
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_mixed_unregistered_spelling_must_not_change_denominator[query-change4] __
+tests/unit/test_full_network_replay_binding.py:146: in test_mixed_unregistered_spelling_must_not_change_denominator
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_mixed_unregistered_spelling_must_not_change_denominator[query-change5] __
+tests/unit/test_full_network_replay_binding.py:146: in test_mixed_unregistered_spelling_must_not_change_denominator
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_mixed_unregistered_spelling_must_not_change_denominator[split-change0] __
+tests/unit/test_full_network_replay_binding.py:146: in test_mixed_unregistered_spelling_must_not_change_denominator
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_mixed_unregistered_spelling_must_not_change_denominator[split-change1] __
+tests/unit/test_full_network_replay_binding.py:146: in test_mixed_unregistered_spelling_must_not_change_denominator
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_mixed_unregistered_spelling_must_not_change_denominator[split-change2] __
+tests/unit/test_full_network_replay_binding.py:146: in test_mixed_unregistered_spelling_must_not_change_denominator
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_mixed_unregistered_spelling_must_not_change_denominator[split-change3] __
+tests/unit/test_full_network_replay_binding.py:146: in test_mixed_unregistered_spelling_must_not_change_denominator
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_mixed_unregistered_spelling_must_not_change_denominator[split-change4] __
+tests/unit/test_full_network_replay_binding.py:146: in test_mixed_unregistered_spelling_must_not_change_denominator
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_mixed_unregistered_spelling_must_not_change_denominator[split-change5] __
+tests/unit/test_full_network_replay_binding.py:146: in test_mixed_unregistered_spelling_must_not_change_denominator
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_replay_binding.py::test_regenerate_on_window_change[samples]
+FAILED tests/unit/test_full_network_replay_binding.py::test_regenerate_on_window_change[csv]
+FAILED tests/unit/test_full_network_replay_binding.py::test_stale_object_rejected_before_plan[start-<lambda>0]
+FAILED tests/unit/test_full_network_replay_binding.py::test_stale_object_rejected_before_plan[start-<lambda>1]
+FAILED tests/unit/test_full_network_replay_binding.py::test_stale_object_rejected_before_plan[start-plan]
+FAILED tests/unit/test_full_network_replay_binding.py::test_stale_object_rejected_before_plan[start-same]
+FAILED tests/unit/test_full_network_replay_binding.py::test_stale_object_rejected_before_plan[receptor-<lambda>0]
+FAILED tests/unit/test_full_network_replay_binding.py::test_stale_object_rejected_before_plan[receptor-<lambda>1]
+FAILED tests/unit/test_full_network_replay_binding.py::test_stale_object_rejected_before_plan[receptor-plan]
+FAILED tests/unit/test_full_network_replay_binding.py::test_stale_object_rejected_before_plan[receptor-same]
+FAILED tests/unit/test_full_network_replay_binding.py::test_stale_object_rejected_before_plan[channel-<lambda>0]
+FAILED tests/unit/test_full_network_replay_binding.py::test_stale_object_rejected_before_plan[channel-<lambda>1]
+FAILED tests/unit/test_full_network_replay_binding.py::test_stale_object_rejected_before_plan[channel-plan]
+FAILED tests/unit/test_full_network_replay_binding.py::test_stale_object_rejected_before_plan[channel-same]
+FAILED tests/unit/test_full_network_replay_binding.py::test_stale_object_rejected_before_plan[metadata-<lambda>0]
+FAILED tests/unit/test_full_network_replay_binding.py::test_stale_object_rejected_before_plan[metadata-<lambda>1]
+FAILED tests/unit/test_full_network_replay_binding.py::test_stale_object_rejected_before_plan[metadata-plan]
+FAILED tests/unit/test_full_network_replay_binding.py::test_stale_object_rejected_before_plan[metadata-same]
+FAILED tests/unit/test_full_network_replay_binding.py::test_stale_object_rejected_before_plan[bins-<lambda>0]
+FAILED tests/unit/test_full_network_replay_binding.py::test_stale_object_rejected_before_plan[bins-<lambda>1]
+FAILED tests/unit/test_full_network_replay_binding.py::test_stale_object_rejected_before_plan[bins-plan]
+FAILED tests/unit/test_full_network_replay_binding.py::test_stale_object_rejected_before_plan[bins-same]
+FAILED tests/unit/test_full_network_replay_binding.py::test_stale_object_rejected_before_plan[clock-<lambda>0]
+FAILED tests/unit/test_full_network_replay_binding.py::test_stale_object_rejected_before_plan[clock-<lambda>1]
+FAILED tests/unit/test_full_network_replay_binding.py::test_stale_object_rejected_before_plan[clock-same]
+FAILED tests/unit/test_full_network_replay_binding.py::test_stale_object_rejected_before_plan[digest-<lambda>0]
+FAILED tests/unit/test_full_network_replay_binding.py::test_stale_object_rejected_before_plan[digest-<lambda>1]
+FAILED tests/unit/test_full_network_replay_binding.py::test_stale_object_rejected_before_plan[digest-plan]
+FAILED tests/unit/test_full_network_replay_binding.py::test_stale_object_rejected_before_plan[digest-same]
+FAILED tests/unit/test_full_network_replay_binding.py::test_cannot_relabel_original_waveform[receptor]
+FAILED tests/unit/test_full_network_replay_binding.py::test_cannot_relabel_original_waveform[holding_mV]
+FAILED tests/unit/test_full_network_replay_binding.py::test_cannot_relabel_original_waveform[animal_id]
+FAILED tests/unit/test_full_network_replay_binding.py::test_cannot_relabel_original_waveform[recording_id]
+FAILED tests/unit/test_full_network_replay_binding.py::test_cannot_relabel_original_waveform[condition]
+FAILED tests/unit/test_full_network_replay_binding.py::test_cannot_relabel_original_waveform[source_sha256]
+FAILED tests/unit/test_full_network_replay_binding.py::test_cannot_relabel_original_waveform[array]
+FAILED tests/unit/test_full_network_replay_binding.py::test_unchanged_bins_do_not_authorize_swapping_time_labels
+FAILED tests/unit/test_full_network_replay_binding.py::test_boolean_is_not_an_explicit_current_polarity[invalid1]
+FAILED tests/unit/test_full_network_replay_binding.py::test_relabel_synthetic_recipe[fault0]
+FAILED tests/unit/test_full_network_replay_binding.py::test_relabel_synthetic_recipe[fault1]
+FAILED tests/unit/test_full_network_replay_binding.py::test_relabel_synthetic_recipe[fault2]
+FAILED tests/unit/test_full_network_replay_binding.py::test_mixed_unregistered_spelling_must_not_change_denominator[check-change0]
+FAILED tests/unit/test_full_network_replay_binding.py::test_mixed_unregistered_spelling_must_not_change_denominator[check-change1]
+FAILED tests/unit/test_full_network_replay_binding.py::test_mixed_unregistered_spelling_must_not_change_denominator[check-change2]
+FAILED tests/unit/test_full_network_replay_binding.py::test_mixed_unregistered_spelling_must_not_change_denominator[check-change3]
+FAILED tests/unit/test_full_network_replay_binding.py::test_mixed_unregistered_spelling_must_not_change_denominator[check-change4]
+FAILED tests/unit/test_full_network_replay_binding.py::test_mixed_unregistered_spelling_must_not_change_denominator[check-change5]
+FAILED tests/unit/test_full_network_replay_binding.py::test_mixed_unregistered_spelling_must_not_change_denominator[summary-change0]
+FAILED tests/unit/test_full_network_replay_binding.py::test_mixed_unregistered_spelling_must_not_change_denominator[summary-change1]
+FAILED tests/unit/test_full_network_replay_binding.py::test_mixed_unregistered_spelling_must_not_change_denominator[summary-change2]
+FAILED tests/unit/test_full_network_replay_binding.py::test_mixed_unregistered_spelling_must_not_change_denominator[summary-change3]
+FAILED tests/unit/test_full_network_replay_binding.py::test_mixed_unregistered_spelling_must_not_change_denominator[summary-change4]
+FAILED tests/unit/test_full_network_replay_binding.py::test_mixed_unregistered_spelling_must_not_change_denominator[summary-change5]
+FAILED tests/unit/test_full_network_replay_binding.py::test_mixed_unregistered_spelling_must_not_change_denominator[query-change0]
+FAILED tests/unit/test_full_network_replay_binding.py::test_mixed_unregistered_spelling_must_not_change_denominator[query-change1]
+FAILED tests/unit/test_full_network_replay_binding.py::test_mixed_unregistered_spelling_must_not_change_denominator[query-change3]
+FAILED tests/unit/test_full_network_replay_binding.py::test_mixed_unregistered_spelling_must_not_change_denominator[query-change4]
+FAILED tests/unit/test_full_network_replay_binding.py::test_mixed_unregistered_spelling_must_not_change_denominator[query-change5]
+FAILED tests/unit/test_full_network_replay_binding.py::test_mixed_unregistered_spelling_must_not_change_denominator[split-change0]
+FAILED tests/unit/test_full_network_replay_binding.py::test_mixed_unregistered_spelling_must_not_change_denominator[split-change1]
+FAILED tests/unit/test_full_network_replay_binding.py::test_mixed_unregistered_spelling_must_not_change_denominator[split-change2]
+FAILED tests/unit/test_full_network_replay_binding.py::test_mixed_unregistered_spelling_must_not_change_denominator[split-change3]
+FAILED tests/unit/test_full_network_replay_binding.py::test_mixed_unregistered_spelling_must_not_change_denominator[split-change4]
+FAILED tests/unit/test_full_network_replay_binding.py::test_mixed_unregistered_spelling_must_not_change_denominator[split-change5]
+64 failed, 12 passed in 0.74s
