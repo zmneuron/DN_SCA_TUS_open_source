@@ -28,7 +28,8 @@ BOLD = FontProperties(fname=FONTS+"Bold.ttc",family=FAMILY,weight="bold")
 
 matplotlib.rcParams.update({
     "svg.fonttype":"none", "pdf.fonttype":42, "svg.hashsalt":"full-network-qa-nine",
-    "font.family":"DejaVu Sans", "font.size":7, "text.color":INK, "axes.labelcolor":MUTED,
+    "font.family":"sans-serif", "font.sans-serif":["DejaVu Sans","Liberation Sans","Arial"],
+    "font.size":7, "text.color":INK, "axes.labelcolor":MUTED,
     "axes.edgecolor":"#839BA8", "axes.spines.right":False, "axes.spines.top":False,
     "axes.linewidth":.55, "legend.frameon":False, "xtick.color":MUTED, "ytick.color":MUTED,
     "xtick.labelsize":6.5, "ytick.labelsize":6.5, "xtick.major.width":.55, "ytick.major.width":.55,
@@ -325,7 +326,8 @@ def draw(folder,name):
     fig.savefig(folder/(name+".svg"),metadata={"Date":None})
     fig.savefig(folder/(name+".pdf"),metadata={"CreationDate":None,"ModDate":None})
     fig.savefig(folder/(name+".png"),dpi=600)
-    fig.savefig(folder/"preview.png",dpi=180)
+    fig.savefig(folder/(name+".tiff"),dpi=600,pil_kwargs={"compression":"tiff_lzw"})
+    fig.savefig(folder/"preview.png",dpi=300)
     plt.close(fig)
     save(folder/"receipt.json",dict(context(__file__,G/"figure_protocol.md",*inputs),
           figure=name,classification="retrospective synthetic engineering diagnostic",
