@@ -208,3 +208,9 @@
 [43 条模拟记录](cycle_11/arrival_01/receipt.json)中，原模式的两个时段各自与逐尖峰复算一致。[原始 MR 例](cycle_08/port_peer/results/collision_mr.json)在 1–8 ms 有 47 nS 投射峰到达，但 724.51333 nS·ms 的右端面积中，722.94803 来自 t=0 的初始化，1.56530 来自图上到达。对该批实际投递的峰列精确积分得到 721.09503，按连续速率定义则为 717.21919。三种读数是不同的量。详见[来源与积分分解](cycle_11/arrival_01/areas.csv)中 as_recorded 为 True 的 collision_mr。M0 始终固定，只能作为冻结速率代理。
 
 第十轮 20 ms 的 MP 观察窗中，三种网格和全部输入的窗内投射峰值和都为 211 nS，窗前尾迹贡献却有 50.68–52.20 nS·ms。H_sham 步长从 0.1 降至 0.05 ms，右端面积之差 −1.06255，原脉冲精确积分之差 +0.06402。两者之间的差由采样解释。5 秒记录在 (2000,5000] ms 的 MP 精确面积交互仍随网格变号，Euler 从 −1000.91 到 +163.86 再到 −202.23，指数中点从 +483.83 到 +59.03 再到 −153.75 nS·ms。[跨格对照](cycle_11/arrival_01/grid_changes.csv)和[全部四态](cycle_11/arrival_01/contrasts.csv)另含对同一图上事件使用其他模式的离线读数，不包含改模式后的神经反馈。停止以面积求积修正解释四态变号。
+
+## 第十一轮 · 成功回执现在核验哪些终末量
+
+修改前的[定向故障](cycle_11/logs/terminal_before.txt)发现 21 个模拟错误没有被顶层入口拒绝。该数含静态对象变动和人为更改返回值。没有发现旧档使用了这些错误。新 [terminal.py](../../src/dn_sca_tus/full_network/terminal.py) 在已核实的单模式图上从 GID、延迟、出度、有效权重和实际受体常数重建。原生峰值与右端面积须在写入前通过核对。另列同一离散输入的解析面积、待发正接触及三类输入来源。旧字段不变。对于运行中切换传递模式或低层自行注入 LATIN 的脚本，不适用此检查。
+
+新字段 terminal_projection 的 full 和 window 各含 origins。initial 代表滤波初始化，before 是观察开始前已到达的投射，within 是窗口内到达的投射。MR 的 before 还会持续产生新的速率输入。MP 的 before 只有受体尾迹。M0 无图上峰的投递贡献，仍核对到达数。area_exact_nS_ms 仅对实际已排入的离散峰做解析积分。[旧档比对](cycle_11/export_01/receipt.json)和[逐例清单](cycle_11/export_01/checks.csv)复用了同一批事件，不能当作新动物、独立实验或轨迹收敛证明。

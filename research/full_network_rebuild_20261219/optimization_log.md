@@ -396,3 +396,10 @@ results or synchronization settings were overwritten.
 ### 2026-12-20 05:07 UTC · 真实图上模拟尖峰的离线投射
 
 - 831583f8 → 46ea509e。python -m pytest -p no:cacheprovider -q tests/unit/test_full_network_rate_arrivals.py --tb=short，14 项通过。python scripts/research/check_network_rate_arrivals.py --output "$Q/arrival_01"。43 条已有轨迹，86 个实录窗口，共 774 个原或虚拟读出，无新网络运行。原始种子 321082、20261219 和 202612271，原条件按 arrival_protocol.md。独立矩阵、原读数与滤波质量守恒最大缩放差分别为 6.70e−16、2.21e−14、3.36e−13 以内。8 ms MR 案例窗内初始来源占 99.784%。MP 有 24 条 5 秒轨迹，原和精确面积的交互均有跨格反号。下一项检查故障时原收据能否拒绝、加独立来源诊断，不据此改神经步进。
+
+### 2026-12-20 05:12 UTC · 投射复算与旧回路来源
+
+- f4e14015 → b3686a38。按 cycle_11/terminal_protocol.md，python -m pytest -p no:cacheprovider -q tests/unit/test_full_network_terminal.py --tb=short 的 37 项未满足新要求，包括 21 项注入后未拒绝、4 项非有限已被 JSON 最后一步拒绝而未通过指定诊断、12 项缺新增字段。见 logs/terminal_before.txt。模拟故障与历史材料分开评估。
+- 9e364eda。仅在 runner 加入终端读数复核，原 C、所有步进、门控与地址均未修改。python -m pytest -p no:cacheprovider -q tests/unit/test_full_network_{terminal,integration,source_ports,run_clock,disease}.py --tb=short 共 168 项通过。补充 80 位十进制及边界测试，单独使用 -k "alpha_analytic or pending_edge" 38 项通过。先前输出在 logs/terminal_after_01.txt、logs/terminal_precision_01.txt。之后将新增字段移到数据类末尾以免改变既有位置参数，修正一处 M0 测试断言的可读性和覆盖。后续全量回归须以新版本为准。
+- 615640ff。python scripts/research/check_network_projection_export.py --output "$Q/export_01"。第八轮和第十轮的 52 条原序列，104 个时段，1362 项数值核对通过，最大缩放差 3.10e−14 以内。未重复神经计算。冻结 9e364eda 后另由独立角色从原代码审查可触发的错误。第十轮的入口记录保留在原版，未将新字段倒填到历史收据。
+- a5de3c23 独立回路溯源见 cycle_11/mf_peer。校验清单的 4 个文件全通过。亲查两版 docs/neural.md 第 9 行、当前 manifest 和参数。原 MF→PC 为工程颗粒层等效输入，另有新增显式中继。发现第二轮已有关闭直接通路和联合关闭三路到 PC 的二乘二，只复用历史文件。下一步分离颗粒层内生偏置、来自 MF 的更新及抑制中继，并核对图上每条通路的有效传递。

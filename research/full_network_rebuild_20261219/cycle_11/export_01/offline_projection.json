@@ -1,0 +1,4370 @@
+{
+  "legacy_drive_1000_H_sham": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 30,
+    "dt_ms": 0.1,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 426,
+    "pending_contacts": 169,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 169.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 200,
+      "arrived_contacts": 257,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 257.0,
+      "delivered_peak_nS": 257.0,
+      "area_right_nS_ms": 526.7637099849069,
+      "area_exact_nS_ms": 523.2982204178575,
+      "right_minus_exact_nS_ms": 3.465489567049417,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 257.0,
+          "area_right_nS_ms": 526.7637099849069,
+          "area_exact_nS_ms": 523.2982204178575
+        }
+      }
+    },
+    "window": {
+      "start_tick": 100,
+      "stop_tick": 200,
+      "arrived_contacts": 211,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 211.0,
+      "delivered_peak_nS": 211.0,
+      "area_right_nS_ms": 454.04682498260206,
+      "area_exact_nS_ms": 451.5884102175664,
+      "right_minus_exact_nS_ms": 2.458414765035684,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 52.20406552455222,
+          "area_exact_nS_ms": 53.31454083309855
+        },
+        "within": {
+          "delivered_peak_nS": 211.0,
+          "area_right_nS_ms": 401.84275945804984,
+          "area_exact_nS_ms": 398.27386938446784
+        }
+      }
+    }
+  },
+  "legacy_drive_1000_D_sham": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 30,
+    "dt_ms": 0.1,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 426,
+    "pending_contacts": 169,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 169.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 200,
+      "arrived_contacts": 257,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 257.0,
+      "delivered_peak_nS": 257.0,
+      "area_right_nS_ms": 526.7637099849069,
+      "area_exact_nS_ms": 523.2982204178575,
+      "right_minus_exact_nS_ms": 3.465489567049417,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 257.0,
+          "area_right_nS_ms": 526.7637099849069,
+          "area_exact_nS_ms": 523.2982204178575
+        }
+      }
+    },
+    "window": {
+      "start_tick": 100,
+      "stop_tick": 200,
+      "arrived_contacts": 211,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 211.0,
+      "delivered_peak_nS": 211.0,
+      "area_right_nS_ms": 454.04682498260206,
+      "area_exact_nS_ms": 451.5884102175664,
+      "right_minus_exact_nS_ms": 2.458414765035684,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 52.20406552455222,
+          "area_exact_nS_ms": 53.31454083309855
+        },
+        "within": {
+          "delivered_peak_nS": 211.0,
+          "area_right_nS_ms": 401.84275945804984,
+          "area_exact_nS_ms": 398.27386938446784
+        }
+      }
+    }
+  },
+  "legacy_drive_1000_H_TUS": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 30,
+    "dt_ms": 0.1,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 426,
+    "pending_contacts": 169,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 169.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 200,
+      "arrived_contacts": 257,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 257.0,
+      "delivered_peak_nS": 257.0,
+      "area_right_nS_ms": 540.6682334910363,
+      "area_exact_nS_ms": 537.1097576046247,
+      "right_minus_exact_nS_ms": 3.558475886411543,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 257.0,
+          "area_right_nS_ms": 540.6682334910363,
+          "area_exact_nS_ms": 537.1097576046247
+        }
+      }
+    },
+    "window": {
+      "start_tick": 100,
+      "stop_tick": 200,
+      "arrived_contacts": 211,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 211.0,
+      "delivered_peak_nS": 211.0,
+      "area_right_nS_ms": 466.4296872971376,
+      "area_exact_nS_ms": 463.93518677732294,
+      "right_minus_exact_nS_ms": 2.4945005198146646,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 50.68362480478969,
+          "area_exact_nS_ms": 51.851057631994884
+        },
+        "within": {
+          "delivered_peak_nS": 211.0,
+          "area_right_nS_ms": 415.7460624923479,
+          "area_exact_nS_ms": 412.08412914532806
+        }
+      }
+    }
+  },
+  "legacy_drive_1000_D_TUS": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 30,
+    "dt_ms": 0.1,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 426,
+    "pending_contacts": 169,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 169.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 200,
+      "arrived_contacts": 257,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 257.0,
+      "delivered_peak_nS": 257.0,
+      "area_right_nS_ms": 540.6682334910363,
+      "area_exact_nS_ms": 537.1097576046247,
+      "right_minus_exact_nS_ms": 3.558475886411543,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 257.0,
+          "area_right_nS_ms": 540.6682334910363,
+          "area_exact_nS_ms": 537.1097576046247
+        }
+      }
+    },
+    "window": {
+      "start_tick": 100,
+      "stop_tick": 200,
+      "arrived_contacts": 211,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 211.0,
+      "delivered_peak_nS": 211.0,
+      "area_right_nS_ms": 466.4296872971376,
+      "area_exact_nS_ms": 463.93518677732294,
+      "right_minus_exact_nS_ms": 2.4945005198146646,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 50.68362480478969,
+          "area_exact_nS_ms": 51.851057631994884
+        },
+        "within": {
+          "delivered_peak_nS": 211.0,
+          "area_right_nS_ms": 415.7460624923479,
+          "area_exact_nS_ms": 412.08412914532806
+        }
+      }
+    }
+  },
+  "partial_gate_1000_H_TUS": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 30,
+    "dt_ms": 0.1,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 426,
+    "pending_contacts": 169,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 169.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 200,
+      "arrived_contacts": 257,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 257.0,
+      "delivered_peak_nS": 257.0,
+      "area_right_nS_ms": 535.9969558113628,
+      "area_exact_nS_ms": 532.4884637180066,
+      "right_minus_exact_nS_ms": 3.5084920933561534,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 257.0,
+          "area_right_nS_ms": 535.9969558113628,
+          "area_exact_nS_ms": 532.4884637180066
+        }
+      }
+    },
+    "window": {
+      "start_tick": 100,
+      "stop_tick": 200,
+      "arrived_contacts": 211,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 211.0,
+      "delivered_peak_nS": 211.0,
+      "area_right_nS_ms": 461.758409617464,
+      "area_exact_nS_ms": 459.31389289070466,
+      "right_minus_exact_nS_ms": 2.444516726759332,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 50.68362480478969,
+          "area_exact_nS_ms": 51.851057631994884
+        },
+        "within": {
+          "delivered_peak_nS": 211.0,
+          "area_right_nS_ms": 411.0747848126743,
+          "area_exact_nS_ms": 407.4628352587098
+        }
+      }
+    }
+  },
+  "partial_gate_1000_D_TUS": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 30,
+    "dt_ms": 0.1,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 426,
+    "pending_contacts": 169,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 169.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 200,
+      "arrived_contacts": 257,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 257.0,
+      "delivered_peak_nS": 257.0,
+      "area_right_nS_ms": 535.9969558113628,
+      "area_exact_nS_ms": 532.4884637180066,
+      "right_minus_exact_nS_ms": 3.5084920933561534,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 257.0,
+          "area_right_nS_ms": 535.9969558113628,
+          "area_exact_nS_ms": 532.4884637180066
+        }
+      }
+    },
+    "window": {
+      "start_tick": 100,
+      "stop_tick": 200,
+      "arrived_contacts": 211,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 211.0,
+      "delivered_peak_nS": 211.0,
+      "area_right_nS_ms": 461.758409617464,
+      "area_exact_nS_ms": 459.31389289070466,
+      "right_minus_exact_nS_ms": 2.444516726759332,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 50.68362480478969,
+          "area_exact_nS_ms": 51.851057631994884
+        },
+        "within": {
+          "delivered_peak_nS": 211.0,
+          "area_right_nS_ms": 411.0747848126743,
+          "area_exact_nS_ms": 407.4628352587098
+        }
+      }
+    }
+  },
+  "legacy_drive_500_H_sham": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 60,
+    "dt_ms": 0.05,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 417,
+    "pending_contacts": 160,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 160.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 400,
+      "arrived_contacts": 257,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 257.0,
+      "delivered_peak_nS": 257.0,
+      "area_right_nS_ms": 526.021740824372,
+      "area_exact_nS_ms": 524.1476628372837,
+      "right_minus_exact_nS_ms": 1.8740779870882989,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 257.0,
+          "area_right_nS_ms": 526.021740824372,
+          "area_exact_nS_ms": 524.1476628372837
+        }
+      }
+    },
+    "window": {
+      "start_tick": 200,
+      "stop_tick": 400,
+      "arrived_contacts": 211,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 211.0,
+      "delivered_peak_nS": 211.0,
+      "area_right_nS_ms": 452.98427949793853,
+      "area_exact_nS_ms": 451.6524262556568,
+      "right_minus_exact_nS_ms": 1.3318532422817384,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 51.9618691485859,
+          "area_exact_nS_ms": 52.52977878509287
+        },
+        "within": {
+          "delivered_peak_nS": 211.0,
+          "area_right_nS_ms": 401.02241034935264,
+          "area_exact_nS_ms": 399.12264747056395
+        }
+      }
+    }
+  },
+  "legacy_drive_500_D_sham": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 60,
+    "dt_ms": 0.05,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 417,
+    "pending_contacts": 160,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 160.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 400,
+      "arrived_contacts": 257,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 257.0,
+      "delivered_peak_nS": 257.0,
+      "area_right_nS_ms": 526.021740824372,
+      "area_exact_nS_ms": 524.1476628372837,
+      "right_minus_exact_nS_ms": 1.8740779870882989,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 257.0,
+          "area_right_nS_ms": 526.021740824372,
+          "area_exact_nS_ms": 524.1476628372837
+        }
+      }
+    },
+    "window": {
+      "start_tick": 200,
+      "stop_tick": 400,
+      "arrived_contacts": 211,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 211.0,
+      "delivered_peak_nS": 211.0,
+      "area_right_nS_ms": 452.98427949793853,
+      "area_exact_nS_ms": 451.6524262556568,
+      "right_minus_exact_nS_ms": 1.3318532422817384,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 51.9618691485859,
+          "area_exact_nS_ms": 52.52977878509287
+        },
+        "within": {
+          "delivered_peak_nS": 211.0,
+          "area_right_nS_ms": 401.02241034935264,
+          "area_exact_nS_ms": 399.12264747056395
+        }
+      }
+    }
+  },
+  "legacy_drive_500_H_TUS": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 60,
+    "dt_ms": 0.05,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 426,
+    "pending_contacts": 169,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 169.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 400,
+      "arrived_contacts": 257,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 257.0,
+      "delivered_peak_nS": 257.0,
+      "area_right_nS_ms": 538.5732943524067,
+      "area_exact_nS_ms": 536.6705895253928,
+      "right_minus_exact_nS_ms": 1.902704827013963,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 257.0,
+          "area_right_nS_ms": 538.5732943524067,
+          "area_exact_nS_ms": 536.6705895253928
+        }
+      }
+    },
+    "window": {
+      "start_tick": 200,
+      "stop_tick": 400,
+      "arrived_contacts": 211,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 211.0,
+      "delivered_peak_nS": 211.0,
+      "area_right_nS_ms": 464.50269480851,
+      "area_exact_nS_ms": 463.15200234458223,
+      "right_minus_exact_nS_ms": 1.3506924639277713,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 50.92941103093389,
+          "area_exact_nS_ms": 51.50712393841088
+        },
+        "within": {
+          "delivered_peak_nS": 211.0,
+          "area_right_nS_ms": 413.5732837775761,
+          "area_exact_nS_ms": 411.64487840617136
+        }
+      }
+    }
+  },
+  "legacy_drive_500_D_TUS": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 60,
+    "dt_ms": 0.05,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 426,
+    "pending_contacts": 169,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 169.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 400,
+      "arrived_contacts": 257,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 257.0,
+      "delivered_peak_nS": 257.0,
+      "area_right_nS_ms": 538.5732943524067,
+      "area_exact_nS_ms": 536.6705895253928,
+      "right_minus_exact_nS_ms": 1.902704827013963,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 257.0,
+          "area_right_nS_ms": 538.5732943524067,
+          "area_exact_nS_ms": 536.6705895253928
+        }
+      }
+    },
+    "window": {
+      "start_tick": 200,
+      "stop_tick": 400,
+      "arrived_contacts": 211,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 211.0,
+      "delivered_peak_nS": 211.0,
+      "area_right_nS_ms": 464.50269480851,
+      "area_exact_nS_ms": 463.15200234458223,
+      "right_minus_exact_nS_ms": 1.3506924639277713,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 50.92941103093389,
+          "area_exact_nS_ms": 51.50712393841088
+        },
+        "within": {
+          "delivered_peak_nS": 211.0,
+          "area_right_nS_ms": 413.5732837775761,
+          "area_exact_nS_ms": 411.64487840617136
+        }
+      }
+    }
+  },
+  "partial_gate_500_H_TUS": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 60,
+    "dt_ms": 0.05,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 426,
+    "pending_contacts": 169,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 169.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 400,
+      "arrived_contacts": 257,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 257.0,
+      "delivered_peak_nS": 257.0,
+      "area_right_nS_ms": 535.5831803409637,
+      "area_exact_nS_ms": 533.6658121397079,
+      "right_minus_exact_nS_ms": 1.9173682012558402,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 257.0,
+          "area_right_nS_ms": 535.5831803409637,
+          "area_exact_nS_ms": 533.6658121397079
+        }
+      }
+    },
+    "window": {
+      "start_tick": 200,
+      "stop_tick": 400,
+      "arrived_contacts": 211,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 211.0,
+      "delivered_peak_nS": 211.0,
+      "area_right_nS_ms": 461.51258079706713,
+      "area_exact_nS_ms": 460.14722495889725,
+      "right_minus_exact_nS_ms": 1.3653558381698758,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 50.92941103093389,
+          "area_exact_nS_ms": 51.50712393841088
+        },
+        "within": {
+          "delivered_peak_nS": 211.0,
+          "area_right_nS_ms": 410.58316976613327,
+          "area_exact_nS_ms": 408.6401010204864
+        }
+      }
+    }
+  },
+  "partial_gate_500_D_TUS": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 60,
+    "dt_ms": 0.05,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 426,
+    "pending_contacts": 169,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 169.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 400,
+      "arrived_contacts": 257,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 257.0,
+      "delivered_peak_nS": 257.0,
+      "area_right_nS_ms": 535.5831803409637,
+      "area_exact_nS_ms": 533.6658121397079,
+      "right_minus_exact_nS_ms": 1.9173682012558402,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 257.0,
+          "area_right_nS_ms": 535.5831803409637,
+          "area_exact_nS_ms": 533.6658121397079
+        }
+      }
+    },
+    "window": {
+      "start_tick": 200,
+      "stop_tick": 400,
+      "arrived_contacts": 211,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 211.0,
+      "delivered_peak_nS": 211.0,
+      "area_right_nS_ms": 461.51258079706713,
+      "area_exact_nS_ms": 460.14722495889725,
+      "right_minus_exact_nS_ms": 1.3653558381698758,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 50.92941103093389,
+          "area_exact_nS_ms": 51.50712393841088
+        },
+        "within": {
+          "delivered_peak_nS": 211.0,
+          "area_right_nS_ms": 410.58316976613327,
+          "area_exact_nS_ms": 408.6401010204864
+        }
+      }
+    }
+  },
+  "legacy_drive_250_H_sham": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 120,
+    "dt_ms": 0.025,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 417,
+    "pending_contacts": 160,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 160.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 800,
+      "arrived_contacts": 257,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 257.0,
+      "delivered_peak_nS": 257.0,
+      "area_right_nS_ms": 525.425989602403,
+      "area_exact_nS_ms": 524.4447744066086,
+      "right_minus_exact_nS_ms": 0.9812151957943342,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 257.0,
+          "area_right_nS_ms": 525.425989602403,
+          "area_exact_nS_ms": 524.4447744066086
+        }
+      }
+    },
+    "window": {
+      "start_tick": 400,
+      "stop_tick": 800,
+      "arrived_contacts": 211,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 211.0,
+      "delivered_peak_nS": 211.0,
+      "area_right_nS_ms": 452.51552717875063,
+      "area_exact_nS_ms": 451.8106466332281,
+      "right_minus_exact_nS_ms": 0.704880545522542,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 52.10825805486625,
+          "area_exact_nS_ms": 52.39092374895796
+        },
+        "within": {
+          "delivered_peak_nS": 211.0,
+          "area_right_nS_ms": 400.40726912388436,
+          "area_exact_nS_ms": 399.41972288427013
+        }
+      }
+    }
+  },
+  "legacy_drive_250_D_sham": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 120,
+    "dt_ms": 0.025,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 417,
+    "pending_contacts": 160,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 160.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 800,
+      "arrived_contacts": 257,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 257.0,
+      "delivered_peak_nS": 257.0,
+      "area_right_nS_ms": 525.425989602403,
+      "area_exact_nS_ms": 524.4447744066086,
+      "right_minus_exact_nS_ms": 0.9812151957943342,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 257.0,
+          "area_right_nS_ms": 525.425989602403,
+          "area_exact_nS_ms": 524.4447744066086
+        }
+      }
+    },
+    "window": {
+      "start_tick": 400,
+      "stop_tick": 800,
+      "arrived_contacts": 211,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 211.0,
+      "delivered_peak_nS": 211.0,
+      "area_right_nS_ms": 452.51552717875063,
+      "area_exact_nS_ms": 451.8106466332281,
+      "right_minus_exact_nS_ms": 0.704880545522542,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 52.10825805486625,
+          "area_exact_nS_ms": 52.39092374895796
+        },
+        "within": {
+          "delivered_peak_nS": 211.0,
+          "area_right_nS_ms": 400.40726912388436,
+          "area_exact_nS_ms": 399.41972288427013
+        }
+      }
+    }
+  },
+  "legacy_drive_250_H_TUS": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 120,
+    "dt_ms": 0.025,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 426,
+    "pending_contacts": 169,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 169.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 800,
+      "arrived_contacts": 257,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 257.0,
+      "delivered_peak_nS": 257.0,
+      "area_right_nS_ms": 537.8142884838649,
+      "area_exact_nS_ms": 536.8236829091697,
+      "right_minus_exact_nS_ms": 0.9906055746951097,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 257.0,
+          "area_right_nS_ms": 537.8142884838649,
+          "area_exact_nS_ms": 536.8236829091697
+        }
+      }
+    },
+    "window": {
+      "start_tick": 400,
+      "stop_tick": 800,
+      "arrived_contacts": 211,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 211.0,
+      "delivered_peak_nS": 211.0,
+      "area_right_nS_ms": 463.5941893170814,
+      "area_exact_nS_ms": 462.8885041243723,
+      "right_minus_exact_nS_ms": 0.7056851927090975,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 50.79957708296254,
+          "area_exact_nS_ms": 51.09083941685199
+        },
+        "within": {
+          "delivered_peak_nS": 211.0,
+          "area_right_nS_ms": 412.7946122341188,
+          "area_exact_nS_ms": 411.7976647075203
+        }
+      }
+    }
+  },
+  "legacy_drive_250_D_TUS": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 120,
+    "dt_ms": 0.025,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 426,
+    "pending_contacts": 169,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 169.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 800,
+      "arrived_contacts": 257,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 257.0,
+      "delivered_peak_nS": 257.0,
+      "area_right_nS_ms": 537.8142884838649,
+      "area_exact_nS_ms": 536.8236829091697,
+      "right_minus_exact_nS_ms": 0.9906055746951097,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 257.0,
+          "area_right_nS_ms": 537.8142884838649,
+          "area_exact_nS_ms": 536.8236829091697
+        }
+      }
+    },
+    "window": {
+      "start_tick": 400,
+      "stop_tick": 800,
+      "arrived_contacts": 211,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 211.0,
+      "delivered_peak_nS": 211.0,
+      "area_right_nS_ms": 463.5941893170814,
+      "area_exact_nS_ms": 462.8885041243723,
+      "right_minus_exact_nS_ms": 0.7056851927090975,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 50.79957708296254,
+          "area_exact_nS_ms": 51.09083941685199
+        },
+        "within": {
+          "delivered_peak_nS": 211.0,
+          "area_right_nS_ms": 412.7946122341188,
+          "area_exact_nS_ms": 411.7976647075203
+        }
+      }
+    }
+  },
+  "partial_gate_250_H_TUS": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 120,
+    "dt_ms": 0.025,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 426,
+    "pending_contacts": 169,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 169.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 800,
+      "arrived_contacts": 257,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 257.0,
+      "delivered_peak_nS": 257.0,
+      "area_right_nS_ms": 535.6017450914279,
+      "area_exact_nS_ms": 534.6116262506781,
+      "right_minus_exact_nS_ms": 0.9901188407498012,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 257.0,
+          "area_right_nS_ms": 535.6017450914279,
+          "area_exact_nS_ms": 534.6116262506781
+        }
+      }
+    },
+    "window": {
+      "start_tick": 400,
+      "stop_tick": 800,
+      "arrived_contacts": 211,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 211.0,
+      "delivered_peak_nS": 211.0,
+      "area_right_nS_ms": 461.7417022738032,
+      "area_exact_nS_ms": 461.0332456516516,
+      "right_minus_exact_nS_ms": 0.7084566221515729,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 51.15933859843779,
+          "area_exact_nS_ms": 51.44733940657911
+        },
+        "within": {
+          "delivered_peak_nS": 211.0,
+          "area_right_nS_ms": 410.5823636753654,
+          "area_exact_nS_ms": 409.5859062450725
+        }
+      }
+    }
+  },
+  "partial_gate_250_D_TUS": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 120,
+    "dt_ms": 0.025,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 426,
+    "pending_contacts": 169,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 169.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 800,
+      "arrived_contacts": 257,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 257.0,
+      "delivered_peak_nS": 257.0,
+      "area_right_nS_ms": 535.6017450914279,
+      "area_exact_nS_ms": 534.6116262506781,
+      "right_minus_exact_nS_ms": 0.9901188407498012,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 257.0,
+          "area_right_nS_ms": 535.6017450914279,
+          "area_exact_nS_ms": 534.6116262506781
+        }
+      }
+    },
+    "window": {
+      "start_tick": 400,
+      "stop_tick": 800,
+      "arrived_contacts": 211,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 211.0,
+      "delivered_peak_nS": 211.0,
+      "area_right_nS_ms": 461.7417022738032,
+      "area_exact_nS_ms": 461.0332456516516,
+      "right_minus_exact_nS_ms": 0.7084566221515729,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 51.15933859843779,
+          "area_exact_nS_ms": 51.44733940657911
+        },
+        "within": {
+          "delivered_peak_nS": 211.0,
+          "area_right_nS_ms": 410.5823636753654,
+          "area_exact_nS_ms": 409.5859062450725
+        }
+      }
+    }
+  },
+  "euler_1000_DD": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 30,
+    "dt_ms": 0.1,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 29566,
+    "pending_contacts": 0,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 0.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 50000,
+      "arrived_contacts": 29566,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 29566.0,
+      "delivered_peak_nS": 29566.0,
+      "area_right_nS_ms": 80288.5801963502,
+      "area_exact_nS_ms": 80355.05961804025,
+      "right_minus_exact_nS_ms": -66.47942169004818,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 29566.0,
+          "area_right_nS_ms": 80288.5801963502,
+          "area_exact_nS_ms": 80355.05961804025
+        }
+      }
+    },
+    "window": {
+      "start_tick": 20000,
+      "stop_tick": 50000,
+      "arrived_contacts": 22583,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 22583.0,
+      "delivered_peak_nS": 22583.0,
+      "area_right_nS_ms": 61327.93740304503,
+      "area_exact_nS_ms": 61378.826505417564,
+      "right_minus_exact_nS_ms": -50.88910237253731,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 5.308985747652544,
+          "area_exact_nS_ms": 5.528895506815246
+        },
+        "within": {
+          "delivered_peak_nS": 22583.0,
+          "area_right_nS_ms": 61322.628417297376,
+          "area_exact_nS_ms": 61373.29760991075
+        }
+      }
+    }
+  },
+  "euler_1000_UD": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 30,
+    "dt_ms": 0.1,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 98708,
+    "pending_contacts": 62,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 62.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 50000,
+      "arrived_contacts": 98646,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 98646.0,
+      "delivered_peak_nS": 98646.0,
+      "area_right_nS_ms": 267769.9153583918,
+      "area_exact_nS_ms": 267989.5538051678,
+      "right_minus_exact_nS_ms": -219.63844677596353,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 98646.0,
+          "area_right_nS_ms": 267769.9153583918,
+          "area_exact_nS_ms": 267989.5538051678
+        }
+      }
+    },
+    "window": {
+      "start_tick": 20000,
+      "stop_tick": 50000,
+      "arrived_contacts": 70838,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 70838.0,
+      "delivered_peak_nS": 70838.0,
+      "area_right_nS_ms": 192321.26017010174,
+      "area_exact_nS_ms": 192479.5714332627,
+      "right_minus_exact_nS_ms": -158.3112631609547,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 78.36572992571882,
+          "area_exact_nS_ms": 79.99871388400808
+        },
+        "within": {
+          "delivered_peak_nS": 70838.0,
+          "area_right_nS_ms": 192242.89444017602,
+          "area_exact_nS_ms": 192399.5727193787
+        }
+      }
+    }
+  },
+  "euler_1000_DU": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 30,
+    "dt_ms": 0.1,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 40822,
+    "pending_contacts": 24,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 24.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 50000,
+      "arrived_contacts": 40798,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 40798.0,
+      "delivered_peak_nS": 40798.0,
+      "area_right_nS_ms": 110800.04533244284,
+      "area_exact_nS_ms": 110892.0990824558,
+      "right_minus_exact_nS_ms": -92.05375001295761,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 40798.0,
+          "area_right_nS_ms": 110800.04533244284,
+          "area_exact_nS_ms": 110892.0990824558
+        }
+      }
+    },
+    "window": {
+      "start_tick": 20000,
+      "stop_tick": 50000,
+      "arrived_contacts": 30289,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 30289.0,
+      "delivered_peak_nS": 30289.0,
+      "area_right_nS_ms": 82269.91474811343,
+      "area_exact_nS_ms": 82338.68424907477,
+      "right_minus_exact_nS_ms": -68.76950096133805,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 12.499695788893526,
+          "area_exact_nS_ms": 13.008901895081777
+        },
+        "within": {
+          "delivered_peak_nS": 30289.0,
+          "area_right_nS_ms": 82257.41505232453,
+          "area_exact_nS_ms": 82325.67534717968
+        }
+      }
+    }
+  },
+  "euler_1000_UU": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 30,
+    "dt_ms": 0.1,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 109879,
+    "pending_contacts": 46,
+    "pending_at_stop": 8,
+    "pending_peak_nS": 46.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 50000,
+      "arrived_contacts": 109833,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 109833.0,
+      "delivered_peak_nS": 109833.0,
+      "area_right_nS_ms": 298254.02053185913,
+      "area_exact_nS_ms": 298500.80711422104,
+      "right_minus_exact_nS_ms": -246.78658236190677,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 109833.0,
+          "area_right_nS_ms": 298254.02053185913,
+          "area_exact_nS_ms": 298500.80711422104
+        }
+      }
+    },
+    "window": {
+      "start_tick": 20000,
+      "stop_tick": 50000,
+      "arrived_contacts": 78127,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 78127.0,
+      "delivered_peak_nS": 78127.0,
+      "area_right_nS_ms": 212261.02146189858,
+      "area_exact_nS_ms": 212438.5179684648,
+      "right_minus_exact_nS_ms": -177.49650656621088,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 121.05894330723035,
+          "area_exact_nS_ms": 123.55450736625659
+        },
+        "within": {
+          "delivered_peak_nS": 78127.0,
+          "area_right_nS_ms": 212139.96251859135,
+          "area_exact_nS_ms": 212314.96346109852
+        }
+      }
+    }
+  },
+  "euler_500_DD": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 60,
+    "dt_ms": 0.05,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 29263,
+    "pending_contacts": 0,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 0.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 100000,
+      "arrived_contacts": 29263,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 29263.0,
+      "delivered_peak_nS": 29263.0,
+      "area_right_nS_ms": 79528.49894756128,
+      "area_exact_nS_ms": 79545.06848095759,
+      "right_minus_exact_nS_ms": -16.569533396308543,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 29263.0,
+          "area_right_nS_ms": 79528.49894756128,
+          "area_exact_nS_ms": 79545.06848095759
+        }
+      }
+    },
+    "window": {
+      "start_tick": 40000,
+      "stop_tick": 100000,
+      "arrived_contacts": 22286,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 22286.0,
+      "delivered_peak_nS": 22286.0,
+      "area_right_nS_ms": 60567.26920638303,
+      "area_exact_nS_ms": 60579.89420423524,
+      "right_minus_exact_nS_ms": -12.624997852210072,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.27193392409269,
+          "area_exact_nS_ms": 0.27804043640100795
+        },
+        "within": {
+          "delivered_peak_nS": 22286.0,
+          "area_right_nS_ms": 60566.99727245894,
+          "area_exact_nS_ms": 60579.61616379884
+        }
+      }
+    }
+  },
+  "euler_500_UD": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 60,
+    "dt_ms": 0.05,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 98070,
+    "pending_contacts": 53,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 53.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 100000,
+      "arrived_contacts": 98017,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 98017.0,
+      "delivered_peak_nS": 98017.0,
+      "area_right_nS_ms": 266343.62719759846,
+      "area_exact_nS_ms": 266398.388993036,
+      "right_minus_exact_nS_ms": -54.761795437545516,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 98017.0,
+          "area_right_nS_ms": 266343.62719759846,
+          "area_exact_nS_ms": 266398.388993036
+        }
+      }
+    },
+    "window": {
+      "start_tick": 40000,
+      "stop_tick": 100000,
+      "arrived_contacts": 70512,
+      "contacts_at_start": 9,
+      "arrived_peak_nS": 70512.0,
+      "delivered_peak_nS": 70512.0,
+      "area_right_nS_ms": 191622.69278163917,
+      "area_exact_nS_ms": 191662.39376799116,
+      "right_minus_exact_nS_ms": -39.70098635199247,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 29.83290146798385,
+          "area_exact_nS_ms": 30.346466721212714
+        },
+        "within": {
+          "delivered_peak_nS": 70512.0,
+          "area_right_nS_ms": 191592.8598801712,
+          "area_exact_nS_ms": 191632.04730126995
+        }
+      }
+    }
+  },
+  "euler_500_DU": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 60,
+    "dt_ms": 0.05,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 39624,
+    "pending_contacts": 13,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 13.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 100000,
+      "arrived_contacts": 39611,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 39611.0,
+      "delivered_peak_nS": 39611.0,
+      "area_right_nS_ms": 107649.70685994555,
+      "area_exact_nS_ms": 107672.09833878379,
+      "right_minus_exact_nS_ms": -22.39147883823898,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 39611.0,
+          "area_right_nS_ms": 107649.70685994555,
+          "area_exact_nS_ms": 107672.09833878379
+        }
+      }
+    },
+    "window": {
+      "start_tick": 40000,
+      "stop_tick": 100000,
+      "arrived_contacts": 29433,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 29433.0,
+      "delivered_peak_nS": 29433.0,
+      "area_right_nS_ms": 80046.05544409223,
+      "area_exact_nS_ms": 80063.41811315989,
+      "right_minus_exact_nS_ms": -17.362669067661045,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 57.257864523879945,
+          "area_exact_nS_ms": 57.992224432253714
+        },
+        "within": {
+          "delivered_peak_nS": 29433.0,
+          "area_right_nS_ms": 79988.79757956835,
+          "area_exact_nS_ms": 80005.42588872764
+        }
+      }
+    }
+  },
+  "euler_500_UU": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 60,
+    "dt_ms": 0.05,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 109430,
+    "pending_contacts": 87,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 87.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 100000,
+      "arrived_contacts": 109343,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 109343.0,
+      "delivered_peak_nS": 109343.0,
+      "area_right_nS_ms": 297131.8723830617,
+      "area_exact_nS_ms": 297193.22995429253,
+      "right_minus_exact_nS_ms": -61.357571230852045,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 109343.0,
+          "area_right_nS_ms": 297131.8723830617,
+          "area_exact_nS_ms": 297193.22995429253
+        }
+      }
+    },
+    "window": {
+      "start_tick": 40000,
+      "stop_tick": 100000,
+      "arrived_contacts": 77702,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 77702.0,
+      "delivered_peak_nS": 77702.0,
+      "area_right_nS_ms": 211264.78970024598,
+      "area_exact_nS_ms": 211309.77354976741,
+      "right_minus_exact_nS_ms": -44.98384952143533,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 124.1563170285769,
+          "area_exact_nS_ms": 125.69892974745824
+        },
+        "within": {
+          "delivered_peak_nS": 77702.0,
+          "area_right_nS_ms": 211140.6333832174,
+          "area_exact_nS_ms": 211184.07462001996
+        }
+      }
+    }
+  },
+  "euler_250_DD": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 120,
+    "dt_ms": 0.025,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 28758,
+    "pending_contacts": 0,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 0.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 200000,
+      "arrived_contacts": 28758,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 28758.0,
+      "delivered_peak_nS": 28758.0,
+      "area_right_nS_ms": 78166.1110084707,
+      "area_exact_nS_ms": 78170.16003879966,
+      "right_minus_exact_nS_ms": -4.0490303289552685,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 28758.0,
+          "area_right_nS_ms": 78166.1110084707,
+          "area_exact_nS_ms": 78170.16003879966
+        }
+      }
+    },
+    "window": {
+      "start_tick": 80000,
+      "stop_tick": 200000,
+      "arrived_contacts": 21908,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 21908.0,
+      "delivered_peak_nS": 21908.0,
+      "area_right_nS_ms": 59548.62168477568,
+      "area_exact_nS_ms": 59551.719907972096,
+      "right_minus_exact_nS_ms": -3.098223196415347,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 1.771427881871162,
+          "area_exact_nS_ms": 1.7903941168847348
+        },
+        "within": {
+          "delivered_peak_nS": 21908.0,
+          "area_right_nS_ms": 59546.85025689381,
+          "area_exact_nS_ms": 59549.92951385521
+        }
+      }
+    }
+  },
+  "euler_250_UD": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 120,
+    "dt_ms": 0.025,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 97824,
+    "pending_contacts": 49,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 49.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 200000,
+      "arrived_contacts": 97775,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 97775.0,
+      "delivered_peak_nS": 97775.0,
+      "area_right_nS_ms": 265671.555430701,
+      "area_exact_nS_ms": 265684.9380920521,
+      "right_minus_exact_nS_ms": -13.382661351119168,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 97775.0,
+          "area_right_nS_ms": 265671.555430701,
+          "area_exact_nS_ms": 265684.9380920521
+        }
+      }
+    },
+    "window": {
+      "start_tick": 80000,
+      "stop_tick": 200000,
+      "arrived_contacts": 70352,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 70352.0,
+      "delivered_peak_nS": 70352.0,
+      "area_right_nS_ms": 191211.41485263474,
+      "area_exact_nS_ms": 191221.3793748223,
+      "right_minus_exact_nS_ms": -9.964522187568946,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 79.41965412257598,
+          "area_exact_nS_ms": 79.88386460254037
+        },
+        "within": {
+          "delivered_peak_nS": 70352.0,
+          "area_right_nS_ms": 191131.99519851216,
+          "area_exact_nS_ms": 191141.49551021977
+        }
+      }
+    }
+  },
+  "euler_250_DU": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 120,
+    "dt_ms": 0.025,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 39306,
+    "pending_contacts": 0,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 0.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 200000,
+      "arrived_contacts": 39306,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 39306.0,
+      "delivered_peak_nS": 39306.0,
+      "area_right_nS_ms": 106812.12697855794,
+      "area_exact_nS_ms": 106817.55350903705,
+      "right_minus_exact_nS_ms": -5.42653047911881,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 39306.0,
+          "area_right_nS_ms": 106812.12697855794,
+          "area_exact_nS_ms": 106817.55350903705
+        }
+      }
+    },
+    "window": {
+      "start_tick": 80000,
+      "stop_tick": 200000,
+      "arrived_contacts": 29216,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 29216.0,
+      "delivered_peak_nS": 29216.0,
+      "area_right_nS_ms": 79405.37882465527,
+      "area_exact_nS_ms": 79409.55984589408,
+      "right_minus_exact_nS_ms": -4.181021238808171,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 19.287026157325464,
+          "area_exact_nS_ms": 19.46998600879789
+        },
+        "within": {
+          "delivered_peak_nS": 29216.0,
+          "area_right_nS_ms": 79386.09179849795,
+          "area_exact_nS_ms": 79390.08985988528
+        }
+      }
+    }
+  },
+  "euler_250_UU": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 120,
+    "dt_ms": 0.025,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 108979,
+    "pending_contacts": 36,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 36.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 200000,
+      "arrived_contacts": 108943,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 108943.0,
+      "delivered_peak_nS": 108943.0,
+      "area_right_nS_ms": 296085.63661230245,
+      "area_exact_nS_ms": 296100.7426767433,
+      "right_minus_exact_nS_ms": -15.106064440857153,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 108943.0,
+          "area_right_nS_ms": 296085.63661230245,
+          "area_exact_nS_ms": 296100.7426767433
+        }
+      }
+    },
+    "window": {
+      "start_tick": 80000,
+      "stop_tick": 200000,
+      "arrived_contacts": 77570,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 77570.0,
+      "delivered_peak_nS": 77570.0,
+      "area_right_nS_ms": 210865.85720938523,
+      "area_exact_nS_ms": 210876.9902424262,
+      "right_minus_exact_nS_ms": -11.133033040969167,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 56.434839304977736,
+          "area_exact_nS_ms": 56.90336992849946
+        },
+        "within": {
+          "delivered_peak_nS": 77570.0,
+          "area_right_nS_ms": 210809.42237008025,
+          "area_exact_nS_ms": 210820.0868724977
+        }
+      }
+    }
+  },
+  "exponential_midpoint_1000_DD": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 30,
+    "dt_ms": 0.1,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 28453,
+    "pending_contacts": 0,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 0.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 50000,
+      "arrived_contacts": 28453,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 28453.0,
+      "delivered_peak_nS": 28453.0,
+      "area_right_nS_ms": 77271.71949323482,
+      "area_exact_nS_ms": 77335.84863177284,
+      "right_minus_exact_nS_ms": -64.12913853801729,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 28453.0,
+          "area_right_nS_ms": 77271.71949323482,
+          "area_exact_nS_ms": 77335.84863177284
+        }
+      }
+    },
+    "window": {
+      "start_tick": 20000,
+      "stop_tick": 50000,
+      "arrived_contacts": 21714,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 21714.0,
+      "delivered_peak_nS": 21714.0,
+      "area_right_nS_ms": 58968.47762058019,
+      "area_exact_nS_ms": 59017.34904706962,
+      "right_minus_exact_nS_ms": -48.87142648942972,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0015813102833020498,
+          "area_exact_nS_ms": 0.0016572822880754831
+        },
+        "within": {
+          "delivered_peak_nS": 21714.0,
+          "area_right_nS_ms": 58968.47603926991,
+          "area_exact_nS_ms": 59017.347389787334
+        }
+      }
+    }
+  },
+  "exponential_midpoint_1000_UD": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 30,
+    "dt_ms": 0.1,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 96161,
+    "pending_contacts": 50,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 50.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 50000,
+      "arrived_contacts": 96111,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 96111.0,
+      "delivered_peak_nS": 96111.0,
+      "area_right_nS_ms": 260988.63787271184,
+      "area_exact_nS_ms": 261205.42531908612,
+      "right_minus_exact_nS_ms": -216.78744637427735,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 96111.0,
+          "area_right_nS_ms": 260988.63787271184,
+          "area_exact_nS_ms": 261205.42531908612
+        }
+      }
+    },
+    "window": {
+      "start_tick": 20000,
+      "stop_tick": 50000,
+      "arrived_contacts": 69187,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 69187.0,
+      "delivered_peak_nS": 69187.0,
+      "area_right_nS_ms": 187978.02096164474,
+      "area_exact_nS_ms": 188136.9405487975,
+      "right_minus_exact_nS_ms": -158.91958715274814,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 115.44433756791794,
+          "area_exact_nS_ms": 118.53517914265595
+        },
+        "within": {
+          "delivered_peak_nS": 69187.0,
+          "area_right_nS_ms": 187862.5766240768,
+          "area_exact_nS_ms": 188018.40536965482
+        }
+      }
+    }
+  },
+  "exponential_midpoint_1000_DU": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 30,
+    "dt_ms": 0.1,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 38711,
+    "pending_contacts": 15,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 15.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 50000,
+      "arrived_contacts": 38696,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 38696.0,
+      "delivered_peak_nS": 38696.0,
+      "area_right_nS_ms": 105095.07517621024,
+      "area_exact_nS_ms": 105182.52722313286,
+      "right_minus_exact_nS_ms": -87.45204692261177,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 38696.0,
+          "area_right_nS_ms": 105095.07517621024,
+          "area_exact_nS_ms": 105182.52722313286
+        }
+      }
+    },
+    "window": {
+      "start_tick": 20000,
+      "stop_tick": 50000,
+      "arrived_contacts": 28975,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 28975.0,
+      "delivered_peak_nS": 28975.0,
+      "area_right_nS_ms": 78694.22312616452,
+      "area_exact_nS_ms": 78759.73475796547,
+      "right_minus_exact_nS_ms": -65.51163180095318,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 1.5562621657101139,
+          "area_exact_nS_ms": 1.6251892829927024
+        },
+        "within": {
+          "delivered_peak_nS": 28975.0,
+          "area_right_nS_ms": 78692.6668639988,
+          "area_exact_nS_ms": 78758.10956868248
+        }
+      }
+    }
+  },
+  "exponential_midpoint_1000_UU": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 30,
+    "dt_ms": 0.1,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 107671,
+    "pending_contacts": 71,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 71.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 50000,
+      "arrived_contacts": 107600,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 107600.0,
+      "delivered_peak_nS": 107600.0,
+      "area_right_nS_ms": 292148.5127652058,
+      "area_exact_nS_ms": 292389.051728631,
+      "right_minus_exact_nS_ms": -240.53896342520602,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 107600.0,
+          "area_right_nS_ms": 292148.5127652058,
+          "area_exact_nS_ms": 292389.051728631
+        }
+      }
+    },
+    "window": {
+      "start_tick": 20000,
+      "stop_tick": 50000,
+      "arrived_contacts": 76676,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 76676.0,
+      "delivered_peak_nS": 76676.0,
+      "area_right_nS_ms": 208191.46582101064,
+      "area_exact_nS_ms": 208363.15438988915,
+      "right_minus_exact_nS_ms": -171.68856887851143,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 33.085207520332304,
+          "area_exact_nS_ms": 34.24992452560478
+        },
+        "within": {
+          "delivered_peak_nS": 76676.0,
+          "area_right_nS_ms": 208158.3806134903,
+          "area_exact_nS_ms": 208328.90446536354
+        }
+      }
+    }
+  },
+  "exponential_midpoint_500_DD": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 60,
+    "dt_ms": 0.05,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 28258,
+    "pending_contacts": 0,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 0.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 100000,
+      "arrived_contacts": 28258,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 28258.0,
+      "delivered_peak_nS": 28258.0,
+      "area_right_nS_ms": 76783.34058775465,
+      "area_exact_nS_ms": 76799.08191667526,
+      "right_minus_exact_nS_ms": -15.74132892061607,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 28258.0,
+          "area_right_nS_ms": 76783.34058775465,
+          "area_exact_nS_ms": 76799.08191667526
+        }
+      }
+    },
+    "window": {
+      "start_tick": 40000,
+      "stop_tick": 100000,
+      "arrived_contacts": 21691,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 21691.0,
+      "delivered_peak_nS": 21691.0,
+      "area_right_nS_ms": 58936.286607592236,
+      "area_exact_nS_ms": 58948.31355862548,
+      "right_minus_exact_nS_ms": -12.026951033243677,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.18430282413697618,
+          "area_exact_nS_ms": 0.18840944074792257
+        },
+        "within": {
+          "delivered_peak_nS": 21691.0,
+          "area_right_nS_ms": 58936.1023047681,
+          "area_exact_nS_ms": 58948.12514918473
+        }
+      }
+    }
+  },
+  "exponential_midpoint_500_UD": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 60,
+    "dt_ms": 0.05,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 96295,
+    "pending_contacts": 72,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 72.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 100000,
+      "arrived_contacts": 96223,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 96223.0,
+      "delivered_peak_nS": 96223.0,
+      "area_right_nS_ms": 261382.96108211804,
+      "area_exact_nS_ms": 261436.10073119384,
+      "right_minus_exact_nS_ms": -53.13964907580521,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 96223.0,
+          "area_right_nS_ms": 261382.96108211804,
+          "area_exact_nS_ms": 261436.10073119384
+        }
+      }
+    },
+    "window": {
+      "start_tick": 40000,
+      "stop_tick": 100000,
+      "arrived_contacts": 69187,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 69187.0,
+      "delivered_peak_nS": 69187.0,
+      "area_right_nS_ms": 187931.6341503754,
+      "area_exact_nS_ms": 187969.91729782804,
+      "right_minus_exact_nS_ms": -38.283147452631965,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 24.831773727813967,
+          "area_exact_nS_ms": 25.284080852952478
+        },
+        "within": {
+          "delivered_peak_nS": 69187.0,
+          "area_right_nS_ms": 187906.8023766476,
+          "area_exact_nS_ms": 187944.63321697508
+        }
+      }
+    }
+  },
+  "exponential_midpoint_500_DU": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 60,
+    "dt_ms": 0.05,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 38998,
+    "pending_contacts": 0,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 0.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 100000,
+      "arrived_contacts": 38998,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 38998.0,
+      "delivered_peak_nS": 38998.0,
+      "area_right_nS_ms": 105978.57816501049,
+      "area_exact_nS_ms": 106000.52515269844,
+      "right_minus_exact_nS_ms": -21.946987687944784,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 38998.0,
+          "area_right_nS_ms": 105978.57816501049,
+          "area_exact_nS_ms": 106000.52515269844
+        }
+      }
+    },
+    "window": {
+      "start_tick": 40000,
+      "stop_tick": 100000,
+      "arrived_contacts": 29056,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 29056.0,
+      "delivered_peak_nS": 29056.0,
+      "area_right_nS_ms": 78962.31400383859,
+      "area_exact_nS_ms": 78978.6993310793,
+      "right_minus_exact_nS_ms": -16.385327240714105,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 3.264239841095217,
+          "area_exact_nS_ms": 3.332116920707992
+        },
+        "within": {
+          "delivered_peak_nS": 29056.0,
+          "area_right_nS_ms": 78959.0497639975,
+          "area_exact_nS_ms": 78975.3672141586
+        }
+      }
+    }
+  },
+  "exponential_midpoint_500_UU": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 60,
+    "dt_ms": 0.05,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 107582,
+    "pending_contacts": 132,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 132.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 100000,
+      "arrived_contacts": 107450,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 107450.0,
+      "delivered_peak_nS": 107450.0,
+      "area_right_nS_ms": 291944.2354103699,
+      "area_exact_nS_ms": 292003.95030755724,
+      "right_minus_exact_nS_ms": -59.71489718736848,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 107450.0,
+          "area_right_nS_ms": 291944.2354103699,
+          "area_exact_nS_ms": 292003.95030755724
+        }
+      }
+    },
+    "window": {
+      "start_tick": 40000,
+      "stop_tick": 100000,
+      "arrived_contacts": 76540,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 76540.0,
+      "delivered_peak_nS": 76540.0,
+      "area_right_nS_ms": 208015.90460910447,
+      "area_exact_nS_ms": 208059.33646377656,
+      "right_minus_exact_nS_ms": -43.431854672089685,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 76.2581019041076,
+          "area_exact_nS_ms": 77.47747388842785
+        },
+        "within": {
+          "delivered_peak_nS": 76540.0,
+          "area_right_nS_ms": 207939.64650720038,
+          "area_exact_nS_ms": 207981.85898988813
+        }
+      }
+    }
+  },
+  "exponential_midpoint_250_DD": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 120,
+    "dt_ms": 0.025,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 28082,
+    "pending_contacts": 0,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 0.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 200000,
+      "arrived_contacts": 28082,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 28082.0,
+      "delivered_peak_nS": 28082.0,
+      "area_right_nS_ms": 76327.32116658679,
+      "area_exact_nS_ms": 76331.26196762049,
+      "right_minus_exact_nS_ms": -3.9408010337065207,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 28082.0,
+          "area_right_nS_ms": 76327.32116658679,
+          "area_exact_nS_ms": 76331.26196762049
+        }
+      }
+    },
+    "window": {
+      "start_tick": 80000,
+      "stop_tick": 200000,
+      "arrived_contacts": 21383,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 21383.0,
+      "delivered_peak_nS": 21383.0,
+      "area_right_nS_ms": 58118.647534586096,
+      "area_exact_nS_ms": 58121.64160160302,
+      "right_minus_exact_nS_ms": -2.994067016923509,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.14794096480385574,
+          "area_exact_nS_ms": 0.1496028296556185
+        },
+        "within": {
+          "delivered_peak_nS": 21383.0,
+          "area_right_nS_ms": 58118.499593621294,
+          "area_exact_nS_ms": 58121.49199877337
+        }
+      }
+    }
+  },
+  "exponential_midpoint_250_UD": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 120,
+    "dt_ms": 0.025,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 96361,
+    "pending_contacts": 38,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 38.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 200000,
+      "arrived_contacts": 96323,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 96323.0,
+      "delivered_peak_nS": 96323.0,
+      "area_right_nS_ms": 261703.2172756066,
+      "area_exact_nS_ms": 261716.05709600123,
+      "right_minus_exact_nS_ms": -12.839820394612616,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 96323.0,
+          "area_right_nS_ms": 261703.2172756066,
+          "area_exact_nS_ms": 261716.05709600123
+        }
+      }
+    },
+    "window": {
+      "start_tick": 80000,
+      "stop_tick": 200000,
+      "arrived_contacts": 69352,
+      "contacts_at_start": 19,
+      "arrived_peak_nS": 69352.0,
+      "delivered_peak_nS": 69352.0,
+      "area_right_nS_ms": 188475.5070962507,
+      "area_exact_nS_ms": 188484.93266161866,
+      "right_minus_exact_nS_ms": -9.425565367972013,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 83.25065725438185,
+          "area_exact_nS_ms": 83.6547609863025
+        },
+        "within": {
+          "delivered_peak_nS": 69352.0,
+          "area_right_nS_ms": 188392.2564389963,
+          "area_exact_nS_ms": 188401.27790063235
+        }
+      }
+    }
+  },
+  "exponential_midpoint_250_DU": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 120,
+    "dt_ms": 0.025,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 38833,
+    "pending_contacts": 0,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 0.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 200000,
+      "arrived_contacts": 38833,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 38833.0,
+      "delivered_peak_nS": 38833.0,
+      "area_right_nS_ms": 105540.73395828776,
+      "area_exact_nS_ms": 105546.11148420663,
+      "right_minus_exact_nS_ms": -5.377525918869651,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 38833.0,
+          "area_right_nS_ms": 105540.73395828776,
+          "area_exact_nS_ms": 105546.11148420663
+        }
+      }
+    },
+    "window": {
+      "start_tick": 80000,
+      "stop_tick": 200000,
+      "arrived_contacts": 28919,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 28919.0,
+      "delivered_peak_nS": 28919.0,
+      "area_right_nS_ms": 78603.44287808886,
+      "area_exact_nS_ms": 78607.51249926865,
+      "right_minus_exact_nS_ms": -4.069621179791284,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 10.35141485707962,
+          "area_exact_nS_ms": 10.447062404992844
+        },
+        "within": {
+          "delivered_peak_nS": 28919.0,
+          "area_right_nS_ms": 78593.09146323177,
+          "area_exact_nS_ms": 78597.06543686366
+        }
+      }
+    }
+  },
+  "exponential_midpoint_250_UU": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 120,
+    "dt_ms": 0.025,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 107758,
+    "pending_contacts": 35,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 35.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 200000,
+      "arrived_contacts": 107723,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 107723.0,
+      "delivered_peak_nS": 107723.0,
+      "area_right_nS_ms": 292715.06638953614,
+      "area_exact_nS_ms": 292729.5736616006,
+      "right_minus_exact_nS_ms": -14.507272064452991,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 107723.0,
+          "area_right_nS_ms": 292715.06638953614,
+          "area_exact_nS_ms": 292729.5736616006
+        }
+      }
+    },
+    "window": {
+      "start_tick": 80000,
+      "stop_tick": 200000,
+      "arrived_contacts": 76810,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 76810.0,
+      "delivered_peak_nS": 76810.0,
+      "area_right_nS_ms": 208806.2530534786,
+      "area_exact_nS_ms": 208817.05223186853,
+      "right_minus_exact_nS_ms": -10.799178389919689,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 117.05638854053451,
+          "area_exact_nS_ms": 117.72473342235295
+        },
+        "within": {
+          "delivered_peak_nS": 76810.0,
+          "area_right_nS_ms": 208689.19666493806,
+          "area_exact_nS_ms": 208699.32749844616
+        }
+      }
+    }
+  },
+  "collision_mr": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MR",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 30,
+    "dt_ms": 0.1,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 46.08,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 63,
+    "pending_contacts": 16,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 16.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 80,
+      "arrived_contacts": 47,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 47.0,
+      "delivered_peak_nS": 355.37759205289206,
+      "area_right_nS_ms": 740.8242686988046,
+      "area_exact_nS_ms": 735.7199448912547,
+      "right_minus_exact_nS_ms": 5.1043238075499175,
+      "initial_fraction": 0.9978870765632581,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 354.10276543578004,
+          "area_right_nS_ms": 739.2589637389638,
+          "area_exact_nS_ms": 734.1962734703691
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 1.2748266171119975,
+          "area_right_nS_ms": 1.5653049598408892,
+          "area_exact_nS_ms": 1.5236714208856554
+        }
+      }
+    },
+    "window": {
+      "start_tick": 10,
+      "stop_tick": 80,
+      "arrived_contacts": 47,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 47.0,
+      "delivered_peak_nS": 309.55014733123653,
+      "area_right_nS_ms": 724.5133338473964,
+      "area_exact_nS_ms": 721.0950347172409,
+      "right_minus_exact_nS_ms": 3.4182991301555603,
+      "initial_fraction": 0.9978395084165965,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 308.2753207141245,
+          "area_right_nS_ms": 722.9480288875556,
+          "area_exact_nS_ms": 719.5713632963552
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 1.2748266171119975,
+          "area_right_nS_ms": 1.5653049598408892,
+          "area_exact_nS_ms": 1.5236714208856554
+        }
+      }
+    }
+  },
+  "MP-100us": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 30,
+    "dt_ms": 0.1,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 15,
+    "pending_contacts": 15,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 15.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 15,
+      "arrived_contacts": 0,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 0.0,
+      "delivered_peak_nS": 0.0,
+      "area_right_nS_ms": 0.0,
+      "area_exact_nS_ms": 0.0,
+      "right_minus_exact_nS_ms": 0.0,
+      "initial_fraction": null,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        }
+      }
+    },
+    "window": {
+      "start_tick": 10,
+      "stop_tick": 15,
+      "arrived_contacts": 0,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 0.0,
+      "delivered_peak_nS": 0.0,
+      "area_right_nS_ms": 0.0,
+      "area_exact_nS_ms": 0.0,
+      "right_minus_exact_nS_ms": 0.0,
+      "initial_fraction": null,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        }
+      }
+    }
+  },
+  "MP-50us": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 60,
+    "dt_ms": 0.05,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 15,
+    "pending_contacts": 15,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 15.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 30,
+      "arrived_contacts": 0,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 0.0,
+      "delivered_peak_nS": 0.0,
+      "area_right_nS_ms": 0.0,
+      "area_exact_nS_ms": 0.0,
+      "right_minus_exact_nS_ms": 0.0,
+      "initial_fraction": null,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        }
+      }
+    },
+    "window": {
+      "start_tick": 20,
+      "stop_tick": 30,
+      "arrived_contacts": 0,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 0.0,
+      "delivered_peak_nS": 0.0,
+      "area_right_nS_ms": 0.0,
+      "area_exact_nS_ms": 0.0,
+      "right_minus_exact_nS_ms": 0.0,
+      "initial_fraction": null,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        }
+      }
+    }
+  },
+  "MP-25us": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 120,
+    "dt_ms": 0.025,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 15,
+    "pending_contacts": 15,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 15.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 60,
+      "arrived_contacts": 0,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 0.0,
+      "delivered_peak_nS": 0.0,
+      "area_right_nS_ms": 0.0,
+      "area_exact_nS_ms": 0.0,
+      "right_minus_exact_nS_ms": 0.0,
+      "initial_fraction": null,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        }
+      }
+    },
+    "window": {
+      "start_tick": 40,
+      "stop_tick": 60,
+      "arrived_contacts": 0,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 0.0,
+      "delivered_peak_nS": 0.0,
+      "area_right_nS_ms": 0.0,
+      "area_exact_nS_ms": 0.0,
+      "right_minus_exact_nS_ms": 0.0,
+      "initial_fraction": null,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        }
+      }
+    }
+  },
+  "MR-100us": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MR",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 30,
+    "dt_ms": 0.1,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 46.08,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 15,
+    "pending_contacts": 15,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 15.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 15,
+      "arrived_contacts": 0,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 0.0,
+      "delivered_peak_nS": 68.56988593494782,
+      "area_right_nS_ms": 40.52958152698569,
+      "area_exact_nS_ms": 37.807936150229075,
+      "right_minus_exact_nS_ms": 2.7216453767566122,
+      "initial_fraction": 1.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 68.56988593494782,
+          "area_right_nS_ms": 40.52958152698569,
+          "area_exact_nS_ms": 37.807936150229075
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        }
+      }
+    },
+    "window": {
+      "start_tick": 10,
+      "stop_tick": 15,
+      "arrived_contacts": 0,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 0.0,
+      "delivered_peak_nS": 22.742441213292352,
+      "area_right_nS_ms": 24.21864667557744,
+      "area_exact_nS_ms": 23.183025976215287,
+      "right_minus_exact_nS_ms": 1.035620699362152,
+      "initial_fraction": 1.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 22.742441213292352,
+          "area_right_nS_ms": 24.21864667557744,
+          "area_exact_nS_ms": 23.183025976215287
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        }
+      }
+    }
+  },
+  "MR-50us": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MR",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 60,
+    "dt_ms": 0.05,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 46.08,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 15,
+    "pending_contacts": 15,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 15.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 30,
+      "arrived_contacts": 0,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 0.0,
+      "delivered_peak_nS": 68.5870326927638,
+      "area_right_nS_ms": 37.78613133608577,
+      "area_exact_nS_ms": 36.416379366098134,
+      "right_minus_exact_nS_ms": 1.3697519699876324,
+      "initial_fraction": 1.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 68.5870326927638,
+          "area_right_nS_ms": 37.78613133608577,
+          "area_exact_nS_ms": 36.416379366098134
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        }
+      }
+    },
+    "window": {
+      "start_tick": 20,
+      "stop_tick": 30,
+      "arrived_contacts": 0,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 0.0,
+      "delivered_peak_nS": 22.74812824523518,
+      "area_right_nS_ms": 23.17503358903147,
+      "area_exact_nS_ms": 22.640168525300993,
+      "right_minus_exact_nS_ms": 0.5348650637304786,
+      "initial_fraction": 1.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 22.74812824523518,
+          "area_right_nS_ms": 23.17503358903147,
+          "area_exact_nS_ms": 22.640168525300993
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        }
+      }
+    }
+  },
+  "MR-25us": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MR",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 120,
+    "dt_ms": 0.025,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 46.08,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 15,
+    "pending_contacts": 15,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 15.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 60,
+      "arrived_contacts": 0,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 0.0,
+      "delivered_peak_nS": 68.59560714361213,
+      "area_right_nS_ms": 36.413285895032494,
+      "area_exact_nS_ms": 35.726697923443,
+      "right_minus_exact_nS_ms": 0.6865879715894962,
+      "initial_fraction": 1.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 68.59560714361213,
+          "area_right_nS_ms": 36.413285895032494,
+          "area_exact_nS_ms": 35.726697923443
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        }
+      }
+    },
+    "window": {
+      "start_tick": 40,
+      "stop_tick": 60,
+      "arrived_contacts": 0,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 0.0,
+      "delivered_peak_nS": 22.75097211673499,
+      "area_right_nS_ms": 22.639567317915674,
+      "area_exact_nS_ms": 22.367917803835418,
+      "right_minus_exact_nS_ms": 0.2716495140802557,
+      "initial_fraction": 1.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 22.75097211673499,
+          "area_right_nS_ms": 22.639567317915674,
+          "area_exact_nS_ms": 22.367917803835418
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        }
+      }
+    }
+  },
+  "M0-100us": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "M0",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 30,
+    "dt_ms": 0.1,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 46.08,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 15,
+    "pending_contacts": 15,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 15.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 15,
+      "arrived_contacts": 0,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 0.0,
+      "delivered_peak_nS": 69.11999999999999,
+      "area_right_nS_ms": 40.73734737061723,
+      "area_exact_nS_ms": 37.99625953072495,
+      "right_minus_exact_nS_ms": 2.7410878398922804,
+      "initial_fraction": 1.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 69.11999999999999,
+          "area_right_nS_ms": 40.73734737061723,
+          "area_exact_nS_ms": 37.99625953072495
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        }
+      }
+    },
+    "window": {
+      "start_tick": 10,
+      "stop_tick": 15,
+      "arrived_contacts": 0,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 0.0,
+      "delivered_peak_nS": 23.04,
+      "area_right_nS_ms": 24.368610354890553,
+      "area_exact_nS_ms": 23.32139323536268,
+      "right_minus_exact_nS_ms": 1.0472171195278719,
+      "initial_fraction": 1.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 23.04,
+          "area_right_nS_ms": 24.368610354890553,
+          "area_exact_nS_ms": 23.32139323536268
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        }
+      }
+    }
+  },
+  "M0-50us": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "M0",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 60,
+    "dt_ms": 0.05,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 46.08,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 15,
+    "pending_contacts": 15,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 15.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 30,
+      "arrived_contacts": 0,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 0.0,
+      "delivered_peak_nS": 69.12,
+      "area_right_nS_ms": 37.964444006269,
+      "area_exact_nS_ms": 36.58543582557284,
+      "right_minus_exact_nS_ms": 1.379008180696161,
+      "initial_fraction": 1.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 69.12,
+          "area_right_nS_ms": 37.964444006269,
+          "area_exact_nS_ms": 36.58543582557284
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        }
+      }
+    },
+    "window": {
+      "start_tick": 20,
+      "stop_tick": 30,
+      "arrived_contacts": 0,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 0.0,
+      "delivered_peak_nS": 23.039999999999996,
+      "area_right_nS_ms": 23.30734090208368,
+      "area_exact_nS_ms": 22.766803589018853,
+      "right_minus_exact_nS_ms": 0.5405373130648279,
+      "initial_fraction": 1.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 23.039999999999996,
+          "area_right_nS_ms": 23.30734090208368,
+          "area_exact_nS_ms": 22.766803589018853
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        }
+      }
+    }
+  },
+  "M0-25us": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "M0",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "frozen_projection_addresses_checked_via_archive",
+    "delay_ticks": 120,
+    "dt_ms": 0.025,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 46.08,
+    "rate_filter_tau_ms": 100.0,
+    "emitted_contacts": 15,
+    "pending_contacts": 15,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 15.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 60,
+      "arrived_contacts": 0,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 0.0,
+      "delivered_peak_nS": 69.12,
+      "area_right_nS_ms": 36.57765497693956,
+      "area_exact_nS_ms": 35.886561036009326,
+      "right_minus_exact_nS_ms": 0.6910939409302372,
+      "initial_fraction": 1.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 69.12,
+          "area_right_nS_ms": 36.57765497693956,
+          "area_exact_nS_ms": 35.886561036009326
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        }
+      }
+    },
+    "window": {
+      "start_tick": 40,
+      "stop_tick": 60,
+      "arrived_contacts": 0,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 0.0,
+      "delivered_peak_nS": 23.040000000000003,
+      "area_right_nS_ms": 22.763307398805164,
+      "area_exact_nS_ms": 22.488857469120873,
+      "right_minus_exact_nS_ms": 0.27444992968429105,
+      "initial_fraction": 1.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 23.040000000000003,
+          "area_right_nS_ms": 22.763307398805164,
+          "area_exact_nS_ms": 22.488857469120873
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        }
+      }
+    }
+  }
+}
