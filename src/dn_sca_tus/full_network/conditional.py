@@ -175,6 +175,9 @@ def freeze_inputs(registry: Registry, *, ledger: Path, custody: Custody,
     registry.check_development_sources(*(rule.acquisition_filter_sha256 for rule in rules))
     lineage = _development_lineage(registry, uses)
     measurement_policy.validate_development(registry, lineage)
+    measurement_policy.development_algorithm_matches(
+        registry, lineage, code_sha256, model_sha256, parameters_sha256, preprocessing_sha256,
+        *(rule.acquisition_filter_sha256 for rule in rules))
     pins, origin = stage_sources(registry,handoff,outcome_files=outcome_files,
                                  feature_files=feature_files,clamp_files=raw)
     plan = {
@@ -220,7 +223,10 @@ def _plan(ledger, custody, registry, digest):
     policy = SpikePolicy(**plan["measurement"]["settings"])
     policy.validate_roster(registry)
     policy.validate_development(registry, plan["uses"])
-    return plan
+    matches = policy.development_algorithm_matches(
+        registry, plan["uses"], *(plan[k] for k in ALGORITHMS),
+        *(rule["acquisition_filter_sha256"] for rule in plan.get("clamp_rules", ())))
+    return plan, matches
 
 
 def _features(path, registry, sample, channel, policy, preprocessing, pin):
@@ -281,7 +287,7 @@ def issue_inputs(registry: Registry, *, ledger: Path, custody: Custody, plan_sha
     """Reserve once, then export de-identified medians. Never export the crosswalk."""
     ledger, root = _layout(ledger,custody)
     with _ledger_guard(ledger,registry.sha256,initialize=False):
-        plan = _plan(ledger,custody,registry,plan_sha256)
+        plan, _ = _plan(ledger,custody,registry,plan_sha256)
         expected = {s for rows in plan["records"].values() for ids in rows.values() for s in ids}
         files = dict(files)
         if set(files) != expected:
@@ -400,7 +406,7 @@ def seal_predictions(registry: Registry, *, ledger: Path, custody: Custody,
     """Receive one response for the combined anonymous roster before any unblinding."""
     ledger, root = _layout(ledger,custody)
     with _ledger_guard(ledger,registry.sha256,initialize=False):
-        plan = _plan(ledger,custody,registry,plan_sha256)
+        plan, _ = _plan(ledger,custody,registry,plan_sha256)
         issued = _issued(ledger, root, plan, plan_sha256)
         if any((root/name).exists() for name in (BOUND,"inputs.submitted.json","protocol.json")):
             raise ValueError("conditional prediction already submitted")
@@ -453,14 +459,14 @@ def verify_binding(ledger, custody, payload, *, registry):
     pinned = (ledger/PLAN).exists() or (custody is not None and (custody.location/PLAN).exists())
     digest = payload["input_receipt_sha256"]
     if not pinned and digest is None:
-        return None
+        return None, None
     if not pinned or digest is None:
         raise ValueError("missing protected conditional receipt or undeclared feature access")
     ledger, root = _layout(ledger, custody)
     binding = _read(root/BOUND)
     if _digest(digest) != _sha(binding):
         raise ValueError("conditional receipt changed")
-    plan = _plan(ledger,custody,registry,binding["plan_sha256"])
+    plan, matches = _plan(ledger,custody,registry,binding["plan_sha256"])
     issued = _issued(ledger, root, plan, binding["plan_sha256"])
     _match(root/"inputs.submitted.json",{"plan_sha256":_sha(plan),"issued_sha256":_sha(issued)},False)
     if (_sha(issued) != binding["issued_sha256"] or (root/"inputs.prediction_failed.json").exists()
@@ -469,4 +475,4 @@ def verify_binding(ledger, custody, payload, *, registry):
                                                     "measurement","endpoints","evidence_label","disclosure_policy"))
             or _sha(payload["predictions"]) != binding["predictions_sha256"].get(payload["split"])):
         raise ValueError("prediction or declared use differs from the fixed input lineage")
-    return {k:plan[k] for k in ("outcome_pins","source_handoff","input_verification")}
+    return {k:plan[k] for k in ("outcome_pins","source_handoff","input_verification")}, matches

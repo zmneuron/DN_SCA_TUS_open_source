@@ -176,6 +176,25 @@ class SpikePolicy:
                     seen.add(sample.sample_id)
         return len(seen)
 
+    def development_algorithm_matches(self, registry, uses, *digests):
+        """Audit the development side of the registry after the holdout and D_TUS exclusions."""
+        algorithms = {_digest(d) for d in (*digests, self.detector_sha256)}
+        declared = {sid for use in uses for sid in use["sample_ids"]}
+        total = 0
+        for sample in registry.samples:
+            if not algorithms.intersection((sample.source_sha256, sample.original_sha256)):
+                continue
+            owner = registry.cohort.resolve(sample.animal_id)
+            # These roles are already categorically forbidden by check_development_sources.
+            if owner.split in HOLDOUTS or owner.condition == "D_TUS":
+                continue
+            if sample.modality in EPHYS_MODALITIES and sample.preparation != self.preparation:
+                raise ValueError("algorithm payload and holdout differ in ephys preparation")
+            if sample.sample_id not in declared:
+                raise ValueError("algorithm payload matches an undeclared development sample")
+            total += 1
+        return total
+
     def payload(self,endpoints):
         by_name={e.name:asdict(e) for e in self.endpoints(endpoints)}
         if by_name!=endpoints:

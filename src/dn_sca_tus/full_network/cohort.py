@@ -486,6 +486,7 @@ def freeze_holdout(registry: Registry, *, ledger: Path, split: str,
     lineage = _development_lineage(registry, uses)
     if measurement_policy is not None:
         measurement_policy.validate_development(registry, lineage)
+        measurement_policy.development_algorithm_matches(registry, lineage, model_sha256, preprocessing_sha256)
     for pred in predictions:
         owner = registry.cohort.require(pred.animal_id, split=split)
         if pred.endpoint not in targets or owner in predicted[pred.endpoint]:
@@ -507,7 +508,7 @@ def freeze_holdout(registry: Registry, *, ledger: Path, split: str,
     ledger.mkdir(parents=True, exist_ok=True)
     with _ledger_guard(ledger, registry.sha256, initialize=True):
         from .conditional import verify_binding
-        binding = verify_binding(ledger, custody, payload, registry=registry)
+        binding, _ = verify_binding(ledger, custody, payload, registry=registry)
         payload.update(binding if binding is not None else dict(
             outcome_pins=pins,source_handoff=origin,input_verification={}))
         return persist(ledger, split, payload, required, custody)
@@ -594,12 +595,15 @@ def unblind_holdout(registry: Registry, *, ledger: Path, split: str,
     from .measurements import SpikePolicy, SealedSpikeFiles, _read_reserved_spikes
     policy=None
     declared_ephys = None
+    algorithm_matches = None
     if frozen["measurement"] is not None:
         if type(outcomes) is not SealedSpikeFiles:
             raise ValueError("frozen spike policy requires sealed files")
         policy=SpikePolicy(**frozen["measurement"]["settings"])
         policy.validate_roster(registry)
         declared_ephys = policy.validate_development(registry, frozen["uses"])
+        algorithm_matches = policy.development_algorithm_matches(
+            registry, frozen["uses"], frozen["model_sha256"], frozen["preprocessing_sha256"])
         if policy.payload(frozen["endpoints"])!=frozen["measurement"]:
             raise ValueError("altered measurement policy")
     elif registry.cohort.evidence_label in {"animal","public-neighbor"}:
@@ -610,7 +614,7 @@ def unblind_holdout(registry: Registry, *, ledger: Path, split: str,
                "biological_validation": False}
     with _ledger_guard(ledger, registry.sha256, initialize=False):
         from .conditional import verify_binding
-        binding = verify_binding(ledger, custody, frozen, registry=registry)
+        binding, bound_matches = verify_binding(ledger, custody, frozen, registry=registry)
         if binding is not None and any(v != frozen.get(k) for k,v in binding.items()):
             raise ValueError("staged outcomes differ from the approved input plan")
         receipt.update(
@@ -620,6 +624,9 @@ def unblind_holdout(registry: Registry, *, ledger: Path, split: str,
             row_independence_verified=False, derived_input_lineage_verified=False,
             registered_holdout_overlap_checked=True,
             declared_ephys_development_samples=declared_ephys,
+            algorithm_overlap_with_declared_samples=bound_matches if binding is not None else algorithm_matches,
+            preparation_check=("no_measurement_policy_unchecked" if policy is None else
+                               "matched_declared_ephys_only" if declared_ephys else "no_development_ephys_declared"),
             training_acquisition_verified=False,
             input_receipt_sha256=frozen["input_receipt_sha256"],
             source_handoff=frozen["source_handoff"],
