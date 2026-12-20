@@ -1,0 +1,30 @@
+{
+  "address": {
+    "rejected": true,
+    "reason": "wrong address or port"
+  },
+  "time": {
+    "rejected": true,
+    "reason": "wrong delivery clock"
+  },
+  "peak": {
+    "rejected": true,
+    "reason": "amplitude"
+  },
+  "missing": {
+    "rejected": true,
+    "reason": "serial order"
+  },
+  "port": {
+    "rejected": true,
+    "reason": "wrong address or port"
+  },
+  "event": {
+    "rejected": true,
+    "reason": "event bytes differ from recorded digest"
+  },
+  "history": {
+    "rejected": true,
+    "reason": "conductance or peak"
+  }
+}
