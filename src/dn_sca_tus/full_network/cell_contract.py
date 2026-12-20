@@ -88,7 +88,17 @@ def verify_initial(manifest, net, par):
                 "counter history", "initial voltage or conductance", "conductance decay",
                 "rate prehistory", "IO stream", "release history", "nonempty event queue")
     _require(code == 0, f"native initial state differs ({messages[code]})")
+    losses = np.fromiter((-math.expm1(-z) for z in (net.dt_ms/net._fp[:,7:10]).flat),float)
+    rate_loss = -math.expm1(-net.dt_ms / par["slow_rate_tau_ms"])
+    guard = np.zeros(n)
+    w = net._paths[pids,0]
+    low = w < 2.**-480
+    np.add.at(guard,targets[low],np.ldexp(w[low],256)*par["rate_filter_initial_Hz"]/1000.)
+    _require(net._lib.neural_check_loss(net._ctx,n,rate_loss,losses.ctypes.data,guard.ctypes.data),
+             "native decay losses or guarded histories changed")
     return dict(native_initial_state_verified=True, native_decay_terms=int(decay.size),
+                native_loss_terms=int(losses.size),native_rate_loss=rate_loss,
+                native_low_histories_verified=True,
                 native_midpoint_terms=0 if half is None else int(half.size),
                 native_rate_history_verified=True, native_escape_streams=int(np.count_nonzero(threshold)),
                 native_settings_sha256=sha256(controls.astype("<f8").tobytes()).hexdigest())

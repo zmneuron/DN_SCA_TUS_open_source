@@ -19,6 +19,10 @@ typedef struct {double x, g, moments[7]; Tail tail;} SourceAlpha;
 #define UP 0x1p256
 #define DOWN 0x1p-256
 #define SMALL 0x1p-480
+#define TAIL_SCALE_SWITCH 0x1p-64
+/* 750 time constants times binary64 roundoff divided by 0.001 is
+ * already 8.3e-11. Never iterate rounded q near one across that range. */
+#define FINE_DECAY 0.999000499833375 /* exp(-0.001) */
 typedef struct {
     int n, npath, tick, nslots, mode, first_vl, last_vl;
     int mixed_mode, window_start;
@@ -56,13 +60,13 @@ typedef struct {
     double *source_contacts;
     Tail *tails, lat_tail;
     double lat_full_area;
-    double *rate_low,*frozen_low,slow_rise,low_out,low_window_out;
+    double *rate_low,*frozen_low,*loss,slow_rise,low_out,low_window_out;
 } Net;
 
 void neural_free(Net *c) {
     if(!c) return;
     free(c->origins); free(c->source_alpha); free(c->source_contacts); free(c->tails);
-    free(c->rate_low); free(c->frozen_low);
+    free(c->rate_low); free(c->frozen_low); free(c->loss);
     free(c->state); free(c->dec); free(c->half); free(c->io_threshold);free(c->io_rng);free(c->queue); free(c->rate); free(c->frozen);
     free(c->refr); free(c->last); free(c->res); free(c->use); free(c->events); free(c);
 }
@@ -106,7 +110,8 @@ Net *neural_new(int n,int np,int nslots,double dt,double rate_tau,double initial
     c->slow_rise=-expm1(-dt/rate_tau);
     if(!(c->slow_decay>0. && c->slow_decay<1.)){neural_free(c);return NULL;}
     c->rate_low=calloc(n,sizeof(double)); c->frozen_low=calloc(n,sizeof(double));
-    if(!c->rate_low||!c->frozen_low){neural_free(c);return NULL;}
+    c->loss=malloc((size_t)n*3*sizeof(double));
+    if(!c->rate_low||!c->frozen_low||!c->loss){neural_free(c);return NULL;}
     c->ip=ip; c->fp=fp; c->path=path; c->offset=offset; c->edges=edges;
     c->counts=counts; c->input=input; c->motor_counts=motor; c->unit_counts=units;
     c->state=calloc((size_t)n*7,sizeof(double)); c->dec=malloc((size_t)n*6*sizeof(double));
@@ -119,7 +124,12 @@ Net *neural_new(int n,int np,int nslots,double dt,double rate_tau,double initial
     for(int j=0;j<n*np;j++) c->last[j]=-1;
     for(int i=0;i<n;i++){
         const double *p=&fp[i*NFP]; c->state[7*i]=p[10];
-        for(int k=0;k<3;k++){double u=dt/p[7+k];c->dec[6*i+2*k]=exp(-u);c->dec[6*i+2*k+1]=u*exp(-u);}
+        for(int k=0;k<3;k++){
+            double u=dt/p[7+k];
+            c->dec[6*i+2*k]=exp(-u);
+            c->dec[6*i+2*k+1]=u*exp(-u);
+            c->loss[3*i+k]=-expm1(-u);
+        }
         if(ip[4*i]==VL){if(c->last_vl==0)c->first_vl=i;c->last_vl=i+1;}
     }
     for(int i=0;i<offset[n];i++){
@@ -250,6 +260,17 @@ int neural_check_initial(const Net *c,int n,int np,int slots,const uintptr_t *bu
     return 0;
 }
 
+int neural_check_loss(const Net *c,int n,double rate_loss,const double *loss,const double *rate_low){
+    if(!c || c->tick || n!=c->n || !loss || !rate_low || c->slow_rise!=rate_loss)return 0;
+    for(int i=0;i<n;i++){
+        if(c->rate_low[i]!=rate_low[i] || c->frozen_low[i])return 0;
+        for(int k=3*i;k<3*i+3;k++){
+            if(c->loss[k]!=loss[k] || c->tails[k].x || c->tails[k].g || c->tails[k].area)return 0;
+        }
+    }
+    return 1;
+}
+
 int neural_check_interval(const Net *c,int start,int stop,int mode,double engagement,
                           const double *input,const double *dc,int wave_gid,
                           const double *wave,const double *stats,const double *charge,int solver){
@@ -299,25 +320,33 @@ static inline void accumulate_current(Net *c,int k,double value,double *charge){
  * Even 2^31 accumulated samples of a scaled residue with a 2^53 decay
  * time (the largest resolvable one-step decay below 1) cannot round up
  * to a physical binary64 area at this scale. */
-static inline double alpha_step(double *x,double *g,Tail *t,const double *d,
+static inline void decay_pair(double *x,double *g,const double *d,double loss,int fine){
+    if(fine){
+        *g+=d[1]*(*x)-loss*(*g);
+        *x-=loss*(*x);
+    }else{
+        *g=d[0]*(*g)+d[1]*(*x);
+        *x*=d[0];
+    }
+}
+
+static inline double alpha_step(double *x,double *g,Tail *t,const double *d,double loss,
                                 const double *half,double peak,double scaled_peak){
     const double ep=2.718281828459045;
     if(!peak && !scaled_peak && !*x && !*g && !t->x && !t->g)return 0.;
-    if((peak<SMALL && *x<SMALL && *g<SMALL) ||
+    if((peak<TAIL_SCALE_SWITCH && *x<TAIL_SCALE_SWITCH && *g<TAIL_SCALE_SWITCH) ||
        (d[0]<SMALL && peak<0x1p600 && *x<0x1p600 && *g<0x1p600)){
         if(!t->x && !t->g){t->x=*x*UP; t->g=*g*UP;}
         t->x+=ep*(scaled_peak ? scaled_peak : peak*UP);
         double mid=half ? half[0]*t->g+half[1]*t->x : 0.;
-        t->g=d[0]*t->g+d[1]*t->x;
-        t->x*=d[0];
+        decay_pair(&t->x,&t->g,d,loss,d[0]>.5);
         *x=t->x*DOWN; *g=t->g*DOWN;
         return mid*DOWN;
     }
     t->x=t->g=0.;
     *x+=ep*peak;
     double mid=half ? half[0]*(*g)+half[1]*(*x) : 0.;
-    *g=d[0]*(*g)+d[1]*(*x);
-    *x*=d[0];
+    decay_pair(x,g,d,loss,d[0]>FINE_DECAY);
     return mid;
 }
 
@@ -368,7 +397,7 @@ static inline void shadow_alpha(Net *c,int src,int i,int channel,int tick,double
     SourceAlpha *a=c->source_alpha+((size_t)src*c->n+i)*3+channel;
     if(!peak && !scaled_peak && !a->x && !a->g && !a->tail.x && !a->tail.g)return;
     const double *dec=c->dec+6*i+2*channel;
-    alpha_step(&a->x,&a->g,&a->tail,dec,NULL,peak,scaled_peak);
+    alpha_step(&a->x,&a->g,&a->tail,dec,c->loss[3*i+channel],NULL,peak,scaled_peak);
     if(tick>=c->source_start)observe(a->moments,tick,peak,a->g,c->dt,&a->tail);
 }
 
@@ -402,7 +431,8 @@ static inline double rate_delivery(Net *c,int i,int mode,double arrived,double *
         c->rate[i]=c->rate_low[i]*DOWN;
     }else{
         c->rate_low[i]=0.;
-        c->rate[i]=c->slow_decay*c->rate[i]+(1.-c->slow_decay)*arrived/c->dt;
+        if(c->slow_decay>FINE_DECAY)c->rate[i]+=c->slow_rise*(arrived/c->dt-c->rate[i]);
+        else c->rate[i]=c->slow_decay*c->rate[i]+(1.-c->slow_decay)*arrived/c->dt;
     }
     if(mode==2)return arrived;
     *low=c->dt*(mode==1?c->rate_low[i]:c->frozen_low[i]);
@@ -481,12 +511,13 @@ int neural_advance(Net *c,int nsteps,int mode,double engagement,
             if(origins)observe_sources(c,origins+4*i,i,kind,start,surrogate,low);
             const double *dec=c->dec+6*i;
             Tail *tails=c->tails+3*i;
+            const double *loss=c->loss+3*i;
             const double *h=c->solver==1 ? c->half+6*i : NULL;
-            double midpoint_ex=alpha_step(v+1,v+2,tails,dec,h,a[0],low_ex);
-            double midpoint_in=alpha_step(v+3,v+4,tails+1,dec+2,h?h+2:NULL,a[1],0.);
+            double midpoint_ex=alpha_step(v+1,v+2,tails,dec,loss[0],h,a[0],low_ex);
+            double midpoint_in=alpha_step(v+3,v+4,tails+1,dec+2,loss[1],h?h+2:NULL,a[1],0.);
             double ge=v[2];
             if(kind==LAT){
-                midpoint_ex+=alpha_step(v+5,v+6,tails+2,dec+4,h?h+4:NULL,a[2],0.);
+                midpoint_ex+=alpha_step(v+5,v+6,tails+2,dec+4,loss[2],h?h+4:NULL,a[2],0.);
                 ge+=v[6];
             }
             if(!isfinite(ge) || !isfinite(v[4]))return -1;
@@ -549,7 +580,8 @@ int neural_advance(Net *c,int nsteps,int mode,double engagement,
         area_add(&c->window_out,&c->low_window_out,latent_impulse,low_impulse,1.);
         if(c->last_vl>c->first_vl){
             const double *dec=c->dec+6*c->first_vl;
-            alpha_step(&c->lat_x,&c->lat_g,&c->lat_tail,dec,NULL,latent_impulse,low_impulse);
+            alpha_step(&c->lat_x,&c->lat_g,&c->lat_tail,dec,c->loss[3*c->first_vl],
+                       NULL,latent_impulse,low_impulse);
             area_add(&c->g_lat_area,&c->lat_full_area,c->lat_g,c->lat_tail.g,dt);
             area_add(&c->window_area,&c->lat_tail.area,c->lat_g,c->lat_tail.g,dt);
         }

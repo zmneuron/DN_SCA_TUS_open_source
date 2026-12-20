@@ -49,3 +49,35 @@ def test_long_silent_mr_clock(h,start):
         d = (-D(h)/100).exp()
         ref = D(h)*D(".06")*d**(start+1)*(1-d**100)/(1-d)
         same(trial.terminal[1],ref)
+
+
+@pytest.mark.parametrize("field",["grid","rate","low","rate_seed"])
+def test_readback_of_new_coefficients_and_initial_tail_storage(field,monkeypatch):
+    import ctypes as ct
+    from dn_sca_tus.full_network.backend import neural
+    from dn_sca_tus.full_network import FullNetworkRunner,build_default_manifest
+
+    class Corrupt:
+        def __init__(self,lib):
+            self.lib=lib
+
+        def __getattr__(self,key):
+            return getattr(self.lib,key)
+
+        def neural_check_loss(self,c,n,r,decay,low):
+            if field=="rate":
+                r += 1.e-8
+            elif field=="grid":
+                ct.c_double.from_address(decay).value=1.
+            elif field=="low":
+                ct.c_double.from_address(low).value=1.
+            else:
+                for k in range(n):
+                    ct.c_double.from_address(low+8*k).value=0.
+            return self.lib.neural_check_loss(c,n,r,decay,low)
+    wrapper = Corrupt(neural._library())
+    monkeypatch.setattr(neural,"_library",lambda:wrapper)
+    runner = FullNetworkRunner(build_default_manifest())
+    with pytest.raises(ValueError,match="native decay losses"):
+        net = runner._backend({"Lat_to_VL":1e-180} if field=="rate_seed" else {})
+        net.close()

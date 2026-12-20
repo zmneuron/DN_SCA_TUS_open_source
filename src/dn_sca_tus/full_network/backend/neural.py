@@ -52,6 +52,8 @@ def _library():
     lib.neural_new.restype = ptr
     lib.neural_advance.argtypes = [ptr,integer,integer,real,ptr,integer,ptr,ptr,ptr]
     lib.neural_check_initial.argtypes = [ptr,integer,integer,integer]+[ptr]*7
+    lib.neural_check_loss.argtypes = [ptr,integer,real,ptr,ptr]
+    lib.neural_check_loss.restype = integer
     lib.neural_check_interval.argtypes = [ptr,integer,integer,integer,real,ptr,ptr,integer,ptr,ptr,ptr,integer]
     lib.neural_check_run.argtypes = [ptr,ct.c_uint64,real,integer,integer,integer,integer]
     lib.neural_check_events.argtypes = [ptr,ct.c_size_t,ptr]
