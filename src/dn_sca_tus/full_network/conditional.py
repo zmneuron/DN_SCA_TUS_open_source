@@ -22,7 +22,7 @@ from .cohort import (
     _digest, _key, _ledger_guard, _number, _required, _sha, _value, freeze_holdout,
 )
 from .custody import Custody, _match, _read, disclosure_policy, write_once
-from . import clamp
+from . import clamp, scalar_control
 from .file_access import ensure_paths, stage_sources, read_pinned
 from .measurements import (PASSIVE_MODALITY, PASSIVE_UNITS, SpikePolicy, _check_row,
                            acquisition_samples, exact_rows, observation_ids)
@@ -143,7 +143,7 @@ def freeze_inputs(registry: Registry, *, ledger: Path, custody: Custody,
                   measurement_policy: SpikePolicy, channels, endpoint_names, uses, feature_files, outcome_files,
                   code_sha256, model_sha256, parameters_sha256, preprocessing_sha256, seed: int,
                   clamp_files: Mapping[str, Path] | None = None, clamp_rules=(),
-                  required_endpoints=None, handoff=None) -> str:
+                  required_endpoints=None, handoff=None, execution=None) -> str:
     """Custodian freezes one protocol for all splits, without opening recordings."""
     ledger, root = _layout(ledger, custody)
     required = _required(registry, custody)
@@ -198,6 +198,11 @@ def freeze_inputs(registry: Registry, *, ledger: Path, custody: Custody,
     if rules:
         plan.update(clamp_rules=[asdict(r) for r in rules],
                     clamp_pins={s:pins[("clamp",s)] for s in raw})
+    if execution is not None:
+        if type(execution) is not str or execution != scalar_control.NAME:
+            raise ValueError("unknown conditional execution mode")
+        plan["execution"] = execution
+        scalar_control.validate_plan(plan)
     ledger.mkdir(parents=True, exist_ok=True)
     with _ledger_guard(ledger, registry.sha256, initialize=True):
         if any((d/name).exists() for d in (ledger,root)
@@ -209,6 +214,20 @@ def freeze_inputs(registry: Registry, *, ledger: Path, custody: Custody,
         return digest
 
 
+def freeze_scalar_control(registry: Registry, *, ledger: Path, custody: Custody,
+                          measurement_policy: SpikePolicy, channel: Channel, feature_files,
+                          outcome_files, seed: int, handoff=None) -> str:
+    """Bind an in-custody arithmetic control to a single synthetic passive feature."""
+    if (registry.cohort.evidence_label != "synthetic" or type(measurement_policy) is not SpikePolicy
+            or measurement_policy.preparation != "synthetic" or type(channel) is not Channel
+            or channel.name != "passive" or channel.features != ("input_resistance",)):
+        raise ValueError("synthetic passive control only")
+    return freeze_inputs(registry, ledger=ledger, custody=custody, measurement_policy=measurement_policy,
+                         channels=(channel,), endpoint_names=(scalar_control.TARGET,), uses=(),
+                         feature_files=feature_files, outcome_files=outcome_files, seed=seed,
+                         handoff=handoff, execution=scalar_control.NAME, **scalar_control.pins())
+
+
 def _plan(ledger, custody, registry, digest):
     ledger, root = _layout(ledger, custody)
     plan = _read(root/PLAN)
@@ -216,6 +235,8 @@ def _plan(ledger, custody, registry, digest):
             or plan["registry_sha256"] != registry.sha256 or plan["custody_sha256"] != custody.identity):
         raise ValueError("conditional plan, registry, custody or ledger changed")
     _match(ledger/PLAN, {"sha256":digest}, False)
+    if "execution" in plan:
+        scalar_control.validate_plan(plan)
     # Old, not-yet-opened plans must meet the same separation rule as newly created ones.
     registry.check_development_sources(
         plan["measurement"]["settings"]["detector_sha256"], *(plan[k] for k in ALGORITHMS),
@@ -285,9 +306,15 @@ def _features(path, registry, sample, channel, policy, preprocessing, pin):
 def issue_inputs(registry: Registry, *, ledger: Path, custody: Custody, plan_sha256: str,
                  files: Mapping[str, Path], clamp_files: Mapping[str, Path] | None = None) -> dict:
     """Reserve once, then export de-identified medians. Never export the crosswalk."""
+    return _issue(registry, ledger, custody, plan_sha256, files, clamp_files, scalar=False)
+
+
+def _issue(registry, ledger, custody, plan_sha256, files, clamp_files, *, scalar):
     ledger, root = _layout(ledger,custody)
     with _ledger_guard(ledger,registry.sha256,initialize=False):
         plan, _ = _plan(ledger,custody,registry,plan_sha256)
+        if scalar != (plan.get("execution") == scalar_control.NAME):
+            raise ValueError("incompatible conditional execution mode")
         expected = {s for rows in plan["records"].values() for ids in rows.values() for s in ids}
         files = dict(files)
         if set(files) != expected:
@@ -297,7 +324,8 @@ def issue_inputs(registry: Registry, *, ledger: Path, custody: Custody, plan_sha
             raise ValueError("clamp originals differ from the frozen release mode")
         originals = {} if clamp_files is None else dict(clamp_files)
         ensure_paths(originals,plan.get("clamp_pins",{}),location_only=True)
-        if any((root/name).exists() for name in (ACCESS, ISSUED, BOUND, "inputs.failed.json","protocol.json")):
+        if any((root/name).exists() for name in (ACCESS, ISSUED, BOUND, "inputs.failed.json","protocol.json",
+                                                  scalar_control.AUDIT)):
             raise ValueError("conditional inputs already attempted or locked")
         # Resolve pure version/contract conflicts first. Reading a staged sample
         # still requires the single-use marker, including failed data attempts.
@@ -312,7 +340,7 @@ def issue_inputs(registry: Registry, *, ledger: Path, custody: Custody, plan_sha
         ensure_paths(files,plan["feature_pins"])
         ensure_paths(originals,plan.get("clamp_pins",{}))
         audits = {}
-        tokens, values = {}, {}
+        tokens, values, scalar_inputs = {}, {}, {}
         for owner, recordings in plan["records"].items():
             token = token_hex(16)
             if token in tokens:
@@ -331,20 +359,24 @@ def issue_inputs(registry: Registry, *, ledger: Path, custody: Custody, plan_sha
                     summaries.append(obs)
                 for key in ch.features:
                     row[f"{ch.name}.{key}"] = _number(median(obs[key] for obs in summaries))
-            values[token] = row
+            if scalar:
+                value = row[scalar_control.FEATURE]
+                scalar_inputs[token] = value
+                values[token] = scalar_control.record(value)
+            else:
+                values[token] = row
         _check_repeated_signals(audits,root,plan_sha256)
-        packet = {
-            "schema":"anonymous-conditional-inputs/3", "seed":plan["seed"],
-            "input_verification":plan["input_verification"],
-            "declared_origin":plan["evidence_label"], "verified_origin":None,
-            "biological_validation":False, "algorithm_execution_verified":False,
-            "artifacts":{k:plan[k] for k in ALGORITHMS},
-            "units":{f"{c.name}.{k}":c.units[k] for c in channels for k in c.features},
-            "targets":{k:e["unit"] for k,e in plan["endpoints"].items()},
-            "rows":{t:values[t] for t in sorted(values)},
-        }
-        issue = {"plan_sha256":plan_sha256,"packet_sha256":_sha(packet),"mapping":tokens,
+        if scalar:
+            packet = None
+            packet_digest = write_once(root/scalar_control.AUDIT, {
+                "schema":scalar_control.NAME, "plan_sha256":plan_sha256, "rows":values})
+        else:
+            packet = _anonymous_packet(plan,channels,values)
+            packet_digest = _sha(packet)
+        issue = {"plan_sha256":plan_sha256,"packet_sha256":packet_digest,"mapping":tokens,
                  "input_verification":plan["input_verification"]}
+        if scalar:
+            issue["processed_input_sha256"] = _sha(scalar_inputs)
         if rules:
             if audits.keys() != originals.keys():
                 raise ValueError("incomplete clamp recomputation")
@@ -360,6 +392,19 @@ def issue_inputs(registry: Registry, *, ledger: Path, custody: Custody, plan_sha
     except Exception as exc:
         write_once(root/"inputs.failed.json",{"plan_sha256":plan_sha256,"error":type(exc).__name__})
         raise
+
+
+def _anonymous_packet(plan,channels,values):
+    return {
+        "schema":"anonymous-conditional-inputs/3", "seed":plan["seed"],
+        "input_verification":plan["input_verification"],
+        "declared_origin":plan["evidence_label"], "verified_origin":None,
+        "biological_validation":False, "algorithm_execution_verified":False,
+        "artifacts":{k:plan[k] for k in ALGORITHMS},
+        "units":{f"{c.name}.{k}":c.units[k] for c in channels for k in c.features},
+        "targets":{k:e["unit"] for k,e in plan["endpoints"].items()},
+        "rows":{t:values[t] for t in sorted(values)},
+    }
 
 
 def prediction_response(packet: dict, predictions: Mapping, *, artifacts: dict[str,bytes]) -> dict:
@@ -404,15 +449,32 @@ def _issued(ledger, root, plan, digest):
 def seal_predictions(registry: Registry, *, ledger: Path, custody: Custody,
                      plan_sha256: str, response: dict) -> dict[str, str]:
     """Receive one response for the combined anonymous roster before any unblinding."""
+    return _seal(registry,ledger,custody,plan_sha256,response,scalar=False)
+
+
+def run_scalar_control(registry: Registry, *, ledger: Path, custody: Custody,
+                       plan_sha256: str, files: Mapping[str,Path]) -> dict[str,str]:
+    """Return only split digests. No supplied forecasts or exported packet."""
+    _issue(registry,ledger,custody,plan_sha256,files,None,scalar=True)
+    return _seal(registry,ledger,custody,plan_sha256,None,scalar=True)
+
+
+def _seal(registry, ledger, custody, plan_sha256, response, *, scalar):
     ledger, root = _layout(ledger,custody)
     with _ledger_guard(ledger,registry.sha256,initialize=False):
         plan, _ = _plan(ledger,custody,registry,plan_sha256)
+        if scalar != (plan.get("execution") == scalar_control.NAME):
+            raise ValueError("incompatible conditional execution mode")
         issued = _issued(ledger, root, plan, plan_sha256)
         if any((root/name).exists() for name in (BOUND,"inputs.submitted.json","protocol.json")):
             raise ValueError("conditional prediction already submitted")
         token = {"plan_sha256":plan_sha256, "issued_sha256":_sha(issued)}
         write_once(root/"inputs.submitted.json",token)
         try:
+            if scalar:
+                if response is not None:
+                    raise ValueError("scalar control cannot accept external predictions")
+                response = scalar_control.response(root,plan,issued)
             if (type(response) is not dict or set(response) !=
                     {"schema","packet_sha256","seed","artifacts","predictions","input_verification"}
                     or response["schema"] != "conditional-response/2"
@@ -475,4 +537,7 @@ def verify_binding(ledger, custody, payload, *, registry):
                                                     "measurement","endpoints","evidence_label","disclosure_policy"))
             or _sha(payload["predictions"]) != binding["predictions_sha256"].get(payload["split"])):
         raise ValueError("prediction or declared use differs from the fixed input lineage")
-    return {k:plan[k] for k in ("outcome_pins","source_handoff","input_verification")}, matches
+    result = {k:plan[k] for k in ("outcome_pins","source_handoff","input_verification")}
+    if plan.get("execution") == scalar_control.NAME:
+        result["scalar_control"] = scalar_control.verify_predictions(root,plan,issued,binding,registry)
+    return result, matches

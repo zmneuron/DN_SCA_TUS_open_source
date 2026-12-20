@@ -633,6 +633,10 @@ def unblind_holdout(registry: Registry, *, ledger: Path, split: str,
             input_verification=frozen["input_verification"],
             acoustic_prediction_verified=False, algorithm_execution_verified=False,
         )
+        if binding is not None and "scalar_control" in binding:
+            receipt.update(prediction_type="synthetic_arithmetic_control",
+                           feature_roster="one_private_passive_median_per_identity",
+                           scalar_control=binding["scalar_control"])
         reserve(ledger, split, required, custody, freeze_sha256, receipt)
     try:
         if policy is not None:
