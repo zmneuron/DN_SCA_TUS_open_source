@@ -108,7 +108,8 @@ def test_runner_tus_gain_is_route_specific():
     assert receipt.tus_route == "direct_lcn"
     assert receipt.tus_gain_nS_per_pa == 1e-5
     assert receipt.tus_active_blocks == 1
-    assert receipt.tus_active_fraction == 1.0
+    assert receipt.tus_active_fraction == 0.5
+    assert receipt.tus_effective_blocks == 1.0
     assert receipt.tus_active_time_fraction == 0.5
 
 

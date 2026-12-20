@@ -55,17 +55,19 @@ def main() -> int:
                 "active_blocks": receipt.tus_active_blocks,
                 "active_time_fraction": receipt.tus_active_time_fraction,
                 "active_fraction": receipt.tus_active_fraction,
+                "effective_blocks": receipt.tus_effective_blocks,
                 "expected_effective_blocks": 20.0 / 0.5 * duty_cycle,
             }
         )
     payload = {
-        "schema": "full-network-numerical-audit/1",
+        "schema": "full-network-numerical-audit/2",
         "convergence": convergence,
         "envelope": envelope,
         "claim_boundary": "Numerical and envelope bookkeeping only. No biological validation or acoustic dose claim.",
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    with args.output.open("x",encoding="utf-8") as stream:
+        stream.write(json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False) + "\n")
     return 0
 
 

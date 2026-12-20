@@ -1,0 +1,188 @@
+{
+  "schema": "full-network-numerical-audit/2",
+  "convergence": [
+    {
+      "dt_ms": 0.1,
+      "condition": "H_sham",
+      "n_spikes": 1548,
+      "delivered_alpha_area_nS_ms": 526.7637099849064,
+      "tus_active_blocks": 0,
+      "tus_active_time_fraction": 0.0,
+      "tus_active_fraction": 0.0,
+      "dynamic_backend_edges": 70876,
+      "dynamic_backend_pathways": 50,
+      "registered_backend_edges": 46540
+    },
+    {
+      "dt_ms": 0.1,
+      "condition": "D_sham",
+      "n_spikes": 1548,
+      "delivered_alpha_area_nS_ms": 526.7637099849064,
+      "tus_active_blocks": 0,
+      "tus_active_time_fraction": 0.0,
+      "tus_active_fraction": 0.0,
+      "dynamic_backend_edges": 70876,
+      "dynamic_backend_pathways": 50,
+      "registered_backend_edges": 46540
+    },
+    {
+      "dt_ms": 0.1,
+      "condition": "H_TUS",
+      "n_spikes": 1550,
+      "delivered_alpha_area_nS_ms": 540.6682334910357,
+      "tus_active_blocks": 20,
+      "tus_active_time_fraction": 0.5,
+      "tus_active_fraction": 0.5,
+      "dynamic_backend_edges": 70876,
+      "dynamic_backend_pathways": 50,
+      "registered_backend_edges": 46540
+    },
+    {
+      "dt_ms": 0.1,
+      "condition": "D_TUS",
+      "n_spikes": 1550,
+      "delivered_alpha_area_nS_ms": 540.6682334910357,
+      "tus_active_blocks": 20,
+      "tus_active_time_fraction": 0.5,
+      "tus_active_fraction": 0.5,
+      "dynamic_backend_edges": 70876,
+      "dynamic_backend_pathways": 50,
+      "registered_backend_edges": 46540
+    },
+    {
+      "dt_ms": 0.05,
+      "condition": "H_sham",
+      "n_spikes": 1539,
+      "delivered_alpha_area_nS_ms": 526.021740824372,
+      "tus_active_blocks": 0,
+      "tus_active_time_fraction": 0.0,
+      "tus_active_fraction": 0.0,
+      "dynamic_backend_edges": 70876,
+      "dynamic_backend_pathways": 50,
+      "registered_backend_edges": 46540
+    },
+    {
+      "dt_ms": 0.05,
+      "condition": "D_sham",
+      "n_spikes": 1539,
+      "delivered_alpha_area_nS_ms": 526.021740824372,
+      "tus_active_blocks": 0,
+      "tus_active_time_fraction": 0.0,
+      "tus_active_fraction": 0.0,
+      "dynamic_backend_edges": 70876,
+      "dynamic_backend_pathways": 50,
+      "registered_backend_edges": 46540
+    },
+    {
+      "dt_ms": 0.05,
+      "condition": "H_TUS",
+      "n_spikes": 1542,
+      "delivered_alpha_area_nS_ms": 538.5732943524065,
+      "tus_active_blocks": 20,
+      "tus_active_time_fraction": 0.5,
+      "tus_active_fraction": 0.5,
+      "dynamic_backend_edges": 70876,
+      "dynamic_backend_pathways": 50,
+      "registered_backend_edges": 46540
+    },
+    {
+      "dt_ms": 0.05,
+      "condition": "D_TUS",
+      "n_spikes": 1542,
+      "delivered_alpha_area_nS_ms": 538.5732943524065,
+      "tus_active_blocks": 20,
+      "tus_active_time_fraction": 0.5,
+      "tus_active_fraction": 0.5,
+      "dynamic_backend_edges": 70876,
+      "dynamic_backend_pathways": 50,
+      "registered_backend_edges": 46540
+    },
+    {
+      "dt_ms": 0.025,
+      "condition": "H_sham",
+      "n_spikes": 1540,
+      "delivered_alpha_area_nS_ms": 525.4259896024,
+      "tus_active_blocks": 0,
+      "tus_active_time_fraction": 0.0,
+      "tus_active_fraction": 0.0,
+      "dynamic_backend_edges": 70876,
+      "dynamic_backend_pathways": 50,
+      "registered_backend_edges": 46540
+    },
+    {
+      "dt_ms": 0.025,
+      "condition": "D_sham",
+      "n_spikes": 1540,
+      "delivered_alpha_area_nS_ms": 525.4259896024,
+      "tus_active_blocks": 0,
+      "tus_active_time_fraction": 0.0,
+      "tus_active_fraction": 0.0,
+      "dynamic_backend_edges": 70876,
+      "dynamic_backend_pathways": 50,
+      "registered_backend_edges": 46540
+    },
+    {
+      "dt_ms": 0.025,
+      "condition": "H_TUS",
+      "n_spikes": 1543,
+      "delivered_alpha_area_nS_ms": 537.8142884838627,
+      "tus_active_blocks": 20,
+      "tus_active_time_fraction": 0.5,
+      "tus_active_fraction": 0.5,
+      "dynamic_backend_edges": 70876,
+      "dynamic_backend_pathways": 50,
+      "registered_backend_edges": 46540
+    },
+    {
+      "dt_ms": 0.025,
+      "condition": "D_TUS",
+      "n_spikes": 1543,
+      "delivered_alpha_area_nS_ms": 537.8142884838627,
+      "tus_active_blocks": 20,
+      "tus_active_time_fraction": 0.5,
+      "tus_active_fraction": 0.5,
+      "dynamic_backend_edges": 70876,
+      "dynamic_backend_pathways": 50,
+      "registered_backend_edges": 46540
+    }
+  ],
+  "envelope": [
+    {
+      "pulse_repetition_hz": 1000.0,
+      "duty_cycle": 0.5,
+      "active_blocks": 20,
+      "active_time_fraction": 0.5,
+      "active_fraction": 0.5,
+      "effective_blocks": 20.0,
+      "expected_effective_blocks": 20.0
+    },
+    {
+      "pulse_repetition_hz": 500.0,
+      "duty_cycle": 0.5,
+      "active_blocks": 20,
+      "active_time_fraction": 0.5,
+      "active_fraction": 0.5,
+      "effective_blocks": 20.0,
+      "expected_effective_blocks": 20.0
+    },
+    {
+      "pulse_repetition_hz": 1000.0,
+      "duty_cycle": 0.25,
+      "active_blocks": 20,
+      "active_time_fraction": 0.25,
+      "active_fraction": 0.25,
+      "effective_blocks": 10.0,
+      "expected_effective_blocks": 10.0
+    },
+    {
+      "pulse_repetition_hz": 2000.0,
+      "duty_cycle": 0.5,
+      "active_blocks": 40,
+      "active_time_fraction": 0.5,
+      "active_fraction": 0.5,
+      "effective_blocks": 20.0,
+      "expected_effective_blocks": 20.0
+    }
+  ],
+  "claim_boundary": "Numerical and envelope bookkeeping only. No biological validation or acoustic dose claim."
+}

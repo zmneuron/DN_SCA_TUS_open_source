@@ -231,7 +231,10 @@ class ExposureSchedule:
         # Common EX waveform at each listed address. Route and carrier labels
         # intentionally do not distinguish physically identical model inputs.
         delivery_hash = sha256(struct.pack("<dq", self.dt_ms, n_targets) + addresses + self.hasher.digest()).hexdigest()
-        return dict(route=self.route, target_population=self.target,
+        fraction = expected/(self.step*self.total_ticks)
+        return dict(timing_schema="gate-and-scheduled-drive/2", route=self.route, target_population=self.target,
+                    positive_drive_blocks=self.active_blocks if self.peak else 0,
+                    positive_drive_time_fraction=fraction if self.peak else 0.,
                     scheduled_target_count=n_targets, scheduled_gids_sha256=sha256(addresses).hexdigest(),
                     scheduled_spatial_tick_peak_sha256=delivery_hash,
                     exposure=asdict(self.exposure) if self.exposure else None,
@@ -240,7 +243,7 @@ class ExposureSchedule:
                     pressure_calibrated=False, carrier_resolved=False, biological_validation=False,
                     reference_ms=REFERENCE_MS, gain_nS_per_pa=self.gain, on_ms=expected/self.scale,
                     active_blocks=self.active_blocks, effective_blocks=expected/(self.step*self.steps),
-                    active_time_fraction=expected/(self.step*self.total_ticks),
+                    active_time_fraction=fraction,
                     arrival_convention="right_edge_first_response_next_step", scheduled_events_per_cell=self.scheduled,
                     first_arrival_tick=self.first_arrival, last_arrival_tick=self.last_arrival,
                     pending_events_per_cell=int(self.pending>0), pending_peak_nS_per_cell=self.pending,

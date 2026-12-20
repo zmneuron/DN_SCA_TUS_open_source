@@ -1,0 +1,60 @@
+FFFFFFFF                                                                 [100%]
+=================================== FAILURES ===================================
+_____ test_gate_fraction_and_effective_blocks_have_distinct_units[0.1-0.0] _____
+tests/unit/test_full_network_gate_units.py:11: in test_gate_fraction_and_effective_blocks_have_distinct_units
+    assert r.tus_active_fraction==r.tus_active_time_fraction==.25
+E   AssertionError: assert 20.0 == 0.25
+E    +  where 20.0 = RunReceipt(model_id='sca_lcn_tus_full_network', condition='D_TUS', seed=20261219, duration_ms=8.0, manifest_total_cell...ve=None, terminal_readout='Lat_E_L_to_VL_R_conductance_not_acoustic_dose', biological_validation=False, animal_count=0).tus_active_fraction
+E    +  and   0.25 = RunReceipt(model_id='sca_lcn_tus_full_network', condition='D_TUS', seed=20261219, duration_ms=8.0, manifest_total_cell...ve=None, terminal_readout='Lat_E_L_to_VL_R_conductance_not_acoustic_dose', biological_validation=False, animal_count=0).tus_active_time_fraction
+____ test_gate_fraction_and_effective_blocks_have_distinct_units[0.1-1e-05] ____
+tests/unit/test_full_network_gate_units.py:11: in test_gate_fraction_and_effective_blocks_have_distinct_units
+    assert r.tus_active_fraction==r.tus_active_time_fraction==.25
+E   AssertionError: assert 20.0 == 0.25
+E    +  where 20.0 = RunReceipt(model_id='sca_lcn_tus_full_network', condition='D_TUS', seed=20261219, duration_ms=8.0, manifest_total_cell...ve=None, terminal_readout='Lat_E_L_to_VL_R_conductance_not_acoustic_dose', biological_validation=False, animal_count=0).tus_active_fraction
+E    +  and   0.25 = RunReceipt(model_id='sca_lcn_tus_full_network', condition='D_TUS', seed=20261219, duration_ms=8.0, manifest_total_cell...ve=None, terminal_readout='Lat_E_L_to_VL_R_conductance_not_acoustic_dose', biological_validation=False, animal_count=0).tus_active_time_fraction
+_____ test_gate_fraction_and_effective_blocks_have_distinct_units[0.5-0.0] _____
+tests/unit/test_full_network_gate_units.py:11: in test_gate_fraction_and_effective_blocks_have_distinct_units
+    assert r.tus_active_fraction==r.tus_active_time_fraction==.25
+E   AssertionError: assert 4.0 == 0.25
+E    +  where 4.0 = RunReceipt(model_id='sca_lcn_tus_full_network', condition='D_TUS', seed=20261219, duration_ms=8.0, manifest_total_cell...ve=None, terminal_readout='Lat_E_L_to_VL_R_conductance_not_acoustic_dose', biological_validation=False, animal_count=0).tus_active_fraction
+E    +  and   0.25 = RunReceipt(model_id='sca_lcn_tus_full_network', condition='D_TUS', seed=20261219, duration_ms=8.0, manifest_total_cell...ve=None, terminal_readout='Lat_E_L_to_VL_R_conductance_not_acoustic_dose', biological_validation=False, animal_count=0).tus_active_time_fraction
+____ test_gate_fraction_and_effective_blocks_have_distinct_units[0.5-1e-05] ____
+tests/unit/test_full_network_gate_units.py:11: in test_gate_fraction_and_effective_blocks_have_distinct_units
+    assert r.tus_active_fraction==r.tus_active_time_fraction==.25
+E   AssertionError: assert 4.0 == 0.25
+E    +  where 4.0 = RunReceipt(model_id='sca_lcn_tus_full_network', condition='D_TUS', seed=20261219, duration_ms=8.0, manifest_total_cell...ve=None, terminal_readout='Lat_E_L_to_VL_R_conductance_not_acoustic_dose', biological_validation=False, animal_count=0).tus_active_fraction
+E    +  and   0.25 = RunReceipt(model_id='sca_lcn_tus_full_network', condition='D_TUS', seed=20261219, duration_ms=8.0, manifest_total_cell...ve=None, terminal_readout='Lat_E_L_to_VL_R_conductance_not_acoustic_dose', biological_validation=False, animal_count=0).tus_active_time_fraction
+_____ test_gate_fraction_and_effective_blocks_have_distinct_units[1.0-0.0] _____
+tests/unit/test_full_network_gate_units.py:11: in test_gate_fraction_and_effective_blocks_have_distinct_units
+    assert r.tus_active_fraction==r.tus_active_time_fraction==.25
+E   AssertionError: assert 2.0 == 0.25
+E    +  where 2.0 = RunReceipt(model_id='sca_lcn_tus_full_network', condition='D_TUS', seed=20261219, duration_ms=8.0, manifest_total_cell...ve=None, terminal_readout='Lat_E_L_to_VL_R_conductance_not_acoustic_dose', biological_validation=False, animal_count=0).tus_active_fraction
+E    +  and   0.25 = RunReceipt(model_id='sca_lcn_tus_full_network', condition='D_TUS', seed=20261219, duration_ms=8.0, manifest_total_cell...ve=None, terminal_readout='Lat_E_L_to_VL_R_conductance_not_acoustic_dose', biological_validation=False, animal_count=0).tus_active_time_fraction
+____ test_gate_fraction_and_effective_blocks_have_distinct_units[1.0-1e-05] ____
+tests/unit/test_full_network_gate_units.py:11: in test_gate_fraction_and_effective_blocks_have_distinct_units
+    assert r.tus_active_fraction==r.tus_active_time_fraction==.25
+E   AssertionError: assert 2.0 == 0.25
+E    +  where 2.0 = RunReceipt(model_id='sca_lcn_tus_full_network', condition='D_TUS', seed=20261219, duration_ms=8.0, manifest_total_cell...ve=None, terminal_readout='Lat_E_L_to_VL_R_conductance_not_acoustic_dose', biological_validation=False, animal_count=0).tus_active_fraction
+E    +  and   0.25 = RunReceipt(model_id='sca_lcn_tus_full_network', condition='D_TUS', seed=20261219, duration_ms=8.0, manifest_total_cell...ve=None, terminal_readout='Lat_E_L_to_VL_R_conductance_not_acoustic_dose', biological_validation=False, animal_count=0).tus_active_time_fraction
+_____ test_gate_fraction_and_effective_blocks_have_distinct_units[2.0-0.0] _____
+tests/unit/test_full_network_gate_units.py:11: in test_gate_fraction_and_effective_blocks_have_distinct_units
+    assert r.tus_active_fraction==r.tus_active_time_fraction==.25
+E   AssertionError: assert 1.0 == 0.25
+E    +  where 1.0 = RunReceipt(model_id='sca_lcn_tus_full_network', condition='D_TUS', seed=20261219, duration_ms=8.0, manifest_total_cell...ve=None, terminal_readout='Lat_E_L_to_VL_R_conductance_not_acoustic_dose', biological_validation=False, animal_count=0).tus_active_fraction
+E    +  and   0.25 = RunReceipt(model_id='sca_lcn_tus_full_network', condition='D_TUS', seed=20261219, duration_ms=8.0, manifest_total_cell...ve=None, terminal_readout='Lat_E_L_to_VL_R_conductance_not_acoustic_dose', biological_validation=False, animal_count=0).tus_active_time_fraction
+____ test_gate_fraction_and_effective_blocks_have_distinct_units[2.0-1e-05] ____
+tests/unit/test_full_network_gate_units.py:11: in test_gate_fraction_and_effective_blocks_have_distinct_units
+    assert r.tus_active_fraction==r.tus_active_time_fraction==.25
+E   AssertionError: assert 1.0 == 0.25
+E    +  where 1.0 = RunReceipt(model_id='sca_lcn_tus_full_network', condition='D_TUS', seed=20261219, duration_ms=8.0, manifest_total_cell...ve=None, terminal_readout='Lat_E_L_to_VL_R_conductance_not_acoustic_dose', biological_validation=False, animal_count=0).tus_active_fraction
+E    +  and   0.25 = RunReceipt(model_id='sca_lcn_tus_full_network', condition='D_TUS', seed=20261219, duration_ms=8.0, manifest_total_cell...ve=None, terminal_readout='Lat_E_L_to_VL_R_conductance_not_acoustic_dose', biological_validation=False, animal_count=0).tus_active_time_fraction
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_gate_units.py::test_gate_fraction_and_effective_blocks_have_distinct_units[0.1-0.0]
+FAILED tests/unit/test_full_network_gate_units.py::test_gate_fraction_and_effective_blocks_have_distinct_units[0.1-1e-05]
+FAILED tests/unit/test_full_network_gate_units.py::test_gate_fraction_and_effective_blocks_have_distinct_units[0.5-0.0]
+FAILED tests/unit/test_full_network_gate_units.py::test_gate_fraction_and_effective_blocks_have_distinct_units[0.5-1e-05]
+FAILED tests/unit/test_full_network_gate_units.py::test_gate_fraction_and_effective_blocks_have_distinct_units[1.0-0.0]
+FAILED tests/unit/test_full_network_gate_units.py::test_gate_fraction_and_effective_blocks_have_distinct_units[1.0-1e-05]
+FAILED tests/unit/test_full_network_gate_units.py::test_gate_fraction_and_effective_blocks_have_distinct_units[2.0-0.0]
+FAILED tests/unit/test_full_network_gate_units.py::test_gate_fraction_and_effective_blocks_have_distinct_units[2.0-1e-05]
+8 failed in 2.16s

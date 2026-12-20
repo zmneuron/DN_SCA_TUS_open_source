@@ -234,3 +234,9 @@ results or synchronization settings were overwritten.
 - 59e601ff → a70e5f58。载入器原来允许重写单位、频率和证据标签。11 项未通过保存在 cycle_04/logs/field_before.txt，改为按既有收据摘要绑定后 41 项声学和定时回归通过。时空摘要包含神经步长、EX 目标地址及逐时刻峰值。旧计时哈希保留。引用的是元数据，不生成声压。
 - 审查脚本的 XLS 依赖为临时目录安装的 xlrd==2.0.2。python scripts/research/audit_network_field.py --archive <原始压缩包> --output research/full_network_rebuild_20261219/cycle_04/field_01 复核所有原件和工作表，图像信息与回读局限见 cycle_04/field_observations.md。两张截图的时序采用有条件算术核验，6 种时钟与起点的零增益测试均得到 300 个脉冲、150 ms 开通。实测电压和截图不作神经驱动力。
 - python scripts/research/audit_network_routes.py --output research/full_network_rebuild_20261219/cycle_04/routes_01 执行 50 次连续 3 s 轨迹，5 种子、10 夹具、dt 0.1 ms、块 0.5 ms。python scripts/research/check_network_routes.py --input research/full_network_rebuild_20261219/cycle_04/routes_01 --output research/full_network_rebuild_20261219/cycle_04/routes_independent_01 独立重算 2,300 行分群摘要、10,350 行配对差，23,763 项连续量差值最大 2.85e−14 以内。无省略反例。下一项为分区、封存以及动物统计单位的对抗测试。
+
+### 2026-12-20 02:03 UTC · 收据单位纠偏与独立审查
+
+- 交叉核查发现历史字段 tus_active_fraction 载入的实际是 effective_blocks。8 项不同块长与零增益用例全部失败，见 cycle_04/logs/fraction_before.txt。新增 gate-and-scheduled-drive/2，tus_active_fraction 与 tus_active_time_fraction 使用开通毫秒除以总毫秒。旧数值由 tus_effective_blocks 保存，positive_drive_time_fraction 和 positive_drive_blocks 另计正增益非零驱动，末时间步待消费状态仍单独列示。单测保留对等效块数 1.0 的原断言，新增比例 0.5 的独立断言。
+- python -m pytest -q tests/unit/test_full_network_{gate_units,field_prior,runner,spec,exposure_window,delivery,route_controls}.py 共 53 项通过。python scripts/research/audit_full_network_numerics.py --output research/full_network_rebuild_20261219/cycle_04/checks/gate_units_02.json，三步长主条件和四种门控均已重跑。旧路线快照和图表另行标明历史语义。
+- 第五轮前已保存独立生统复核脚本和结果于 cycle_05/animal_peer。默认图外侧核至后足的有向可达数为零，主代理以稀疏图最短路另算。行为接口将分离可观测数据与网络预测。

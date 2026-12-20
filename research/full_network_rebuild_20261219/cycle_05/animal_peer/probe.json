@@ -1,0 +1,259 @@
+{
+  "commit": "dbb4150108a530cdba53fec6e91cdac3d7ac519e",
+  "run": "probe-enkeltrm",
+  "all_inputs": "synthetic placeholders",
+  "control_shared_litter": {
+    "accepted": false,
+    "reason": "ValueError: litter crosses splits"
+  },
+  "control_alias": {
+    "accepted": false,
+    "reason": "ValueError: duplicate animal ID or alias"
+  },
+  "control_dtus": {
+    "accepted": false,
+    "reason": "ValueError: D_TUS outcomes forbidden during prospective development"
+  },
+  "control_one_per_cell": {
+    "accepted": true,
+    "returned": {
+      "animal_id": "U1",
+      "condition": "D_TUS",
+      "n_registered_samples": 2,
+      "n_eligible": 2,
+      "missing_reasons": {},
+      "observed": 50.0,
+      "prediction": 0.0,
+      "absolute_error": 50.0
+    }
+  },
+  "repeat_cell_and_early_release_before_final_freeze": {
+    "accepted": true,
+    "returned": {
+      "animal_id": "U1",
+      "condition": "D_TUS",
+      "n_registered_samples": 3,
+      "n_eligible": 3,
+      "missing_reasons": {},
+      "observed": 0.0,
+      "prediction": 0.0,
+      "absolute_error": 0.0
+    }
+  },
+  "control_second_release_same_directory": {
+    "accepted": false,
+    "reason": "ValueError: ledger entry already exists: held_out.opened.json"
+  },
+  "freeze_final_after_early_release": {
+    "accepted": false,
+    "reason": "ValueError: cannot freeze predictions after unblinding"
+  },
+  "same_registry_reveal_other_directory": {
+    "accepted": true,
+    "returned": {
+      "animal_id": "U1",
+      "condition": "D_TUS",
+      "n_registered_samples": 3,
+      "n_eligible": 3,
+      "missing_reasons": {},
+      "observed": 10.0,
+      "prediction": 0.0,
+      "absolute_error": 10.0
+    }
+  },
+  "identical_freeze_in_two_ledgers": true,
+  "final_first_no_held_freeze": {
+    "accepted": true,
+    "returned": {
+      "animal_id": "F1",
+      "condition": "D_TUS",
+      "n_registered_samples": 0,
+      "n_eligible": 0,
+      "missing_reasons": {
+        "no_registered_sample": 1
+      },
+      "observed": null,
+      "prediction": 0.0,
+      "absolute_error": null
+    }
+  },
+  "lazy_reader_calls": [
+    [
+      "one_per_cell",
+      "held_out",
+      0.0
+    ],
+    [
+      "multiple_per_cell",
+      "held_out",
+      0.0
+    ],
+    [
+      "other_path",
+      "held_out",
+      10.0
+    ],
+    [
+      "final_first",
+      "final_confirmatory",
+      0.0
+    ]
+  ],
+  "unclassified_event_numeric_release": {
+    "accepted": true,
+    "returned": {
+      "animal_id": "AliasU",
+      "condition": null,
+      "record_duration_ms": null,
+      "event_frequency_hz": null,
+      "interval_mean_ms": null,
+      "interval_cv": null,
+      "reported_sources_unverified": [],
+      "cell_id": "c1",
+      "recording_id": null,
+      "split": null,
+      "receptor": "EPSC",
+      "event_count": 1,
+      "peak_mean_pA": 30.0,
+      "peak_median_pA": 30.0,
+      "rise_mean_ms": 0.2,
+      "decay_mean_ms": 2.0,
+      "charge_proxy_pA_ms": 60.0,
+      "source_labels": [
+        "measured_unspecified_source"
+      ],
+      "evidence_labels": [
+        "pending"
+      ]
+    }
+  },
+  "constructed_animal_no_metadata": {
+    "accepted": true,
+    "returned": [
+      1.0
+    ]
+  },
+  "cohort_only_unregistered_recording_and_cell_variants": {
+    "accepted": true,
+    "returned": [
+      {
+        "animal_id": "A1",
+        "condition": "D_sham",
+        "record_duration_ms": null,
+        "event_frequency_hz": null,
+        "interval_mean_ms": null,
+        "interval_cv": null,
+        "reported_sources_unverified": [],
+        "cell_id": "c1",
+        "recording_id": "r",
+        "split": "train",
+        "receptor": "EPSC",
+        "event_count": 1,
+        "peak_mean_pA": 30.0,
+        "peak_median_pA": 30.0,
+        "rise_mean_ms": 0.2,
+        "decay_mean_ms": 2.0,
+        "charge_proxy_pA_ms": 60.0,
+        "source_labels": [
+          "measured_unspecified_source"
+        ],
+        "evidence_labels": [
+          "animal"
+        ]
+      },
+      {
+        "animal_id": "A1",
+        "condition": "D_sham",
+        "record_duration_ms": null,
+        "event_frequency_hz": null,
+        "interval_mean_ms": null,
+        "interval_cv": null,
+        "reported_sources_unverified": [],
+        "cell_id": "Ｃ１",
+        "recording_id": "r",
+        "split": "train",
+        "receptor": "EPSC",
+        "event_count": 1,
+        "peak_mean_pA": 30.0,
+        "peak_median_pA": 30.0,
+        "rise_mean_ms": 0.2,
+        "decay_mean_ms": 2.0,
+        "charge_proxy_pA_ms": 60.0,
+        "source_labels": [
+          "measured_unspecified_source"
+        ],
+        "evidence_labels": [
+          "animal"
+        ]
+      }
+    ]
+  },
+  "control_registered_command": {
+    "accepted": true,
+    "returned": {
+      "trace": [
+        0.0,
+        -5.0
+      ],
+      "kind": "raw_csv",
+      "evidence": "animal",
+      "registered_source_digest": true,
+      "waveform_digest_equal_to_original": true,
+      "cell": "c1",
+      "recording": "rec1",
+      "receptor": "EPSC"
+    }
+  },
+  "control_swapped_array_only": {
+    "accepted": false,
+    "reason": "ValueError: current array or its SHA-256 digest is invalid"
+  },
+  "swapped_array_and_replay_hash": {
+    "accepted": true,
+    "returned": {
+      "trace": [
+        0.0,
+        99.0
+      ],
+      "kind": "raw_csv",
+      "evidence": "animal",
+      "registered_source_digest": true,
+      "waveform_digest_equal_to_original": true,
+      "cell": "c1",
+      "recording": "rec1",
+      "receptor": "EPSC"
+    }
+  },
+  "swapped_metadata": {
+    "accepted": true,
+    "returned": {
+      "trace": [
+        0.0,
+        -5.0
+      ],
+      "kind": "raw_csv",
+      "evidence": "animal",
+      "registered_source_digest": true,
+      "waveform_digest_equal_to_original": true,
+      "cell": "other",
+      "recording": "other",
+      "receptor": "IPSC"
+    }
+  },
+  "fake_synthetic_as_raw": {
+    "accepted": true,
+    "returned": {
+      "trace": [
+        0.0,
+        99.0
+      ],
+      "kind": "raw_csv",
+      "evidence": "animal",
+      "registered_source_digest": true,
+      "waveform_digest_equal_to_original": false,
+      "cell": "synthetic_cell",
+      "recording": "synthetic_recording",
+      "receptor": "EPSC"
+    }
+  }
+}

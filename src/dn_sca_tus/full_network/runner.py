@@ -50,6 +50,7 @@ class RunReceipt:
     tus_active_blocks: int
     tus_active_time_fraction: float
     tus_active_fraction: float
+    tus_effective_blocks: float
     evidence_label: str
     graph: Mapping[str, object]
     spike_sha256: str
@@ -206,7 +207,7 @@ class FullNetworkRunner:
                 tus_route=route,tus_gain_nS_per_pa=float(tus_gain_nS_per_pa),n_spikes=len(times),
                 terminal_dose=backend.terminal_dose(),behavior=behavior,
                 tus_active_blocks=delivery["active_blocks"],tus_active_time_fraction=delivery["active_time_fraction"],
-                tus_active_fraction=delivery["effective_blocks"],
+                tus_active_fraction=delivery["active_time_fraction"],tus_effective_blocks=delivery["effective_blocks"],
                 evidence_label=("engineering" if not disease else
                                 "hypothesis" if hypothesis else "engineering_unparameterized_disease"),
                 graph=backend.verified_graph,spike_sha256=sha256(events.tobytes()).hexdigest(),
@@ -218,7 +219,7 @@ class FullNetworkRunner:
                        spike_times=times,spike_ids=gids,population_gids={
                            name:backend.population_gids(name) for name in backend.population_names},
                        active_tus_blocks=receipt.tus_active_blocks,active_tus_fraction=receipt.tus_active_fraction,
-                       receipt=asdict(receipt))
+                       effective_tus_blocks=receipt.tus_effective_blocks,receipt=asdict(receipt))
             if stats is not None:
                 raw["port_stats"]=stats
         finally:

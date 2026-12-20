@@ -1,0 +1,87 @@
+{
+  "all_inputs": "generated only, biological labels for negative controls",
+  "commit": "dbb4150108a530cdba53fec6e91cdac3d7ac519e",
+  "run": "additional-1skd6pm2",
+  "animal_phantom_fit": {
+    "accepted": true,
+    "value": [
+      "phantom"
+    ]
+  },
+  "one_call_mixed_fit_control": {
+    "accepted": false,
+    "reason": "ValueError: separate modalities and preparations for development"
+  },
+  "split_calls_mixed_fit": {
+    "accepted": true,
+    "value": "2918a723ddd1c0b3dce62fc81bfbe4a81434afe19b7a87bff07c393e4d58d446"
+  },
+  "arbitrary_value_negative_hz": {
+    "accepted": true,
+    "value": {
+      "animal_id": "U",
+      "condition": "D_TUS",
+      "n_registered_samples": 1,
+      "n_eligible": 1,
+      "missing_reasons": {},
+      "observed": -50.0,
+      "prediction": 0.0,
+      "absolute_error": 50.0
+    }
+  },
+  "status_silent": {
+    "accepted": true,
+    "value": {
+      "animal_id": "U",
+      "condition": "D_TUS",
+      "n_registered_samples": 1,
+      "n_eligible": 0,
+      "missing_reasons": {
+        "silent": 1
+      },
+      "observed": null,
+      "prediction": 0.0,
+      "absolute_error": null
+    }
+  },
+  "measured_zero": {
+    "accepted": true,
+    "value": {
+      "animal_id": "U",
+      "condition": "D_TUS",
+      "n_registered_samples": 1,
+      "n_eligible": 1,
+      "missing_reasons": {},
+      "observed": 0.0,
+      "prediction": 0.0,
+      "absolute_error": 0.0
+    }
+  },
+  "first_open": {
+    "accepted": true,
+    "value": {
+      "animal_id": "U",
+      "condition": "D_TUS",
+      "n_registered_samples": 1,
+      "n_eligible": 1,
+      "missing_reasons": {},
+      "observed": 0.0,
+      "prediction": 0.0,
+      "absolute_error": 0.0
+    }
+  },
+  "stale_score_second_open": {
+    "accepted": false,
+    "reason": "ValueError: ledger entry already exists: held_out.scores.json"
+  },
+  "actual_reads_despite_stale_score": [
+    "read",
+    "read"
+  ],
+  "score_and_failure_exist": [
+    "held_out.failed.json",
+    "held_out.freeze.json",
+    "held_out.opened.json",
+    "held_out.scores.json"
+  ]
+}
