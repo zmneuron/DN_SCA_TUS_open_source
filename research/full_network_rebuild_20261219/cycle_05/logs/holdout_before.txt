@@ -1,0 +1,62 @@
+FFFFFFFFFFF..                                                            [100%]
+=================================== FAILURES ===================================
+_________________ test_versions_pinned_across_splits[change0] __________________
+tests/unit/test_full_network_holdout_access.py:51: in test_versions_pinned_across_splits
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________________ test_versions_pinned_across_splits[change1] __________________
+tests/unit/test_full_network_holdout_access.py:51: in test_versions_pinned_across_splits
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________________ test_versions_pinned_across_splits[change2] __________________
+tests/unit/test_full_network_holdout_access.py:51: in test_versions_pinned_across_splits
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________________ test_versions_pinned_across_splits[change3] __________________
+tests/unit/test_full_network_holdout_access.py:51: in test_versions_pinned_across_splits
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________________ test_no_early_open_or_inverted_order _____________________
+tests/unit/test_full_network_holdout_access.py:60: in test_no_early_open_or_inverted_order
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________ test_removing_opened_does_not_enable_second_reader[False] ___________
+tests/unit/test_full_network_holdout_access.py:85: in test_removing_opened_does_not_enable_second_reader
+    assert seen==["held_out"]
+E   AssertionError: assert ['held_out', 'held_out'] == ['held_out']
+E     
+E     Left contains one more item: 'held_out'
+E     Use -v to get more diff
+___________ test_removing_opened_does_not_enable_second_reader[True] ___________
+tests/unit/test_full_network_holdout_access.py:83: in test_removing_opened_does_not_enable_second_reader
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________ test_copy_to_another_directory_does_not_authorize_release ___________
+tests/unit/test_full_network_holdout_access.py:95: in test_copy_to_another_directory_does_not_authorize_release
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________________ test_incomplete_sibling_pin_blocks_read ____________________
+tests/unit/test_full_network_holdout_access.py:107: in test_incomplete_sibling_pin_blocks_read
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________________ test_firing_rate_negative_forbidden ______________________
+tests/unit/test_full_network_holdout_access.py:114: in test_firing_rate_negative_forbidden
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________________ test_preparation_mixing_across_distinct_uses _________________
+tests/unit/test_full_network_holdout_access.py:125: in test_preparation_mixing_across_distinct_uses
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_holdout_access.py::test_versions_pinned_across_splits[change0]
+FAILED tests/unit/test_full_network_holdout_access.py::test_versions_pinned_across_splits[change1]
+FAILED tests/unit/test_full_network_holdout_access.py::test_versions_pinned_across_splits[change2]
+FAILED tests/unit/test_full_network_holdout_access.py::test_versions_pinned_across_splits[change3]
+FAILED tests/unit/test_full_network_holdout_access.py::test_no_early_open_or_inverted_order
+FAILED tests/unit/test_full_network_holdout_access.py::test_removing_opened_does_not_enable_second_reader[False]
+FAILED tests/unit/test_full_network_holdout_access.py::test_removing_opened_does_not_enable_second_reader[True]
+FAILED tests/unit/test_full_network_holdout_access.py::test_copy_to_another_directory_does_not_authorize_release
+FAILED tests/unit/test_full_network_holdout_access.py::test_incomplete_sibling_pin_blocks_read
+FAILED tests/unit/test_full_network_holdout_access.py::test_firing_rate_negative_forbidden
+FAILED tests/unit/test_full_network_holdout_access.py::test_preparation_mixing_across_distinct_uses
+11 failed, 2 passed in 0.37s

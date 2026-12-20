@@ -249,3 +249,8 @@ results or synchronization settings were overwritten.
 ### 2026-12-20 02:08 UTC · 路线独立反方检查
 
 - 独立角色以 dbb41501 存档复算，材料与可重建差异保存在 cycle_04/route_peer。check_01 的 CV 矩公式错误未通过，按定义修正后 check_02、check_03 全字段通过，46 项专项测试记录见 tests_02.log。旧版初筛器放过了重建索引后多项标签冲突的样例。旧文件保留用于复现，后续以 verify_route_archive.py 及 check_03 为历史验收依据。主代理复核 23 个文件摘要。单细胞 EX 峰值之和相同不代表全群输入相同，后续匹配群体峰值和电导面积。
+
+### 2026-12-20 02:11 UTC · 双分区封存和统计单位
+
+- f6c20ed8。新增 13 项故障测试首次有 11 项不达标，已保存在 cycle_05/logs/holdout_before.txt。现按所登记的留出分区全集共同冻结，模型、终点、开发记录和预处理共用一个账本协议。每个分区在读取前独占核销。另设独立保管命名空间。单一目录不能抵御任意复制和删改，真实情况须依赖外部托管。python -m pytest -q tests/unit/test_full_network_{cohort,holdout_access}.py，含跨目录与并发共 70 项通过。
+- python scripts/research/audit_network_cohort.py --output research/full_network_rebuild_20261219/cycle_05/ledger_01 只调用两个顺序正确的惰性读取器，其他拒绝均在之前。预设合成 5 鼠标识中合格 2，等权 MAE 1，细胞混池反例 8。四条件和两批次的 256 种组合与独立秩检验无差异，175 缺组、67 连通、14 在条件齐全时批次混杂。下一轮在同一账本上接入盲态特征和冻结测量窗。

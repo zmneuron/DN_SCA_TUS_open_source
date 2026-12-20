@@ -22,6 +22,7 @@ from types import MappingProxyType
 import unicodedata
 
 from .spec import CONDITIONS
+from .custody import Custody, persist, reserve, write_once as _write_once
 
 
 SPLITS = frozenset({"pilot", "train", "calibration", "internal_validation",
@@ -349,14 +350,25 @@ def _holdout(registry: Registry, split: str) -> tuple[Animal, ...]:
     return animals
 
 
-def _write_once(path: Path, payload: dict) -> str:
-    content = _encode(payload)
-    try:
-        with path.open("xb") as stream:
-            stream.write(content)
-    except FileExistsError as exc:
-        raise ValueError(f"ledger entry already exists: {path.name}") from exc
-    return hashlib.sha256(content).hexdigest()
+def _required(registry, custody):
+    if custody is not None and type(custody) is not Custody:
+        raise ValueError("invalid custody service")
+    if registry.cohort.evidence_label in {"animal", "public-neighbor"} and custody is None:
+        raise ValueError("measured evidence needs a separate custodian")
+    return sorted({a.split for a in registry.cohort.animals if a.split in HOLDOUTS})
+
+
+def _value(endpoint, value):
+    x = _number(value)
+    if endpoint.unit in {"Hz", "ms", "s", "count", "fraction"} and x < 0:
+        raise ValueError("invalid negative endpoint")
+    if endpoint.unit == "count" and not x.is_integer():
+        raise ValueError("counts must be integers")
+    if endpoint.unit == "fraction" and x > 1:
+        raise ValueError("invalid fraction")
+    if _key(endpoint.name) in {"isi_cv", "cv2"} and (x < 0 or (endpoint.name.casefold()=="cv2" and x > 2)):
+        raise ValueError("invalid interval dispersion")
+    return x
 
 
 @contextmanager
@@ -371,6 +383,8 @@ def _ledger_guard(ledger: Path, registry_sha256: str, *, initialize: bool):
         pin = ledger / "registry.json"
         token = {"registry_sha256": registry_sha256}
         if initialize and not pin.exists():
+            if any(ledger.glob("*.json")):
+                raise ValueError("missing registry pin in a nonempty ledger")
             _write_once(pin, token)
         if not pin.exists() or pin.read_bytes() != _encode(token):
             raise ValueError("ledger registry mismatch across splits")
@@ -382,13 +396,15 @@ def _ledger_guard(ledger: Path, registry_sha256: str, *, initialize: bool):
 def freeze_holdout(registry: Registry, *, ledger: Path, split: str,
                    endpoints: Iterable[Endpoint], predictions: Iterable[Prediction],
                    uses: Iterable[DevelopmentUse], model_sha256: str,
-                   preprocessing_sha256: str) -> str:
+                   preprocessing_sha256: str, custody: Custody | None = None,
+                   input_receipt_sha256: str | None = None) -> str:
     """Freeze all endpoints and all predictions together, without outcomes.
 
     Keep the returned digest outside the custodian's ledger. Each split has one
     fixed file name, independent of model version, endpoint or roster digest.
     """
     animals = _holdout(registry, split)
+    required = _required(registry, custody)
     targets, names, predicted = {}, set(), {}
     for endpoint in endpoints:
         name = _key(endpoint.name)
@@ -401,24 +417,28 @@ def freeze_holdout(registry: Registry, *, ledger: Path, split: str,
         predicted[endpoint.name] = {}
     if not targets:
         raise ValueError("at least one endpoint is required")
-    lineage, used = [], set()
+    lineage, used, preparations = [], set(), {}
     for use in uses:
         sources = registry.authorize(use.action, use.sample_ids)
         for source in sources:
             key = (use.action, source.sample_id)
             if key in used:
                 raise ValueError("duplicate development sample for action")
+            channel = (use.action, _key(source.modality))
+            if preparations.setdefault(channel, source.preparation) != source.preparation:
+                raise ValueError("mixed preparations across development uses")
             used.add(key)
         lineage.append({"action": use.action, "sample_ids": [s.sample_id for s in sources]})
     for pred in predictions:
         owner = registry.cohort.require(pred.animal_id, split=split)
         if pred.endpoint not in targets or owner in predicted[pred.endpoint]:
             raise ValueError("duplicate prediction or unknown endpoint")
-        predicted[pred.endpoint][owner] = _number(pred.value)
+        predicted[pred.endpoint][owner] = _value(Endpoint(**targets[pred.endpoint]), pred.value)
     if any(set(rows) != {a.animal_id for a in animals} for rows in predicted.values()):
         raise ValueError("incomplete prediction roster")
     payload = {
-        "schema": "animal-freeze/1", "registry_sha256": registry.sha256,
+        "schema": "animal-freeze/2", "registry_sha256": registry.sha256,
+        "input_receipt_sha256": None if input_receipt_sha256 is None else _digest(input_receipt_sha256),
         "evidence_label": registry.cohort.evidence_label, "split": split,
         "model_sha256": _digest(model_sha256), "uses": lineage,
         "preprocessing_sha256": _digest(preprocessing_sha256),
@@ -428,9 +448,7 @@ def freeze_holdout(registry: Registry, *, ledger: Path, split: str,
     ledger = Path(ledger)
     ledger.mkdir(parents=True, exist_ok=True)
     with _ledger_guard(ledger, registry.sha256, initialize=True):
-        if any((ledger / f"{s}.opened.json").exists() for s in HOLDOUTS):
-            raise ValueError("cannot freeze predictions after unblinding")
-        return _write_once(ledger / f"{split}.freeze.json", payload)
+        return persist(ledger, split, payload, required, custody)
 
 
 def _score_endpoint(registry: Registry, animals: tuple[Animal, ...],
@@ -484,19 +502,21 @@ def _score_endpoint(registry: Registry, animals: tuple[Animal, ...],
 
 
 def unblind_holdout(registry: Registry, *, ledger: Path, split: str,
-                    freeze_sha256: str, outcomes: Iterable[Outcome]) -> dict:
+                    freeze_sha256: str, outcomes: Iterable[Outcome], custody: Custody | None = None) -> dict:
     """Consume a single split before iterating the outcomes, even on failure.
 
     The custodian should supply a lazy iterable that only opens outcomes when
     iterated. No independent treatment-effect or causal estimate is returned.
     """
     animals = _holdout(registry, split)
+    required = _required(registry, custody)
     ledger = Path(ledger)
+    freeze_sha256 = _digest(freeze_sha256)
     content = (ledger / f"{split}.freeze.json").read_bytes()
     if hashlib.sha256(content).hexdigest() != _digest(freeze_sha256):
         raise ValueError("freeze digest mismatch")
     frozen = json.loads(content)
-    if (frozen["schema"] != "animal-freeze/1" or frozen["split"] != split
+    if (frozen["schema"] != "animal-freeze/2" or frozen["split"] != split
             or frozen["registry_sha256"] != registry.sha256):
         raise ValueError("frozen registry or split mismatch")
     endpoints = {name: Endpoint(**fields) for name, fields in frozen["endpoints"].items()}
@@ -504,7 +524,7 @@ def unblind_holdout(registry: Registry, *, ledger: Path, split: str,
                "evidence_label": registry.cohort.evidence_label, "animal_confirmatory": False,
                "biological_validation": False}
     with _ledger_guard(ledger, registry.sha256, initialize=False):
-        _write_once(ledger / f"{split}.opened.json", receipt)
+        reserve(ledger, split, required, custody, freeze_sha256, receipt)
     try:
         observed = {}
         for outcome in outcomes:
@@ -518,7 +538,7 @@ def unblind_holdout(registry: Registry, *, ledger: Path, split: str,
             if key in observed:
                 raise ValueError("duplicate sample outcome")
             if outcome.status == "measured":
-                _number(outcome.value)
+                _value(endpoint, outcome.value)
             elif outcome.status not in MISSING or outcome.value is not None:
                 raise ValueError("missing outcomes need a reason and no value")
             observed[key] = outcome
@@ -526,6 +546,8 @@ def unblind_holdout(registry: Registry, *, ledger: Path, split: str,
                                         frozen["predictions"][name], observed)
                   for name, endpoint in endpoints.items()}
         result = {**receipt, "registered_balance": _balance(animals), "endpoints": scores}
+        if custody:
+            _write_once(custody.location / f"{split}.scores.json", result)
         _write_once(ledger / f"{split}.scores.json", result)
         return result
     except Exception as exc:
