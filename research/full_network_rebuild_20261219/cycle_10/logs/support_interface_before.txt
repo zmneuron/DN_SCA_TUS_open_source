@@ -1,0 +1,203 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFF                                              [100%]
+=================================== FAILURES ===================================
+__________ test_support_tracks_disjoint_masks_counts_and_sensitivity ___________
+tests/unit/test_full_network_interval_support.py:36: in test_support_tracks_disjoint_masks_counts_and_sensitivity
+    result = support(rows,groups)
+tests/unit/test_full_network_interval_support.py:30: in support
+    from dn_sca_tus.full_network import interval_support
+E   ImportError: cannot import name 'interval_support' from 'dn_sca_tus.full_network' (/root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/__init__.py)
+________ test_single_setting_support_is_local_and_never_drops_real_zero ________
+tests/unit/test_full_network_interval_support.py:59: in test_single_setting_support_is_local_and_never_drops_real_zero
+    report = support({("a",.1):d},groups)
+tests/unit/test_full_network_interval_support.py:30: in support
+    from dn_sca_tus.full_network import interval_support
+E   ImportError: cannot import name 'interval_support' from 'dn_sca_tus.full_network' (/root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/__init__.py)
+_______________ test_invalid_support_is_rejected[missing_state] ________________
+tests/unit/test_full_network_interval_support.py:93: in test_invalid_support_is_rejected
+    support(rows,groups)
+tests/unit/test_full_network_interval_support.py:30: in support
+    from dn_sca_tus.full_network import interval_support
+E   ImportError: cannot import name 'interval_support' from 'dn_sca_tus.full_network' (/root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/__init__.py)
+________________ test_invalid_support_is_rejected[missing_step] ________________
+tests/unit/test_full_network_interval_support.py:93: in test_invalid_support_is_rejected
+    support(rows,groups)
+tests/unit/test_full_network_interval_support.py:30: in support
+    from dn_sca_tus.full_network import interval_support
+E   ImportError: cannot import name 'interval_support' from 'dn_sca_tus.full_network' (/root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/__init__.py)
+________________ test_invalid_support_is_rejected[nonintegral] _________________
+tests/unit/test_full_network_interval_support.py:93: in test_invalid_support_is_rejected
+    support(rows,groups)
+tests/unit/test_full_network_interval_support.py:30: in support
+    from dn_sca_tus.full_network import interval_support
+E   ImportError: cannot import name 'interval_support' from 'dn_sca_tus.full_network' (/root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/__init__.py)
+__________________ test_invalid_support_is_rejected[negative] __________________
+tests/unit/test_full_network_interval_support.py:93: in test_invalid_support_is_rejected
+    support(rows,groups)
+tests/unit/test_full_network_interval_support.py:30: in support
+    from dn_sca_tus.full_network import interval_support
+E   ImportError: cannot import name 'interval_support' from 'dn_sca_tus.full_network' (/root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/__init__.py)
+____________________ test_invalid_support_is_rejected[nan] _____________________
+tests/unit/test_full_network_interval_support.py:93: in test_invalid_support_is_rejected
+    support(rows,groups)
+tests/unit/test_full_network_interval_support.py:30: in support
+    from dn_sca_tus.full_network import interval_support
+E   ImportError: cannot import name 'interval_support' from 'dn_sca_tus.full_network' (/root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/__init__.py)
+_______________ test_invalid_support_is_rejected[undefined_zero] _______________
+tests/unit/test_full_network_interval_support.py:93: in test_invalid_support_is_rejected
+    support(rows,groups)
+tests/unit/test_full_network_interval_support.py:30: in support
+    from dn_sca_tus.full_network import interval_support
+E   ImportError: cannot import name 'interval_support' from 'dn_sca_tus.full_network' (/root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/__init__.py)
+__________________ test_invalid_support_is_rejected[infinite] __________________
+tests/unit/test_full_network_interval_support.py:93: in test_invalid_support_is_rejected
+    support(rows,groups)
+tests/unit/test_full_network_interval_support.py:30: in support
+    from dn_sca_tus.full_network import interval_support
+E   ImportError: cannot import name 'interval_support' from 'dn_sca_tus.full_network' (/root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/__init__.py)
+________________ test_invalid_support_is_rejected[invalid_cv2] _________________
+tests/unit/test_full_network_interval_support.py:93: in test_invalid_support_is_rejected
+    support(rows,groups)
+tests/unit/test_full_network_interval_support.py:30: in support
+    from dn_sca_tus.full_network import interval_support
+E   ImportError: cannot import name 'interval_support' from 'dn_sca_tus.full_network' (/root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/__init__.py)
+________________ test_invalid_support_is_rejected[extra_group] _________________
+tests/unit/test_full_network_interval_support.py:93: in test_invalid_support_is_rejected
+    support(rows,groups)
+tests/unit/test_full_network_interval_support.py:30: in support
+    from dn_sca_tus.full_network import interval_support
+E   ImportError: cannot import name 'interval_support' from 'dn_sca_tus.full_network' (/root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/__init__.py)
+____________________ test_invalid_support_is_rejected[gids] ____________________
+tests/unit/test_full_network_interval_support.py:93: in test_invalid_support_is_rejected
+    support(rows,groups)
+tests/unit/test_full_network_interval_support.py:30: in support
+    from dn_sca_tus.full_network import interval_support
+E   ImportError: cannot import name 'interval_support' from 'dn_sca_tus.full_network' (/root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/__init__.py)
+____________________ test_invalid_support_is_rejected[swap] ____________________
+tests/unit/test_full_network_interval_support.py:93: in test_invalid_support_is_rejected
+    support(rows,groups)
+tests/unit/test_full_network_interval_support.py:30: in support
+    from dn_sca_tus.full_network import interval_support
+E   ImportError: cannot import name 'interval_support' from 'dn_sca_tus.full_network' (/root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/__init__.py)
+_________________ test_invalid_support_is_rejected[duplicate] __________________
+tests/unit/test_full_network_interval_support.py:93: in test_invalid_support_is_rejected
+    support(rows,groups)
+tests/unit/test_full_network_interval_support.py:30: in support
+    from dn_sca_tus.full_network import interval_support
+E   ImportError: cannot import name 'interval_support' from 'dn_sca_tus.full_network' (/root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/__init__.py)
+___________________ test_invalid_support_is_rejected[masked] ___________________
+tests/unit/test_full_network_interval_support.py:93: in test_invalid_support_is_rejected
+    support(rows,groups)
+tests/unit/test_full_network_interval_support.py:30: in support
+    from dn_sca_tus.full_network import interval_support
+E   ImportError: cannot import name 'interval_support' from 'dn_sca_tus.full_network' (/root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/__init__.py)
+_______________ test_invalid_support_is_rejected[reversed_steps] _______________
+tests/unit/test_full_network_interval_support.py:93: in test_invalid_support_is_rejected
+    support(rows,groups)
+tests/unit/test_full_network_interval_support.py:30: in support
+    from dn_sca_tus.full_network import interval_support
+E   ImportError: cannot import name 'interval_support' from 'dn_sca_tus.full_network' (/root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/__init__.py)
+_______________ test_invalid_support_is_rejected[invalid_metric] _______________
+tests/unit/test_full_network_interval_support.py:93: in test_invalid_support_is_rejected
+    support(rows,groups)
+tests/unit/test_full_network_interval_support.py:30: in support
+    from dn_sca_tus.full_network import interval_support
+E   ImportError: cannot import name 'interval_support' from 'dn_sca_tus.full_network' (/root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/__init__.py)
+________________ test_invalid_support_is_rejected[too_large_cv] ________________
+tests/unit/test_full_network_interval_support.py:93: in test_invalid_support_is_rejected
+    support(rows,groups)
+tests/unit/test_full_network_interval_support.py:30: in support
+    from dn_sca_tus.full_network import interval_support
+E   ImportError: cannot import name 'interval_support' from 'dn_sca_tus.full_network' (/root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/__init__.py)
+________________ test_invalid_support_is_rejected[negative_cv] _________________
+tests/unit/test_full_network_interval_support.py:93: in test_invalid_support_is_rejected
+    support(rows,groups)
+tests/unit/test_full_network_interval_support.py:30: in support
+    from dn_sca_tus.full_network import interval_support
+E   ImportError: cannot import name 'interval_support' from 'dn_sca_tus.full_network' (/root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/__init__.py)
+________________ test_invalid_support_is_rejected[invalid_key] _________________
+tests/unit/test_full_network_interval_support.py:93: in test_invalid_support_is_rejected
+    support(rows,groups)
+tests/unit/test_full_network_interval_support.py:30: in support
+    from dn_sca_tus.full_network import interval_support
+E   ImportError: cannot import name 'interval_support' from 'dn_sca_tus.full_network' (/root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/__init__.py)
+____________ test_same_denominator_and_different_cells_is_detected _____________
+tests/unit/test_full_network_interval_support.py:100: in test_same_denominator_and_different_cells_is_detected
+    info=mechanism.describe_readout(out, "total", "isi_cv", "all", 3)
+E   AttributeError: module 'dn_sca_tus.full_network.mechanism' has no attribute 'describe_readout'
+_______________ test_bad_selection_never_starts_runner[kwargs0] ________________
+tests/unit/test_full_network_interval_support.py:120: in test_bad_selection_never_starts_runner
+    run(**kwargs)
+tests/unit/test_full_network_interval_support.py:108: in run
+    return four_network_exchange(build_default_manifest(),disease_input=NetworkState("D",{},{}),
+src/dn_sca_tus/full_network/mechanism.py:113: in four_network_exchange
+    return four_network_exchange_raw(manifest, **kwargs)[0]
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'readout_population'
+_______________ test_bad_selection_never_starts_runner[kwargs1] ________________
+tests/unit/test_full_network_interval_support.py:120: in test_bad_selection_never_starts_runner
+    run(**kwargs)
+tests/unit/test_full_network_interval_support.py:108: in run
+    return four_network_exchange(build_default_manifest(),disease_input=NetworkState("D",{},{}),
+src/dn_sca_tus/full_network/mechanism.py:113: in four_network_exchange
+    return four_network_exchange_raw(manifest, **kwargs)[0]
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'readout_sample'
+_______________ test_bad_selection_never_starts_runner[kwargs2] ________________
+tests/unit/test_full_network_interval_support.py:120: in test_bad_selection_never_starts_runner
+    run(**kwargs)
+tests/unit/test_full_network_interval_support.py:108: in run
+    return four_network_exchange(build_default_manifest(),disease_input=NetworkState("D",{},{}),
+src/dn_sca_tus/full_network/mechanism.py:113: in four_network_exchange
+    return four_network_exchange_raw(manifest, **kwargs)[0]
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'readout_population'
+_______________ test_bad_selection_never_starts_runner[kwargs3] ________________
+tests/unit/test_full_network_interval_support.py:120: in test_bad_selection_never_starts_runner
+    run(**kwargs)
+tests/unit/test_full_network_interval_support.py:108: in run
+    return four_network_exchange(build_default_manifest(),disease_input=NetworkState("D",{},{}),
+src/dn_sca_tus/full_network/mechanism.py:113: in four_network_exchange
+    return four_network_exchange_raw(manifest, **kwargs)[0]
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'readout_sample'
+________ test_receipt_exposes_selected_population_and_missingness[None] ________
+tests/unit/test_full_network_interval_support.py:125: in test_receipt_exposes_selected_population_and_missingness
+    out=run(readout_population="Lat_E_L",**({"readout_sample":sample} if sample else {})).to_dict()
+tests/unit/test_full_network_interval_support.py:108: in run
+    return four_network_exchange(build_default_manifest(),disease_input=NetworkState("D",{},{}),
+src/dn_sca_tus/full_network/mechanism.py:113: in four_network_exchange
+    return four_network_exchange_raw(manifest, **kwargs)[0]
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'readout_population'
+________ test_receipt_exposes_selected_population_and_missingness[all] _________
+tests/unit/test_full_network_interval_support.py:125: in test_receipt_exposes_selected_population_and_missingness
+    out=run(readout_population="Lat_E_L",**({"readout_sample":sample} if sample else {})).to_dict()
+tests/unit/test_full_network_interval_support.py:108: in run
+    return four_network_exchange(build_default_manifest(),disease_input=NetworkState("D",{},{}),
+src/dn_sca_tus/full_network/mechanism.py:113: in four_network_exchange
+    return four_network_exchange_raw(manifest, **kwargs)[0]
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'readout_population'
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_interval_support.py::test_support_tracks_disjoint_masks_counts_and_sensitivity
+FAILED tests/unit/test_full_network_interval_support.py::test_single_setting_support_is_local_and_never_drops_real_zero
+FAILED tests/unit/test_full_network_interval_support.py::test_invalid_support_is_rejected[missing_state]
+FAILED tests/unit/test_full_network_interval_support.py::test_invalid_support_is_rejected[missing_step]
+FAILED tests/unit/test_full_network_interval_support.py::test_invalid_support_is_rejected[nonintegral]
+FAILED tests/unit/test_full_network_interval_support.py::test_invalid_support_is_rejected[negative]
+FAILED tests/unit/test_full_network_interval_support.py::test_invalid_support_is_rejected[nan]
+FAILED tests/unit/test_full_network_interval_support.py::test_invalid_support_is_rejected[undefined_zero]
+FAILED tests/unit/test_full_network_interval_support.py::test_invalid_support_is_rejected[infinite]
+FAILED tests/unit/test_full_network_interval_support.py::test_invalid_support_is_rejected[invalid_cv2]
+FAILED tests/unit/test_full_network_interval_support.py::test_invalid_support_is_rejected[extra_group]
+FAILED tests/unit/test_full_network_interval_support.py::test_invalid_support_is_rejected[gids]
+FAILED tests/unit/test_full_network_interval_support.py::test_invalid_support_is_rejected[swap]
+FAILED tests/unit/test_full_network_interval_support.py::test_invalid_support_is_rejected[duplicate]
+FAILED tests/unit/test_full_network_interval_support.py::test_invalid_support_is_rejected[masked]
+FAILED tests/unit/test_full_network_interval_support.py::test_invalid_support_is_rejected[reversed_steps]
+FAILED tests/unit/test_full_network_interval_support.py::test_invalid_support_is_rejected[invalid_metric]
+FAILED tests/unit/test_full_network_interval_support.py::test_invalid_support_is_rejected[too_large_cv]
+FAILED tests/unit/test_full_network_interval_support.py::test_invalid_support_is_rejected[negative_cv]
+FAILED tests/unit/test_full_network_interval_support.py::test_invalid_support_is_rejected[invalid_key]
+FAILED tests/unit/test_full_network_interval_support.py::test_same_denominator_and_different_cells_is_detected
+FAILED tests/unit/test_full_network_interval_support.py::test_bad_selection_never_starts_runner[kwargs0]
+FAILED tests/unit/test_full_network_interval_support.py::test_bad_selection_never_starts_runner[kwargs1]
+FAILED tests/unit/test_full_network_interval_support.py::test_bad_selection_never_starts_runner[kwargs2]
+FAILED tests/unit/test_full_network_interval_support.py::test_bad_selection_never_starts_runner[kwargs3]
+FAILED tests/unit/test_full_network_interval_support.py::test_receipt_exposes_selected_population_and_missingness[None]
+FAILED tests/unit/test_full_network_interval_support.py::test_receipt_exposes_selected_population_and_missingness[all]
+27 failed in 0.69s
