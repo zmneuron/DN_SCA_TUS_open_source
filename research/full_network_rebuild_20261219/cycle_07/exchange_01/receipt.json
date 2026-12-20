@@ -1,0 +1,297 @@
+{
+  "evidence_label": "engineering",
+  "animal_count": 0,
+  "biological_validation": false,
+  "git_base": "5bdc005e6de66a7369359164d952e7dc58c3a209",
+  "command": [
+    "scripts/research/audit_network_integrators.py",
+    "exchange",
+    "--output",
+    "research/full_network_rebuild_20261219/cycle_07/exchange_01"
+  ],
+  "python": "3.10.12",
+  "numpy": "1.26.4",
+  "platform": "Linux-5.10.0-216.0.0.115.oe2203sp4.aarch64-aarch64-with-glibc2.34",
+  "source_sha256": {
+    "research/full_network_rebuild_20261219/cycle_07/protocol.md": "b076d60ea2207c11b5a44ad92675205428ccb9a9ea9a69f3f62977bc95fcabf7",
+    "scripts/research/audit_network_integrators.py": "f62a4b2a1da81fbd6aa5f9d51f86bb6d9b2120fe6976556f23df570aae425630",
+    "scripts/research/network_artifacts.py": "d6d1418fb7f9347cf6b98f9179b207d8818daaaf1d4ef0f8a397a88a84a7f744",
+    "src/dn_sca_tus/full_network/__init__.py": "88beb8b4f1f4826ee02923b0064660a7315428e1c5db785b5cbc4a65586ebbfb",
+    "src/dn_sca_tus/full_network/backend/__init__.py": "4e2f37bd3a9cc4f85e17259576b621d196bc7d4077828b81a5eccfbcaa7bb47c",
+    "src/dn_sca_tus/full_network/backend/neural.py": "099b2a50754121d8e3b1eca7308fc2500e536a0802ca5ba187e22082538ffc77",
+    "src/dn_sca_tus/full_network/backend/neural_kernel.c": "4b4715a595d8650464a80cbcb11fde8087c01a46026128663e37a3ff98bdad1e",
+    "src/dn_sca_tus/full_network/backend/neural_parameters.json": "0f1ab174eaab45bf8a01a0ed316eaf0c4abf98424380a6ce9d38b2b5bc144883",
+    "src/dn_sca_tus/full_network/backend/scaffold_edges.npz": "d2ffc31a75129538990fc96886894e31148fe14402ee23f4a890707cd71f8c6f",
+    "src/dn_sca_tus/full_network/behavior.py": "e4c5654a2236b268f85162da8d3b0eda1e3cee756a8b6676b08c1a84fd292b6b",
+    "src/dn_sca_tus/full_network/body.py": "b9b29cb73a4666f3dec9cde9403151be0033b58a15ba69b8f6612afc00e63feb",
+    "src/dn_sca_tus/full_network/cell_contract.py": "d8f77673cdc625a7e0689a877d72f62507a7b52a5f98398505b63dcd7381d093",
+    "src/dn_sca_tus/full_network/cohort.py": "53e4cc4d4573ae538fbe3b51cb82c30ac7df7e46f14caecd88df6ebbe7441e94",
+    "src/dn_sca_tus/full_network/conditional.py": "12b10d38766145b41e0c13e11dc706d065e077be0666e545b1765b9c7a4f8c88",
+    "src/dn_sca_tus/full_network/conditions.py": "f6261c9aa233f2ba8c0f7d0bda26504871b6024061eaff91db99cec83dcfbcd0",
+    "src/dn_sca_tus/full_network/contract.py": "bcb107b54a09298461dbb83546b65cccd401746bd03d5456b2ff04917d07af15",
+    "src/dn_sca_tus/full_network/custody.py": "a4d218da2dc69833e0d9c3d4bfce1d68f2dee9f385338520f4da9d68e256393b",
+    "src/dn_sca_tus/full_network/disease.py": "b32435160830a565603188bc9daddef4f5bbd634539bcac5299f5e2c41077207",
+    "src/dn_sca_tus/full_network/endpoints.py": "4f20eb9bf45592fe011976dd4be01ecd78ff477879535b48b5ae24d3d3106a74",
+    "src/dn_sca_tus/full_network/file_access.py": "8a40244695a0c67ace1250ac3220e3ff1da1d6b56f196550cf6d729456bbe41d",
+    "src/dn_sca_tus/full_network/manifest_v2.json": "3e257866a379731598cc63d7aad23a4afc866f3e423f19148897323aa77b609e",
+    "src/dn_sca_tus/full_network/measurements.py": "fd021fa7907a6d2a14088e9175de647f91c3798085e7b562540d07ab07bb3231",
+    "src/dn_sca_tus/full_network/mechanism.py": "8a310b17530933551de76bfc6900a77873496bf401a178e8484e60c55d26b164",
+    "src/dn_sca_tus/full_network/motor.py": "3608461ae2fd3915ddc0a9738dd4eda004dcc03d4e3ecb6dac419fa4ff832530",
+    "src/dn_sca_tus/full_network/origin.py": "6e9374f5621abea824af62cacfbcc21d125bf7a00c03ea46e759c91724b312d8",
+    "src/dn_sca_tus/full_network/ports.py": "2f901378eef84964bbcbcd29cd515da61bfc6753ff69807e945c3e4a8ee998f0",
+    "src/dn_sca_tus/full_network/replay.py": "fcd90a3ada31db4fdc268fde06459ad3f633cc334a2cd1c7c9dcd50fd4d0a8ad",
+    "src/dn_sca_tus/full_network/route_controls.py": "a659aade659dd94de84d440e43da43cb861db749e7676646b9e487adbedd3312",
+    "src/dn_sca_tus/full_network/runner.py": "0746f0755604abc1f3e28fd0841a88dbedd07b649f1ac0d8a8102f3fab8118de",
+    "src/dn_sca_tus/full_network/spec.py": "5a0b08835aa4903d0685876275db15020839d3ca24c51ef8b290f18bed0498df",
+    "src/dn_sca_tus/full_network/synaptic.py": "ffa0d52c9774a2de8af6ad224b33a1f6ab949f3748b82bb6c780759329cfd2c1",
+    "src/dn_sca_tus/full_network/tus.py": "d4edbc6744dc1d375fa329d79df11d199fbad716fe8f07149fc3e1eb33fcdbad"
+  },
+  "cases": [
+    {
+      "key": "exponential_midpoint_20261219_1000",
+      "seed": 20261219,
+      "dt_ms": 0.1,
+      "solver": "exponential_midpoint",
+      "counts": {
+        "readouts": {
+          "DD": 36933.0,
+          "UD": 36931.0,
+          "DU": 37317.0,
+          "UU": 37325.0
+        },
+        "delta_input": -2.0,
+        "delta_intrinsic": 384.0,
+        "delta_total": 392.0,
+        "interaction": 10.0,
+        "closure_error": 0.0,
+        "n": 2576,
+        "gid_sha256": "42aea777959e71ee5a666e377be56698f1e186b500a694a15701abfb67fe977e"
+      },
+      "max_q": 0.01750867398868415
+    },
+    {
+      "key": "euler_20261219_1000",
+      "seed": 20261219,
+      "dt_ms": 0.1,
+      "solver": "euler",
+      "counts": {
+        "readouts": {
+          "DD": 37031.0,
+          "UD": 37078.0,
+          "DU": 37387.0,
+          "UU": 37323.0
+        },
+        "delta_input": 47.0,
+        "delta_intrinsic": 356.0,
+        "delta_total": 292.0,
+        "interaction": -111.0,
+        "closure_error": 0.0,
+        "n": 2576,
+        "gid_sha256": "42aea777959e71ee5a666e377be56698f1e186b500a694a15701abfb67fe977e"
+      },
+      "max_q": 0.01736254321578199
+    },
+    {
+      "key": "exponential_midpoint_20261219_500",
+      "seed": 20261219,
+      "dt_ms": 0.05,
+      "solver": "exponential_midpoint",
+      "counts": {
+        "readouts": {
+          "DD": 36981.0,
+          "UD": 36968.0,
+          "DU": 37241.0,
+          "UU": 37339.0
+        },
+        "delta_input": -13.0,
+        "delta_intrinsic": 260.0,
+        "delta_total": 358.0,
+        "interaction": 111.0,
+        "closure_error": 0.0,
+        "n": 2576,
+        "gid_sha256": "42aea777959e71ee5a666e377be56698f1e186b500a694a15701abfb67fe977e"
+      },
+      "max_q": 0.008651469038796725
+    },
+    {
+      "key": "exponential_midpoint_20261219_250",
+      "seed": 20261219,
+      "dt_ms": 0.025,
+      "solver": "exponential_midpoint",
+      "counts": {
+        "readouts": {
+          "DD": 36996.0,
+          "UD": 36984.0,
+          "DU": 37333.0,
+          "UU": 37340.0
+        },
+        "delta_input": -12.0,
+        "delta_intrinsic": 337.0,
+        "delta_total": 344.0,
+        "interaction": 19.0,
+        "closure_error": 0.0,
+        "n": 2576,
+        "gid_sha256": "42aea777959e71ee5a666e377be56698f1e186b500a694a15701abfb67fe977e"
+      },
+      "max_q": 0.004354045107784001
+    },
+    {
+      "key": "exponential_midpoint_20261219_125",
+      "seed": 20261219,
+      "dt_ms": 0.0125,
+      "solver": "exponential_midpoint",
+      "counts": {
+        "readouts": {
+          "DD": 37005.0,
+          "UD": 36979.0,
+          "DU": 37344.0,
+          "UU": 37352.0
+        },
+        "delta_input": -26.0,
+        "delta_intrinsic": 339.0,
+        "delta_total": 347.0,
+        "interaction": 34.0,
+        "closure_error": 0.0,
+        "n": 2576,
+        "gid_sha256": "42aea777959e71ee5a666e377be56698f1e186b500a694a15701abfb67fe977e"
+      },
+      "max_q": 0.002176778405118891
+    },
+    {
+      "key": "exponential_midpoint_20261220_1000",
+      "seed": 20261220,
+      "dt_ms": 0.1,
+      "solver": "exponential_midpoint",
+      "counts": {
+        "readouts": {
+          "DD": 36688.0,
+          "UD": 36791.0,
+          "DU": 36770.0,
+          "UU": 36817.0
+        },
+        "delta_input": 103.0,
+        "delta_intrinsic": 82.0,
+        "delta_total": 129.0,
+        "interaction": -56.0,
+        "closure_error": 0.0,
+        "n": 2576,
+        "gid_sha256": "42aea777959e71ee5a666e377be56698f1e186b500a694a15701abfb67fe977e"
+      },
+      "max_q": 0.01844127650437091
+    },
+    {
+      "key": "exponential_midpoint_20261220_500",
+      "seed": 20261220,
+      "dt_ms": 0.05,
+      "solver": "exponential_midpoint",
+      "counts": {
+        "readouts": {
+          "DD": 36678.0,
+          "UD": 36926.0,
+          "DU": 36739.0,
+          "UU": 36947.0
+        },
+        "delta_input": 248.0,
+        "delta_intrinsic": 61.0,
+        "delta_total": 269.0,
+        "interaction": -40.0,
+        "closure_error": 0.0,
+        "n": 2576,
+        "gid_sha256": "42aea777959e71ee5a666e377be56698f1e186b500a694a15701abfb67fe977e"
+      },
+      "max_q": 0.009217878921024613
+    },
+    {
+      "key": "exponential_midpoint_20261220_250",
+      "seed": 20261220,
+      "dt_ms": 0.025,
+      "solver": "exponential_midpoint",
+      "counts": {
+        "readouts": {
+          "DD": 36682.0,
+          "UD": 36903.0,
+          "DU": 36725.0,
+          "UU": 36940.0
+        },
+        "delta_input": 221.0,
+        "delta_intrinsic": 43.0,
+        "delta_total": 258.0,
+        "interaction": -6.0,
+        "closure_error": 0.0,
+        "n": 2576,
+        "gid_sha256": "42aea777959e71ee5a666e377be56698f1e186b500a694a15701abfb67fe977e"
+      },
+      "max_q": 0.004600691276987639
+    },
+    {
+      "key": "exponential_midpoint_20261221_1000",
+      "seed": 20261221,
+      "dt_ms": 0.1,
+      "solver": "exponential_midpoint",
+      "counts": {
+        "readouts": {
+          "DD": 37060.0,
+          "UD": 37056.0,
+          "DU": 36964.0,
+          "UU": 37276.0
+        },
+        "delta_input": -4.0,
+        "delta_intrinsic": -96.0,
+        "delta_total": 216.0,
+        "interaction": 316.0,
+        "closure_error": 0.0,
+        "n": 2576,
+        "gid_sha256": "42aea777959e71ee5a666e377be56698f1e186b500a694a15701abfb67fe977e"
+      },
+      "max_q": 0.01747339063437733
+    },
+    {
+      "key": "exponential_midpoint_20261221_500",
+      "seed": 20261221,
+      "dt_ms": 0.05,
+      "solver": "exponential_midpoint",
+      "counts": {
+        "readouts": {
+          "DD": 37104.0,
+          "UD": 37105.0,
+          "DU": 37278.0,
+          "UU": 37336.0
+        },
+        "delta_input": 1.0,
+        "delta_intrinsic": 174.0,
+        "delta_total": 232.0,
+        "interaction": 57.0,
+        "closure_error": 0.0,
+        "n": 2576,
+        "gid_sha256": "42aea777959e71ee5a666e377be56698f1e186b500a694a15701abfb67fe977e"
+      },
+      "max_q": 0.008711685389896213
+    },
+    {
+      "key": "exponential_midpoint_20261221_250",
+      "seed": 20261221,
+      "dt_ms": 0.025,
+      "solver": "exponential_midpoint",
+      "counts": {
+        "readouts": {
+          "DD": 37130.0,
+          "UD": 37132.0,
+          "DU": 37305.0,
+          "UU": 37363.0
+        },
+        "delta_input": 2.0,
+        "delta_intrinsic": 175.0,
+        "delta_total": 233.0,
+        "interaction": 56.0,
+        "closure_error": 0.0,
+        "n": 2576,
+        "gid_sha256": "42aea777959e71ee5a666e377be56698f1e186b500a694a15701abfb67fe977e"
+      },
+      "max_q": 0.004359198854748501
+    }
+  ],
+  "model_arms": "synthetic PC weight and Lat bias",
+  "animal_inference": false,
+  "calibrated_intervention": false,
+  "independently_checked": false
+}

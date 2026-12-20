@@ -68,8 +68,8 @@ def isolated_voltage(m, h, solver):
                 diagnostics=diagnostic, completed_ticks=len(voltage)-1,
                 max_error_mV=float(np.max(np.abs(actual-reference))),
                 max_error_nS=float(np.max(np.abs(conductance-exact_g))),
-                min_mV=min(voltage), max_mV=max(voltage),
-                bound_pass=min(voltage) >= -80. and max(voltage) <= -40.,
+                min_mV=float(min(voltage)), max_mV=float(max(voltage)),
+                bound_pass=bool(min(voltage) >= -80. and max(voltage) <= -40.),
                 guard_pass=(failed_at is not None) == expected_failure), dict(
         t_ms=times, V_mV=actual, reference_mV=reference, g_nS=conductance, exact_g_nS=exact_g)
 
@@ -84,6 +84,7 @@ def pressure(folder):
             row, traces = isolated_voltage(m, h, solver)
             rows.append(row)
             npz(folder/f"isolated_{name}.npz", **traces)
+            save(folder/f"isolated_{name}.json", row)
             tests[name+"_scalar"] = row["bound_pass"] and row["guard_pass"] and row["max_error_nS"] < 1.e-9
             prior = next(x for x in old["results"] if x["dt_ms"] == h)
             for key, w in (("DD", .15), ("UD", 100.)):
@@ -100,6 +101,7 @@ def pressure(folder):
                 except MonotonicityError as exc:
                     status = dict(case=tag, expected_stop=expected_stop, reason=str(exc),
                                   diagnostics=exc.diagnostics, outcome=None)
+                    save(folder/f"{tag}_rejected.json", status)
                     tests[tag] = expected_stop and exc.diagnostics["max_hG_over_C"]>1.
                 else:
                     save(folder/f"{tag}.json", asdict(receipt))

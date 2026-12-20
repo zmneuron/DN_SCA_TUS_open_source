@@ -1,0 +1,40 @@
+euler_1000_DD 0 None required_check True
+euler_1000_UD None Euler monotonicity failure at tick 38, GID 1844, hG/C=1.2522682580791844 required_check True
+euler_500_DD 0 None required_check True
+euler_500_UD None Euler monotonicity failure at tick 79, GID 1844, hG/C=1.050158902536973 required_check True
+euler_250_DD 0 None required_check True
+euler_250_UD 0 None required_check True
+euler_125_DD 0 None required_check True
+euler_125_UD 0 None required_check True
+exponential_midpoint_1000_DD 0 None required_check True
+exponential_midpoint_1000_UD 0 None required_check True
+exponential_midpoint_500_DD 0 None required_check True
+exponential_midpoint_500_UD 0 None required_check True
+exponential_midpoint_250_DD 0 None required_check True
+exponential_midpoint_250_UD 0 None required_check True
+exponential_midpoint_125_DD 0 None required_check True
+exponential_midpoint_125_UD 0 None required_check True
+Traceback (most recent call last):
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/audit_network_integrators.py", line 164, in <module>
+    raise SystemExit((pressure if args.assay=="pressure" else exchange)(fresh(args.output)))
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/audit_network_integrators.py", line 124, in pressure
+    save(folder/"receipt.json", receipt)
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/network_artifacts.py", line 46, in save
+    encoded=json.dumps(payload,indent=2,ensure_ascii=False,allow_nan=False)
+  File "/root/work/DN_SCA_TUS_open_source/.venv/lib/python3.10/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+  File "/root/work/DN_SCA_TUS_open_source/.venv/lib/python3.10/json/encoder.py", line 201, in encode
+    chunks = list(chunks)
+  File "/root/work/DN_SCA_TUS_open_source/.venv/lib/python3.10/json/encoder.py", line 431, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/root/work/DN_SCA_TUS_open_source/.venv/lib/python3.10/json/encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "/root/work/DN_SCA_TUS_open_source/.venv/lib/python3.10/json/encoder.py", line 325, in _iterencode_list
+    yield from chunks
+  File "/root/work/DN_SCA_TUS_open_source/.venv/lib/python3.10/json/encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "/root/work/DN_SCA_TUS_open_source/.venv/lib/python3.10/json/encoder.py", line 438, in _iterencode
+    o = _default(o)
+  File "/root/work/DN_SCA_TUS_open_source/.venv/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bool_ is not JSON serializable
