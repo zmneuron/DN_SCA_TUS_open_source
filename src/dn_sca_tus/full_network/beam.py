@@ -74,7 +74,7 @@ def read_schedule(path):
 
 def _sources():
     return {f:sha256(Path(__file__).with_name(f).read_bytes()).hexdigest() for f in
-            ("beam.py","beam_trial.py","beam_stats.py","body.py","cohort.py","file_access.py",
+            ("beam.py","beam_trial.py","beam_stats.py","beam_intake.py","body.py","cohort.py","file_access.py",
              "measurements.py","custody.py","spec.py")}
 
 
@@ -129,17 +129,25 @@ def freeze_beam_plan(path, cohort, policy, slots, *, split, action):
     return write_once(Path(path),beam_plan(cohort,policy,slots,split=split,action=action))
 
 
-def _approved(registry, plan, digest, files):
-    if type(registry) is not Registry or type(plan) is not dict or _sha(plan)!=_digest(digest):
+def approved_plan(cohort, plan, digest):
+    """Authorize the full planned roster before accepting either clips or scored records."""
+    if type(cohort) is not Cohort or type(plan) is not dict or _sha(plan)!=_digest(digest):
         raise ValueError("unregistered or altered beam plan")
     try:
         policy=BeamPolicy(**plan["policy"])
         slots=[TrialSlot(**s) for s in plan["slots"]]
-        current=beam_plan(registry.cohort,policy,slots,split=plan["split"],action=plan["action"])
+        current=beam_plan(cohort,policy,slots,split=plan["split"],action=plan["action"])
     except (TypeError,KeyError) as exc:
         raise ValueError("invalid stored beam plan") from exc
     if _encode(current)!=_encode(plan):
         raise ValueError("changed beam source, protocol or roster")
+    return policy,slots,current
+
+
+def _approved(registry, plan, digest, files):
+    if type(registry) is not Registry:
+        raise ValueError("unregistered beam samples")
+    policy,slots,current=approved_plan(registry.cohort,plan,digest)
     planned={slot.sample_id for slot in slots}
     declared={s.sample_id for s in registry.samples if s.modality=="beam_trial"
               and registry.cohort.split_for(s.animal_id)==current["split"]}
