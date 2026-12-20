@@ -105,7 +105,7 @@ def entry(record):
     for j,r in enumerate(paths):
         selected = [int(v["used_edges"]) for v in usage if v["category"]==r["category"]]
         offset = np.linspace(-.32,.32,len(selected))
-        d.plot(selected,j+offset,"o",c=(BLUE,TEAL)[j],ms=2.65,mew=0)
+        d.plot(selected,j+offset,"o",c=(BLUE,TEAL)[j],ms=1.55 if j==0 else 2.65,mew=0)
         v = f'{r["minimum"]:,}–{r["maximum"]:,}'
         number(d,r["minimum"]-3400 if j else r["maximum"]+3400,j,v,"right" if j else "left")
     label(fig,.139,.138,"s",BLUE,"c、d   20 ms 入口测试，18 档")
@@ -132,7 +132,7 @@ def relay(rows):
         for j in range(8):
             e,i=[keys[j,pop,k]["spikes"] for k in ("E","I")]
             for q,x in enumerate((e,i,e-i)):
-                dot(ax,x,j+(q-1)*.235,q,3.45,j!=0)
+                dot(ax,x,j+(q-1)*.306,q,3.05,j!=0)
     panel(c,"c","只开 I 出口时，发放增加的单元数")
     row_axis(c,labels,(0,65),[0,15,30,45,60],"PC 与外侧核兴奋群分别计数")
     for j in range(8):
@@ -190,7 +190,9 @@ def io_sources(record):
     data_rows,classes,timing = record
     fig,(a,b,c,d)=layout("给定释放规则后，哪些橄榄核来源可以区分",
         "工程反推   /   112 个下橄榄核单元 IO，360 个浦肯野单元 PC   ·   已知其余兴奋来源与全部源尖峰")
-    text(fig,.139,.858,"a、b   每个 PC 恰有一个登记 IO 源，逐靶搜索未限制源出度",6.45)
+    for j,caption in enumerate(("a、b   只用计数","加入峰值和","再加其他档")):
+        label(fig,.139+.202*j,.858,"s",COLORS[j],caption)
+    text(fig,.736,.858,"每个 PC 登记一个 IO 源",6.45)
     panel(a,"a","仅剩一个相容来源的 PC 数")
     row_axis(a,["只用计数","加入峰值和","再加其他档"],(0,370),[0,90,180,270,360],"唯一定位的单元数 / 360")
     keys=["counts_only","plus_peak","combined"]
@@ -223,9 +225,9 @@ def io_sources(record):
     for j,state in enumerate(data.STATES):
         label(fig,.579+.096*j,.138,MARKERS[j],COLORS[j],state)
     text(fig,.139,.138,"c   末三类合计 16,022 对，均无正释放",6.4)
-    footer(fig,"a、b   先用 24 档 [1, 2) s 的正接触，再加入同背景 4 档及另一背景 24 档。每个候选集均含登记源。",
-           "c   比较最初 24 档的完整正释放。首发可用资源为零，两源均有尖峰仍可能没有正释放。",
-           "d   交换 PC 1222 和 1224 的来源后，后续 5 s 档均在 230 ms 前出现差异。种子、输入和时窗同时变化。")
+    footer(fig,"a、b   先用 24 档 [1, 2) s 的正接触，再加入同背景 4 档及另一背景 24 档。逐靶搜索未限制源出度。",
+           "c   首发可用资源为零。d   交换 PC 1222 和 1224 的来源后，另一背景的 5 s 档均在 230 ms 前出现差异。",
+           "欧为 Euler，指为指数中点，步长单位为 ms。两背景的计算种子、输入和时窗均发生变化。")
     return fig
 
 
@@ -256,9 +258,10 @@ def routes(record):
         c.plot(vals,[j,j],lw=.85,c=LINE)
         for k,x in enumerate(vals):
             dot(c,x,j,k+2,4.3)
-            number(c,x,j+(-.24 if k==0 else .24),f"{x:+.3f}".replace("-","−"),"center",COLORS[k+2])
+            number(c,x if k==0 else 1.03,j+(-.24 if k==0 else .24),
+                   f"{x:+.3f}".replace("-","−"),"center",COLORS[k+2])
     panel(d,"d","全程事件和末梢读数一致的对照")
-    row_axis(d,["峰值乘积相同","仅换载频","零压力与假刺激","零增益与假刺激","同投 IO 的两路"],
+    row_axis(d,["压力与增益乘积相同","仅换载频","零压力与假刺激","零增益与假刺激","同投 IO 的两路"],
              (0,5.46),[0,1,2,3,4,5],"完全一致的种子数 / 5")
     for j,(l,r) in enumerate(data.CONTROL_PAIRS):
         count=sum(row["identical"] for row in controls if (row["left"],row["right"])==(l,r))
