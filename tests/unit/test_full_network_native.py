@@ -168,3 +168,22 @@ def test_check_tick_when_per_step_counters_available():
     recorder.complete(0)
     with pytest.raises(RuntimeError):
         recorder.receipt(np.array([[5,2400]], np.int32), np.arange(2400,2528), .5)
+
+
+def test_specific_sources_and_direct_predecessors_both_matter():
+    from scipy.sparse import csr_matrix
+    from scripts.research.audit_network_motor_paths import causal_onsets
+
+    # Source 0 changes earlier but cannot reach 2. Only 1 can drive 2, then 3.
+    graph = csr_matrix(([3, 4], ([1, 2], [2, 3])), shape=(4, 4))
+
+    def check(ticks):
+        return causal_onsets(graph, np.array([0, 1]), np.array([3]), np.array(ticks), np.arange(4))
+
+    good = check([1, 6, 9, 13])
+    assert good["first_MN_source_specific"] == good["first_MN_parent"] == good["first_MN"] == 13
+    assert not good["source_specific_violations"] and not good["parent_violations"]
+    bad_start = check([1, 6, 4, 8])
+    assert bad_start["source_specific_violations"] == 2 and bad_start["parent_violations"] == [2]
+    bad_parent = check([1, 6, 15, 17])
+    assert not bad_parent["source_specific_violations"] and bad_parent["parent_violations"] == [3]

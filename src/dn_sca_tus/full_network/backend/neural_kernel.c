@@ -24,6 +24,10 @@ typedef struct {
     double *res,*use;
     Event *events;
     size_t count, cap;
+    /* Values of the most recent synchronous call, checked on return. */
+    int interval_start, wave_gid;
+    double engagement, commands[28];
+    const double *dc, *wave, *stats, *charge;
 } Net;
 
 void neural_free(Net *c) {
@@ -113,6 +117,55 @@ static int emit(Net *c,int tick,int gid) {
 static inline double clip(double x,double lo,double hi){return fmax(lo,fmin(hi,x));}
 void neural_set_stance(Net *c,double duty,int burst){c->stance_fraction=duty;c->swing_burst=burst;}
 
+/* Check the actual C-owned state, not just the constructor arguments. The
+ * caller has independently reconstructed the decay, IO and rate arrays. */
+int neural_check_initial(const Net *c,int n,int np,int slots,const uintptr_t *buffers,
+                         const double *controls,const double *decay,const double *rate,
+                         const uint64_t *rng,const double *threshold){
+    if(!c || c->n!=n || c->npath!=np || c->nslots!=slots || c->tick!=0 ||
+       c->mode!=2 || c->count || !c->io_threshold || !c->io_rng)return 1;
+    const void *held[]={c->ip,c->fp,c->offset,c->edges,c->path,c->counts,c->input,
+                        c->motor_counts,c->unit_counts};
+    for(int k=0;k<9;k++)if((uintptr_t)held[k]!=buffers[k])return 2;
+    const double actual[]={c->dt,c->stance_fraction,c->swing_burst,c->slow_decay,
+                           c->io_lambda,c->io_slope,c->first_vl,c->last_vl};
+    for(int k=0;k<8;k++)if(actual[k]!=controls[k])return 3;
+    if(c->impulse_in || c->impulse_out || c->g_lat_area || c->lat_x || c->lat_g)return 4;
+    for(int k=0;k<=SKIN;k++)if(c->counts[k])return 4;
+    for(int k=0;k<16;k++)if(c->motor_counts[k])return 4;
+    for(int k=0;k<128;k++)if(c->unit_counts[k])return 4;
+    for(int i=0;i<n;i++){
+        if(c->state[i*7]!=c->fp[i*NFP+10] || c->refr[i])return 5;
+        for(int j=1;j<7;j++)if(c->state[7*i+j]!=0.)return 5;
+        for(int j=6*i;j<6*i+6;j++)if(c->dec[j]!=decay[j])return 6;
+        if(c->rate[i]!=rate[i] || c->frozen[i]!=0.)return 7;
+        if(c->io_rng[i]!=rng[i] || c->io_threshold[i]!=threshold[i])return 8;
+    }
+    for(size_t k=0;k<(size_t)n*np;k++){
+        if(c->last[k]!=-1 || c->res[k]!=0. || c->use[k]!=0.)return 9;
+    }
+    for(size_t k=0;k<(size_t)n*slots*4;k++)if(c->queue[k]!=0.)return 10;
+    return 0;
+}
+
+int neural_check_interval(const Net *c,int start,int stop,int mode,double engagement,
+                          const double *input,const double *dc,int wave_gid,
+                          const double *wave,const double *stats,const double *charge){
+    return c && c->interval_start==start && c->tick==stop && c->mode==mode &&
+           c->engagement==engagement && c->input==input &&
+           !memcmp(c->commands,input,sizeof(c->commands)) &&
+           c->dc==dc && c->wave_gid==wave_gid && c->wave==wave &&
+           c->stats==stats && c->charge==charge;
+}
+
+int neural_check_events(const Net *c,size_t n,const int32_t *events){
+    if(!c || c->count!=n)return 0;
+    for(size_t k=0;k<n;k++){
+        if(events[2*k]!=c->events[k].tick || events[2*k+1]!=c->events[k].gid)return 0;
+    }
+    return 1;
+}
+
 /* Optional non-intervening observation of consumed port peaks and alpha state.
  * A non-empty bin can contain several simultaneous presynaptic events. */
 enum { BIN_COUNT, PEAK_SUM, G_AREA, LAST_TICK, GAP_SUM, GAP_SQUARE_SUM, MAX_PEAK, NSTAT };
@@ -132,6 +185,11 @@ static inline void observe(double *s,int tick,double peak,double g,double dt) {
 
 int neural_advance(Net *c,int nsteps,int mode,double engagement,
                    const double *dc,int wave_gid,const double *wave,double *stats,double *wave_charge) {
+    c->interval_start=c->tick;
+    c->engagement=engagement;
+    memcpy(c->commands,c->input,sizeof(c->commands));
+    c->dc=dc; c->wave_gid=wave_gid; c->wave=wave;
+    c->stats=stats; c->charge=wave_charge;
     double rhythm[16],afferent[24];
     for(int k=0;k<4;k++){
         double phase=c->input[k]+c->fp[12];

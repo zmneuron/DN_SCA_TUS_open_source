@@ -16,6 +16,7 @@ from scripts.research.network_artifacts import RESEARCH, context, fresh, index, 
 
 PROTOCOL = RESEARCH/"cycle_06/protocol.md"
 PEER = RESEARCH/"cycle_06/behavior_peer/results.json"
+LATENCY_REFERENCE = RESEARCH/"cycle_06/motor_peer/path_validation.json"
 SEEDS = (5,20261219,20261220)
 LIMBS = ("LF","RF","LH","RH")
 MUSCLES = ("protract","retract","flex","extend")
@@ -57,6 +58,32 @@ def table(path,rows):
         writer=csv.DictWriter(out,fieldnames=tuple(rows[0]),lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
+
+
+def causal_onsets(graph, lat_ids, mn_ids, ticks, gids):
+    """Earliest possible propagation from observed source changes and immediate parents."""
+    first = np.full(graph.shape[0], np.inf)
+    np.minimum.at(first, gids, ticks)
+    start = lat_ids[np.isfinite(first[lat_ids])]
+    # Distances in the full graph. A changed source can differ at its own first tick.
+    bound = np.full_like(first, np.inf)
+    if len(start):
+        travel = dijkstra(graph, directed=True, indices=start)
+        bound = (travel + first[start, None]).min(axis=0)
+    # Also test the most recent edge into each cell, using actual source raster changes.
+    edges = graph.tocoo()
+    parent = np.full_like(first, np.inf)
+    np.minimum.at(parent, edges.col, first[edges.row] + edges.data)
+    wrong = first < parent
+    wrong[lat_ids] = False
+
+    def onset(a):
+        t = a[mn_ids].min()
+        return int(t) if np.isfinite(t) else None
+
+    return dict(first_MN=onset(first), first_MN_source_specific=onset(bound),
+                first_MN_parent=onset(parent), source_specific_violations=int((first < bound).sum()),
+                parent_violations=np.flatnonzero(wrong).tolist())
 
 
 def paths(m,roster,net):
@@ -115,11 +142,13 @@ def audit(folder):
     folder=fresh(folder)
     tests={}
     historical=json.loads(PEER.read_text())
+    reference={row["case"]:row for row in json.loads(LATENCY_REFERENCE.read_text())["paired"]}
     m=build_default_manifest()
     roster=groups(m)
     net=FullNetworkRunner(m,seed=SEEDS[0])._backend({})
     try:
         summary,bounds,rows=paths(m,roster,net)
+        adj={cut:latency_graph(m, net.edges, cut, False)[0] for cut in CUTS}
         graph=net.verified_graph
     finally:
         net.close()
@@ -128,6 +157,7 @@ def audit(folder):
     for k,v in summary.items():
         tests[k]=v==historical["directed_graph"][k]
     observations=[]
+    latency=[]
     for cut in CUTS:
         for seed in SEEDS:
             label=f"{cut}_{seed}"
@@ -147,6 +177,11 @@ def audit(folder):
             lat=t[np.isin(gid,roster["Lat_E_L"])]
             tests[label+"_visible_source"]=bool(len(lat))
             tests[label+"_causal"]=bool(len(lat) and np.all(t>=lat.min()+bounds[cut][gid]))
+            report=causal_onsets(adj[cut],roster["Lat_E_L"],roster["MN"],t,gid)
+            latency.append(dict(case=label,**report))
+            tests[label+"_causal_gid"]=report["source_specific_violations"]==0
+            tests[label+"_causal_parent"]=not report["parent_violations"]
+            tests[label+"_independent"]=all(reference[label][k]==v for k,v in report.items())
             for name,ids in roster.items():
                 ga=np.isin(a[:,1],ids)
                 gb=np.isin(b[:,1],ids)
@@ -163,7 +198,8 @@ def audit(folder):
             print(label,"unmatched MN",np.isin(gid,roster["MN"]).sum(),"Lat",len(lat),flush=True)
     table(folder/"observations.csv",observations)
     failed=[k for k,v in tests.items() if not v]
-    save(folder/"receipt.json",dict(context(__file__,PROTOCOL,PEER),graph=graph,sparse_reconstruction=summary,
+    save(folder/"receipt.json",dict(context(__file__,PROTOCOL,PEER,LATENCY_REFERENCE),
+              graph=graph,sparse_reconstruction=summary, observed_latency_ticks=latency,
               seeds=SEEDS,dt_ms=DT,exchange_ms=.5,duration_ms=500,drive="2 Hz external, block left hold",
               definition="edge cost in neural steps: delay plus one integration step",
               reachability_is_response=False,closed_loop=False,behavior_prediction=False,

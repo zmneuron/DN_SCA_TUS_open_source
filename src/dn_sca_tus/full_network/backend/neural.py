@@ -49,6 +49,9 @@ def _library():
     lib.neural_new.argtypes = [integer,integer,integer,real,real,real]+[ptr]*9
     lib.neural_new.restype = ptr
     lib.neural_advance.argtypes = [ptr,integer,integer,real,ptr,integer,ptr,ptr,ptr]
+    lib.neural_check_initial.argtypes = [ptr,integer,integer,integer]+[ptr]*6
+    lib.neural_check_interval.argtypes = [ptr,integer,integer,integer,real,ptr,ptr,integer,ptr,ptr,ptr]
+    lib.neural_check_events.argtypes = [ptr,ct.c_size_t,ptr]
     lib.neural_set_io_escape.argtypes = [ptr,ct.c_uint64,real,real]
     lib.neural_free.argtypes = [ptr]
     lib.neural_set_stance.argtypes = [ptr,real,integer]
@@ -69,11 +72,20 @@ def _finite(value):
     return isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
 
 
+def _check_observed(values):
+    """Reject missing and boolean items before ndarray promotion drops that information."""
+    if isinstance(values, np.ndarray):
+        if values.dtype.kind not in "fiu" or (np.ma.isMaskedArray(values) and np.ma.is_masked(values)):
+            raise ValueError("masked or non-numeric input")
+    elif isinstance(values, (tuple, list, range)):
+        for value in values:
+            _check_observed(value)
+    elif not _finite(values):
+        raise ValueError("invalid external numeric value")
+
+
 def _command(values, shape, *, lower=None):
-    # Inspect Python containers before NumPy can coerce bool entries to numbers.
-    if not isinstance(values, np.ndarray) and not all(
-            _finite(x) for x in np.asarray(values,dtype=object).flat):
-        raise ValueError("invalid external command value")
+    _check_observed(values)
     a=np.asarray(values)
     if (a.shape!=shape or a.dtype.kind not in "fiu" or not np.all(np.isfinite(a))
             or (lower is not None and (np.any(a<lower) or np.any(a>1.)))):
@@ -290,6 +302,7 @@ class NeuralCircuit:
 
     @staticmethod
     def _current_array(values, size):
+        _check_observed(values)
         data = np.asarray(values)
         if data.shape != (size,) or data.dtype.kind not in "fiu" or not np.isfinite(data).all():
             raise ValueError("invalid current array in pA")
@@ -329,13 +342,18 @@ class NeuralCircuit:
             wave_ptr = wave.ctypes.data
         if self._observation is not None:
             stats_ptr = self._observation.ctypes.data
-        ok = self._lib.neural_advance(self._ctx,steps,MODES[self.mode],float(engagement),
-                                      dc_ptr,wave_gid,wave_ptr,stats_ptr,self._wave_charge.ctypes.data)
+        mode = MODES[self.mode]
+        ports = (dc_ptr, wave_gid, wave_ptr, stats_ptr, self._wave_charge.ctypes.data)
+        ok = self._lib.neural_advance(self._ctx,steps,mode,float(engagement),*ports)
         if ok != 1:
             self.close()
             if ok < 0:
                 raise FloatingPointError("non-finite neural state")
             raise MemoryError("Cannot save spike events")
+        if not self._lib.neural_check_interval(self._ctx,self._tick,self._tick+steps,mode,
+                                               float(engagement),self._input.ctypes.data,*ports):
+            self.close()
+            raise RuntimeError("native interval, mode or command differs from requested update")
         self._tick+=steps
         return self._motor.astype(np.int32)
 
@@ -359,6 +377,25 @@ class NeuralCircuit:
         ticks=np.empty(n,np.int32); gid=np.empty(n,np.int32)
         self._lib.neural_events(self._ctx,ticks.ctypes.data,gid.ctypes.data)
         return ticks.astype(float)*self.dt_ms,gid
+
+    def verified_events(self, times, ids):
+        """Compare each exported timestamp and GID with the native event list and totals."""
+        if (not self._ctx or times.ndim != 1 or ids.shape != times.shape or ids.dtype.kind not in "iu"
+                or not np.isfinite(times).all() or np.any(ids < 0) or np.any(ids >= len(self.cells))):
+            raise RuntimeError("invalid native event export")
+        ticks = np.rint(times / self.dt_ms)
+        if (np.any(ticks < 1) or np.any(ticks > self._tick)
+                or not np.array_equal(times, ticks * self.dt_ms)):
+            raise RuntimeError("native event off the integration grid")
+        events = np.column_stack((ticks, ids)).astype(np.int32, order="C")
+        order = events[:, 0].astype(np.int64) * len(self.cells) + events[:, 1]
+        if (np.any(np.diff(order) <= 0)
+                or not self._lib.neural_check_events(self._ctx,len(events),events.ctypes.data)):
+            raise RuntimeError("mismatch in native event times, order or GIDs")
+        observed = np.bincount(self._ip[events[:, 1], 0], minlength=len(self.population_names))
+        if not np.array_equal(observed, self.population_counts):
+            raise RuntimeError("native per-population counts differ from exported events")
+        return events.astype("<i4", copy=False)
 
     def terminal_dose(self):
         """Cumulative source-weighted terminal impulses and delivered conductance area."""

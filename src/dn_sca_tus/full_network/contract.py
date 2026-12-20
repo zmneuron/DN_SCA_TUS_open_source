@@ -9,7 +9,7 @@ from typing import Mapping
 import numpy as np
 
 from .backend import NeuralCircuit, PORTS
-from .cell_contract import verify_cells
+from .cell_contract import verify_cells, verify_initial
 from .spec import FullNetworkManifest, build_default_manifest, read_contract
 
 BACKEND = Path(__file__).resolve().parent / "backend"
@@ -128,6 +128,7 @@ def verify_backend(manifest: FullNetworkManifest, net: NeuralCircuit,
                 _check_mask(net, spec, pre, post, target, candidate)
     topology = graph_hash(net)
     _check(topology == cfg["default_graph_sha256"], "frozen address hash")
+    fields.update(verify_initial(manifest,net,par))
     return {**fields,"topology_sha256": topology,"manifest_scaffold_sha256":manifest.scaffold_sha256,
             "structure_seed":net.structure_seed, "registered_pairs":manifest.registered_core_edges,
             "engineered_pairs":len(net.edges)-manifest.registered_core_edges,

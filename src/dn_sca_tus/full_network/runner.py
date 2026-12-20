@@ -198,7 +198,9 @@ class FullNetworkRunner:
             input_digest,clock_info=clock.receipt(n_blocks*self.ticks_per_block)
             delivery = schedule.receipt()
             times, gids = backend.spikes()
-            events = np.column_stack((np.rint(times/self.dt_ms),gids)).astype("<i4")
+            events = backend.verified_events(times, gids)
+            clock_info.update(native_intervals_verified=True, native_events_verified=len(events),
+                              native_port_bindings_verified=True, native_end_tick=backend._tick)
             motor_info=motor.receipt(events,backend.population_gids("MN"),self.exchange_ms)
             counts = dict(zip(backend.population_names,map(int,backend.population_counts)))
             if sum(counts.values()) != len(times):

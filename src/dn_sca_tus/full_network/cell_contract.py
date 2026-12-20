@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from hashlib import sha256
+import math
 import numpy as np
 
 from .spec import finite
@@ -26,12 +27,65 @@ def _buffers(m, net):
         "_paths":(np.float64,(k,5)), "population_counts":(np.int64,(len(m.populations),)),
         "_input":(np.float64,(28,)), "_motor":(np.float64,(4,4)), "_units":(np.float64,(4,4,8)),
     }
-    _require(bool(net._ctx) and len(net._native_buffers)==len(layout),"native storage unavailable")
+    _require(bool(net._ctx) and len(net._native_buffers)==len(layout)==len(net._native_addresses),
+             "native storage unavailable")
     for (name,(dtype,shape)), original,pointer in zip(layout.items(),net._native_buffers,net._native_addresses):
         value = getattr(net,name)
         _require(original is value and value.ctypes.data == pointer and value.dtype == dtype
                  and value.shape == shape and value.flags.c_contiguous and value.flags.aligned,
                  f"{name} no longer matches the native buffer")
+
+
+def _escape_initial(n, seed, io_gids):
+    """First SplitMix64 innovation in scalar Python integer arithmetic."""
+    rng = np.zeros(n, dtype=np.uint64)
+    threshold = np.zeros(n, dtype=np.float64)
+    mask = 2**64 - 1
+    for gid in map(int, io_gids):
+        initial = seed ^ (0xD1B54A32D192ED03 * (gid + 1) & mask)
+        value = (initial + 0x9E3779B97F4A7C15) & mask
+        rng[gid] = value
+        value = ((value ^ (value >> 30)) * 0xBF58476D1CE4E5B9) & mask
+        value = ((value ^ (value >> 27)) * 0x94D049BB133111EB) & mask
+        value ^= value >> 31
+        threshold[gid] = -math.log(((value >> 12) + .5) / 2**52)
+    return rng, threshold
+
+
+def verify_initial(manifest, net, par):
+    """Read back the borrowed pointers and the native copies made at construction."""
+    n = manifest.total_cells
+    _require(net._tick == 0 and not net._wave_charge.any() and net._observation is None,
+             "unexpected native or observer history")
+    steps = round(net.exchange_ms / net.dt_ms)
+    slots = max(int(net.edges[:, 3].max()) + 2, steps + 1)
+    _require(net._nslots == slots and net._nstep == steps, "native queue or exchange interval")
+    pointers = np.array(net._native_addresses, dtype=np.uintp)
+    vl = net.population_gids("VL_R")
+    io = par["io_escape"]
+    controls = np.array([net.dt_ms, par["stance_fraction"], par["swing_burst"],
+                         math.exp(-net.dt_ms / par["slow_rate_tau_ms"]),
+                         io["lambda0_per_ms"], io["tau_voltage_mV"], vl[0], vl[-1]+1],
+                        dtype=np.float64)
+    ratios = net.dt_ms / net._fp[:, 7:10]
+    decay = np.empty((n, 6))
+    decay[:, ::2] = np.fromiter((math.exp(-x) for x in ratios.flat), float).reshape(n, 3)
+    decay[:, 1::2] = decay[:, ::2] * ratios
+    rng, threshold = _escape_initial(n, net.seed, net.population_gids("IO_L"))
+    rate = np.zeros(n)
+    indices = [i for i, p in enumerate(manifest.pathways) if p.port == "LATIN"]
+    targets, pids = net.edges[np.isin(net.edges[:, 2], indices), 1:3].T
+    np.add.at(rate, targets, net._paths[pids, 0] * par["rate_filter_initial_Hz"] / 1000.)
+    tables = (pointers, controls, decay, rate, rng, threshold)
+    code = net._lib.neural_check_initial(net._ctx, n, len(manifest.pathways), slots,
+                                          *(a.ctypes.data for a in tables))
+    messages = ("ok", "clock or dimensions", "borrowed addresses", "global settings",
+                "counter history", "initial voltage or conductance", "conductance decay",
+                "rate prehistory", "IO stream", "release history", "nonempty event queue")
+    _require(code == 0, f"native initial state differs ({messages[code]})")
+    return dict(native_initial_state_verified=True, native_decay_terms=int(decay.size),
+                native_rate_history_verified=True, native_escape_streams=int(np.count_nonzero(threshold)),
+                native_settings_sha256=sha256(controls.astype("<f8").tobytes()).hexdigest())
 
 
 def _limb_indices(name,n):
