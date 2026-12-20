@@ -1,0 +1,119 @@
+FFFFFFFFFFFFFFFFFFF                                                      [100%]
+=================================== FAILURES ===================================
+_ test_swapped_initial_locations_are_not_opened[registered_name-outcome_files] _
+tests/unit/test_full_network_handoff.py:47: in test_swapped_initial_locations_are_not_opened
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_swapped_initial_locations_are_not_opened[registered_name-feature_files] _
+tests/unit/test_full_network_handoff.py:47: in test_swapped_initial_locations_are_not_opened
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__ test_swapped_initial_locations_are_not_opened[registered_name-clamp_files] __
+tests/unit/test_full_network_handoff.py:47: in test_swapped_initial_locations_are_not_opened
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____ test_swapped_initial_locations_are_not_opened[external-outcome_files] _____
+tests/unit/test_full_network_handoff.py:43: in test_swapped_initial_locations_are_not_opened
+    opts["handoff"]=handoff(reg,opts)
+tests/unit/test_full_network_handoff.py:20: in handoff
+    raw=file_access.handoff_bytes(reg,**{key:opts[key] for key in ROLES if key in opts})
+E   AttributeError: module 'dn_sca_tus.full_network.file_access' has no attribute 'handoff_bytes'
+____ test_swapped_initial_locations_are_not_opened[external-feature_files] _____
+tests/unit/test_full_network_handoff.py:43: in test_swapped_initial_locations_are_not_opened
+    opts["handoff"]=handoff(reg,opts)
+tests/unit/test_full_network_handoff.py:20: in handoff
+    raw=file_access.handoff_bytes(reg,**{key:opts[key] for key in ROLES if key in opts})
+E   AttributeError: module 'dn_sca_tus.full_network.file_access' has no attribute 'handoff_bytes'
+_____ test_swapped_initial_locations_are_not_opened[external-clamp_files] ______
+tests/unit/test_full_network_handoff.py:43: in test_swapped_initial_locations_are_not_opened
+    opts["handoff"]=handoff(reg,opts)
+tests/unit/test_full_network_handoff.py:20: in handoff
+    raw=file_access.handoff_bytes(reg,**{key:opts[key] for key in ROLES if key in opts})
+E   AttributeError: module 'dn_sca_tus.full_network.file_access' has no attribute 'handoff_bytes'
+_____________ test_arbitrary_names_work_with_acquisition_metadata ______________
+tests/unit/test_full_network_handoff.py:60: in test_arbitrary_names_work_with_acquisition_metadata
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______ test_handoff_changes_before_freeze_never_open_a_data_file[digest] _______
+tests/unit/test_full_network_handoff.py:73: in test_handoff_changes_before_freeze_never_open_a_data_file
+    original=handoff(reg,opts)
+tests/unit/test_full_network_handoff.py:20: in handoff
+    raw=file_access.handoff_bytes(reg,**{key:opts[key] for key in ROLES if key in opts})
+E   AttributeError: module 'dn_sca_tus.full_network.file_access' has no attribute 'handoff_bytes'
+_____ test_handoff_changes_before_freeze_never_open_a_data_file[contents] ______
+tests/unit/test_full_network_handoff.py:73: in test_handoff_changes_before_freeze_never_open_a_data_file
+    original=handoff(reg,opts)
+tests/unit/test_full_network_handoff.py:20: in handoff
+    raw=file_access.handoff_bytes(reg,**{key:opts[key] for key in ROLES if key in opts})
+E   AttributeError: module 'dn_sca_tus.full_network.file_access' has no attribute 'handoff_bytes'
+_____ test_handoff_changes_before_freeze_never_open_a_data_file[registry] ______
+tests/unit/test_full_network_handoff.py:73: in test_handoff_changes_before_freeze_never_open_a_data_file
+    original=handoff(reg,opts)
+tests/unit/test_full_network_handoff.py:20: in handoff
+    raw=file_access.handoff_bytes(reg,**{key:opts[key] for key in ROLES if key in opts})
+E   AttributeError: module 'dn_sca_tus.full_network.file_access' has no attribute 'handoff_bytes'
+______ test_handoff_changes_before_freeze_never_open_a_data_file[rename] _______
+tests/unit/test_full_network_handoff.py:73: in test_handoff_changes_before_freeze_never_open_a_data_file
+    original=handoff(reg,opts)
+tests/unit/test_full_network_handoff.py:20: in handoff
+    raw=file_access.handoff_bytes(reg,**{key:opts[key] for key in ROLES if key in opts})
+E   AttributeError: module 'dn_sca_tus.full_network.file_access' has no attribute 'handoff_bytes'
+______ test_handoff_changes_before_freeze_never_open_a_data_file[rewrite] ______
+tests/unit/test_full_network_handoff.py:73: in test_handoff_changes_before_freeze_never_open_a_data_file
+    original=handoff(reg,opts)
+tests/unit/test_full_network_handoff.py:20: in handoff
+    raw=file_access.handoff_bytes(reg,**{key:opts[key] for key in ROLES if key in opts})
+E   AttributeError: module 'dn_sca_tus.full_network.file_access' has no attribute 'handoff_bytes'
+____ test_handoff_changes_before_freeze_never_open_a_data_file[clamp_role] _____
+tests/unit/test_full_network_handoff.py:73: in test_handoff_changes_before_freeze_never_open_a_data_file
+    original=handoff(reg,opts)
+tests/unit/test_full_network_handoff.py:20: in handoff
+    raw=file_access.handoff_bytes(reg,**{key:opts[key] for key in ROLES if key in opts})
+E   AttributeError: module 'dn_sca_tus.full_network.file_access' has no attribute 'handoff_bytes'
+_____ test_handoff_changes_before_freeze_never_open_a_data_file[hardlink] ______
+tests/unit/test_full_network_handoff.py:73: in test_handoff_changes_before_freeze_never_open_a_data_file
+    original=handoff(reg,opts)
+tests/unit/test_full_network_handoff.py:20: in handoff
+    raw=file_access.handoff_bytes(reg,**{key:opts[key] for key in ROLES if key in opts})
+E   AttributeError: module 'dn_sca_tus.full_network.file_access' has no attribute 'handoff_bytes'
+_ test_observations_only_require_matching_external_record_for_measured[synthetic] _
+tests/unit/test_full_network_handoff.py:118: in test_observations_only_require_matching_external_record_for_measured
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_observations_only_require_matching_external_record_for_measured[animal] _
+tests/unit/test_full_network_handoff.py:113: in test_observations_only_require_matching_external_record_for_measured
+    with pytest.raises(ValueError,match="handoff"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_observations_only_require_matching_external_record_for_measured[public-neighbor] _
+tests/unit/test_full_network_handoff.py:113: in test_observations_only_require_matching_external_record_for_measured
+    with pytest.raises(ValueError,match="handoff"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____ test_in_place_update_after_plan_stops_before_first_read[clamp_files] _____
+tests/unit/test_full_network_handoff.py:135: in test_in_place_update_after_plan_stops_before_first_read
+    assert not calls
+E   AssertionError: assert not [PosixPath('/tmp/pytest-of-root/pytest-395/test_in_place_update_after_pla0/summaries/fixture-0-0.csv'), PosixPath('/tm...1-0.csv'), PosixPath('/tmp/pytest-of-root/pytest-395/test_in_place_update_after_pla0/originals/fixture-1-0.json'), ...]
+____ test_in_place_update_after_plan_stops_before_first_read[feature_files] ____
+tests/unit/test_full_network_handoff.py:135: in test_in_place_update_after_plan_stops_before_first_read
+    assert not calls
+E   AssertionError: assert not [PosixPath('/tmp/pytest-of-root/pytest-395/test_in_place_update_after_pla1/summaries/fixture-0-0.csv'), PosixPath('/tm...1-0.csv'), PosixPath('/tmp/pytest-of-root/pytest-395/test_in_place_update_after_pla1/originals/fixture-1-0.json'), ...]
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_handoff.py::test_swapped_initial_locations_are_not_opened[registered_name-outcome_files]
+FAILED tests/unit/test_full_network_handoff.py::test_swapped_initial_locations_are_not_opened[registered_name-feature_files]
+FAILED tests/unit/test_full_network_handoff.py::test_swapped_initial_locations_are_not_opened[registered_name-clamp_files]
+FAILED tests/unit/test_full_network_handoff.py::test_swapped_initial_locations_are_not_opened[external-outcome_files]
+FAILED tests/unit/test_full_network_handoff.py::test_swapped_initial_locations_are_not_opened[external-feature_files]
+FAILED tests/unit/test_full_network_handoff.py::test_swapped_initial_locations_are_not_opened[external-clamp_files]
+FAILED tests/unit/test_full_network_handoff.py::test_arbitrary_names_work_with_acquisition_metadata
+FAILED tests/unit/test_full_network_handoff.py::test_handoff_changes_before_freeze_never_open_a_data_file[digest]
+FAILED tests/unit/test_full_network_handoff.py::test_handoff_changes_before_freeze_never_open_a_data_file[contents]
+FAILED tests/unit/test_full_network_handoff.py::test_handoff_changes_before_freeze_never_open_a_data_file[registry]
+FAILED tests/unit/test_full_network_handoff.py::test_handoff_changes_before_freeze_never_open_a_data_file[rename]
+FAILED tests/unit/test_full_network_handoff.py::test_handoff_changes_before_freeze_never_open_a_data_file[rewrite]
+FAILED tests/unit/test_full_network_handoff.py::test_handoff_changes_before_freeze_never_open_a_data_file[clamp_role]
+FAILED tests/unit/test_full_network_handoff.py::test_handoff_changes_before_freeze_never_open_a_data_file[hardlink]
+FAILED tests/unit/test_full_network_handoff.py::test_observations_only_require_matching_external_record_for_measured[synthetic]
+FAILED tests/unit/test_full_network_handoff.py::test_observations_only_require_matching_external_record_for_measured[animal]
+FAILED tests/unit/test_full_network_handoff.py::test_observations_only_require_matching_external_record_for_measured[public-neighbor]
+FAILED tests/unit/test_full_network_handoff.py::test_in_place_update_after_plan_stops_before_first_read[clamp_files]
+FAILED tests/unit/test_full_network_handoff.py::test_in_place_update_after_plan_stops_before_first_read[feature_files]
+19 failed in 1.08s

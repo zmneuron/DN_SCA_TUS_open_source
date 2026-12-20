@@ -427,7 +427,7 @@ def freeze_holdout(registry: Registry, *, ledger: Path, split: str,
                    uses: Iterable[DevelopmentUse], model_sha256: str,
                    preprocessing_sha256: str, custody: Custody | None = None,
                    input_receipt_sha256: str | None = None, measurement_policy=None,
-                   sealed_files=None, required_endpoints=None) -> str:
+                   sealed_files=None, required_endpoints=None, handoff=None) -> str:
     """Freeze all endpoints and all predictions together, without outcomes.
 
     Keep the returned digest outside the custodian's ledger. Each split has one
@@ -448,20 +448,24 @@ def freeze_holdout(registry: Registry, *, ledger: Path, split: str,
     if not targets:
         raise ValueError("at least one endpoint is required")
     from .measurements import SpikePolicy, SealedSpikeFiles, observation_ids
-    from .file_access import pin_paths
+    from .file_access import stage_sources
     if measurement_policy is not None and type(measurement_policy) is not SpikePolicy:
         raise ValueError("unknown measurement policy")
     if registry.cohort.evidence_label in {"animal","public-neighbor"} and measurement_policy is None:
         raise ValueError("measured holdout requires a frozen measurement policy")
     measurement = measurement_policy.payload(targets) if measurement_policy is not None else None
-    pins = None
+    pins = origin = None
     if measurement_policy is not None:
         measurement_policy.validate_roster(registry)
         if input_receipt_sha256 is None:
             if type(sealed_files) is not SealedSpikeFiles:
                 raise ValueError("register sealed file locations when freezing a measurement policy")
-            pins = pin_paths(sealed_files.files, observation_ids(registry, measurement_policy))
-    if sealed_files is not None and pins is None:
+            ids = observation_ids(registry, measurement_policy)
+            if set(sealed_files.files) != ids:
+                raise ValueError("staged files must cover every declared sample exactly once")
+            entries, origin = stage_sources(registry,handoff,outcome_files=sealed_files.files)
+            pins = {k:entries["observation",k] for k in ids}
+    if (sealed_files is not None or handoff is not None) and pins is None:
         raise ValueError("unexpected staged files or conflict with protected input plan")
     lineage = _development_lineage(registry, uses)
     for pred in predictions:
@@ -472,7 +476,7 @@ def freeze_holdout(registry: Registry, *, ledger: Path, split: str,
     if any(set(rows) != {a.animal_id for a in animals} for rows in predicted.values()):
         raise ValueError("incomplete prediction roster")
     payload = {
-        "schema": "animal-freeze/5", "registry_sha256": registry.sha256,
+        "schema": "animal-freeze/6", "registry_sha256": registry.sha256,
         "disclosure_policy":disclosure_policy(targets,required_endpoints),
         "input_receipt_sha256": None if input_receipt_sha256 is None else _digest(input_receipt_sha256),
         "evidence_label": registry.cohort.evidence_label, "split": split,
@@ -485,8 +489,8 @@ def freeze_holdout(registry: Registry, *, ledger: Path, split: str,
     ledger.mkdir(parents=True, exist_ok=True)
     with _ledger_guard(ledger, registry.sha256, initialize=True):
         from .conditional import verify_binding
-        plan_pins = verify_binding(ledger, custody, payload)
-        payload["outcome_pins"] = plan_pins if plan_pins is not None else pins
+        binding = verify_binding(ledger, custody, payload)
+        payload.update(binding if binding is not None else dict(outcome_pins=pins,source_handoff=origin))
         return persist(ledger, split, payload, required, custody)
 
 
@@ -563,7 +567,7 @@ def unblind_holdout(registry: Registry, *, ledger: Path, split: str,
     if hashlib.sha256(content).hexdigest() != _digest(freeze_sha256):
         raise ValueError("freeze digest mismatch")
     frozen = json.loads(content)
-    if (frozen.get("schema") != "animal-freeze/5" or frozen["split"] != split
+    if (frozen.get("schema") != "animal-freeze/6" or frozen["split"] != split
             or frozen["registry_sha256"] != registry.sha256):
         raise ValueError("frozen registry or split mismatch")
     endpoints = {name: Endpoint(**fields) for name, fields in frozen["endpoints"].items()}
@@ -584,13 +588,14 @@ def unblind_holdout(registry: Registry, *, ledger: Path, split: str,
                "biological_validation": False}
     with _ledger_guard(ledger, registry.sha256, initialize=False):
         from .conditional import verify_binding
-        plan_pins = verify_binding(ledger, custody, frozen)
-        if plan_pins is not None and plan_pins != frozen.get("outcome_pins"):
+        binding = verify_binding(ledger, custody, frozen)
+        if binding is not None and any(v != frozen.get(k) for k,v in binding.items()):
             raise ValueError("staged outcomes differ from the approved input plan")
         receipt.update(
             prediction_type=("conditional_on_independent_measurements"
                              if frozen["input_receipt_sha256"] else "no_conditional_inputs_declared"),
             input_receipt_sha256=frozen["input_receipt_sha256"],
+            source_handoff=frozen["source_handoff"],
             acoustic_prediction_verified=False, algorithm_execution_verified=False,
         )
         reserve(ledger, split, required, custody, freeze_sha256, receipt)

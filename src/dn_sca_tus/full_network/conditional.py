@@ -22,7 +22,7 @@ from .cohort import (
 )
 from .custody import Custody, _match, _read, disclosure_policy, write_once
 from . import clamp
-from .file_access import ensure_paths, pin_paths, read_pinned
+from .file_access import ensure_paths, stage_sources, read_pinned
 from .measurements import SpikePolicy, _check_row, acquisition_samples, exact_rows, observation_ids
 
 FEATURE_HEADER = (
@@ -115,7 +115,7 @@ def freeze_inputs(registry: Registry, *, ledger: Path, custody: Custody,
                   measurement_policy: SpikePolicy, channels, endpoint_names, uses, feature_files, outcome_files,
                   code_sha256, model_sha256, parameters_sha256, preprocessing_sha256, seed: int,
                   clamp_files: Mapping[str, Path] | None = None, clamp_rules=(),
-                  required_endpoints=None) -> str:
+                  required_endpoints=None, handoff=None) -> str:
     """Custodian freezes one protocol for all splits, without opening recordings."""
     ledger, root = _layout(ledger, custody)
     required = _required(registry, custody)
@@ -144,11 +144,11 @@ def freeze_inputs(registry: Registry, *, ledger: Path, custody: Custody,
             raise ValueError("need one distinct original per synaptic summary")
         if sha256(clamp.preprocessing_bytes(channels,rules)).hexdigest() != _digest(preprocessing_sha256):
             raise ValueError("clamp rules differ from the preprocessing artifact")
-    # Tuple keys prevent a raw file from shadowing its summary or an outcome.
-    staged = {**feature_files, **outcome_files, **{("clamp",s):p for s,p in raw.items()}}
-    pins = pin_paths(staged, staged.keys())
+    pins, origin = stage_sources(registry,handoff,outcome_files=outcome_files,
+                                 feature_files=feature_files,clamp_files=raw)
     plan = {
-        "feature_pins":{k:pins[k] for k in inputs}, "outcome_pins":{k:pins[k] for k in targets},
+        "feature_pins":{k:pins["feature",k] for k in inputs},
+        "outcome_pins":{k:pins["observation",k] for k in targets}, "source_handoff":origin,
         "schema":"conditional-plan/2", "ledger_sha256":_sha(str(ledger)),
         "custody_sha256":custody.identity, "registry_sha256":registry.sha256,
         "splits":required, "uses":_development_lineage(registry, uses),
@@ -247,15 +247,17 @@ def issue_inputs(registry: Registry, *, ledger: Path, custody: Custody, plan_sha
         files = dict(files)
         if set(files) != expected:
             raise ValueError("unexpected feature roster")
-        ensure_paths(files, plan["feature_pins"])
+        ensure_paths(files, plan["feature_pins"],location_only=True)
         if ("clamp_pins" in plan) != (clamp_files is not None):
             raise ValueError("clamp originals differ from the frozen release mode")
         originals = {} if clamp_files is None else dict(clamp_files)
-        ensure_paths(originals,plan.get("clamp_pins",{}))
+        ensure_paths(originals,plan.get("clamp_pins",{}),location_only=True)
         if any((root/name).exists() for name in (ACCESS, ISSUED, BOUND, "inputs.failed.json","protocol.json")):
             raise ValueError("conditional inputs already attempted or locked")
         write_once(root/ACCESS,{"plan_sha256":plan_sha256})
     try:
+        ensure_paths(files,plan["feature_pins"])
+        ensure_paths(originals,plan.get("clamp_pins",{}))
         policy = SpikePolicy(**plan["measurement"]["settings"])
         channels = [Channel(**c) for c in plan["channels"]]
         rules = {r["component"]:clamp.ClampRule(**r) for r in plan.get("clamp_rules",())}
@@ -411,4 +413,4 @@ def verify_binding(ledger, custody, payload):
                                                     "measurement","endpoints","evidence_label","disclosure_policy"))
             or _sha(payload["predictions"]) != binding["predictions_sha256"].get(payload["split"])):
         raise ValueError("prediction or declared use differs from the fixed input lineage")
-    return plan["outcome_pins"]
+    return {k:plan[k] for k in ("outcome_pins","source_handoff")}

@@ -16,6 +16,7 @@ from dn_sca_tus.full_network.measurements import (
     ANIMAL_HEADER, SAMPLE_HEADER, SPIKE_HEADER, SPIKE_UNITS, SealedSpikeFiles, SpikePolicy,
     _spike_metrics, exact_rows, load_registry,
 )
+from dn_sca_tus.full_network.file_access import SourceHandoff, handoff_bytes
 
 
 def h(value):
@@ -101,7 +102,8 @@ def test_sealed_file_score_and_preflight_before_file_read(tmp_path,monkeypatch,l
             assert (tmp_path/"ledger"/"held_out.opened.json").exists()
         return original(path,*args,**kwargs)
     monkeypatch.setattr(os,"open",read)
-    key=freeze(tmp_path,r)
+    manifest=handoff_bytes(r,outcome_files=files.files)
+    key=freeze(tmp_path,r,handoff=SourceHandoff(manifest,hashlib.sha256(manifest).hexdigest()))
     with pytest.raises(ValueError):
         unblind(tmp_path,r,files,h("bad"))
     with pytest.raises(ValueError):
