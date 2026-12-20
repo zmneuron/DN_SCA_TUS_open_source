@@ -83,7 +83,8 @@ class Projection:
         fanout = np.asarray(self.fanout,dtype=np.int64)
         per_spike = fanout[gids]
         active = (per_spike>0) & (self.weight>0)
-        at = ticks[active].astype(np.int64)+self.lag
+        emitted = ticks[active].astype(np.int64)
+        at = emitted+self.lag
         multiplicity = per_spike[active]
         pending = at>=stop
         inside = ~pending
@@ -121,10 +122,62 @@ class Projection:
                                 right_minus_exact_nS_ms=area-exact,
                                 initial_fraction=(float(wide["initial"]["area_right_nS_ms"]/
                                   sum(v["area_right_nS_ms"] for v in wide.values())) if area else None),
-                                origins=entries)
+                                origins=entries,
+                                contact_flow=_contact_flow(self,emitted,at,multiplicity,count,
+                                                           mass,wide,a,stop))
         _require(record["emitted_contacts"]==record["full"]["arrived_contacts"]+record["pending_contacts"],
                  "contact balance")
         return record
+
+
+def _contact_flow(spec, emitted, at, degree, count, mass, origins, start, stop):
+    """Account for the graph queue even when a rate proxy drives the membrane.
+
+    Spikes in (start, stop] create contacts. The queue consumes [start, stop).
+    A spike at start is already in the queue. A delivery at stop is still pending.
+    """
+    earlier = emitted <= start
+    in_queue = at >= start
+    pending = at >= stop
+    stock = int(degree[earlier & in_queue].sum())
+    generated = int(degree[~earlier].sum())
+    remaining = int(degree[pending].sum())
+    carried = int(degree[earlier & pending].sum())
+    incoming = int(degree[earlier & in_queue & ~pending].sum())
+    current = int(degree[~earlier & ~pending].sum())
+    arrived = int(count[start:].sum())
+    # Recovery from the arrival histogram is independent of the emission masks.
+    boundary = min(start+spec.lag+1,stop)
+    _require(incoming==int(count[start:boundary].sum()) and current==int(count[boundary:].sum())
+             and stock==incoming+carried and generated==current+remaining-carried
+             and stock+generated==arrived+remaining, "inconsistent graph queue by source period")
+    areas = None
+    if spec.mode=="MP":
+        areas = _mp_area_by_emission(spec,mass,origins,start,boundary,stop)
+    return dict(schema="projection-contact-flow/1",surrogate_delivery=spec.mode!="MP",
+                scope="positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+                projecting_spikes=int(np.count_nonzero(~earlier)),generated=generated,
+                start_pending=stock,prewindow_arrivals=incoming,current_arrivals=current,
+                still_in_flight_from_before=carried,arrived=arrived,pending=remaining,mp_area=areas)
+
+
+def _mp_area_by_emission(spec,mass,origins,start,boundary,stop):
+    """Retain the pre-arrival tail and split the two sets of in-window arrivals."""
+    keys = ("area_right_nS_ms","area_exact_nS_ms")
+    parts = {"earlier_arrivals":{k:float(origins["before"][k]) for k in keys}}
+    within = np.zeros(2,dtype=np.longdouble)
+    for label,lo,hi in (("carried_in",start,boundary),("generated_here",boundary,stop)):
+        active = np.flatnonzero(mass[lo:hi])+lo
+        factors = _alpha_weights(active,spec.dt_ms,spec.alpha_tau,start,stop,extended=True)
+        weights = mass[active].astype(np.longdouble,copy=False)
+        sums = np.array([np.sum(f*weights) for f in factors],dtype=np.longdouble)
+        _require(np.all(np.isfinite(sums)) and np.all(sums>=0), "invalid emission area")
+        within += sums
+        parts[label] = {k:float(v) for k,v in zip(keys,sums)}
+    for k,v in zip(keys,within):
+        ref = origins["within"][k]
+        _require((v>0)==(ref>0) and abs(v-ref)<=1.e-10*ref, "emission area mismatch")
+    return parts
 
 
 def _match_native(observed, expected):

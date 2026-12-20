@@ -101,3 +101,35 @@ def test_window_receipt_through_public_runner(tmp_path, mode):
     assert (a["mp_area"] is None) == (mode != "MP")
     assert r.disease_status == "unparameterized_neutral" and not r.animal_count
     assert r.behavior["incomplete"] and not r.behavior["valid_steps"]
+
+
+@pytest.mark.parametrize("fault", ["cross_class", "wrong_inventory", "wrong_source_mass"])
+def test_total_count_is_insufficient(monkeypatch, fault):
+    original = terminal._contact_flow
+    def inject(spec, emitted, at, degree, count, mass, origins, start, stop):
+        if start == 5:
+            if fault == "cross_class":
+                count = count.copy()
+                count[5] -= 1
+                count[8] += 1
+            elif fault == "wrong_inventory":
+                degree = degree.copy()
+                degree[2] += 1
+            else:
+                mass = mass.copy()
+                mass[5] -= .25
+                mass[8] += .25
+        return original(spec, emitted, at, degree, count, mass, origins, start, stop)
+    monkeypatch.setattr(terminal, "_contact_flow", inject)
+    with pytest.raises(ValueError, match="graph queue|emission area"):
+        toy()
+
+
+def test_empty_window_and_no_input():
+    x = terminal.Projection("MP", .1, 2, 1., 1., 0., 100., 2, (2, 0), "toy")
+    native = dict.fromkeys(KEYS, 0.)
+    result = x.evaluate(np.empty((0, 2), dtype=int), 8, 10, native, native)
+    for key in ("full", "window"):
+        r = result[key]["contact_flow"]
+        assert r["generated"] == r["arrived"] == r["pending"] == r["projecting_spikes"] == 0
+        assert all(v == 0 for pair in r["mp_area"].values() for v in pair.values())
