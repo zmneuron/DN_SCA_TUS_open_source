@@ -1,0 +1,108 @@
+{
+  "schema": "beam-trial/2",
+  "plan_sha256": "5b30a3e05b78a001e22f117fbd95bd7d38652a30005a13952badab1b39ac1f76",
+  "animal_id": "C",
+  "sample_id": "C-pre-2",
+  "unit_id": "pre-2",
+  "phase": "pre",
+  "ordinal": 2,
+  "condition": "H_TUS",
+  "split": "pilot",
+  "original_sha256": "b93bf29aed35a9f6cfe8e18bfea83fdf9ca50c44fc99d219cebadd58ec5d1aa8",
+  "evidence_label": "synthetic",
+  "identity_status": "confirmed",
+  "preparation": "synthetic",
+  "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+  "annotation_manual_sha256": "dbbfa52021e9e053fef6db595c2baec23089bf2812cc65e61750edb1e1b57fc0",
+  "terminal": "incomplete",
+  "status_reason": "incomplete",
+  "steps": [
+    {
+      "step_id": 1,
+      "limb": "LF",
+      "attempt_s": 33.0,
+      "contact_s": 33.01,
+      "off_s": 33.2,
+      "outcome": "slip",
+      "slip_times_s": [
+        33.1,
+        33.15
+      ],
+      "missing_reason": null
+    }
+  ],
+  "intervals": [
+    {
+      "kind": "pause",
+      "limb": null,
+      "start_s": 31,
+      "stop_s": 31.5
+    },
+    {
+      "kind": "drag",
+      "limb": "LH",
+      "start_s": 30.5,
+      "stop_s": 31.5
+    },
+    {
+      "kind": "drag",
+      "limb": "RH",
+      "start_s": 31,
+      "stop_s": 32
+    }
+  ],
+  "frames": [
+    {
+      "animal_id": "C",
+      "sample_id": "C-pre-2",
+      "unit_id": "pre-2",
+      "phase": "pre",
+      "ordinal": 2,
+      "frame": 0,
+      "limb": "LH",
+      "time_s": 29.0,
+      "position_cm": 0,
+      "velocity_cm_s": 2,
+      "contact": 1,
+      "missing_reason": null
+    },
+    {
+      "animal_id": "C",
+      "sample_id": "C-pre-2",
+      "unit_id": "pre-2",
+      "phase": "pre",
+      "ordinal": 2,
+      "frame": 1,
+      "limb": "LH",
+      "time_s": 29.1,
+      "position_cm": null,
+      "velocity_cm_s": null,
+      "contact": null,
+      "missing_reason": "occlusion"
+    },
+    {
+      "animal_id": "C",
+      "sample_id": "C-pre-2",
+      "unit_id": "pre-2",
+      "phase": "pre",
+      "ordinal": 2,
+      "frame": 2,
+      "limb": "LH",
+      "time_s": 29.4,
+      "position_cm": 2,
+      "velocity_cm_s": 7,
+      "contact": 1,
+      "missing_reason": null
+    }
+  ],
+  "clock_id": "camera-C",
+  "intervention_start_s": 60,
+  "intervention_stop_s": 80,
+  "sync_error_s": 0.005,
+  "observer_id": "blinded_fixture",
+  "blinded": true,
+  "release_s": 29,
+  "start_s": 30,
+  "end_s": 34,
+  "progress_cm": 15
+}

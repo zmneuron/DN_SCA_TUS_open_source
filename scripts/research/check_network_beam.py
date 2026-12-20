@@ -87,6 +87,28 @@ def conflicts(doc):
                            off_s=float(step["off_s"]), sync_error_s=float(doc["sync_error_s"]))
 
 
+def compare_labels(doc):
+    """Independent scalar pairing including truncated supports, pre-slip and attempted misses."""
+    checked = []
+    for f in doc["frames"]:
+        if f["missing_reason"] is not None:
+            continue
+        for s in doc["steps"]:
+            if s["limb"] != f["limb"] or s["outcome"] == "unjudgeable":
+                continue
+            t = f["time_s"]
+            if s["outcome"] == "miss":
+                eligible = abs(t-s["attempt_s"]) <= doc["sync_error_s"]
+                expected = 0
+            else:
+                right = min(s["slip_times_s"] + [s["off_s"] or doc["end_s"]])
+                eligible = min(t-s["contact_s"], right-t) > doc["sync_error_s"]
+                expected = 1
+            if eligible:
+                checked.append((s["step_id"], f["frame"], f["contact"] == expected))
+    return checked
+
+
 def trial(doc, policy, file_hash):
     excluded = {"steps", "frames", "intervals"}
     values = {k: v for k, v in doc.items() if k not in excluded}
@@ -95,6 +117,8 @@ def trial(doc, policy, file_hash):
     values.update(dict.fromkeys(("started", "completed", "observed_s", "crossing_s", "speed_cm_s",
                                 "release_relative_s", "trajectory", "hind_candidates", "unjudgeable",
                                 "valid_steps", "affected_steps", *COUNTS, *DURATION)))
+    if doc["schema"] == "beam-trial/2":
+        values["comparable_frame_pairs"] = len(compare_labels(doc)) if values["observed"] else None
     if not values["observed"]:
         return values
     start = doc["start_s"]
@@ -113,6 +137,8 @@ def trial(doc, policy, file_hash):
                   affected_steps=valid-kinds["secure"], slipped_steps=kinds["slip"],
                   missed_contacts=kinds["miss"], slip_events=sum(len(s["slip_times_s"]) for s in hind),
                   fore_candidates=len(doc["steps"])-len(hind))
+    if doc["schema"] == "beam-trial/2" and not valid:
+        values.update(dict.fromkeys((*DETECT, "affected_steps")))
     spans = [(r["start_s"], r["stop_s"]) for r in doc["intervals"] if r["kind"] == "drag"]
     stops = sorted({x for pair in spans for x in pair})
     # Partition the line at every endpoint instead of merging intervals.
@@ -129,7 +155,7 @@ def phase(all_rows):
     started = [r for r in all_rows if r["start_s"] is not None]
     done = [r for r in all_rows if r["terminal"] == "completed"]
     fields = ("valid_steps", "hind_candidates", "affected_steps", *COUNTS, *DURATION)
-    sums = {k: sum(row[k] for row in started) for k in fields}
+    sums = {k: sum(row[k] for row in started if row[k] is not None) for k in fields}
     total = sums["hind_candidates"]
     denominator = sums["valid_steps"]
     y = sums["affected_steps"]
@@ -162,7 +188,8 @@ def phase(all_rows):
                 terminal_counts={s: states[s] for s in STATES}, hind_candidates=total,
                 valid_steps=denominator, unjudgeable=hidden, affected_steps=y if denominator else None,
                 affected_bounds=[Q(y, total), Q(y+hidden, total)] if total else None,
-                counts={k: sums[k] if started else None for k in COUNTS},
+                counts={k: sums[k] if started and (k not in DETECT or denominator or
+                        all_rows[0]["schema"] == "beam-trial/1") else None for k in COUNTS},
                 duration_s={k: sums[k] if started else None for k in DURATION},
                 metrics=metrics, missing_reasons=reasons)
 
@@ -253,6 +280,12 @@ def reconstruct(root, log, problems):
     for row in slots:
         row["ordinal"] = int(row["ordinal"])
     plan = load(root/"plan.json")
+    version = {"beam-plan/1":"1", "beam-plan/2":"2"}[plan["schema"]]
+    recorded = load(root.parent/"receipt.json")["source_sha256"]
+    for name, code_hash in plan["source_sha256"].items():
+        compare("code/"+name, recorded["src/dn_sca_tus/full_network/"+name], code_hash)
+    if version == "2":
+        compare("manual", hash_file(FOLDER/"agreement_protocol.md"), plan["policy"]["annotation_manual_sha256"])
     plan_hash = hash_file(root/"plan.json")
     manifest = load(root/"inventory.json")
     ids = {r["sample_id"] for r in slots}
@@ -280,6 +313,9 @@ def reconstruct(root, log, problems):
         ref = slot["sample_id"]
         path = root/"annotations"/(ref+".json")
         doc = load(path)
+        compare("version/"+ref, "beam-trial/"+version, doc["schema"])
+        if version == "2":
+            compare("joint_contact/"+ref, [], [str(pair) for pair in compare_labels(doc) if not pair[-1]])
         person, = [a for a in roster if a["animal_id"] == slot["animal_id"]]
         source, = [s for s in samples if s["sample_id"] == ref]
         pin, = [s for s in manifest["files"] if s["sample_id"] == ref]
@@ -304,7 +340,7 @@ def reconstruct(root, log, problems):
             x, y = (summaries[prefix+s]["metrics"][k] for s in ("_TUS", "_sham"))
             contrasts[prefix][k] = dict(n_active=x["n_paired"], n_sham=y["n_paired"],
                 active_minus_sham_change=difference(x["mean_paired_change"], y["mean_paired_change"]))
-    result = dict(schema="external-beam/1", plan_sha256=plan_hash, registry_sha256=registry_hash,
+    result = dict(schema="external-beam/"+version, plan_sha256=plan_hash, registry_sha256=registry_hash,
                   source_handoff=dict(schema="source-handoff/1", mode="external_inventory_matched",
                                       independent_origin_verified=False, records=len(slots),
                                       sha256=hash_file(root/"inventory.json")),
@@ -370,13 +406,17 @@ def check(source, folder, frozen_hash):
          conflicts=problems, distinct_baseline_samples=sorted({r["sample_id"] for r in problems if r["case"] == "baseline"}),
          post_hoc_for_beam_01=True, evidence="synthetic", videos=0))
     failed = [row[0] for row in log.rows if not row[-1]]
-    save(folder/"receipt.json", dict(context(__file__, listing, FOLDER/"protocol.md", FOLDER/"crosscheck_protocol.md"),
+    coverage = [row.get("comparable_frame_pairs") or 0 for row in base["trials"]]
+    save(folder/"receipt.json", dict(context(__file__, listing, FOLDER/"protocol.md", FOLDER/"crosscheck_protocol.md",
+                                              FOLDER/"agreement_protocol.md"),
          source="synthetic", archive_sha256=frozen_hash, file_checks=len(files), checks=len(log.rows),
          arithmetic_passed=len(log.rows)-len(failed), failed=failed, max_abs_error=float(log.max_error),
          absolute_tolerance=float(TOL), denominators={k: str(v) for k, v in examples.items()},
          variants=len(VARIANTS), trial_slots_per_variant=len(base["trials"]), measured_videos=0,
          support_conflicts_by_variant={c: sum(r["case"] == c for r in problems) for c in VARIANTS},
-         consistent_under_screen=not problems, full_annotation_validity_verified=False))
+         comparable_pairs_baseline=sum(coverage) if base["schema"] == "external-beam/2" else None,
+         consistent_under_screen=not problems if sum(coverage) or problems else None,
+         full_annotation_validity_verified=False))
     index(folder)
     print(len(log.rows), "arithmetic checks,", len(failed), "failed,", len(problems), "support conflicts across variants")
     if failed:

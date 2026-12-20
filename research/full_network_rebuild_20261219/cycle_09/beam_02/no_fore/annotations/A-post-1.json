@@ -1,0 +1,115 @@
+{
+  "schema": "beam-trial/2",
+  "plan_sha256": "5b30a3e05b78a001e22f117fbd95bd7d38652a30005a13952badab1b39ac1f76",
+  "animal_id": "A",
+  "sample_id": "A-post-1",
+  "unit_id": "post-1",
+  "phase": "post",
+  "ordinal": 1,
+  "condition": "H_sham",
+  "split": "pilot",
+  "original_sha256": "4fd5ad03e39e177e55772aa79aec77465270d5aa7fd9d1f149fc2748b7a7a135",
+  "evidence_label": "synthetic",
+  "identity_status": "confirmed",
+  "preparation": "synthetic",
+  "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+  "annotation_manual_sha256": "dbbfa52021e9e053fef6db595c2baec23089bf2812cc65e61750edb1e1b57fc0",
+  "terminal": "fall",
+  "status_reason": null,
+  "steps": [
+    {
+      "step_id": 1,
+      "limb": "LH",
+      "attempt_s": 110.0,
+      "contact_s": 110.01,
+      "off_s": 110.2,
+      "outcome": "secure",
+      "slip_times_s": [],
+      "missing_reason": null
+    },
+    {
+      "step_id": 2,
+      "limb": "RH",
+      "attempt_s": 110.25,
+      "contact_s": null,
+      "off_s": null,
+      "outcome": "miss",
+      "slip_times_s": [],
+      "missing_reason": null
+    }
+  ],
+  "intervals": [
+    {
+      "kind": "pause",
+      "limb": null,
+      "start_s": 111,
+      "stop_s": 111.5
+    },
+    {
+      "kind": "drag",
+      "limb": "LH",
+      "start_s": 110.5,
+      "stop_s": 111.5
+    },
+    {
+      "kind": "drag",
+      "limb": "RH",
+      "start_s": 111,
+      "stop_s": 112
+    }
+  ],
+  "frames": [
+    {
+      "animal_id": "A",
+      "sample_id": "A-post-1",
+      "unit_id": "post-1",
+      "phase": "post",
+      "ordinal": 1,
+      "frame": 0,
+      "limb": "LH",
+      "time_s": 109.0,
+      "position_cm": 0,
+      "velocity_cm_s": 2,
+      "contact": 1,
+      "missing_reason": null
+    },
+    {
+      "animal_id": "A",
+      "sample_id": "A-post-1",
+      "unit_id": "post-1",
+      "phase": "post",
+      "ordinal": 1,
+      "frame": 1,
+      "limb": "LH",
+      "time_s": 109.1,
+      "position_cm": 1,
+      "velocity_cm_s": -2,
+      "contact": 0,
+      "missing_reason": null
+    },
+    {
+      "animal_id": "A",
+      "sample_id": "A-post-1",
+      "unit_id": "post-1",
+      "phase": "post",
+      "ordinal": 1,
+      "frame": 2,
+      "limb": "LH",
+      "time_s": 109.4,
+      "position_cm": 2,
+      "velocity_cm_s": 7,
+      "contact": 1,
+      "missing_reason": null
+    }
+  ],
+  "clock_id": "camera-A",
+  "intervention_start_s": 60,
+  "intervention_stop_s": 80,
+  "sync_error_s": 0.005,
+  "observer_id": "blinded_fixture",
+  "blinded": true,
+  "release_s": 109,
+  "start_s": 110,
+  "end_s": 114,
+  "progress_cm": 15
+}
