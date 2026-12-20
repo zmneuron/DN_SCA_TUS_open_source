@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/audit_network_subtype_pair.py", line 159, in <module>
+    raise SystemExit(run(fresh(p.parse_args().output)))
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/audit_network_subtype_pair.py", line 112, in run
+    save(folder/(fault+".json"), detail)
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/network_artifacts.py", line 47, in save
+    with Path(path).open("x",encoding="utf-8") as handle:
+  File "/root/work/DN_SCA_TUS_open_source/.venv/lib/python3.10/pathlib.py", line 1119, in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+FileExistsError: [Errno 17] File exists: 'research/full_network_rebuild_20261219/cycle_13/pair_01/policy.json'

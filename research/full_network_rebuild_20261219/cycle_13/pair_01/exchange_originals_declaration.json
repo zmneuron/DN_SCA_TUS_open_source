@@ -1,0 +1,87 @@
+{
+  "schema": "lcn-subtype-intake/1",
+  "evidence_label": "synthetic",
+  "registry_sha256": "960211dd7732fc14ccbbe75e3495eb5a2abc6c74b8f9d32c765aa2d7b1469a1c",
+  "source_locator": "synthetic:inventory-for-program-test",
+  "source_sha256": "064d52dac8d707f993522c5c41cba154cb80801f4cdea0f6aa3bd1822a21c35e",
+  "species": null,
+  "subtype": null,
+  "model_line": null,
+  "genotype": null,
+  "genetic_background": null,
+  "genotype_method": null,
+  "preparation": "terminal_slice",
+  "nucleus": "Lat",
+  "laterality": "left",
+  "cell_class": "glutamatergic",
+  "identity_method": null,
+  "training_subjects": [
+    {
+      "animal_id": "alias-a",
+      "age": null,
+      "age_unit": null,
+      "disease_stage": null
+    }
+  ],
+  "input_measurements": [
+    {
+      "animal_id": "a",
+      "sample_id": "pass",
+      "measurement": "capacitance",
+      "unit": "pF",
+      "constraint": "C_pF",
+      "source_sha256": "1afe73fd9fc0153323f25ed015c33875b22792c8e745df7ed083a633ba666cd2"
+    },
+    {
+      "animal_id": "a",
+      "sample_id": "pass",
+      "measurement": "input_resistance",
+      "unit": "MOhm",
+      "constraint": "effective_resistance",
+      "source_sha256": "1afe73fd9fc0153323f25ed015c33875b22792c8e745df7ed083a633ba666cd2"
+    },
+    {
+      "animal_id": "a",
+      "sample_id": "pass",
+      "measurement": "time_constant",
+      "unit": "ms",
+      "constraint": "effective_tau",
+      "source_sha256": "1afe73fd9fc0153323f25ed015c33875b22792c8e745df7ed083a633ba666cd2"
+    },
+    {
+      "animal_id": "a",
+      "sample_id": "thr",
+      "measurement": "threshold",
+      "unit": "mV",
+      "constraint": "Vth_mV",
+      "source_sha256": "bb931ae8a925485dc3f1fcc78f878f044a93eee0ffd8d7edbafc2b0fac404d77"
+    },
+    {
+      "animal_id": "a",
+      "sample_id": "fi",
+      "measurement": "fi_curve",
+      "unit": "pA_Hz",
+      "constraint": "intrinsic_response",
+      "source_sha256": "cecc8963d22bb108059ca3be9c05f8e0cb2334364b39ff8d127548d14de3eae5"
+    },
+    {
+      "animal_id": "a",
+      "sample_id": "exc",
+      "measurement": "epsc",
+      "unit": "pA",
+      "constraint": "excitatory_waveform",
+      "source_sha256": "ca08f0d19cf2e893649877a1b0d620f6286f860c9072f1b04ca045998149880f"
+    },
+    {
+      "animal_id": "a",
+      "sample_id": "inh",
+      "measurement": "ipsc",
+      "unit": "pA",
+      "constraint": "inhibitory_waveform",
+      "source_sha256": "86174addd1720dd41caac6b9e4b6e1a52c49d648ff750c584a4f300870b55b42"
+    }
+  ],
+  "holdout_animal_ids": [
+    "alias-b"
+  ]
+}

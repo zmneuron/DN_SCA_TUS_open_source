@@ -1,0 +1,262 @@
+{
+  "registry": {
+    "cohort": {
+      "animals": [
+        {
+          "animal_id": "a",
+          "litter_id": "group-a",
+          "split": "train",
+          "condition": "D_sham",
+          "batch_id": "fiction",
+          "aliases": [
+            "alias-a"
+          ]
+        },
+        {
+          "animal_id": "b",
+          "litter_id": "group-b",
+          "split": "held_out",
+          "condition": "D_sham",
+          "batch_id": "fiction",
+          "aliases": [
+            "alias-b"
+          ]
+        },
+        {
+          "animal_id": "c",
+          "litter_id": "group-c",
+          "split": "train",
+          "condition": "D_TUS",
+          "batch_id": "fiction",
+          "aliases": [
+            "alias-c"
+          ]
+        },
+        {
+          "animal_id": "h",
+          "litter_id": "group-h",
+          "split": "train",
+          "condition": "H_sham",
+          "batch_id": "fiction",
+          "aliases": []
+        }
+      ],
+      "evidence_label": "synthetic"
+    },
+    "samples": [
+      {
+        "sample_id": "pass",
+        "animal_id": "a",
+        "modality": "passive_intrinsic",
+        "preparation": "terminal_slice",
+        "source_sha256": "1afe73fd9fc0153323f25ed015c33875b22792c8e745df7ed083a633ba666cd2",
+        "identity_status": "confirmed",
+        "evidence_label": "synthetic",
+        "unit_id": "cell-alpha",
+        "component": null,
+        "original_sha256": "33f8e641e0d5239caedd008decb6f7a6bd5b8a83fdd642cca227ccc6f7515579"
+      },
+      {
+        "sample_id": "thr",
+        "animal_id": "a",
+        "modality": "spike_threshold",
+        "preparation": "terminal_slice",
+        "source_sha256": "bb931ae8a925485dc3f1fcc78f878f044a93eee0ffd8d7edbafc2b0fac404d77",
+        "identity_status": "confirmed",
+        "evidence_label": "synthetic",
+        "unit_id": "Cell-ALPHA",
+        "component": null,
+        "original_sha256": "b743772c739740002bd8ebafcb1cc6529c0b0e27700e18ec3e52f9fe7d7121ba"
+      },
+      {
+        "sample_id": "fi",
+        "animal_id": "a",
+        "modality": "fi_response",
+        "preparation": "terminal_slice",
+        "source_sha256": "cecc8963d22bb108059ca3be9c05f8e0cb2334364b39ff8d127548d14de3eae5",
+        "identity_status": "confirmed",
+        "evidence_label": "synthetic",
+        "unit_id": "cell-alpha",
+        "component": null,
+        "original_sha256": "cf1c25e24fc2dd2645756dec019756eb91e63d402e42d26fbd544647a7915744"
+      },
+      {
+        "sample_id": "exc",
+        "animal_id": "a",
+        "modality": "synaptic_current",
+        "preparation": "terminal_slice",
+        "source_sha256": "ca08f0d19cf2e893649877a1b0d620f6286f860c9072f1b04ca045998149880f",
+        "identity_status": "confirmed",
+        "evidence_label": "synthetic",
+        "unit_id": "cell-beta",
+        "component": "EPSC",
+        "original_sha256": "89f205af3451028791439e68e05892fcf879b12fbde4c928d18f3bde9c4ea477"
+      },
+      {
+        "sample_id": "inh",
+        "animal_id": "a",
+        "modality": "synaptic_current",
+        "preparation": "terminal_slice",
+        "source_sha256": "86174addd1720dd41caac6b9e4b6e1a52c49d648ff750c584a4f300870b55b42",
+        "identity_status": "confirmed",
+        "evidence_label": "synthetic",
+        "unit_id": "CELL-BETA",
+        "component": "IPSC",
+        "original_sha256": "6aa2b51991d8318740cadec0d6c95e86d02111413af0593651f40afd76de9d22"
+      },
+      {
+        "sample_id": "held",
+        "animal_id": "b",
+        "modality": "spontaneous",
+        "preparation": "terminal_slice",
+        "source_sha256": "6f50fdedcdcef9f46f7346de4035a9c9d0cfbc8431fe38dccf9adcad6255da16",
+        "identity_status": "confirmed",
+        "evidence_label": "synthetic",
+        "unit_id": "cell-alpha",
+        "component": null,
+        "original_sha256": "25e329281e899604063a13d86676258b7cf2782ce6947f063166ccaae99e37fd"
+      },
+      {
+        "sample_id": "held-input",
+        "animal_id": "b",
+        "modality": "passive_intrinsic",
+        "preparation": "terminal_slice",
+        "source_sha256": "5bd066e9463e57958427fa019a397ded07845b9ad80a31f7ac8c6a1cd9bdb458",
+        "identity_status": "confirmed",
+        "evidence_label": "synthetic",
+        "unit_id": "cell-theta",
+        "component": null,
+        "original_sha256": "99adef566ab7d87db9cc839e8bb96056bb5f162f232d722c156d1519ced0b5dd"
+      },
+      {
+        "sample_id": "response",
+        "animal_id": "c",
+        "modality": "passive_intrinsic",
+        "preparation": "terminal_slice",
+        "source_sha256": "ddf5a9b4f436419a88b3afe9115c20b6b7fb778660393b4bb068447398fcf64d",
+        "identity_status": "confirmed",
+        "evidence_label": "synthetic",
+        "unit_id": "cell-alpha",
+        "component": null,
+        "original_sha256": "aa5a8f2d318a7bc0a01db40cd955ed4014e4d985c0911c9beacb8e189a0fdf8b"
+      },
+      {
+        "sample_id": "outcome",
+        "animal_id": "a",
+        "modality": "spontaneous",
+        "preparation": "terminal_slice",
+        "source_sha256": "0e6ba8f0b4c9c88b02aff44289d77fd477e9d6ccc201677afba35fe20e9a81c0",
+        "identity_status": "confirmed",
+        "evidence_label": "synthetic",
+        "unit_id": "cell-gamma",
+        "component": null,
+        "original_sha256": "f501993fce03e55d23e699531078ffc53c1a04e8ea84e651f14549bcd59eb84a"
+      },
+      {
+        "sample_id": "control",
+        "animal_id": "h",
+        "modality": "synaptic_current",
+        "preparation": "terminal_slice",
+        "source_sha256": "0fcd568a5cb9bdb4677b69354b11ee415af8f784519cff3da49a26f84eaee7f2",
+        "identity_status": "confirmed",
+        "evidence_label": "synthetic",
+        "unit_id": "cell-beta",
+        "component": "EPSC",
+        "original_sha256": "4a16a82c25d62c2e0465a54842d4e921e52a06e2c8b6b3452fdb44c18de41fab"
+      }
+    ]
+  },
+  "declaration": {
+    "schema": "lcn-subtype-intake/1",
+    "evidence_label": "synthetic",
+    "registry_sha256": "2cd046f7211ad02b7fef729ec34ecdf8ac9dadfa0d644f72ad4a4792ea4b1474",
+    "source_locator": "synthetic:inventory-for-program-test",
+    "source_sha256": "064d52dac8d707f993522c5c41cba154cb80801f4cdea0f6aa3bd1822a21c35e",
+    "species": null,
+    "subtype": null,
+    "model_line": null,
+    "genotype": null,
+    "genetic_background": null,
+    "genotype_method": null,
+    "preparation": "terminal_slice",
+    "nucleus": "Lat",
+    "laterality": "left",
+    "cell_class": "glutamatergic",
+    "identity_method": null,
+    "training_subjects": [
+      {
+        "animal_id": "alias-a",
+        "age": null,
+        "age_unit": null,
+        "disease_stage": null
+      }
+    ],
+    "input_measurements": [
+      {
+        "animal_id": "a",
+        "sample_id": "pass",
+        "measurement": "input_resistance",
+        "unit": "MOhm",
+        "constraint": "effective_resistance",
+        "source_sha256": "1afe73fd9fc0153323f25ed015c33875b22792c8e745df7ed083a633ba666cd2"
+      },
+      {
+        "animal_id": "a",
+        "sample_id": "pass",
+        "measurement": "time_constant",
+        "unit": "ms",
+        "constraint": "effective_tau",
+        "source_sha256": "1afe73fd9fc0153323f25ed015c33875b22792c8e745df7ed083a633ba666cd2"
+      },
+      {
+        "animal_id": "a",
+        "sample_id": "thr",
+        "measurement": "threshold",
+        "unit": "mV",
+        "constraint": "Vth_mV",
+        "source_sha256": "bb931ae8a925485dc3f1fcc78f878f044a93eee0ffd8d7edbafc2b0fac404d77"
+      },
+      {
+        "animal_id": "a",
+        "sample_id": "fi",
+        "measurement": "fi_curve",
+        "unit": "pA_Hz",
+        "constraint": "intrinsic_response",
+        "source_sha256": "cecc8963d22bb108059ca3be9c05f8e0cb2334364b39ff8d127548d14de3eae5"
+      },
+      {
+        "animal_id": "a",
+        "sample_id": "exc",
+        "measurement": "epsc",
+        "unit": "pA",
+        "constraint": "excitatory_waveform",
+        "source_sha256": "ca08f0d19cf2e893649877a1b0d620f6286f860c9072f1b04ca045998149880f"
+      },
+      {
+        "animal_id": "a",
+        "sample_id": "inh",
+        "measurement": "ipsc",
+        "unit": "pA",
+        "constraint": "inhibitory_waveform",
+        "source_sha256": "86174addd1720dd41caac6b9e4b6e1a52c49d648ff750c584a4f300870b55b42"
+      }
+    ],
+    "holdout_animal_ids": [
+      "alias-b"
+    ]
+  },
+  "policy": {
+    "preparation": "terminal_slice",
+    "nucleus": "Lat",
+    "laterality": "left",
+    "cell_class": "glutamatergic",
+    "recording_mode": "cell_attached",
+    "min_temperature_C": 30,
+    "max_temperature_C": 35,
+    "start_ms": 0,
+    "stop_ms": 1000,
+    "detector_sha256": "0aade90421104c6dcc55081df12cfb2d7d0edd478c7c31782300a8d7738470c6",
+    "sampling_rate_hz": 10000,
+    "pause_threshold_ms": 100.0
+  }
+}
