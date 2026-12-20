@@ -12,8 +12,8 @@ from functools import reduce
 
 BASE = Path(__file__).resolve().parents[2]/"research/full_network_rebuild_20261219"
 HERE = BASE/"cycle_12"
-RECORD = HERE/"current_01"
-LOCK = "efabeb0d8a2c84852a0305989efef9a05a051a206ce77498bef0b0a944c48675"
+RECORD = HERE/"current_02"
+LOCK = "c4e9a0eb03e25a2b820fd8ba233122b6eda3dc49614c6d9579734da7c6b3146d"
 NAMES = ("backend_inventory","smoke_receipts","mechanism_exchange_receipt","full_network_test_receipt")
 
 

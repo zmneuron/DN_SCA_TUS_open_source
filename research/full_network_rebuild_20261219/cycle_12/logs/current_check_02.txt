@@ -1,0 +1,15 @@
+checked pinned entries 4 links 66 unique 59 aliases False
+rejected (0, 'source_table', 0, 'count') input types
+rejected (0, 'source_table', 0, 'generated_body_feedback') input types
+rejected (0, 'pathway_activity', 'reference', 'entry_full', 'limits', 'active_paths') range active_paths
+rejected (0, 'pathway_activity', 'unused_intact_ids') address scope
+rejected (1, 'receipts', 1, 'behavior', 'valid_steps') missingness
+rejected (1, 'receipts', 1, 'exposure_delivery', 'pressure_calibrated') dose claim
+rejected (1, 'receipts', 1, 'disease_profile') disease identity
+rejected (1, 'previous_ports', 'original_port_audit_passed') prior release failures
+rejected (2, 'version_controls', 'complete_four_state_retest') partial rerun
+rejected (2, 'signed_mechanism_inference_allowed') swap scope
+rejected (2, 'acoustic_stimulation') swap scope
+rejected (3, 'biological_validation') scope
+rejected (3, 'historical_signed_inhibitory_gate_passed') old direction check or regression scope
+rejected 13 of 13

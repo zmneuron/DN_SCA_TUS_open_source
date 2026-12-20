@@ -1501,5 +1501,160 @@
       "sha256": "180c72148a3faa4aa173303ab319832689d45703306fd2e7f7cf025bd7b7df18",
       "bytes": 6774
     }
-  ]
+  ],
+  "maintenance": {
+    "assembly_base": "2dbb4de735d74628487a1ab2f7ef6c42dcfaeb80",
+    "evidence_label": "engineering",
+    "biological_validation": false,
+    "origin_and_counts": {
+      "path": "cycle_12/inventory_01/receipt.json",
+      "bytes": 11648,
+      "sha256": "11ed5c43c39a135cb7e549bc1040c1c5ca8cc4d989e84f44790807d3f96dde43"
+    },
+    "prior_aliases": {
+      "path": "cycle_12/history/SHA256SUMS",
+      "bytes": 534,
+      "sha256": "a4da81fc7d1fcf9db4994f51cba38fe1e6255ffa0493537c8021dba4ee6caaa2"
+    }
+  },
+  "archived_original": {
+    "path": "cycle_12/history/mechanism_exchange_receipt.json",
+    "bytes": 53695,
+    "sha256": "4822527a5b46586e934388ef326b65949aede652ee6a05ba5cef347dbe99c429"
+  },
+  "version_controls": {
+    "original_states_by_setting": 24,
+    "controls_on_revised_kernel": 2,
+    "complete_four_state_retest": false,
+    "additional_seeds": 0,
+    "comparison_revision": "7475d1af3e3c8e2da28f11de48c033d636d1dca1",
+    "same_state_version_checks": [
+      {
+        "solver": "euler",
+        "dt_ms": 0.025,
+        "state": "DD",
+        "events": 479948,
+        "raster_sha256": "09a1e6e35765fdf9e28f451f849e8ed85dd34c800e2d7c8b063912667936c718",
+        "arrays": {
+          "arrivals": {
+            "values": 41216,
+            "byte_changes": 0,
+            "violations": 0,
+            "max_scaled": 0.0,
+            "max_relative_nonzero": 0.0,
+            "max_absolute": 0.0,
+            "presence_changes": 0,
+            "first_violations": []
+          },
+          "stats": {
+            "values": 54096,
+            "byte_changes": 337,
+            "violations": 0,
+            "max_scaled": 2.968884096658286e-13,
+            "max_relative_nonzero": 2.968884096658286e-13,
+            "max_absolute": 2.5029294192790985e-09,
+            "presence_changes": 0,
+            "first_violations": []
+          },
+          "delivered": {
+            "values": 162288,
+            "byte_changes": 337,
+            "violations": 0,
+            "max_scaled": 2.968884096658286e-13,
+            "max_relative_nonzero": 2.968884096658286e-13,
+            "max_absolute": 2.5029294192790985e-09,
+            "presence_changes": 0,
+            "first_violations": []
+          }
+        },
+        "original_events": {
+          "path": "cycle_10/late_01/euler_250/DD.npz",
+          "bytes": 1723469,
+          "sha256": "a4b74c00af6f663fdcf95d224e9518e6092ad2bf4c55bc15d91116ec517f97e9"
+        },
+        "comparison": {
+          "path": "cycle_12/fine_long_01/euler_250_DD/record.json",
+          "bytes": 12789,
+          "sha256": "6ecc6684bd97c97e31ebd7c32d877f8d8bd902950a4545f9a7c0ad19a16c239c"
+        },
+        "compared_arrays": {
+          "path": "cycle_12/fine_long_01/euler_250_DD/ports.npz",
+          "bytes": 1723469,
+          "sha256": "bc8cfa5600d0410ef8f4d539e2192c433fe865792afc8156aacedc6aad14f8c6"
+        }
+      },
+      {
+        "solver": "exponential_midpoint",
+        "dt_ms": 0.05,
+        "state": "UU",
+        "events": 519920,
+        "raster_sha256": "e1a09277814e4fd953b9cb3a3e1b27362aa102d815e5b1aa2808b6b33dfd706d",
+        "arrays": {
+          "arrivals": {
+            "values": 41216,
+            "byte_changes": 0,
+            "violations": 0,
+            "max_scaled": 0.0,
+            "max_relative_nonzero": 0.0,
+            "max_absolute": 0.0,
+            "presence_changes": 0,
+            "first_violations": []
+          },
+          "stats": {
+            "values": 54096,
+            "byte_changes": 337,
+            "violations": 0,
+            "max_scaled": 1.2413488504370165e-13,
+            "max_relative_nonzero": 1.2413488504370165e-13,
+            "max_absolute": 7.257767720147967e-10,
+            "presence_changes": 0,
+            "first_violations": []
+          },
+          "delivered": {
+            "values": 162288,
+            "byte_changes": 337,
+            "violations": 0,
+            "max_scaled": 1.2413488504370165e-13,
+            "max_relative_nonzero": 1.2413488504370165e-13,
+            "max_absolute": 7.257767720147967e-10,
+            "presence_changes": 0,
+            "first_violations": []
+          }
+        },
+        "original_events": {
+          "path": "cycle_10/late_01/exponential_midpoint_500/UU.npz",
+          "bytes": 1629140,
+          "sha256": "35989931091fdc95b84affe7d0819018fde920f14cb17a82f8624e1561893b39"
+        },
+        "comparison": {
+          "path": "cycle_12/fine_long_01/exponential_midpoint_500_UU/record.json",
+          "bytes": 12821,
+          "sha256": "730534090205a88cc398c549ea22ef3bb9a11e5183185664bcfe7059a90ea630"
+        },
+        "compared_arrays": {
+          "path": "cycle_12/fine_long_01/exponential_midpoint_500_UU/ports.npz",
+          "bytes": 1629126,
+          "sha256": "46698399c33b23478d104ab652f7c65a11da922317fa049a145a24c94848a659"
+        }
+      }
+    ],
+    "note": "Two matched version controls only. All swap effects below retain their original input revision.",
+    "evidence": [
+      {
+        "path": "cycle_12/fine_long_01/receipt.json",
+        "bytes": 9514,
+        "sha256": "5e1416743839b5bbe5ccb4acd7efc9ed86958c30fb9fad3cd26382b78cc17523"
+      },
+      {
+        "path": "cycle_12/fine_long_01/sha256.json",
+        "bytes": 1406,
+        "sha256": "211e0a06970c75b7bdd25a199c42d129d9899c36acafa2e4c63d4ac1af0fd625"
+      },
+      {
+        "path": "cycle_12/fine_decay.md",
+        "bytes": 2189,
+        "sha256": "892fb7bc088dc733778e42f7298f12b0087d632a54baaa2133ec9788132e666d"
+      }
+    ]
+  }
 }

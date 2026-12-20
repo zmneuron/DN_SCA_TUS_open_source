@@ -437,3 +437,8 @@ results or synchronization settings were overwritten.
 - e5e0affa → 7cea3ea3。python -m pytest -p no:cacheprovider -q tests/unit/test_research_network_inventory.py --tb=short 的 18 项独立证据读数测试通过，另计于 1433 项内核和接口回归之外。python scripts/research/check_network_inventory.py --output "$W/inventory_01"。19ad2e45 与 7475d1af 两个入口的 311 个数组、5712874 个元素、12000 个共有收据末端字段复核。共 27794 条尖峰时刻与 GID 相同；浮点末位差在 12 条的分源及合并表共 2328 个位置，最大缩放差 7.28e−15 以内。36 处收据差异均为对应档案和数组摘要。共同缺测 185472 个。新增八项字段列在 receipt.json，不倒填早期运行。
 - 对 1800 个新旧路径时窗核实接触数、峰和及 Lat→VL 投影，最大缩放差 4.25e−16 以内。另列七条历史 5 s 静息档案，覆盖不平衡的 5 个种子及 3 个网格。其余背景另列，详见 inventory_01/windows.csv。
 - 以 git show HEAD:<路径> 在 cycle_12/history 中封存四个旧入口和旧索引，逐字节核对当前入口及 cycle_10/current_01，SHA256SUMS 含 7cea3ea3 基准。python scripts/research/index_network_evidence.py --verify "$W/history/receipt_index.json" --snapshot-only 核准 d6967f83 的 3600 文件、277576934 字节。五项维护别名暂未更新。
+
+### 2026-12-20 05:58 UTC · 四个本地维护入口及独立验收
+
+- 70f5e82a → 9bcdd28f。python scripts/research/assemble_network_cycle12.py --output "$W/current_01"。20 组档案校验，首次 python scripts/research/verify_network_cycle12.py 读到字符串细胞数，未通过合计。保留首版、日志和脚本版本。未以字符串形式载入布尔标记。
+- 2dbb4de7。修复时从原数组导出原生类型并对照原 CSV，不在读取端自动转换。生成参数改为 --output "$W/current_02"。验收脚本锁定新索引，分别用 python scripts/research/verify_network_cycle12.py 和添加 --aliases 复核。五个旧入口均先与 HEAD 及 cycle_12/history 核对。更新四个本地维护入口后逐字节一致，66 项引用涉及 59 份文件，13 项篡改均拒绝。尚未更新的索引按独立提交程序处理，验收使用 python scripts/research/index_network_evidence.py --output <临时目录>/receipt_index.json 和 --verify <临时目录>/receipt_index.json，替换已归档且与 HEAD 及历史副本相同的旧入口后单独提交，再执行 --verify "$R/receipt_index.json"。下一项在新目录复核 IO→PC 在给定观察下的相容集合。
