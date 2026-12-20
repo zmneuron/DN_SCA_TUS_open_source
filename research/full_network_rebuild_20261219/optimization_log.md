@@ -321,3 +321,9 @@ results or synchronization settings were overwritten.
 ### 2026-12-20 03:22 UTC · 可见电荷、同步与基线反例
 
 - 785a817f → 69100395 → 0339f967。按 cycle_07/detection_protocol.md 事前规则运行 python scripts/research/audit_network_detection.py --output research/full_network_rebuild_20261219/cycle_07/detection_01。60 格合成采样、时相与阈值核对一致，阴性漂移对照特异性失败，完整记录保留。两种参考端采样和比较端采样各自逐字节相等，潜在源事件变化分别为 +2 和 −4。没有按结果调参。python scripts/research/plot_network_detection.py --output research/full_network_rebuild_20261219/cycle_07/detection_figure_01，已查看 PNG，另存可编辑 SVG 和 PDF。数据模板加入样值及规则空表。下一项检查受体同格合并与外部门控，保留电流检测解释限制。
+
+### 2026-12-20 03:31 UTC · 门控排程、内源接触、合并受体与代理
+
+- ec2f8811 → a240f22f → ae9b21fb → 335d9aec。cycle_08/protocol.md 先登记，既有 9 个门控读数已知。初始 17 个测试未通过，8 个为所需字段不存在，9 个原生调用故障未被拒绝。python -m pytest -p no:cacheprovider -q tests/unit/test_full_network_{injection_audit,delivery,route_archive,runner,native,exchange_origin}.py --tb=short 共 140 项通过。再注入名单截短和正值下溢，早期名单检查有效，后期截短与下溢未被拒绝，修复后 21 项通过。见 cycle_08/logs/queue_*.txt。原生逐次确认序号、目标、时刻、受体及权重，连续门控重心和实际提交重心分别记录。
+- 58e34c62 → 7179317b。16 项来源检查最初缺少接口，底层 6 项通过后接入运行器。python -m pytest -p no:cacheprovider -q tests/unit/test_full_network_{source_ports,port_observer,mechanism,integration,exchange_origin,injection_audit,runner,motor_clock}.py --tb=short 共 115 项通过。见 logs/source_{before,after_01}.txt 与 shadow_native_01.txt。新增独立影子队列只记录，分来源保留窗前历史，合并动力学不变。
+- python scripts/research/audit_network_sources.py --output research/full_network_rebuild_20261219/cycle_08/sources_01，种子 20261219，时长 100 ms，20–100 ms 观察，dt 0.1/0.05/0.025 ms，原登记 9 组门控和 6 组固定时刻。c4096460 后 python scripts/research/check_network_sources.py --source research/full_network_rebuild_20261219/cycle_08/sources_01 --output research/full_network_rebuild_20261219/cycle_08/source_check_01 的 275 项独立离线核对通过。旧版 9 组事件与合并端口逐元素相同。已发出针对新检测和新队列的两项独立复审，未重复派发上轮工作。下一项接续此前已登记的平衡木试次、轨迹与身体方案。
