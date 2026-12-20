@@ -40,3 +40,16 @@ def test_decimal_quality_boundaries(tmp_path):
     pin=freeze_inputs(reg,**options,**shared)
     assert issue_inputs(reg,**shared,plan_sha256=pin,files=options["feature_files"],
                         clamp_files=options["clamp_files"])["rows"]
+
+
+@pytest.mark.parametrize("token",["9.9999999999999999","10.0000000000000001","1e-400","1e309","NaN"])
+def test_ambiguous_literal_cannot_be_rounded_across_boundary(token):
+    from dn_sca_tus.full_network.clamp import _literal
+    with pytest.raises(ValueError):
+        _literal(token)
+
+
+def test_nonrepresentable_json_integer_is_not_recast():
+    from dn_sca_tus.full_network.clamp import _integer_literal
+    with pytest.raises(ValueError):
+        _integer_literal("9007199254740993")

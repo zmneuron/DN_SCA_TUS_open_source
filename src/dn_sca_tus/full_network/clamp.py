@@ -7,6 +7,7 @@ events or imply an anatomical projection. No outcome samples are used here.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+from decimal import Decimal, localcontext
 from hashlib import sha256
 import json
 import math
@@ -73,12 +74,42 @@ def preprocessing_bytes(channels, rules):
         if force * rule.polarity <= 0 or set(ch.features) - VISIBLE:
             raise ValueError("invalid driving force, polarity or unsupported waveform feature")
     files = ("clamp.py", "conditional.py", "file_access.py", "measurements.py")
-    return _encode(dict(schema="threshold-run-clamp/1", rules=[asdict(r) for r in rules],
+    return _encode(dict(schema="threshold-run-clamp/2", rules=[asdict(r) for r in rules],
+        comparison="exact_decimal_declarations_no_epsilon", sample_encoding="finite_decimal_roundtrip",
         channels=[asdict(ch) for ch in channels], baseline="preceding_median",
         segment="contiguous_at_or_above_threshold", charge="suprathreshold_left_hold_pA_ms_div_1000",
         incomplete_event="reject", overlap="no_splitting", interval_sd="sample",
         passive="summary_only_unverified", source_files={
             f:sha256(Path(__file__).with_name(f).read_bytes()).hexdigest() for f in files}))
+
+
+def _literal(text):
+    """Never silently change the declared decimal at the JSON/binary64 boundary."""
+    result = _number(float(text))
+    if Decimal(str(result)) != Decimal(text):
+        raise ValueError("current or metadata does not round-trip at declared decimal precision")
+    return result
+
+
+def _integer_literal(text):
+    value = int(text)
+    if value.bit_length()>1023 or int(_literal(text)) != value:
+        raise ValueError("integer is outside the exact acquisition range")
+    return value
+
+
+def _centered(values, rule):
+    # A float64 decimal representation can range from e-324 to e+308.
+    # Subtract the decimal median before rounding, including the two central values.
+    with localcontext() as c:
+        c.prec = 700
+        baseline = [Decimal(str(x)) for x in values[:rule.baseline_samples]]
+        center = median(baseline)
+        threshold = Decimal(str(rule.threshold_pA))
+        if max(abs(x-center) for x in baseline) >= threshold:
+            raise ValueError("unstable or contaminated pre-window baseline")
+        corrected = [Decimal(str(x))-center for x in values[rule.baseline_samples:]]
+    return float(center), corrected, threshold
 
 
 def detect(samples, rule: ClampRule, sampling_rate_hz):
@@ -87,17 +118,14 @@ def detect(samples, rule: ClampRule, sampling_rate_hz):
             or len(samples) <= rule.baseline_samples or _number(sampling_rate_hz) <= 0):
         raise ValueError("missing baseline, measurement samples, or rule")
     values = [_number(x) for x in samples]
-    baseline = values[:rule.baseline_samples]
-    center = _number(median(baseline))
-    if max(abs(x-center) for x in baseline) >= rule.threshold_pA:
-        raise ValueError("unstable or contaminated pre-window baseline")
-    data = [_number(x-center) for x in values[rule.baseline_samples:]]
+    center, data, threshold = _centered(values,rule)
     step = _number(1000./sampling_rate_hz)
     n = len(data)
     events, short = [], []
     start = None
     for k, value in enumerate(data):
-        if rule.polarity * value >= rule.threshold_pA:
+        directed = value if rule.polarity > 0 else value.copy_negate()
+        if directed >= threshold:
             if start is None:
                 start = k
             continue
@@ -109,11 +137,11 @@ def detect(samples, rule: ClampRule, sampling_rate_hz):
         else:
             if events and start - events[-1]["stop_index"] < rule.min_gap_samples:
                 raise ValueError("unresolved adjacent threshold runs")
-            pos = max(range(len(run)),key=lambda i:abs(run[i]))
+            pos = max(range(len(run)),key=lambda i:run[i].copy_abs())
             total = _number(math.fsum(run))
             charge = _number(total * step)
             events.append(dict(start_index=start,stop_index=k,first_peak_index=start+pos,
-                start_ms=_number(start*step),stop_ms=_number(k*step),peak_pA=run[pos],
+                start_ms=_number(start*step),stop_ms=_number(k*step),peak_pA=_number(float(run[pos])),
                 sample_sum_pA=total,signed_pA_ms=charge,absolute_pC=abs(charge)/1000.))
         start = None
     if start is not None:
@@ -124,7 +152,7 @@ def detect(samples, rule: ClampRule, sampling_rate_hz):
         mean_abs_peak=_number(math.fsum(abs(e["peak_pA"]) for e in events)/count) if count else None,
         mean_abs_charge=_number(math.fsum(e["absolute_pC"] for e in events)/count) if count else None,
         iei_cv=_number(stdev(gaps) * len(gaps)/sum(gaps)) if count >= 3 else None)
-    return dict(baseline_pA=center,baseline_samples=len(baseline),analysis_samples=n,
+    return dict(baseline_pA=center,baseline_samples=rule.baseline_samples,analysis_samples=n,
                 duration_ms=_number(n*step),event_count=count,events=events,events_sha256=_sha(events),
                 discarded_short=short,features=features,rule_sha256=_sha(asdict(rule)),
                 signed_total_raw_pA_ms=_number(math.fsum(values[rule.baseline_samples:])*step),
@@ -139,10 +167,30 @@ def _object(pairs):
     return unique
 
 
+def _quality(raw, values, channel, rule):
+    with localcontext() as c:
+        c.prec = 1400
+        def value(k):
+            return Decimal(str(_number(raw[k])))
+        hold = value("command_mV")-value("junction_mV")
+        before, after = value("series_before_MOhm"), value("series_after_MOhm")
+        series = max(before, after)
+        error = series * Decimal(str(max(abs(_number(v)) for v in values))) / 1000
+        if (hold != Decimal(str(channel.holding_mV)) or value("reversal_mV") != Decimal(str(rule.reversal_mV))
+                or (hold-value("reversal_mV"))*rule.polarity <= 0 or min(before,after)<=0
+                or series>Decimal(str(rule.max_series_MOhm))
+                or abs(after-before)>before*Decimal(str(rule.max_series_change_fraction))
+                or error>Decimal(str(rule.max_uncompensated_error_mV)) or raw["compensated"] is not False
+                or raw["space_clamp_review"] != "qualified"):
+            raise ValueError("clamp quality, corrected holding potential or polarity inconsistent")
+        return tuple(map(float,(hold,before,after,error)))
+
+
 def recompute(path, pin, registry, sample, channel, rule, summary_row, summary):
     """Recompute and bind a single complete export, requiring agreement before release."""
     payload = read_pinned(path, pin, sample.original_sha256)
-    raw = json.loads(payload, object_pairs_hook=_object)
+    raw = json.loads(payload,object_pairs_hook=_object,parse_float=_literal,
+                     parse_int=_integer_literal,parse_constant=_literal)
     if (type(raw) is not dict or raw.keys() != RAW_KEYS or raw["schema"] != "clamp-sample-export/1"
             or any(raw[k] != summary_row[k] for k in (
                 "sample_id","animal_id","unit_id","split","condition","evidence_label","preparation",
@@ -163,16 +211,7 @@ def recompute(path, pin, registry, sample, channel, rule, summary_row, summary):
             or len(values) != len(idx) or any(type(x) is not int or x != k-rule.baseline_samples
                                                for k,x in enumerate(idx))):
         raise ValueError("indices must cover both baseline and analysis interval exactly")
-    hold = _number(_number(raw["command_mV"]) - _number(raw["junction_mV"]))
-    before, after = (_number(raw[k]) for k in ("series_before_MOhm", "series_after_MOhm"))
-    series = max(before, after)
-    error = _number(series * max(abs(_number(v)) for v in values)/1000.)
-    if (hold != channel.holding_mV or _number(raw["reversal_mV"]) != rule.reversal_mV
-            or (hold-rule.reversal_mV) * rule.polarity <= 0 or min(before,after) <= 0
-            or series > rule.max_series_MOhm or abs(after-before)/before > rule.max_series_change_fraction
-            or error > rule.max_uncompensated_error_mV or raw["compensated"] is not False
-            or raw["space_clamp_review"] != "qualified"):
-        raise ValueError("clamp quality, corrected holding potential or polarity inconsistent")
+    hold, before, after, error = _quality(raw,values,channel,rule)
     audit = detect(values, rule, channel.sampling_rate_hz)
     if int(summary_row["event_count"]) != audit["event_count"]:
         raise ValueError("summary count differs from recomputed threshold runs")
