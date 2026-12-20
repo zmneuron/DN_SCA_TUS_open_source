@@ -130,8 +130,12 @@ def phase(all_rows):
     done = [r for r in all_rows if r["terminal"] == "completed"]
     fields = ("valid_steps", "hind_candidates", "affected_steps", *COUNTS, *DURATION)
     sums = {k: sum(row[k] for row in started) for k in fields}
-    total, denominator, y = (sums[k] for k in fields[:3])
-    hidden = total-denominator
+    total = sums["hind_candidates"]
+    denominator = sums["valid_steps"]
+    y = sums["affected_steps"]
+    hidden = sum(r["unjudgeable"] for r in started)
+    if total != denominator+hidden or not 0 <= y <= denominator:
+        raise ValueError("raw step counts cannot form the specified partition")
     metrics = dict(completion_fraction=divide(len(done), n), refusal_fraction=divide(states["refused"], n),
                    fall_given_start=divide(states["fall"], len(started)), affected_fraction=divide(y, denominator),
                    judgeable_fraction=divide(denominator, total), pause_s_per_start=divide(sums["pause_s"], len(started)),
