@@ -5,6 +5,7 @@ import argparse
 import csv
 import gzip
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -51,6 +52,14 @@ def check_earliest_events(events, setting_and_state, dt, group):
         if round(100/dt)<tick<=round(500/dt):
             ticks.setdefault(gid,[]).append(tick)
     return [(setting_and_state,gid,t) for gid,t in ticks.items() if len(t)>=3]
+
+
+def scalar_for_json(value):
+    """Only an undefined in-memory estimate maps to the archived null."""
+    if math.isnan(value):
+        return None
+    require(math.isfinite(value), "infinite endpoint")
+    return value
 
 
 def run(out):
@@ -101,8 +110,9 @@ def run(out):
                     require(local["n"]==prev["n"] and local.get("gid_sha256")==prev.get("gid_sha256"),
                             "original readout roster")
                     for field in (*STATES,*CONTRASTS):
-                        checks.append(cv.compare_optional(local["readouts"].get(field,local.get(field)),
-                                                          prev["readouts"].get(field,prev.get(field))))
+                        x=local["readouts"][field] if field in STATES else local[field]
+                        y=prev["readouts"][field] if field in STATES else prev[field]
+                        checks.append(cv.compare_optional(scalar_for_json(x), y))
                 level=single[pop]["levels"]["3"]
                 require(level["gid_sha256"]==prior[pop][key]["common"]["gid_sha256"],"single mask")
                 if pop==LAT:

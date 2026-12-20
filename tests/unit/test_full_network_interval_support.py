@@ -142,3 +142,16 @@ def test_late_archive_only_early_eligible_lat_unit_includes_right_edge():
     assert complete["spike_count"][0]==3 and truncated["spike_count"][0]==2
     assert complete["isi_cv"][0]==pytest.approx(abs(425-312)*2**.5/(425+312))
     assert np.isnan(truncated["isi_cv"][0])
+
+
+def test_only_nan_matches_null_in_archived_readout():
+    from scripts.research.check_network_support_interface import scalar_for_json
+    from scripts.research.network_spike_support import compare_optional
+    assert scalar_for_json(float("nan")) is None
+    assert scalar_for_json(0.) == 0.
+    with pytest.raises(ValueError):
+        scalar_for_json(float("-inf"))
+    with pytest.raises(ValueError):
+        compare_optional(scalar_for_json(0.),None)
+    with pytest.raises(ValueError):
+        compare_optional(scalar_for_json(np.nan),0.)

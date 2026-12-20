@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/check_network_support_interface.py", line 181, in <module>
+    run(fresh(p.parse_args().output))
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/check_network_support_interface.py", line 104, in run
+    checks.append(cv.compare_optional(local["readouts"].get(field,local.get(field)),
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/network_spike_support.py", line 110, in compare_optional
+    require(expected is None and actual is None, "incorrect missing value")
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/network_spike_support.py", line 17, in require
+    raise ValueError(message)
+ValueError: incorrect missing value
