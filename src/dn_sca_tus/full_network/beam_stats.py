@@ -1,9 +1,9 @@
 """Descriptive summaries of complete trial allocations. No tests of efficacy."""
 from collections import Counter, defaultdict
-from math import fsum
 from statistics import median
 
 from .beam_trial import TERMINALS
+from .body import numeric, represent
 from .cohort import _balance
 from .spec import CONDITIONS
 
@@ -18,7 +18,11 @@ def ratio(num,den):
 
 
 def _mean(values):
-    return fsum(x/len(values) for x in values) if values else None
+    return represent(sum(map(numeric,values))/len(values)) if values else None
+
+
+def _middle(rows, key):
+    return represent(median(numeric(r[key]) for r in rows)) if rows else None
 
 
 def _phase(rows):
@@ -27,9 +31,9 @@ def _phase(rows):
     finished=[r for r in started if r["completed"]]
     totals=Counter(r["terminal"] for r in rows)
     def total(key):
-        return sum(r[key] for r in started)
+        return sum(r[key] for r in started if r[key] is not None)
     def durations(key):
-        return fsum(r[key] for r in started) if started else None
+        return represent(sum(numeric(r[key]) for r in started)) if started else None
     candidate=total("hind_candidates")
     valid=total("valid_steps")
     affected=total("affected_steps")
@@ -41,8 +45,8 @@ def _phase(rows):
                  completion_fraction=ratio(len(finished),len(observed)),
                  refusal_fraction=ratio(totals["refused"],len(observed)),
                  fall_given_start=ratio(totals["fall"],len(started)),
-                 median_crossing_s=median(r["crossing_s"] for r in finished) if finished else None,
-                 median_speed_cm_s=median(r["speed_cm_s"] for r in finished) if finished else None,
+                 median_crossing_s=_middle(finished,"crossing_s"),
+                 median_speed_cm_s=_middle(finished,"speed_cm_s"),
                  pause_s_per_start=_mean([r["pause_s"] for r in started]),
                  drag_union_s_per_start=_mean([r["drag_union_s"] for r in started]))
     def missing(name):
@@ -59,7 +63,8 @@ def _phase(rows):
                 terminal_counts={k:totals[k] for k in TERMINALS},hind_candidates=candidate,
                 valid_steps=valid,unjudgeable=hidden,affected_steps=affected if valid else None,
                 affected_bounds=[affected/candidate,(affected+hidden)/candidate] if candidate else None,
-                counts={k:total(k) if started else None for k in
+                counts={k:sum(r[k] for r in started if r[k] is not None)
+                        if any(r[k] is not None for r in started) else None for k in
                         ("slipped_steps","missed_contacts","slip_events","fore_candidates","drags","pauses")},
                 duration_s={k:durations(k) for k in ("pause_s","drag_limb_s","drag_union_s")},
                 missing_reasons={k:missing(k) for k,v in metrics.items() if v is None},

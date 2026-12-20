@@ -34,6 +34,17 @@ def numeric(value):
         raise ValueError("invalid annotation precision") from exc
 
 
+def represent(value):
+    """Do not serialize overflow or turn a nonzero rational measurement into zero."""
+    try:
+        result = float(value)
+    except OverflowError as exc:
+        raise ValueError("measurement is not representable") from exc
+    if not isfinite(result) or (result == 0 and value != 0):
+        raise ValueError("measurement is not representable")
+    return result
+
+
 def _intervals(rows, duration, gap):
     covered = contact = signed = Q(0)
     intervals = 0
@@ -46,11 +57,11 @@ def _intervals(rows, duration, gap):
         signed += v*dt
         intervals += 1
     return dict(sample_count=len(rows),visible_samples=sum(r[3] is not None for r in rows),
-                valid_intervals=intervals, covered_s=float(covered),
-                uncovered_s=float(duration-covered),coverage=float(covered/duration) if duration else None,
-                contact_s=float(contact) if covered else None,
-                contact_fraction=float(contact/covered) if covered else None,
-                mean_velocity_cm_s=float(signed/covered) if covered else None)
+                valid_intervals=intervals, covered_s=represent(covered),
+                uncovered_s=represent(duration-covered),coverage=represent(covered/duration) if duration else None,
+                contact_s=represent(contact) if covered else None,
+                contact_fraction=represent(contact/covered) if covered else None,
+                mean_velocity_cm_s=represent(signed/covered) if covered else None)
 
 
 def frame_summary(rows, *, identity, begin_s, stop_s, max_gap_s):

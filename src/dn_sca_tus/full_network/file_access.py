@@ -65,6 +65,8 @@ def _inventory(registry, outcome_files, feature_files, clamp_files, beam_files):
     from .cohort import _encode, HOLDOUTS
     if beam_files and (outcome_files or feature_files or clamp_files):
         raise ValueError("do not combine behavioral development and protected outcome handoffs")
+    if beam_files and registry.cohort.evidence_label not in {"animal", "public-neighbor", "synthetic"}:
+        raise ValueError("beam handoff requires a registered source category")
     files = {"observation":dict(outcome_files or {}), "beam":dict(beam_files or {}),
              "feature":dict(feature_files or {}), "clamp":dict(clamp_files or {})}
     staged = {(role,key):value for role,paths in files.items() for key,value in paths.items()}

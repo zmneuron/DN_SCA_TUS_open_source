@@ -1,10 +1,11 @@
 """Validate a single raw annotation file. No inference of missing steps or unobserved feet."""
+from bisect import bisect_left, bisect_right
 from decimal import Decimal
 from fractions import Fraction as Q
 import json
 
-from .body import LIMBS, frame_summary, numeric
-from .cohort import _key, _number
+from .body import LIMBS, frame_summary, numeric, represent
+from .cohort import _key
 
 OBSERVED=("completed","fall","refused","timeout","incomplete","other_failure")
 ABSENT=("technical_failure","not_collected")
@@ -18,10 +19,10 @@ KINDS=("secure","miss","slip","unjudgeable")
 
 
 def _literal(s):
-    x=float(s)
-    if numeric(x)!=Q(Decimal(s)):
-        raise ValueError("unsupported precision for trial timestamp or coordinate")
-    return x
+    # Validate the decimal first, before building any very large fraction.
+    x=Decimal(s)
+    numeric(x)
+    return float(x)
 
 
 def _object(pairs):
@@ -56,7 +57,7 @@ def _steps(steps,start,stop):
             raise ValueError("unordered step, overlapping same-foot support or duplicate slip")
         if kind in ("secure","slip"):
             if (on is None or not t<=on<stop or off is not None and not on<off<=stop
-                    or bool(raw)!=(kind=="slip") or any(x<on or x>(off or stop) for x in raw)):
+                    or bool(raw)!=(kind=="slip") or any(not on<x<(off or stop) for x in raw)):
                 raise ValueError("invalid support interval or slip not matched to this step")
             previous[leg]=off or stop
         else:
@@ -73,8 +74,43 @@ def _steps(steps,start,stop):
         last_time=t
     valid=sum(counts.values())-counts["unjudgeable"]
     return dict(hind_candidates=sum(counts.values()),valid_steps=valid,unjudgeable=counts["unjudgeable"],
-                missed_contacts=counts["miss"],slipped_steps=counts["slip"],slip_events=events,
-                affected_steps=counts["miss"]+counts["slip"],fore_candidates=len(steps)-sum(counts.values()))
+                missed_contacts=counts["miss"] if valid else None,
+                slipped_steps=counts["slip"] if valid else None,slip_events=events if valid else None,
+                affected_steps=counts["miss"]+counts["slip"] if valid else None,
+                fore_candidates=len(steps)-sum(counts.values()))
+
+
+def _agreement(data, sync, stop):
+    """Compare instantaneous visible samples only, after both streams pass validation."""
+    tracks = {leg: ([], []) for leg in LIMBS}
+    for row in data["frames"]:
+        if row["contact"] is not None:
+            times, frames = tracks[row["limb"]]
+            times.append(numeric(row["time_s"]))
+            frames.append(row)
+    compared = 0
+    for step in data["steps"]:
+        kind = step["outcome"]
+        times, frames = tracks[step["limb"]]
+        if kind == "unjudgeable" or not frames:
+            continue
+        if kind == "miss":
+            attempt = numeric(step["attempt_s"])
+            first = bisect_left(times, attempt-sync)
+            past = bisect_right(times, attempt+sync)
+            contact = 0
+        else:
+            cutoff = (numeric(step["slip_times_s"][0]) if kind == "slip"
+                      else _fraction(step["off_s"]) or stop)
+            first = bisect_right(times, numeric(step["contact_s"])+sync)
+            past = bisect_left(times, cutoff-sync)
+            contact = 1
+        for j in range(first, past):
+            compared += 1
+            if frames[j]["contact"] != contact:
+                raise ValueError(f"{data['sample_id']}: contact conflict for {step['limb']} "
+                                 f"step {step['step_id']} and frame {frames[j]['frame']}; review required")
+    return compared
 
 
 def _spans(rows,start,stop):
@@ -97,12 +133,12 @@ def _spans(rows,start,stop):
     for a,b in sorted(drags):
         union+=max(0,b-max(a,last))
         last=max(last,b)
-    return dict(pauses=len(pauses),pause_s=float(sum(b-a for a,b in pauses)),
-                drags=len(drags),drag_limb_s=float(sum(b-a for a,b in drags)),drag_union_s=float(union))
+    return dict(pauses=len(pauses),pause_s=represent(sum(b-a for a,b in pauses)),
+                drags=len(drags),drag_limb_s=represent(sum(b-a for a,b in drags)),drag_union_s=represent(union))
 
 
 def _identity(slot,sample,owner,policy,digest):
-    return dict(schema="beam-trial/1",plan_sha256=digest,animal_id=owner.animal_id,phase=slot.phase,
+    return dict(schema="beam-trial/2",plan_sha256=digest,animal_id=owner.animal_id,phase=slot.phase,
                 ordinal=slot.ordinal,sample_id=sample.sample_id,unit_id=sample.unit_id,
                 original_sha256=sample.original_sha256,split=owner.split,condition=owner.condition,
                 identity_status=sample.identity_status,preparation=sample.preparation,
@@ -127,7 +163,7 @@ def parse_trial(payload,slot,sample,owner,policy,digest):
     summary=dict(**expected,**{k:data[k] for k in DETAILS},source_sha256=sample.source_sha256,
                  terminal=term,status_reason=data["status_reason"],observed=term in OBSERVED,
                  started=None,completed=None,observed_s=None,crossing_s=None,speed_cm_s=None,
-                 release_relative_s=None,trajectory=None)
+                 release_relative_s=None,trajectory=None,comparable_frame_pairs=None)
     if term in ABSENT:
         if any(data[k] is not None for k in DETAILS) or data["steps"] or data["intervals"] or data["frames"]:
             raise ValueError("missing trial contains outcome annotations")
@@ -158,15 +194,17 @@ def parse_trial(payload,slot,sample,owner,policy,digest):
                 or progress is not None or (end-release>=refusal)!=(term=="refused")):
             raise ValueError("invalid non-starter, refusal duration or movement annotations")
     elif (term=="refused" or not release<=start<end or start-release>=refusal or end-start>timeout
-          or term=="timeout" and end-start!=timeout):
+          or term=="timeout" and end-start!=timeout
+          or term in ("incomplete","other_failure") and end-start==timeout):
         raise ValueError("invalid start, completion, refusal or timeout boundary")
     if term=="completed":
-        summary.update(crossing_s=float(end-start),speed_cm_s=_number(float(timed/(end-start))))
-    summary.update(started=start is not None,completed=term=="completed",observed_s=float(end-release),
-                   release_relative_s=float(release-(on if slot.phase=="pre" else off)))
+        summary.update(crossing_s=represent(end-start),speed_cm_s=represent(timed/(end-start)))
+    summary.update(started=start is not None,completed=term=="completed",observed_s=represent(end-release),
+                   release_relative_s=represent(release-(on if slot.phase=="pre" else off)))
     summary.update(_steps(data["steps"],start if start is not None else release,end))
     summary.update(_spans(data["intervals"],start if start is not None else release,end))
     key={k:expected[k] for k in ("animal_id","phase","ordinal","sample_id","unit_id")}
     summary["trajectory"]=frame_summary(data["frames"],identity=key,begin_s=data["release_s"],
                                         stop_s=data["end_s"],max_gap_s=policy.max_gap_s)
+    summary["comparable_frame_pairs"]=_agreement(data,sync,end)
     return summary

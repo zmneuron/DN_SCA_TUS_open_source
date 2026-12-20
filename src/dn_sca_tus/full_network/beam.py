@@ -74,7 +74,8 @@ def read_schedule(path):
 
 def _sources():
     return {f:sha256(Path(__file__).with_name(f).read_bytes()).hexdigest() for f in
-            ("beam.py","beam_trial.py","beam_stats.py","body.py","cohort.py","file_access.py")}
+            ("beam.py","beam_trial.py","beam_stats.py","body.py","cohort.py","file_access.py",
+             "measurements.py","custody.py","spec.py")}
 
 
 def beam_plan(cohort: Cohort, policy: BeamPolicy, slots, *, split: str, action: str):
@@ -113,7 +114,10 @@ def beam_plan(cohort: Cohort, policy: BeamPolicy, slots, *, split: str, action: 
               for i in range(n)]
     if set(expected)!=set(ordered):
         raise ValueError("missing or extra scheduled trials")
-    return dict(schema="beam-plan/1",cohort_sha256=_sha(asdict(cohort)),origin=cohort.evidence_label,
+    return dict(schema="beam-plan/2",cohort_sha256=_sha(asdict(cohort)),origin=cohort.evidence_label,
+                contact="instantaneous_same_foot_beam_support_surface",
+                conflict_rule="quarantine_before_aggregation",sync="relative_upper_bound_s",
+                deadline="completed_or_fall_else_timeout",
                 policy=asdict(policy),split=split,action=action,slots=[ordered[k] for k in expected],
                 endpoint="affected_hind_steps_per_judgeable_hind_step",change="post_minus_pre",
                 estimator="pool_within_animal_phase_then_equal_weight_animal_changes",
@@ -174,7 +178,7 @@ def evaluate_beam(registry: Registry, *, plan: dict, plan_sha256: str, files, ha
             previous[owner.animal_id]=row["end_s"]
         trials.append(row)
     result=summarize(registry.cohort,approved["split"],trials)
-    return dict(schema="external-beam/1",plan_sha256=plan_sha256,registry_sha256=registry.sha256,
+    return dict(schema="external-beam/2",plan_sha256=plan_sha256,registry_sha256=registry.sha256,
                 source_handoff=origin,split=approved["split"],action=approved["action"],
                 declared_origin=approved["origin"],verified_origin=None,
                 independent_videos_verified=False,blinding_verified=False,

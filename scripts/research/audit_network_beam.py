@@ -44,8 +44,8 @@ def step(n,label,time,leg):
 
 def document(spec,slot,animal,plan_hash,shift,front):
     term,labels=spec.split(":")
-    row=dict(schema="beam-trial/1",plan_sha256=plan_hash,**asdict(slot),condition=animal.condition,
-        split=animal.split,original_sha256=digest("synthetic video or absence record "+slot.sample_id),
+    row=dict(schema="beam-trial/2",plan_sha256=plan_hash,**asdict(slot),condition=animal.condition,
+        split=animal.split,original_sha256=digest("synthetic v2 video or absence record "+slot.sample_id),
         evidence_label="synthetic",identity_status="confirmed",preparation="synthetic",
         calibration_sha256=policy().calibration_sha256,annotation_manual_sha256=policy().annotation_manual_sha256,
         terminal=term,status_reason=term if term in ("not_collected","technical_failure","other_failure","incomplete") else None,
@@ -69,7 +69,8 @@ def document(spec,slot,animal,plan_hash,shift,front):
             dict(kind="drag",limb="RH",start_s=start+1,stop_s=start+2)]
     for i,dt in enumerate([0,.1,.4]):
         missing=(animal.animal_id=="C" and i==1)
-        row["frames"].append(dict(**asdict(slot),frame=i,limb="LH",time_s=start+dt,
+        # Motion before the timing line is independent of the scored landing sequence.
+        row["frames"].append(dict(**asdict(slot),frame=i,limb="LH",time_s=float(start-1+Q(str(dt))),
             position_cm=None if missing else i,velocity_cm_s=None if missing else (2,-2,7)[i],
             contact=None if missing else (1,0,1)[i],missing_reason="occlusion" if missing else None))
     return row
@@ -101,7 +102,7 @@ def fixture(folder,*,shift=0,front=True,edit=None,table=TABLE):
         files[slot.sample_id]=path
         sample=Sample(slot.sample_id,slot.animal_id,"beam_trial","synthetic",hash_file(path),
                       "confirmed",unit_id=slot.unit_id,original_sha256=digest(
-                          "synthetic video or absence record "+slot.sample_id))
+                          "synthetic v2 video or absence record "+slot.sample_id))
         sample_rows.append(asdict(sample))
     csvfile(folder/"samples.csv",SAMPLE_HEADER,sample_rows)
     reg=load_registry(folder/"animals.csv",folder/"samples.csv",evidence_label="synthetic")
@@ -126,7 +127,7 @@ def main():
         save(case/"summary.json",result)
         print(name,len(result["trials"]),result["n_registered"],
               result["by_condition"]["H_sham"]["metrics"]["affected_fraction"]["pre"],flush=True)
-    save(folder/"receipt.json",dict(context(__file__,G/"protocol.md",RESEARCH/"cycle_06/behavior_protocol.md",
+    save(folder/"receipt.json",dict(context(__file__,G/"protocol.md",G/"agreement_protocol.md",RESEARCH/"cycle_06/behavior_protocol.md",
             Path(__file__).with_name("audit_network_conditional.py")),
             cases=cases,origin="synthetic",generated_gait=False,measured_videos=0))
     index(folder)
