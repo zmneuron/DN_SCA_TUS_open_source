@@ -1,0 +1,13 @@
+gate half 3750 2e-323 1.5e-323 0.0 ArithmeticError: inconsistent source observations: external schedule and alpha history
+gate half 3755 1e-323 0.0 0.0 pass
+gate half 3760 5e-324 0.0 0.0 pass
+gate half 3765 0.0 0.0 0.0 pass
+MP half 3780 2e-323 1.5e-323 0.0 ValueError: terminal projection: inconsistent delivered_alpha_area_nS_ms
+MP half 3785 1e-323 0.0 0.0 pass
+MP half 3790 5e-324 0.0 0.0 pass
+MP half 3795 0.0 0.0 0.0 pass
+MR sample
+710000 7.07217938176375e-309 7.072179381917484e-309 7.07217938191607e-309 pass
+720000 3.210764472e-313 3.21076445465e-313 3.21076447204e-313 ValueError: terminal projection: inconsistent delivered_peak_sum_nS
+725000 2.163396083e-315 2.16339662e-315 2.16339604e-315 ValueError: terminal projection: inconsistent delivered_peak_sum_nS
+queue 208412 6.237704524734897e-05 0.9999993762297421

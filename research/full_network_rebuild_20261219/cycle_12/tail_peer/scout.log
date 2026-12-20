@@ -1,0 +1,45 @@
+tau Lat_E_L 1.2
+tau Lat_I_local_L 1.2
+tau Lat_I_NO_L 3.64
+tau MF_L 2
+tau IO_L 1.0
+tau PC_L 1.1
+tau CFA_L23E_R 1
+PASS BUT FALSE 0.2 0.05 750.0 3001 ref 5e-324 native 0.0 gate 0.0 g_end 1e-323
+PASS BUT FALSE 0.2 0.05 751.0 3005 ref 5e-324 native 0.0 gate 0.0 g_end 1e-323
+PASS BUT FALSE 0.2 0.025 750.0 6001 ref 5e-324 native 0.0 gate 0.0 g_end 2e-323
+PASS BUT FALSE 0.2 0.025 751.0 6009 ref 5e-324 native 0.0 gate 0.0 g_end 2e-323
+PASS BUT FALSE 0.5 0.1 751.0 3756 ref 5e-324 native 0.0 gate 0.0 g_end 1e-323
+PASS BUT FALSE 0.5 0.05 750.0 7501 ref 2e-323 native 0.0 gate 0.0 g_end 2.5e-323
+PASS BUT FALSE 0.5 0.05 751.0 7511 ref 5e-324 native 0.0 gate 0.0 g_end 2.5e-323
+PASS BUT FALSE 0.5 0.05 752.0 7521 ref 5e-324 native 0.0 gate 0.0 g_end 2.5e-323
+PASS BUT FALSE 0.5 0.025 750.0 15001 ref 2e-323 native 0.0 gate 0.0 g_end 5e-323
+PASS BUT FALSE 0.5 0.025 751.0 15021 ref 5e-324 native 0.0 gate 0.0 g_end 5e-323
+PASS BUT FALSE 0.5 0.025 752.0 15041 ref 5e-324 native 0.0 gate 0.0 g_end 5e-323
+PASS BUT FALSE 0.75 0.1 751.0 5633 ref 1e-323 native 0.0 gate 0.0 g_end 2e-323
+PASS BUT FALSE 0.75 0.1 752.0 5641 ref 5e-324 native 0.0 gate 0.0 g_end 2e-323
+PASS BUT FALSE 0.75 0.05 750.0 11251 ref 3e-323 native 0.0 gate 0.0 g_end 3.5e-323
+PASS BUT FALSE 0.75 0.05 751.0 11266 ref 1e-323 native 0.0 gate 0.0 g_end 3.5e-323
+PASS BUT FALSE 0.75 0.05 752.0 11281 ref 5e-324 native 0.0 gate 0.0 g_end 3.5e-323
+PASS BUT FALSE 0.75 0.025 750.0 22501 ref 3e-323 native 0.0 gate 0.0 g_end 7.4e-323
+PASS BUT FALSE 0.75 0.025 751.0 22531 ref 1e-323 native 0.0 gate 0.0 g_end 7.4e-323
+PASS BUT FALSE 0.75 0.025 752.0 22561 ref 5e-324 native 0.0 gate 0.0 g_end 7.4e-323
+real 1.0 8650 2.16677211949117e-310 2.16677211949285e-310 2.166772119502e-310 pass
+real 1.0 8750 5.268390059e-314 5.2683900667e-314 5.2683901685e-314 ArithmeticError: inconsistent source observations: external schedule and alpha history
+real 1.0 8950 3.113e-321 3.3e-321 1.48e-321 ArithmeticError: inconsistent source observations: external schedule and alpha history
+real 1.0 9000 5e-323 4.94e-322 0.0 ArithmeticError: inconsistent source observations: external schedule and alpha history
+real 1.0 9600 0.0 4.94e-322 0.0 ArithmeticError: inconsistent source observations: external schedule and alpha history
+real 1000000000000000.0 8650 2.1667721194911497e-295 2.1667721194921944e-295 2.1667721195019895e-295 pass
+real 1000000000000000.0 8750 5.268390058776631e-299 5.268390058779193e-299 5.268390168467975e-299 ArithmeticError: inconsistent source observations: external schedule and alpha history
+real 1000000000000000.0 8950 3.11342794581332e-306 3.1134279458148716e-306 1.4821969375237396e-306 ArithmeticError: inconsistent source observations: external schedule and alpha history
+real 1000000000000000.0 9000 4.853945106052958e-308 4.85394510605539e-308 0.0 ArithmeticError: inconsistent source observations: external schedule and alpha history
+real 1000000000000000.0 9600 0.0 4.94e-322 0.0 ArithmeticError: inconsistent source observations: external schedule and alpha history
+two 8600 1.389502304009873e-308 1.389502304010551e-308 1.686863238696874e-307 1.8258134690979293e-307 1.8258134690979416e-307 pass
+two 8750 5.268390059e-314 5.2683900667e-314 6.39623654676e-313 6.92307555343e-313 6.9230755524e-313 ArithmeticError: inconsistent source observations: merged peak or area
+two 8950 3.113e-321 3.3e-321 3.7836e-320 4.1136e-320 4.0923e-320 ArithmeticError: inconsistent source observations: merged peak or area
+two 9000 5e-323 4.94e-322 8.8e-322 1.374e-321 9.24e-322 ArithmeticError: inconsistent source observations: merged peak or area
+two 9100 0.0 4.94e-322 4.94e-322 9.9e-322 4.94e-322 ArithmeticError: inconsistent source observations: merged peak or area
+two 9600 0.0 4.94e-322 4.94e-322 9.9e-322 4.94e-322 ArithmeticError: inconsistent source observations: merged peak or area
+fast 1 9.59787203373087e-134 9.59787203373061e-134 9.59787203373061e-134 pass
+fast 2 1.7836179227053596e-298 1.7836179227052629e-298 0.0 ArithmeticError: inconsistent source observations: external schedule and alpha history
+fast 3 0.0 0.0 0.0 pass

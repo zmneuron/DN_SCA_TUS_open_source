@@ -5,6 +5,7 @@ import math
 import numpy as np
 
 from .ports import COMPONENTS, FIELDS, port_endpoints
+from .terminal import _alpha_weights
 
 SOURCES = ("graph", "injected", "surrogate")
 RAW_PORTS = (*COMPONENTS, "latin")
@@ -58,14 +59,11 @@ def _gate_stats(schedule, start, stop, tau):
     gaps = np.diff(current).astype(float)
     area = 0.
     if np.any(ticks<stop):
-        age = np.arange(1,stop+1)*schedule.dt_ms/tau
-        kernel = age*np.exp(1.-age)*schedule.dt_ms
-        # Suffix sums preserve a small late tail after a long prehistory.
-        suffix = np.r_[np.cumsum(kernel[::-1])[::-1],0.]
         kept = ticks<stop
-        at = ticks[kept]
-        weights = suffix[np.maximum(start-at,0)] - suffix[stop-at]
-        area = math.fsum(peaks[kept]*weights)
+        # A difference of two long suffixes destroys the first right-edge
+        # sample of a weak, recent event. Evaluate the finite interval directly.
+        weights,_ = _alpha_weights(ticks[kept],schedule.dt_ms,tau,start,stop,extended=True)
+        area = float(np.sum(peaks[kept].astype(np.longdouble)*weights))
     return np.array([len(current),math.fsum(peaks[window]),area,
                      current[-1] if current.size else 0,math.fsum(gaps),math.fsum(gaps*gaps),
                      np.max(peaks[window],initial=0.)])

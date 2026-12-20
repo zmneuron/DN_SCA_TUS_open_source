@@ -1,0 +1,24 @@
+gate 5 3.0777804646738187 3.0777804646738227 3.0777804646738187 3.0777804646738187 pass
+gate 8400 2.3490662170344094e-301 2.3490662170355226e-301 2.3490662170344073e-301 2.3490662170343833e-301 pass
+gate 8550 8.910265861468654e-307 8.91026586147296e-307 8.910265861468681e-307 8.910265861468569e-307 pass
+gate 8650 2.16677211949117e-310 2.16677211949285e-310 2.166772119502e-310 2.16677211931563e-310 pass
+gate 8750 5.268390059e-314 5.2683900667e-314 5.2683901685e-314 5.2683895494e-314 ArithmeticError: inconsistent source observations: external schedule and alpha history
+gate 8850 1.280814e-317 1.280818e-317 1.2808316e-317 1.2803024e-317 ArithmeticError: inconsistent source observations: external schedule and alpha history
+gate 8950 3.113e-321 3.3e-321 1.48e-321 0.0 ArithmeticError: inconsistent source observations: external schedule and alpha history
+gate 9000 5e-323 4.94e-322 0.0 0.0 ArithmeticError: inconsistent source observations: external schedule and alpha history
+gate 9050 0.0 4.94e-322 0.0 0.0 ArithmeticError: inconsistent source observations: external schedule and alpha history
+gate 9100 0.0 4.94e-322 0.0 0.0 ArithmeticError: inconsistent source observations: external schedule and alpha history
+gate 9600 0.0 4.94e-322 0.0 0.0 ArithmeticError: inconsistent source observations: external schedule and alpha history
+gate 12000 0.0 4.94e-322 0.0 0.0 ArithmeticError: inconsistent source observations: external schedule and alpha history
+MP 5 2.7026665602430175 2.702666560243014 2.7026665602430184 pass
+MP 7200 8.370655184241975e-309 8.370655184238595e-309 8.370655184246555e-309 pass
+MP 7300 3.8532038059e-313 3.8532038063e-313 3.8532037462e-313 ValueError: terminal projection: inconsistent delivered_alpha_area_nS_ms
+MP 7400 1.773383e-317 1.773384e-317 1.774772e-317 ValueError: terminal projection: inconsistent delivered_alpha_area_nS_ms
+MP 7500 8.15e-322 1.13e-321 0.0 ValueError: terminal projection: inconsistent delivered_alpha_area_nS_ms
+MP 7600 0.0 4.94e-322 0.0 ValueError: terminal projection: inconsistent delivered_alpha_area_nS_ms
+MP 7900 0.0 4.94e-322 0.0 ValueError: terminal projection: inconsistent delivered_alpha_area_nS_ms
+MP 8000 0.0 4.94e-322 0.0 ValueError: terminal projection: inconsistent delivered_alpha_area_nS_ms
+MR 725000 2.163396083e-315 2.16339662e-315 2.16339604e-315 7.8144969e-316 7.8144951e-316 ValueError: terminal projection: inconsistent delivered_peak_sum_nS
+MR 734000 2.66983e-319 2.7233e-319 2.6699e-319 9.837e-320 9.644e-320 ValueError: terminal projection: inconsistent delivered_peak_sum_nS
+MR 750000 0.0 6.7687e-320 0.0 2.4703e-320 0.0 ValueError: terminal projection: inconsistent delivered_peak_sum_nS
+MR 800000 0.0 6.7687e-320 0.0 2.4703e-320 0.0 ValueError: terminal projection: inconsistent delivered_peak_sum_nS

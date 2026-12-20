@@ -1,0 +1,50 @@
+{
+  "total_cases": 35,
+  "additional_cases": 4,
+  "original_rejected": 21,
+  "wide_checks": 78,
+  "wide_same_rounded": 78,
+  "wide_close": 78,
+  "wide_positive": 78
+}
+{'cells': 2576, 'delay_ms': 13, 'max_slots': 208412, 'lower_step_bound': 6.237704524734598e-05, 'rate_tau': 100, 'rate_upper_bound': 0.9999993762297421, 'tiny_dt_math': 1e-15, 'tiny_dt_rate': 1.0, 'ticks_check': 'ValueError: invalid or unrepresentable time in ms', 'standalone_rate': 'ValueError: terminal projection: unresolvable rate clock', 'alpha_clock': [{'dt': 0.1, 'tau': 1000000000000000.0, 'h': 1.0, 'q': 0.9999999999999999, 'ok': True}, {'dt': 0.1, 'tau': 1000000000000000.0, 'h': 0.5, 'q': 1.0, 'ok': False}, {'dt': 0.1, 'tau': 1e+16, 'h': 1.0, 'q': 1.0, 'ok': False}, {'dt': 0.1, 'tau': 1e+16, 'h': 0.5, 'q': 1.0, 'ok': False}]}
+{'start': 9036, 'stop': 9136, 'unit': '4.940656458412465441765687928682213723650598026143247644255856825006755072702087518652998363616359923797965646954457177309266567103559397963987747960107818781263007131903114045278458171678489821036887186360569987307230500063874091535649843873124733972731696151400317153853980741262385655911710266585566867681870395603106249319452715914924553293054565444011274801297099995419319894090804165633245247571478690147267801593552386115501348035264934720193790268107107491703332226844753335720832431936092382893458368060106011506169809753078342277318329247904982524730776375927247874656084778203734469699533647017972677717585125660551199131504891101451037862738167250955837389733598993664809941164205702637090279242767544565229087538682506419718265533447265625E-324', 'right': '2.4262911987443036671088746485461417768472605818684988074024225935400936971970269584798313527242876979576566386E-324', 'individual': 0.0, 'sum_individual': 0.0, 'merged': 5e-324, 'wide_merged': 5e-324}
+gate 5 1.2 1.0 1 False 3.0777804646738187 3.0777804646738227 3.0777804646738187 3.0777804646738187 pass
+gate 8400 1.2 1.0 1 False 2.3490662170344094e-301 2.3490662170355226e-301 2.3490662170344073e-301 2.3490662170344094e-301 pass
+gate 8650 1.2 1.0 1 False 2.16677211949117e-310 2.16677211949285e-310 2.166772119502e-310 2.16677211949117e-310 pass
+gate 8750 1.2 1.0 1 False 5.268390059e-314 5.2683900667e-314 5.2683901685e-314 5.268390059e-314 ArithmeticError: inconsistent source observations: external schedule and alpha history
+gate 8950 1.2 1.0 1 False 3.113e-321 3.3e-321 1.48e-321 3.113e-321 ArithmeticError: inconsistent source observations: external schedule and alpha history
+gate 9000 1.2 1.0 1 False 5e-323 4.94e-322 0.0 5e-323 ArithmeticError: inconsistent source observations: external schedule and alpha history
+gate 9600 1.2 1.0 1 False 0.0 4.94e-322 0.0 0.0 ArithmeticError: inconsistent source observations: external schedule and alpha history
+gate 3755 0.5 1.0 1 False 1e-323 0.0 0.0 1e-323 pass
+gate 3760 0.5 1.0 1 False 5e-324 0.0 0.0 5e-324 pass
+gate 3765 0.5 1.0 1 False 0.0 0.0 0.0 0.0 pass
+gate 8750 1.2 1000000000000000.0 1 False 5.268390058776631e-299 5.268390058779193e-299 5.268390168467975e-299 5.268390058776631e-299 ArithmeticError: inconsistent source observations: external schedule and alpha history
+gate 8950 1.2 1000000000000000.0 1 False 3.11342794581332e-306 3.1134279458148716e-306 1.4821969375237396e-306 3.11342794581332e-306 ArithmeticError: inconsistent source observations: external schedule and alpha history
+gate 9000 1.2 1000000000000000.0 1 False 4.853945106052958e-308 4.85394510605539e-308 0.0 4.853945106052958e-308 ArithmeticError: inconsistent source observations: external schedule and alpha history
+gate 8600 1.2 1.0 1 True 1.389502304009873e-308 1.389502304010551e-308 1.3895023040100106e-308 1.389502304009873e-308 pass
+gate 8750 1.2 1.0 1 True 5.268390059e-314 5.2683900667e-314 5.2683901685e-314 5.268390059e-314 ArithmeticError: inconsistent source observations: external schedule and alpha history
+gate 9000 1.2 1.0 1 True 5e-323 4.94e-322 0.0 5e-323 ArithmeticError: inconsistent source observations: external schedule and alpha history
+gate 9100 1.2 1.0 1 True 0.0 4.94e-322 0.0 0.0 ArithmeticError: inconsistent source observations: external schedule and alpha history
+gate 8750 1.2 1.0 0 False 5.268390059e-314 5.2683900667e-314 5.2683901685e-314 5.268390059e-314 ArithmeticError: inconsistent source observations: external schedule and alpha history
+gate 9000 1.2 1.0 0 False 5e-323 4.94e-322 0.0 5e-323 ArithmeticError: inconsistent source observations: external schedule and alpha history
+gate 9600 1.2 1.0 0 False 0.0 4.94e-322 0.0 0.0 ArithmeticError: inconsistent source observations: external schedule and alpha history
+MP 5 1.0 1.0 1 2.7026665602430175 2.702666560243014 2.7026665602430184 2.7026665602430175 pass
+MP 7200 1.0 1.0 1 8.370655184241975e-309 8.370655184238595e-309 8.370655184246555e-309 8.370655184241975e-309 pass
+MP 7300 1.0 1.0 1 3.8532038059e-313 3.8532038063e-313 3.8532037462e-313 3.8532038059e-313 ValueError: terminal projection: inconsistent delivered_alpha_area_nS_ms
+MP 7400 1.0 1.0 1 1.773383e-317 1.773384e-317 1.774772e-317 1.773383e-317 ValueError: terminal projection: inconsistent delivered_alpha_area_nS_ms
+MP 7500 1.0 1.0 1 8.15e-322 1.13e-321 0.0 8.15e-322 ValueError: terminal projection: inconsistent delivered_alpha_area_nS_ms
+MP 7600 1.0 1.0 1 0.0 4.94e-322 0.0 0.0 ValueError: terminal projection: inconsistent delivered_alpha_area_nS_ms
+MP 3785 0.5 1.0 1 1e-323 0.0 0.0 1e-323 pass
+MP 3790 0.5 1.0 1 5e-324 0.0 0.0 5e-324 pass
+MP 3795 0.5 1.0 1 0.0 0.0 0.0 0.0 pass
+MR 10000 1.0 1.0 1 7.172831025821062e-05 7.17283102582321e-05 7.172831025823244e-05 7.172831025821062e-05 pass
+MR 710000 1.0 1.0 1 7.07217938176375e-309 7.072179381917484e-309 7.07217938191607e-309 7.07217938176375e-309 pass
+MR 720000 1.0 1.0 1 3.210764472e-313 3.21076445465e-313 3.21076447204e-313 3.210764472e-313 ValueError: terminal projection: inconsistent delivered_peak_sum_nS
+MR 725000 1.0 1.0 1 2.163396083e-315 2.16339662e-315 2.16339604e-315 2.163396083e-315 ValueError: terminal projection: inconsistent delivered_peak_sum_nS
+MR 734000 1.0 1.0 1 2.66983e-319 2.7233e-319 2.6699e-319 2.66983e-319 ValueError: terminal projection: inconsistent delivered_peak_sum_nS
+MR 750000 1.0 1.0 1 0.0 6.7687e-320 0.0 0.0 ValueError: terminal projection: inconsistent delivered_peak_sum_nS
+unlabelled 9000 5.9e-322 8.8e-322 pass
+unlabelled 9600 0.0 4.94e-322 pass
+late 0.002 2.985482062921731e-06 2.9854820624564127e-06 ArithmeticError: inconsistent source observations: external schedule and alpha history
+late 0.01 7.44731942260344e-05 7.44731942265986e-05 pass

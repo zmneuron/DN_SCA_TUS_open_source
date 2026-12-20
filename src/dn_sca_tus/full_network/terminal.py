@@ -155,21 +155,28 @@ def _sources(mass, initial, mode, step, tau, split):
             y[b:] = running*np.power(d,np.arange(1,len(mass)-b+1))
     return initial_peaks,old,new
 
-def _alpha_weights(at,step,tau,start,stop):
+def _alpha_weights(at,step,tau,start,stop,*,extended=False):
     """Sum and integrate from the later of the impulse or the recording start.
 
     For alpha(x)=e*x*exp(-x), x measured in time constants, use the finite
     geometric first moment. Computing two long cumulative areas and subtracting
     them would suppress small but positive pre-window tails.
     """
-    z = step/tau
-    q = math.exp(-z)
-    p = -math.expm1(-z)
-    _require(0.<q<1. and z*q>0., "unresolved projection decay")
+    # Extended exponents are needed *before* weighting a late impulse. For
+    # example, exp(-750) may round to zero even if 750*exp(-750) does not.
     offset = np.maximum(start-at,0)
-    n = (stop-at)-offset
-    a,u = offset*z,n*z
-    scale = math.e*np.exp(-a)
+    wide = bool(np.any(offset*(step/tau)>600))
+    if wide:
+        _require(np.finfo(np.longdouble).minexp<-2048,"extended exponent range unavailable")
+    kind = np.longdouble if wide else np.float64
+    z = kind(step)/kind(tau)
+    q = np.exp(-z)
+    p = -np.expm1(-z)
+    _require(0.<q<1. and z*q>0., "unresolved projection decay")
+    n = ((stop-at)-offset).astype(kind)
+    a,u = offset.astype(kind)*z,n*z
+    with np.errstate(under="ignore"):
+        scale = np.exp(1-a)
     vanished = -np.expm1(-u)
     # b(u)=1-(1+u) exp(-u), with a near-zero expansion of integral x exp(-x).
     b = vanished-u*np.exp(-u)
@@ -180,17 +187,20 @@ def _alpha_weights(at,step,tau,start,stop):
     extra = z-p if z>=.01 else z*z*(.5+z*(-1/6+z*(1/24+z*(-1/120+z*(1/720-z/5040)))))
     exact = tau*scale*(a*vanished+b)
     right = step*scale*(q/p)*(a*vanished+(z/p)*(b+n*extra*np.exp(-u)))
-    return right,exact
+    if extended:
+        return right,exact
+    return right.astype(float),exact.astype(float)
 
 
 def _measure(parts,step,tau,start,stop):
     values = {}
     for name,peaks in zip(("initial","before","within"),parts):
         at = np.flatnonzero(peaks)
-        right,exact = _alpha_weights(at,step,tau,start,stop)
+        right,exact = _alpha_weights(at,step,tau,start,stop,extended=True)
+        weights = peaks[at].astype(np.longdouble,copy=False)
         totals = dict(delivered_peak_nS=float(peaks[start:].sum()),
-                      area_right_nS_ms=float(np.sum(right*peaks[at])),
-                      area_exact_nS_ms=float(np.sum(exact*peaks[at])))
+                      area_right_nS_ms=float(np.sum(right*weights)),
+                      area_exact_nS_ms=float(np.sum(exact*weights)))
         _require(all(math.isfinite(v) and v>=0 for v in totals.values()), "invalid area")
         values[name] = totals
     return values
