@@ -1,0 +1,16 @@
+cycle_07/figure_01/integration.pdf 231 193 False
+cycle_07/figure_02/integration.pdf 224 191 False
+cycle_07/detection_figure_01/detection.pdf 250 233 False
+cycle_09/figures_02/beam/beam.pdf 290 273 False
+cycle_09/figures_02/motor/motor.pdf 220 206 False
+cycle_09/figures_02/clock/clock.pdf 168 162 False
+Traceback (most recent call last):
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/check_network_pdf.py", line 68, in <module>
+    main()
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/check_network_pdf.py", line 52, in main
+    row=check(path,out)
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/check_network_pdf.py", line 31, in check
+    with (out/proof).open("xb") as stream:
+  File "/root/work/DN_SCA_TUS_open_source/.venv/lib/python3.10/pathlib.py", line 1119, in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+FileExistsError: [Errno 17] File exists: 'research/full_network_rebuild_20261219/cycle_09/glyphs_01/beam-beam.png'

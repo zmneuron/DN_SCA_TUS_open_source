@@ -1,6 +1,5 @@
 """Open actual PDFs and test Chinese ink inside text boxes separately from Unicode extraction."""
 import argparse
-import json
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
@@ -27,7 +26,7 @@ def check(file, out):
         fonts=[dict(name=name,header=doc.extract_font(ref)[3][:4].hex()) for ref,_,_,name,*_ in page.get_fonts()]
         svg=file.with_suffix(".svg")
         num_labels=len(ET.parse(svg).findall(".//{http://www.w3.org/2000/svg}text")) if svg.exists() else 0
-        proof=file.parent.name+"-"+file.stem+".png"
+        proof="-".join(file.resolve().relative_to(RESEARCH).with_suffix("").parts)+".png"
         with (out/proof).open("xb") as stream:
             stream.write(page.get_pixmap(dpi=147,alpha=False).tobytes("png"))
         return dict(source_sha256=hash_file(file), min_pt=min(s["size"] for s in spans), pdf_runs=len(spans),
