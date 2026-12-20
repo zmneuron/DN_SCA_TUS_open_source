@@ -70,8 +70,8 @@ def integration(folder):
         vals=[]
         for r in rows:
             y=None if r["rejected_step"] is not None else r["max_error_DOP853_mV"]
-            if y is not None and y<=0:
-                raise ValueError("log display requires positive error")
+            if y is not None and not 0 < y < np.inf:
+                raise ValueError("log display requires finite, strictly positive error")
             vals.append(y)
             pressure_rows.append([solver,r["dt_ms"],r["rejected_step"],y])
         a.plot(range(4),vals,color=col,marker=mark,ms=3.5,lw=1.15)
@@ -190,7 +190,7 @@ def detection(folder):
     d.legend(ncol=2,prop=legend_font(6.15),loc="upper center",handlelength=1,handletextpad=.4,columnspacing=1)
     write(folder/"two_shams.csv",["case",*ORDER],rows)
     text(fig,.045,.095,"a   各参考脉冲可由一次 20 pA 或四次同步 5 pA 构成，两种情形的比较端均为四次 20 pA。")
-    text(fig,.045,.062,"b   每个阈值含三个采样率和四个起始相位，横向错开显示。   c   阴性对照中漂移触发误检。")
+    text(fig,.045,.062,"b   每个阈值含三个采样率和四个起始相位，横向错开显示。   c   无源事件时漂移触发误检。")
     text(fig,.045,.029,"d   两份合成记录来自不同登记个体和分区，均未施加声刺激。")
     return fig,src
 
