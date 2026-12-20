@@ -1,0 +1,36 @@
+{
+  "biological_validation": false,
+  "by_epoch": {
+    "0": {
+      "adjacent_gap": 0,
+      "adjacent_overlap": 0,
+      "future_leaks": 0,
+      "joint_accepted": 65,
+      "joint_mismatch": 0,
+      "joint_rejected": 0,
+      "pair_accepted": 65,
+      "pair_out_of_bound": 0,
+      "pair_rejected": 0,
+      "request_wrong": 0,
+      "start_wrong": 0
+    },
+    "4200000": {
+      "adjacent_gap": 5,
+      "adjacent_overlap": 16,
+      "future_leaks": 12,
+      "joint_accepted": 59,
+      "joint_mismatch": 12,
+      "joint_rejected": 6,
+      "pair_accepted": 54,
+      "pair_out_of_bound": 12,
+      "pair_rejected": 11,
+      "request_wrong": 14,
+      "start_wrong": 16
+    }
+  },
+  "commit": "582617f19eeced6cace28e1689ad1b16ffc747eb",
+  "manual_checks": true,
+  "network_runs": 0,
+  "numpy": "1.26.4",
+  "python": "3.10.12 | packaged by conda-forge | (main, Jun 23 2023, 22:28:59) [GCC 12.3.0]"
+}

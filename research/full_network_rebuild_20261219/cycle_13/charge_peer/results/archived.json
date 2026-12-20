@@ -1,0 +1,97 @@
+{
+  "native_01": {
+    "checked_arrays": {
+      "events": "2261fdbb6901e661b16e37598069df972881780cc42e0548338d8d3e04064541",
+      "excluded": "9482186f8a143b1d93461ab3681e1e33b4decf461c1d037832b2c69e84a30fa2",
+      "planned": "1e399a93774c4a3ebad06a7fa877c503f18c2ffb0c24b1d834ef24ff011283b1",
+      "received": "1e399a93774c4a3ebad06a7fa877c503f18c2ffb0c24b1d834ef24ff011283b1",
+      "source": "b7e35c8db5c0e17116bd362733db9c6153d9eb454df87d4052d544f9c006b1c8"
+    },
+    "errors_pA_ms": {
+      "applied_absolute_pA_ms": -7.450580596923829e-10,
+      "applied_inward_pA_ms": -3.7252902984619143e-10,
+      "pending": 0.0,
+      "raw_absolute_sum": -7.436028681695461e-10,
+      "raw_signed_sum": -3.739842213690281e-10,
+      "refractory_excluded_absolute_pA_ms": 1.4551915228366853e-12,
+      "refractory_excluded_inward_pA_ms": -1.4551915228366853e-12,
+      "scheduled": -7.450580596923829e-10,
+      "source_signed": 7.450580596923829e-10
+    },
+    "exact_group_charges": {
+      "applied_absolute_pA_ms": "83980247/10",
+      "applied_inward_pA_ms": "-167620493/20",
+      "refractory_excluded_absolute_pA_ms": "1020003/20",
+      "refractory_excluded_inward_pA_ms": "-1020003/20"
+    },
+    "exceeded": [],
+    "mask_indices": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "n_events": 8447,
+    "native": {
+      "applied_absolute_pA_ms": 8398024.7,
+      "applied_inward_pA_ms": -8381024.65,
+      "refractory_excluded_absolute_pA_ms": 51000.15,
+      "refractory_excluded_inward_pA_ms": -51000.15
+    },
+    "target_ticks": [
+      2
+    ]
+  },
+  "native_before_01": {
+    "checked_arrays": {
+      "events": "2261fdbb6901e661b16e37598069df972881780cc42e0548338d8d3e04064541",
+      "excluded": "9482186f8a143b1d93461ab3681e1e33b4decf461c1d037832b2c69e84a30fa2",
+      "planned": "1e399a93774c4a3ebad06a7fa877c503f18c2ffb0c24b1d834ef24ff011283b1",
+      "received": "1e399a93774c4a3ebad06a7fa877c503f18c2ffb0c24b1d834ef24ff011283b1",
+      "source": "b7e35c8db5c0e17116bd362733db9c6153d9eb454df87d4052d544f9c006b1c8"
+    },
+    "errors_pA_ms": {
+      "applied_absolute_pA_ms": 1.1175870895385742e-09,
+      "applied_inward_pA_ms": -3.7252902984619143e-10,
+      "pending": 0.0,
+      "raw_absolute_sum": 1.119042281061411e-09,
+      "raw_signed_sum": -3.739842213690281e-10,
+      "refractory_excluded_absolute_pA_ms": 1.4551915228366853e-12,
+      "refractory_excluded_inward_pA_ms": -1.4551915228366853e-12,
+      "scheduled": -7.450580596923829e-10,
+      "source_signed": 7.450580596923829e-10
+    },
+    "exact_group_charges": {
+      "applied_absolute_pA_ms": "83980247/10",
+      "applied_inward_pA_ms": "-167620493/20",
+      "refractory_excluded_absolute_pA_ms": "1020003/20",
+      "refractory_excluded_inward_pA_ms": "-1020003/20"
+    },
+    "exceeded": [
+      "applied_absolute_pA_ms",
+      "raw_absolute_sum"
+    ],
+    "mask_indices": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "n_events": 8447,
+    "native": {
+      "applied_absolute_pA_ms": 8398024.700000001,
+      "applied_inward_pA_ms": -8381024.65,
+      "refractory_excluded_absolute_pA_ms": 51000.15,
+      "refractory_excluded_inward_pA_ms": -51000.15
+    },
+    "target_ticks": [
+      2
+    ]
+  },
+  "scope": "paired archived p994 only, no new simulation",
+  "unchanged_arrays": true
+}
