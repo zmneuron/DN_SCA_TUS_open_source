@@ -45,18 +45,18 @@ def verify_vector(actual, expected, identifier, exact=False):
     return high
 
 
-def backend():
+def backend(source=INPUT):
     graph_id,groups,links,edges,paths=audit.read_graph()
     manifest=json.loads((SOURCE/"manifest_v2.json").read_text())
     config=json.loads((SOURCE/"backend/neural_parameters.json").read_text())
-    inv=json.loads((INPUT/"backend_inventory.json").read_text())
+    inv=json.loads((source/"backend_inventory.json").read_text())
     require(inv["contract"]["topology_sha256"]==graph_id and inv["pathways"]==paths and
             inv["manifest_sha256"]==hash_file(SOURCE/"manifest_v2.json") and
-            inv["parameter_archive_sha256"]==hash_file(INPUT/"backend.npz"),"inventory refs")
+            inv["parameter_archive_sha256"]==hash_file(source/"backend.npz"),"inventory refs")
     require(inv["population_counts"]=={k:len(v) for k,v in groups.items() if k!="total"} and
             (inv["dynamic_backend_cells"],inv["dynamic_backend_edges"],inv["dynamic_backend_pathways"],
              inv["registered_core_edges"])==(2576,70876,50,46540),"inventory counts")
-    with np.load(INPUT/"backend.npz",allow_pickle=False) as net:
+    with np.load(source/"backend.npz",allow_pickle=False) as net:
         require(np.array_equal(net["edges"],edges),"delay or edge drift")
         fp=net["fp"]
         native=net["paths"]
@@ -291,13 +291,18 @@ def endpoints(events,arrays,grouped,h,actual):
     return max(errors)
 
 
-def run(out):
-    nfiles={k.name:audit.verify_inputs(k,v) for k,v in DIGESTS.items()}
-    graph,groups,links,edge_rows,net,inv=backend()
+def run(out,source=INPUT,digest=DIGESTS[INPUT]):
+    source=source.resolve()
+    require(source==INPUT or source not in DIGESTS,"unrelated archived input")
+    locks = {OLD:DIGESTS[OLD],MOTOR:DIGESTS[MOTOR],source:digest}
+    nfiles={k.name:audit.verify_inputs(k,v) for k,v in locks.items()}
+    graph,groups,links,edge_rows,net,inv=backend(source)
     write_table(out/"pathways.csv",edge_rows)
     motor=positive_control()
     write_table(out/"motor.csv",motor)
-    smoke=json.loads((INPUT/"smoke_receipts.json").read_text())
+    smoke=json.loads((source/"smoke_receipts.json").read_text())
+    require(smoke["git_base"]==inv["git_base"] and smoke["source_sha256"]==inv["source_sha256"],
+            "different entry and inventory revisions")
     require(smoke["all_computed"] and not smoke["failures"] and not smoke["animal_count"]
             and not smoke["biological_validation"], "input batch")
     require(smoke["source_sha256"][str(PLANS[0].relative_to(RESEARCH.parents[1]))]==hash_file(PLANS[0]),
@@ -325,7 +330,7 @@ def run(out):
                             "unexpected model changes")
                     for field in ("effective_synapses_sha256","effective_cells_sha256"):
                         require(row["graph"][field]==inv["contract"][field],"effective parameters changed")
-                    payload=INPUT/(key+".npz")
+                    payload=source/(key+".npz")
                     require(row["archive_sha256"]==hash_file(payload), "wrong array linkage")
                     with np.load(payload,allow_pickle=False) as data:
                         arrays={k:data[k] for k in data.files}
@@ -366,7 +371,8 @@ def run(out):
     write_table(out/"arrivals.csv",paths)
     write_table(out/"pairs.csv",pairs)
     summary=dict(context(__file__,analytical.__file__,audit.__file__,util.__file__,*PLANS,
-                      *(s/"sha256.json" for s in DIGESTS)), input_files=nfiles, source_commit=smoke["git_base"],
+                      *(s/"sha256.json" for s in locks)), input_files=nfiles, source_commit=smoke["git_base"],
+            source_fingerprint=digest,
             archived_graph_digest=audit.ARCHIVE_DIGEST, simulations_executed=0,
             independent_of_native_solver=True, motor_handoff_exercised_against_independent_bins=True,
             legacy_event_matches=sum(r["legacy_exact"] is True for r in rows),
@@ -383,4 +389,12 @@ def run(out):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output",required=True,type=Path)
-    run(fresh(p.parse_args().output))
+    p.add_argument("--source",type=Path)
+    p.add_argument("--sha256")
+    args=p.parse_args()
+    if (args.source is None)!=(args.sha256 is None):
+        p.error("provide --source and --sha256 together")
+    if args.source is None:
+        run(fresh(args.output))
+    else:
+        run(fresh(args.output),args.source,args.sha256)

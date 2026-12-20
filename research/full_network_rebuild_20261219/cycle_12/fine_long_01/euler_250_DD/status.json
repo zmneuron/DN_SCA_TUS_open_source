@@ -1,0 +1,58 @@
+{
+  "solver": "euler",
+  "dt_ms": 0.025,
+  "state": "DD",
+  "events": 479948,
+  "previous_events": 479948,
+  "raster_sha256": "09a1e6e35765fdf9e28f451f849e8ed85dd34c800e2d7c8b063912667936c718",
+  "first_difference": null,
+  "observations": {
+    "arrivals": {
+      "values": 41216,
+      "byte_changes": 0,
+      "violations": 0,
+      "max_scaled": 0.0,
+      "max_relative_nonzero": 0.0,
+      "max_absolute": 0.0,
+      "presence_changes": 0,
+      "first_violations": []
+    },
+    "stats": {
+      "values": 54096,
+      "byte_changes": 337,
+      "violations": 0,
+      "max_scaled": 2.968884096658286e-13,
+      "max_relative_nonzero": 2.968884096658286e-13,
+      "max_absolute": 2.5029294192790985e-09,
+      "presence_changes": 0,
+      "first_violations": []
+    },
+    "delivered": {
+      "values": 162288,
+      "byte_changes": 337,
+      "violations": 0,
+      "max_scaled": 2.968884096658286e-13,
+      "max_relative_nonzero": 2.968884096658286e-13,
+      "max_absolute": 2.5029294192790985e-09,
+      "presence_changes": 0,
+      "first_violations": []
+    }
+  },
+  "projection": {
+    "full_peak_nS": 28758,
+    "full_area_nS_ms": 78166.11100847069,
+    "window_peak_nS": 21908,
+    "window_area_nS_ms": 59548.621684775666,
+    "from_before_nS_ms": 1.7714278818711617,
+    "max_scaled_error": 3.1648313532629014e-15
+  },
+  "checks": {
+    "same_events": true,
+    "clock": true,
+    "exact_counts": true,
+    "parameters": true,
+    "loss_checked": true,
+    "arrays": true
+  },
+  "passed": true
+}
