@@ -1,0 +1,5 @@
+import json,sys
+packet=json.load(sys.stdin)
+assert packet["verified_origin"] is None and not packet["biological_validation"]
+print(json.dumps({token:{"firing_rate_hz":row["EPSC.event_rate"]}
+                  for token,row in packet["rows"].items()}))

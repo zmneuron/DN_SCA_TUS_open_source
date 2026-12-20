@@ -12,11 +12,28 @@
 
 ## 按权限执行
 
-保管方首先用 `measurements.load_registry` 读取名单。只使用非留出记录及预注册用途开发。预先冻结模型、算法、处理、参数、随机种子、端点、测量规则和输入清单。执行 `conditional.freeze_inputs` 时预登记所有输入和结局文件位置，仅检查本地文件元数据。请将各独立单元放入独立只读的常规文件，避免链接、别名、换目录或重建后复用账本。文件标识或内容变动会中断评分。
+保管方首先用 `measurements.load_registry` 读取名单。只使用非留出记录及预注册用途开发。预先冻结模型、算法、处理、参数、随机种子、终点、测量规则和输入清单。每个独立单元放在单独只读的常规文件中。避免链接、别名、换目录或重建后复用账本。文件标识或内容变动会中断评分。
+
+### 首次交接
+
+采集或保管人员在锁定的只读快照上核实采集标识、原始及派生摘要、设备导出和文件用途，先于预测申请单独签发元数据清单。以下三个变量分别是样本号到结局 CSV、特征 CSV、电压钳原件 JSON 的映射。只有结局时只传第一项。没有电压钳原件时省略最后一项。
+
+```python
+from hashlib import sha256
+from dn_sca_tus.full_network.file_access import SourceHandoff, handoff_bytes
+
+inventory = handoff_bytes(registry, outcome_files=outcomes,
+                          feature_files=features, clamp_files=originals)
+with inventory_path.open("xb") as f:
+    f.write(inventory)
+inventory_digest = sha256(inventory).hexdigest()
+```
+
+独立保存 inventory_digest，登记唯一研究编号与原存储快照。接收方用 `SourceHandoff(inventory_path.read_bytes(), independently_retained_digest)` 构造对象，把它通过 handoff 参数传给 `conditional.freeze_inputs` 或单独的 `cohort.freeze_holdout`。animal、public-neighbor 均要求此证据。签发函数只检查元数据，引用名单内现有摘要。不能从待审核的同一份提交临时自签并据此声称独立。未经独立确认的初始清单仍可能映射错误。合成调试可按 sample_id.csv 和 sample_id.json 命名并省略 handoff。清单与路径、设备、inode、字节数、时间戳及原始摘要绑定，不可随目录搬移复用。清单和保管端所有逐记录文件不得发给预测端。
 
 保管方运行 `issue_inputs`，只把返回的匿名包交给预测端。预测端不应能访问保管目录、密钥、路径、完整登记表或任何结局。匿名包含随机排序代号、允许特征、单位、版本标识和来源边界。输入由每鼠每通道独立细胞中位数构成，不能恢复瞬时相关。预测端出具 `prediction_response`，保管方通过 `seal_predictions` 一次性冻结所有预排留出动物和终点。验证算法确曾执行仍需独立运行环境和外部记录。
 
-保管方使用 `cohort.unblind_holdout` 先评分 held_out，成功再评分 final_confirmatory。每分区首次尝试即核销。每鼠先取合格细胞的中位数，再逐鼠等权求绝对误差平均值。各终点保留注册数、可估数和具体缺失。即使得分可算，缺组、批次混杂和未知来源仍须单独报告。新保管根可以绕过本地账本，真实分析应有独立的唯一签发与不可篡改的记录。
+保管方使用 `cohort.unblind_holdout` 先评分 held_out。只允许单独的 held_out 或两阶段共同冻结。每次取得访问许可即核销，失败也不重开。各终点先取每鼠合格细胞的中位数，再逐鼠等权计算平均绝对误差。每个单元分别存身份和质量状态，统计缺测只计一次。默认所有冻结终点均为必需项，若有辅助终点则预先通过 required_endpoints 指定非空必需子集。开启 final_confirmatory 前必须满足首批评分凭据完整且每个必需终点至少有一只可测对象。误差大小与方向不影响准入。该最小软件检查不保证效能或平衡。仍须单列缺组、批次混杂和未知来源。新保管根可以绕过本地账本，真实分析应有独立的唯一签发与不可篡改的记录。新版本不能用作旧版解盲的重试入口。
 
 ## 隔离复算
 
@@ -39,7 +56,8 @@ python scripts/research/audit_network_cohort.py --output "$out/ledger"
 1. 每个电压钳通道冻结一份 clamp.rule.template.json 的完整参数，实例化 clamp.ClampRule。极性取 +1 或 −1，必须与校正后保持电位减离子反转电位的符号相同。持有电位的定义为 command_mV 减 junction_mV，反转电位和电极液接校正依据均需实验记录。定义采集滤波器说明文件的 SHA-256，每条记录同时填同一摘要。当前离线滤波仅接受 none，串联电阻补偿仅接受布尔 false，不能将其他采集方式改名通过。记录串联电阻前后值，限值和允许相对变化须在独立先导中确定。保守误差界为最大绝对电流 pA 乘前后较大电阻 MΩ 后除 1000，单位 mV。space_clamp_review 仅接收经实验人员独立审核的 qualified 声明，软件无法据此保证空间钳制充分。
 2. 采样索引是整数数组。前置基线为 −baseline_samples 到 −1，分析窗从 0 至 N−1，N 等于时长 ms 乘采样率 Hz 除 1000。current_pA 同长，以向外为正。禁止补零、补帧、从独立记录合成瞬时相关。电流减去前置基线中位数，按指定极性寻找连续达到阈值的片段。保存可见事件及被剔除的过短片段。拒绝疑似污染基线、右端未闭合事件、间隔不足及无法核对的元数据。未分开重叠事件。电荷绝对值仅积分可见的阈上片段，pA·ms 除以 1000 得 pC。此检测器在无事件的平滑漂移下可出现误检，不能当作已验证的实验检测方法。
 3. 使用 clamp.preprocessing_bytes(channels,rules) 生成冻结制品，原样保存为二进制文件，供登记与预测端核对。可复算特征为 event_rate、mean_abs_peak、mean_abs_charge 和 iei_cv。无事件只支持频率，间隔 CV 至少需要三个事件。若已冻结的特征不可估，则该批不发包，保留失败及整批名单。原有仅汇总模式还可接收声明的动力学特征，但没有原件验证。被动参数没有从电压钳推断。
-4. 在 freeze_inputs 中同时传入 clamp_files 与 clamp_rules，前者按所有突触汇总样本编号指向 JSON，后者为逐通道规则。issue_inputs 传入同一个 clamp_files。保管端在 inputs.clamp.json 留存逐事件结果、规则、原件与导出摘要。此文件及保管身份表绝不可交给预测端。发包时只使用重算的逐细胞特征再取逐鼠中位数。匿名包仍保留 verified_origin=null、algorithm_execution_verified=false。没有原件时，两参数均不传，保持摘要核对模式。
+4. 在 freeze_inputs 中同时传入 clamp_files 与 clamp_rules，前者按所有突触汇总样本编号指向 JSON，后者为逐通道规则。issue_inputs 传入同一个 clamp_files。保管端在 inputs.clamp.json 留存逐事件结果、规则、原件与导出摘要。此文件及保管身份表绝不可交给预测端。发包时只使用重算的逐细胞特征再取逐鼠中位数。匿名包仍保留 verified_origin=null、algorithm_execution_verified=false。没有原件时两参数均不传，另用 `clamp.summary_preprocessing_bytes()` 冻结仅汇总制品。该制品不核验上游检测器，实验端须另行保留处理代码及参数。匿名包、响应、封存和评分的 input_verification 数值按通道为 sampled_clamp_recomputed 或 summary_only。被动参数始终只核对汇总。
+5. 电流字面值须为可经双精度最短十进制表示无损回读的有限数。用声明的十进制值比较阈值和串联电阻变化，包括恰好相等的边界。绝对驱动力必须严格大于未补偿误差上界。以完整电流、采样率及基线长度生成不含身份的数值摘要。同形记录会暂缓整批发包，证据保存在 inputs.signal_conflict.json。平坦的独立记录也可能相同，不能据此删除或断定同源。须另查原生采集文件、独立记录编号、通道及片段范围。技术重复不得当作细胞。冲突不自动解锁，已核销记录保持不变。
 
 从新的空目录运行以下合成实例。它仅用事件率复制作为评分算术检查，未验证网络的条件预测。
 

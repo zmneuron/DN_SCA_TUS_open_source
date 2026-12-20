@@ -1,0 +1,30 @@
+{
+  "schema": "conditional-response/2",
+  "packet_sha256": "6357d51ff385dce55a4bd248f5274754071f8d16ce089f8c23a5ded4fc1ac8b9",
+  "input_verification": {
+    "IPSC": "summary_only",
+    "EPSC": "summary_only",
+    "passive": "summary_only"
+  },
+  "seed": 20261219,
+  "artifacts": {
+    "code_sha256": "f1662b91c2b9c13d7a5a7acd99d159a35d480deccbc8370d5333d2f253b3bee3",
+    "parameters_sha256": "84dea91ccec6d3adc75421eb9b637afb129b110544c153d9d9b95e8a221b7f76",
+    "model_sha256": "db5edda98af10e0a683e439b126528f4947af21dbdab3a0ef1ff84af5de26bd1",
+    "preprocessing_sha256": "f5aad7026e692784de89bea60ce05590a6b9b25a59c2a1f42a256796ce101c73"
+  },
+  "predictions": {
+    "24dfb86120ab18444e4b1c3db4bc5d8b": {
+      "firing_rate_hz": 11.0
+    },
+    "aed36ad7afcaba2e257baf60ac78412c": {
+      "firing_rate_hz": 7.0
+    },
+    "ed67aa6678a69ed3daa38f2247027ff7": {
+      "firing_rate_hz": 5.0
+    },
+    "f00d910145db6d2ecce8e74f997f9df2": {
+      "firing_rate_hz": 9.0
+    }
+  }
+}
