@@ -151,7 +151,7 @@ def coverage(hist,h,start,stop,targets):
     def total(mask):
         return int(degree_event[mask].sum())
     def by_gid(mask,amount=None):
-        return np.bincount(g[mask],weights=amount,minlength=N)
+        return np.bincount(g[mask],weights=amount,minlength=len(degree))
     contact = by_gid(now)
     strength = by_gid(now,peaks[now])
     positive_count = total(positive)
@@ -166,7 +166,7 @@ def coverage(hist,h,start,stop,targets):
                 suppressed==int(degree[by_gid(eligible)>0].sum()), "unexpected zero release")
     def area(mask):
         if not mask.any():
-            return np.zeros(N)
+            return np.zeros(len(degree))
         times = at[mask]
         suffix = kernel_tail(stop,h,tau)
         values = peaks[mask]*(suffix[np.maximum(0,start-times)]-suffix[stop-times])
