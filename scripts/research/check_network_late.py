@@ -95,7 +95,7 @@ def direction(values):
     return "touches_zero" if a == 0 or b == 0 else "same_sign_only"
 
 
-def fixed(grid, select, gids, fields, detail, signs, roster_ids=None):
+def fixed(grid, gids, fields, detail, signs, roster_ids=None):
     # For subset arrays index with local ordinal; hash the actual GID to check identity.
     n = len(gids)
     digest = support.gid_digest(gids if roster_ids is None else roster_ids[gids])

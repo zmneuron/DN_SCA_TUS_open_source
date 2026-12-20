@@ -1,0 +1,14 @@
+euler 0.1 {'seed': 202612271, 'solver': 'euler', 'dt_ms': 0.1, 'checks': 3522, 'max_scaled_error': 1.4210854715202004e-14}
+euler 0.05 {'seed': 202612271, 'solver': 'euler', 'dt_ms': 0.05, 'checks': 3522, 'max_scaled_error': 1.4210854715202004e-14}
+euler 0.025 {'seed': 202612271, 'solver': 'euler', 'dt_ms': 0.025, 'checks': 3522, 'max_scaled_error': 1.4210854715202004e-14}
+exponential_midpoint 0.1 {'seed': 202612271, 'solver': 'exponential_midpoint', 'dt_ms': 0.1, 'checks': 3522, 'max_scaled_error': 1.4210854715202004e-14}
+exponential_midpoint 0.05 {'seed': 202612271, 'solver': 'exponential_midpoint', 'dt_ms': 0.05, 'checks': 3522, 'max_scaled_error': 1.4210854715202004e-14}
+exponential_midpoint 0.025 {'seed': 202612271, 'solver': 'exponential_midpoint', 'dt_ms': 0.025, 'checks': 3522, 'max_scaled_error': 1.4210854715202004e-14}
+Traceback (most recent call last):
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/check_network_late.py", line 208, in <module>
+    run(args.source, args.sha256, fresh(args.output))
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/check_network_late.py", line 170, in run
+    detail, screen = primary_grid(data, groups)
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/check_network_late.py", line 150, in primary_grid
+    fixed(data, ids[eligible[ids]], prefix, rows, screens)
+TypeError: fixed() missing 1 required positional argument: 'signs'

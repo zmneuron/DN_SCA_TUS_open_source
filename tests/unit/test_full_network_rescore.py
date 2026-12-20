@@ -46,3 +46,33 @@ def test_reading_the_frozen_edges_does_not_change_identity():
     _, groups, links, edges, pathways = audit.read_graph()
     assert (len(pathways), len(edges), len(links), len(groups["total"])) == (50, 70876, 768, 2576)
     assert len(set(links[:, 0])) == 64
+
+
+def test_fixed_grid_averages_are_by_global_identity():
+    from scripts.research import check_network_late as late
+    grid = {k: {s: {"isi_cv": np.array([.5, .25, .5, float(i)])}
+                for i, s in enumerate(late.STATES)} for k in late.GRID}
+    rows, screens = [], []
+    late.fixed(grid, np.array([1, 3]), {"metric":"isi_cv"}, rows, screens, np.arange(10,14))
+    assert len(rows) == 6 and len(screens) == 4
+    assert all(d["gid_sha256"] == audit.gid_digest([11,13]) for d in rows)
+    assert rows[0]["DD"] == .125 and rows[0]["UU"] == 1.625
+    assert rows[0]["interaction"] == 0
+    assert [d["screen"] for d in screens] == ["same_sign_only"]*3+["all_zero"]
+
+
+def test_equal_windows_do_not_borrow_cells_from_another_grid():
+    from scripts.research import check_network_late as late
+    windows = {w: {k: {s: {"spike_count": np.array([3, 20, 40]),
+                            "firing_rate_hz": np.array([1., 2., 3.]),
+                            "isi_cv": np.array([0., .5, .25]), "cv2": np.array([0., .5, .25])}
+                       for s in late.STATES} for k in late.GRID} for w in late.WINDOWS}
+    windows[late.SHORT[0]][late.GRID[-1]]["DD"]["spike_count"][:] = 0
+    rows, _ = late.compare_windows(windows, np.arange(20,23))
+    for r in rows:
+        if r["metric"] == "firing_rate_hz":
+            assert r["n_common"] == 3
+        elif r["roster"] == "early_and_late_equal" or (r["start_ms"],r["stop_ms"]) == late.SHORT[0]:
+            assert r["n_common"] == 0 and r["interaction"] is None
+        else:
+            assert r["n_common"] == {3:3, 11:2, 31:1}[r["min_spikes"]]
