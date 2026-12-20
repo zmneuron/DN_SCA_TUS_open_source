@@ -90,34 +90,37 @@ class Projection:
         _require(np.all((at>0)&(at<=stop+self.lag)), "invalid projected time")
         count = np.bincount(at[inside],weights=multiplicity[inside],minlength=stop)
         mass = count*self.weight
-        initial = self.weight*self.edge_count*self.initial_hz/1000.
+        initial = np.longdouble(self.weight)*self.edge_count*self.initial_hz/1000.
         terms = _sources(mass,initial,self.mode,self.dt_ms,self.rate_tau,start)
         record = dict(schema="terminal-projection/1",projection="Lat_E_L_to_VL_R",
                       mode=self.mode,edge_count=self.edge_count,source_count=int(np.count_nonzero(fanout)),
                       target_count=self.targets,projection_edge_sha256=self.edge_digest,
                       delay_ticks=self.lag,dt_ms=self.dt_ms,contact_peak_nS=self.weight,
                       alpha_tau_ms=self.alpha_tau,initial_filter_Hz=self.initial_hz,
-                      initial_delivered_rate_nS_per_ms=initial if self.mode!="MP" else 0.,
+                      initial_delivered_rate_nS_per_ms=float(initial) if self.mode!="MP" else 0.,
                       rate_filter_tau_ms=self.rate_tau,emitted_contacts=int(multiplicity.sum()),
                       pending_contacts=int(multiplicity[pending].sum()),
                       pending_at_stop=int(multiplicity[at==stop].sum()),
                       pending_peak_nS=float(multiplicity[pending].sum()*self.weight),
                       checked_from_spikes=True,is_acoustic_dose=False,trajectory_convergence_verified=False,
                       area_definition="Right-edge sum and analytic integral for the same discrete impulses",
+                      peak_definition="Sum projection contributions before final binary64 rounding",
                       origin_definition="Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
                       continuous_input_reconstructed=False)
         for name,a,actual in (("full",0,full),("window",start,window)):
             parts = terms if name=="window" else (terms[0],np.zeros(0),terms[1]+terms[2])
-            entries = _measure(parts,self.dt_ms,self.alpha_tau,a,stop)
-            peak,area,exact = (math.fsum(v[k] for v in entries.values()) for k in
+            wide = _measure(parts,self.dt_ms,self.alpha_tau,a,stop,extended=True)
+            peak,area,exact = (float(sum(v[k] for v in wide.values())) for k in
                                ("delivered_peak_nS","area_right_nS_ms","area_exact_nS_ms"))
+            entries = {name:{k:float(x) for k,x in row.items()} for name,row in wide.items()}
             arrived = int(count[a:].sum())
             _match_native(actual,(arrived*self.weight,peak,area))
             record[name] = dict(start_tick=a,stop_tick=stop,arrived_contacts=arrived,
                                 contacts_at_start=int(count[a]),arrived_peak_nS=arrived*self.weight,
                                 delivered_peak_nS=peak,area_right_nS_ms=area,area_exact_nS_ms=exact,
                                 right_minus_exact_nS_ms=area-exact,
-                                initial_fraction=entries["initial"]["area_right_nS_ms"]/area if area else None,
+                                initial_fraction=(float(wide["initial"]["area_right_nS_ms"]/
+                                  sum(v["area_right_nS_ms"] for v in wide.values())) if area else None),
                                 origins=entries)
         _require(record["emitted_contacts"]==record["full"]["arrived_contacts"]+record["pending_contacts"],
                  "contact balance")
@@ -135,24 +138,39 @@ def _match_native(observed, expected):
 
 def _sources(mass, initial, mode, step, tau, split):
     """Forward rate accounting, with graph origins defined by arrival tick."""
-    zeros = np.zeros_like(mass)
-    if mode=="M0":
-        return np.full_like(mass,step*initial),zeros,zeros
-    old,new = zeros.copy(),zeros.copy()
+    zeros = np.zeros_like(mass,dtype=float)
     if mode=="MP":
+        old,new = zeros.copy(),zeros.copy()
         old[:split] = mass[:split]
         new[split:] = mass[split:]
         return zeros,old,new
-    d = math.exp(-step/tau)
-    _require(0.<d<1.,"unresolvable rate clock")
-    initial_peaks = initial*step*np.power(d,np.arange(1,len(mass)+1))
+    if mode=="M0":
+        return np.full(len(mass),np.longdouble(step)*initial,dtype=np.longdouble),zeros,zeros
+    _require(0.<math.exp(-step/tau)<1.,"unresolvable rate clock")
+    # Retain old and new histories even if a single rate sample would round to
+    # zero. A whole filter window or its alpha area can still be representable.
+    wide = len(mass)*(step/tau)>600 or (0<initial<1.e-180) or np.any((mass>0)&(mass<1.e-180))
+    if wide:
+        _require(np.finfo(np.longdouble).minexp<-2048,"extended rate range unavailable")
+    kind = np.longdouble if wide else np.float64
+    z = kind(step)/kind(tau)
+    d,rise = np.exp(-z),-np.expm1(-z)
+    old,new = np.zeros(len(mass),dtype=kind),np.zeros(len(mass),dtype=kind)
+    def decay(n):
+        with np.errstate(under="ignore"):
+            return np.exp(-z*np.arange(1,n+1,dtype=kind))
+    initial_peaks = kind(initial)*step*decay(len(mass))
     for a,b,y in ((0,split,old),(split,len(mass),new)):
-        running = 0.
-        for j in range(a,b):
-            running = running*d+(1.-d)*float(mass[j])
+        active = np.flatnonzero(mass[a:b])+a
+        if not active.size:
+            continue
+        running = kind(0.)
+        end = active[-1]+1
+        for j in range(active[0],end):
+            running = running*d+rise*mass[j]
             y[j] = running
-        if running and b<len(mass):
-            y[b:] = running*np.power(d,np.arange(1,len(mass)-b+1))
+        if running and end<len(mass):
+            y[end:] = running*decay(len(mass)-end)
     return initial_peaks,old,new
 
 def _alpha_weights(at,step,tau,start,stop,*,extended=False):
@@ -192,15 +210,16 @@ def _alpha_weights(at,step,tau,start,stop,*,extended=False):
     return right.astype(float),exact.astype(float)
 
 
-def _measure(parts,step,tau,start,stop):
+def _measure(parts,step,tau,start,stop,*,extended=False):
     values = {}
     for name,peaks in zip(("initial","before","within"),parts):
         at = np.flatnonzero(peaks)
         right,exact = _alpha_weights(at,step,tau,start,stop,extended=True)
         weights = peaks[at].astype(np.longdouble,copy=False)
-        totals = dict(delivered_peak_nS=float(peaks[start:].sum()),
-                      area_right_nS_ms=float(np.sum(right*weights)),
-                      area_exact_nS_ms=float(np.sum(exact*weights)))
+        cast = np.longdouble if extended else float
+        totals = dict(delivered_peak_nS=cast(np.sum(peaks[start:],dtype=np.longdouble)),
+                      area_right_nS_ms=cast(np.sum(right*weights)),
+                      area_exact_nS_ms=cast(np.sum(exact*weights)))
         _require(all(math.isfinite(v) and v>=0 for v in totals.values()), "invalid area")
         values[name] = totals
     return values

@@ -1,0 +1,40 @@
+FFFF.....                                                                [100%]
+=================================== FAILURES ===================================
+_____________ test_preserve_independent_source_rounding[9037-1.0] ______________
+tests/unit/test_full_network_tail_linearity.py:67: in test_preserve_independent_source_rounding
+    result = verify_sources(n,ev,gate,st,src,start)
+src/dn_sca_tus/full_network/source_ports.py:115: in verify_sources
+    _match(stats[:,:,1:3],delivered.sum(0)[:,:,1:3],"merged peak or area")
+src/dn_sca_tus/full_network/source_ports.py:74: in _match
+    raise ArithmeticError("inconsistent source observations: "+label)
+E   ArithmeticError: inconsistent source observations: merged peak or area
+_____________ test_preserve_independent_source_rounding[9037-1.2] ______________
+tests/unit/test_full_network_tail_linearity.py:67: in test_preserve_independent_source_rounding
+    result = verify_sources(n,ev,gate,st,src,start)
+src/dn_sca_tus/full_network/source_ports.py:115: in verify_sources
+    _match(stats[:,:,1:3],delivered.sum(0)[:,:,1:3],"merged peak or area")
+src/dn_sca_tus/full_network/source_ports.py:74: in _match
+    raise ArithmeticError("inconsistent source observations: "+label)
+E   ArithmeticError: inconsistent source observations: merged peak or area
+_____________ test_preserve_independent_source_rounding[9037-3.0] ______________
+tests/unit/test_full_network_tail_linearity.py:67: in test_preserve_independent_source_rounding
+    result = verify_sources(n,ev,gate,st,src,start)
+src/dn_sca_tus/full_network/source_ports.py:115: in verify_sources
+    _match(stats[:,:,1:3],delivered.sum(0)[:,:,1:3],"merged peak or area")
+src/dn_sca_tus/full_network/source_ports.py:74: in _match
+    raise ArithmeticError("inconsistent source observations: "+label)
+E   ArithmeticError: inconsistent source observations: merged peak or area
+_____________ test_preserve_independent_source_rounding[9000-1.0] ______________
+tests/unit/test_full_network_tail_linearity.py:67: in test_preserve_independent_source_rounding
+    result = verify_sources(n,ev,gate,st,src,start)
+src/dn_sca_tus/full_network/source_ports.py:115: in verify_sources
+    _match(stats[:,:,1:3],delivered.sum(0)[:,:,1:3],"merged peak or area")
+src/dn_sca_tus/full_network/source_ports.py:74: in _match
+    raise ArithmeticError("inconsistent source observations: "+label)
+E   ArithmeticError: inconsistent source observations: merged peak or area
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_tail_linearity.py::test_preserve_independent_source_rounding[9037-1.0]
+FAILED tests/unit/test_full_network_tail_linearity.py::test_preserve_independent_source_rounding[9037-1.2]
+FAILED tests/unit/test_full_network_tail_linearity.py::test_preserve_independent_source_rounding[9037-3.0]
+FAILED tests/unit/test_full_network_tail_linearity.py::test_preserve_independent_source_rounding[9000-1.0]
+4 failed, 5 passed in 1.64s
