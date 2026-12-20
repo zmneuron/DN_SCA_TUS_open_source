@@ -1,0 +1,108 @@
+{
+  "schema": "beam-trial/1",
+  "plan_sha256": "54d330873354b45aee16a65001df7f19b56d6bf25083325a1d49571a576f29b4",
+  "animal_id": "E",
+  "sample_id": "E-pre-1",
+  "unit_id": "pre-1",
+  "phase": "pre",
+  "ordinal": 1,
+  "condition": "D_TUS",
+  "split": "pilot",
+  "original_sha256": "e49e7e468305faadbbd12fa11e43094bdfae54811b73e21841d397235747094c",
+  "evidence_label": "synthetic",
+  "identity_status": "confirmed",
+  "preparation": "synthetic",
+  "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+  "annotation_manual_sha256": "4b7d8498e05916d932281be3696f9da7d46d07d53e3a71ff963ee743947994d7",
+  "terminal": "completed",
+  "status_reason": null,
+  "steps": [
+    {
+      "step_id": 1,
+      "limb": "LH",
+      "attempt_s": 10.0,
+      "contact_s": 10.01,
+      "off_s": 10.2,
+      "outcome": "slip",
+      "slip_times_s": [
+        10.1,
+        10.15
+      ],
+      "missing_reason": null
+    }
+  ],
+  "intervals": [
+    {
+      "kind": "pause",
+      "limb": null,
+      "start_s": 11,
+      "stop_s": 11.5
+    },
+    {
+      "kind": "drag",
+      "limb": "LH",
+      "start_s": 10.5,
+      "stop_s": 11.5
+    },
+    {
+      "kind": "drag",
+      "limb": "RH",
+      "start_s": 11,
+      "stop_s": 12
+    }
+  ],
+  "frames": [
+    {
+      "animal_id": "E",
+      "sample_id": "E-pre-1",
+      "unit_id": "pre-1",
+      "phase": "pre",
+      "ordinal": 1,
+      "frame": 0,
+      "limb": "LH",
+      "time_s": 10,
+      "position_cm": 0,
+      "velocity_cm_s": 2,
+      "contact": 1,
+      "missing_reason": null
+    },
+    {
+      "animal_id": "E",
+      "sample_id": "E-pre-1",
+      "unit_id": "pre-1",
+      "phase": "pre",
+      "ordinal": 1,
+      "frame": 1,
+      "limb": "LH",
+      "time_s": 10.1,
+      "position_cm": 1,
+      "velocity_cm_s": -2,
+      "contact": 0,
+      "missing_reason": null
+    },
+    {
+      "animal_id": "E",
+      "sample_id": "E-pre-1",
+      "unit_id": "pre-1",
+      "phase": "pre",
+      "ordinal": 1,
+      "frame": 2,
+      "limb": "LH",
+      "time_s": 10.4,
+      "position_cm": 2,
+      "velocity_cm_s": 7,
+      "contact": 1,
+      "missing_reason": null
+    }
+  ],
+  "clock_id": "camera-E",
+  "intervention_start_s": 60,
+  "intervention_stop_s": 80,
+  "sync_error_s": 0.005,
+  "observer_id": "blinded_fixture",
+  "blinded": true,
+  "release_s": 9,
+  "start_s": 10,
+  "end_s": 14,
+  "progress_cm": 100
+}

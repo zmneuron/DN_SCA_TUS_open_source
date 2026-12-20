@@ -1,0 +1,4174 @@
+{
+  "schema": "external-beam/1",
+  "plan_sha256": "54d330873354b45aee16a65001df7f19b56d6bf25083325a1d49571a576f29b4",
+  "registry_sha256": "a1a9f8d00b61f6ea28fad0deb43eaf5352168ba0536b07a072e3d97d918b29d9",
+  "source_handoff": {
+    "schema": "source-handoff/1",
+    "mode": "external_inventory_matched",
+    "sha256": "eac84d43e2b15f12083dc34b47d8e9c66da31ed844b9f73d342b3d1f556da37e",
+    "independent_origin_verified": false,
+    "records": 24
+  },
+  "split": "pilot",
+  "action": "synthetic_audit",
+  "declared_origin": "synthetic",
+  "verified_origin": null,
+  "independent_videos_verified": false,
+  "blinding_verified": false,
+  "biological_validation": false,
+  "generated": false,
+  "neural_prediction": false,
+  "trials": [
+    {
+      "schema": "beam-trial/1",
+      "plan_sha256": "54d330873354b45aee16a65001df7f19b56d6bf25083325a1d49571a576f29b4",
+      "animal_id": "A",
+      "phase": "pre",
+      "ordinal": 1,
+      "sample_id": "A-pre-1",
+      "unit_id": "pre-1",
+      "original_sha256": "def46355d126b94f6324cd262b28d03e42997759f0d8cdec7c5f74e57d0d8e64",
+      "split": "pilot",
+      "condition": "H_sham",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "4b7d8498e05916d932281be3696f9da7d46d07d53e3a71ff963ee743947994d7",
+      "clock_id": "camera-A",
+      "intervention_start_s": 60,
+      "intervention_stop_s": 80,
+      "sync_error_s": 0.005,
+      "observer_id": "blinded_fixture",
+      "blinded": true,
+      "release_s": 9,
+      "start_s": 10,
+      "end_s": 14,
+      "progress_cm": 100,
+      "source_sha256": "3cf4fa98bbb96dc7d844badbf77c2e863cf9dc9fe6f9e4f5805bde80728c834c",
+      "terminal": "completed",
+      "status_reason": null,
+      "observed": true,
+      "started": true,
+      "completed": true,
+      "observed_s": 5.0,
+      "crossing_s": 4.0,
+      "speed_cm_s": 25.0,
+      "release_relative_s": -51.0,
+      "trajectory": {
+        "LF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "LH": {
+          "sample_count": 3,
+          "visible_samples": 3,
+          "valid_intervals": 2,
+          "covered_s": 0.4,
+          "uncovered_s": 4.6,
+          "coverage": 0.08,
+          "contact_s": 0.1,
+          "contact_fraction": 0.25,
+          "mean_velocity_cm_s": -1.0
+        },
+        "RH": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        }
+      },
+      "hind_candidates": 1,
+      "valid_steps": 1,
+      "unjudgeable": 0,
+      "missed_contacts": 0,
+      "slipped_steps": 1,
+      "slip_events": 2,
+      "affected_steps": 1,
+      "fore_candidates": 1,
+      "pauses": 1,
+      "pause_s": 0.5,
+      "drags": 2,
+      "drag_limb_s": 2.0,
+      "drag_union_s": 1.5
+    },
+    {
+      "schema": "beam-trial/1",
+      "plan_sha256": "54d330873354b45aee16a65001df7f19b56d6bf25083325a1d49571a576f29b4",
+      "animal_id": "A",
+      "phase": "pre",
+      "ordinal": 2,
+      "sample_id": "A-pre-2",
+      "unit_id": "pre-2",
+      "original_sha256": "394cca8a3f077a74ea27d4dd661e31e409e04492cb547d5a19a3ee391db05a41",
+      "split": "pilot",
+      "condition": "H_sham",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "4b7d8498e05916d932281be3696f9da7d46d07d53e3a71ff963ee743947994d7",
+      "clock_id": "camera-A",
+      "intervention_start_s": 60,
+      "intervention_stop_s": 80,
+      "sync_error_s": 0.005,
+      "observer_id": "blinded_fixture",
+      "blinded": true,
+      "release_s": 29,
+      "start_s": 30,
+      "end_s": 34,
+      "progress_cm": 100,
+      "source_sha256": "259ea99be9a1e29afe61762fa88048e2a19cb335140b80d847a44ecda283dc49",
+      "terminal": "completed",
+      "status_reason": null,
+      "observed": true,
+      "started": true,
+      "completed": true,
+      "observed_s": 5.0,
+      "crossing_s": 4.0,
+      "speed_cm_s": 25.0,
+      "release_relative_s": -31.0,
+      "trajectory": {
+        "LF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "LH": {
+          "sample_count": 3,
+          "visible_samples": 3,
+          "valid_intervals": 2,
+          "covered_s": 0.4,
+          "uncovered_s": 4.6,
+          "coverage": 0.08,
+          "contact_s": 0.1,
+          "contact_fraction": 0.25,
+          "mean_velocity_cm_s": -1.0
+        },
+        "RH": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        }
+      },
+      "hind_candidates": 9,
+      "valid_steps": 9,
+      "unjudgeable": 0,
+      "missed_contacts": 0,
+      "slipped_steps": 0,
+      "slip_events": 0,
+      "affected_steps": 0,
+      "fore_candidates": 1,
+      "pauses": 1,
+      "pause_s": 0.5,
+      "drags": 2,
+      "drag_limb_s": 2.0,
+      "drag_union_s": 1.5
+    },
+    {
+      "schema": "beam-trial/1",
+      "plan_sha256": "54d330873354b45aee16a65001df7f19b56d6bf25083325a1d49571a576f29b4",
+      "animal_id": "A",
+      "phase": "post",
+      "ordinal": 1,
+      "sample_id": "A-post-1",
+      "unit_id": "post-1",
+      "original_sha256": "c18383ab52fb16c3463c478a9d130df8f7c426b2f3460f9b320495751a16d5c2",
+      "split": "pilot",
+      "condition": "H_sham",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "4b7d8498e05916d932281be3696f9da7d46d07d53e3a71ff963ee743947994d7",
+      "clock_id": "camera-A",
+      "intervention_start_s": 60,
+      "intervention_stop_s": 80,
+      "sync_error_s": 0.005,
+      "observer_id": "blinded_fixture",
+      "blinded": true,
+      "release_s": 109,
+      "start_s": 110,
+      "end_s": 114,
+      "progress_cm": 15,
+      "source_sha256": "8a7086e6cecf90f7d79b293b548c77b61007352d4a5e6ef253bd269763d35c1a",
+      "terminal": "fall",
+      "status_reason": null,
+      "observed": true,
+      "started": true,
+      "completed": false,
+      "observed_s": 5.0,
+      "crossing_s": null,
+      "speed_cm_s": null,
+      "release_relative_s": 29.0,
+      "trajectory": {
+        "LF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "LH": {
+          "sample_count": 3,
+          "visible_samples": 3,
+          "valid_intervals": 2,
+          "covered_s": 0.4,
+          "uncovered_s": 4.6,
+          "coverage": 0.08,
+          "contact_s": 0.1,
+          "contact_fraction": 0.25,
+          "mean_velocity_cm_s": -1.0
+        },
+        "RH": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        }
+      },
+      "hind_candidates": 2,
+      "valid_steps": 2,
+      "unjudgeable": 0,
+      "missed_contacts": 1,
+      "slipped_steps": 0,
+      "slip_events": 0,
+      "affected_steps": 1,
+      "fore_candidates": 1,
+      "pauses": 1,
+      "pause_s": 0.5,
+      "drags": 2,
+      "drag_limb_s": 2.0,
+      "drag_union_s": 1.5
+    },
+    {
+      "schema": "beam-trial/1",
+      "plan_sha256": "54d330873354b45aee16a65001df7f19b56d6bf25083325a1d49571a576f29b4",
+      "animal_id": "A",
+      "phase": "post",
+      "ordinal": 2,
+      "sample_id": "A-post-2",
+      "unit_id": "post-2",
+      "original_sha256": "5063343145609015baf0e343e55419a9a96939031a91996c2557e1f7b1adb3b4",
+      "split": "pilot",
+      "condition": "H_sham",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "4b7d8498e05916d932281be3696f9da7d46d07d53e3a71ff963ee743947994d7",
+      "clock_id": "camera-A",
+      "intervention_start_s": 60,
+      "intervention_stop_s": 80,
+      "sync_error_s": 0.005,
+      "observer_id": "blinded_fixture",
+      "blinded": true,
+      "release_s": 129,
+      "start_s": 130,
+      "end_s": 134,
+      "progress_cm": 15,
+      "source_sha256": "3e92f5f69865ead6af25ceb9f7a14a5b9ade1584dadfc64319c3be7426f3d89f",
+      "terminal": "other_failure",
+      "status_reason": "other_failure",
+      "observed": true,
+      "started": true,
+      "completed": false,
+      "observed_s": 5.0,
+      "crossing_s": null,
+      "speed_cm_s": null,
+      "release_relative_s": 49.0,
+      "trajectory": {
+        "LF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "LH": {
+          "sample_count": 3,
+          "visible_samples": 3,
+          "valid_intervals": 2,
+          "covered_s": 0.4,
+          "uncovered_s": 4.6,
+          "coverage": 0.08,
+          "contact_s": 0.1,
+          "contact_fraction": 0.25,
+          "mean_velocity_cm_s": -1.0
+        },
+        "RH": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        }
+      },
+      "hind_candidates": 1,
+      "valid_steps": 1,
+      "unjudgeable": 0,
+      "missed_contacts": 0,
+      "slipped_steps": 0,
+      "slip_events": 0,
+      "affected_steps": 0,
+      "fore_candidates": 1,
+      "pauses": 1,
+      "pause_s": 0.5,
+      "drags": 2,
+      "drag_limb_s": 2.0,
+      "drag_union_s": 1.5
+    },
+    {
+      "schema": "beam-trial/1",
+      "plan_sha256": "54d330873354b45aee16a65001df7f19b56d6bf25083325a1d49571a576f29b4",
+      "animal_id": "B",
+      "phase": "pre",
+      "ordinal": 1,
+      "sample_id": "B-pre-1",
+      "unit_id": "pre-1",
+      "original_sha256": "42b536d4d57b8f271e7bedd1cf0923295d7c4875d976bf4867ba7be21ccce7e6",
+      "split": "pilot",
+      "condition": "H_sham",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "4b7d8498e05916d932281be3696f9da7d46d07d53e3a71ff963ee743947994d7",
+      "clock_id": "camera-B",
+      "intervention_start_s": 60,
+      "intervention_stop_s": 80,
+      "sync_error_s": 0.005,
+      "observer_id": "blinded_fixture",
+      "blinded": true,
+      "release_s": 9,
+      "start_s": 10,
+      "end_s": 14,
+      "progress_cm": 15,
+      "source_sha256": "894782a81deb213e0f43d957ec7a00c9ab314ddd13a2debdfdeeabb8aa8fb435",
+      "terminal": "fall",
+      "status_reason": null,
+      "observed": true,
+      "started": true,
+      "completed": false,
+      "observed_s": 5.0,
+      "crossing_s": null,
+      "speed_cm_s": null,
+      "release_relative_s": -51.0,
+      "trajectory": {
+        "LF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "LH": {
+          "sample_count": 3,
+          "visible_samples": 3,
+          "valid_intervals": 2,
+          "covered_s": 0.4,
+          "uncovered_s": 4.6,
+          "coverage": 0.08,
+          "contact_s": 0.1,
+          "contact_fraction": 0.25,
+          "mean_velocity_cm_s": -1.0
+        },
+        "RH": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        }
+      },
+      "hind_candidates": 1,
+      "valid_steps": 1,
+      "unjudgeable": 0,
+      "missed_contacts": 1,
+      "slipped_steps": 0,
+      "slip_events": 0,
+      "affected_steps": 1,
+      "fore_candidates": 1,
+      "pauses": 1,
+      "pause_s": 0.5,
+      "drags": 2,
+      "drag_limb_s": 2.0,
+      "drag_union_s": 1.5
+    },
+    {
+      "schema": "beam-trial/1",
+      "plan_sha256": "54d330873354b45aee16a65001df7f19b56d6bf25083325a1d49571a576f29b4",
+      "animal_id": "B",
+      "phase": "pre",
+      "ordinal": 2,
+      "sample_id": "B-pre-2",
+      "unit_id": "pre-2",
+      "original_sha256": "094262bacae3b6a3b17614c610cce78b953e44740ab570536f6c3a187177db92",
+      "split": "pilot",
+      "condition": "H_sham",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "4b7d8498e05916d932281be3696f9da7d46d07d53e3a71ff963ee743947994d7",
+      "clock_id": "camera-B",
+      "intervention_start_s": 60,
+      "intervention_stop_s": 80,
+      "sync_error_s": 0.005,
+      "observer_id": "blinded_fixture",
+      "blinded": true,
+      "release_s": 29,
+      "start_s": null,
+      "end_s": 34,
+      "progress_cm": null,
+      "source_sha256": "7037e9584381241ce81b95e272f01bf2aaeb5c5342d05621f63dd72e8af8bbe2",
+      "terminal": "refused",
+      "status_reason": null,
+      "observed": true,
+      "started": false,
+      "completed": false,
+      "observed_s": 5.0,
+      "crossing_s": null,
+      "speed_cm_s": null,
+      "release_relative_s": -31.0,
+      "trajectory": {
+        "LF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "LH": {
+          "sample_count": 3,
+          "visible_samples": 3,
+          "valid_intervals": 2,
+          "covered_s": 0.4,
+          "uncovered_s": 4.6,
+          "coverage": 0.08,
+          "contact_s": 0.1,
+          "contact_fraction": 0.25,
+          "mean_velocity_cm_s": -1.0
+        },
+        "RH": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        }
+      },
+      "hind_candidates": 0,
+      "valid_steps": 0,
+      "unjudgeable": 0,
+      "missed_contacts": 0,
+      "slipped_steps": 0,
+      "slip_events": 0,
+      "affected_steps": 0,
+      "fore_candidates": 0,
+      "pauses": 0,
+      "pause_s": 0.0,
+      "drags": 0,
+      "drag_limb_s": 0.0,
+      "drag_union_s": 0.0
+    },
+    {
+      "schema": "beam-trial/1",
+      "plan_sha256": "54d330873354b45aee16a65001df7f19b56d6bf25083325a1d49571a576f29b4",
+      "animal_id": "B",
+      "phase": "post",
+      "ordinal": 1,
+      "sample_id": "B-post-1",
+      "unit_id": "post-1",
+      "original_sha256": "8f62de243b9795f97c9ff169cecfb24bc67e9cc5bbb32a39a72ce0e025e2da5a",
+      "split": "pilot",
+      "condition": "H_sham",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "4b7d8498e05916d932281be3696f9da7d46d07d53e3a71ff963ee743947994d7",
+      "clock_id": null,
+      "intervention_start_s": null,
+      "intervention_stop_s": null,
+      "sync_error_s": null,
+      "observer_id": null,
+      "blinded": null,
+      "release_s": null,
+      "start_s": null,
+      "end_s": null,
+      "progress_cm": null,
+      "source_sha256": "ee5805ba4bdb7577d3ddd428bcea1fc9bf1ff9fb7b45062ab43e022603dbc9e8",
+      "terminal": "technical_failure",
+      "status_reason": "technical_failure",
+      "observed": false,
+      "started": null,
+      "completed": null,
+      "observed_s": null,
+      "crossing_s": null,
+      "speed_cm_s": null,
+      "release_relative_s": null,
+      "trajectory": null,
+      "hind_candidates": null,
+      "valid_steps": null,
+      "unjudgeable": null,
+      "missed_contacts": null,
+      "slipped_steps": null,
+      "slip_events": null,
+      "affected_steps": null,
+      "fore_candidates": null,
+      "pauses": null,
+      "pause_s": null,
+      "drags": null,
+      "drag_limb_s": null,
+      "drag_union_s": null
+    },
+    {
+      "schema": "beam-trial/1",
+      "plan_sha256": "54d330873354b45aee16a65001df7f19b56d6bf25083325a1d49571a576f29b4",
+      "animal_id": "B",
+      "phase": "post",
+      "ordinal": 2,
+      "sample_id": "B-post-2",
+      "unit_id": "post-2",
+      "original_sha256": "64ffe9a72c1ae84df41da2baface4f8f06947d913c3a510a2d537adaa0460b3c",
+      "split": "pilot",
+      "condition": "H_sham",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "4b7d8498e05916d932281be3696f9da7d46d07d53e3a71ff963ee743947994d7",
+      "clock_id": null,
+      "intervention_start_s": null,
+      "intervention_stop_s": null,
+      "sync_error_s": null,
+      "observer_id": null,
+      "blinded": null,
+      "release_s": null,
+      "start_s": null,
+      "end_s": null,
+      "progress_cm": null,
+      "source_sha256": "03b25ede3569669b22df70c1802980486ab671f3835ed3a4c7a5b75602594fa6",
+      "terminal": "not_collected",
+      "status_reason": "not_collected",
+      "observed": false,
+      "started": null,
+      "completed": null,
+      "observed_s": null,
+      "crossing_s": null,
+      "speed_cm_s": null,
+      "release_relative_s": null,
+      "trajectory": null,
+      "hind_candidates": null,
+      "valid_steps": null,
+      "unjudgeable": null,
+      "missed_contacts": null,
+      "slipped_steps": null,
+      "slip_events": null,
+      "affected_steps": null,
+      "fore_candidates": null,
+      "pauses": null,
+      "pause_s": null,
+      "drags": null,
+      "drag_limb_s": null,
+      "drag_union_s": null
+    },
+    {
+      "schema": "beam-trial/1",
+      "plan_sha256": "54d330873354b45aee16a65001df7f19b56d6bf25083325a1d49571a576f29b4",
+      "animal_id": "C",
+      "phase": "pre",
+      "ordinal": 1,
+      "sample_id": "C-pre-1",
+      "unit_id": "pre-1",
+      "original_sha256": "ed9d15f9c7cd3fded50b6abad50cb2d8b1c46dc60b2791055352a60be403c36b",
+      "split": "pilot",
+      "condition": "H_TUS",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "4b7d8498e05916d932281be3696f9da7d46d07d53e3a71ff963ee743947994d7",
+      "clock_id": "camera-C",
+      "intervention_start_s": 60,
+      "intervention_stop_s": 80,
+      "sync_error_s": 0.005,
+      "observer_id": "blinded_fixture",
+      "blinded": true,
+      "release_s": 9,
+      "start_s": 10,
+      "end_s": 20,
+      "progress_cm": 15,
+      "source_sha256": "85df81f5637f6acdbda35a7fa8d20f467d6d78cb07e4f5c30f8b6fbee782d1ce",
+      "terminal": "timeout",
+      "status_reason": null,
+      "observed": true,
+      "started": true,
+      "completed": false,
+      "observed_s": 11.0,
+      "crossing_s": null,
+      "speed_cm_s": null,
+      "release_relative_s": -51.0,
+      "trajectory": {
+        "LF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 11.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 11.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "LH": {
+          "sample_count": 3,
+          "visible_samples": 2,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 11.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RH": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 11.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        }
+      },
+      "hind_candidates": 3,
+      "valid_steps": 2,
+      "unjudgeable": 1,
+      "missed_contacts": 0,
+      "slipped_steps": 1,
+      "slip_events": 2,
+      "affected_steps": 1,
+      "fore_candidates": 1,
+      "pauses": 1,
+      "pause_s": 0.5,
+      "drags": 2,
+      "drag_limb_s": 2.0,
+      "drag_union_s": 1.5
+    },
+    {
+      "schema": "beam-trial/1",
+      "plan_sha256": "54d330873354b45aee16a65001df7f19b56d6bf25083325a1d49571a576f29b4",
+      "animal_id": "C",
+      "phase": "pre",
+      "ordinal": 2,
+      "sample_id": "C-pre-2",
+      "unit_id": "pre-2",
+      "original_sha256": "91195ae13f02b3c74268c59b13f6136dc70fc80fe025c52dec8c605da4452961",
+      "split": "pilot",
+      "condition": "H_TUS",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "4b7d8498e05916d932281be3696f9da7d46d07d53e3a71ff963ee743947994d7",
+      "clock_id": "camera-C",
+      "intervention_start_s": 60,
+      "intervention_stop_s": 80,
+      "sync_error_s": 0.005,
+      "observer_id": "blinded_fixture",
+      "blinded": true,
+      "release_s": 29,
+      "start_s": 30,
+      "end_s": 34,
+      "progress_cm": 15,
+      "source_sha256": "ee8eabc6a7840d14864bc0f54ee5c886b2c606197283927371c69496c4c2154a",
+      "terminal": "incomplete",
+      "status_reason": "incomplete",
+      "observed": true,
+      "started": true,
+      "completed": false,
+      "observed_s": 5.0,
+      "crossing_s": null,
+      "speed_cm_s": null,
+      "release_relative_s": -31.0,
+      "trajectory": {
+        "LF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "LH": {
+          "sample_count": 3,
+          "visible_samples": 2,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RH": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        }
+      },
+      "hind_candidates": 0,
+      "valid_steps": 0,
+      "unjudgeable": 0,
+      "missed_contacts": 0,
+      "slipped_steps": 0,
+      "slip_events": 0,
+      "affected_steps": 0,
+      "fore_candidates": 1,
+      "pauses": 1,
+      "pause_s": 0.5,
+      "drags": 2,
+      "drag_limb_s": 2.0,
+      "drag_union_s": 1.5
+    },
+    {
+      "schema": "beam-trial/1",
+      "plan_sha256": "54d330873354b45aee16a65001df7f19b56d6bf25083325a1d49571a576f29b4",
+      "animal_id": "C",
+      "phase": "post",
+      "ordinal": 1,
+      "sample_id": "C-post-1",
+      "unit_id": "post-1",
+      "original_sha256": "63f993f734c8b7a67a10bfe6d7d7c7183a4a1fbf85ee41fdb1b9572c3c3f1af8",
+      "split": "pilot",
+      "condition": "H_TUS",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "4b7d8498e05916d932281be3696f9da7d46d07d53e3a71ff963ee743947994d7",
+      "clock_id": "camera-C",
+      "intervention_start_s": 60,
+      "intervention_stop_s": 80,
+      "sync_error_s": 0.005,
+      "observer_id": "blinded_fixture",
+      "blinded": true,
+      "release_s": 109,
+      "start_s": 110,
+      "end_s": 114,
+      "progress_cm": 100,
+      "source_sha256": "d12d7419536d2b239a665c89672102490c61f16ed69235d0a0bf29a9a9a9df87",
+      "terminal": "completed",
+      "status_reason": null,
+      "observed": true,
+      "started": true,
+      "completed": true,
+      "observed_s": 5.0,
+      "crossing_s": 4.0,
+      "speed_cm_s": 25.0,
+      "release_relative_s": 29.0,
+      "trajectory": {
+        "LF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "LH": {
+          "sample_count": 3,
+          "visible_samples": 2,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RH": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        }
+      },
+      "hind_candidates": 1,
+      "valid_steps": 0,
+      "unjudgeable": 1,
+      "missed_contacts": 0,
+      "slipped_steps": 0,
+      "slip_events": 0,
+      "affected_steps": 0,
+      "fore_candidates": 1,
+      "pauses": 1,
+      "pause_s": 0.5,
+      "drags": 2,
+      "drag_limb_s": 2.0,
+      "drag_union_s": 1.5
+    },
+    {
+      "schema": "beam-trial/1",
+      "plan_sha256": "54d330873354b45aee16a65001df7f19b56d6bf25083325a1d49571a576f29b4",
+      "animal_id": "C",
+      "phase": "post",
+      "ordinal": 2,
+      "sample_id": "C-post-2",
+      "unit_id": "post-2",
+      "original_sha256": "c02e1204dccca2cf9f560e1092bc7940e617eea84340eb21efd740d23707ca81",
+      "split": "pilot",
+      "condition": "H_TUS",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "4b7d8498e05916d932281be3696f9da7d46d07d53e3a71ff963ee743947994d7",
+      "clock_id": "camera-C",
+      "intervention_start_s": 60,
+      "intervention_stop_s": 80,
+      "sync_error_s": 0.005,
+      "observer_id": "blinded_fixture",
+      "blinded": true,
+      "release_s": 129,
+      "start_s": null,
+      "end_s": 134,
+      "progress_cm": null,
+      "source_sha256": "8ec2f134d857e25d49f40226db8ff6cef84b3ee8ee23ee5c00ee7e4d95892830",
+      "terminal": "refused",
+      "status_reason": null,
+      "observed": true,
+      "started": false,
+      "completed": false,
+      "observed_s": 5.0,
+      "crossing_s": null,
+      "speed_cm_s": null,
+      "release_relative_s": 49.0,
+      "trajectory": {
+        "LF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "LH": {
+          "sample_count": 3,
+          "visible_samples": 2,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RH": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        }
+      },
+      "hind_candidates": 0,
+      "valid_steps": 0,
+      "unjudgeable": 0,
+      "missed_contacts": 0,
+      "slipped_steps": 0,
+      "slip_events": 0,
+      "affected_steps": 0,
+      "fore_candidates": 0,
+      "pauses": 0,
+      "pause_s": 0.0,
+      "drags": 0,
+      "drag_limb_s": 0.0,
+      "drag_union_s": 0.0
+    },
+    {
+      "schema": "beam-trial/1",
+      "plan_sha256": "54d330873354b45aee16a65001df7f19b56d6bf25083325a1d49571a576f29b4",
+      "animal_id": "D",
+      "phase": "pre",
+      "ordinal": 1,
+      "sample_id": "D-pre-1",
+      "unit_id": "pre-1",
+      "original_sha256": "b362e0683346df9319da7e4240fc5843ce82a6ff2bddc9e765b7e2b12684a86d",
+      "split": "pilot",
+      "condition": "D_sham",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "4b7d8498e05916d932281be3696f9da7d46d07d53e3a71ff963ee743947994d7",
+      "clock_id": "camera-D",
+      "intervention_start_s": 60,
+      "intervention_stop_s": 80,
+      "sync_error_s": 0.005,
+      "observer_id": "blinded_fixture",
+      "blinded": true,
+      "release_s": 9,
+      "start_s": null,
+      "end_s": 14,
+      "progress_cm": null,
+      "source_sha256": "e9b942dde3b45e4503d105fa393e52bab55524b7a7462195b0979e513367f829",
+      "terminal": "refused",
+      "status_reason": null,
+      "observed": true,
+      "started": false,
+      "completed": false,
+      "observed_s": 5.0,
+      "crossing_s": null,
+      "speed_cm_s": null,
+      "release_relative_s": -51.0,
+      "trajectory": {
+        "LF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "LH": {
+          "sample_count": 3,
+          "visible_samples": 3,
+          "valid_intervals": 2,
+          "covered_s": 0.4,
+          "uncovered_s": 4.6,
+          "coverage": 0.08,
+          "contact_s": 0.1,
+          "contact_fraction": 0.25,
+          "mean_velocity_cm_s": -1.0
+        },
+        "RH": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        }
+      },
+      "hind_candidates": 0,
+      "valid_steps": 0,
+      "unjudgeable": 0,
+      "missed_contacts": 0,
+      "slipped_steps": 0,
+      "slip_events": 0,
+      "affected_steps": 0,
+      "fore_candidates": 0,
+      "pauses": 0,
+      "pause_s": 0.0,
+      "drags": 0,
+      "drag_limb_s": 0.0,
+      "drag_union_s": 0.0
+    },
+    {
+      "schema": "beam-trial/1",
+      "plan_sha256": "54d330873354b45aee16a65001df7f19b56d6bf25083325a1d49571a576f29b4",
+      "animal_id": "D",
+      "phase": "pre",
+      "ordinal": 2,
+      "sample_id": "D-pre-2",
+      "unit_id": "pre-2",
+      "original_sha256": "893205178edf312de69970a062fd7dd5a77fae0e0d73a1f024c6b7582a545f6c",
+      "split": "pilot",
+      "condition": "D_sham",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "4b7d8498e05916d932281be3696f9da7d46d07d53e3a71ff963ee743947994d7",
+      "clock_id": null,
+      "intervention_start_s": null,
+      "intervention_stop_s": null,
+      "sync_error_s": null,
+      "observer_id": null,
+      "blinded": null,
+      "release_s": null,
+      "start_s": null,
+      "end_s": null,
+      "progress_cm": null,
+      "source_sha256": "f160a917aa9ca12e5d194c9c00beb685c7636dbcf242b5647987d9ae5dc0e6bb",
+      "terminal": "not_collected",
+      "status_reason": "not_collected",
+      "observed": false,
+      "started": null,
+      "completed": null,
+      "observed_s": null,
+      "crossing_s": null,
+      "speed_cm_s": null,
+      "release_relative_s": null,
+      "trajectory": null,
+      "hind_candidates": null,
+      "valid_steps": null,
+      "unjudgeable": null,
+      "missed_contacts": null,
+      "slipped_steps": null,
+      "slip_events": null,
+      "affected_steps": null,
+      "fore_candidates": null,
+      "pauses": null,
+      "pause_s": null,
+      "drags": null,
+      "drag_limb_s": null,
+      "drag_union_s": null
+    },
+    {
+      "schema": "beam-trial/1",
+      "plan_sha256": "54d330873354b45aee16a65001df7f19b56d6bf25083325a1d49571a576f29b4",
+      "animal_id": "D",
+      "phase": "post",
+      "ordinal": 1,
+      "sample_id": "D-post-1",
+      "unit_id": "post-1",
+      "original_sha256": "824eb596ed0b0d0e087cb8a2af6d17646bbbf6e59b6bdec74d2d5c7cde94be3b",
+      "split": "pilot",
+      "condition": "D_sham",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "4b7d8498e05916d932281be3696f9da7d46d07d53e3a71ff963ee743947994d7",
+      "clock_id": "camera-D",
+      "intervention_start_s": 60,
+      "intervention_stop_s": 80,
+      "sync_error_s": 0.005,
+      "observer_id": "blinded_fixture",
+      "blinded": true,
+      "release_s": 109,
+      "start_s": 110,
+      "end_s": 114,
+      "progress_cm": 100,
+      "source_sha256": "0a8803426925713726e8913e9ca7435af7c586d5099084e3e2d558a298eee984",
+      "terminal": "completed",
+      "status_reason": null,
+      "observed": true,
+      "started": true,
+      "completed": true,
+      "observed_s": 5.0,
+      "crossing_s": 4.0,
+      "speed_cm_s": 25.0,
+      "release_relative_s": 29.0,
+      "trajectory": {
+        "LF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "LH": {
+          "sample_count": 3,
+          "visible_samples": 3,
+          "valid_intervals": 2,
+          "covered_s": 0.4,
+          "uncovered_s": 4.6,
+          "coverage": 0.08,
+          "contact_s": 0.1,
+          "contact_fraction": 0.25,
+          "mean_velocity_cm_s": -1.0
+        },
+        "RH": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        }
+      },
+      "hind_candidates": 1,
+      "valid_steps": 1,
+      "unjudgeable": 0,
+      "missed_contacts": 0,
+      "slipped_steps": 0,
+      "slip_events": 0,
+      "affected_steps": 0,
+      "fore_candidates": 1,
+      "pauses": 1,
+      "pause_s": 0.5,
+      "drags": 2,
+      "drag_limb_s": 2.0,
+      "drag_union_s": 1.5
+    },
+    {
+      "schema": "beam-trial/1",
+      "plan_sha256": "54d330873354b45aee16a65001df7f19b56d6bf25083325a1d49571a576f29b4",
+      "animal_id": "D",
+      "phase": "post",
+      "ordinal": 2,
+      "sample_id": "D-post-2",
+      "unit_id": "post-2",
+      "original_sha256": "bbcf3e4c78737845337906acf48764d54077afed54ebab3c8f79a4cfaaa7e7fb",
+      "split": "pilot",
+      "condition": "D_sham",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "4b7d8498e05916d932281be3696f9da7d46d07d53e3a71ff963ee743947994d7",
+      "clock_id": "camera-D",
+      "intervention_start_s": 60,
+      "intervention_stop_s": 80,
+      "sync_error_s": 0.005,
+      "observer_id": "blinded_fixture",
+      "blinded": true,
+      "release_s": 129,
+      "start_s": 130,
+      "end_s": 134,
+      "progress_cm": 15,
+      "source_sha256": "8db3e05b56922365c1da77f4e95e231ac7a62977aaaa741da86ad9aeb3151fb4",
+      "terminal": "incomplete",
+      "status_reason": "incomplete",
+      "observed": true,
+      "started": true,
+      "completed": false,
+      "observed_s": 5.0,
+      "crossing_s": null,
+      "speed_cm_s": null,
+      "release_relative_s": 49.0,
+      "trajectory": {
+        "LF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "LH": {
+          "sample_count": 3,
+          "visible_samples": 3,
+          "valid_intervals": 2,
+          "covered_s": 0.4,
+          "uncovered_s": 4.6,
+          "coverage": 0.08,
+          "contact_s": 0.1,
+          "contact_fraction": 0.25,
+          "mean_velocity_cm_s": -1.0
+        },
+        "RH": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        }
+      },
+      "hind_candidates": 1,
+      "valid_steps": 1,
+      "unjudgeable": 0,
+      "missed_contacts": 0,
+      "slipped_steps": 0,
+      "slip_events": 0,
+      "affected_steps": 0,
+      "fore_candidates": 1,
+      "pauses": 1,
+      "pause_s": 0.5,
+      "drags": 2,
+      "drag_limb_s": 2.0,
+      "drag_union_s": 1.5
+    },
+    {
+      "schema": "beam-trial/1",
+      "plan_sha256": "54d330873354b45aee16a65001df7f19b56d6bf25083325a1d49571a576f29b4",
+      "animal_id": "E",
+      "phase": "pre",
+      "ordinal": 1,
+      "sample_id": "E-pre-1",
+      "unit_id": "pre-1",
+      "original_sha256": "e49e7e468305faadbbd12fa11e43094bdfae54811b73e21841d397235747094c",
+      "split": "pilot",
+      "condition": "D_TUS",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "4b7d8498e05916d932281be3696f9da7d46d07d53e3a71ff963ee743947994d7",
+      "clock_id": "camera-E",
+      "intervention_start_s": 60,
+      "intervention_stop_s": 80,
+      "sync_error_s": 0.005,
+      "observer_id": "blinded_fixture",
+      "blinded": true,
+      "release_s": 9,
+      "start_s": 10,
+      "end_s": 14,
+      "progress_cm": 100,
+      "source_sha256": "07496182e650d01f509f441522d7a8b60e11e56a2be36e122c55ae8b234de10d",
+      "terminal": "completed",
+      "status_reason": null,
+      "observed": true,
+      "started": true,
+      "completed": true,
+      "observed_s": 5.0,
+      "crossing_s": 4.0,
+      "speed_cm_s": 25.0,
+      "release_relative_s": -51.0,
+      "trajectory": {
+        "LF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "LH": {
+          "sample_count": 3,
+          "visible_samples": 3,
+          "valid_intervals": 2,
+          "covered_s": 0.4,
+          "uncovered_s": 4.6,
+          "coverage": 0.08,
+          "contact_s": 0.1,
+          "contact_fraction": 0.25,
+          "mean_velocity_cm_s": -1.0
+        },
+        "RH": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        }
+      },
+      "hind_candidates": 1,
+      "valid_steps": 1,
+      "unjudgeable": 0,
+      "missed_contacts": 0,
+      "slipped_steps": 1,
+      "slip_events": 2,
+      "affected_steps": 1,
+      "fore_candidates": 1,
+      "pauses": 1,
+      "pause_s": 0.5,
+      "drags": 2,
+      "drag_limb_s": 2.0,
+      "drag_union_s": 1.5
+    },
+    {
+      "schema": "beam-trial/1",
+      "plan_sha256": "54d330873354b45aee16a65001df7f19b56d6bf25083325a1d49571a576f29b4",
+      "animal_id": "E",
+      "phase": "pre",
+      "ordinal": 2,
+      "sample_id": "E-pre-2",
+      "unit_id": "pre-2",
+      "original_sha256": "e7dda44f080f73c7a98bbdd117a28737a16c2b5bd4824e89f3054aab4b570838",
+      "split": "pilot",
+      "condition": "D_TUS",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "4b7d8498e05916d932281be3696f9da7d46d07d53e3a71ff963ee743947994d7",
+      "clock_id": null,
+      "intervention_start_s": null,
+      "intervention_stop_s": null,
+      "sync_error_s": null,
+      "observer_id": null,
+      "blinded": null,
+      "release_s": null,
+      "start_s": null,
+      "end_s": null,
+      "progress_cm": null,
+      "source_sha256": "351a84605c378c1a704edee44217d080a1ca9d99e1c6941e1f15829a8715a365",
+      "terminal": "technical_failure",
+      "status_reason": "technical_failure",
+      "observed": false,
+      "started": null,
+      "completed": null,
+      "observed_s": null,
+      "crossing_s": null,
+      "speed_cm_s": null,
+      "release_relative_s": null,
+      "trajectory": null,
+      "hind_candidates": null,
+      "valid_steps": null,
+      "unjudgeable": null,
+      "missed_contacts": null,
+      "slipped_steps": null,
+      "slip_events": null,
+      "affected_steps": null,
+      "fore_candidates": null,
+      "pauses": null,
+      "pause_s": null,
+      "drags": null,
+      "drag_limb_s": null,
+      "drag_union_s": null
+    },
+    {
+      "schema": "beam-trial/1",
+      "plan_sha256": "54d330873354b45aee16a65001df7f19b56d6bf25083325a1d49571a576f29b4",
+      "animal_id": "E",
+      "phase": "post",
+      "ordinal": 1,
+      "sample_id": "E-post-1",
+      "unit_id": "post-1",
+      "original_sha256": "e8a4bc4f766bfe96aafa65e8dcd357ccb2f3af26fde196063f1e4e027d7ef431",
+      "split": "pilot",
+      "condition": "D_TUS",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "4b7d8498e05916d932281be3696f9da7d46d07d53e3a71ff963ee743947994d7",
+      "clock_id": "camera-E",
+      "intervention_start_s": 60,
+      "intervention_stop_s": 80,
+      "sync_error_s": 0.005,
+      "observer_id": "blinded_fixture",
+      "blinded": true,
+      "release_s": 109,
+      "start_s": 110,
+      "end_s": 114,
+      "progress_cm": 100,
+      "source_sha256": "419cdd5dcc4480f6e25e49ab6ea93d47f331b49ebe1e18a0c1caf62330cb3d01",
+      "terminal": "completed",
+      "status_reason": null,
+      "observed": true,
+      "started": true,
+      "completed": true,
+      "observed_s": 5.0,
+      "crossing_s": 4.0,
+      "speed_cm_s": 25.0,
+      "release_relative_s": 29.0,
+      "trajectory": {
+        "LF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "LH": {
+          "sample_count": 3,
+          "visible_samples": 3,
+          "valid_intervals": 2,
+          "covered_s": 0.4,
+          "uncovered_s": 4.6,
+          "coverage": 0.08,
+          "contact_s": 0.1,
+          "contact_fraction": 0.25,
+          "mean_velocity_cm_s": -1.0
+        },
+        "RH": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        }
+      },
+      "hind_candidates": 1,
+      "valid_steps": 1,
+      "unjudgeable": 0,
+      "missed_contacts": 0,
+      "slipped_steps": 1,
+      "slip_events": 2,
+      "affected_steps": 1,
+      "fore_candidates": 1,
+      "pauses": 1,
+      "pause_s": 0.5,
+      "drags": 2,
+      "drag_limb_s": 2.0,
+      "drag_union_s": 1.5
+    },
+    {
+      "schema": "beam-trial/1",
+      "plan_sha256": "54d330873354b45aee16a65001df7f19b56d6bf25083325a1d49571a576f29b4",
+      "animal_id": "E",
+      "phase": "post",
+      "ordinal": 2,
+      "sample_id": "E-post-2",
+      "unit_id": "post-2",
+      "original_sha256": "34695331e6dd3c2b6d778e95444729e201ffb804e1da287ccbcb187005f99517",
+      "split": "pilot",
+      "condition": "D_TUS",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "4b7d8498e05916d932281be3696f9da7d46d07d53e3a71ff963ee743947994d7",
+      "clock_id": "camera-E",
+      "intervention_start_s": 60,
+      "intervention_stop_s": 80,
+      "sync_error_s": 0.005,
+      "observer_id": "blinded_fixture",
+      "blinded": true,
+      "release_s": 129,
+      "start_s": 130,
+      "end_s": 140,
+      "progress_cm": 15,
+      "source_sha256": "d511d4ff9823649ae542227930488ceaedde5452e78bb3b0238037670b1e2463",
+      "terminal": "timeout",
+      "status_reason": null,
+      "observed": true,
+      "started": true,
+      "completed": false,
+      "observed_s": 11.0,
+      "crossing_s": null,
+      "speed_cm_s": null,
+      "release_relative_s": 49.0,
+      "trajectory": {
+        "LF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 11.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 11.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "LH": {
+          "sample_count": 3,
+          "visible_samples": 3,
+          "valid_intervals": 2,
+          "covered_s": 0.4,
+          "uncovered_s": 10.6,
+          "coverage": 0.03636363636363636,
+          "contact_s": 0.1,
+          "contact_fraction": 0.25,
+          "mean_velocity_cm_s": -1.0
+        },
+        "RH": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 11.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        }
+      },
+      "hind_candidates": 1,
+      "valid_steps": 1,
+      "unjudgeable": 0,
+      "missed_contacts": 0,
+      "slipped_steps": 0,
+      "slip_events": 0,
+      "affected_steps": 0,
+      "fore_candidates": 1,
+      "pauses": 1,
+      "pause_s": 0.5,
+      "drags": 2,
+      "drag_limb_s": 2.0,
+      "drag_union_s": 1.5
+    },
+    {
+      "schema": "beam-trial/1",
+      "plan_sha256": "54d330873354b45aee16a65001df7f19b56d6bf25083325a1d49571a576f29b4",
+      "animal_id": "F",
+      "phase": "pre",
+      "ordinal": 1,
+      "sample_id": "F-pre-1",
+      "unit_id": "pre-1",
+      "original_sha256": "7b4776a27e619a7fb309f7a80087c8675cc3f23c0d53f35f212a7f401202b36a",
+      "split": "pilot",
+      "condition": "D_sham",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "4b7d8498e05916d932281be3696f9da7d46d07d53e3a71ff963ee743947994d7",
+      "clock_id": "camera-F",
+      "intervention_start_s": 60,
+      "intervention_stop_s": 80,
+      "sync_error_s": 0.005,
+      "observer_id": "blinded_fixture",
+      "blinded": true,
+      "release_s": 9,
+      "start_s": 10,
+      "end_s": 14,
+      "progress_cm": 100,
+      "source_sha256": "b013fdf3c4785d6ae87b31281f107fe37efb11643b2cccafa78eafd439ff539e",
+      "terminal": "completed",
+      "status_reason": null,
+      "observed": true,
+      "started": true,
+      "completed": true,
+      "observed_s": 5.0,
+      "crossing_s": 4.0,
+      "speed_cm_s": 25.0,
+      "release_relative_s": -51.0,
+      "trajectory": {
+        "LF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "LH": {
+          "sample_count": 3,
+          "visible_samples": 3,
+          "valid_intervals": 2,
+          "covered_s": 0.4,
+          "uncovered_s": 4.6,
+          "coverage": 0.08,
+          "contact_s": 0.1,
+          "contact_fraction": 0.25,
+          "mean_velocity_cm_s": -1.0
+        },
+        "RH": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        }
+      },
+      "hind_candidates": 2,
+      "valid_steps": 2,
+      "unjudgeable": 0,
+      "missed_contacts": 0,
+      "slipped_steps": 0,
+      "slip_events": 0,
+      "affected_steps": 0,
+      "fore_candidates": 1,
+      "pauses": 1,
+      "pause_s": 0.5,
+      "drags": 2,
+      "drag_limb_s": 2.0,
+      "drag_union_s": 1.5
+    },
+    {
+      "schema": "beam-trial/1",
+      "plan_sha256": "54d330873354b45aee16a65001df7f19b56d6bf25083325a1d49571a576f29b4",
+      "animal_id": "F",
+      "phase": "pre",
+      "ordinal": 2,
+      "sample_id": "F-pre-2",
+      "unit_id": "pre-2",
+      "original_sha256": "d81c343d8205705b482d8fd96dc0a8cfb0c2433692897a69d605b9005c1065af",
+      "split": "pilot",
+      "condition": "D_sham",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "4b7d8498e05916d932281be3696f9da7d46d07d53e3a71ff963ee743947994d7",
+      "clock_id": "camera-F",
+      "intervention_start_s": 60,
+      "intervention_stop_s": 80,
+      "sync_error_s": 0.005,
+      "observer_id": "blinded_fixture",
+      "blinded": true,
+      "release_s": 29,
+      "start_s": 30,
+      "end_s": 40,
+      "progress_cm": 15,
+      "source_sha256": "c7091ccea6ef1a28bbb2c67a50247f62492dcbcfbc68cece078f64d4bfc4e9df",
+      "terminal": "timeout",
+      "status_reason": null,
+      "observed": true,
+      "started": true,
+      "completed": false,
+      "observed_s": 11.0,
+      "crossing_s": null,
+      "speed_cm_s": null,
+      "release_relative_s": -31.0,
+      "trajectory": {
+        "LF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 11.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 11.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "LH": {
+          "sample_count": 3,
+          "visible_samples": 3,
+          "valid_intervals": 2,
+          "covered_s": 0.4,
+          "uncovered_s": 10.6,
+          "coverage": 0.03636363636363636,
+          "contact_s": 0.1,
+          "contact_fraction": 0.25,
+          "mean_velocity_cm_s": -1.0
+        },
+        "RH": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 11.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        }
+      },
+      "hind_candidates": 2,
+      "valid_steps": 2,
+      "unjudgeable": 0,
+      "missed_contacts": 1,
+      "slipped_steps": 1,
+      "slip_events": 2,
+      "affected_steps": 2,
+      "fore_candidates": 1,
+      "pauses": 1,
+      "pause_s": 0.5,
+      "drags": 2,
+      "drag_limb_s": 2.0,
+      "drag_union_s": 1.5
+    },
+    {
+      "schema": "beam-trial/1",
+      "plan_sha256": "54d330873354b45aee16a65001df7f19b56d6bf25083325a1d49571a576f29b4",
+      "animal_id": "F",
+      "phase": "post",
+      "ordinal": 1,
+      "sample_id": "F-post-1",
+      "unit_id": "post-1",
+      "original_sha256": "5f986113e475356c021f1ed48470e6cb9bd8a353c40de3282f8973ac9b422f4c",
+      "split": "pilot",
+      "condition": "D_sham",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "4b7d8498e05916d932281be3696f9da7d46d07d53e3a71ff963ee743947994d7",
+      "clock_id": "camera-F",
+      "intervention_start_s": 60,
+      "intervention_stop_s": 80,
+      "sync_error_s": 0.005,
+      "observer_id": "blinded_fixture",
+      "blinded": true,
+      "release_s": 109,
+      "start_s": 110,
+      "end_s": 114,
+      "progress_cm": 15,
+      "source_sha256": "1c2a16798c3066ae5e362d33ae4dc06e11d70714b19e85d311bb249bb505c5f4",
+      "terminal": "fall",
+      "status_reason": null,
+      "observed": true,
+      "started": true,
+      "completed": false,
+      "observed_s": 5.0,
+      "crossing_s": null,
+      "speed_cm_s": null,
+      "release_relative_s": 29.0,
+      "trajectory": {
+        "LF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "LH": {
+          "sample_count": 3,
+          "visible_samples": 3,
+          "valid_intervals": 2,
+          "covered_s": 0.4,
+          "uncovered_s": 4.6,
+          "coverage": 0.08,
+          "contact_s": 0.1,
+          "contact_fraction": 0.25,
+          "mean_velocity_cm_s": -1.0
+        },
+        "RH": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        }
+      },
+      "hind_candidates": 3,
+      "valid_steps": 2,
+      "unjudgeable": 1,
+      "missed_contacts": 0,
+      "slipped_steps": 1,
+      "slip_events": 2,
+      "affected_steps": 1,
+      "fore_candidates": 1,
+      "pauses": 1,
+      "pause_s": 0.5,
+      "drags": 2,
+      "drag_limb_s": 2.0,
+      "drag_union_s": 1.5
+    },
+    {
+      "schema": "beam-trial/1",
+      "plan_sha256": "54d330873354b45aee16a65001df7f19b56d6bf25083325a1d49571a576f29b4",
+      "animal_id": "F",
+      "phase": "post",
+      "ordinal": 2,
+      "sample_id": "F-post-2",
+      "unit_id": "post-2",
+      "original_sha256": "5e46fcb948ddb94a42fcb0cc6fa43caed4f84c0ec6041b0f948532f12714c68c",
+      "split": "pilot",
+      "condition": "D_sham",
+      "identity_status": "confirmed",
+      "preparation": "synthetic",
+      "evidence_label": "synthetic",
+      "calibration_sha256": "e42569fe6093a96af1883b7624c4d7dbf5ef8ecbf273a14b3a38701aa106cb64",
+      "annotation_manual_sha256": "4b7d8498e05916d932281be3696f9da7d46d07d53e3a71ff963ee743947994d7",
+      "clock_id": "camera-F",
+      "intervention_start_s": 60,
+      "intervention_stop_s": 80,
+      "sync_error_s": 0.005,
+      "observer_id": "blinded_fixture",
+      "blinded": true,
+      "release_s": 129,
+      "start_s": 130,
+      "end_s": 134,
+      "progress_cm": 100,
+      "source_sha256": "4455bf618f0203482aeaf1d516d13d8fcdbf84442e3b48abf8e6b9d795363f51",
+      "terminal": "completed",
+      "status_reason": null,
+      "observed": true,
+      "started": true,
+      "completed": true,
+      "observed_s": 5.0,
+      "crossing_s": 4.0,
+      "speed_cm_s": 25.0,
+      "release_relative_s": 49.0,
+      "trajectory": {
+        "LF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "RF": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        },
+        "LH": {
+          "sample_count": 3,
+          "visible_samples": 3,
+          "valid_intervals": 2,
+          "covered_s": 0.4,
+          "uncovered_s": 4.6,
+          "coverage": 0.08,
+          "contact_s": 0.1,
+          "contact_fraction": 0.25,
+          "mean_velocity_cm_s": -1.0
+        },
+        "RH": {
+          "sample_count": 0,
+          "visible_samples": 0,
+          "valid_intervals": 0,
+          "covered_s": 0.0,
+          "uncovered_s": 5.0,
+          "coverage": 0.0,
+          "contact_s": null,
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null
+        }
+      },
+      "hind_candidates": 1,
+      "valid_steps": 1,
+      "unjudgeable": 0,
+      "missed_contacts": 0,
+      "slipped_steps": 1,
+      "slip_events": 2,
+      "affected_steps": 1,
+      "fore_candidates": 1,
+      "pauses": 1,
+      "pause_s": 0.5,
+      "drags": 2,
+      "drag_limb_s": 2.0,
+      "drag_union_s": 1.5
+    }
+  ],
+  "animals": [
+    {
+      "animal_id": "A",
+      "condition": "H_sham",
+      "batch_id": "batch-1",
+      "litter_id": "family-A",
+      "pre": {
+        "n_assigned": 2,
+        "n_observed": 2,
+        "n_started": 2,
+        "n_completed": 2,
+        "n_missing": 0,
+        "n_observed_noncompletion": 0,
+        "terminal_counts": {
+          "completed": 2,
+          "fall": 0,
+          "refused": 0,
+          "timeout": 0,
+          "incomplete": 0,
+          "other_failure": 0,
+          "technical_failure": 0,
+          "not_collected": 0
+        },
+        "hind_candidates": 10,
+        "valid_steps": 10,
+        "unjudgeable": 0,
+        "affected_steps": 1,
+        "affected_bounds": [
+          0.1,
+          0.1
+        ],
+        "counts": {
+          "slipped_steps": 1,
+          "missed_contacts": 0,
+          "slip_events": 2,
+          "fore_candidates": 2,
+          "drags": 4,
+          "pauses": 2
+        },
+        "duration_s": {
+          "pause_s": 1.0,
+          "drag_limb_s": 4.0,
+          "drag_union_s": 3.0
+        },
+        "missing_reasons": {},
+        "metrics": {
+          "affected_fraction": 0.1,
+          "judgeable_fraction": 1.0,
+          "completion_fraction": 1.0,
+          "refusal_fraction": 0.0,
+          "fall_given_start": 0.0,
+          "median_crossing_s": 4.0,
+          "median_speed_cm_s": 25.0,
+          "pause_s_per_start": 0.5,
+          "drag_union_s_per_start": 1.5
+        }
+      },
+      "post": {
+        "n_assigned": 2,
+        "n_observed": 2,
+        "n_started": 2,
+        "n_completed": 0,
+        "n_missing": 0,
+        "n_observed_noncompletion": 2,
+        "terminal_counts": {
+          "completed": 0,
+          "fall": 1,
+          "refused": 0,
+          "timeout": 0,
+          "incomplete": 0,
+          "other_failure": 1,
+          "technical_failure": 0,
+          "not_collected": 0
+        },
+        "hind_candidates": 3,
+        "valid_steps": 3,
+        "unjudgeable": 0,
+        "affected_steps": 1,
+        "affected_bounds": [
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "counts": {
+          "slipped_steps": 0,
+          "missed_contacts": 1,
+          "slip_events": 0,
+          "fore_candidates": 2,
+          "drags": 4,
+          "pauses": 2
+        },
+        "duration_s": {
+          "pause_s": 1.0,
+          "drag_limb_s": 4.0,
+          "drag_union_s": 3.0
+        },
+        "missing_reasons": {
+          "median_crossing_s": "no_completed_trials",
+          "median_speed_cm_s": "no_completed_trials"
+        },
+        "metrics": {
+          "affected_fraction": 0.3333333333333333,
+          "judgeable_fraction": 1.0,
+          "completion_fraction": 0.0,
+          "refusal_fraction": 0.0,
+          "fall_given_start": 0.5,
+          "median_crossing_s": null,
+          "median_speed_cm_s": null,
+          "pause_s_per_start": 0.5,
+          "drag_union_s_per_start": 1.5
+        }
+      },
+      "change": {
+        "affected_fraction": 0.2333333333333333,
+        "completion_fraction": -1.0,
+        "refusal_fraction": 0.0,
+        "fall_given_start": 0.5,
+        "judgeable_fraction": 0.0,
+        "median_crossing_s": null,
+        "median_speed_cm_s": null,
+        "pause_s_per_start": 0.0,
+        "drag_union_s_per_start": 0.0
+      },
+      "affected_change_bounds": [
+        0.2333333333333333,
+        0.2333333333333333
+      ],
+      "missing": {
+        "median_crossing_s": {
+          "post": "no_completed_trials"
+        },
+        "median_speed_cm_s": {
+          "post": "no_completed_trials"
+        }
+      }
+    },
+    {
+      "animal_id": "B",
+      "condition": "H_sham",
+      "batch_id": "batch-1",
+      "litter_id": "family-B",
+      "pre": {
+        "n_assigned": 2,
+        "n_observed": 2,
+        "n_started": 1,
+        "n_completed": 0,
+        "n_missing": 0,
+        "n_observed_noncompletion": 2,
+        "terminal_counts": {
+          "completed": 0,
+          "fall": 1,
+          "refused": 1,
+          "timeout": 0,
+          "incomplete": 0,
+          "other_failure": 0,
+          "technical_failure": 0,
+          "not_collected": 0
+        },
+        "hind_candidates": 1,
+        "valid_steps": 1,
+        "unjudgeable": 0,
+        "affected_steps": 1,
+        "affected_bounds": [
+          1.0,
+          1.0
+        ],
+        "counts": {
+          "slipped_steps": 0,
+          "missed_contacts": 1,
+          "slip_events": 0,
+          "fore_candidates": 1,
+          "drags": 2,
+          "pauses": 1
+        },
+        "duration_s": {
+          "pause_s": 0.5,
+          "drag_limb_s": 2.0,
+          "drag_union_s": 1.5
+        },
+        "missing_reasons": {
+          "median_crossing_s": "no_completed_trials",
+          "median_speed_cm_s": "no_completed_trials"
+        },
+        "metrics": {
+          "affected_fraction": 1.0,
+          "judgeable_fraction": 1.0,
+          "completion_fraction": 0.0,
+          "refusal_fraction": 0.5,
+          "fall_given_start": 1.0,
+          "median_crossing_s": null,
+          "median_speed_cm_s": null,
+          "pause_s_per_start": 0.5,
+          "drag_union_s_per_start": 1.5
+        }
+      },
+      "post": {
+        "n_assigned": 2,
+        "n_observed": 0,
+        "n_started": 0,
+        "n_completed": 0,
+        "n_missing": 2,
+        "n_observed_noncompletion": 0,
+        "terminal_counts": {
+          "completed": 0,
+          "fall": 0,
+          "refused": 0,
+          "timeout": 0,
+          "incomplete": 0,
+          "other_failure": 0,
+          "technical_failure": 1,
+          "not_collected": 1
+        },
+        "hind_candidates": 0,
+        "valid_steps": 0,
+        "unjudgeable": 0,
+        "affected_steps": null,
+        "affected_bounds": null,
+        "counts": {
+          "slipped_steps": null,
+          "missed_contacts": null,
+          "slip_events": null,
+          "fore_candidates": null,
+          "drags": null,
+          "pauses": null
+        },
+        "duration_s": {
+          "pause_s": null,
+          "drag_limb_s": null,
+          "drag_union_s": null
+        },
+        "missing_reasons": {
+          "affected_fraction": "no_observed_trials",
+          "judgeable_fraction": "no_observed_trials",
+          "completion_fraction": "no_observed_trials",
+          "refusal_fraction": "no_observed_trials",
+          "fall_given_start": "no_observed_trials",
+          "median_crossing_s": "no_observed_trials",
+          "median_speed_cm_s": "no_observed_trials",
+          "pause_s_per_start": "no_observed_trials",
+          "drag_union_s_per_start": "no_observed_trials"
+        },
+        "metrics": {
+          "affected_fraction": null,
+          "judgeable_fraction": null,
+          "completion_fraction": null,
+          "refusal_fraction": null,
+          "fall_given_start": null,
+          "median_crossing_s": null,
+          "median_speed_cm_s": null,
+          "pause_s_per_start": null,
+          "drag_union_s_per_start": null
+        }
+      },
+      "change": {
+        "affected_fraction": null,
+        "completion_fraction": null,
+        "refusal_fraction": null,
+        "fall_given_start": null,
+        "judgeable_fraction": null,
+        "median_crossing_s": null,
+        "median_speed_cm_s": null,
+        "pause_s_per_start": null,
+        "drag_union_s_per_start": null
+      },
+      "affected_change_bounds": null,
+      "missing": {
+        "affected_fraction": {
+          "post": "no_observed_trials"
+        },
+        "completion_fraction": {
+          "post": "no_observed_trials"
+        },
+        "refusal_fraction": {
+          "post": "no_observed_trials"
+        },
+        "fall_given_start": {
+          "post": "no_observed_trials"
+        },
+        "judgeable_fraction": {
+          "post": "no_observed_trials"
+        },
+        "median_crossing_s": {
+          "pre": "no_completed_trials",
+          "post": "no_observed_trials"
+        },
+        "median_speed_cm_s": {
+          "pre": "no_completed_trials",
+          "post": "no_observed_trials"
+        },
+        "pause_s_per_start": {
+          "post": "no_observed_trials"
+        },
+        "drag_union_s_per_start": {
+          "post": "no_observed_trials"
+        }
+      }
+    },
+    {
+      "animal_id": "C",
+      "condition": "H_TUS",
+      "batch_id": "batch-1",
+      "litter_id": "family-C",
+      "pre": {
+        "n_assigned": 2,
+        "n_observed": 2,
+        "n_started": 2,
+        "n_completed": 0,
+        "n_missing": 0,
+        "n_observed_noncompletion": 2,
+        "terminal_counts": {
+          "completed": 0,
+          "fall": 0,
+          "refused": 0,
+          "timeout": 1,
+          "incomplete": 1,
+          "other_failure": 0,
+          "technical_failure": 0,
+          "not_collected": 0
+        },
+        "hind_candidates": 3,
+        "valid_steps": 2,
+        "unjudgeable": 1,
+        "affected_steps": 1,
+        "affected_bounds": [
+          0.3333333333333333,
+          0.6666666666666666
+        ],
+        "counts": {
+          "slipped_steps": 1,
+          "missed_contacts": 0,
+          "slip_events": 2,
+          "fore_candidates": 2,
+          "drags": 4,
+          "pauses": 2
+        },
+        "duration_s": {
+          "pause_s": 1.0,
+          "drag_limb_s": 4.0,
+          "drag_union_s": 3.0
+        },
+        "missing_reasons": {
+          "median_crossing_s": "no_completed_trials",
+          "median_speed_cm_s": "no_completed_trials"
+        },
+        "metrics": {
+          "affected_fraction": 0.5,
+          "judgeable_fraction": 0.6666666666666666,
+          "completion_fraction": 0.0,
+          "refusal_fraction": 0.0,
+          "fall_given_start": 0.0,
+          "median_crossing_s": null,
+          "median_speed_cm_s": null,
+          "pause_s_per_start": 0.5,
+          "drag_union_s_per_start": 1.5
+        }
+      },
+      "post": {
+        "n_assigned": 2,
+        "n_observed": 2,
+        "n_started": 1,
+        "n_completed": 1,
+        "n_missing": 0,
+        "n_observed_noncompletion": 1,
+        "terminal_counts": {
+          "completed": 1,
+          "fall": 0,
+          "refused": 1,
+          "timeout": 0,
+          "incomplete": 0,
+          "other_failure": 0,
+          "technical_failure": 0,
+          "not_collected": 0
+        },
+        "hind_candidates": 1,
+        "valid_steps": 0,
+        "unjudgeable": 1,
+        "affected_steps": null,
+        "affected_bounds": [
+          0.0,
+          1.0
+        ],
+        "counts": {
+          "slipped_steps": 0,
+          "missed_contacts": 0,
+          "slip_events": 0,
+          "fore_candidates": 1,
+          "drags": 2,
+          "pauses": 1
+        },
+        "duration_s": {
+          "pause_s": 0.5,
+          "drag_limb_s": 2.0,
+          "drag_union_s": 1.5
+        },
+        "missing_reasons": {
+          "affected_fraction": "all_hind_candidates_unjudgeable"
+        },
+        "metrics": {
+          "affected_fraction": null,
+          "judgeable_fraction": 0.0,
+          "completion_fraction": 0.5,
+          "refusal_fraction": 0.5,
+          "fall_given_start": 0.0,
+          "median_crossing_s": 4.0,
+          "median_speed_cm_s": 25.0,
+          "pause_s_per_start": 0.5,
+          "drag_union_s_per_start": 1.5
+        }
+      },
+      "change": {
+        "affected_fraction": null,
+        "completion_fraction": 0.5,
+        "refusal_fraction": 0.5,
+        "fall_given_start": 0.0,
+        "judgeable_fraction": -0.6666666666666666,
+        "median_crossing_s": null,
+        "median_speed_cm_s": null,
+        "pause_s_per_start": 0.0,
+        "drag_union_s_per_start": 0.0
+      },
+      "affected_change_bounds": [
+        -0.6666666666666666,
+        0.6666666666666667
+      ],
+      "missing": {
+        "affected_fraction": {
+          "post": "all_hind_candidates_unjudgeable"
+        },
+        "median_crossing_s": {
+          "pre": "no_completed_trials"
+        },
+        "median_speed_cm_s": {
+          "pre": "no_completed_trials"
+        }
+      }
+    },
+    {
+      "animal_id": "D",
+      "condition": "D_sham",
+      "batch_id": "batch-1",
+      "litter_id": "family-D",
+      "pre": {
+        "n_assigned": 2,
+        "n_observed": 1,
+        "n_started": 0,
+        "n_completed": 0,
+        "n_missing": 1,
+        "n_observed_noncompletion": 1,
+        "terminal_counts": {
+          "completed": 0,
+          "fall": 0,
+          "refused": 1,
+          "timeout": 0,
+          "incomplete": 0,
+          "other_failure": 0,
+          "technical_failure": 0,
+          "not_collected": 1
+        },
+        "hind_candidates": 0,
+        "valid_steps": 0,
+        "unjudgeable": 0,
+        "affected_steps": null,
+        "affected_bounds": null,
+        "counts": {
+          "slipped_steps": null,
+          "missed_contacts": null,
+          "slip_events": null,
+          "fore_candidates": null,
+          "drags": null,
+          "pauses": null
+        },
+        "duration_s": {
+          "pause_s": null,
+          "drag_limb_s": null,
+          "drag_union_s": null
+        },
+        "missing_reasons": {
+          "affected_fraction": "no_started_trials",
+          "judgeable_fraction": "no_started_trials",
+          "fall_given_start": "no_started_trials",
+          "median_crossing_s": "no_started_trials",
+          "median_speed_cm_s": "no_started_trials",
+          "pause_s_per_start": "no_started_trials",
+          "drag_union_s_per_start": "no_started_trials"
+        },
+        "metrics": {
+          "affected_fraction": null,
+          "judgeable_fraction": null,
+          "completion_fraction": 0.0,
+          "refusal_fraction": 1.0,
+          "fall_given_start": null,
+          "median_crossing_s": null,
+          "median_speed_cm_s": null,
+          "pause_s_per_start": null,
+          "drag_union_s_per_start": null
+        }
+      },
+      "post": {
+        "n_assigned": 2,
+        "n_observed": 2,
+        "n_started": 2,
+        "n_completed": 1,
+        "n_missing": 0,
+        "n_observed_noncompletion": 1,
+        "terminal_counts": {
+          "completed": 1,
+          "fall": 0,
+          "refused": 0,
+          "timeout": 0,
+          "incomplete": 1,
+          "other_failure": 0,
+          "technical_failure": 0,
+          "not_collected": 0
+        },
+        "hind_candidates": 2,
+        "valid_steps": 2,
+        "unjudgeable": 0,
+        "affected_steps": 0,
+        "affected_bounds": [
+          0.0,
+          0.0
+        ],
+        "counts": {
+          "slipped_steps": 0,
+          "missed_contacts": 0,
+          "slip_events": 0,
+          "fore_candidates": 2,
+          "drags": 4,
+          "pauses": 2
+        },
+        "duration_s": {
+          "pause_s": 1.0,
+          "drag_limb_s": 4.0,
+          "drag_union_s": 3.0
+        },
+        "missing_reasons": {},
+        "metrics": {
+          "affected_fraction": 0.0,
+          "judgeable_fraction": 1.0,
+          "completion_fraction": 0.5,
+          "refusal_fraction": 0.0,
+          "fall_given_start": 0.0,
+          "median_crossing_s": 4.0,
+          "median_speed_cm_s": 25.0,
+          "pause_s_per_start": 0.5,
+          "drag_union_s_per_start": 1.5
+        }
+      },
+      "change": {
+        "affected_fraction": null,
+        "completion_fraction": 0.5,
+        "refusal_fraction": -1.0,
+        "fall_given_start": null,
+        "judgeable_fraction": null,
+        "median_crossing_s": null,
+        "median_speed_cm_s": null,
+        "pause_s_per_start": null,
+        "drag_union_s_per_start": null
+      },
+      "affected_change_bounds": null,
+      "missing": {
+        "affected_fraction": {
+          "pre": "no_started_trials"
+        },
+        "fall_given_start": {
+          "pre": "no_started_trials"
+        },
+        "judgeable_fraction": {
+          "pre": "no_started_trials"
+        },
+        "median_crossing_s": {
+          "pre": "no_started_trials"
+        },
+        "median_speed_cm_s": {
+          "pre": "no_started_trials"
+        },
+        "pause_s_per_start": {
+          "pre": "no_started_trials"
+        },
+        "drag_union_s_per_start": {
+          "pre": "no_started_trials"
+        }
+      }
+    },
+    {
+      "animal_id": "E",
+      "condition": "D_TUS",
+      "batch_id": "batch-1",
+      "litter_id": "family-E",
+      "pre": {
+        "n_assigned": 2,
+        "n_observed": 1,
+        "n_started": 1,
+        "n_completed": 1,
+        "n_missing": 1,
+        "n_observed_noncompletion": 0,
+        "terminal_counts": {
+          "completed": 1,
+          "fall": 0,
+          "refused": 0,
+          "timeout": 0,
+          "incomplete": 0,
+          "other_failure": 0,
+          "technical_failure": 1,
+          "not_collected": 0
+        },
+        "hind_candidates": 1,
+        "valid_steps": 1,
+        "unjudgeable": 0,
+        "affected_steps": 1,
+        "affected_bounds": [
+          1.0,
+          1.0
+        ],
+        "counts": {
+          "slipped_steps": 1,
+          "missed_contacts": 0,
+          "slip_events": 2,
+          "fore_candidates": 1,
+          "drags": 2,
+          "pauses": 1
+        },
+        "duration_s": {
+          "pause_s": 0.5,
+          "drag_limb_s": 2.0,
+          "drag_union_s": 1.5
+        },
+        "missing_reasons": {},
+        "metrics": {
+          "affected_fraction": 1.0,
+          "judgeable_fraction": 1.0,
+          "completion_fraction": 1.0,
+          "refusal_fraction": 0.0,
+          "fall_given_start": 0.0,
+          "median_crossing_s": 4.0,
+          "median_speed_cm_s": 25.0,
+          "pause_s_per_start": 0.5,
+          "drag_union_s_per_start": 1.5
+        }
+      },
+      "post": {
+        "n_assigned": 2,
+        "n_observed": 2,
+        "n_started": 2,
+        "n_completed": 1,
+        "n_missing": 0,
+        "n_observed_noncompletion": 1,
+        "terminal_counts": {
+          "completed": 1,
+          "fall": 0,
+          "refused": 0,
+          "timeout": 1,
+          "incomplete": 0,
+          "other_failure": 0,
+          "technical_failure": 0,
+          "not_collected": 0
+        },
+        "hind_candidates": 2,
+        "valid_steps": 2,
+        "unjudgeable": 0,
+        "affected_steps": 1,
+        "affected_bounds": [
+          0.5,
+          0.5
+        ],
+        "counts": {
+          "slipped_steps": 1,
+          "missed_contacts": 0,
+          "slip_events": 2,
+          "fore_candidates": 2,
+          "drags": 4,
+          "pauses": 2
+        },
+        "duration_s": {
+          "pause_s": 1.0,
+          "drag_limb_s": 4.0,
+          "drag_union_s": 3.0
+        },
+        "missing_reasons": {},
+        "metrics": {
+          "affected_fraction": 0.5,
+          "judgeable_fraction": 1.0,
+          "completion_fraction": 0.5,
+          "refusal_fraction": 0.0,
+          "fall_given_start": 0.0,
+          "median_crossing_s": 4.0,
+          "median_speed_cm_s": 25.0,
+          "pause_s_per_start": 0.5,
+          "drag_union_s_per_start": 1.5
+        }
+      },
+      "change": {
+        "affected_fraction": -0.5,
+        "completion_fraction": -0.5,
+        "refusal_fraction": 0.0,
+        "fall_given_start": 0.0,
+        "judgeable_fraction": 0.0,
+        "median_crossing_s": 0.0,
+        "median_speed_cm_s": 0.0,
+        "pause_s_per_start": 0.0,
+        "drag_union_s_per_start": 0.0
+      },
+      "affected_change_bounds": [
+        -0.5,
+        -0.5
+      ],
+      "missing": {}
+    },
+    {
+      "animal_id": "F",
+      "condition": "D_sham",
+      "batch_id": "batch-1",
+      "litter_id": "family-F",
+      "pre": {
+        "n_assigned": 2,
+        "n_observed": 2,
+        "n_started": 2,
+        "n_completed": 1,
+        "n_missing": 0,
+        "n_observed_noncompletion": 1,
+        "terminal_counts": {
+          "completed": 1,
+          "fall": 0,
+          "refused": 0,
+          "timeout": 1,
+          "incomplete": 0,
+          "other_failure": 0,
+          "technical_failure": 0,
+          "not_collected": 0
+        },
+        "hind_candidates": 4,
+        "valid_steps": 4,
+        "unjudgeable": 0,
+        "affected_steps": 2,
+        "affected_bounds": [
+          0.5,
+          0.5
+        ],
+        "counts": {
+          "slipped_steps": 1,
+          "missed_contacts": 1,
+          "slip_events": 2,
+          "fore_candidates": 2,
+          "drags": 4,
+          "pauses": 2
+        },
+        "duration_s": {
+          "pause_s": 1.0,
+          "drag_limb_s": 4.0,
+          "drag_union_s": 3.0
+        },
+        "missing_reasons": {},
+        "metrics": {
+          "affected_fraction": 0.5,
+          "judgeable_fraction": 1.0,
+          "completion_fraction": 0.5,
+          "refusal_fraction": 0.0,
+          "fall_given_start": 0.0,
+          "median_crossing_s": 4.0,
+          "median_speed_cm_s": 25.0,
+          "pause_s_per_start": 0.5,
+          "drag_union_s_per_start": 1.5
+        }
+      },
+      "post": {
+        "n_assigned": 2,
+        "n_observed": 2,
+        "n_started": 2,
+        "n_completed": 1,
+        "n_missing": 0,
+        "n_observed_noncompletion": 1,
+        "terminal_counts": {
+          "completed": 1,
+          "fall": 1,
+          "refused": 0,
+          "timeout": 0,
+          "incomplete": 0,
+          "other_failure": 0,
+          "technical_failure": 0,
+          "not_collected": 0
+        },
+        "hind_candidates": 4,
+        "valid_steps": 3,
+        "unjudgeable": 1,
+        "affected_steps": 2,
+        "affected_bounds": [
+          0.5,
+          0.75
+        ],
+        "counts": {
+          "slipped_steps": 2,
+          "missed_contacts": 0,
+          "slip_events": 4,
+          "fore_candidates": 2,
+          "drags": 4,
+          "pauses": 2
+        },
+        "duration_s": {
+          "pause_s": 1.0,
+          "drag_limb_s": 4.0,
+          "drag_union_s": 3.0
+        },
+        "missing_reasons": {},
+        "metrics": {
+          "affected_fraction": 0.6666666666666666,
+          "judgeable_fraction": 0.75,
+          "completion_fraction": 0.5,
+          "refusal_fraction": 0.0,
+          "fall_given_start": 0.5,
+          "median_crossing_s": 4.0,
+          "median_speed_cm_s": 25.0,
+          "pause_s_per_start": 0.5,
+          "drag_union_s_per_start": 1.5
+        }
+      },
+      "change": {
+        "affected_fraction": 0.16666666666666663,
+        "completion_fraction": 0.0,
+        "refusal_fraction": 0.0,
+        "fall_given_start": 0.5,
+        "judgeable_fraction": -0.25,
+        "median_crossing_s": 0.0,
+        "median_speed_cm_s": 0.0,
+        "pause_s_per_start": 0.0,
+        "drag_union_s_per_start": 0.0
+      },
+      "affected_change_bounds": [
+        0.0,
+        0.25
+      ],
+      "missing": {}
+    }
+  ],
+  "by_condition": {
+    "D_TUS": {
+      "n_registered": 1,
+      "metrics": {
+        "affected_fraction": {
+          "pre": {
+            "n": 1,
+            "mean": 1.0,
+            "paired_mean": 1.0
+          },
+          "post": {
+            "n": 1,
+            "mean": 0.5,
+            "paired_mean": 0.5
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": -0.5,
+          "paired_ids": [
+            "E"
+          ],
+          "unpaired": {}
+        },
+        "completion_fraction": {
+          "pre": {
+            "n": 1,
+            "mean": 1.0,
+            "paired_mean": 1.0
+          },
+          "post": {
+            "n": 1,
+            "mean": 0.5,
+            "paired_mean": 0.5
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": -0.5,
+          "paired_ids": [
+            "E"
+          ],
+          "unpaired": {}
+        },
+        "refusal_fraction": {
+          "pre": {
+            "n": 1,
+            "mean": 0.0,
+            "paired_mean": 0.0
+          },
+          "post": {
+            "n": 1,
+            "mean": 0.0,
+            "paired_mean": 0.0
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": 0.0,
+          "paired_ids": [
+            "E"
+          ],
+          "unpaired": {}
+        },
+        "fall_given_start": {
+          "pre": {
+            "n": 1,
+            "mean": 0.0,
+            "paired_mean": 0.0
+          },
+          "post": {
+            "n": 1,
+            "mean": 0.0,
+            "paired_mean": 0.0
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": 0.0,
+          "paired_ids": [
+            "E"
+          ],
+          "unpaired": {}
+        },
+        "judgeable_fraction": {
+          "pre": {
+            "n": 1,
+            "mean": 1.0,
+            "paired_mean": 1.0
+          },
+          "post": {
+            "n": 1,
+            "mean": 1.0,
+            "paired_mean": 1.0
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": 0.0,
+          "paired_ids": [
+            "E"
+          ],
+          "unpaired": {}
+        },
+        "median_crossing_s": {
+          "pre": {
+            "n": 1,
+            "mean": 4.0,
+            "paired_mean": 4.0
+          },
+          "post": {
+            "n": 1,
+            "mean": 4.0,
+            "paired_mean": 4.0
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": 0.0,
+          "paired_ids": [
+            "E"
+          ],
+          "unpaired": {}
+        },
+        "median_speed_cm_s": {
+          "pre": {
+            "n": 1,
+            "mean": 25.0,
+            "paired_mean": 25.0
+          },
+          "post": {
+            "n": 1,
+            "mean": 25.0,
+            "paired_mean": 25.0
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": 0.0,
+          "paired_ids": [
+            "E"
+          ],
+          "unpaired": {}
+        },
+        "pause_s_per_start": {
+          "pre": {
+            "n": 1,
+            "mean": 0.5,
+            "paired_mean": 0.5
+          },
+          "post": {
+            "n": 1,
+            "mean": 0.5,
+            "paired_mean": 0.5
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": 0.0,
+          "paired_ids": [
+            "E"
+          ],
+          "unpaired": {}
+        },
+        "drag_union_s_per_start": {
+          "pre": {
+            "n": 1,
+            "mean": 1.5,
+            "paired_mean": 1.5
+          },
+          "post": {
+            "n": 1,
+            "mean": 1.5,
+            "paired_mean": 1.5
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": 0.0,
+          "paired_ids": [
+            "E"
+          ],
+          "unpaired": {}
+        }
+      },
+      "n_with_bounds": 1,
+      "bounded_ids": [
+        "E"
+      ],
+      "affected_change_bounds": [
+        -0.5,
+        -0.5
+      ]
+    },
+    "D_sham": {
+      "n_registered": 2,
+      "metrics": {
+        "affected_fraction": {
+          "pre": {
+            "n": 1,
+            "mean": 0.5,
+            "paired_mean": 0.5
+          },
+          "post": {
+            "n": 2,
+            "mean": 0.3333333333333333,
+            "paired_mean": 0.6666666666666666
+          },
+          "n_paired": 1,
+          "n_unpaired": 1,
+          "mean_paired_change": 0.16666666666666663,
+          "paired_ids": [
+            "F"
+          ],
+          "unpaired": {
+            "D": {
+              "pre": "no_started_trials"
+            }
+          }
+        },
+        "completion_fraction": {
+          "pre": {
+            "n": 2,
+            "mean": 0.25,
+            "paired_mean": 0.25
+          },
+          "post": {
+            "n": 2,
+            "mean": 0.5,
+            "paired_mean": 0.5
+          },
+          "n_paired": 2,
+          "n_unpaired": 0,
+          "mean_paired_change": 0.25,
+          "paired_ids": [
+            "D",
+            "F"
+          ],
+          "unpaired": {}
+        },
+        "refusal_fraction": {
+          "pre": {
+            "n": 2,
+            "mean": 0.5,
+            "paired_mean": 0.5
+          },
+          "post": {
+            "n": 2,
+            "mean": 0.0,
+            "paired_mean": 0.0
+          },
+          "n_paired": 2,
+          "n_unpaired": 0,
+          "mean_paired_change": -0.5,
+          "paired_ids": [
+            "D",
+            "F"
+          ],
+          "unpaired": {}
+        },
+        "fall_given_start": {
+          "pre": {
+            "n": 1,
+            "mean": 0.0,
+            "paired_mean": 0.0
+          },
+          "post": {
+            "n": 2,
+            "mean": 0.25,
+            "paired_mean": 0.5
+          },
+          "n_paired": 1,
+          "n_unpaired": 1,
+          "mean_paired_change": 0.5,
+          "paired_ids": [
+            "F"
+          ],
+          "unpaired": {
+            "D": {
+              "pre": "no_started_trials"
+            }
+          }
+        },
+        "judgeable_fraction": {
+          "pre": {
+            "n": 1,
+            "mean": 1.0,
+            "paired_mean": 1.0
+          },
+          "post": {
+            "n": 2,
+            "mean": 0.875,
+            "paired_mean": 0.75
+          },
+          "n_paired": 1,
+          "n_unpaired": 1,
+          "mean_paired_change": -0.25,
+          "paired_ids": [
+            "F"
+          ],
+          "unpaired": {
+            "D": {
+              "pre": "no_started_trials"
+            }
+          }
+        },
+        "median_crossing_s": {
+          "pre": {
+            "n": 1,
+            "mean": 4.0,
+            "paired_mean": 4.0
+          },
+          "post": {
+            "n": 2,
+            "mean": 4.0,
+            "paired_mean": 4.0
+          },
+          "n_paired": 1,
+          "n_unpaired": 1,
+          "mean_paired_change": 0.0,
+          "paired_ids": [
+            "F"
+          ],
+          "unpaired": {
+            "D": {
+              "pre": "no_started_trials"
+            }
+          }
+        },
+        "median_speed_cm_s": {
+          "pre": {
+            "n": 1,
+            "mean": 25.0,
+            "paired_mean": 25.0
+          },
+          "post": {
+            "n": 2,
+            "mean": 25.0,
+            "paired_mean": 25.0
+          },
+          "n_paired": 1,
+          "n_unpaired": 1,
+          "mean_paired_change": 0.0,
+          "paired_ids": [
+            "F"
+          ],
+          "unpaired": {
+            "D": {
+              "pre": "no_started_trials"
+            }
+          }
+        },
+        "pause_s_per_start": {
+          "pre": {
+            "n": 1,
+            "mean": 0.5,
+            "paired_mean": 0.5
+          },
+          "post": {
+            "n": 2,
+            "mean": 0.5,
+            "paired_mean": 0.5
+          },
+          "n_paired": 1,
+          "n_unpaired": 1,
+          "mean_paired_change": 0.0,
+          "paired_ids": [
+            "F"
+          ],
+          "unpaired": {
+            "D": {
+              "pre": "no_started_trials"
+            }
+          }
+        },
+        "drag_union_s_per_start": {
+          "pre": {
+            "n": 1,
+            "mean": 1.5,
+            "paired_mean": 1.5
+          },
+          "post": {
+            "n": 2,
+            "mean": 1.5,
+            "paired_mean": 1.5
+          },
+          "n_paired": 1,
+          "n_unpaired": 1,
+          "mean_paired_change": 0.0,
+          "paired_ids": [
+            "F"
+          ],
+          "unpaired": {
+            "D": {
+              "pre": "no_started_trials"
+            }
+          }
+        }
+      },
+      "n_with_bounds": 1,
+      "bounded_ids": [
+        "F"
+      ],
+      "affected_change_bounds": [
+        0.0,
+        0.25
+      ]
+    },
+    "H_TUS": {
+      "n_registered": 1,
+      "metrics": {
+        "affected_fraction": {
+          "pre": {
+            "n": 1,
+            "mean": 0.5,
+            "paired_mean": null
+          },
+          "post": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "n_paired": 0,
+          "n_unpaired": 1,
+          "mean_paired_change": null,
+          "paired_ids": [],
+          "unpaired": {
+            "C": {
+              "post": "all_hind_candidates_unjudgeable"
+            }
+          }
+        },
+        "completion_fraction": {
+          "pre": {
+            "n": 1,
+            "mean": 0.0,
+            "paired_mean": 0.0
+          },
+          "post": {
+            "n": 1,
+            "mean": 0.5,
+            "paired_mean": 0.5
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": 0.5,
+          "paired_ids": [
+            "C"
+          ],
+          "unpaired": {}
+        },
+        "refusal_fraction": {
+          "pre": {
+            "n": 1,
+            "mean": 0.0,
+            "paired_mean": 0.0
+          },
+          "post": {
+            "n": 1,
+            "mean": 0.5,
+            "paired_mean": 0.5
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": 0.5,
+          "paired_ids": [
+            "C"
+          ],
+          "unpaired": {}
+        },
+        "fall_given_start": {
+          "pre": {
+            "n": 1,
+            "mean": 0.0,
+            "paired_mean": 0.0
+          },
+          "post": {
+            "n": 1,
+            "mean": 0.0,
+            "paired_mean": 0.0
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": 0.0,
+          "paired_ids": [
+            "C"
+          ],
+          "unpaired": {}
+        },
+        "judgeable_fraction": {
+          "pre": {
+            "n": 1,
+            "mean": 0.6666666666666666,
+            "paired_mean": 0.6666666666666666
+          },
+          "post": {
+            "n": 1,
+            "mean": 0.0,
+            "paired_mean": 0.0
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": -0.6666666666666666,
+          "paired_ids": [
+            "C"
+          ],
+          "unpaired": {}
+        },
+        "median_crossing_s": {
+          "pre": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "post": {
+            "n": 1,
+            "mean": 4.0,
+            "paired_mean": null
+          },
+          "n_paired": 0,
+          "n_unpaired": 1,
+          "mean_paired_change": null,
+          "paired_ids": [],
+          "unpaired": {
+            "C": {
+              "pre": "no_completed_trials"
+            }
+          }
+        },
+        "median_speed_cm_s": {
+          "pre": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "post": {
+            "n": 1,
+            "mean": 25.0,
+            "paired_mean": null
+          },
+          "n_paired": 0,
+          "n_unpaired": 1,
+          "mean_paired_change": null,
+          "paired_ids": [],
+          "unpaired": {
+            "C": {
+              "pre": "no_completed_trials"
+            }
+          }
+        },
+        "pause_s_per_start": {
+          "pre": {
+            "n": 1,
+            "mean": 0.5,
+            "paired_mean": 0.5
+          },
+          "post": {
+            "n": 1,
+            "mean": 0.5,
+            "paired_mean": 0.5
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": 0.0,
+          "paired_ids": [
+            "C"
+          ],
+          "unpaired": {}
+        },
+        "drag_union_s_per_start": {
+          "pre": {
+            "n": 1,
+            "mean": 1.5,
+            "paired_mean": 1.5
+          },
+          "post": {
+            "n": 1,
+            "mean": 1.5,
+            "paired_mean": 1.5
+          },
+          "n_paired": 1,
+          "n_unpaired": 0,
+          "mean_paired_change": 0.0,
+          "paired_ids": [
+            "C"
+          ],
+          "unpaired": {}
+        }
+      },
+      "n_with_bounds": 1,
+      "bounded_ids": [
+        "C"
+      ],
+      "affected_change_bounds": [
+        -0.6666666666666666,
+        0.6666666666666667
+      ]
+    },
+    "H_sham": {
+      "n_registered": 2,
+      "metrics": {
+        "affected_fraction": {
+          "pre": {
+            "n": 2,
+            "mean": 0.55,
+            "paired_mean": 0.1
+          },
+          "post": {
+            "n": 1,
+            "mean": 0.3333333333333333,
+            "paired_mean": 0.3333333333333333
+          },
+          "n_paired": 1,
+          "n_unpaired": 1,
+          "mean_paired_change": 0.2333333333333333,
+          "paired_ids": [
+            "A"
+          ],
+          "unpaired": {
+            "B": {
+              "post": "no_observed_trials"
+            }
+          }
+        },
+        "completion_fraction": {
+          "pre": {
+            "n": 2,
+            "mean": 0.5,
+            "paired_mean": 1.0
+          },
+          "post": {
+            "n": 1,
+            "mean": 0.0,
+            "paired_mean": 0.0
+          },
+          "n_paired": 1,
+          "n_unpaired": 1,
+          "mean_paired_change": -1.0,
+          "paired_ids": [
+            "A"
+          ],
+          "unpaired": {
+            "B": {
+              "post": "no_observed_trials"
+            }
+          }
+        },
+        "refusal_fraction": {
+          "pre": {
+            "n": 2,
+            "mean": 0.25,
+            "paired_mean": 0.0
+          },
+          "post": {
+            "n": 1,
+            "mean": 0.0,
+            "paired_mean": 0.0
+          },
+          "n_paired": 1,
+          "n_unpaired": 1,
+          "mean_paired_change": 0.0,
+          "paired_ids": [
+            "A"
+          ],
+          "unpaired": {
+            "B": {
+              "post": "no_observed_trials"
+            }
+          }
+        },
+        "fall_given_start": {
+          "pre": {
+            "n": 2,
+            "mean": 0.5,
+            "paired_mean": 0.0
+          },
+          "post": {
+            "n": 1,
+            "mean": 0.5,
+            "paired_mean": 0.5
+          },
+          "n_paired": 1,
+          "n_unpaired": 1,
+          "mean_paired_change": 0.5,
+          "paired_ids": [
+            "A"
+          ],
+          "unpaired": {
+            "B": {
+              "post": "no_observed_trials"
+            }
+          }
+        },
+        "judgeable_fraction": {
+          "pre": {
+            "n": 2,
+            "mean": 1.0,
+            "paired_mean": 1.0
+          },
+          "post": {
+            "n": 1,
+            "mean": 1.0,
+            "paired_mean": 1.0
+          },
+          "n_paired": 1,
+          "n_unpaired": 1,
+          "mean_paired_change": 0.0,
+          "paired_ids": [
+            "A"
+          ],
+          "unpaired": {
+            "B": {
+              "post": "no_observed_trials"
+            }
+          }
+        },
+        "median_crossing_s": {
+          "pre": {
+            "n": 1,
+            "mean": 4.0,
+            "paired_mean": null
+          },
+          "post": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "n_paired": 0,
+          "n_unpaired": 2,
+          "mean_paired_change": null,
+          "paired_ids": [],
+          "unpaired": {
+            "A": {
+              "post": "no_completed_trials"
+            },
+            "B": {
+              "pre": "no_completed_trials",
+              "post": "no_observed_trials"
+            }
+          }
+        },
+        "median_speed_cm_s": {
+          "pre": {
+            "n": 1,
+            "mean": 25.0,
+            "paired_mean": null
+          },
+          "post": {
+            "n": 0,
+            "mean": null,
+            "paired_mean": null
+          },
+          "n_paired": 0,
+          "n_unpaired": 2,
+          "mean_paired_change": null,
+          "paired_ids": [],
+          "unpaired": {
+            "A": {
+              "post": "no_completed_trials"
+            },
+            "B": {
+              "pre": "no_completed_trials",
+              "post": "no_observed_trials"
+            }
+          }
+        },
+        "pause_s_per_start": {
+          "pre": {
+            "n": 2,
+            "mean": 0.5,
+            "paired_mean": 0.5
+          },
+          "post": {
+            "n": 1,
+            "mean": 0.5,
+            "paired_mean": 0.5
+          },
+          "n_paired": 1,
+          "n_unpaired": 1,
+          "mean_paired_change": 0.0,
+          "paired_ids": [
+            "A"
+          ],
+          "unpaired": {
+            "B": {
+              "post": "no_observed_trials"
+            }
+          }
+        },
+        "drag_union_s_per_start": {
+          "pre": {
+            "n": 2,
+            "mean": 1.5,
+            "paired_mean": 1.5
+          },
+          "post": {
+            "n": 1,
+            "mean": 1.5,
+            "paired_mean": 1.5
+          },
+          "n_paired": 1,
+          "n_unpaired": 1,
+          "mean_paired_change": 0.0,
+          "paired_ids": [
+            "A"
+          ],
+          "unpaired": {
+            "B": {
+              "post": "no_observed_trials"
+            }
+          }
+        }
+      },
+      "n_with_bounds": 1,
+      "bounded_ids": [
+        "A"
+      ],
+      "affected_change_bounds": [
+        0.2333333333333333,
+        0.2333333333333333
+      ]
+    }
+  },
+  "n_registered": 6,
+  "contrasts": {
+    "H": {
+      "affected_fraction": {
+        "n_active": 0,
+        "n_sham": 1,
+        "active_minus_sham_change": null
+      },
+      "completion_fraction": {
+        "n_active": 1,
+        "n_sham": 1,
+        "active_minus_sham_change": 1.5
+      },
+      "refusal_fraction": {
+        "n_active": 1,
+        "n_sham": 1,
+        "active_minus_sham_change": 0.5
+      },
+      "fall_given_start": {
+        "n_active": 1,
+        "n_sham": 1,
+        "active_minus_sham_change": -0.5
+      },
+      "judgeable_fraction": {
+        "n_active": 1,
+        "n_sham": 1,
+        "active_minus_sham_change": -0.6666666666666666
+      },
+      "median_crossing_s": {
+        "n_active": 0,
+        "n_sham": 0,
+        "active_minus_sham_change": null
+      },
+      "median_speed_cm_s": {
+        "n_active": 0,
+        "n_sham": 0,
+        "active_minus_sham_change": null
+      },
+      "pause_s_per_start": {
+        "n_active": 1,
+        "n_sham": 1,
+        "active_minus_sham_change": 0.0
+      },
+      "drag_union_s_per_start": {
+        "n_active": 1,
+        "n_sham": 1,
+        "active_minus_sham_change": 0.0
+      }
+    },
+    "D": {
+      "affected_fraction": {
+        "n_active": 1,
+        "n_sham": 1,
+        "active_minus_sham_change": -0.6666666666666666
+      },
+      "completion_fraction": {
+        "n_active": 1,
+        "n_sham": 2,
+        "active_minus_sham_change": -0.75
+      },
+      "refusal_fraction": {
+        "n_active": 1,
+        "n_sham": 2,
+        "active_minus_sham_change": 0.5
+      },
+      "fall_given_start": {
+        "n_active": 1,
+        "n_sham": 1,
+        "active_minus_sham_change": -0.5
+      },
+      "judgeable_fraction": {
+        "n_active": 1,
+        "n_sham": 1,
+        "active_minus_sham_change": 0.25
+      },
+      "median_crossing_s": {
+        "n_active": 1,
+        "n_sham": 1,
+        "active_minus_sham_change": 0.0
+      },
+      "median_speed_cm_s": {
+        "n_active": 1,
+        "n_sham": 1,
+        "active_minus_sham_change": 0.0
+      },
+      "pause_s_per_start": {
+        "n_active": 1,
+        "n_sham": 1,
+        "active_minus_sham_change": 0.0
+      },
+      "drag_union_s_per_start": {
+        "n_active": 1,
+        "n_sham": 1,
+        "active_minus_sham_change": 0.0
+      }
+    }
+  },
+  "unit": "animal",
+  "descriptive_only": true,
+  "registered_balance": {
+    "status": "connected",
+    "n_animals": 6,
+    "n_litters": 6,
+    "by_condition": {
+      "D_TUS": 1,
+      "D_sham": 2,
+      "H_TUS": 1,
+      "H_sham": 2
+    },
+    "litters_by_condition": {
+      "D_TUS": 1,
+      "D_sham": 2,
+      "H_TUS": 1,
+      "H_sham": 2
+    },
+    "batch_by_condition": {
+      "batch-1": {
+        "D_TUS": 1,
+        "D_sham": 2,
+        "H_TUS": 1,
+        "H_sham": 2
+      }
+    },
+    "missing_conditions": [],
+    "batch_adjusted_identifiable": true
+  },
+  "paired_balance": {
+    "affected_fraction": {
+      "status": "missing_conditions",
+      "n_animals": 3,
+      "n_litters": 3,
+      "by_condition": {
+        "D_TUS": 1,
+        "D_sham": 1,
+        "H_TUS": 0,
+        "H_sham": 1
+      },
+      "litters_by_condition": {
+        "D_TUS": 1,
+        "D_sham": 1,
+        "H_TUS": 0,
+        "H_sham": 1
+      },
+      "batch_by_condition": {
+        "batch-1": {
+          "D_TUS": 1,
+          "D_sham": 1,
+          "H_TUS": 0,
+          "H_sham": 1
+        }
+      },
+      "missing_conditions": [
+        "H_TUS"
+      ],
+      "batch_adjusted_identifiable": false
+    },
+    "completion_fraction": {
+      "status": "connected",
+      "n_animals": 5,
+      "n_litters": 5,
+      "by_condition": {
+        "D_TUS": 1,
+        "D_sham": 2,
+        "H_TUS": 1,
+        "H_sham": 1
+      },
+      "litters_by_condition": {
+        "D_TUS": 1,
+        "D_sham": 2,
+        "H_TUS": 1,
+        "H_sham": 1
+      },
+      "batch_by_condition": {
+        "batch-1": {
+          "D_TUS": 1,
+          "D_sham": 2,
+          "H_TUS": 1,
+          "H_sham": 1
+        }
+      },
+      "missing_conditions": [],
+      "batch_adjusted_identifiable": true
+    },
+    "refusal_fraction": {
+      "status": "connected",
+      "n_animals": 5,
+      "n_litters": 5,
+      "by_condition": {
+        "D_TUS": 1,
+        "D_sham": 2,
+        "H_TUS": 1,
+        "H_sham": 1
+      },
+      "litters_by_condition": {
+        "D_TUS": 1,
+        "D_sham": 2,
+        "H_TUS": 1,
+        "H_sham": 1
+      },
+      "batch_by_condition": {
+        "batch-1": {
+          "D_TUS": 1,
+          "D_sham": 2,
+          "H_TUS": 1,
+          "H_sham": 1
+        }
+      },
+      "missing_conditions": [],
+      "batch_adjusted_identifiable": true
+    },
+    "fall_given_start": {
+      "status": "connected",
+      "n_animals": 4,
+      "n_litters": 4,
+      "by_condition": {
+        "D_TUS": 1,
+        "D_sham": 1,
+        "H_TUS": 1,
+        "H_sham": 1
+      },
+      "litters_by_condition": {
+        "D_TUS": 1,
+        "D_sham": 1,
+        "H_TUS": 1,
+        "H_sham": 1
+      },
+      "batch_by_condition": {
+        "batch-1": {
+          "D_TUS": 1,
+          "D_sham": 1,
+          "H_TUS": 1,
+          "H_sham": 1
+        }
+      },
+      "missing_conditions": [],
+      "batch_adjusted_identifiable": true
+    },
+    "judgeable_fraction": {
+      "status": "connected",
+      "n_animals": 4,
+      "n_litters": 4,
+      "by_condition": {
+        "D_TUS": 1,
+        "D_sham": 1,
+        "H_TUS": 1,
+        "H_sham": 1
+      },
+      "litters_by_condition": {
+        "D_TUS": 1,
+        "D_sham": 1,
+        "H_TUS": 1,
+        "H_sham": 1
+      },
+      "batch_by_condition": {
+        "batch-1": {
+          "D_TUS": 1,
+          "D_sham": 1,
+          "H_TUS": 1,
+          "H_sham": 1
+        }
+      },
+      "missing_conditions": [],
+      "batch_adjusted_identifiable": true
+    },
+    "median_crossing_s": {
+      "status": "missing_conditions",
+      "n_animals": 2,
+      "n_litters": 2,
+      "by_condition": {
+        "D_TUS": 1,
+        "D_sham": 1,
+        "H_TUS": 0,
+        "H_sham": 0
+      },
+      "litters_by_condition": {
+        "D_TUS": 1,
+        "D_sham": 1,
+        "H_TUS": 0,
+        "H_sham": 0
+      },
+      "batch_by_condition": {
+        "batch-1": {
+          "D_TUS": 1,
+          "D_sham": 1,
+          "H_TUS": 0,
+          "H_sham": 0
+        }
+      },
+      "missing_conditions": [
+        "H_TUS",
+        "H_sham"
+      ],
+      "batch_adjusted_identifiable": false
+    },
+    "median_speed_cm_s": {
+      "status": "missing_conditions",
+      "n_animals": 2,
+      "n_litters": 2,
+      "by_condition": {
+        "D_TUS": 1,
+        "D_sham": 1,
+        "H_TUS": 0,
+        "H_sham": 0
+      },
+      "litters_by_condition": {
+        "D_TUS": 1,
+        "D_sham": 1,
+        "H_TUS": 0,
+        "H_sham": 0
+      },
+      "batch_by_condition": {
+        "batch-1": {
+          "D_TUS": 1,
+          "D_sham": 1,
+          "H_TUS": 0,
+          "H_sham": 0
+        }
+      },
+      "missing_conditions": [
+        "H_TUS",
+        "H_sham"
+      ],
+      "batch_adjusted_identifiable": false
+    },
+    "pause_s_per_start": {
+      "status": "connected",
+      "n_animals": 4,
+      "n_litters": 4,
+      "by_condition": {
+        "D_TUS": 1,
+        "D_sham": 1,
+        "H_TUS": 1,
+        "H_sham": 1
+      },
+      "litters_by_condition": {
+        "D_TUS": 1,
+        "D_sham": 1,
+        "H_TUS": 1,
+        "H_sham": 1
+      },
+      "batch_by_condition": {
+        "batch-1": {
+          "D_TUS": 1,
+          "D_sham": 1,
+          "H_TUS": 1,
+          "H_sham": 1
+        }
+      },
+      "missing_conditions": [],
+      "batch_adjusted_identifiable": true
+    },
+    "drag_union_s_per_start": {
+      "status": "connected",
+      "n_animals": 4,
+      "n_litters": 4,
+      "by_condition": {
+        "D_TUS": 1,
+        "D_sham": 1,
+        "H_TUS": 1,
+        "H_sham": 1
+      },
+      "litters_by_condition": {
+        "D_TUS": 1,
+        "D_sham": 1,
+        "H_TUS": 1,
+        "H_sham": 1
+      },
+      "batch_by_condition": {
+        "batch-1": {
+          "D_TUS": 1,
+          "D_sham": 1,
+          "H_TUS": 1,
+          "H_sham": 1
+        }
+      },
+      "missing_conditions": [],
+      "batch_adjusted_identifiable": true
+    }
+  },
+  "missing_trial_bounds_inferred": false,
+  "causal_effect_estimated": false
+}
