@@ -1,0 +1,32 @@
+........F.FFF                                                            [100%]
+=================================== FAILURES ===================================
+_____________________ test_shared_release_tail_and_pending _____________________
+tests/unit/test_full_network_path_activity.py:34: in test_shared_release_tail_and_pending
+    v = x.coverage(history(.5),1.,9,11,outputs)
+scripts/research/network_path_activity.py:166: in coverage
+    suppressed==int(degree[by_gid(eligible)>0].sum()), "unexpected zero release")
+E   IndexError: boolean index did not match indexed array along dimension 0; dimension is 2 but corresponding boolean dimension is 2576
+_________________ test_classification[1-0-2-all_releases_zero] _________________
+tests/unit/test_full_network_path_activity.py:48: in test_classification
+    v = x.coverage(history(w),1.,a,b,None)
+scripts/research/network_path_activity.py:166: in coverage
+    suppressed==int(degree[by_gid(eligible)>0].sum()), "unexpected zero release")
+E   IndexError: boolean index did not match indexed array along dimension 0; dimension is 2 but corresponding boolean dimension is 2576
+____________________ test_classification[1-0-6-all_pending] ____________________
+tests/unit/test_full_network_path_activity.py:48: in test_classification
+    v = x.coverage(history(w),1.,a,b,None)
+scripts/research/network_path_activity.py:166: in coverage
+    suppressed==int(degree[by_gid(eligible)>0].sum()), "unexpected zero release")
+E   IndexError: boolean index did not match indexed array along dimension 0; dimension is 2 but corresponding boolean dimension is 2576
+_____________________ test_classification[1-7-9-past_only] _____________________
+tests/unit/test_full_network_path_activity.py:48: in test_classification
+    v = x.coverage(history(w),1.,a,b,None)
+scripts/research/network_path_activity.py:166: in coverage
+    suppressed==int(degree[by_gid(eligible)>0].sum()), "unexpected zero release")
+E   IndexError: boolean index did not match indexed array along dimension 0; dimension is 2 but corresponding boolean dimension is 2576
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_path_activity.py::test_shared_release_tail_and_pending
+FAILED tests/unit/test_full_network_path_activity.py::test_classification[1-0-2-all_releases_zero]
+FAILED tests/unit/test_full_network_path_activity.py::test_classification[1-0-6-all_pending]
+FAILED tests/unit/test_full_network_path_activity.py::test_classification[1-7-9-past_only]
+4 failed, 9 passed in 0.44s
