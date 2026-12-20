@@ -149,10 +149,10 @@ def _sources(mass, initial, mode, step, tau, split):
     _require(0.<math.exp(-step/tau)<1.,"unresolvable rate clock")
     # Retain old and new histories even if a single rate sample would round to
     # zero. A whole filter window or its alpha area can still be representable.
-    wide = len(mass)*(step/tau)>600 or (0<initial<1.e-180) or np.any((mass>0)&(mass<1.e-180))
-    if wide:
-        _require(np.finfo(np.longdouble).minexp<-2048,"extended rate range unavailable")
-    kind = np.longdouble if wide else np.float64
+    # Neither a gain test nor an age test alone bounds their product. Preserve
+    # the exponent range for all rate terms, including the pre-window impulse.
+    _require(np.finfo(np.longdouble).minexp<-2048,"extended rate range unavailable")
+    kind = np.longdouble
     z = kind(step)/kind(tau)
     d,rise = np.exp(-z),-np.expm1(-z)
     old,new = np.zeros(len(mass),dtype=kind),np.zeros(len(mass),dtype=kind)
@@ -183,7 +183,7 @@ def _alpha_weights(at,step,tau,start,stop,*,extended=False):
     # Extended exponents are needed *before* weighting a late impulse. For
     # example, exp(-750) may round to zero even if 750*exp(-750) does not.
     offset = np.maximum(start-at,0)
-    wide = bool(np.any(offset*(step/tau)>600))
+    wide = bool(np.any((offset.astype(float)+1)*(step/tau)>600))
     if wide:
         _require(np.finfo(np.longdouble).minexp<-2048,"extended exponent range unavailable")
     kind = np.longdouble if wide else np.float64
