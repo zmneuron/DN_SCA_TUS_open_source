@@ -1,0 +1,190 @@
+"""Non-intervening Lat_E_L → VL_R checks for single-mode network runs.
+
+Projection contacts and the external TUS gate are distinct sources.  Compute
+the original right-sampled area and the integral of the *same* delivered
+alpha pulses. Neither estimate changes the membrane trajectory.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from hashlib import sha256
+import math
+
+import numpy as np
+
+from .backend.neural import PORTS, _finite
+
+_FIELDS = ("native_arrived_peak_sum_nS", "delivered_peak_sum_nS", "delivered_alpha_area_nS_ms")
+
+
+def _require(condition, detail):
+    if not condition:
+        raise ValueError("terminal projection: " + detail)
+
+
+@dataclass(frozen=True)
+class Projection:
+    """An immutable capture after the runner has checked the scaffold and cell tables."""
+    mode: str
+    dt_ms: float
+    lag: int
+    weight: float
+    alpha_tau: float
+    initial_hz: float
+    rate_tau: float
+    targets: int
+    fanout: tuple[int, ...]
+    edge_digest: str
+
+    @property
+    def edge_count(self):
+        return sum(self.fanout)
+
+    @classmethod
+    def capture(cls, net):
+        rows = [p for p in net.pathways if p["receptor"]=="LATIN"]
+        _require(len(rows)==1, "expected one labelled input")
+        path = rows[0]
+        pid = path["path_id"]
+        _require((path["source"],path["target"],path["name"],path["tau_rec_ms"]) ==
+                 ("Lat_E_L","VL_R","Lat_to_VL",0), "requires a static Lat to VL path")
+        mask = net.edges[:,2]==pid
+        block = net.edges[mask]
+        t = net.population_gids("VL_R")
+        tau = net._fp[t,7]
+        lag = round(path["delay_ms"]/net.dt_ms)
+        _require(len(block)==path["n_edges"] and np.all(block[:,3]==lag) and
+                 np.all(block[:,4]==PORTS.index("LATIN")) and
+                 np.array_equal(net._edge4[mask],block[:,1:]),"edge or lag mismatch")
+        _require(np.all(tau==tau[0]) and net._paths[pid,0]==path["peak_nS"]
+                 and net._paths[pid,2]==0,"weights or receptor constant changed")
+        return cls(net.mode,net.dt_ms,lag,float(path["peak_nS"]),float(tau[0]),
+                   net.verified_graph["rate_filter_initial_Hz"],net.verified_graph["slow_rate_tau_ms"],
+                   len(t),tuple(np.bincount(block[:,0],minlength=len(net.cells)).tolist()),
+                   sha256(block.astype("<i4",copy=False).tobytes()).hexdigest())
+
+    def check(self, net, events, start, stop, full, window):
+        _require(self==Projection.capture(net),"static projection changed during readout")
+        return self.evaluate(events,start,stop,full,window)
+
+    def evaluate(self,events,start,stop,full,window):
+        """Use already checked integer events. No direct LATIN injections in this runner."""
+        _require(self.mode in ("MP","MR","M0") and 0<=start<stop, "mode or interval")
+        _require(self.dt_ms>0 and self.alpha_tau>0 and self.rate_tau>0 and self.initial_hz>=0
+                 and self.weight>=0 and self.lag>0 and all(math.isfinite(x) for x in
+                 (self.dt_ms,self.alpha_tau,self.rate_tau,self.initial_hz,self.weight)), "invalid constant")
+        ticks,gids = events.T
+        fanout = np.asarray(self.fanout,dtype=np.int64)
+        per_spike = fanout[gids]
+        active = (per_spike>0) & (self.weight>0)
+        at = ticks[active].astype(np.int64)+self.lag
+        multiplicity = per_spike[active]
+        pending = at>=stop
+        inside = ~pending
+        _require(np.all((at>0)&(at<=stop+self.lag)), "invalid projected time")
+        count = np.bincount(at[inside],weights=multiplicity[inside],minlength=stop)
+        mass = count*self.weight
+        initial = self.weight*self.edge_count*self.initial_hz/1000.
+        terms = _sources(mass,initial,self.mode,self.dt_ms,self.rate_tau,start)
+        record = dict(schema="terminal-projection/1",projection="Lat_E_L_to_VL_R",
+                      mode=self.mode,edge_count=self.edge_count,source_count=int(np.count_nonzero(fanout)),
+                      target_count=self.targets,projection_edge_sha256=self.edge_digest,
+                      delay_ticks=self.lag,dt_ms=self.dt_ms,contact_peak_nS=self.weight,
+                      alpha_tau_ms=self.alpha_tau,initial_filter_Hz=self.initial_hz,
+                      initial_delivered_rate_nS_per_ms=initial if self.mode!="MP" else 0.,
+                      rate_filter_tau_ms=self.rate_tau,emitted_contacts=int(multiplicity.sum()),
+                      pending_contacts=int(multiplicity[pending].sum()),
+                      pending_at_stop=int(multiplicity[at==stop].sum()),
+                      pending_peak_nS=float(multiplicity[pending].sum()*self.weight),
+                      checked_from_spikes=True,is_acoustic_dose=False,trajectory_convergence_verified=False,
+                      area_definition="Right-edge sum and analytic integral for the same discrete impulses",
+                      origin_definition="Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+                      continuous_input_reconstructed=False)
+        for name,a,actual in (("full",0,full),("window",start,window)):
+            parts = terms if name=="window" else (terms[0],np.zeros(0),terms[1]+terms[2])
+            entries = _measure(parts,self.dt_ms,self.alpha_tau,a,stop)
+            peak,area,exact = (math.fsum(v[k] for v in entries.values()) for k in
+                               ("delivered_peak_nS","area_right_nS_ms","area_exact_nS_ms"))
+            arrived = int(count[a:].sum())
+            _match_native(actual,(arrived*self.weight,peak,area))
+            record[name] = dict(start_tick=a,stop_tick=stop,arrived_contacts=arrived,
+                                contacts_at_start=int(count[a]),arrived_peak_nS=arrived*self.weight,
+                                delivered_peak_nS=peak,area_right_nS_ms=area,area_exact_nS_ms=exact,
+                                right_minus_exact_nS_ms=area-exact,
+                                initial_fraction=entries["initial"]["area_right_nS_ms"]/area if area else None,
+                                origins=entries)
+        _require(record["emitted_contacts"]==record["full"]["arrived_contacts"]+record["pending_contacts"],
+                 "contact balance")
+        return record
+
+
+def _match_native(observed, expected):
+    _require(isinstance(observed,dict) and set(observed)==set(_FIELDS),"wrong observation fields")
+    for key,ref in zip(_FIELDS,expected):
+        val = observed[key]
+        _require(_finite(val) and val>=0 and math.isfinite(ref) and ref>=0 and
+                 (val>0)==(ref>0) and math.isclose(val,ref,rel_tol=1e-10,abs_tol=0.),
+                 "inconsistent "+key)
+
+
+def _sources(mass, initial, mode, step, tau, split):
+    """Forward rate accounting, with graph origins defined by arrival tick."""
+    zeros = np.zeros_like(mass)
+    if mode=="M0":
+        return np.full_like(mass,step*initial),zeros,zeros
+    old,new = zeros.copy(),zeros.copy()
+    if mode=="MP":
+        old[:split] = mass[:split]
+        new[split:] = mass[split:]
+        return zeros,old,new
+    d = math.exp(-step/tau)
+    _require(0.<d<1.,"unresolvable rate clock")
+    initial_peaks = initial*step*np.power(d,np.arange(1,len(mass)+1))
+    for a,b,y in ((0,split,old),(split,len(mass),new)):
+        running = 0.
+        for j in range(a,b):
+            running = running*d+(1.-d)*float(mass[j])
+            y[j] = running
+        if running and b<len(mass):
+            y[b:] = running*np.power(d,np.arange(1,len(mass)-b+1))
+    return initial_peaks,old,new
+
+def _alpha_weights(at,step,tau,start,stop):
+    """Sum and integrate from the later of the impulse or the recording start.
+
+    For alpha(x)=e*x*exp(-x), x measured in time constants, use the finite
+    geometric first moment. Computing two long cumulative areas and subtracting
+    them would suppress small but positive pre-window tails.
+    """
+    z = step/tau
+    q = math.exp(-z)
+    p = -math.expm1(-z)
+    _require(0.<q<1. and z*q>0., "unresolved projection decay")
+    offset = np.maximum(start-at,0)
+    n = (stop-at)-offset
+    a,u = offset*z,n*z
+    scale = math.e*np.exp(-a)
+    vanished = -np.expm1(-u)
+    # b(u)=1-(1+u) exp(-u), with a near-zero expansion of integral x exp(-x).
+    b = vanished-u*np.exp(-u)
+    small = u<.01
+    x = u[small]
+    b[small] = x*x*(.5+x*(-1/3+x*(1/8+x*(-1/30+x*(1/144-x/840)))))
+    # 1-q^n - n (1-q) q^n = b(nz) + n (z-p) q^n
+    extra = z-p if z>=.01 else z*z*(.5+z*(-1/6+z*(1/24+z*(-1/120+z*(1/720-z/5040)))))
+    exact = tau*scale*(a*vanished+b)
+    right = step*scale*(q/p)*(a*vanished+(z/p)*(b+n*extra*np.exp(-u)))
+    return right,exact
+
+
+def _measure(parts,step,tau,start,stop):
+    values = {}
+    for name,peaks in zip(("initial","before","within"),parts):
+        at = np.flatnonzero(peaks)
+        right,exact = _alpha_weights(at,step,tau,start,stop)
+        totals = dict(delivered_peak_nS=float(peaks[start:].sum()),
+                      area_right_nS_ms=float(np.sum(right*peaks[at])),
+                      area_exact_nS_ms=float(np.sum(exact*peaks[at])))
+        _require(all(math.isfinite(v) and v>=0 for v in totals.values()), "invalid area")
+        values[name] = totals
+    return values
