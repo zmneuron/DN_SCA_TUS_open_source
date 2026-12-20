@@ -392,3 +392,7 @@ results or synchronization settings were overwritten.
 - d6967f83 → dc2de275。索引 3600 个已跟踪文件，277576934 字节，登记前后均核对通过。初始状态记录见 cycle_11/rate_protocol.md。第七轮原任务已归档，无活动的同名审查或待接管旧计算。旧的 1133 项是 c81dcc65 版本，后续新增测试另计。
 - 1dff5c83 → a5de3c23。Q=research/full_network_rebuild_20261219/cycle_11。python -m pytest -p no:cacheprovider -q tests/unit/test_full_network_rate_limit.py --tb=short，10 项通过。python scripts/research/check_network_rate_limit.py --output "$Q/rate_01"。复用第八轮九条轨迹，种子 321082，线性读出网格从 0.1 ms 逐次减半至 0.0015625 ms，未跑神经仿真。323 项共 6842 个数值均在原容限，最大缩放差 2.04e−15 以内。1–1.5 ms 的 M0、MR 离散与连续参照相差 9.717% 与 9.611%（0.1 ms）。合成输入仅差 0.151%，但两项相反。不能用总误差证明各项准确。
 - 补核第八轮 MR 原件时，直接 sha256sum -c 访问归档未另存的 tree 有 67 个路径缺失，所需三项原件均匹配。改为按归档 commit 从 Git 取回所有 67 项，连同 56 项本地记录 SHA256 全通过，见 logs/origin_restore_01.txt。新方案 arrival_protocol.md 在计算前按实际字节复核输入。后续处理含事件到达的历史窗。另独立审查旧 MF→PC 工程代理与新增颗粒中继的来源。
+
+### 2026-12-20 05:07 UTC · 真实图上模拟尖峰的离线投射
+
+- 831583f8 → 46ea509e。python -m pytest -p no:cacheprovider -q tests/unit/test_full_network_rate_arrivals.py --tb=short，14 项通过。python scripts/research/check_network_rate_arrivals.py --output "$Q/arrival_01"。43 条已有轨迹，86 个实录窗口，共 774 个原或虚拟读出，无新网络运行。原始种子 321082、20261219 和 202612271，原条件按 arrival_protocol.md。独立矩阵、原读数与滤波质量守恒最大缩放差分别为 6.70e−16、2.21e−14、3.36e−13 以内。8 ms MR 案例窗内初始来源占 99.784%。MP 有 24 条 5 秒轨迹，原和精确面积的交互均有跨格反号。下一项检查故障时原收据能否拒绝、加独立来源诊断，不据此改神经步进。
