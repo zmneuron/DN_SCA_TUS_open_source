@@ -18,6 +18,7 @@ from .beam import BeamPolicy, TrialSlot, beam_plan, freeze_beam_plan, evaluate_b
 from .conditions import ConditionRun, assert_same_scaffold, make_condition_run
 from .tus import AcousticExposure, MeasuredFieldPrior, TransferOutput, apply_transfer, load_measured_field_prior, pulse_overlap_fraction
 from .disease import DiseaseProfile, IntakeReview, load_subtype_intake
+from .subtype_pair import check_subtype_pair, subtype_inventory_bytes
 from .runner import FullNetworkRunner, RunReceipt, TusGainProfile
 from .mechanism import NetworkMechanismResult, NetworkState, four_network_exchange, four_network_exchange_raw
 from .endpoints import cell_endpoints, decompose_cells, roster, summarize_cells
@@ -50,6 +51,7 @@ __all__ = [
     "FullNetworkRunner",
     "RunReceipt",
     "DiseaseProfile", "IntakeReview", "load_subtype_intake",
+    "check_subtype_pair", "subtype_inventory_bytes",
     "TusGainProfile",
     "CurrentWaveform", "CurrentReplay", "CurrentDrive", "load_current_waveform",
     "make_synthetic_waveform", "replay_current", "synthesize_events",

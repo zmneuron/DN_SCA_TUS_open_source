@@ -120,6 +120,8 @@ class IntakeReview:
                     disease_status="unparameterized_neutral", automatic_activation=False,
                     original_payloads_verified=False, biological_validation=False,
                     measurement_values_verified=False, scope="declared_metadata_only",
+                    source_inventory_matched=False, spike_policy_matched=False,
+                    independent_origin_verified=False, recording_method_verified=False,
                     holdout_outcomes_read=False, animal_effect_estimated=False)
 
 
@@ -186,8 +188,14 @@ def _training_inputs(rows, registry, subjects, preparation, missing):
 
 
 def load_subtype_intake(path: str | Path, *, registry: Registry | None = None) -> IntakeReview:
-    """Validate metadata and declared provenance. Does not open any outcome file."""
-    encoded = Path(path).read_bytes()
+    """Read only a pre-screened dossier path. No verification of external files or holdout policy."""
+    return _read_declaration(Path(path).read_bytes(), registry)[1]
+
+
+def _read_declaration(encoded, registry, *, draft=False):
+    """A draft is used internally only to create a separate source inventory."""
+    if type(encoded) is not bytes:
+        raise ValueError("metadata bytes required")
     row = json.loads(encoded.decode("utf-8"), object_pairs_hook=_unique_keys)
     _exact(row, _META.union(_LISTS, {"schema", "evidence_label"}))
     if row["schema"] != "lcn-subtype-intake/1" or not all(isinstance(row[k], list) for k in _LISTS):
@@ -207,16 +215,21 @@ def load_subtype_intake(path: str | Path, *, registry: Registry | None = None) -
         raise ValueError("synthetic preparation cannot be upgraded")
     if row["subtype"] is not None and not re.fullmatch(r"SCA[0-9]+[A-Z]?", row["subtype"]):
         raise ValueError("unrecognized subtype syntax; leave unconfirmed diagnoses null")
-    if any(row[k] is not None for k in ("source_locator", "source_sha256")):
+    if draft:
+        if row["source_sha256"] is not None or label == "pending":
+            raise ValueError("source inventory requires a nonempty draft with a null source digest")
+        _key(row["source_locator"])
+    elif any(row[k] is not None for k in ("source_locator", "source_sha256")):
         _key(row["source_locator"])
         _digest(row["source_sha256"])
     if label != "pending" or any(row[k] for k in _LISTS) or row["registry_sha256"] is not None:
         if (type(registry) is not Registry or registry.cohort.evidence_label != label
                 or label == "pending" or registry.sha256 != _digest(row["registry_sha256"])):
             raise ValueError("a matching cohort and registry are required")
-        if {"source_locator", "source_sha256"}.intersection(missing):
+        if not draft and {"source_locator", "source_sha256"}.intersection(missing):
             raise ValueError("documented origin required for records")
-        registry.check_development_sources(row["source_sha256"])
+        if not draft:
+            registry.check_development_sources(row["source_sha256"])
     subjects = _subjects(row["training_subjects"], registry, missing)
     samples, units = _training_inputs(row["input_measurements"], registry, subjects,
                                       row["preparation"], missing)
@@ -229,7 +242,8 @@ def load_subtype_intake(path: str | Path, *, registry: Registry | None = None) -
         held.add(animal.animal_id)
     status = ("synthetic_interface_only" if label=="synthetic" else
               "pending_metadata" if missing else "awaiting_independent_source_review")
-    return IntakeReview(dossier_sha256=sha256(encoded).hexdigest(), evidence_label=label,
+    review = IntakeReview(dossier_sha256=sha256(encoded).hexdigest(), evidence_label=label,
                         missing=tuple(sorted(missing)), training_subjects=len(subjects),
                         training_samples=samples, holdout_ids=len(held), status=status,
                         training_units=units, measurement_rows=len(row["input_measurements"]))
+    return row, review, held
