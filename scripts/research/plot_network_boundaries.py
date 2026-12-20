@@ -126,7 +126,7 @@ def beam(folder):
         color=BLUE if j==0 else RUST if j==1 else MUTED
         a.plot(float(v),j,marker="D" if j==0 else "o",color=color,ms=5 if j==0 else 3.8)
         if j in (0,1):
-            a.text(float(v)+.045,j,str(v),fontsize=6.6,va="center",color=color,weight="bold")
+            a.text(float(v)+.045,j,f"{float(v):.2f}",fontsize=6.6,va="center",color=color,weight="bold")
     xlab(a,"A、B 前测受影响步比例")
     panel(b,"b","每个编号的配对变化与遮挡界")
     category_y(b,[x["animal_id"] for x in animals])
@@ -222,17 +222,17 @@ def clock(folder):
     pos=np.arange(3)
     markers=("o","s","^")
     colors=(BLUE,TEAL,MUTED)
-    for i,h in enumerate(step):
-        a.plot(pos+(i-1)*.17,[vl[m,h] for m in modes],ls="",marker=markers[i],color=colors[i],ms=4,
-               label=f"{h} ms")
-    a.set_xticks(pos,modes)
-    a.set_xlim(-.55,2.55)
+    for i,mode in enumerate(modes):
+        a.plot(pos+(i-1)*.115,[vl[mode,h] for h in step],ls="",marker=("o","s","D")[i],
+               color=colors[i],ms=4,label=f"VL {mode}")
+    a.set_xticks(pos,["0.1","0.05","0.025"])
+    a.set_xlim(-.45,2.45)
     a.set_ylim(-1.7,27)
     a.set_yticks([0,5,10,15,20,25])
-    a.grid(axis="y",lw=.5,color=LINE)
+    a.axhline(0,lw=.55,color=LINE,zorder=0)
     ylab(a,"64 个 VL 单元合计 (nS·ms)")
     a.legend(loc="center right",fontsize=6.4,handletextpad=.35,handlelength=1)
-    xlab(a,"投射模式")
+    xlab(a,"积分步长 (ms)")
     panel(b,"b","步长改变引起的相对差")
     rows=[]
     for idx,(mode,label,lookup) in enumerate((("M0","VL M0",vl),("MR","VL MR",vl),("MP","Lat",target))):
@@ -246,7 +246,7 @@ def clock(folder):
     b.set_xticks(pos,["0.1","0.05","0.025"])
     b.set_ylim(-.55,8.1)
     b.set_yticks([0,2,4,6,8])
-    b.grid(axis="y",lw=.5,color=LINE)
+    b.axhline(0,lw=.55,color=LINE,zorder=0)
     b.legend(loc="upper right",fontsize=6.4,handlelength=1,handletextpad=.4)
     xlab(b,"积分步长 (ms)")
     ylab(b,"相对 0.025 ms 的面积差 (%)")
@@ -275,7 +275,7 @@ def motor(folder):
     if (len(pairs)!=36 or len(motor_rows)!=36 or not meta["engineering_checks"] or meta["closed_loop"] or
             any(int(r["target_n"])!=32 for r in graph_rows.values())):
         raise ValueError("incomplete motor outputs")
-    fig,(a,b)=page(98,1,"外侧核偏置扰动只改变了左前肢运动池的尖峰",
+    fig,(a,b)=page(128,1,"四肢运动池中，只有左前肢响应外侧核偏置扰动",
         "固定工程网络   /   相同外部指令   ·   500 ms   ·   3 个计算种子   ·   未接入身体或行为预测")
     panel(a,"a","外侧核兴奋性群可达的运动单元")
     category_y(a,labels)
@@ -301,11 +301,10 @@ def motor(folder):
                     raise ValueError("event mismatch in a negative control")
                 rows.append([variant,seed,key,*[r[k] for k in ("reachable_n","spikes_185","spikes_250")],
                              difference,r["same_events"],r["unmatched_spikes"]])
-                b.plot(difference,i+(j-1)*.255+(repeat-1)*.06,marker=symbols[j],ms=3.2,
-                       mew=.6,mfc="white" if j else BLUE,mec=colors[j])
+                b.plot(difference,i+(j-1)*.308+(repeat-1)*.095,marker=symbols[j],ms=2.5,
+                       mew=.45,mfc="white" if j else BLUE,mec=colors[j])
     b.set_xlim(-2,27)
     b.set_xticks([0,5,10,15,20,25])
-    b.grid(axis="x",color=LINE,lw=.5)
     xlab(b,"配对尖峰数差 (250 pA 减 185 pA)")
     handles=[Line2D([],[],marker=m,mfc="white" if i else BLUE,mec=colors[i],ls="",ms=3.6)
              for i,m in enumerate(symbols)]
