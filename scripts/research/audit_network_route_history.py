@@ -92,15 +92,15 @@ def topology(folder,manifest):
     require(ok,"structural negative prerequisite")
 
 
-def run_arm(folder,model,name,h):
+def run_arm(folder,model,name,h,prefix=0.):
     route,target,mult,recipe=CASES[name]
-    options={"duration_ms":DURATION,"record_inputs":True,"observation_start_ms":START,
+    options={"duration_ms":DURATION+prefix,"record_inputs":True,"observation_start_ms":START+prefix,
              "tus_route_override":route}
     if target:
         earlier=json.loads(EARLY.read_text())["cases"]["direct"]
         _,_,pressure,gain,carrier=earlier
         rate,duty={"A":(12.5,.75),"B":(20.,.8)}[recipe]
-        options.update(exposure=AcousticExposure(route,pressure,carrier,rate,duty,target,20.,160.),
+        options.update(exposure=AcousticExposure(route,pressure,carrier,rate,duty,target,20.+prefix,160.+prefix),
                        tus_gain_nS_per_pa=gain*mult)
     storage=bytearray()
     verify=NeuralCircuit.check_injection
@@ -138,21 +138,25 @@ def guard(sham,trial):
                                      "terminal_projection")),"indirect terminal mismatch")
 
 
-def main(folder):
-    cfg=context(__file__,EARLY,BASE/"route_native_protocol.md",BASE/"route_scope_peer/REPORT_zh.md",
+def main(folder,delayed=False):
+    prefix=2000. if delayed else 0.
+    cases={k:v for k,v in CASES.items() if not delayed or k!="io_label"}
+    grid=[.1] if delayed else [.1,.05,.025]
+    cfg=context(__file__,EARLY,BASE/"route_native_protocol.md",BASE/"route_onset_protocol.md",
+                BASE/"route_scope_peer/REPORT_zh.md",
                 Path(__file__).with_name("network_rescore.py"),Path(__file__).with_name("network_spike_support.py"))
-    save(folder/"configuration.json",dict(**cfg,cases=CASES,seed=SEED,mode="MP",dt_ms=[.1,.05,.025],
-         solver="euler",start_ms=START,duration_ms=DURATION,scope="synthetic audit only"))
+    save(folder/"configuration.json",dict(**cfg,cases=cases,seed=SEED,mode="MP",dt_ms=grid,prefix_ms=prefix,
+         solver="euler",start_ms=START+prefix,duration_ms=DURATION+prefix,scope="synthetic audit only"))
     manifest=build_default_manifest()
     topology(folder,manifest)
     progress=[]
-    for h in [.1,.05,.025]:
+    for h in grid:
         model=FullNetworkRunner(manifest,seed=SEED,dt_ms=h,mode="MP",exchange_ms=.5,membrane_solver="euler")
-        for name in (CASES if h==.1 else ("io","io_b")):
+        for name in (cases if h==.1 else ("io","io_b")):
             label=f"{round(h*1000):03d}_{name}"
             arm=fresh(folder/label)
             try:
-                result=run_arm(arm,model,name,h)
+                result=run_arm(arm,model,name,h,prefix)
                 if name=="sham":
                     reference=result
                 if name in ("cfa","cfa_high"):
@@ -169,4 +173,6 @@ def main(folder):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output",type=Path,required=True)
-    main(fresh(p.parse_args().output))
+    p.add_argument("--delayed",action="store_true")
+    args=p.parse_args()
+    main(fresh(args.output),args.delayed)
