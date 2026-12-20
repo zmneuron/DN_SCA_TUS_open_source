@@ -1,0 +1,124 @@
+FF....FF.FFF........FF.FFF.                                              [100%]
+=================================== FAILURES ===================================
+____ test_rate_window_decays_before_gains_are_applied[100.0-395000-1e-150] _____
+tests/unit/test_full_network_tail_products.py:36: in test_rate_window_decays_before_gains_are_applied
+    same(float(row[start:].sum()),expected)
+tests/unit/test_full_network_tail_products.py:16: in same
+    assert bool(float(y)>0)==bool(x>0)
+E   AssertionError: assert True == False
+E    +  where True = bool(1.63e-322 > 0)
+E    +    where 1.63e-322 = float(Decimal('1.622108687048748675269855783986864506006888618225973727473857156562172008300861895092278E-322'))
+E    +  and   False = bool(0.0 > 0)
+______ test_rate_window_decays_before_gains_are_applied[1.0-3950-1e-150] _______
+tests/unit/test_full_network_tail_products.py:36: in test_rate_window_decays_before_gains_are_applied
+    same(float(row[start:].sum()),expected)
+tests/unit/test_full_network_tail_products.py:16: in same
+    assert bool(float(y)>0)==bool(x>0)
+E   AssertionError: assert True == False
+E    +  where True = bool(1.5e-323 > 0)
+E    +    where 1.5e-323 = float(Decimal('1.621494635331716020867651865058826872992456180836291054255201690327795184074963191376880E-323'))
+E    +  and   False = bool(0.0 > 0)
+________________ test_short_tau_and_nonzero_offset[1.0-185.0-3] ________________
+tests/unit/test_full_network_tail_products.py:50: in test_short_tau_and_nonzero_offset
+    same(s["area_right_nS_ms"],ref)
+tests/unit/test_full_network_tail_products.py:17: in same
+    assert math.isclose(x,float(y),rel_tol=1e-10,abs_tol=0.)
+E   AssertionError: assert False
+E    +  where False = <built-in function isclose>(8.409e-320, 8.426e-320, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+E    +    and   8.426e-320 = float(Decimal('8.425769870056236572392125537757733037199400069813397112901571618113857677816545216861376E-320'))
+________________ test_short_tau_and_nonzero_offset[1.0-245.0-2] ________________
+tests/unit/test_full_network_tail_products.py:50: in test_short_tau_and_nonzero_offset
+    same(s["area_right_nS_ms"],ref)
+tests/unit/test_full_network_tail_products.py:17: in same
+    assert math.isclose(x,float(y),rel_tol=1e-10,abs_tol=0.)
+E   AssertionError: assert False
+E    +  where False = <built-in function isclose>(1.241933e-317, 1.242046e-317, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+E    +    and   1.242046e-317 = float(Decimal('1.242045832906059257368343267831784959291864598429084248696690565029135547302838764975278E-317'))
+________________ test_short_tau_and_nonzero_offset[1.0-372.0-1] ________________
+tests/unit/test_full_network_tail_products.py:50: in test_short_tau_and_nonzero_offset
+    same(s["area_right_nS_ms"],ref)
+tests/unit/test_full_network_tail_products.py:16: in same
+    assert bool(float(y)>0)==bool(x>0)
+E   AssertionError: assert True == False
+E    +  where True = bool(1.55e-321 > 0)
+E    +    where 1.55e-321 = float(Decimal('1.551575386146574247911681730482455257940844686163805602371816565948067151833262391028532E-321'))
+E    +  and   False = bool(0.0 > 0)
+________________ test_short_tau_and_nonzero_offset[1.0-373.0-1] ________________
+tests/unit/test_full_network_tail_products.py:50: in test_short_tau_and_nonzero_offset
+    same(s["area_right_nS_ms"],ref)
+tests/unit/test_full_network_tail_products.py:16: in same
+    assert bool(float(y)>0)==bool(x>0)
+E   AssertionError: assert True == False
+E    +  where True = bool(2.1e-322 > 0)
+E    +    where 2.1e-322 = float(Decimal('2.105473644932134902713640079918758686221728355572091683184039890383193427175037376060478E-322'))
+E    +  and   False = bool(0.0 > 0)
+________________ test_short_tau_and_nonzero_offset[1.0-374.0-1] ________________
+tests/unit/test_full_network_tail_products.py:50: in test_short_tau_and_nonzero_offset
+    same(s["area_right_nS_ms"],ref)
+tests/unit/test_full_network_tail_products.py:16: in same
+    assert bool(float(y)>0)==bool(x>0)
+E   AssertionError: assert True == False
+E    +  where True = bool(3e-323 > 0)
+E    +    where 3e-323 = float(Decimal('2.857087993551003620328516953272844094862377201038868489898507926903134327492979828776489E-323'))
+E    +  and   False = bool(0.0 > 0)
+________________ test_short_tau_and_nonzero_offset[2.0-185.0-3] ________________
+tests/unit/test_full_network_tail_products.py:50: in test_short_tau_and_nonzero_offset
+    same(s["area_right_nS_ms"],ref)
+tests/unit/test_full_network_tail_products.py:17: in same
+    assert math.isclose(x,float(y),rel_tol=1e-10,abs_tol=0.)
+E   AssertionError: assert False
+E    +  where False = <built-in function isclose>(1.6818e-319, 1.68516e-319, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+E    +    and   1.68516e-319 = float(Decimal('1.685153974011247314478425107551546607439880013962679422580314323622771535563309043372276E-319'))
+________________ test_short_tau_and_nonzero_offset[2.0-245.0-2] ________________
+tests/unit/test_full_network_tail_products.py:50: in test_short_tau_and_nonzero_offset
+    same(s["area_right_nS_ms"],ref)
+tests/unit/test_full_network_tail_products.py:17: in same
+    assert math.isclose(x,float(y),rel_tol=1e-10,abs_tol=0.)
+E   AssertionError: assert False
+E    +  where False = <built-in function isclose>(2.4838656e-317, 2.484092e-317, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+E    +    and   2.484092e-317 = float(Decimal('2.484091665812118514736686535663569918583729196858168497393381130058271094605677529950557E-317'))
+________________ test_short_tau_and_nonzero_offset[2.0-372.0-1] ________________
+tests/unit/test_full_network_tail_products.py:50: in test_short_tau_and_nonzero_offset
+    same(s["area_right_nS_ms"],ref)
+tests/unit/test_full_network_tail_products.py:16: in same
+    assert bool(float(y)>0)==bool(x>0)
+E   AssertionError: assert True == False
+E    +  where True = bool(3.103e-321 > 0)
+E    +    where 3.103e-321 = float(Decimal('3.103150772293148495823363460964910515881689372327611204743633131896134303666524782057064E-321'))
+E    +  and   False = bool(0.0 > 0)
+________________ test_short_tau_and_nonzero_offset[2.0-373.0-1] ________________
+tests/unit/test_full_network_tail_products.py:50: in test_short_tau_and_nonzero_offset
+    same(s["area_right_nS_ms"],ref)
+tests/unit/test_full_network_tail_products.py:16: in same
+    assert bool(float(y)>0)==bool(x>0)
+E   AssertionError: assert True == False
+E    +  where True = bool(4.2e-322 > 0)
+E    +    where 4.2e-322 = float(Decimal('4.210947289864269805427280159837517372443456711144183366368079780766386854350074752120955E-322'))
+E    +  and   False = bool(0.0 > 0)
+________________ test_short_tau_and_nonzero_offset[2.0-374.0-1] ________________
+tests/unit/test_full_network_tail_products.py:50: in test_short_tau_and_nonzero_offset
+    same(s["area_right_nS_ms"],ref)
+tests/unit/test_full_network_tail_products.py:16: in same
+    assert bool(float(y)>0)==bool(x>0)
+E   AssertionError: assert True == False
+E    +  where True = bool(6e-323 > 0)
+E    +    where 6e-323 = float(Decimal('5.714175987102007240657033906545688189724754402077736979797015853806268654985959657552980E-323'))
+E    +  and   False = bool(0.0 > 0)
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_tail_products.py::test_rate_window_decays_before_gains_are_applied[100.0-395000-1e-150]
+FAILED tests/unit/test_full_network_tail_products.py::test_rate_window_decays_before_gains_are_applied[1.0-3950-1e-150]
+FAILED tests/unit/test_full_network_tail_products.py::test_short_tau_and_nonzero_offset[1.0-185.0-3]
+FAILED tests/unit/test_full_network_tail_products.py::test_short_tau_and_nonzero_offset[1.0-245.0-2]
+FAILED tests/unit/test_full_network_tail_products.py::test_short_tau_and_nonzero_offset[1.0-372.0-1]
+FAILED tests/unit/test_full_network_tail_products.py::test_short_tau_and_nonzero_offset[1.0-373.0-1]
+FAILED tests/unit/test_full_network_tail_products.py::test_short_tau_and_nonzero_offset[1.0-374.0-1]
+FAILED tests/unit/test_full_network_tail_products.py::test_short_tau_and_nonzero_offset[2.0-185.0-3]
+FAILED tests/unit/test_full_network_tail_products.py::test_short_tau_and_nonzero_offset[2.0-245.0-2]
+FAILED tests/unit/test_full_network_tail_products.py::test_short_tau_and_nonzero_offset[2.0-372.0-1]
+FAILED tests/unit/test_full_network_tail_products.py::test_short_tau_and_nonzero_offset[2.0-373.0-1]
+FAILED tests/unit/test_full_network_tail_products.py::test_short_tau_and_nonzero_offset[2.0-374.0-1]
+12 failed, 15 passed in 1.63s
