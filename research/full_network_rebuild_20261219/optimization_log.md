@@ -332,3 +332,8 @@ results or synchronization settings were overwritten.
 
 - d38b3559 → ab4c8c1e → a8c63a64。cycle_08/decimal_protocol.md 记录了已知与新增判据。旧算法边界回归 5 项未过，修正后相关组 146 项通过，另测 JSON 精度 80 项通过，日志 decimal_before、decimal_after_01 和 decimal_literals。python scripts/research/check_network_clamp_decimal.py --output research/full_network_rebuild_20261219/cycle_08/decimal_01 使用有理数对照 1206 项。旧二进制相减漏判 16、误接纳 170，声明十进制判边后差异 0。仅离线重验旧 60 格，漂移误检 1 保留。未再开旧盲包。
 - 独立审查固定 c4096460，cycle_08/clamp_peer 原始记录与核对命令已归档。原件、逐项摘要和两份汇总已核验，未重做已完成的计算。后续先在隔离合成例中阻断不可评分后继续开启、初次对调文件、改名重复与核验等级混用。旧 solver_review_07 和 synaptic_review_07 已完成并归并，第七轮存档不变。
+
+### 2026-12-20 03:42 UTC · 可评分性先于最终读取
+
+- 3052cc19 → c9ff7064 → 9399ffd5。独立复核原文和 15 份存档复算及失败记录在 cycle_08/port_peer，归档前逐项核对 SHA256SUMS。先按 cycle_08/custody_protocol.md 执行新的留出门控试验。旧版 17 项失败、2 项通过，含接口缺失。修复后 python -m pytest -p no:cacheprovider -q tests/unit/test_full_network_{progression,cohort,holdout_access,clamp,conditional,measurements}.py --tb=short 共 269 项通过。正对照修改为首批至少一个可测 0，保留独立的首批全缺测反例。
+- python scripts/research/audit_network_progression.py --output research/full_network_rebuild_20261219/cycle_08/progression_01。7 个合成名单，独立 Python 打开事件监视覆盖冻结到两次访问尝试。56/56 通过，首批全空、仅静默且要求 CV、两尖峰而 CV 为空等 4 个场景未开最终文件。误差 0 和 1000000 Hz 的人为极端对照都按可估性继续。夹具生成及审查后归档摘要在监视窗外。无拟合，无网络随机数。下一项为高优先级计时反例，之后接续初次交接清单与电流去重。

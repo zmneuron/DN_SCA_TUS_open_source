@@ -1,0 +1,49 @@
+{
+  "open_events": [
+    [
+      "held_out",
+      "sample-0"
+    ],
+    [
+      "held_out",
+      "sample-1"
+    ],
+    [
+      "final_confirmatory",
+      "sample-2"
+    ]
+  ],
+  "expected": true,
+  "checks": {
+    "only_authorized_opens": true,
+    "expected_access": true,
+    "sealed_final": true,
+    "estimated_rate": true,
+    "estimated_cv": true,
+    "observed_rate": true,
+    "first_missing_preserved": true,
+    "completion": true
+  },
+  "error": null,
+  "rate_mae": 0.0,
+  "cv_mae": 0.0,
+  "progression": {
+    "scoring_completed": true,
+    "required_estimable": true,
+    "unavailable_required": [],
+    "n_estimable": {
+      "firing_rate_hz": 1,
+      "isi_cv": 1
+    },
+    "policy": {
+      "accuracy_gate": false,
+      "minimum_estimable_per_required_endpoint": 1,
+      "required_endpoints": [
+        "firing_rate_hz",
+        "isi_cv"
+      ],
+      "schema": "estimability-gate/1"
+    },
+    "scientific_validation": false
+  }
+}
