@@ -1,0 +1,214 @@
+{
+  "duration_ms": 10,
+  "intrinsic": {
+    "Lat_I_NO_L": {
+      "bias_pA": 0.0,
+      "init_mV": -50.0
+    },
+    "PC_L": {
+      "init_mV": -50.01
+    }
+  },
+  "paths_otherwise_zero": {
+    "dn_excitatory_to_inhibitory_nucleo_olivary": 0.0,
+    "dn_inhibitory_local_to_nucleo_olivary": 0.0,
+    "io_to_dn_inhibitory_nucleo_olivary": 0.0,
+    "mossy_fibers_to_dn_inhibitory_nucleo_olivary": 0.0,
+    "purkinje_to_dn_inhibitory_nucleo_olivary": 0.0
+  },
+  "results": [
+    {
+      "DD": {
+        "affine_bounds_mV": [
+          -52.30533938602885,
+          -49.37737036384562
+        ],
+        "affine_predicted_ticks": [],
+        "all_112_receive_only_expected_in": true,
+        "all_360_PC_once_at_tick_1": true,
+        "all_cells_identical": true,
+        "euler_predicted_ticks": [],
+        "euler_raw_bounds_mV": [
+          -52.311908877515364,
+          -49.376831495784195
+        ],
+        "observed_ticks_one_gid": [],
+        "peak_hG_over_C": 0.006470260388839476,
+        "simulated_spikes": 0,
+        "spike_sha256": "062c21e29fcb20af53504f30d1847cdf71748c9e54f580f377d96fb0792e82cd",
+        "verified_graph": true,
+        "weight_nS": 0.15
+      },
+      "UD": {
+        "affine_bounds_mV": [
+          -79.97713298124118,
+          -49.37737036384562
+        ],
+        "affine_predicted_ticks": [],
+        "all_112_receive_only_expected_in": true,
+        "all_360_PC_once_at_tick_1": true,
+        "all_cells_identical": true,
+        "euler_predicted_ticks": [
+          47
+        ],
+        "euler_raw_bounds_mV": [
+          -148.2959571520281,
+          65.18780177623555
+        ],
+        "observed_ticks_one_gid": [
+          47
+        ],
+        "peak_hG_over_C": 3.1248164497025073,
+        "simulated_spikes": 112,
+        "spike_sha256": "da53dcbc4f59eb0971702643f29b0809ed832d4582b75a7331d1f85d63f76eec",
+        "verified_graph": true,
+        "weight_nS": 100.0
+      },
+      "check_equal_intrinsic": true,
+      "delta_input_hz": 100.0,
+      "dt_ms": 0.1
+    },
+    {
+      "DD": {
+        "affine_bounds_mV": [
+          -52.31049054090633,
+          -49.38555414649199
+        ],
+        "affine_predicted_ticks": [],
+        "all_112_receive_only_expected_in": true,
+        "all_360_PC_once_at_tick_1": true,
+        "all_cells_identical": true,
+        "euler_predicted_ticks": [],
+        "euler_raw_bounds_mV": [
+          -52.31377205200492,
+          -49.385288568431335
+        ],
+        "observed_ticks_one_gid": [],
+        "peak_hG_over_C": 0.0032365174964720874,
+        "simulated_spikes": 0,
+        "spike_sha256": "b067ff63ed4f3140ad563ffdc94f27f81e71be3bea2eea605ab1918d23e2da2a",
+        "verified_graph": true,
+        "weight_nS": 0.15
+      },
+      "UD": {
+        "affine_bounds_mV": [
+          -79.97714800993961,
+          -49.38574675486
+        ],
+        "affine_predicted_ticks": [],
+        "all_112_receive_only_expected_in": true,
+        "all_360_PC_once_at_tick_1": true,
+        "all_cells_identical": true,
+        "euler_predicted_ticks": [],
+        "euler_raw_bounds_mV": [
+          -79.9771569210329,
+          -49.385480980185186
+        ],
+        "observed_ticks_one_gid": [],
+        "peak_hG_over_C": 1.5633330928861535,
+        "simulated_spikes": 0,
+        "spike_sha256": "b067ff63ed4f3140ad563ffdc94f27f81e71be3bea2eea605ab1918d23e2da2a",
+        "verified_graph": true,
+        "weight_nS": 100.0
+      },
+      "check_equal_intrinsic": true,
+      "delta_input_hz": 0.0,
+      "dt_ms": 0.05
+    },
+    {
+      "DD": {
+        "affine_bounds_mV": [
+          -52.312617206142555,
+          -49.38774076376113
+        ],
+        "affine_predicted_ticks": [],
+        "all_112_receive_only_expected_in": true,
+        "all_360_PC_once_at_tick_1": true,
+        "all_cells_identical": true,
+        "euler_predicted_ticks": [],
+        "euler_raw_bounds_mV": [
+          -52.31425713991371,
+          -49.38760836775544
+        ],
+        "observed_ticks_one_gid": [],
+        "peak_hG_over_C": 0.0016182587482360437,
+        "simulated_spikes": 0,
+        "spike_sha256": "8baa97cda34f85dbb19d228299562eda7909a051b1693391972033f49b96b860",
+        "verified_graph": true,
+        "weight_nS": 0.15
+      },
+      "UD": {
+        "affine_bounds_mV": [
+          -79.977145668643,
+          -49.389937755797256
+        ],
+        "affine_predicted_ticks": [],
+        "all_112_receive_only_expected_in": true,
+        "all_360_PC_once_at_tick_1": true,
+        "all_cells_identical": true,
+        "euler_predicted_ticks": [],
+        "euler_raw_bounds_mV": [
+          -79.97715382997369,
+          -49.38980578372987
+        ],
+        "observed_ticks_one_gid": [],
+        "peak_hG_over_C": 0.7816665464430768,
+        "simulated_spikes": 0,
+        "spike_sha256": "8baa97cda34f85dbb19d228299562eda7909a051b1693391972033f49b96b860",
+        "verified_graph": true,
+        "weight_nS": 100.0
+      },
+      "check_equal_intrinsic": true,
+      "delta_input_hz": 0.0,
+      "dt_ms": 0.025
+    },
+    {
+      "DD": {
+        "affine_bounds_mV": [
+          -52.313568155081164,
+          -49.38882345470082
+        ],
+        "affine_predicted_ticks": [],
+        "all_112_receive_only_expected_in": true,
+        "all_360_PC_once_at_tick_1": true,
+        "all_cells_identical": true,
+        "euler_predicted_ticks": [],
+        "euler_raw_bounds_mV": [
+          -52.31438791505876,
+          -49.388757362349864
+        ],
+        "observed_ticks_one_gid": [],
+        "peak_hG_over_C": 0.0008091503747156163,
+        "simulated_spikes": 0,
+        "spike_sha256": "cb18fd31238de7b737d25287762bbc5a7b0ca57db674874dbb5e97d4833c5eaf",
+        "verified_graph": true,
+        "weight_nS": 0.15
+      },
+      "UD": {
+        "affine_bounds_mV": [
+          -79.97714643914888,
+          -49.392033957988694
+        ],
+        "affine_predicted_ticks": [],
+        "all_112_receive_only_expected_in": true,
+        "all_360_PC_once_at_tick_1": true,
+        "all_cells_identical": true,
+        "euler_predicted_ticks": [],
+        "euler_raw_bounds_mV": [
+          -79.97715019280015,
+          -49.39196820082641
+        ],
+        "observed_ticks_one_gid": [],
+        "peak_hG_over_C": 0.39084727361993465,
+        "simulated_spikes": 0,
+        "spike_sha256": "cb18fd31238de7b737d25287762bbc5a7b0ca57db674874dbb5e97d4833c5eaf",
+        "verified_graph": true,
+        "weight_nS": 100.0
+      },
+      "check_equal_intrinsic": true,
+      "delta_input_hz": 0.0,
+      "dt_ms": 0.0125
+    }
+  ],
+  "seed": 20261219
+}

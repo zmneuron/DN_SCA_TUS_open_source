@@ -1,0 +1,78 @@
+FFFFFFFFFFFFFF                                                           [100%]
+=================================== FAILURES ===================================
+_______ test_guarded_euler_does_not_export_impossible_inhibition_spikes ________
+tests/unit/test_full_network_integration.py:30: in test_guarded_euler_does_not_export_impossible_inhibition_spikes
+    with pytest.raises(FloatingPointError, match="monotonicity") as info:
+E   Failed: DID NOT RAISE <class 'FloatingPointError'>
+_____ test_exponential_midpoint_no_spurious_spikes_in_pure_inhibition[0.1] _____
+tests/unit/test_full_network_integration.py:42: in test_exponential_midpoint_no_spurious_spikes_in_pure_inhibition
+    result, raw = four_network_exchange_raw(manifest, disease_input=low, tus_input=high,
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'membrane_solver'
+____ test_exponential_midpoint_no_spurious_spikes_in_pure_inhibition[0.05] _____
+tests/unit/test_full_network_integration.py:42: in test_exponential_midpoint_no_spurious_spikes_in_pure_inhibition
+    result, raw = four_network_exchange_raw(manifest, disease_input=low, tus_input=high,
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'membrane_solver'
+____ test_exponential_midpoint_no_spurious_spikes_in_pure_inhibition[0.025] ____
+tests/unit/test_full_network_integration.py:42: in test_exponential_midpoint_no_spurious_spikes_in_pure_inhibition
+    result, raw = four_network_exchange_raw(manifest, disease_input=low, tus_input=high,
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'membrane_solver'
+___ test_exponential_midpoint_no_spurious_spikes_in_pure_inhibition[0.0125] ____
+tests/unit/test_full_network_integration.py:42: in test_exponential_midpoint_no_spurious_spikes_in_pure_inhibition
+    result, raw = four_network_exchange_raw(manifest, disease_input=low, tus_input=high,
+E   TypeError: four_network_exchange_raw() got an unexpected keyword argument 'membrane_solver'
+____ test_dc_single_step_solved_with_declared_solver[exponential_midpoint] _____
+tests/unit/test_full_network_integration.py:58: in test_dc_single_step_solved_with_declared_solver
+    net = NeuralCircuit(dt_ms=.1, exchange_ms=.1, membrane_solver=solver)
+E   TypeError: NeuralCircuit.__init__() got an unexpected keyword argument 'membrane_solver'
+____________ test_dc_single_step_solved_with_declared_solver[euler] ____________
+tests/unit/test_full_network_integration.py:58: in test_dc_single_step_solved_with_declared_solver
+    net = NeuralCircuit(dt_ms=.1, exchange_ms=.1, membrane_solver=solver)
+E   TypeError: NeuralCircuit.__init__() got an unexpected keyword argument 'membrane_solver'
+__________________ test_no_implicit_solver_switch[automatic] ___________________
+tests/unit/test_full_network_integration.py:76: in test_no_implicit_solver_switch
+    FullNetworkRunner(build_default_manifest(), membrane_solver=kind)
+E   TypeError: FullNetworkRunner.__init__() got an unexpected keyword argument 'membrane_solver'
+_______________________ test_no_implicit_solver_switch[] _______________________
+tests/unit/test_full_network_integration.py:76: in test_no_implicit_solver_switch
+    FullNetworkRunner(build_default_manifest(), membrane_solver=kind)
+E   TypeError: FullNetworkRunner.__init__() got an unexpected keyword argument 'membrane_solver'
+_____________________ test_no_implicit_solver_switch[True] _____________________
+tests/unit/test_full_network_integration.py:76: in test_no_implicit_solver_switch
+    FullNetworkRunner(build_default_manifest(), membrane_solver=kind)
+E   TypeError: FullNetworkRunner.__init__() got an unexpected keyword argument 'membrane_solver'
+_____________________ test_no_implicit_solver_switch[None] _____________________
+tests/unit/test_full_network_integration.py:76: in test_no_implicit_solver_switch
+    FullNetworkRunner(build_default_manifest(), membrane_solver=kind)
+E   TypeError: FullNetworkRunner.__init__() got an unexpected keyword argument 'membrane_solver'
+______________________ test_cannot_change_solver_mid_run _______________________
+tests/unit/test_full_network_integration.py:80: in test_cannot_change_solver_mid_run
+    net = NeuralCircuit(membrane_solver="euler")
+E   TypeError: NeuralCircuit.__init__() got an unexpected keyword argument 'membrane_solver'
+_______________ test_terminal_observation_does_not_reset_history _______________
+tests/unit/test_full_network_integration.py:96: in test_terminal_observation_does_not_reset_history
+    long = runner.run("D_sham", duration_ms=150., observation_start_ms=100., record_inputs=False)
+src/dn_sca_tus/full_network/runner.py:123: in run
+    return self.run_raw(condition_name, **kwargs)[0]
+src/dn_sca_tus/full_network/runner.py:157: in run_raw
+    raise ValueError("observation window specified without recording")
+E   ValueError: observation window specified without recording
+____________ test_exchange_uses_same_window_even_without_port_stats ____________
+tests/unit/test_full_network_integration.py:110: in test_exchange_uses_same_window_even_without_port_stats
+    assert raw["DD"]["receipt"]["terminal_window_ms"] == [100., 110.]
+E   KeyError: 'terminal_window_ms'
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_integration.py::test_guarded_euler_does_not_export_impossible_inhibition_spikes
+FAILED tests/unit/test_full_network_integration.py::test_exponential_midpoint_no_spurious_spikes_in_pure_inhibition[0.1]
+FAILED tests/unit/test_full_network_integration.py::test_exponential_midpoint_no_spurious_spikes_in_pure_inhibition[0.05]
+FAILED tests/unit/test_full_network_integration.py::test_exponential_midpoint_no_spurious_spikes_in_pure_inhibition[0.025]
+FAILED tests/unit/test_full_network_integration.py::test_exponential_midpoint_no_spurious_spikes_in_pure_inhibition[0.0125]
+FAILED tests/unit/test_full_network_integration.py::test_dc_single_step_solved_with_declared_solver[exponential_midpoint]
+FAILED tests/unit/test_full_network_integration.py::test_dc_single_step_solved_with_declared_solver[euler]
+FAILED tests/unit/test_full_network_integration.py::test_no_implicit_solver_switch[automatic]
+FAILED tests/unit/test_full_network_integration.py::test_no_implicit_solver_switch[]
+FAILED tests/unit/test_full_network_integration.py::test_no_implicit_solver_switch[True]
+FAILED tests/unit/test_full_network_integration.py::test_no_implicit_solver_switch[None]
+FAILED tests/unit/test_full_network_integration.py::test_cannot_change_solver_mid_run
+FAILED tests/unit/test_full_network_integration.py::test_terminal_observation_does_not_reset_history
+FAILED tests/unit/test_full_network_integration.py::test_exchange_uses_same_window_even_without_port_stats
+14 failed in 4.09s

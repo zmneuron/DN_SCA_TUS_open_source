@@ -1,0 +1,101 @@
+{
+  "all_port_bin_counts_last_ticks_and_gap_moments_exact": true,
+  "animal_count": 0,
+  "biological_validation": false,
+  "commit": "db8fef56206967fb6f21d28b80a44100e3791c32",
+  "exchange_checks": [
+    {
+      "compared": 11408,
+      "dt_ms": 0.1,
+      "max_scaled_error": 4.547473508864641e-13,
+      "seed": 20261219,
+      "undefined": 4112
+    },
+    {
+      "compared": 11408,
+      "dt_ms": 0.05,
+      "max_scaled_error": 9.094947017729282e-13,
+      "seed": 20261219,
+      "undefined": 4112
+    },
+    {
+      "compared": 11408,
+      "dt_ms": 0.025,
+      "max_scaled_error": 9.094947017729282e-13,
+      "seed": 20261219,
+      "undefined": 4112
+    },
+    {
+      "compared": 11408,
+      "dt_ms": 0.0125,
+      "max_scaled_error": 1.1368683772161603e-12,
+      "seed": 20261219,
+      "undefined": 4112
+    },
+    {
+      "compared": 11408,
+      "dt_ms": 0.1,
+      "max_scaled_error": 6.821210263296962e-13,
+      "seed": 20261220,
+      "undefined": 4168
+    },
+    {
+      "compared": 11408,
+      "dt_ms": 0.05,
+      "max_scaled_error": 6.821210263296962e-13,
+      "seed": 20261220,
+      "undefined": 4168
+    },
+    {
+      "compared": 11408,
+      "dt_ms": 0.025,
+      "max_scaled_error": 9.094947017729282e-13,
+      "seed": 20261220,
+      "undefined": 4168
+    },
+    {
+      "compared": 11408,
+      "dt_ms": 0.1,
+      "max_scaled_error": 4.547473508864641e-13,
+      "seed": 20261221,
+      "undefined": 4144
+    },
+    {
+      "compared": 11408,
+      "dt_ms": 0.05,
+      "max_scaled_error": 1.3642420526593924e-12,
+      "seed": 20261221,
+      "undefined": 4144
+    },
+    {
+      "compared": 11408,
+      "dt_ms": 0.025,
+      "max_scaled_error": 4.547473508864641e-13,
+      "seed": 20261221,
+      "undefined": 4144
+    }
+  ],
+  "machine": "aarch64",
+  "manifest_sha256": "3e257866a379731598cc63d7aad23a4afc866f3e423f19148897323aa77b609e",
+  "manifest_version": "0.2.0-engineering",
+  "max_scaled_contrast_error": 1.3642420526593924e-12,
+  "max_scaled_port_error": 3.8944798811473183e-13,
+  "max_scaled_terminal_error": 1.0318118083235532e-14,
+  "n_cells": 2576,
+  "n_contrast_scalars": 114080,
+  "n_null_contrast_scalars": 41384,
+  "n_pairs": 70876,
+  "n_paths": 50,
+  "n_simulations": 51,
+  "native_kernel_sha256": "5b2af641e12dfa3b6ae0ed185816f97b4d84aa1bd12d3c3e47d9835a74f76a84",
+  "numpy": "1.26.4",
+  "pairs_sha256": "d2ffc31a75129538990fc96886894e31148fe14402ee23f4a890707cd71f8c6f",
+  "params_sha256": "0f1ab174eaab45bf8a01a0ed316eaf0c4abf98424380a6ce9d38b2b5bc144883",
+  "python": "3.10.12",
+  "same_step_rerun_and_exchange_change_equal": true,
+  "topology_sha256": "7b261bf52943237dd1ddf03eb1ea699381bae6c20954e3ad1c0d51ecfa634473",
+  "total_port_scalars": 2758896,
+  "unique_cell_tables": 6,
+  "unique_synapse_tables": 2,
+  "within_seed_axis_and_cross_dt_identity": true
+}
