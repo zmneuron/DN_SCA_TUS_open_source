@@ -134,19 +134,24 @@ class SynapticEventTable:
             raise ValueError("cannot relabel synthetic events")
         if not self.events:
             raise ValueError("synaptic event table is empty")
-        partitions, windows, last = {}, {}, {}
+        partitions, windows, last, spellings = {}, {}, {}, {}
         for event in self.events:
             event.validate()
             stream=(_key(event.animal_id), _key(event.cell_id),
                     _key(event.recording_id) if event.recording_id else None, event.receptor)
             if stream in last and event.event_time_ms<=last[stream]:
                 raise ValueError("duplicate or unordered event on one recording")
+            # Registered aliases are resolved at ingestion. Without such a mapping, two
+            # spellings for one normalized identity must not silently create extra rows.
+            for depth,raw in enumerate((event.animal_id,event.cell_id,event.recording_id),1):
+                if raw is not None and spellings.setdefault(stream[:depth],raw)!=raw:
+                    raise ValueError("multiple spellings of one normalized event identity")
             last[stream]=event.event_time_ms
             window=(event.record_start_ms,event.record_stop_ms)
             if windows.setdefault(stream,window)!=window:
                 raise ValueError("conflicting event recording windows")
             pair = (event.split, event.condition)
-            if partitions.setdefault(event.animal_id, pair) != pair:
+            if partitions.setdefault(stream[0], pair) != pair:
                 raise ValueError("one animal has conflicting splits or conditions")
             if event.evidence_label!=self.evidence_label:
                 raise ValueError("event and table evidence conflict")

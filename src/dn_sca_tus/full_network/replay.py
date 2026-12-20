@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import csv
 import io
-from dataclasses import asdict, dataclass, field, fields
+from dataclasses import asdict, dataclass, field, fields, replace
 import hashlib
 import json
 import math
@@ -111,9 +111,25 @@ class _Recording:
 
     reported_cell_id: str | None = field(default=None, kw_only=True)
     _source: RegisteredSource | None = field(default=None, kw_only=True, repr=False, compare=False)
+    _created_sha256: str | None = field(default=None, kw_only=True, repr=False, compare=False)
 
     def _metadata(self):
         return {f.name: getattr(self, f.name) for f in fields(_Recording) if not f.name.startswith("_")}
+
+    def _creation_digest(self):
+        """Detect stale copies, including equal-valued windows. This is not source authentication."""
+        registration = None
+        if self._source is not None:
+            if type(self._source) is not RegisteredSource or type(self._source.registry) is not Registry:
+                raise ValueError("invalid recording registration")
+            registration = (str(self._source.path), self._source.registry.sha256, self._source.sample_id)
+        window = None
+        if isinstance(self, CurrentReplay):
+            window = (self.start_ms, self.duration_ms, self.dt_ms, self.replay_sha256)
+        try:
+            return _recipe_sha({"record": self._metadata(), "window": window, "registration": registration})
+        except (TypeError, OverflowError) as error:
+            raise ValueError("invalid recording metadata") from error
 
     def _validate_recording(self):
         if self.split not in _DEVELOPMENT or self.condition == "D_TUS":
@@ -125,7 +141,8 @@ class _Recording:
         if self.evidence_label != "synthetic" and type(self._source) is not RegisteredSource:
             raise ValueError("registry and original source are required for non-synthetic replay")
         if self.source_kind == "synthetic_events":
-            if self.event_polarity not in (-1, 1) or not self.event_count or self.event_count < 1:
+            if (type(self.event_polarity) is not int or self.event_polarity not in (-1, 1)
+                    or type(self.event_count) is not int or self.event_count < 1):
                 raise ValueError("synthetic event provenance missing")
         elif self.event_polarity is not None or self.event_count is not None:
             raise ValueError("event metadata on a non-event waveform")
@@ -152,6 +169,8 @@ class _Recording:
         start = _ps(self.record_start_ms, "record_start_ms")
         stop = _ps(self.record_stop_ms, "record_stop_ms")
         interval = _ps(self.sample_interval_ms, "sample_interval_ms")
+        if type(self._created_sha256) is not str or self._created_sha256 != self._creation_digest():
+            raise ValueError("recording, window or current identity changed since creation")
         return _steps(stop - start, interval)
 
 
@@ -214,6 +233,7 @@ class CurrentReplay(_Recording):
             "sample_rule": "left_hold_one_interval_including_last",
             "bin_rule": "right_edge_available_half_open_interval_mean",
             "original_rebinned": self._source is not None,
+            "creation_binding_checked": True,
             "baseline_subtracted": False, "pathway_assignment": None,
             "conductance_conversion": False, "biological_validation": False,
         }
@@ -224,6 +244,7 @@ def _waveform(values, metadata):
     metadata.setdefault("event_polarity", None)
     metadata.setdefault("event_count", None)
     waveform = CurrentWaveform(**metadata, current_pA=current, waveform_sha256=_sha(current))
+    waveform = replace(waveform, _created_sha256=waveform._creation_digest())
     waveform.validate()
     return waveform
 
@@ -345,6 +366,7 @@ def replay_current(
     replay = CurrentReplay(**waveform._metadata(), start_ms=float(start_ms),
                            duration_ms=float(duration_ms), dt_ms=float(dt_ms),
                            mean_current_pA=means, replay_sha256=_sha(means), _source=waveform._source)
+    replay = replace(replay, _created_sha256=replay._creation_digest())
     replay.validate()
     return replay
 
@@ -375,7 +397,7 @@ def synthesize_events(
                 or event.evidence_label != "synthetic"):
             raise ValueError("one synthetic recording, receptor and split required")
     table.validate()
-    if isinstance(polarity, bool) or polarity not in (-1, 1):
+    if _number(polarity, "polarity") not in (-1, 1):
         raise ValueError("explicit polarity must be -1 or +1 in outward-positive convention")
     start = _ps(start_ms, "start_ms")
     step = _ps(sample_interval_ms, "sample_interval_ms")
