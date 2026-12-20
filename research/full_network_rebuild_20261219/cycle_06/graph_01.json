@@ -1,0 +1,413 @@
+{
+  "schema": "independent-bsb-addresses/2",
+  "evidence_label": "engineering",
+  "biological_validation": false,
+  "source_sha256": "b9cfc48f162dc77de9f32ae1e5981cfa7d5655a828ed407c8cba60e84d74201c",
+  "script_sha256": "b364c8480aa0a68521205f28d20069420b671809372e2e56567d15e7524dc2b4",
+  "provenance_sha256": "ec0a9ebca1d3c5c426f2ff1a9b8783b08eab5383552bb1f6586da19a0615e3f3",
+  "layout": {
+    "dn_excitatory_glutamatergic": {
+      "0": [
+        0,
+        225
+      ]
+    },
+    "dn_inhibitory_local": {
+      "0": [
+        0,
+        37
+      ]
+    },
+    "dn_inhibitory_nucleo_olivary": {
+      "0": [
+        0,
+        112
+      ]
+    },
+    "io": {
+      "0": [
+        0,
+        112
+      ]
+    },
+    "mossy_fibers": {
+      "0": [
+        0,
+        100
+      ]
+    },
+    "purkinje_cell": {
+      "0": [
+        0,
+        213
+      ],
+      "281470681743360": [
+        213,
+        147
+      ]
+    }
+  },
+  "verified_backend": {
+    "verified_cell_fields": 33488,
+    "verified_native_buffers": 9,
+    "native_cell_index_sha256": "b98e7c146f39718717026ba67f2157ecd18220e0c23eaeba69f826ba46d63234",
+    "topology_sha256": "7b261bf52943237dd1ddf03eb1ea699381bae6c20954e3ad1c0d51ecfa634473",
+    "manifest_scaffold_sha256": "40647365d751479d0c29e033cd2aa1662c261e1f2a2fc44920957677e9d48a9a",
+    "structure_seed": 20261219,
+    "registered_pairs": 46540,
+    "engineered_pairs": 24336,
+    "effective_synapses_sha256": "f0973ed396bce8c066a3f680b175572918a081987401d7ee013df22095635a31",
+    "effective_cells_sha256": "053542a608ab15ab542541bd9095526fe9ad592089347a24f83aab6176d3f551",
+    "verified": true
+  },
+  "paths": [
+    {
+      "path": "MF_PC",
+      "source_path": "/connectivity/mossy_fibers_to_purkinje",
+      "registered_pairs": 12600,
+      "self_contacts": 0,
+      "peak_nS": 0.5,
+      "sorted_pair_sha256": "e4fe461ed34efd0ebe9b13962083422f83c557f08c48411198d9d696ada4771d",
+      "checks": {
+        "inc_out": true,
+        "inc_npz": true,
+        "out_native": true,
+        "sizes": true,
+        "unique": true,
+        "order_hash": true
+      },
+      "passed": true
+    },
+    {
+      "path": "MF_DN_fast",
+      "source_path": "/connectivity/mossy_fibers_to_dn_excitatory_glutamatergic",
+      "registered_pairs": 1125,
+      "self_contacts": 0,
+      "peak_nS": 1.5,
+      "sorted_pair_sha256": "9d8383ed4851142cecbbfadf0cc35257595ee8fe5dda076df49f5b36714b9b66",
+      "checks": {
+        "inc_out": true,
+        "inc_npz": true,
+        "out_native": true,
+        "sizes": true,
+        "unique": true,
+        "order_hash": true
+      },
+      "passed": true
+    },
+    {
+      "path": "MF_DN_slow",
+      "source_path": "/connectivity/mossy_fibers_to_dn_excitatory_glutamatergic_slow",
+      "registered_pairs": 1125,
+      "self_contacts": 0,
+      "peak_nS": 1.5,
+      "sorted_pair_sha256": "1c484cbd7f969bb33935ca2d7b28359380f676f5db6294584f8cf0f3eff0a6f8",
+      "checks": {
+        "inc_out": true,
+        "inc_npz": true,
+        "out_native": true,
+        "sizes": true,
+        "unique": true,
+        "order_hash": true
+      },
+      "passed": true
+    },
+    {
+      "path": "PC_DN_E",
+      "source_path": "/connectivity/purkinje_to_dn_excitatory_glutamatergic",
+      "registered_pairs": 11250,
+      "self_contacts": 0,
+      "peak_nS": 0.8,
+      "sorted_pair_sha256": "5b366c24e451fe71742b54d3752c67f695124bf259841d6945e52f481d02fe09",
+      "checks": {
+        "inc_out": true,
+        "inc_npz": true,
+        "out_native": true,
+        "sizes": true,
+        "unique": true,
+        "order_hash": true
+      },
+      "passed": true
+    },
+    {
+      "path": "DN_I_local_E",
+      "source_path": "/connectivity/dn_inhibitory_local_to_excitatory",
+      "registered_pairs": 1267,
+      "self_contacts": 0,
+      "peak_nS": 0.05,
+      "sorted_pair_sha256": "150cc7219c63bd0d04a956fc3ef0347ed00842855d2276a9b4af3c56cfb76da9",
+      "checks": {
+        "inc_out": true,
+        "inc_npz": true,
+        "out_native": true,
+        "sizes": true,
+        "unique": true,
+        "order_hash": true
+      },
+      "passed": true
+    },
+    {
+      "path": "DN_E_I_local",
+      "source_path": "/connectivity/dn_excitatory_to_inhibitory_local",
+      "registered_pairs": 1681,
+      "self_contacts": 0,
+      "peak_nS": 0.3,
+      "sorted_pair_sha256": "8b84955b5fb82260eace41e17193626d91902b870811683c373e97fde88514e8",
+      "checks": {
+        "inc_out": true,
+        "inc_npz": true,
+        "out_native": true,
+        "sizes": true,
+        "unique": true,
+        "order_hash": true
+      },
+      "passed": true
+    },
+    {
+      "path": "IO_PC",
+      "source_path": "/connectivity/io_to_purkinje",
+      "registered_pairs": 360,
+      "self_contacts": 0,
+      "peak_nS": 30.0,
+      "sorted_pair_sha256": "5b0854716bb639a6b60bf8c2b0a29596826bf79fe71d847f8b03ab79227fd146",
+      "checks": {
+        "inc_out": true,
+        "inc_npz": true,
+        "out_native": true,
+        "sizes": true,
+        "unique": true,
+        "order_hash": true
+      },
+      "passed": true
+    },
+    {
+      "path": "DN_I_NO_IO",
+      "source_path": "/connectivity/dn_inhibitory_nucleo_olivary_to_io",
+      "registered_pairs": 672,
+      "self_contacts": 0,
+      "peak_nS": 0.045,
+      "sorted_pair_sha256": "0d362e13cb59155946e46c760400187cffb04cb76d9197c946baf2a4200d3207",
+      "checks": {
+        "inc_out": true,
+        "inc_npz": true,
+        "out_native": true,
+        "sizes": true,
+        "unique": true,
+        "order_hash": true
+      },
+      "passed": true
+    },
+    {
+      "path": "PC_DN_I_NO",
+      "source_path": "/connectivity/purkinje_to_dn_inhibitory_nucleo_olivary",
+      "registered_pairs": 3920,
+      "self_contacts": 0,
+      "peak_nS": 0.15,
+      "sorted_pair_sha256": "19def1278024bbbd694d926c63bf1aeb08d63fe435260dc27a883c67b51a3ca5",
+      "checks": {
+        "inc_out": true,
+        "inc_npz": true,
+        "out_native": true,
+        "sizes": true,
+        "unique": true,
+        "order_hash": true
+      },
+      "passed": true
+    },
+    {
+      "path": "DN_E_DN_I_NO",
+      "source_path": "/connectivity/dn_excitatory_to_inhibitory_nucleo_olivary",
+      "registered_pairs": 2588,
+      "self_contacts": 0,
+      "peak_nS": 0.2,
+      "sorted_pair_sha256": "b8e4efdd44f90ac7c6c2ce39004b96dd93918d5de94a6f84e1a242f11ef239d7",
+      "checks": {
+        "inc_out": true,
+        "inc_npz": true,
+        "out_native": true,
+        "sizes": true,
+        "unique": true,
+        "order_hash": true
+      },
+      "passed": true
+    },
+    {
+      "path": "DN_I_local_DN_I_local",
+      "source_path": "/connectivity/dn_inhibitory_local_to_local",
+      "registered_pairs": 177,
+      "self_contacts": 9,
+      "peak_nS": 0.5,
+      "sorted_pair_sha256": "0d993fd03d5bd32abb009f9a338f33641811e4863535a0623896601db18baf8e",
+      "checks": {
+        "inc_out": true,
+        "inc_npz": true,
+        "out_native": true,
+        "sizes": true,
+        "unique": true,
+        "order_hash": true
+      },
+      "passed": true
+    },
+    {
+      "path": "DN_I_local_DN_I_NO",
+      "source_path": "/connectivity/dn_inhibitory_local_to_nucleo_olivary",
+      "registered_pairs": 391,
+      "self_contacts": 0,
+      "peak_nS": 0.1,
+      "sorted_pair_sha256": "130bba94548cb07a3041b166e7a97d1fcfa2d221b2032ffebd4d3ce4c349d871",
+      "checks": {
+        "inc_out": true,
+        "inc_npz": true,
+        "out_native": true,
+        "sizes": true,
+        "unique": true,
+        "order_hash": true
+      },
+      "passed": true
+    },
+    {
+      "path": "DN_E_DN_E",
+      "source_path": "/connectivity/dn_rim_excitatory_to_excitatory",
+      "registered_pairs": 4050,
+      "self_contacts": 12,
+      "peak_nS": 0.4,
+      "sorted_pair_sha256": "c07187a2a18fddacb9afde205cba8174c50f99dc6b7d663514987c765f8f3c74",
+      "checks": {
+        "inc_out": true,
+        "inc_npz": true,
+        "out_native": true,
+        "sizes": true,
+        "unique": true,
+        "order_hash": true
+      },
+      "passed": true
+    },
+    {
+      "path": "IO_DN_E",
+      "source_path": "/connectivity/io_to_dn_excitatory_glutamatergic",
+      "registered_pairs": 2250,
+      "self_contacts": 0,
+      "peak_nS": 0.4,
+      "sorted_pair_sha256": "04f904a310c1066f46492ece54f364d6dda3796f15433b821ac2c64a6e69a469",
+      "checks": {
+        "inc_out": true,
+        "inc_npz": true,
+        "out_native": true,
+        "sizes": true,
+        "unique": true,
+        "order_hash": true
+      },
+      "passed": true
+    },
+    {
+      "path": "IO_DN_I_local",
+      "source_path": "/connectivity/io_to_dn_inhibitory_local",
+      "registered_pairs": 148,
+      "self_contacts": 0,
+      "peak_nS": 0.4,
+      "sorted_pair_sha256": "d1611681431960520b3e2c7b3aa501a78db2142d4ac187bc29fc4049481148c7",
+      "checks": {
+        "inc_out": true,
+        "inc_npz": true,
+        "out_native": true,
+        "sizes": true,
+        "unique": true,
+        "order_hash": true
+      },
+      "passed": true
+    },
+    {
+      "path": "IO_DN_I_NO",
+      "source_path": "/connectivity/io_to_dn_inhibitory_nucleo_olivary",
+      "registered_pairs": 448,
+      "self_contacts": 0,
+      "peak_nS": 0.4,
+      "sorted_pair_sha256": "fbee00e078c100b1832f71a465f780903277f56788102e1c90b65d25e037acbe",
+      "checks": {
+        "inc_out": true,
+        "inc_npz": true,
+        "out_native": true,
+        "sizes": true,
+        "unique": true,
+        "order_hash": true
+      },
+      "passed": true
+    },
+    {
+      "path": "MF_DN_I_local",
+      "source_path": "/connectivity/mossy_fibers_to_dn_inhibitory_local",
+      "registered_pairs": 185,
+      "self_contacts": 0,
+      "peak_nS": 1.0,
+      "sorted_pair_sha256": "12d671b51075ae5947daf629a19ca50e59021eea881ec5193405f762e238c295",
+      "checks": {
+        "inc_out": true,
+        "inc_npz": true,
+        "out_native": true,
+        "sizes": true,
+        "unique": true,
+        "order_hash": true
+      },
+      "passed": true
+    },
+    {
+      "path": "MF_DN_I_NO",
+      "source_path": "/connectivity/mossy_fibers_to_dn_inhibitory_nucleo_olivary",
+      "registered_pairs": 560,
+      "self_contacts": 0,
+      "peak_nS": 0.5,
+      "sorted_pair_sha256": "f49b2a580434a4e152ea07cd513295c90774361b32bfdc9ce243d7e07ca82631",
+      "checks": {
+        "inc_out": true,
+        "inc_npz": true,
+        "out_native": true,
+        "sizes": true,
+        "unique": true,
+        "order_hash": true
+      },
+      "passed": true
+    },
+    {
+      "path": "PC_DN_I_local",
+      "source_path": "/connectivity/purkinje_to_dn_inhibitory_local",
+      "registered_pairs": 1295,
+      "self_contacts": 0,
+      "peak_nS": 0.02,
+      "sorted_pair_sha256": "dffefa593176ebc35cc07ef2400e050ff8df0af2229219e63d9a45eadfa75ed6",
+      "checks": {
+        "inc_out": true,
+        "inc_npz": true,
+        "out_native": true,
+        "sizes": true,
+        "unique": true,
+        "order_hash": true
+      },
+      "passed": true
+    },
+    {
+      "path": "IO_IO",
+      "source_path": "/connectivity/io_to_io",
+      "registered_pairs": 448,
+      "self_contacts": 8,
+      "peak_nS": 0.0,
+      "sorted_pair_sha256": "8aef282b2f1a44f46dffdc65c78d91764a9bce674b99506ac89bb8bbd0575ce2",
+      "checks": {
+        "inc_out": true,
+        "inc_npz": true,
+        "out_native": true,
+        "sizes": true,
+        "unique": true,
+        "order_hash": true
+      },
+      "passed": true
+    }
+  ],
+  "no_nonzero_incoming_path": [
+    "Golgi_L",
+    "Ia",
+    "Skin"
+  ],
+  "self_contacts": 29,
+  "zero_weight_registered_pairs": 448,
+  "passed": true
+}

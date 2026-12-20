@@ -109,7 +109,8 @@ class FullNetworkRunner:
                                 dt_ms=self.dt_ms, exchange_ms=self.exchange_ms, overrides=overrides,
                                 intrinsic_overrides=intrinsic_overrides)
         try:
-            backend.verified_graph = verify_backend(self.manifest,backend,overrides)
+            backend.verified_graph = verify_backend(self.manifest,backend,overrides,
+                                                    intrinsic_overrides=intrinsic_overrides)
         except Exception:
             backend.close()
             raise

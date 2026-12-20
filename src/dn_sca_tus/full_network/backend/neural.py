@@ -228,6 +228,9 @@ class NeuralCircuit:
         self._units=np.zeros((4,4,8))
         self.population_counts=np.zeros(len(POPULATIONS),np.int64)
         arrays=(self._ip,self._fp,self._offset,self._edge4,self._paths,self.population_counts,self._input,self._motor,self._units)
+        # Keep all borrowed buffers alive for the lifetime of the native context.
+        self._native_buffers = arrays
+        self._native_addresses = tuple(v.ctypes.data for v in arrays)
         self._nslots = max(int(self.edges[:,3].max()) + 2, self._nstep + 1)
         if self._nslots >= 2**31 or self._nslots * len(self.cells) * 4 >= 2**31:
             raise ValueError("time grid exceeds the backend queue index range")

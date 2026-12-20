@@ -1,0 +1,119 @@
+FFFFFFFFFFFFFFFFFFFFFFF                                                  [100%]
+=================================== FAILURES ===================================
+_________________ test_identity_preserving_graph_damage[limb] __________________
+tests/unit/test_full_network_cell_contract.py:46: in test_identity_preserving_graph_damage
+    with pytest.raises(ValueError,match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________ test_identity_preserving_graph_damage[muscle] _________________
+tests/unit/test_full_network_cell_contract.py:46: in test_identity_preserving_graph_damage
+    with pytest.raises(ValueError,match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________________ test_identity_preserving_graph_damage[label] _________________
+tests/unit/test_full_network_cell_contract.py:46: in test_identity_preserving_graph_damage
+    with pytest.raises(ValueError,match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________ test_identity_preserving_graph_damage[muscle_name] ______________
+tests/unit/test_full_network_cell_contract.py:46: in test_identity_preserving_graph_damage
+    with pytest.raises(ValueError,match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________ test_identity_preserving_graph_damage[finite_bias] ______________
+tests/unit/test_full_network_cell_contract.py:46: in test_identity_preserving_graph_damage
+    with pytest.raises(ValueError,match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________ test_identity_preserving_graph_damage[capacitance] ______________
+tests/unit/test_full_network_cell_contract.py:46: in test_identity_preserving_graph_damage
+    with pytest.raises(ValueError,match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________________ test_identity_preserving_graph_damage[phase] _________________
+tests/unit/test_full_network_cell_contract.py:46: in test_identity_preserving_graph_damage
+    with pytest.raises(ValueError,match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________________ test_identity_preserving_graph_damage[gain] __________________
+tests/unit/test_full_network_cell_contract.py:46: in test_identity_preserving_graph_damage
+    with pytest.raises(ValueError,match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________________ test_identity_preserving_graph_damage[tau] __________________
+tests/unit/test_full_network_cell_contract.py:46: in test_identity_preserving_graph_damage
+    with pytest.raises(ValueError,match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______________ test_identity_preserving_graph_damage[threshold] _______________
+tests/unit/test_full_network_cell_contract.py:46: in test_identity_preserving_graph_damage
+    with pytest.raises(ValueError,match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________________ test_identity_preserving_graph_damage[init] __________________
+tests/unit/test_full_network_cell_contract.py:46: in test_identity_preserving_graph_damage
+    with pytest.raises(ValueError,match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________ test_identity_preserving_graph_damage[skin_driver] ______________
+tests/unit/test_full_network_cell_contract.py:46: in test_identity_preserving_graph_damage
+    with pytest.raises(ValueError,match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_identity_preserving_graph_damage[swap_initial] ______________
+tests/unit/test_full_network_cell_contract.py:46: in test_identity_preserving_graph_damage
+    with pytest.raises(ValueError,match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________ test_identity_preserving_graph_damage[swap_motors] ______________
+tests/unit/test_full_network_cell_contract.py:46: in test_identity_preserving_graph_damage
+    with pytest.raises(ValueError,match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_identity_preserving_graph_damage[cell_storage] ______________
+tests/unit/test_full_network_cell_contract.py:46: in test_identity_preserving_graph_damage
+    with pytest.raises(ValueError,match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_identity_preserving_graph_damage[edge_storage] ______________
+tests/unit/test_full_network_cell_contract.py:46: in test_identity_preserving_graph_damage
+    with pytest.raises(ValueError,match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_identity_preserving_graph_damage[rebound_drive] _____________
+tests/unit/test_full_network_cell_contract.py:46: in test_identity_preserving_graph_damage
+    with pytest.raises(ValueError,match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_identity_preserving_graph_damage[rebound_motor] _____________
+tests/unit/test_full_network_cell_contract.py:46: in test_identity_preserving_graph_damage
+    with pytest.raises(ValueError,match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________ test_identity_preserving_graph_damage[near_candidate] _____________
+tests/unit/test_full_network_cell_contract.py:46: in test_identity_preserving_graph_damage
+    with pytest.raises(ValueError,match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________ test_independent_realization_with_override[0] _________________
+tests/unit/test_full_network_cell_contract.py:59: in test_independent_realization_with_override
+    with pytest.raises(ValueError,match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________ test_independent_realization_with_override[5] _________________
+tests/unit/test_full_network_cell_contract.py:59: in test_independent_realization_with_override
+    with pytest.raises(ValueError,match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_independent_realization_with_override[20261219] _____________
+tests/unit/test_full_network_cell_contract.py:59: in test_independent_realization_with_override
+    with pytest.raises(ValueError,match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______ test_independent_realization_with_override[18446744073709551615] _______
+tests/unit/test_full_network_cell_contract.py:59: in test_independent_realization_with_override
+    with pytest.raises(ValueError,match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_cell_contract.py::test_identity_preserving_graph_damage[limb]
+FAILED tests/unit/test_full_network_cell_contract.py::test_identity_preserving_graph_damage[muscle]
+FAILED tests/unit/test_full_network_cell_contract.py::test_identity_preserving_graph_damage[label]
+FAILED tests/unit/test_full_network_cell_contract.py::test_identity_preserving_graph_damage[muscle_name]
+FAILED tests/unit/test_full_network_cell_contract.py::test_identity_preserving_graph_damage[finite_bias]
+FAILED tests/unit/test_full_network_cell_contract.py::test_identity_preserving_graph_damage[capacitance]
+FAILED tests/unit/test_full_network_cell_contract.py::test_identity_preserving_graph_damage[phase]
+FAILED tests/unit/test_full_network_cell_contract.py::test_identity_preserving_graph_damage[gain]
+FAILED tests/unit/test_full_network_cell_contract.py::test_identity_preserving_graph_damage[tau]
+FAILED tests/unit/test_full_network_cell_contract.py::test_identity_preserving_graph_damage[threshold]
+FAILED tests/unit/test_full_network_cell_contract.py::test_identity_preserving_graph_damage[init]
+FAILED tests/unit/test_full_network_cell_contract.py::test_identity_preserving_graph_damage[skin_driver]
+FAILED tests/unit/test_full_network_cell_contract.py::test_identity_preserving_graph_damage[swap_initial]
+FAILED tests/unit/test_full_network_cell_contract.py::test_identity_preserving_graph_damage[swap_motors]
+FAILED tests/unit/test_full_network_cell_contract.py::test_identity_preserving_graph_damage[cell_storage]
+FAILED tests/unit/test_full_network_cell_contract.py::test_identity_preserving_graph_damage[edge_storage]
+FAILED tests/unit/test_full_network_cell_contract.py::test_identity_preserving_graph_damage[rebound_drive]
+FAILED tests/unit/test_full_network_cell_contract.py::test_identity_preserving_graph_damage[rebound_motor]
+FAILED tests/unit/test_full_network_cell_contract.py::test_identity_preserving_graph_damage[near_candidate]
+FAILED tests/unit/test_full_network_cell_contract.py::test_independent_realization_with_override[0]
+FAILED tests/unit/test_full_network_cell_contract.py::test_independent_realization_with_override[5]
+FAILED tests/unit/test_full_network_cell_contract.py::test_independent_realization_with_override[20261219]
+FAILED tests/unit/test_full_network_cell_contract.py::test_independent_realization_with_override[18446744073709551615]
+23 failed in 5.03s

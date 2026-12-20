@@ -9,6 +9,7 @@ from typing import Mapping
 import numpy as np
 
 from .backend import NeuralCircuit, PORTS
+from .cell_contract import verify_cells
 from .spec import FullNetworkManifest, build_default_manifest, read_contract
 
 BACKEND = Path(__file__).resolve().parent / "backend"
@@ -53,7 +54,7 @@ def validate_manifest(manifest: FullNetworkManifest):
 
 
 def verify_backend(manifest: FullNetworkManifest, net: NeuralCircuit,
-                   overrides: Mapping[str, float]) -> dict:
+                   overrides: Mapping[str, float], *, intrinsic_overrides=None) -> dict:
     """Fail before the first tick, including when counts balance across corrupt paths."""
     validate_manifest(manifest)
     cfg = read_contract()
@@ -66,6 +67,7 @@ def verify_backend(manifest: FullNetworkManifest, net: NeuralCircuit,
     _check(len(net.cells) == manifest.total_cells, "population total")
     _check(net._ip.shape == (manifest.total_cells, 4) and net._fp.shape == (manifest.total_cells, 13)
            and np.isfinite(net._fp).all(), "native cell parameters")
+    fields = verify_cells(manifest, net, par, intrinsic_overrides or {})
     start = 0
     for kind, p in enumerate(manifest.populations):
         gids = net.population_gids(p.name)
@@ -126,7 +128,7 @@ def verify_backend(manifest: FullNetworkManifest, net: NeuralCircuit,
                 _check_mask(net, spec, pre, post, target, candidate)
     topology = graph_hash(net)
     _check(topology == cfg["default_graph_sha256"], "frozen address hash")
-    return {"topology_sha256": topology,"manifest_scaffold_sha256":manifest.scaffold_sha256,
+    return {**fields,"topology_sha256": topology,"manifest_scaffold_sha256":manifest.scaffold_sha256,
             "structure_seed":net.structure_seed, "registered_pairs":manifest.registered_core_edges,
             "engineered_pairs":len(net.edges)-manifest.registered_core_edges,
             "effective_synapses_sha256":sha256(net._paths.astype("<f8").tobytes()).hexdigest(),
