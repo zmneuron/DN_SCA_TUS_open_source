@@ -1,0 +1,20 @@
+........F............................................................... [ 27%]
+........................................................................ [ 54%]
+........................................................................ [ 81%]
+..................................................                       [100%]
+=================================== FAILURES ===================================
+_______________ test_tie_retains_the_prior_rounding_failure[-1] ________________
+tests/unit/test_full_network_current_precision.py:74: in test_tie_retains_the_prior_rounding_failure
+    verify_delivery(*args)
+src/dn_sca_tus/full_network/replay.py:570: in verify_delivery
+    balance=current_math.delivery_balance(received,removed,charges,info,
+src/dn_sca_tus/full_network/current_math.py:108: in delivery_balance
+    check(native,key,sum(map(_units,values[excluded==mask]))*dt_ps)
+src/dn_sca_tus/full_network/current_math.py:91: in check
+    errors[key]=_checked(_units(source[key])*PS_PER_MS-mass,_AREA,key)
+src/dn_sca_tus/full_network/current_math.py:28: in _checked
+    raise ArithmeticError(f"{label} exceeds absolute 1e-9 bound")
+E   ArithmeticError: applied_inward_pA_ms exceeds absolute 1e-9 bound
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_current_precision.py::test_tie_retains_the_prior_rounding_failure[-1]
+1 failed, 265 passed in 24.24s
