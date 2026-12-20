@@ -1,0 +1,169 @@
+{
+  "ok": {
+    "epsc_hz": [
+      2.0,
+      2.0,
+      2.0,
+      2.0
+    ],
+    "ipsc_pC": [
+      0.0275,
+      0.0275,
+      0.0275,
+      0.0275
+    ],
+    "post_disclosure_group_and_toy_prediction": [
+      [
+        "H_sham",
+        2.0
+      ],
+      [
+        "D_TUS",
+        2.0
+      ],
+      [
+        "H_sham",
+        2.0
+      ],
+      [
+        "D_TUS",
+        2.0
+      ]
+    ],
+    "mae_hz": [
+      1.0,
+      1.0
+    ],
+    "declared_preprocessing": "b56442fe857da9839a0280f61aa84325d6e2d9374ab1f0781d65fdcbf48b1635",
+    "originals_digest": "741d700b2a966c245436b8df0a2edfa9b64b0105df01405f9c52d0e9609e7e25",
+    "explicit_identifiers_in_packet": false,
+    "algorithm_execution_verified": false
+  },
+  "residual": {
+    "epsc_hz": [
+      2.0,
+      2.0,
+      2.000000005,
+      2.000000005
+    ],
+    "ipsc_pC": [
+      0.0275,
+      0.0275,
+      0.0275,
+      0.0275
+    ],
+    "post_disclosure_group_and_toy_prediction": [
+      [
+        "H_sham",
+        2.0
+      ],
+      [
+        "D_TUS",
+        2.000000005
+      ],
+      [
+        "H_sham",
+        2.0
+      ],
+      [
+        "D_TUS",
+        2.000000005
+      ]
+    ],
+    "mae_hz": [
+      1.0000000025,
+      1.0000000025
+    ],
+    "declared_preprocessing": "b56442fe857da9839a0280f61aa84325d6e2d9374ab1f0781d65fdcbf48b1635",
+    "originals_digest": "741d700b2a966c245436b8df0a2edfa9b64b0105df01405f9c52d0e9609e7e25",
+    "explicit_identifiers_in_packet": false,
+    "algorithm_execution_verified": false
+  },
+  "threshold": {
+    "epsc_hz": [
+      1.0,
+      1.0,
+      2.0,
+      2.0
+    ],
+    "ipsc_pC": [
+      0.0275,
+      0.0275,
+      0.0275,
+      0.0275
+    ],
+    "post_disclosure_group_and_toy_prediction": [
+      [
+        "H_sham",
+        2.0
+      ],
+      [
+        "D_TUS",
+        1.0
+      ],
+      [
+        "H_sham",
+        2.0
+      ],
+      [
+        "D_TUS",
+        1.0
+      ]
+    ],
+    "mae_hz": [
+      0.5,
+      0.5
+    ],
+    "declared_preprocessing": "b56442fe857da9839a0280f61aa84325d6e2d9374ab1f0781d65fdcbf48b1635",
+    "originals_digest": "741d700b2a966c245436b8df0a2edfa9b64b0105df01405f9c52d0e9609e7e25",
+    "explicit_identifiers_in_packet": false,
+    "algorithm_execution_verified": false
+  },
+  "scale": {
+    "epsc_hz": [
+      2.0,
+      2.0,
+      2.0,
+      2.0
+    ],
+    "ipsc_pC": [
+      27.5,
+      27.5,
+      27.5,
+      27.5
+    ],
+    "post_disclosure_group_and_toy_prediction": [
+      [
+        "H_sham",
+        2.0
+      ],
+      [
+        "D_TUS",
+        2.0
+      ],
+      [
+        "H_sham",
+        2.0
+      ],
+      [
+        "D_TUS",
+        2.0
+      ]
+    ],
+    "mae_hz": [
+      1.0,
+      1.0
+    ],
+    "declared_preprocessing": "b56442fe857da9839a0280f61aa84325d6e2d9374ab1f0781d65fdcbf48b1635",
+    "originals_digest": "741d700b2a966c245436b8df0a2edfa9b64b0105df01405f9c52d0e9609e7e25",
+    "explicit_identifiers_in_packet": false,
+    "algorithm_execution_verified": false
+  },
+  "rejected": {
+    "same_cell": "prediction inputs and outcomes require independent cells in this design",
+    "shared_original": "duplicate source payload or shared original",
+    "large_residual": "event rate conflicts with integer count and frozen duration",
+    "wrong_unit": "unexpected, duplicated or incorrectly scaled input",
+    "bad_pre": "independent input conflicts with frozen protocol"
+  }
+}

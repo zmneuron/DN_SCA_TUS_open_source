@@ -1,0 +1,81 @@
+{
+  "events": {
+    "record_stop_ms": 1.0,
+    "recorded_frequency_hz": 1000.0,
+    "proxy_pA_ms": 60.0,
+    "short_pA_ms": -22.550164748434387,
+    "extended_pA_ms": -70.04261113464058,
+    "extended_stop_ms": 5.0,
+    "outside_original_pA_ms": -47.4924463862062,
+    "zero_amplitude_hz": 1000.0,
+    "zero_amplitude_pA_ms": 0.0,
+    "negative_rejected": "invalid synaptic event at CSV row 2: synaptic event times, amplitudes and kinetics are invalid",
+    "at_stop_rejected": "invalid synaptic event at CSV row 2: event outside the declared recording"
+  },
+  "exchange": {
+    "readouts": {
+      "DD": 1625.0,
+      "UD": 1626.0,
+      "DU": 1625.0,
+      "UU": 1626.0
+    },
+    "delta_input": 1.0,
+    "delta_intrinsic": 0.0,
+    "interaction": 0.0,
+    "biological_validation": false,
+    "states": {
+      "DD": {
+        "animal": "engineering-0",
+        "split": "train",
+        "condition": "D_sham",
+        "target_spikes": 1,
+        "signed_pC": -0.07,
+        "cell_raw": "Ｃ１",
+        "cell_registered": "c1",
+        "baseline_subtracted": false,
+        "route": "sham",
+        "gain": 0.0,
+        "original_rebinned": true
+      },
+      "UD": {
+        "animal": "engineering-1",
+        "split": "calibration",
+        "condition": "D_sham",
+        "target_spikes": 2,
+        "signed_pC": -6.07,
+        "cell_raw": "Ｃ１",
+        "cell_registered": "c1",
+        "baseline_subtracted": false,
+        "route": "sham",
+        "gain": 0.0,
+        "original_rebinned": true
+      },
+      "DU": {
+        "animal": "engineering-0",
+        "split": "train",
+        "condition": "D_sham",
+        "target_spikes": 1,
+        "signed_pC": -0.07,
+        "cell_raw": "Ｃ１",
+        "cell_registered": "c1",
+        "baseline_subtracted": false,
+        "route": "sham",
+        "gain": 0.0,
+        "original_rebinned": true
+      },
+      "UU": {
+        "animal": "engineering-1",
+        "split": "calibration",
+        "condition": "D_sham",
+        "target_spikes": 2,
+        "signed_pC": -6.07,
+        "cell_raw": "Ｃ１",
+        "cell_registered": "c1",
+        "baseline_subtracted": false,
+        "route": "sham",
+        "gain": 0.0,
+        "original_rebinned": true
+      }
+    }
+  }
+}

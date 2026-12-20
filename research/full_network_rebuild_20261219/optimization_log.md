@@ -286,3 +286,8 @@ results or synchronization settings were overwritten.
 
 - 核对分支 codex/full-network-rebuild-20261219、HEAD abeb18e7 和进程，未发现本任务在途的模拟或测试。切换时保留的 cycle_06/motor_peer 与 logs/motor_peer_01.txt 已完成。此前在固定的 84d0040a 上用 bash reproduce.sh 重建，通过 46 项旧测试及 7 组 JSON 比对，包含注入的失配。未重跑。两个原审查任务已按原标识唤回，沿用原缓存。未触碰实测原件。
 - 独立程序定位到 C 端与 Python 声明可脱节，另有纯抑制高电导伪尖峰和非整数恒电流记账失败。先按已登记的第六轮方案检查原生核验，再检验数值方案。已见的注入结果仅供回归，不能指认默认运行实际发生过同样故障。
+
+### 2026-12-20 02:54 UTC · 原生初态及全程实执行核验
+
+- 973cfa82 → 03ef1616 → 63f06cf3。36 项新故障首先全部未达标准。复测指令 python -m pytest -p no:cacheprovider -q tests/unit/test_full_network_{native,cell_contract,contract,motor_clock,runner,disease,delivery,port_observer}.py --tb=short，163 项通过。加测单源不可达与上游晚到，1 项通过。见 cycle_06/logs/native_{before,after_01,parent}.txt。已判断 C 实持的地址、派生表、初始状态和每个调用的输入、时钟及导出事件。逐神经步指令计数另检查单步时间，块计数的分辨率明确保留。
+- python scripts/research/audit_network_motor_clock.py --output research/full_network_rebuild_20261219/cycle_06/clock_03，36 夹具、406 项通过。python scripts/research/audit_network_motor_paths.py --output research/full_network_rebuild_20261219/cycle_06/motor_paths_03，18 轨迹、589 项通过。沿用 protocol.md 的种子、时钟和偏置。55 份 NPZ 与各自 _02 同哈希，54 份主回执另核对实际 tick 和缺测，见 logs/native_archive_match.txt。新计时下界与独立脚本一致。下一项是纯抑制数值伪放电、分析窗和电流重放。
