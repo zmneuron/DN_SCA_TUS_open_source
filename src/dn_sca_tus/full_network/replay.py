@@ -21,6 +21,7 @@ from typing import Mapping
 import numpy as np
 
 from .spec import CONDITIONS
+from . import current_math
 from .origin import RegisteredSource, bind
 from .cohort import Registry, _key
 from .synaptic import RECEPTORS, SynapticEventTable, _DEVELOPMENT, _authorize_replay, _identifier
@@ -33,7 +34,7 @@ WAVEFORM_COLUMNS = (
     "record_start_ms", "record_stop_ms", "sample_interval_ms",
     "time_ms", "current_pA",
 )
-_PS_PER_MS = 1_000_000_000
+_PS_PER_MS = current_math.PS_PER_MS
 _FLOAT = np.dtype("<f8")
 
 
@@ -190,7 +191,7 @@ class CurrentWaveform(_Recording):
 
     @property
     def charge_pA_ms(self):
-        return math.fsum(self.current_pA) * self.sample_interval_ms
+        return current_math.charge(self.current_pA,_ps(self.sample_interval_ms,"sample_interval_ms"))
 
 
 @dataclass(frozen=True)
@@ -203,7 +204,7 @@ class CurrentReplay(_Recording):
 
     @property
     def charge_pA_ms(self):
-        return math.fsum(self.mean_current_pA) * self.dt_ms
+        return current_math.charge(self.mean_current_pA,_ps(self.dt_ms,"dt_ms"))
 
     def validate(self):
         self._validate_recording()
@@ -222,12 +223,15 @@ class CurrentReplay(_Recording):
 
     def receipt(self) -> dict:
         self.validate()
+        charge=self.charge_pA_ms
         return {
             "schema": "single-recording-current-replay/1",
             **self._metadata(),
             "start_ms": self.start_ms, "duration_ms": self.duration_ms,
             "dt_ms": self.dt_ms, "steps": len(self.mean_current_pA),
-            "charge_pA_ms": self.charge_pA_ms, "charge_pC": self.charge_pA_ms / 1000,
+            "charge_pA_ms": charge, "charge_pC": charge / 1000,
+            "overlap_arithmetic": "integer_ps_binary64_values_exact_before_export",
+            "absolute_limits": {"mean_pA":1.e-9,"charge_pA_ms":1.e-9},
             "replay_sha256": self.replay_sha256,
             "array_encoding": "little-endian float64 signed pA in time order",
             "sample_rule": "left_hold_one_interval_including_last",
@@ -343,16 +347,9 @@ def _window(record, dt_ms, duration_ms, start_ms):
 
 
 def _bin_means(waveform, dt_ms, duration_ms, start_ms):
-    offset, end, dt, count = _window(waveform, dt_ms, duration_ms, start_ms)
+    offset, _, dt, count = _window(waveform, dt_ms, duration_ms, start_ms)
     sample = _ps(waveform.sample_interval_ms, "sample_interval_ms")
-    # Relative integer ticks also avoid cancellation when replaying late segments.
-    bins = offset + np.arange(count + 1, dtype=np.int64) * dt
-    interior = np.arange((offset // sample + 1) * sample, end, sample, dtype=np.int64)
-    edges = np.union1d(bins, interior)
-    weights = np.diff(edges) / dt
-    currents = waveform.current_pA[edges[:-1] // sample]
-    means = _freeze(np.add.reduceat(currents * weights, np.searchsorted(edges, bins[:-1])))
-    return means
+    return _freeze(current_math.means(waveform.current_pA,offset,sample,dt,count))
 
 
 def replay_current(
@@ -521,8 +518,8 @@ class CurrentDrive:
         info=dict(**declaration,gid=gid,
                   delay_ticks=1,sign="inward_pA = -outward_pA",source_ticks=count,
                   scheduled_ticks=commanded,pending_ticks=count-commanded,
-                  pending_outward_pA_ms=math.fsum(r.mean_current_pA[commanded:])*r.dt_ms,
-                  scheduled_inward_pA_ms=math.fsum(trace)*r.dt_ms,
+                  pending_outward_pA_ms=current_math.charge(r.mean_current_pA[commanded:],dt),
+                  scheduled_inward_pA_ms=current_math.charge(trace,dt),
                   command_sha256=_sha(trace),biological_validation=False)
         return gid,trace,info
 
@@ -570,28 +567,9 @@ def verify_delivery(drive: CurrentDrive, backend, events, trace, info):
     excluded = int(refractory[first:stop].sum())
     charges = backend.waveform_charge()
 
-    def checked(observed, reference):
-        if (not math.isfinite(observed) or not math.isfinite(reference)
-                or abs(observed - reference) > 1e-9):
-            raise ArithmeticError("waveform charge accounting failed")
-        return float(observed - reference)
-
-    checked(info["pending_outward_pA_ms"], math.fsum(r.mean_current_pA[scheduled:]) * dt)
-    signed = math.fsum(expected) * dt
-    absolute = math.fsum(abs(expected)) * dt
-    checked(info["scheduled_inward_pA_ms"], signed)
-    for mask, name in enumerate(("applied", "refractory_excluded")):
-        samples = expected[refractory == mask]
-        checked(charges[name + "_inward_pA_ms"], math.fsum(samples) * dt)
-        if charges[name + "_absolute_pA_ms"] < 0:
-            raise ArithmeticError("negative absolute waveform charge")
-        checked(charges[name + "_absolute_pA_ms"], math.fsum(abs(samples)) * dt)
-    balance = checked(signed, math.fsum((charges["applied_inward_pA_ms"],
-                                        charges["refractory_excluded_inward_pA_ms"])))
-    abs_balance = checked(absolute, math.fsum((charges["applied_absolute_pA_ms"],
-                                              charges["refractory_excluded_absolute_pA_ms"])))
-    info.update(charges, scheduled_absolute_pA_ms=absolute, charge_balance_residual_pA_ms=balance,
-                absolute_charge_residual_pA_ms=abs_balance, native_waveform_sha256=digest,
+    balance=current_math.delivery_balance(received,removed,charges,info,
+                                          r.mean_current_pA[scheduled:],_ps(dt,"dt_ms"),dt)
+    info.update(charges, **balance, native_waveform_sha256=digest,
                 native_drive_verified=True, refractory_raster_verified=True,
                 refractory_mask_sha256=_sha(removed), refractory_duration_ticks=ref_ticks,
                 refractory_excluded_ticks=excluded, applied_ticks=scheduled - excluded,

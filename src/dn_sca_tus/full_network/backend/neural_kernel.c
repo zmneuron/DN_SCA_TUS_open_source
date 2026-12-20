@@ -311,7 +311,12 @@ static inline void accumulate_current(Net *c,int k,double value,double *charge){
     double s=c->wave_sum[k], next=s+value;
     c->wave_correction[k]+=fabs(s)>=fabs(value) ? ((s-next)+value) : ((value-next)+s);
     c->wave_sum[k]=next;
-    charge[k]=(next+c->wave_correction[k])*c->dt;
+    /* Observation only. Preserve both parts through the units conversion.
+     * Use a picosecond clock only if it round-trips to the original step.
+     * The replay verifier still checks every exported binary64 charge. */
+    long double ps=roundl((long double)c->dt*1.e9L);
+    long double total=(long double)next+(long double)c->wave_correction[k];
+    charge[k]=(double)((double)(ps/1.e9L)==c->dt ? (total*ps)/1.e9L : total*c->dt);
 }
 
 /* A long quiet interval can leave both coordinates stuck at a few units of
