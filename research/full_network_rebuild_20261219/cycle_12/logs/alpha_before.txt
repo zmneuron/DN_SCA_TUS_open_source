@@ -1,0 +1,450 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF..FFFF.FFFF..FFFF........F  [100%]
+=================================== FAILURES ===================================
+_________________ test_passive_receiver_tails[1.1-0-795-0-0.1] _________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (5.43e-322 > 0) == (0.0 > 0)
+________________ test_passive_receiver_tails[1.1-0-795-0-0.05] _________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (1.087e-321 > 0) == (0.0 > 0)
+________________ test_passive_receiver_tails[1.1-0-795-0-0.025] ________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (2.174e-321 > 0) == (0.0 > 0)
+_________________ test_passive_receiver_tails[1.1-0-795-1-0.1] _________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (5.43e-322 > 0) == (0.0 > 0)
+________________ test_passive_receiver_tails[1.1-0-795-1-0.05] _________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (1.087e-321 > 0) == (0.0 > 0)
+________________ test_passive_receiver_tails[1.1-0-795-1-0.025] ________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (2.174e-321 > 0) == (0.0 > 0)
+_________________ test_passive_receiver_tails[1.2-0-750-0-0.1] _________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:18: in close
+    assert math.isclose(actual,rounded,rel_tol=1e-10,abs_tol=0.)
+E   assert False
+E    +  where False = <built-in function isclose>(5.93e-322, 4.4e-323, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+________________ test_passive_receiver_tails[1.2-0-750-0-0.05] _________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:18: in close
+    assert math.isclose(actual,rounded,rel_tol=1e-10,abs_tol=0.)
+E   assert False
+E    +  where False = <built-in function isclose>(1.186e-321, 4.4e-323, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+________________ test_passive_receiver_tails[1.2-0-750-0-0.025] ________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:18: in close
+    assert math.isclose(actual,rounded,rel_tol=1e-10,abs_tol=0.)
+E   assert False
+E    +  where False = <built-in function isclose>(2.37e-321, 4.4e-323, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+_________________ test_passive_receiver_tails[1.2-0-750-1-0.1] _________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:18: in close
+    assert math.isclose(actual,rounded,rel_tol=1e-10,abs_tol=0.)
+E   assert False
+E    +  where False = <built-in function isclose>(5.93e-322, 4.4e-323, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+________________ test_passive_receiver_tails[1.2-0-750-1-0.05] _________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:18: in close
+    assert math.isclose(actual,rounded,rel_tol=1e-10,abs_tol=0.)
+E   assert False
+E    +  where False = <built-in function isclose>(1.186e-321, 4.4e-323, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+________________ test_passive_receiver_tails[1.2-0-750-1-0.025] ________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:18: in close
+    assert math.isclose(actual,rounded,rel_tol=1e-10,abs_tol=0.)
+E   assert False
+E    +  where False = <built-in function isclose>(2.37e-321, 4.4e-323, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+________________ test_passive_receiver_tails[0.5-0-750.8-0-0.1] ________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (0.0 > 0) == (1e-323 > 0)
+_______________ test_passive_receiver_tails[0.5-0-750.8-0-0.05] ________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (0.0 > 0) == (1e-323 > 0)
+_______________ test_passive_receiver_tails[0.5-0-750.8-0-0.025] _______________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (0.0 > 0) == (1e-323 > 0)
+________________ test_passive_receiver_tails[0.5-0-750.8-1-0.1] ________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (0.0 > 0) == (1e-323 > 0)
+_______________ test_passive_receiver_tails[0.5-0-750.8-1-0.05] ________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (0.0 > 0) == (1e-323 > 0)
+_______________ test_passive_receiver_tails[0.5-0-750.8-1-0.025] _______________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (0.0 > 0) == (1e-323 > 0)
+_________________ test_passive_receiver_tails[2.5-1-755-0-0.1] _________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (1.235e-321 > 0) == (0.0 > 0)
+________________ test_passive_receiver_tails[2.5-1-755-0-0.05] _________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (2.47e-321 > 0) == (0.0 > 0)
+________________ test_passive_receiver_tails[2.5-1-755-0-0.025] ________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (4.94e-321 > 0) == (0.0 > 0)
+_________________ test_passive_receiver_tails[2.5-1-755-1-0.1] _________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (1.235e-321 > 0) == (0.0 > 0)
+________________ test_passive_receiver_tails[2.5-1-755-1-0.05] _________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (2.47e-321 > 0) == (0.0 > 0)
+________________ test_passive_receiver_tails[2.5-1-755-1-0.025] ________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (4.94e-321 > 0) == (0.0 > 0)
+_________________ test_passive_receiver_tails[1.1-2-745-0-0.1] _________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:18: in close
+    assert math.isclose(actual,rounded,rel_tol=1e-10,abs_tol=0.)
+E   assert False
+E    +  where False = <built-in function isclose>(6.25e-321, 6.013e-321, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+________________ test_passive_receiver_tails[1.1-2-745-0-0.05] _________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:18: in close
+    assert math.isclose(actual,rounded,rel_tol=1e-10,abs_tol=0.)
+E   assert False
+E    +  where False = <built-in function isclose>(6.65e-321, 6.15e-321, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+________________ test_passive_receiver_tails[1.1-2-745-0-0.025] ________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:18: in close
+    assert math.isclose(actual,rounded,rel_tol=1e-10,abs_tol=0.)
+E   assert False
+E    +  where False = <built-in function isclose>(7.43e-321, 6.225e-321, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+_________________ test_passive_receiver_tails[1.1-2-745-1-0.1] _________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:18: in close
+    assert math.isclose(actual,rounded,rel_tol=1e-10,abs_tol=0.)
+E   assert False
+E    +  where False = <built-in function isclose>(6.25e-321, 6.013e-321, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+________________ test_passive_receiver_tails[1.1-2-745-1-0.05] _________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:18: in close
+    assert math.isclose(actual,rounded,rel_tol=1e-10,abs_tol=0.)
+E   assert False
+E    +  where False = <built-in function isclose>(6.65e-321, 6.15e-321, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+________________ test_passive_receiver_tails[1.1-2-745-1-0.025] ________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:18: in close
+    assert math.isclose(actual,rounded,rel_tol=1e-10,abs_tol=0.)
+E   assert False
+E    +  where False = <built-in function isclose>(7.43e-321, 6.225e-321, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+_________________ test_passive_receiver_tails[1.0-3-747-0-0.1] _________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:18: in close
+    assert math.isclose(actual,rounded,rel_tol=1e-10,abs_tol=0.)
+E   assert False
+E    +  where False = <built-in function isclose>(1.057e-321, 7.36e-322, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+________________ test_passive_receiver_tails[1.0-3-747-0-0.05] _________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:18: in close
+    assert math.isclose(actual,rounded,rel_tol=1e-10,abs_tol=0.)
+E   assert False
+E    +  where False = <built-in function isclose>(1.423e-321, 7.56e-322, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+________________ test_passive_receiver_tails[1.0-3-747-0-0.025] ________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:18: in close
+    assert math.isclose(actual,rounded,rel_tol=1e-10,abs_tol=0.)
+E   assert False
+E    +  where False = <built-in function isclose>(2.263e-321, 7.66e-322, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+_________________ test_passive_receiver_tails[1.0-3-747-1-0.1] _________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:18: in close
+    assert math.isclose(actual,rounded,rel_tol=1e-10,abs_tol=0.)
+E   assert False
+E    +  where False = <built-in function isclose>(1.057e-321, 7.36e-322, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+________________ test_passive_receiver_tails[1.0-3-747-1-0.05] _________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:18: in close
+    assert math.isclose(actual,rounded,rel_tol=1e-10,abs_tol=0.)
+E   assert False
+E    +  where False = <built-in function isclose>(1.423e-321, 7.56e-322, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+________________ test_passive_receiver_tails[1.0-3-747-1-0.025] ________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:18: in close
+    assert math.isclose(actual,rounded,rel_tol=1e-10,abs_tol=0.)
+E   assert False
+E    +  where False = <built-in function isclose>(2.263e-321, 7.66e-322, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+_________________ test_passive_receiver_tails[1.0-3-830-0-0.1] _________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (4.94e-322 > 0) == (0.0 > 0)
+________________ test_passive_receiver_tails[1.0-3-830-0-0.05] _________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (9.9e-322 > 0) == (0.0 > 0)
+________________ test_passive_receiver_tails[1.0-3-830-0-0.025] ________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (1.976e-321 > 0) == (0.0 > 0)
+_________________ test_passive_receiver_tails[1.0-3-830-1-0.1] _________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (4.94e-322 > 0) == (0.0 > 0)
+________________ test_passive_receiver_tails[1.0-3-830-1-0.05] _________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (9.9e-322 > 0) == (0.0 > 0)
+________________ test_passive_receiver_tails[1.0-3-830-1-0.025] ________________
+tests/unit/test_full_network_alpha_tail.py:42: in test_passive_receiver_tails
+    close(row[2],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (1.976e-321 > 0) == (0.0 > 0)
+__________ test_analytic_projection_late_weights[0.1-0.5-3755-3855-1] __________
+tests/unit/test_full_network_alpha_tail.py:57: in test_analytic_projection_late_weights
+    close(r[0],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (0.0 > 0) == (1e-323 > 0)
+__________ test_analytic_projection_late_weights[0.1-1.2-9000-9100-1] __________
+tests/unit/test_full_network_alpha_tail.py:57: in test_analytic_projection_late_weights
+    close(r[0],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (0.0 > 0) == (5e-323 > 0)
+_________ test_analytic_projection_late_weights[0.1-1.0-7500-7600-31] __________
+tests/unit/test_full_network_alpha_tail.py:57: in test_analytic_projection_late_weights
+    close(r[0],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (0.0 > 0) == (8.15e-322 > 0)
+__________ test_analytic_projection_late_weights[0.1-1.2-9036-9136-1] __________
+tests/unit/test_full_network_alpha_tail.py:58: in test_analytic_projection_late_weights
+    close(x[0],integral)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (0.0 > 0) == (5e-324 > 0)
+__________ test_analytic_projection_late_weights[0.1-1.2-9036-9136-2] __________
+tests/unit/test_full_network_alpha_tail.py:57: in test_analytic_projection_late_weights
+    close(r[0],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (0.0 > 0) == (5e-324 > 0)
+________________ test_gate_tail_sum[0.1-0.5-3755-3855-history0] ________________
+tests/unit/test_full_network_alpha_tail.py:70: in test_gate_tail_sum
+    close(observed[2],expected)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (0.0 > 0) == (1e-323 > 0)
+________________ test_gate_tail_sum[0.1-1.2-9000-9100-history1] ________________
+tests/unit/test_full_network_alpha_tail.py:70: in test_gate_tail_sum
+    close(observed[2],expected)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (0.0 > 0) == (1e-323 > 0)
+________________ test_gate_tail_sum[0.1-1.2-9000-9100-history3] ________________
+tests/unit/test_full_network_alpha_tail.py:70: in test_gate_tail_sum
+    close(observed[2],expected)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (0.0 > 0) == (4.853945106052958e-308 > 0)
+_____________ test_gate_tail_sum[0.002-3.64-19750-20000-history4] ______________
+tests/unit/test_full_network_alpha_tail.py:70: in test_gate_tail_sum
+    close(observed[2],expected)
+tests/unit/test_full_network_alpha_tail.py:18: in close
+    assert math.isclose(actual,rounded,rel_tol=1e-10,abs_tol=0.)
+E   assert False
+E    +  where False = <built-in function isclose>(2.9854820624564127e-06, 2.985482062921731e-06, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+________________ test_gate_tail_sum[0.1-1.2-9036-9136-history5] ________________
+tests/unit/test_full_network_alpha_tail.py:70: in test_gate_tail_sum
+    close(observed[2],expected)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (0.0 > 0) == (5e-324 > 0)
+________________ test_gate_tail_sum[0.1-1.2-9036-9136-history6] ________________
+tests/unit/test_full_network_alpha_tail.py:70: in test_gate_tail_sum
+    close(observed[2],expected)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (0.0 > 0) == (2.5e-323 > 0)
+________ test_terminal_delays_rounding_until_after_multiplication[0.4] _________
+tests/unit/test_full_network_alpha_tail.py:84: in test_terminal_delays_rounding_until_after_multiplication
+    close(volumes["area_right_nS_ms"],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (0.0 > 0) == (3.5e-323 > 0)
+________ test_terminal_delays_rounding_until_after_multiplication[1.0] _________
+tests/unit/test_full_network_alpha_tail.py:84: in test_terminal_delays_rounding_until_after_multiplication
+    close(volumes["area_right_nS_ms"],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (0.0 > 0) == (9e-323 > 0)
+________ test_terminal_delays_rounding_until_after_multiplication[3.0] _________
+tests/unit/test_full_network_alpha_tail.py:84: in test_terminal_delays_rounding_until_after_multiplication
+    close(volumes["area_right_nS_ms"],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (0.0 > 0) == (2.7e-322 > 0)
+_ test_terminal_delays_rounding_until_after_multiplication[1000000000000000.0] _
+tests/unit/test_full_network_alpha_tail.py:84: in test_terminal_delays_rounding_until_after_multiplication
+    close(volumes["area_right_nS_ms"],ref)
+tests/unit/test_full_network_alpha_tail.py:17: in close
+    assert (actual>0)==(rounded>0)
+E   assert (0.0 > 0) == (9.074094819597556e-308 > 0)
+__________________ test_slow_tail_after_large_number_of_steps __________________
+tests/unit/test_full_network_alpha_tail.py:105: in test_slow_tail_after_large_number_of_steps
+    close(trial.merged[2,2],exact_area(pulses,.1,100.,750000,750100)[0])
+tests/unit/test_full_network_alpha_tail.py:18: in close
+    assert math.isclose(actual,rounded,rel_tol=1e-10,abs_tol=0.)
+E   assert False
+E    +  where False = <built-in function isclose>(2.4703e-320, 3.7e-322, rel_tol=1e-10, abs_tol=0.0)
+E    +    where <built-in function isclose> = math.isclose
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.1-0-795-0-0.1]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.1-0-795-0-0.05]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.1-0-795-0-0.025]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.1-0-795-1-0.1]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.1-0-795-1-0.05]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.1-0-795-1-0.025]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.2-0-750-0-0.1]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.2-0-750-0-0.05]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.2-0-750-0-0.025]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.2-0-750-1-0.1]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.2-0-750-1-0.05]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.2-0-750-1-0.025]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[0.5-0-750.8-0-0.1]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[0.5-0-750.8-0-0.05]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[0.5-0-750.8-0-0.025]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[0.5-0-750.8-1-0.1]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[0.5-0-750.8-1-0.05]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[0.5-0-750.8-1-0.025]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[2.5-1-755-0-0.1]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[2.5-1-755-0-0.05]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[2.5-1-755-0-0.025]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[2.5-1-755-1-0.1]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[2.5-1-755-1-0.05]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[2.5-1-755-1-0.025]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.1-2-745-0-0.1]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.1-2-745-0-0.05]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.1-2-745-0-0.025]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.1-2-745-1-0.1]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.1-2-745-1-0.05]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.1-2-745-1-0.025]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.0-3-747-0-0.1]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.0-3-747-0-0.05]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.0-3-747-0-0.025]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.0-3-747-1-0.1]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.0-3-747-1-0.05]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.0-3-747-1-0.025]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.0-3-830-0-0.1]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.0-3-830-0-0.05]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.0-3-830-0-0.025]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.0-3-830-1-0.1]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.0-3-830-1-0.05]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_passive_receiver_tails[1.0-3-830-1-0.025]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_analytic_projection_late_weights[0.1-0.5-3755-3855-1]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_analytic_projection_late_weights[0.1-1.2-9000-9100-1]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_analytic_projection_late_weights[0.1-1.0-7500-7600-31]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_analytic_projection_late_weights[0.1-1.2-9036-9136-1]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_analytic_projection_late_weights[0.1-1.2-9036-9136-2]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_gate_tail_sum[0.1-0.5-3755-3855-history0]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_gate_tail_sum[0.1-1.2-9000-9100-history1]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_gate_tail_sum[0.1-1.2-9000-9100-history3]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_gate_tail_sum[0.002-3.64-19750-20000-history4]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_gate_tail_sum[0.1-1.2-9036-9136-history5]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_gate_tail_sum[0.1-1.2-9036-9136-history6]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_terminal_delays_rounding_until_after_multiplication[0.4]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_terminal_delays_rounding_until_after_multiplication[1.0]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_terminal_delays_rounding_until_after_multiplication[3.0]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_terminal_delays_rounding_until_after_multiplication[1000000000000000.0]
+FAILED tests/unit/test_full_network_alpha_tail.py::test_slow_tail_after_large_number_of_steps
+58 failed, 13 passed in 2.37s
