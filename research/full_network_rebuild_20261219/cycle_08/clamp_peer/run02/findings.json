@@ -1,0 +1,54 @@
+{
+  "bad_sample_index": {
+    "rejected": "indices must cover both baseline and analysis interval exactly"
+  },
+  "bad_width": {
+    "rejected": "indices must cover both baseline and analysis interval exactly"
+  },
+  "decimal_both_polarities": [
+    {
+      "expected": 1,
+      "recomputed": 0,
+      "sign": -1
+    },
+    {
+      "expected": 1,
+      "recomputed": 0,
+      "sign": 1
+    }
+  ],
+  "decimal_literality": {
+    "above": "10.0000000000000001",
+    "below": "9.9999999999999999",
+    "collapsed_float": 10.0,
+    "scope": "conversion observation only"
+  },
+  "normal_order": {
+    "duplicate_attempt": "ledger entry already exists for an attempted disclosure",
+    "order": [
+      "normal_order/r0_1.csv",
+      "normal_order/r1_1.csv"
+    ],
+    "pause_fraction": [
+      0.0,
+      0.5
+    ],
+    "pause_time_fraction": [
+      0.0,
+      0.5024875621890548
+    ]
+  },
+  "single_partition": {
+    "final_estimable": 1,
+    "read": [
+      "final_only/r0_1.csv"
+    ],
+    "splits": [
+      "final_confirmatory"
+    ]
+  },
+  "slot_conflict": {
+    "held_spent": true,
+    "rejected": "multiple events within the same sampled interval"
+  }
+}

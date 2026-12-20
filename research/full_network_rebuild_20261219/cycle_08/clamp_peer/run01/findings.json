@@ -1,0 +1,162 @@
+{
+  "arithmetic": [
+    {
+      "end_reject": "right-censored event at measurement boundary",
+      "features": {
+        "event_rate": 461.53846153846155,
+        "iei_cv": 0.282842712474619,
+        "mean_abs_charge": 0.015666666666666666,
+        "mean_abs_peak": 17.333333333333332
+      },
+      "gap_reject": "unresolved adjacent threshold runs",
+      "pC": [
+        0.01,
+        0.025,
+        0.012
+      ],
+      "polarity": -1,
+      "signed_total_centered_pA_ms": -55.5
+    },
+    {
+      "end_reject": "right-censored event at measurement boundary",
+      "features": {
+        "event_rate": 461.53846153846155,
+        "iei_cv": 0.282842712474619,
+        "mean_abs_charge": 0.015666666666666666,
+        "mean_abs_peak": 17.333333333333332
+      },
+      "gap_reject": "unresolved adjacent threshold runs",
+      "pC": [
+        0.01,
+        0.025,
+        0.012
+      ],
+      "polarity": 1,
+      "signed_total_centered_pA_ms": 55.5
+    }
+  ],
+  "driving_margin": {
+    "drive_mV": -0.1,
+    "error_bound_mV": 0.2,
+    "released": {
+      "animal0": {
+        "EPSC.event_rate": 100.0
+      }
+    },
+    "space_clamp_verified": false
+  },
+  "equal_offset": {
+    "exact_pA": 10,
+    "expected_rate_Hz": 100,
+    "reads_before_scoring": [],
+    "released_Hz": {
+      "animal0": 100.0,
+      "animal1": 0.0
+    }
+  },
+  "equal_threshold_correct_summary": {
+    "failure": "summary count differs from recomputed threshold runs",
+    "retry": "conditional inputs already attempted or locked"
+  },
+  "initial_swap": {
+    "failure": "source content digest mismatch",
+    "final_blocked": "held_out scoring must succeed first",
+    "final_open_receipt": false,
+    "held_spent": true,
+    "opened": [
+      "initial_swap/r1_1.csv"
+    ],
+    "requested": "held_out"
+  },
+  "missing_first": {
+    "final_opened": true,
+    "final_silence_Hz": 0.0,
+    "final_silence_cv": null,
+    "held_estimable": {
+      "firing_rate_hz": 0,
+      "isi_cv": 0
+    },
+    "held_rate_reasons": [
+      {
+        "not_collected": 1
+      },
+      {
+        "identity_uncertain": 1
+      }
+    ],
+    "inverted_order_control": "held_out scoring must succeed first",
+    "reads": [
+      "missing_first/r0_1.csv",
+      "missing_first/r1_1.csv",
+      "missing_first/r2_1.csv"
+    ]
+  },
+  "offset_tail": {
+    "animal0": {
+      "EPSC.event_rate": 100.0,
+      "EPSC.mean_abs_charge": 0.04,
+      "EPSC.mean_abs_peak": 20.0
+    },
+    "animal1": {
+      "EPSC.event_rate": 100.0,
+      "EPSC.mean_abs_charge": 0.040000000000000015,
+      "EPSC.mean_abs_peak": 20.000000000000007
+    }
+  },
+  "optional_summary_route": {
+    "clamp_audit_present": false,
+    "released": {
+      "animal0": {
+        "EPSC.event_rate": 200.0
+      }
+    },
+    "same_artifacts": true,
+    "same_packet_schema": true,
+    "same_registry": true,
+    "verified_rejection": "summary count differs from recomputed threshold runs"
+  },
+  "repeated_signal": {
+    "after_relabelled_repeat_Hz": 100.0,
+    "first_two_median_Hz": 150,
+    "registered_original_digests": 3,
+    "same_digest_control": "duplicate source payload or shared original",
+    "unique_waveforms_among_repeats": 1,
+    "within_mouse_changed_fields": [
+      "sample_id",
+      "unit_id"
+    ]
+  },
+  "series_boundary": {
+    "failure": "clamp quality, corrected holding potential or polarity inconsistent",
+    "parameters": {
+      "series": [
+        8.1,
+        9.72
+      ]
+    },
+    "retry": "conditional inputs already attempted or locked"
+  },
+  "threshold_right_boundary": {
+    "actual": {
+      "event_rate": 0.0,
+      "iei_cv": null,
+      "mean_abs_charge": null,
+      "mean_abs_peak": null
+    },
+    "binary_difference": 9.999999999999998,
+    "exact_difference": 10,
+    "expected": "reject right-censored event"
+  },
+  "voltage_boundary": {
+    "failure": "clamp quality, corrected holding potential or polarity inconsistent",
+    "parameters": {
+      "command": -59.9,
+      "hold": -60.2,
+      "junction": 0.3
+    },
+    "retry": "conditional inputs already attempted or locked"
+  },
+  "wrong_unit_control": {
+    "error": "voltage-clamp export conflicts with summary or policy"
+  }
+}
