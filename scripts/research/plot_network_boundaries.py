@@ -1,7 +1,9 @@
 """Retrospective engineering figures. Only read archived outputs, never invoke the simulator."""
 import argparse
+import base64
 import csv
 from fractions import Fraction as Q
+import io
 import json
 from pathlib import Path
 
@@ -21,10 +23,10 @@ E = RESEARCH/"cycle_08"
 C = RESEARCH/"cycle_06"
 INK, MUTED, LINE = "#173347", "#49616F", "#CCDAE1"
 BLUE, RUST, TEAL = "#21659D", "#B3472B", "#007565"
-FAMILY = "Noto Sans CJK SC"
-FONTS = "/usr/share/fonts/google-noto-cjk/NotoSansCJK-"
-CN = FontProperties(fname=FONTS+"Regular.ttc",family=FAMILY)
-BOLD = FontProperties(fname=FONTS+"Bold.ttc",family=FAMILY,weight="bold")
+FAMILY = "Network Plot SC"
+FONTS = G/"fonts_01"
+CN = FontProperties(fname=str(FONTS/"Regular.ttf"),family=FAMILY)
+BOLD = FontProperties(fname=str(FONTS/"Bold.ttf"),family=FAMILY,weight="bold")
 
 matplotlib.rcParams.update({
     "svg.fonttype":"none", "pdf.fonttype":42, "svg.hashsalt":"full-network-qa-nine",
@@ -317,12 +319,26 @@ def motor(folder):
     return fig,sources
 
 
+def svg(fig, path):
+    """Retain text, with the two OFL subsets available to standalone SVG viewers."""
+    buf = io.StringIO()
+    fig.savefig(buf, format="svg", metadata={"Date":None})
+    styles = []
+    for face, weight in ((CN,400),(BOLD,700)):
+        payload = base64.b64encode(Path(face.get_file()).read_bytes()).decode()
+        styles.append(f"@font-face {{font-family:'{FAMILY}'; font-weight:{weight}; "
+                      f"src:url(data:font/ttf;base64,{payload}) format('truetype');}}")
+    css = '<style type="text/css">'+''.join(styles)+'</style>'
+    with path.open("x",encoding="utf-8") as f:
+        f.write(buf.getvalue().replace("<defs>", "<defs>"+css, 1))
+
+
 def draw(folder,name):
     fig,inputs={"beam":beam,"clock":clock,"motor":motor}[name](folder)
     fig.canvas.draw()
     require_matplotlib_panel_alignment(fig,json_out=folder/"alignment.json",overlay_svg=folder/"alignment.svg",
         tolerance_pt=1.5,gutter_tolerance_pt=1.5,require_panel_labels=True,strict=True)
-    fig.savefig(folder/(name+".svg"),metadata={"Date":None})
+    svg(fig,folder/(name+".svg"))
     fig.savefig(folder/(name+".pdf"),metadata={"CreationDate":None,"ModDate":None})
     fig.savefig(folder/(name+".png"),dpi=600)
     fig.savefig(folder/(name+".tiff"),dpi=600,pil_kwargs={"compression":"tiff_lzw"})
