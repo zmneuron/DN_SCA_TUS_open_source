@@ -426,3 +426,8 @@ results or synchronization settings were overwritten.
 - 61c186ee → 80ccab44。联合极值原方案见 tail_joint_inputs.md，tail_products 27 项原有 12 项失败。改为考虑第一步实际取样的指数及乘上增益后的联合范围，27 项全部通过。b74ecf4e 归档 14423066 独立重测的 29 个文件，包括原两次汇总失败。固定 39 个小例、229 个读数均通过；另测得四类边界问题。快衰减及弱 MR 上述修改已覆盖。细步长及舍入边界单列如下。
 - bcdfd852。fine_decay.md，decay_precision 原有 4 失败 12 通过，改为在细步长或远尾直接用 expm1 计算每步损耗，16 项通过。补充 4 类初始状态篡改测试，decay_precision、tail_products、rate_tail、alpha_tail、tail_linearity、numeric_entry、cell_contract、terminal 共 281 项通过。极细网格改变了普通范围的舍入运算顺序，因此按预登记检查实际轨迹。
 - 7475d1af → abf63e00。python scripts/research/check_network_fine_repair.py --output "$W/fine_long_01"。MP、第十轮种子 202612271 的 Euler 0.025 ms DD、指数中点 0.05 ms UU 各 5 s，共 999868 个有序事件保持不变，接触数均相同。每份 stats 的 54096 个值中各有 337 个末位差异，最大相对差分别为 2.97e−13、1.25e−13 以内。只用于两个版本对照。python scripts/research/audit_network_entry.py --output "$W/entry_01" 新内核 18 个短程，采用第十轮 3 个网格、4 条件和部分格门。python scripts/research/check_network_entry.py --source "$W/entry_01" --sha256 00b0edf7cf7f814f2c7e22e249f24849402cd3d468a86be1fe00f420e844e786 --output "$W/entry_check_01"。12 个旧输入逐事件一致、9 对同输入 H/D 全数组相同，最大缩放差 1.19e−14 以内。下一步比较两版本全部入口数组并记录结构与实际活跃的区别，之后全量回归。
+
+### 2026-12-20 05:53 UTC · 修正后定向复审与全量工程回归
+
+- 独立复审 bcdfd852 的 12 个边界例与 1 个普通对照，63 个读数通过，最大相对差 8.24e−14 以内。cycle_12/tail_final_peer/SHA256SUMS 的 11 项经 sha256sum -c 核实，见 logs/tail_final_peer_01.txt。它们只覆盖双单元夹具，未宣称旧 39 例在此版再次运行。
+- 37172f73。W=research/full_network_rebuild_20261219/cycle_12。python scripts/research/record_network_regression.py --output "$W/regression_01"。61 个 test_full_network_*.py 文件共 1433 项通过，140.52 秒，执行前后来源、测试及 12 项历史资料一致。historical_signed_inhibitory_gate_passed=false，未将旧结果变更为通过。按 inventory_protocol.md 继续对齐入口版本及通路占用。
