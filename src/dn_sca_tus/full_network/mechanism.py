@@ -87,9 +87,12 @@ def _run_state(
 ) -> tuple[dict[str, object], dict[str, float]]:
     if any(c.parameter_overrides for c in manifest.conditions):
         raise ValueError("explicit exchange states cannot inherit implicit disease overrides")
-    profile = DiseaseProfile(state.name,state.pathway_overrides,"hypothesis",state.intrinsic_overrides)
-    runner = FullNetworkRunner(manifest,seed=seed,dt_ms=dt_ms,exchange_ms=exchange_ms,
-                               disease_profiles={"SCA_unspecified":profile})
+    profiles = {}
+    if state.pathway_overrides or state.intrinsic_overrides:
+        profiles["SCA_unspecified"] = DiseaseProfile(state.name, state.pathway_overrides,
+                                                     "hypothesis", state.intrinsic_overrides)
+    runner = FullNetworkRunner(manifest, seed=seed, dt_ms=dt_ms, exchange_ms=exchange_ms,
+                               disease_profiles=profiles)
     condition = "D_sham" if state.tus_route=="sham" else "D_TUS"
     receipt, raw = runner.run_raw(condition,duration_ms=duration_ms,tus_route_override=state.tus_route,
                                   exposure=state.exposure,tus_gain_nS_per_pa=state.tus_gain_nS_per_pa,

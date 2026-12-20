@@ -1,0 +1,232 @@
+"""Keep engineering perturbations separate from unverified subtype metadata.
+
+A dossier can describe evidence for review. It is deliberately not a source of
+model overrides. Even a complete dossier has no path to automatic activation.
+"""
+from __future__ import annotations
+
+from collections.abc import Mapping
+from dataclasses import asdict, dataclass
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+from types import MappingProxyType
+
+from .backend.neural import INTRINSIC_FIELD_INDEX, POPULATIONS
+from .cohort import Registry, HOLDOUTS, _digest, _key
+from .spec import FullNetworkManifest, finite
+
+UNSPECIFIED = "SCA_unspecified"
+
+
+def _scalars(values, allowed, label):
+    if not isinstance(values, Mapping):
+        raise ValueError(f"{label} must be a mapping")
+    result = {}
+    for key, value in values.items():
+        if key not in allowed:
+            raise ValueError(f"Unknown {label}: {key}")
+        if not finite(value):
+            raise ValueError(f"non-finite {label}")
+        result[key] = float(value)
+    return MappingProxyType(result)
+
+
+@dataclass(frozen=True)
+class DiseaseProfile:
+    """Named, copied synthetic interventions. Never a diagnosed mouse subtype."""
+
+    name: str
+    pathway_overrides: Mapping[str, float]
+    evidence_label: str = "hypothesis"
+    intrinsic_overrides: Mapping[str, Mapping[str, float]] | None = None
+
+    def snapshot(self, manifest: FullNetworkManifest) -> DiseaseProfile:
+        if (self.evidence_label != "hypothesis" or not isinstance(self.name, str)
+                or not re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_.-]{0,95}", self.name)):
+            raise ValueError("only a named engineering hypothesis is allowed")
+        compact = re.sub(r"[^a-z0-9]", "", self.name.casefold())
+        if (re.search(r"sca(?:[0-9]|unspecified|$)", compact) or
+                any(label in compact for label in ("mjd", "atxn", "confirmatory", "clinical",
+                                               "validated", "healthy", "neutral", "patient", "transcriptom"))):
+            raise ValueError("reserved subtype or evidence label in engineering hypothesis")
+        paths = {p.backend_name: p for p in manifest.pathways}
+        overrides = _scalars(self.pathway_overrides, paths, "pathway override")
+        for name, value in overrides.items():
+            if not 0 <= value <= 100 or (paths[name].sign == "inactive" and value != 0):
+                raise ValueError("out-of-range weight or inactive pathway activation")
+        intrinsic = {} if self.intrinsic_overrides is None else self.intrinsic_overrides
+        if not isinstance(intrinsic, Mapping):
+            raise ValueError("intrinsic overrides must be a mapping")
+        fields = {}
+        for pop, params in intrinsic.items():
+            if pop not in POPULATIONS or pop in {"Ia", "Skin"}:
+                raise ValueError("unknown population or phase encoder")
+            fields[pop] = _scalars(params, INTRINSIC_FIELD_INDEX, "intrinsic override field")
+            if not fields[pop]:
+                raise ValueError("empty intrinsic override")
+        if not (fields or overrides):
+            raise ValueError("empty disease hypothesis; omit profile to request a neutral condition")
+        return DiseaseProfile(self.name, overrides, "hypothesis", MappingProxyType(fields))
+
+
+def resolve_hypothesis(manifest, profiles, legacy):
+    """A single provenance for both disease arms. No manifest-side overrides."""
+    for value in (legacy, profiles):
+        if value is not None and not isinstance(value, Mapping):
+            raise ValueError("profile arguments must be mappings")
+    if legacy and profiles:
+        raise ValueError("cannot mix legacy and named disease overrides")
+    if legacy:
+        return DiseaseProfile("legacy_pathway", legacy).snapshot(manifest), "legacy_pathway_hypothesis"
+    if profiles:
+        if set(profiles) != {UNSPECIFIED} or type(profiles[UNSPECIFIED]) is not DiseaseProfile:
+            raise ValueError("only an explicit SCA_unspecified engineering hypothesis is permitted")
+        return profiles[UNSPECIFIED].snapshot(manifest), "named_hypothesis"
+    return None, None
+
+
+# Each row describes a candidate constraint, never a numerical model assignment.
+# Recording voltages and currents alone cannot identify an upstream cell type.
+MEASUREMENTS = MappingProxyType({
+    "capacitance": ("intrinsic", "pF", "C_pF"),
+    "input_resistance": ("intrinsic", "MOhm", "effective_resistance"),
+    "threshold": ("intrinsic", "mV", "Vth_mV"),
+    "time_constant": ("intrinsic", "ms", "effective_tau"),
+    "fi_curve": ("intrinsic", "pA_Hz", "intrinsic_response"),
+    "epsc": ("synaptic_current", "pA", "excitatory_waveform"),
+    "ipsc": ("synaptic_current", "pA", "inhibitory_waveform"),
+})
+_META = frozenset({"species", "subtype", "model_line", "genotype", "genetic_background",
+                   "genotype_method", "preparation", "nucleus", "laterality", "cell_class",
+                   "identity_method", "source_locator", "source_sha256", "registry_sha256"})
+_LISTS = ("training_subjects", "input_measurements", "holdout_animal_ids")
+_OPTIONS = {
+    "species": {"Mus musculus"},
+    "preparation": {"in_vivo", "terminal_slice", "ex_vivo", "synthetic"},
+    "nucleus": {"Lat"},
+    "laterality": {"left", "right", "bilateral"},
+    "cell_class": {"glutamatergic", "gabaergic", "glycinergic", "mixed_inhibitory"},
+}
+
+
+@dataclass(frozen=True)
+class IntakeReview:
+    dossier_sha256: str
+    evidence_label: str
+    missing: tuple[str, ...]
+    training_subjects: int
+    training_samples: int
+    holdout_ids: int
+    status: str
+
+    def receipt(self):
+        return dict(asdict(self), runtime_profile=UNSPECIFIED,
+                    disease_status="unparameterized_neutral", automatic_activation=False,
+                    original_payloads_verified=False, biological_validation=False,
+                    holdout_outcomes_read=False, animal_effect_estimated=False)
+
+
+def _unique_keys(pairs):
+    out = {}
+    for key, value in pairs:
+        if key in out:
+            raise ValueError("duplicate JSON member")
+        out[key] = value
+    return out
+
+
+def _exact(row, fields):
+    if not isinstance(row, dict) or set(row) != set(fields):
+        raise ValueError("unexpected or missing intake fields")
+
+
+def _subjects(rows, registry, missing):
+    subjects = set()
+    for row in rows:
+        _exact(row, ("animal_id", "age", "age_unit", "disease_stage"))
+        owner = registry.cohort.require(row["animal_id"], split="train", condition="D_sham")
+        if owner in subjects:
+            raise ValueError("duplicate training subject")
+        subjects.add(owner)
+        if row["age"] is None and row["age_unit"] is None:
+            missing.add("training_age")
+        elif (not finite(row["age"]) or row["age"] <= 0 or
+              row["age_unit"] not in ("days", "weeks", "months")):
+            raise ValueError("age requires a positive number and its original unit")
+        if row["disease_stage"] is None:
+            missing.add("disease_stage")
+        else:
+            _key(row["disease_stage"])
+    return subjects
+
+
+def _training_inputs(rows, registry, subjects, preparation, missing):
+    used, samples, owners = set(), set(), set()
+    for row in rows:
+        _exact(row, ("animal_id", "sample_id", "measurement", "unit", "constraint",
+                     "source_sha256"))
+        sample, = registry.authorize("fit", [row["sample_id"]])
+        owner = registry.cohort.require(row["animal_id"], split="train", condition="D_sham")
+        if (owner not in subjects or sample.animal_id != owner or sample.preparation != preparation
+                or sample.source_sha256 != _digest(row["source_sha256"])):
+            raise ValueError("input origin, animal or preparation mismatch")
+        metric = row["measurement"]
+        if (not isinstance(metric, str) or MEASUREMENTS.get(metric) !=
+                (sample.modality, row["unit"], row["constraint"])):
+            raise ValueError("unregistered measurement, unit or constraint")
+        if (sample.sample_id, metric) in used:
+            raise ValueError("duplicate sample and measurement")
+        used.add((sample.sample_id, metric))
+        owners.add(owner)
+        samples.add(sample.sample_id)
+    if owners != subjects:
+        missing.add("measurement_for_each_subject")
+    return samples
+
+
+def load_subtype_intake(path: str | Path, *, registry: Registry | None = None) -> IntakeReview:
+    """Validate metadata and declared provenance. Does not open any outcome file."""
+    encoded = Path(path).read_bytes()
+    row = json.loads(encoded.decode("utf-8"), object_pairs_hook=_unique_keys)
+    _exact(row, _META.union(_LISTS, {"schema", "evidence_label"}))
+    if row["schema"] != "lcn-subtype-intake/1" or not all(isinstance(row[k], list) for k in _LISTS):
+        raise ValueError("wrong intake schema")
+    label = row["evidence_label"]
+    if label not in ("pending", "synthetic", "public-neighbor", "animal"):
+        raise ValueError("unsupported evidence label")
+    missing = {k for k in _META if row[k] is None}
+    missing.update(k for k in _LISTS if not row[k])
+    for field in _META - missing:
+        _key(row[field])
+        if field in _OPTIONS and row[field] not in _OPTIONS[field]:
+            raise ValueError(f"unsupported {field}")
+    if label in {"synthetic", "pending"} and row["subtype"] is not None:
+        raise ValueError("hypothetical or pending data cannot name a real subtype")
+    if row["preparation"] == "synthetic" and label != "synthetic":
+        raise ValueError("synthetic preparation cannot be upgraded")
+    if row["subtype"] is not None and not re.fullmatch(r"SCA[0-9]+[A-Z]?", row["subtype"]):
+        raise ValueError("unrecognized subtype syntax; leave unconfirmed diagnoses null")
+    if any(row[k] is not None for k in ("source_locator", "source_sha256")):
+        _key(row["source_locator"])
+        _digest(row["source_sha256"])
+    if label != "pending" or any(row[k] for k in _LISTS) or row["registry_sha256"] is not None:
+        if (type(registry) is not Registry or registry.cohort.evidence_label != label
+                or label == "pending" or registry.sha256 != _digest(row["registry_sha256"])):
+            raise ValueError("a matching cohort and registry are required")
+        if {"source_locator", "source_sha256"}.intersection(missing):
+            raise ValueError("documented origin required for records")
+    subjects = _subjects(row["training_subjects"], registry, missing)
+    samples = _training_inputs(row["input_measurements"], registry, subjects, row["preparation"], missing)
+    held = set()
+    for name in row["holdout_animal_ids"]:
+        animal = registry.cohort.resolve(name)
+        if (animal.split not in HOLDOUTS or animal.condition != "D_sham"
+                or animal.animal_id in subjects or animal.animal_id in held):
+            raise ValueError("duplicate or invalid independent disease roster")
+        held.add(animal.animal_id)
+    status = ("synthetic_interface_only" if label=="synthetic" else
+              "pending_metadata" if missing else "awaiting_independent_source_review")
+    return IntakeReview(sha256(encoded).hexdigest(), label, tuple(sorted(missing)), len(subjects),
+                        len(samples), len(held), status)

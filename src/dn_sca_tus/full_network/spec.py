@@ -144,9 +144,8 @@ class ConditionSpec:
             raise ValueError("sham/TUS mismatch")
         if self.evidence_status != "engineering_only":
             raise ValueError("this runner cannot upgrade the evidence tier")
-        for key, value in self.parameter_overrides.items():
-            if not key or not finite(value):
-                raise ValueError("condition overrides must be named finite scalar values")
+        if not isinstance(self.parameter_overrides, Mapping) or self.parameter_overrides:
+            raise ValueError("implicit condition overrides forbidden; use an explicit hypothesis")
 
 
 @dataclass(frozen=True)
@@ -185,9 +184,6 @@ class FullNetworkManifest:
             raise ValueError("manifest must define each of the four conditions exactly once")
         for condition in self.conditions:
             condition.validate()
-        disease = [c.parameter_overrides for c in self.conditions if c.name.startswith("D_")]
-        if disease[0] != disease[1]:
-            raise ValueError("D_sham and D_TUS must share the same disease overrides")
 
     @property
     def population_counts(self) -> Mapping[str, int]:

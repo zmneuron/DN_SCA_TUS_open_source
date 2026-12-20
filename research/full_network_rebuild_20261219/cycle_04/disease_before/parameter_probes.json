@@ -1,0 +1,131 @@
+{
+  "unverified_subtype": {
+    "pass_check": false,
+    "unexpected": {
+      "pathways": {
+        "purkinje_to_dn_excitatory_glutamatergic": 1.1
+      },
+      "intrinsic": {},
+      "profile_name": "SCA3"
+    },
+    "status": "profiled_hypothesis"
+  },
+  "unverified_subtype_embedded": {
+    "pass_check": false,
+    "unexpected": {
+      "pathways": {
+        "purkinje_to_dn_excitatory_glutamatergic": 1.1
+      },
+      "intrinsic": {},
+      "profile_name": "prior_sca_1_bias"
+    },
+    "status": "profiled_hypothesis"
+  },
+  "unverified_status": {
+    "pass_check": false,
+    "unexpected": {
+      "pathways": {
+        "purkinje_to_dn_excitatory_glutamatergic": 1.1
+      },
+      "intrinsic": {},
+      "profile_name": "animal-confirmatory"
+    },
+    "status": "profiled_hypothesis"
+  },
+  "empty_hypothesis": {
+    "pass_check": false,
+    "unexpected": {
+      "pathways": {},
+      "intrinsic": {},
+      "profile_name": "fixture"
+    },
+    "status": "unparameterized_neutral"
+  },
+  "empty_nested_fields": {
+    "pass_check": false,
+    "unexpected": {
+      "pathways": {},
+      "intrinsic": {
+        "Lat_E_L": {}
+      },
+      "profile_name": "fixture"
+    },
+    "status": "unparameterized_neutral"
+  },
+  "mixed_inputs": {
+    "pass_check": false,
+    "unexpected": {
+      "pathways": {
+        "purkinje_to_dn_excitatory_glutamatergic": 1.1
+      },
+      "intrinsic": {},
+      "profile_name": "fixture"
+    },
+    "status": "profiled_hypothesis"
+  },
+  "implicit_manifest": {
+    "pass_check": false,
+    "unexpected": {
+      "pathways": {
+        "purkinje_to_dn_excitatory_glutamatergic": 1.1
+      },
+      "intrinsic": {},
+      "profile_name": null
+    },
+    "status": "profiled_hypothesis"
+  },
+  "inactive_io": {
+    "pass_check": false,
+    "unexpected": {
+      "pathways": {
+        "olivary_to_olivary_registered": 0.15
+      },
+      "intrinsic": {},
+      "profile_name": "fixture"
+    },
+    "status": "profiled_hypothesis"
+  },
+  "inactive_io_legacy": {
+    "pass_check": false,
+    "unexpected": {
+      "pathways": {
+        "olivary_to_olivary_registered": 0.15
+      },
+      "intrinsic": {},
+      "profile_name": null
+    },
+    "status": "profiled_hypothesis"
+  },
+  "expression_as_parameter": {
+    "pass_check": true,
+    "rejected": "Unknown pathway override"
+  },
+  "cv_as_parameter": {
+    "pass_check": true,
+    "rejected": "Unknown intrinsic override field: ['isi_cv']"
+  },
+  "mutable_fields": {
+    "pass_check": false,
+    "actual": {
+      "pathways": {
+        "purkinje_to_dn_excitatory_glutamatergic": 1.2
+      },
+      "intrinsic": {
+        "Lat_E_L": {
+          "bias_pA": 210.0
+        }
+      },
+      "profile_name": "fixture"
+    }
+  },
+  "legacy_explicit": {
+    "pass_check": false,
+    "actual": {
+      "pathways": {
+        "purkinje_to_dn_excitatory_glutamatergic": 1.1
+      },
+      "intrinsic": {},
+      "profile_name": null
+    }
+  }
+}

@@ -206,6 +206,8 @@ class NeuralCircuit:
                         pre.extend(structure_rng.choice(choices,count,replace=False));post.extend([j]*count)
                 if not _finite(overrides.get(name,weight)):
                     raise ValueError(f"Invalid projection weight {name}")
+                if weight == 0 and overrides.get(name, weight) != 0:
+                    raise ValueError("inactive addresses cannot be activated as chemical synapses")
                 weight=float(overrides.get(name,weight))
                 if not 0<=weight<=100 or not np.isfinite(weight) or rec<0 or fac<0 or not 0<=U<=1 or not 0<=x0<=1:
                     raise ValueError(f"Invalid projection parameters {name}")

@@ -222,3 +222,9 @@ results or synchronization settings were overwritten.
 - db73c2b6。python scripts/research/audit_network_history.py --output research/full_network_rebuild_20261219/cycle_03/history 共 7 个种子与步长组合，各 4 条件，另做零增益及三个不同块长。各次刺激前 2 秒与冻结轨迹逐事件一致，未刺激轨迹完整匹配。合成 EX 输入只在 [2,2.5) 秒开启。刺激期与刺激后读数见 history/contrasts.csv。主种子暂停比例变化在最小步长变号，停止后 0.5 s 的 CV 和 Hz 差在不同种子间变号。不能外推持续性效应。
 - 电流 CSV 加载、合成事件触发及单细胞注入继承 replay/preregistration.md。失败 3 项见 cycle_03/logs/replay_before.txt。已补主登记表身份、整表先查权限、证据冲突、重复事件、时钟窗口及原始哈希。95% 置信区间和动物推断均未执行。python -m pytest -q tests/unit/test_full_network_{replay,synaptic,cohort,port_observer,mechanism}.py 首次通过 94 项，含模拟元数据拒绝试验。未导入实验动物记录。
 - python scripts/research/audit_network_replay.py --output research/full_network_rebuild_20261219/replay/run_01，种子 20261219。24 个电荷与采样网格比较、12 个反例、峰值和波形叠加、等事件数置乱和有限窗等电荷、三个步长膜解、一个独立目标的电流×偏置交换均通过。电流和电导不共用输入通道，未声称细胞来源。后续需查实验文件授权、数据使用及不确定性。
+
+### 2026-12-20 01:52 UTC · 第四轮，默认中性与亚型资料
+
+- 登记 1577b93e。运行 python scripts/research/independent_network_solver.py --source WORKTREE --assays ABCD --output research/full_network_rebuild_20261219/cycle_04/checks/replay_ABCD.json，波形电荷记录后的 ABCD 均通过。轨迹与 cycle_03/checks/native_ABCD.npz 逐字节相同。
+- python scripts/research/audit_network_disease.py --output research/full_network_rebuild_20261219/cycle_04/disease_before --only-probe 的 13 项中 11 项不达标，包括标签、字典漂移与零权重 IO 化学激活。保持权重原值与四条件不变，改为冻结命名假说、拒绝隐藏覆盖、隔离历史入口。去掉 --only-probe 并改输出为 cycle_04/disease_01 后，28 项均通过，含 20261219、dt=0.1、块 0.5、20 ms 对照。86 项既有回归通过。
+- python scripts/research/audit_subtype_intake.py --output research/full_network_rebuild_20261219/cycle_04/intake_01 的 23 个合成错误样例均拒绝，python -m pytest -q tests/unit/test_full_network_disease.py 共 29 项通过。未导入动物，输入资料无自动生效入口。下一项为实测电压表与四路线辨识。格式校验仍无法证明登记内容真实，原始凭据与盲法需独立保管。

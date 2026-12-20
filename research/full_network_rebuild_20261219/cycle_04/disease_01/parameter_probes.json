@@ -1,0 +1,72 @@
+{
+  "unverified_subtype": {
+    "pass_check": true,
+    "rejected": "reserved subtype or evidence label in engineering hypothesis"
+  },
+  "unverified_subtype_embedded": {
+    "pass_check": true,
+    "rejected": "reserved subtype or evidence label in engineering hypothesis"
+  },
+  "unverified_status": {
+    "pass_check": true,
+    "rejected": "reserved subtype or evidence label in engineering hypothesis"
+  },
+  "empty_hypothesis": {
+    "pass_check": true,
+    "rejected": "empty disease hypothesis; omit profile to request a neutral condition"
+  },
+  "empty_nested_fields": {
+    "pass_check": true,
+    "rejected": "empty intrinsic override"
+  },
+  "mixed_inputs": {
+    "pass_check": true,
+    "rejected": "cannot mix legacy and named disease overrides"
+  },
+  "implicit_manifest": {
+    "pass_check": true,
+    "rejected": "implicit condition overrides forbidden; use an explicit hypothesis"
+  },
+  "inactive_io": {
+    "pass_check": true,
+    "rejected": "out-of-range weight or inactive pathway activation"
+  },
+  "inactive_io_legacy": {
+    "pass_check": true,
+    "rejected": "out-of-range weight or inactive pathway activation"
+  },
+  "expression_as_parameter": {
+    "pass_check": true,
+    "rejected": "Unknown pathway override: expression_ratio"
+  },
+  "cv_as_parameter": {
+    "pass_check": true,
+    "rejected": "Unknown intrinsic override field: isi_cv"
+  },
+  "mutable_fields": {
+    "pass_check": true,
+    "actual": {
+      "pathways": {
+        "purkinje_to_dn_excitatory_glutamatergic": 1.1
+      },
+      "intrinsic": {
+        "Lat_E_L": {
+          "bias_pA": 190.0
+        }
+      },
+      "profile_name": "fixture",
+      "source": "named_hypothesis"
+    }
+  },
+  "legacy_explicit": {
+    "pass_check": true,
+    "actual": {
+      "pathways": {
+        "purkinje_to_dn_excitatory_glutamatergic": 1.1
+      },
+      "intrinsic": {},
+      "profile_name": "legacy_pathway",
+      "source": "legacy_pathway_hypothesis"
+    }
+  }
+}

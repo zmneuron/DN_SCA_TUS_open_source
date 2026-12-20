@@ -22,6 +22,7 @@ from .contract import validate_manifest, verify_backend
 from .behavior import summarize_behavior
 from .ports import observe_meta
 from .replay import CurrentDrive
+from .disease import DiseaseProfile, resolve_hypothesis
 from .conditions import assert_same_scaffold, make_condition_run
 from .spec import FullNetworkManifest
 from .tus import AcousticExposure, ExposureSchedule
@@ -67,14 +68,6 @@ class RunReceipt:
 
 
 @dataclass(frozen=True)
-class DiseaseProfile:
-    name: str
-    pathway_overrides: Mapping[str, float]
-    evidence_label: str = "hypothesis"
-    intrinsic_overrides: Mapping[str, Mapping[str, float]] | None = None
-
-
-@dataclass(frozen=True)
 class TusGainProfile:
     route: str
     target_gains_nS_per_pa: Mapping[str, float]
@@ -107,13 +100,8 @@ class FullNetworkRunner:
         self.exchange_ms = float(exchange_ms)
         # Keep the old keyword for callers. No entry point can bypass graph checks.
         self.strict = True
-        self.disease_overrides = dict(disease_overrides or {})
-        self.disease_profiles = dict(disease_profiles or {})
-        if set(self.disease_profiles) - {"SCA_unspecified"}:
-            raise ValueError("no subtype profile has passed the measurement gate")
-        for profile in self.disease_profiles.values():
-            if not profile.name.strip() or profile.evidence_label != "hypothesis":
-                raise ValueError("only explicitly labelled hypothesis profiles are allowed")
+        self._profile, self._profile_source = resolve_hypothesis(
+            manifest, disease_profiles, disease_overrides)
 
     def _backend(self, overrides, intrinsic_overrides=None):
         backend = NeuralCircuit(seed=self.seed, structure_seed=self.manifest.seed, mode=self.mode,
@@ -163,15 +151,10 @@ class FullNetworkRunner:
         schedule = ExposureSchedule(routes[route], exposure, tus_gain_nS_per_pa, self.dt_ms,
                                     self.ticks_per_block, n_blocks)
         disease = condition.name.startswith("D_")
-        profile = self.disease_profiles.get(condition.disease_profile) if disease else None
+        profile = self._profile if disease else None
         overrides = dict(profile.pathway_overrides) if profile else {}
-        intrinsic = dict(profile.intrinsic_overrides or {}) if profile else {}
-        if disease:
-            for source in (self.disease_overrides, condition.parameter_overrides):
-                if any(key in overrides and overrides[key]!=value for key,value in source.items()):
-                    raise ValueError("conflicting disease overrides")
-                overrides.update(source)
-        hypothesis = bool(overrides or any(intrinsic.values()))
+        intrinsic = {pop: dict(fields) for pop, fields in profile.intrinsic_overrides.items()} if profile else {}
+        hypothesis = profile is not None
         if output is not None and Path(output).exists():
             raise FileExistsError(output)
         behavior = asdict(summarize_behavior(behavior_events))
@@ -229,7 +212,8 @@ class FullNetworkRunner:
                 graph=backend.verified_graph,spike_sha256=sha256(events.tobytes()).hexdigest(),
                 dt_ms=self.dt_ms,exchange_ms=self.exchange_ms,mode=self.mode,exposure_delivery=delivery,
                 population_spike_counts=counts,overrides=dict(pathways=overrides,intrinsic=intrinsic,
-                    profile_name=profile.name if profile else None),external_input_sha256=inputs.hexdigest())
+                    profile_name=profile.name if profile else None, source=self._profile_source if profile else None),
+                external_input_sha256=inputs.hexdigest())
             raw = dict(spike_count=len(times),duration_ms=float(duration_ms),n_cells=len(backend.cells),
                        spike_times=times,spike_ids=gids,population_gids={
                            name:backend.population_gids(name) for name in backend.population_names},
