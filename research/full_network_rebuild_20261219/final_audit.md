@@ -99,3 +99,7 @@
 [主核验图](cycle_07/figure_02/integration.pdf)及[可编辑矢量](cycle_07/figure_02/integration.svg)使用两种数值方法、保持同一张图且没有超声。DD、UD、DU、UU 分别为 PC 峰值与外侧核偏置的 (1.1,185)、(0.9,185)、(1.1,190)、(0.9,190)，单位 nS 与 pA。字母仅标记交换轴。B 图给出主种子 0.1 ms Euler 全程峰值和 433、444、476、519 nS，与 100–500 ms 窗内 0、0、0、35 nS。[逐例解析重算](cycle_07/integrators_check_01/terminal.csv)保留窗前电导的后续衰减。入口 RunReceipt.terminal_dose 保留全程累计，terminal_window 与新交换顶层 terminal_dose 属于标注的窗。旧交换顶层只能按全程解读。
 
 [共同单元表](cycle_07/integrators_check_01/fixed_rosters.csv)与[方向检查](cycle_07/integrators_check_01/screens.csv)对每枚种子、指标、群体分别保留全体分母和四态同 GID 交集。20261219 的 225 个 Lat_E_L 的输入计数差总是 0，另两个种子为 11–12 和 6。三枚种子的短窗 Lat_E_L 共同可估 ISI CV 分母都是 0。VL_R 仅看相同 28 个单元，20261219 的 CV 输入项仍然变号。未设置实际意义的等效带或生理精度目标，同号也不作收敛认证。全网计数方向不足以裁决机制。所有时间步结果及早期失败均保留。
+
+## 波形命令与剔除量
+
+[旧版小数残差](cycle_07/synaptic_peer/arithmetic.json)为独立算术再现，实际运行中止见[旧运行](cycle_07/synaptic_peer/prior.json)。[新运行](cycle_07/delivery_01/receipt.json)按原生地址逐步保留含零填充的签名电流和不应期标志。[离线重算](cycle_07/delivery_check_01/receipt.json)中 100、100.1、100.01、100.001 pA 各 500 ms 的有符号和绝对电荷残差均为 0。正负抵消例净命令为 0、绝对积分 200002 pA·ms，200 步中有 6 步在不应期。独立十进制重算最大绝对差 2.91×10⁻¹¹ pA·ms。满窗例的最后 12.35 pA·ms 为向外待发量。使用的极值只检验软件。它们不提供生理电流先验。端口读数、膜上实际离子电流和外部指令须分开。
