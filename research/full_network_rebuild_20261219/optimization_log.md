@@ -228,3 +228,9 @@ results or synchronization settings were overwritten.
 - 登记 1577b93e。运行 python scripts/research/independent_network_solver.py --source WORKTREE --assays ABCD --output research/full_network_rebuild_20261219/cycle_04/checks/replay_ABCD.json，波形电荷记录后的 ABCD 均通过。轨迹与 cycle_03/checks/native_ABCD.npz 逐字节相同。
 - python scripts/research/audit_network_disease.py --output research/full_network_rebuild_20261219/cycle_04/disease_before --only-probe 的 13 项中 11 项不达标，包括标签、字典漂移与零权重 IO 化学激活。保持权重原值与四条件不变，改为冻结命名假说、拒绝隐藏覆盖、隔离历史入口。去掉 --only-probe 并改输出为 cycle_04/disease_01 后，28 项均通过，含 20261219、dt=0.1、块 0.5、20 ms 对照。86 项既有回归通过。
 - python scripts/research/audit_subtype_intake.py --output research/full_network_rebuild_20261219/cycle_04/intake_01 的 23 个合成错误样例均拒绝，python -m pytest -q tests/unit/test_full_network_disease.py 共 29 项通过。未导入动物，输入资料无自动生效入口。下一项为实测电压表与四路线辨识。格式校验仍无法证明登记内容真实，原始凭据与盲法需独立保管。
+
+### 2026-12-20 01:57 UTC · 实测材料、四路线和逐事件反算
+
+- 59e601ff → a70e5f58。载入器原来允许重写单位、频率和证据标签。11 项未通过保存在 cycle_04/logs/field_before.txt，改为按既有收据摘要绑定后 41 项声学和定时回归通过。时空摘要包含神经步长、EX 目标地址及逐时刻峰值。旧计时哈希保留。引用的是元数据，不生成声压。
+- 审查脚本的 XLS 依赖为临时目录安装的 xlrd==2.0.2。python scripts/research/audit_network_field.py --archive <原始压缩包> --output research/full_network_rebuild_20261219/cycle_04/field_01 复核所有原件和工作表，图像信息与回读局限见 cycle_04/field_observations.md。两张截图的时序采用有条件算术核验，6 种时钟与起点的零增益测试均得到 300 个脉冲、150 ms 开通。实测电压和截图不作神经驱动力。
+- python scripts/research/audit_network_routes.py --output research/full_network_rebuild_20261219/cycle_04/routes_01 执行 50 次连续 3 s 轨迹，5 种子、10 夹具、dt 0.1 ms、块 0.5 ms。python scripts/research/check_network_routes.py --input research/full_network_rebuild_20261219/cycle_04/routes_01 --output research/full_network_rebuild_20261219/cycle_04/routes_independent_01 独立重算 2,300 行分群摘要、10,350 行配对差，23,763 项连续量差值最大 2.85e−14 以内。无省略反例。下一项为分区、封存以及动物统计单位的对抗测试。

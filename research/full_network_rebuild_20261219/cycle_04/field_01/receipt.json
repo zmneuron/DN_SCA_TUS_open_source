@@ -1,0 +1,285 @@
+{
+  "evidence_label": "engineering",
+  "animal_count": 0,
+  "biological_validation": false,
+  "git_base": "a70e5f58e4125ed57b31291eb60096d6d385c344",
+  "command": [
+    "scripts/research/audit_network_field.py",
+    "--archive",
+    "超声参数数据.zip",
+    "--output",
+    "research/full_network_rebuild_20261219/cycle_04/field_01"
+  ],
+  "python": "3.10.12",
+  "numpy": "1.26.4",
+  "platform": "Linux-5.10.0-216.0.0.115.oe2203sp4.aarch64-aarch64-with-glibc2.34",
+  "source_sha256": {
+    "research/full_network_rebuild_20261219/cycle_04/field_observations.md": "0f0fca29de557ba9dca53fb15a69161500c5e7b1ed6514109ba6ec9fd418ebb5",
+    "research/full_network_rebuild_20261219/ultrasound_parameter_inventory_receipt.json": "77c4881cc0d1122e1e402a9cece9a8a390d8dd107387a8b85a6a72d0961dc5ff",
+    "research/ultrasound_parameter_audit_20261219/receipt.json": "f4babb581739df999e2a6fbab6d5c2526ae44defc9261cfe42ff9d63b09ef07b",
+    "scripts/research/audit_network_field.py": "dcf38d2f9db7ec8a05af8b1971db09adfc9d806934583e6666244f74d866826e",
+    "scripts/research/audit_network_population.py": "7c11119909e0fd4bb5cb233b2e6d2dd456a09bf5c219c594e75057b9b9b48078",
+    "scripts/research/network_artifacts.py": "d6d1418fb7f9347cf6b98f9179b207d8818daaaf1d4ef0f8a397a88a84a7f744",
+    "src/dn_sca_tus/full_network/__init__.py": "88beb8b4f1f4826ee02923b0064660a7315428e1c5db785b5cbc4a65586ebbfb",
+    "src/dn_sca_tus/full_network/backend/__init__.py": "4e2f37bd3a9cc4f85e17259576b621d196bc7d4077828b81a5eccfbcaa7bb47c",
+    "src/dn_sca_tus/full_network/backend/neural.py": "92b71c5f1fbec717d6917da0c2d316586fabe85d3a55b3e00b3da999d907483d",
+    "src/dn_sca_tus/full_network/backend/neural_kernel.c": "5b2af641e12dfa3b6ae0ed185816f97b4d84aa1bd12d3c3e47d9835a74f76a84",
+    "src/dn_sca_tus/full_network/backend/neural_parameters.json": "0f1ab174eaab45bf8a01a0ed316eaf0c4abf98424380a6ce9d38b2b5bc144883",
+    "src/dn_sca_tus/full_network/backend/scaffold_edges.npz": "d2ffc31a75129538990fc96886894e31148fe14402ee23f4a890707cd71f8c6f",
+    "src/dn_sca_tus/full_network/behavior.py": "13c22d55fb3e41a7344c07e8f2114bfad3f36bcbcf4c58e23118f0913a116661",
+    "src/dn_sca_tus/full_network/body.py": "b9b29cb73a4666f3dec9cde9403151be0033b58a15ba69b8f6612afc00e63feb",
+    "src/dn_sca_tus/full_network/cohort.py": "362f4a6e79df380f23e4d75c497037dbc3c9e74fd13af7c7b9ba9065a9115a1f",
+    "src/dn_sca_tus/full_network/conditions.py": "f6261c9aa233f2ba8c0f7d0bda26504871b6024061eaff91db99cec83dcfbcd0",
+    "src/dn_sca_tus/full_network/contract.py": "e961c505293dd652963d5be53740308b67b1210558a41f9afb290a8fcafa1d07",
+    "src/dn_sca_tus/full_network/disease.py": "c777eff66e896b4022f3fa605f767635b512b55720f20d5a8e26b899773b96bf",
+    "src/dn_sca_tus/full_network/endpoints.py": "4f20eb9bf45592fe011976dd4be01ecd78ff477879535b48b5ae24d3d3106a74",
+    "src/dn_sca_tus/full_network/manifest_v2.json": "3e257866a379731598cc63d7aad23a4afc866f3e423f19148897323aa77b609e",
+    "src/dn_sca_tus/full_network/mechanism.py": "c272ca197239e313b580ba9e30ad5b0a2d36d8c7e100f219c67c4fa7b0dc5906",
+    "src/dn_sca_tus/full_network/ports.py": "2f901378eef84964bbcbcd29cd515da61bfc6753ff69807e945c3e4a8ee998f0",
+    "src/dn_sca_tus/full_network/replay.py": "5917d1855dbc05c6bb6270cf64572e9ff950ccecab9c017e6df475ddb0ef793f",
+    "src/dn_sca_tus/full_network/route_controls.py": "a659aade659dd94de84d440e43da43cb861db749e7676646b9e487adbedd3312",
+    "src/dn_sca_tus/full_network/runner.py": "40c43114a65c352be9620ea9c59a9fc147224c784afc81b0687b56d209f4e791",
+    "src/dn_sca_tus/full_network/spec.py": "5a0b08835aa4903d0685876275db15020839d3ca24c51ef8b290f18bed0498df",
+    "src/dn_sca_tus/full_network/synaptic.py": "e563bfca0bd30d80eb290cfd01fa464492d681876871a1a46d5ae3ffacccd378",
+    "src/dn_sca_tus/full_network/tus.py": "b4396c90f6bff7f7608acca96f9a9c384208accb7f118f10a670f41317fa9b6c"
+  },
+  "versions": {
+    "xlrd": "2.0.2",
+    "openpyxl": "3.1.5"
+  },
+  "archive_sha256": "f10ad0f70b879c79e8a7c11f301f98faed154ecefba1d034cd77441562f92d09",
+  "files": [
+    {
+      "name": "1d8d178bb53a7ebe45975ccb7e5e4d43.jpg",
+      "sha256": "930a09b1b9c7ac72a660bd5ff9fcec73381c082f6dc8537459dea3e9d6d88a15",
+      "matches": true
+    },
+    {
+      "name": "8a1198372316809ba34a88a3b004d393.png",
+      "sha256": "ffd888349972d6374dbe780f1d006ec2a17c1c3272176a48d0cc12c99a3bd97b",
+      "matches": true
+    },
+    {
+      "name": "9e0dc4eef5807929fe138f2c802c23a0.png",
+      "sha256": "3bda0de60b6720f4ecb85af43ddd680b9ad6bd90e4df4c92daafb082c3c044a1",
+      "matches": true
+    },
+    {
+      "name": "bc12c194490a512612bccc8960a1dbdd.jpg",
+      "sha256": "b7980c63364afbc9b47941c48020cd21fdc6cd8e1d5d4e36a7e024f761576d70",
+      "matches": true
+    },
+    {
+      "name": "d28e55f9af6b22752f6addd9e57b6644.jpg",
+      "sha256": "796c99d21ad2676d13737f680f3234880eb6ec8bb576050e5f223168368cb611",
+      "matches": true
+    },
+    {
+      "name": "de323fb2f85b4353d7903a57e33fdd58.jpg",
+      "sha256": "1f53397fbf6202567264dc14f4e9b07a7dc4a9a57b2c6f3310498beee72d6497",
+      "matches": true
+    },
+    {
+      "name": "olympus_images_explanation.txt",
+      "sha256": "949a6e31f35a5ad1db5dcb7b89290774ccf40088f2a8a0db4f835a47f18ff358",
+      "matches": true
+    },
+    {
+      "name": "olympus_transducer_report.txt",
+      "sha256": "58b769cd42e64a7466e273c8b34b995d1e1deb08adcf38711c786c55e77f8e21",
+      "matches": true
+    },
+    {
+      "name": "xy.jpg",
+      "sha256": "75b00eb7332494a988d67ce534407fecd0633405a62f92d8bd066341c083cea3",
+      "matches": true
+    },
+    {
+      "name": "xy.xls",
+      "sha256": "c95e16d2cee5031ff8275bb32543a0abebfcf3a995ef3a1947be889e1e97c077",
+      "matches": true
+    },
+    {
+      "name": "xz.jpg",
+      "sha256": "efcd574ce110fe155c2f9849f8926c54498c14faaf98b4965225d424e913622e",
+      "matches": true
+    },
+    {
+      "name": "xz.xls",
+      "sha256": "97c229823dd89f589de3fc280410060c449064222fcf1004773f93eaeba1efd2",
+      "matches": true
+    },
+    {
+      "name": "探头示意图.jpg",
+      "sha256": "d482d4f8254ec2d48a298d999a1b66b0c16700b91166d3120e44c9e88019c3e6",
+      "matches": true
+    },
+    {
+      "name": "超声声场分布.xlsx",
+      "sha256": "d627f2bffe06206ecd9ceb4480a9e5e75777ecb82296bd814376d2e6b1aece2f",
+      "matches": true
+    },
+    {
+      "name": "齿状核坐标.png",
+      "sha256": "accfe40e1c6d50e54b50c5ac8b40165a13cde4b25b1b166733697a2a6be6cadd",
+      "matches": true
+    }
+  ],
+  "prior": {
+    "center_frequency_mhz": 0.48,
+    "nominal_frequency_mhz": 0.5,
+    "xy_output_range_mv": [
+      5.3,
+      75.19
+    ],
+    "xz_output_range_mv": [
+      5.3,
+      65.38
+    ],
+    "skull_attenuation_factor": 0.723604,
+    "evidence_label": "engineering_measured_field_prior"
+  },
+  "planes": {
+    "xy": {
+      "region": "B2:R18",
+      "sheet": "25.10.1声场分布xy",
+      "old_filename": "xy.xls",
+      "old_sheet": "Sheet1",
+      "rows": 17,
+      "columns": 17,
+      "cells": 289,
+      "unit": "mV",
+      "voltage_range": [
+        5.3,
+        75.19
+      ],
+      "peak_locations_1_based": [
+        {
+          "column": 9,
+          "row": 9,
+          "cell": "J10"
+        }
+      ],
+      "different_xlsx_cells": [],
+      "spatial_step_mm": null,
+      "array_sha256": "e387817fb859a430f0f6b9a21035c8faa0f832025eee1ee890bce2fd123d88bb",
+      "independent_repeats_established": false,
+      "passed": true
+    },
+    "xz": {
+      "region": "C2:S57",
+      "sheet": "25.10.1声场分布xz",
+      "old_filename": "xz.xls",
+      "old_sheet": "Sheet1",
+      "rows": 56,
+      "columns": 17,
+      "cells": 952,
+      "unit": "mV",
+      "voltage_range": [
+        5.3,
+        65.38
+      ],
+      "peak_locations_1_based": [
+        {
+          "column": 9,
+          "row": 6,
+          "cell": "K7"
+        }
+      ],
+      "different_xlsx_cells": [],
+      "spatial_step_mm": null,
+      "array_sha256": "ec889c57f12f305a64080a83d5789dca11fae1bb9f2c0c8c61d6b968001510fa",
+      "independent_repeats_established": false,
+      "passed": true
+    }
+  },
+  "skull": {
+    "sheet": "25.9.30颅骨衰减",
+    "formula_cell": "I15",
+    "formula": "=L8/F8",
+    "cache": 0.723603871928518,
+    "recomputed": 0.7236038719285183,
+    "distance_mm": 3.0,
+    "paired_LE_count": 11,
+    "paired_LE_range": [
+      0.6196397258090228,
+      0.9030668127053669
+    ],
+    "missing_L_rows": [
+      2
+    ],
+    "extra_F_label": null,
+    "maximum_skull_row": 4,
+    "interpretation": "Same-position voltage-output ratio only. F is unlabelled. No universal attenuation.",
+    "passed": true
+  },
+  "timing_arithmetic_no_gain": [
+    {
+      "dt_ms": 0.1,
+      "onset_ms": 0.0,
+      "on_ms": 150.0,
+      "pulses": 300,
+      "passed": true
+    },
+    {
+      "dt_ms": 0.1,
+      "onset_ms": 0.037,
+      "on_ms": 150.0,
+      "pulses": 300,
+      "passed": true
+    },
+    {
+      "dt_ms": 0.05,
+      "onset_ms": 0.0,
+      "on_ms": 150.0,
+      "pulses": 300,
+      "passed": true
+    },
+    {
+      "dt_ms": 0.05,
+      "onset_ms": 0.037,
+      "on_ms": 150.0,
+      "pulses": 300,
+      "passed": true
+    },
+    {
+      "dt_ms": 0.025,
+      "onset_ms": 0.0,
+      "on_ms": 150.0,
+      "pulses": 300,
+      "passed": true
+    },
+    {
+      "dt_ms": 0.025,
+      "onset_ms": 0.037,
+      "on_ms": 150.0,
+      "pulses": 300,
+      "passed": true
+    }
+  ],
+  "engineering_checks": true,
+  "pressure_pa": null,
+  "temperature_change_C": null,
+  "targeting_verified": false,
+  "transfer_function_validated": false,
+  "skull_ratio_used_for_drive": false,
+  "screenshot_metadata": {
+    "origin": "manual image reading, see field_observations.md",
+    "nominal_khz": 500,
+    "prf_hz": 1000,
+    "sonication_ms": 300,
+    "burst_ms": 0.5,
+    "interval_s": 5,
+    "spta_label_mW_per_cm2": 640,
+    "calibrated_spta_mW_per_cm2": null,
+    "coordinate_label_mm_AP_ML_DV": [
+      -6.0,
+      -2.2,
+      -3.75
+    ],
+    "onset_interval_ms_if_start_to_start": 5000,
+    "onset_interval_ms_if_rest_gap": 5300,
+    "link_to_measured_workbook_established": false
+  },
+  "limits": "Duplicate tables are not independent repeats. Coordinate origin, pitches and individual registration unavailable."
+}
