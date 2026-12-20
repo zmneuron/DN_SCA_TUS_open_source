@@ -1,0 +1,199 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                                  [100%]
+=================================== FAILURES ===================================
+_ test_freeze_requires_same_preparation[True-spontaneous-in_vivo-terminal_slice] _
+tests/unit/test_full_network_domain.py:44: in test_freeze_requires_same_preparation
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_freeze_requires_same_preparation[True-spontaneous-terminal_slice-in_vivo] _
+tests/unit/test_full_network_domain.py:44: in test_freeze_requires_same_preparation
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_freeze_requires_same_preparation[True-passive_intrinsic-in_vivo-terminal_slice] _
+tests/unit/test_full_network_domain.py:44: in test_freeze_requires_same_preparation
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_freeze_requires_same_preparation[True-passive_intrinsic-terminal_slice-in_vivo] _
+tests/unit/test_full_network_domain.py:44: in test_freeze_requires_same_preparation
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_freeze_requires_same_preparation[True-spike_threshold-in_vivo-terminal_slice] _
+tests/unit/test_full_network_domain.py:44: in test_freeze_requires_same_preparation
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_freeze_requires_same_preparation[True-spike_threshold-terminal_slice-in_vivo] _
+tests/unit/test_full_network_domain.py:44: in test_freeze_requires_same_preparation
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_freeze_requires_same_preparation[True-fi_response-in_vivo-terminal_slice] _
+tests/unit/test_full_network_domain.py:44: in test_freeze_requires_same_preparation
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_freeze_requires_same_preparation[True-fi_response-terminal_slice-in_vivo] _
+tests/unit/test_full_network_domain.py:44: in test_freeze_requires_same_preparation
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_freeze_requires_same_preparation[True-synaptic_current-in_vivo-terminal_slice] _
+tests/unit/test_full_network_domain.py:44: in test_freeze_requires_same_preparation
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_freeze_requires_same_preparation[True-synaptic_current-terminal_slice-in_vivo] _
+tests/unit/test_full_network_domain.py:44: in test_freeze_requires_same_preparation
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_freeze_requires_same_preparation[True-synaptic_events-in_vivo-terminal_slice] _
+tests/unit/test_full_network_domain.py:44: in test_freeze_requires_same_preparation
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_freeze_requires_same_preparation[True-synaptic_events-terminal_slice-in_vivo] _
+tests/unit/test_full_network_domain.py:44: in test_freeze_requires_same_preparation
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_freeze_requires_same_preparation[True-synaptic_summary-in_vivo-terminal_slice] _
+tests/unit/test_full_network_domain.py:44: in test_freeze_requires_same_preparation
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_freeze_requires_same_preparation[True-synaptic_summary-terminal_slice-in_vivo] _
+tests/unit/test_full_network_domain.py:44: in test_freeze_requires_same_preparation
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_freeze_requires_same_preparation[False-spontaneous-in_vivo-terminal_slice] _
+tests/unit/test_full_network_domain.py:44: in test_freeze_requires_same_preparation
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_freeze_requires_same_preparation[False-spontaneous-terminal_slice-in_vivo] _
+tests/unit/test_full_network_domain.py:44: in test_freeze_requires_same_preparation
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_freeze_requires_same_preparation[False-passive_intrinsic-in_vivo-terminal_slice] _
+tests/unit/test_full_network_domain.py:44: in test_freeze_requires_same_preparation
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_freeze_requires_same_preparation[False-passive_intrinsic-terminal_slice-in_vivo] _
+tests/unit/test_full_network_domain.py:44: in test_freeze_requires_same_preparation
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_freeze_requires_same_preparation[False-spike_threshold-in_vivo-terminal_slice] _
+tests/unit/test_full_network_domain.py:44: in test_freeze_requires_same_preparation
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_freeze_requires_same_preparation[False-spike_threshold-terminal_slice-in_vivo] _
+tests/unit/test_full_network_domain.py:44: in test_freeze_requires_same_preparation
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_freeze_requires_same_preparation[False-fi_response-in_vivo-terminal_slice] _
+tests/unit/test_full_network_domain.py:44: in test_freeze_requires_same_preparation
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_freeze_requires_same_preparation[False-fi_response-terminal_slice-in_vivo] _
+tests/unit/test_full_network_domain.py:44: in test_freeze_requires_same_preparation
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_freeze_requires_same_preparation[False-synaptic_current-in_vivo-terminal_slice] _
+tests/unit/test_full_network_domain.py:44: in test_freeze_requires_same_preparation
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_freeze_requires_same_preparation[False-synaptic_current-terminal_slice-in_vivo] _
+tests/unit/test_full_network_domain.py:44: in test_freeze_requires_same_preparation
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_freeze_requires_same_preparation[False-synaptic_events-in_vivo-terminal_slice] _
+tests/unit/test_full_network_domain.py:44: in test_freeze_requires_same_preparation
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_freeze_requires_same_preparation[False-synaptic_events-terminal_slice-in_vivo] _
+tests/unit/test_full_network_domain.py:44: in test_freeze_requires_same_preparation
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_freeze_requires_same_preparation[False-synaptic_summary-in_vivo-terminal_slice] _
+tests/unit/test_full_network_domain.py:44: in test_freeze_requires_same_preparation
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_freeze_requires_same_preparation[False-synaptic_summary-terminal_slice-in_vivo] _
+tests/unit/test_full_network_domain.py:44: in test_freeze_requires_same_preparation
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________________ test_nonfit_ephys_uses[pilot] _________________________
+tests/unit/test_full_network_domain.py:55: in test_nonfit_ephys_uses
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________________ test_nonfit_ephys_uses[preprocess] ______________________
+tests/unit/test_full_network_domain.py:55: in test_nonfit_ephys_uses
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________________ test_nonfit_ephys_uses[calibrate] _______________________
+tests/unit/test_full_network_domain.py:55: in test_nonfit_ephys_uses
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________________ test_nonfit_ephys_uses[select] ________________________
+tests/unit/test_full_network_domain.py:55: in test_nonfit_ephys_uses
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________ test_admissible_inputs_still_seal_and_score[same] _______________
+tests/unit/test_full_network_domain.py:72: in test_admissible_inputs_still_seal_and_score
+    assert score["declared_ephys_development_samples"] == int(mode == "same")
+E   KeyError: 'declared_ephys_development_samples'
+____________ test_admissible_inputs_still_seal_and_score[not_used] _____________
+tests/unit/test_full_network_domain.py:72: in test_admissible_inputs_still_seal_and_score
+    assert score["declared_ephys_development_samples"] == int(mode == "same")
+E   KeyError: 'declared_ephys_development_samples'
+____________ test_admissible_inputs_still_seal_and_score[behavior] _____________
+tests/unit/test_full_network_domain.py:72: in test_admissible_inputs_still_seal_and_score
+    assert score["declared_ephys_development_samples"] == int(mode == "same")
+E   KeyError: 'declared_ephys_development_samples'
+_________________ test_recheck_unconsumed_legacy_paths[issue] __________________
+tests/unit/test_full_network_domain.py:90: in test_recheck_unconsumed_legacy_paths
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________________ test_recheck_unconsumed_legacy_paths[seal] __________________
+tests/unit/test_full_network_domain.py:90: in test_recheck_unconsumed_legacy_paths
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________ test_recheck_unconsumed_legacy_paths[unblind] _________________
+tests/unit/test_full_network_domain.py:90: in test_recheck_unconsumed_legacy_paths
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________________ test_recheck_unconsumed_legacy_paths[direct] _________________
+tests/unit/test_full_network_domain.py:90: in test_recheck_unconsumed_legacy_paths
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_domain.py::test_freeze_requires_same_preparation[True-spontaneous-in_vivo-terminal_slice]
+FAILED tests/unit/test_full_network_domain.py::test_freeze_requires_same_preparation[True-spontaneous-terminal_slice-in_vivo]
+FAILED tests/unit/test_full_network_domain.py::test_freeze_requires_same_preparation[True-passive_intrinsic-in_vivo-terminal_slice]
+FAILED tests/unit/test_full_network_domain.py::test_freeze_requires_same_preparation[True-passive_intrinsic-terminal_slice-in_vivo]
+FAILED tests/unit/test_full_network_domain.py::test_freeze_requires_same_preparation[True-spike_threshold-in_vivo-terminal_slice]
+FAILED tests/unit/test_full_network_domain.py::test_freeze_requires_same_preparation[True-spike_threshold-terminal_slice-in_vivo]
+FAILED tests/unit/test_full_network_domain.py::test_freeze_requires_same_preparation[True-fi_response-in_vivo-terminal_slice]
+FAILED tests/unit/test_full_network_domain.py::test_freeze_requires_same_preparation[True-fi_response-terminal_slice-in_vivo]
+FAILED tests/unit/test_full_network_domain.py::test_freeze_requires_same_preparation[True-synaptic_current-in_vivo-terminal_slice]
+FAILED tests/unit/test_full_network_domain.py::test_freeze_requires_same_preparation[True-synaptic_current-terminal_slice-in_vivo]
+FAILED tests/unit/test_full_network_domain.py::test_freeze_requires_same_preparation[True-synaptic_events-in_vivo-terminal_slice]
+FAILED tests/unit/test_full_network_domain.py::test_freeze_requires_same_preparation[True-synaptic_events-terminal_slice-in_vivo]
+FAILED tests/unit/test_full_network_domain.py::test_freeze_requires_same_preparation[True-synaptic_summary-in_vivo-terminal_slice]
+FAILED tests/unit/test_full_network_domain.py::test_freeze_requires_same_preparation[True-synaptic_summary-terminal_slice-in_vivo]
+FAILED tests/unit/test_full_network_domain.py::test_freeze_requires_same_preparation[False-spontaneous-in_vivo-terminal_slice]
+FAILED tests/unit/test_full_network_domain.py::test_freeze_requires_same_preparation[False-spontaneous-terminal_slice-in_vivo]
+FAILED tests/unit/test_full_network_domain.py::test_freeze_requires_same_preparation[False-passive_intrinsic-in_vivo-terminal_slice]
+FAILED tests/unit/test_full_network_domain.py::test_freeze_requires_same_preparation[False-passive_intrinsic-terminal_slice-in_vivo]
+FAILED tests/unit/test_full_network_domain.py::test_freeze_requires_same_preparation[False-spike_threshold-in_vivo-terminal_slice]
+FAILED tests/unit/test_full_network_domain.py::test_freeze_requires_same_preparation[False-spike_threshold-terminal_slice-in_vivo]
+FAILED tests/unit/test_full_network_domain.py::test_freeze_requires_same_preparation[False-fi_response-in_vivo-terminal_slice]
+FAILED tests/unit/test_full_network_domain.py::test_freeze_requires_same_preparation[False-fi_response-terminal_slice-in_vivo]
+FAILED tests/unit/test_full_network_domain.py::test_freeze_requires_same_preparation[False-synaptic_current-in_vivo-terminal_slice]
+FAILED tests/unit/test_full_network_domain.py::test_freeze_requires_same_preparation[False-synaptic_current-terminal_slice-in_vivo]
+FAILED tests/unit/test_full_network_domain.py::test_freeze_requires_same_preparation[False-synaptic_events-in_vivo-terminal_slice]
+FAILED tests/unit/test_full_network_domain.py::test_freeze_requires_same_preparation[False-synaptic_events-terminal_slice-in_vivo]
+FAILED tests/unit/test_full_network_domain.py::test_freeze_requires_same_preparation[False-synaptic_summary-in_vivo-terminal_slice]
+FAILED tests/unit/test_full_network_domain.py::test_freeze_requires_same_preparation[False-synaptic_summary-terminal_slice-in_vivo]
+FAILED tests/unit/test_full_network_domain.py::test_nonfit_ephys_uses[pilot]
+FAILED tests/unit/test_full_network_domain.py::test_nonfit_ephys_uses[preprocess]
+FAILED tests/unit/test_full_network_domain.py::test_nonfit_ephys_uses[calibrate]
+FAILED tests/unit/test_full_network_domain.py::test_nonfit_ephys_uses[select]
+FAILED tests/unit/test_full_network_domain.py::test_admissible_inputs_still_seal_and_score[same]
+FAILED tests/unit/test_full_network_domain.py::test_admissible_inputs_still_seal_and_score[not_used]
+FAILED tests/unit/test_full_network_domain.py::test_admissible_inputs_still_seal_and_score[behavior]
+FAILED tests/unit/test_full_network_domain.py::test_recheck_unconsumed_legacy_paths[issue]
+FAILED tests/unit/test_full_network_domain.py::test_recheck_unconsumed_legacy_paths[seal]
+FAILED tests/unit/test_full_network_domain.py::test_recheck_unconsumed_legacy_paths[unblind]
+FAILED tests/unit/test_full_network_domain.py::test_recheck_unconsumed_legacy_paths[direct]
+39 failed in 1.41s
