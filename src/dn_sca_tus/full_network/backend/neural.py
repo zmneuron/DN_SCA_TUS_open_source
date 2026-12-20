@@ -5,6 +5,8 @@ from functools import lru_cache
 import gzip
 import hashlib
 import json
+import math
+from numbers import Integral, Real
 from pathlib import Path
 import subprocess
 import tempfile
@@ -58,15 +60,28 @@ def _library():
     lib.neural_dose.argtypes = [ptr,ptr]
     lib.neural_events.argtypes = [ptr,ptr,ptr]
     lib.neural_state.argtypes = [ptr,integer,ptr]
-    lib.neural_inject.argtypes = [ptr, integer, integer, integer, real]
-    lib.neural_inject.restype = integer
+    for name in ("neural_events", "neural_state", "neural_free", "neural_dose"):
+        getattr(lib, name).restype = None
     return lib
 
 
+def _finite(value):
+    return isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def _integer(value, name, lower, stop):
+    if isinstance(value, bool) or not isinstance(value, Integral) or not lower <= value < stop:
+        raise ValueError(f"{name} must be an integer in [{lower},{stop})")
+    return int(value)
+
+
 def _ticks(ms, dt):
-    if not np.isfinite(ms) or ms <= 0 or not np.isclose(ms/dt,round(ms/dt),rtol=0,atol=1e-8):
+    if not _finite(ms) or ms <= 0 or not _finite(dt) or dt <= 0 or ms/dt >= 2**31:
+        raise ValueError("invalid or unrepresentable time in ms")
+    ticks = round(ms/dt)
+    if ticks < 1 or not math.isclose(ms/dt, ticks, rel_tol=0, abs_tol=1e-8):
         raise ValueError(f"{ms} ms must be a positive integer multiple of {dt} ms")
-    return round(ms/dt)
+    return ticks
 
 
 class NeuralCircuit:
@@ -74,24 +89,27 @@ class NeuralCircuit:
     population_names = POPULATIONS
 
     def __init__(self, seed=1, mode="MP", dt_ms=.1, exchange_ms=.5, overrides=None,
-                 stance_fraction=None, swing_burst=None, intrinsic_overrides=None):
+                 stance_fraction=None, swing_burst=None, intrinsic_overrides=None, structure_seed=20261219):
         self._lib = _library()
         self._ctx = None
-        self.dt_ms = float(dt_ms)
-        if not np.isfinite(self.dt_ms) or not 0 < self.dt_ms <= .25:
+        if not _finite(dt_ms) or not 0 < dt_ms <= .25:
             raise ValueError("neural dt_ms must be within (0,0.25]")
+        self.dt_ms = float(dt_ms)
         self._nstep = _ticks(exchange_ms,self.dt_ms)
         self.exchange_ms = float(exchange_ms)
         self.mode = mode
         self._tick = 0
-        self.seed = int(seed)
+        self.seed = _integer(seed, "seed", 0, 2**64)
+        self.structure_seed = _integer(structure_seed, "structure_seed", 0, 2**64)
         par = json.loads((HERE/"neural_parameters.json").read_text(encoding="utf-8"))
         self.population_sizes = np.array([par["populations"][g][0] for g in POPULATIONS],dtype=int)
         self.starts = np.r_[0,np.cumsum(self.population_sizes)]
         self.cells = []
         self._lookup = {}
         ips, fps = [], []
-        initial_rng, structure_rng = [np.random.default_rng(s) for s in np.random.SeedSequence(seed).spawn(2)]
+        # Retain historical stream numbers. Seeds for cell dynamics no longer resample edges.
+        initial_rng = np.random.default_rng(np.random.SeedSequence(self.seed, spawn_key=(0,)))
+        structure_rng = np.random.default_rng(np.random.SeedSequence(self.structure_seed, spawn_key=(1,)))
         intrinsic_overrides = dict(intrinsic_overrides or {})
         unknown_intrinsic = set(intrinsic_overrides) - set(POPULATIONS)
         if unknown_intrinsic:
@@ -102,7 +120,13 @@ class NeuralCircuit:
             unknown_fields = set(fields) - set(INTRINSIC_FIELD_INDEX)
             if unknown_fields:
                 raise ValueError(f"Unknown intrinsic override field: {sorted(unknown_fields)}")
-            if not all(np.isfinite(float(value)) for value in fields.values()):
+            if fields and population in ("Ia", "Skin"):
+                raise ValueError("membrane overrides cannot be applied to a phase encoder")
+            if "oscillator_gain_pA" in fields and population not in ("SpIN", "MN", "MF_L"):
+                raise ValueError(f"no oscillator current at {population}")
+            if "tau_mf_slow_ms" in fields and population != "Lat_E_L":
+                raise ValueError(f"no slow conductance at {population}")
+            if not all(_finite(value) for value in fields.values()):
                 raise ValueError(f"Non-finite intrinsic override for {population}")
         lat_index = POPULATIONS.index("Lat_E_L")
         candidate = set(structure_rng.choice(self.population_sizes[lat_index],64,replace=False).tolist())
@@ -116,6 +140,8 @@ class NeuralCircuit:
                 raise ValueError(f"Invalid cell constants: {g}")
             if "init_mV" in intrinsic_overrides.get(g, {}) and not min(reset, el) <= init_override < th:
                 raise ValueError(f"Invalid initial membrane potential override: {g}")
+            if g not in ("Ia", "Skin"):
+                _ticks(ref, self.dt_ms)
             self._lookup[g]=np.arange(self.starts[kind],self.starts[kind+1])
             for loc in range(n):
                 limb=muscle=-1
@@ -128,7 +154,10 @@ class NeuralCircuit:
                 ibias=bias*(1+initial_rng.uniform(-par["bias_relative_spread"],par["bias_relative_spread"]))
                 if g=="MN":
                     ibias=bias + (3.5-loc%8)*par["mn_rheobase_spread_pA"]/3.5
-                init=initial_rng.uniform(min(reset,el),th) if "init_mV" not in intrinsic_overrides.get(g, {}) else init_override
+                # Always consume the same draw, including when this cell is clamped at t=0.
+                init=initial_rng.uniform(min(reset,el),th)
+                if "init_mV" in intrinsic_overrides.get(g, {}):
+                    init=init_override
                 driver=gain
                 if g in ("Ia","Skin"):
                     spec=par["afferent_encoder"][g]
@@ -173,6 +202,8 @@ class NeuralCircuit:
                         elif mapping!="all":raise ValueError(f"Unknown mask {mapping}")
                         choices=choices[choices!=j]
                         pre.extend(structure_rng.choice(choices,count,replace=False));post.extend([j]*count)
+                if not _finite(overrides.get(name,weight)):
+                    raise ValueError(f"Invalid projection weight {name}")
                 weight=float(overrides.get(name,weight))
                 if not 0<=weight<=100 or not np.isfinite(weight) or rec<0 or fac<0 or not 0<=U<=1 or not 0<=x0<=1:
                     raise ValueError(f"Invalid projection parameters {name}")
@@ -193,11 +224,14 @@ class NeuralCircuit:
         self._units=np.zeros((4,4,8))
         self.population_counts=np.zeros(len(POPULATIONS),np.int64)
         arrays=(self._ip,self._fp,self._offset,self._edge4,self._paths,self.population_counts,self._input,self._motor,self._units)
-        self._ctx=self._lib.neural_new(len(self.cells),len(self.pathways),int(self.edges[:,3].max())+2,
+        self._nslots = max(int(self.edges[:,3].max()) + 2, self._nstep + 1)
+        if self._nslots >= 2**31 or self._nslots * len(self.cells) * 4 >= 2**31:
+            raise ValueError("time grid exceeds the backend queue index range")
+        self._ctx=self._lib.neural_new(len(self.cells),len(self.pathways),self._nslots,
                                       self.dt_ms,par["slow_rate_tau_ms"],par["rate_filter_initial_Hz"],*[v.ctypes.data for v in arrays])
         if not self._ctx:raise MemoryError("Cannot allocate spiking network")
         io=par["io_escape"]
-        if not self._lib.neural_set_io_escape(self._ctx,seed,io["lambda0_per_ms"],io["tau_voltage_mV"]):
+        if not self._lib.neural_set_io_escape(self._ctx,self.seed,io["lambda0_per_ms"],io["tau_voltage_mV"]):
             self.close()
             raise ValueError("Invalid or unallocated IO escape mechanism")
         duty=float(par["stance_fraction"] if stance_fraction is None else stance_fraction)
@@ -228,10 +262,16 @@ class NeuralCircuit:
         self._input[4:20]=np.asarray(spindle).reshape(16)
         self._input[20:24]=load
         self._input[24:28]=0 if shear is None else shear
-        if not np.isfinite(self._input).all() or not 0<=engagement<=1:
+        if not np.isfinite(self._input).all() or not _finite(engagement) or not 0<=engagement<=1:
             raise ValueError("Invalid neural inputs")
         if not self._ctx: raise RuntimeError("Closed circuit")
-        if not self._lib.neural_advance(self._ctx,self._nstep,MODES[self.mode],float(engagement)):
+        if self._tick + self._nstep + self._nslots >= 2**31:
+            raise OverflowError("tick exceeds native event clock range")
+        ok = self._lib.neural_advance(self._ctx,self._nstep,MODES[self.mode],float(engagement))
+        if ok != 1:
+            self.close()
+            if ok < 0:
+                raise FloatingPointError("non-finite neural state")
             raise MemoryError("Cannot save spike events")
         self._tick+=self._nstep
         return self._motor.astype(np.int32)
@@ -255,7 +295,8 @@ class NeuralCircuit:
         return dict(zip(("native_arrived_peak_sum_nS","delivered_peak_sum_nS","delivered_alpha_area_nS_ms"),map(float,a)))
 
     def state(self,gid):
-        if not self._ctx or not 0<=gid<len(self.cells): raise ValueError("Invalid gid or circuit")
+        if not self._ctx: raise RuntimeError("Closed circuit")
+        gid = _integer(gid, "gid", 0, len(self.cells))
         out=np.empty(7)
         self._lib.neural_state(self._ctx,int(gid),out.ctypes.data)
         if self.cells[gid]["population"] in ("Ia","Skin"):
@@ -264,14 +305,22 @@ class NeuralCircuit:
 
     def inject(self, population, local_id, ticks_ahead, receptor, weight):
         """Inject one future conductance event into a named population."""
+        if not self._ctx:
+            raise RuntimeError("Closed circuit")
         if population not in self._lookup:
             raise ValueError(f"unknown population: {population}")
-        if not 0 <= int(local_id) < len(self._lookup[population]):
-            raise ValueError("local_id outside population")
-        if receptor not in range(len(PORTS)):
-            raise ValueError("receptor outside registered port range")
-        gid = int(self._lookup[population][int(local_id)])
-        if not self._lib.neural_inject(self._ctx, gid, int(ticks_ahead), int(receptor), float(weight)):
+        if population in ("Ia", "Skin"):
+            raise ValueError("phase encoders have no conductance receptors")
+        local_id = _integer(local_id, "local_id", 0, len(self._lookup[population]))
+        ticks_ahead = _integer(ticks_ahead, "ticks_ahead", 1, self._nslots)
+        receptor = _integer(receptor, "receptor", 0, len(PORTS))
+        if ((PORTS[receptor] == "SLOW" and population != "Lat_E_L") or
+                (PORTS[receptor] == "LATIN" and population != "VL_R")):
+            raise ValueError(f"unsupported receptor {PORTS[receptor]} at {population}")
+        if not _finite(weight) or weight < 0:
+            raise ValueError("weight must be a finite nonnegative conductance in nS")
+        gid = int(self._lookup[population][local_id])
+        if not self._lib.neural_inject(self._ctx, gid, ticks_ahead, receptor, float(weight)):
             raise ValueError("future conductance event was rejected")
         return gid
 
@@ -283,18 +332,7 @@ class NeuralCircuit:
 
     def inject_conductance(self, population, local_id, ticks_ahead, receptor, weight):
         """Queue one future conductance event without changing graph weights."""
-        if population not in self._lookup:
-            raise ValueError(f"Unknown population {population}")
-        gids = self._lookup[population]
-        if not 0 <= int(local_id) < len(gids):
-            raise ValueError("local_id is outside the population")
-        if not self._ctx:
-            raise RuntimeError("Closed circuit")
-        ok = self._lib.neural_inject(
-            self._ctx, int(gids[int(local_id)]), int(ticks_ahead), int(receptor), float(weight)
-        )
-        if not ok:
-            raise ValueError("conductance event could not be queued")
+        return self.inject(population, local_id, ticks_ahead, receptor, weight)
 
     def export_graph(self,directory):
         """Resolve all seed-specific identities, numerical constants, addresses, and port labels."""

@@ -29,6 +29,8 @@ def run_route_controls(
 ) -> dict[str, object]:
     """Run sham and three route controls with identical numerical settings."""
 
+    if condition_name not in {"H_TUS","D_TUS"}:
+        raise ValueError("select the active condition for route controls")
     runner = FullNetworkRunner(
         manifest,
         seed=seed,
@@ -52,7 +54,8 @@ def run_route_controls(
                 ROUTE_TARGETS[route],
             )
             kwargs["tus_gain_nS_per_pa"] = gain_nS_per_pa
-        receipt = runner.run(condition_name, **kwargs)
+        label = condition_name if route != "sham" else condition_name[0] + "_sham"
+        receipt = runner.run(label, **kwargs)
         receipts[route] = {
             **receipt.__dict__,
             "terminal_dose": dict(receipt.terminal_dose),

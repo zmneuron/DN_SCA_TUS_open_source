@@ -170,11 +170,13 @@ int neural_advance(Net *c,int nsteps,int mode,double engagement) {
             v[4]=dec[2]*v[4]+dec[3]*v[3];v[3]*=dec[2];
             double ge=v[2];
             if(kind==LAT){v[5]+=ep*a[2];v[6]=dec[4]*v[6]+dec[5]*v[5];v[5]*=dec[4];ge+=v[6];}
+            if(!isfinite(ge) || !isfinite(v[4]))return -1;
             if(c->refr[i]){c->refr[i]--;continue;}
             double current=p[6];
             if(kind==MN||kind==SPIN||kind==MF)current+=p[11]*rhythm[4*limb+muscle];
             double old=v[0];
             v[0]+=dt/p[0]*(p[1]*(p[2]-old)+current-ge*old+v[4]*(-80.-old));
+            if(!isfinite(v[0]))return -1;
             int fire=v[0]>=p[3];
             if(kind==IO && c->io_rng){
                 double lambda=c->io_lambda*exp((v[0]-p[3])/c->io_slope);
@@ -204,7 +206,12 @@ void neural_state(Net *c,int gid,double *out){memcpy(out,c->state+7*gid,7*sizeof
 void neural_dose(Net *c,double *out){out[0]=c->impulse_in;out[1]=c->impulse_out;out[2]=c->g_lat_area;}
 /* Isolated receiver assay entry point; the closed-loop runner only calls advance(). */
 int neural_inject(Net *c,int gid,int ticks_ahead,int receptor,double weight){
-    if(gid<0||gid>=c->n||ticks_ahead<1||ticks_ahead>=c->nslots||receptor<0||receptor>3||!isfinite(weight)||weight<0)return 0;
-    size_t slot=(size_t)((c->tick+ticks_ahead)%c->nslots)*c->n*4;
-    c->queue[slot+4*gid+receptor]+=weight;return 1;
+    if(!c||gid<0||gid>=c->n||ticks_ahead<1||ticks_ahead>=c->nslots||receptor<0||receptor>3||!isfinite(weight)||weight<0)return 0;
+    int kind=c->ip[NIP*gid];
+    if(kind==IA||kind==SKIN||(receptor==SLOW&&kind!=LAT)||(receptor==LATIN&&kind!=VL))return 0;
+    size_t slot=(((size_t)c->tick+ticks_ahead)%c->nslots)*c->n*4;
+    double *value=c->queue+slot+4*gid+receptor;
+    if(!isfinite(*value+weight))return 0;
+    *value+=weight;
+    return 1;
 }

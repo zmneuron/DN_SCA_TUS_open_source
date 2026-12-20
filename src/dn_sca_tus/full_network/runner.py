@@ -8,18 +8,21 @@ not represent a measured number of cells in an individual mouse.  Strict mode
 keeps the manifest/backend identity check enabled for future edits.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, asdict
+from hashlib import sha256
 from pathlib import Path
 import json
 from typing import Callable, Mapping, Sequence
 
 import numpy as np
 
-from .backend import NeuralCircuit, PORTS
+from .backend import NeuralCircuit
+from .backend.neural import _integer, _ticks
+from .contract import validate_manifest, verify_backend
 from .behavior import summarize_behavior
 from .conditions import assert_same_scaffold, make_condition_run
 from .spec import FullNetworkManifest
-from .tus import AcousticExposure, pulse_overlap_fraction
+from .tus import AcousticExposure, ExposureSchedule
 
 
 @dataclass(frozen=True)
@@ -45,6 +48,18 @@ class RunReceipt:
     tus_active_time_fraction: float
     tus_active_fraction: float
     evidence_label: str
+    graph: Mapping[str, object]
+    spike_sha256: str
+    dt_ms: float
+    exchange_ms: float
+    mode: str
+    exposure_delivery: Mapping[str, object]
+    population_spike_counts: Mapping[str, int]
+    overrides: Mapping[str, object]
+    external_input_sha256: str
+    terminal_readout: str = "Lat_E_L_to_VL_R_conductance_not_acoustic_dose"
+    biological_validation: bool = False
+    animal_count: int = 0
 
 
 @dataclass(frozen=True)
@@ -69,72 +84,48 @@ class FullNetworkRunner:
         self,
         manifest: FullNetworkManifest,
         *,
-        seed: int = 20261219,
+        seed: int | None = None,
         mode: str = "MP",
-        dt_ms: float = 0.1,
+        dt_ms: float | None = None,
         exchange_ms: float = 0.5,
-        strict: bool = False,
+        strict: bool = True,
         disease_overrides: Mapping[str, float] | None = None,
         disease_profiles: Mapping[str, DiseaseProfile] | None = None,
     ) -> None:
-        manifest.validate()
+        validate_manifest(manifest)
         assert_same_scaffold(manifest)
         self.manifest = manifest
-        self.seed = int(seed)
+        self.seed = _integer(manifest.seed if seed is None else seed, "seed", 0, 2**64)
         self.mode = mode
+        dt_ms = manifest.dt_ms if dt_ms is None else dt_ms
+        self.ticks_per_block = _ticks(exchange_ms,dt_ms)
         self.dt_ms = float(dt_ms)
         self.exchange_ms = float(exchange_ms)
-        self.strict = bool(strict)
+        # Keep the old keyword for callers. No entry point can bypass graph checks.
+        self.strict = True
         self.disease_overrides = dict(disease_overrides or {})
         self.disease_profiles = dict(disease_profiles or {})
+        if set(self.disease_profiles) - {"SCA_unspecified"}:
+            raise ValueError("no subtype profile has passed the measurement gate")
+        for profile in self.disease_profiles.values():
+            if not profile.name.strip() or profile.evidence_label != "hypothesis":
+                raise ValueError("only explicitly labelled hypothesis profiles are allowed")
 
-    def _backend(
-        self,
-        overrides: Mapping[str, float],
-        intrinsic_overrides: Mapping[str, Mapping[str, float]] | None = None,
-    ) -> NeuralCircuit:
-        backend = NeuralCircuit(
-            seed=self.seed,
-            mode=self.mode,
-            dt_ms=self.dt_ms,
-            exchange_ms=self.exchange_ms,
-            overrides=overrides,
-            intrinsic_overrides=intrinsic_overrides,
-        )
-        registered_edges = sum(
-            pathway["n_edges"]
-            for pathway in backend.pathways
-            if pathway["source_type"] == "registered_BSB_scaffold"
-        )
-        manifest_core = [
-            (pathway.source, pathway.target, pathway.edge_count)
-            for pathway in self.manifest.pathways
-            if pathway.source_status == "registered_BSB_scaffold"
-        ]
-        backend_core = [
-            (pathway["source"], pathway["target"], pathway["n_edges"])
-            for pathway in backend.pathways
-            if pathway["source_type"] == "registered_BSB_scaffold"
-        ]
-        manifest_pairs = sorted((pathway.source, pathway.target) for pathway in self.manifest.pathways)
-        backend_pairs = sorted((pathway["source"], pathway["target"]) for pathway in backend.pathways)
-        if self.strict and (
-            len(backend.cells) != self.manifest.total_cells
-            or len(backend.pathways) != len(self.manifest.pathways)
-            or registered_edges != self.manifest.registered_core_edges
-            or backend_core != manifest_core
-            or backend_pairs != manifest_pairs
-        ):
+    def _backend(self, overrides, intrinsic_overrides=None):
+        backend = NeuralCircuit(seed=self.seed, structure_seed=self.manifest.seed, mode=self.mode,
+                                dt_ms=self.dt_ms, exchange_ms=self.exchange_ms, overrides=overrides,
+                                intrinsic_overrides=intrinsic_overrides)
+        try:
+            backend.verified_graph = verify_backend(self.manifest,backend,overrides)
+        except Exception:
             backend.close()
-            raise RuntimeError(
-                "dynamic backend does not match manifest "
-                f"(cells {len(backend.cells)}/{self.manifest.total_cells}, "
-                f"pathways {len(backend.pathways)}/{len(self.manifest.pathways)}, "
-                f"registered edges {registered_edges}/{self.manifest.registered_core_edges})"
-            )
+            raise
         return backend
 
-    def run(
+    def run(self, condition_name: str, **kwargs) -> RunReceipt:
+        return self.run_raw(condition_name, **kwargs)[0]
+
+    def run_raw(
         self,
         condition_name: str,
         *,
@@ -145,120 +136,75 @@ class FullNetworkRunner:
         behavior_events: Sequence[Mapping[str, object]] = (),
         tus_route_override: str | None = None,
         output: str | Path | None = None,
-    ) -> RunReceipt:
+    ) -> tuple[RunReceipt, dict]:
+        """Run one verified condition, with the event train available for independent replay."""
         condition = make_condition_run(self.manifest, condition_name)
-        if duration_ms <= 0 or not np.isfinite(duration_ms):
-            raise ValueError("duration_ms must be finite and positive")
-        if tus_gain_nS_per_pa < 0 or not np.isfinite(tus_gain_nS_per_pa):
-            raise ValueError("tus_gain_nS_per_pa must be finite and non-negative")
-        tus_route = tus_route_override or condition.tus_route
-        if tus_route not in {route.route for route in self.manifest.tus_routes}:
-            raise ValueError("unknown TUS route override")
-        if exposure is not None and exposure.route != tus_route:
-            raise ValueError("acoustic exposure route does not match condition route")
-        if tus_route == "sham" and exposure is not None:
-            raise ValueError("sham condition cannot receive an acoustic exposure")
-        if exposure is not None:
-            if (
-                not np.isfinite(exposure.pressure_pa)
-                or exposure.pressure_pa < 0
-                or not np.isfinite(exposure.carrier_frequency_khz)
-                or exposure.carrier_frequency_khz <= 0
-                or not np.isfinite(exposure.pulse_repetition_hz)
-                or exposure.pulse_repetition_hz <= 0
-                or not np.isfinite(exposure.duty_cycle)
-                or not 0 < exposure.duty_cycle <= 1
-            ):
-                raise ValueError("invalid acoustic exposure")
-        profile = self.disease_profiles.get(condition.disease_profile)
-        overrides = dict(condition.parameter_overrides) if condition.name.startswith("D_") else {}
-        overrides.update(self.disease_overrides if condition.name.startswith("D_") else {})
-        intrinsic_overrides = {}
-        if profile is not None and condition.name.startswith("D_"):
-            overrides = dict(profile.pathway_overrides)
-            overrides.update(self.disease_overrides)
-            overrides.update(condition.parameter_overrides)
-            intrinsic_overrides = dict(profile.intrinsic_overrides or {})
-        backend = self._backend(overrides, intrinsic_overrides)
+        n_blocks = _ticks(duration_ms, self.exchange_ms)
+        if n_blocks*self.ticks_per_block >= 2**31:
+            raise ValueError("duration exceeds the event clock range")
+        route = condition.tus_route if tus_route_override is None else tus_route_override
+        routes = {r.route:r for r in self.manifest.tus_routes}
+        if route not in routes or (route == "sham") != condition.name.endswith("_sham"):
+            raise ValueError("unknown route or sham/TUS mismatch")
+        schedule = ExposureSchedule(routes[route], exposure, tus_gain_nS_per_pa, self.dt_ms,
+                                    self.ticks_per_block, n_blocks)
+        disease = condition.name.startswith("D_")
+        profile = self.disease_profiles.get(condition.disease_profile) if disease else None
+        overrides = dict(profile.pathway_overrides) if profile else {}
+        intrinsic = dict(profile.intrinsic_overrides or {}) if profile else {}
+        if disease:
+            for source in (self.disease_overrides, condition.parameter_overrides):
+                if any(key in overrides and overrides[key]!=value for key,value in source.items()):
+                    raise ValueError("conflicting disease overrides")
+                overrides.update(source)
+        hypothesis = bool(overrides or any(intrinsic.values()))
+        if output is not None and Path(output).exists():
+            raise FileExistsError(output)
+        behavior = asdict(summarize_behavior(behavior_events))
+        backend = self._backend(overrides, intrinsic)
+        inputs = sha256()
         try:
-            n_blocks = int(round(duration_ms / self.exchange_ms))
-            if not np.isclose(n_blocks * self.exchange_ms, duration_ms, rtol=0.0, atol=1e-9):
-                raise ValueError("duration_ms must be an integer multiple of exchange_ms")
-            route_targets = {
-                route.route: route.target_populations
-                for route in self.manifest.tus_routes
-            }.get(tus_route, ())
-            if exposure is not None and exposure.target_population not in route_targets:
-                raise ValueError("acoustic exposure target is not in the selected TUS route")
-            targets = (exposure.target_population,) if exposure is not None else route_targets
-            tus_active_blocks = 0
-            tus_active_fraction = 0.0
+            zero = (np.zeros(4), 0., np.zeros((4,4)), np.zeros(4))
             for block in range(n_blocks):
-                phase = np.zeros(4, dtype=float)
-                engagement = 0.0
-                spindle = np.zeros((4, 4), dtype=float)
-                load = np.zeros(4, dtype=float)
-                if input_provider is not None:
-                    phase, engagement, spindle, load = input_provider(block * self.exchange_ms)
-                overlap_fraction = (
-                    pulse_overlap_fraction(block * self.exchange_ms, self.exchange_ms, exposure)
-                    if exposure is not None
-                    else 0.0
-                )
-                tus_active = overlap_fraction > 0
-                if tus_active:
-                    tus_active_blocks += 1
-                tus_active_fraction += overlap_fraction
-                if tus_active and tus_gain_nS_per_pa > 0:
-                    weight = float(exposure.pressure_pa * tus_gain_nS_per_pa * overlap_fraction)
-                    for target in targets:
-                        if target not in backend._lookup:
-                            continue
-                        for local_id in range(len(backend._lookup[target])):
-                            backend.inject(target, local_id, 1, PORTS.index("EX"), weight)
-                backend.advance(phase, float(engagement), spindle, load)
-            spike_times, spike_ids = backend.spikes()
+                args = input_provider(block*self.exchange_ms) if input_provider is not None else zero
+                schedule.deliver(backend,block)
+                backend.advance(*args)
+                inputs.update(backend._input.astype("<f8").tobytes())
+                inputs.update(np.asarray([args[1]],dtype="<f8").tobytes())
+            delivery = schedule.receipt()
+            times, gids = backend.spikes()
+            events = np.column_stack((np.rint(times/self.dt_ms),gids)).astype("<i4")
+            counts = dict(zip(backend.population_names,map(int,backend.population_counts)))
+            if sum(counts.values()) != len(times):
+                raise RuntimeError("population count differs from native event count")
             receipt = RunReceipt(
-                model_id=self.manifest.model_id,
-                condition=condition.name,
-                seed=self.seed,
-                duration_ms=float(duration_ms),
-                manifest_total_cells=self.manifest.total_cells,
-                dynamic_backend_cells=len(backend.cells),
-                dynamic_backend_edges=len(backend.edges),
+                model_id=self.manifest.model_id,condition=condition.name,seed=self.seed,
+                duration_ms=float(duration_ms), manifest_total_cells=self.manifest.total_cells,
+                dynamic_backend_cells=len(backend.cells),dynamic_backend_edges=len(backend.edges),
                 dynamic_backend_pathways=len(backend.pathways),
-                registered_backend_edges=sum(
-                    pathway["n_edges"]
-                    for pathway in backend.pathways
-                    if pathway["source_type"] == "registered_BSB_scaffold"
-                ),
-                backend_status=("canonical" if len(backend.cells) == self.manifest.total_cells else "backend_manifest_mismatch"),
+                registered_backend_edges=backend.verified_graph["registered_pairs"],backend_status="canonical",
                 disease_profile=condition.disease_profile,
-                disease_status=(
-                    "healthy_reference"
-                    if condition.name.startswith("H_")
-                    else "profiled_hypothesis_or_data"
-                    if profile is not None or overrides or intrinsic_overrides
-                    else "unparameterized_neutral"
-                ),
-                tus_route=tus_route,
-                tus_gain_nS_per_pa=float(tus_gain_nS_per_pa),
-                n_spikes=int(len(spike_times)),
-                terminal_dose=backend.terminal_dose(),
-                behavior=summarize_behavior(behavior_events).__dict__,
-                tus_active_blocks=tus_active_blocks,
-                tus_active_time_fraction=float(tus_active_fraction / n_blocks),
-                tus_active_fraction=float(tus_active_fraction),
-                evidence_label=(
-                    profile.evidence_label
-                    if profile is not None and condition.name.startswith("D_")
-                    else "engineering_unparameterized_disease"
-                    if condition.name.startswith("D_")
-                    else "engineering"
-                ),
-            )
+                disease_status=("healthy_reference" if not disease else
+                                "profiled_hypothesis" if hypothesis else "unparameterized_neutral"),
+                tus_route=route,tus_gain_nS_per_pa=float(tus_gain_nS_per_pa),n_spikes=len(times),
+                terminal_dose=backend.terminal_dose(),behavior=behavior,
+                tus_active_blocks=delivery["active_blocks"],tus_active_time_fraction=delivery["active_time_fraction"],
+                tus_active_fraction=delivery["effective_blocks"],
+                evidence_label=("engineering" if not disease else
+                                "hypothesis" if hypothesis else "engineering_unparameterized_disease"),
+                graph=backend.verified_graph,spike_sha256=sha256(events.tobytes()).hexdigest(),
+                dt_ms=self.dt_ms,exchange_ms=self.exchange_ms,mode=self.mode,exposure_delivery=delivery,
+                population_spike_counts=counts,overrides=dict(pathways=overrides,intrinsic=intrinsic,
+                    profile_name=profile.name if profile else None),external_input_sha256=inputs.hexdigest())
+            raw = dict(spike_count=len(times),duration_ms=float(duration_ms),n_cells=len(backend.cells),
+                       spike_times=times,spike_ids=gids,population_gids={
+                           name:backend.population_gids(name) for name in backend.population_names},
+                       active_tus_blocks=receipt.tus_active_blocks,active_tus_fraction=receipt.tus_active_fraction,
+                       receipt=asdict(receipt))
         finally:
             backend.close()
         if output is not None:
-            Path(output).write_text(json.dumps(receipt.__dict__, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        return receipt
+            encoded = json.dumps(asdict(receipt),indent=2,ensure_ascii=False,allow_nan=False)
+            with Path(output).open("x", encoding="utf-8") as handle:
+                handle.write(encoded+"\n")
+        return receipt,raw

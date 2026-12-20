@@ -7,12 +7,16 @@ individual acoustic fields and cellular response data are available.  It never
 changes synaptic weights or disease parameters.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, asdict
+from fractions import Fraction
+from hashlib import sha256
+import math
+import struct
 import json
 from pathlib import Path
 from typing import Mapping
 
-from .spec import TUS_ROUTES, TUSSpec
+from .spec import TUS_ROUTES, TUSSpec, finite
 
 
 @dataclass(frozen=True)
@@ -45,12 +49,18 @@ class MeasuredFieldPrior:
     evidence_label: str = "engineering_measured_field_prior"
 
     def validate(self) -> None:
+        if not all(finite(v) for v in (self.center_frequency_mhz, self.nominal_frequency_mhz,
+                                      *self.xy_output_range_mv, *self.xz_output_range_mv,
+                                      self.skull_attenuation_factor)):
+            raise ValueError("field values must be finite numbers")
         if self.center_frequency_mhz <= 0 or self.nominal_frequency_mhz <= 0:
             raise ValueError("measured frequencies must be positive")
         if len(self.xy_output_range_mv) != 2 or len(self.xz_output_range_mv) != 2:
             raise ValueError("field ranges must have two endpoints")
         if min(self.xy_output_range_mv + self.xz_output_range_mv) < 0:
             raise ValueError("field output ranges cannot be negative")
+        if any(lo > hi for lo, hi in (self.xy_output_range_mv, self.xz_output_range_mv)):
+            raise ValueError("reversed field range")
         if not 0 < self.skull_attenuation_factor <= 1:
             raise ValueError("skull attenuation factor must be in (0, 1]")
 
@@ -73,50 +83,145 @@ def load_measured_field_prior(receipt_path: str | Path) -> MeasuredFieldPrior:
     return prior
 
 
-def pulse_overlap_fraction(start_ms: float, block_ms: float, exposure: AcousticExposure) -> float:
-    """Return the fraction of one integration block inside a PRF duty window.
+# A compatibility convention for a synthetic peak gain, never an acoustic calibration.
+REFERENCE_MS = 0.5
 
-    This is an envelope calculation. The 0.48 MHz carrier is not resolved by
-    the millisecond neural integrator and remains metadata for the exposure.
-    """
 
-    values = (start_ms, block_ms, exposure.pressure_pa, exposure.carrier_frequency_khz,
+def validate_exposure(exposure: AcousticExposure) -> None:
+    values = (exposure.pressure_pa, exposure.carrier_frequency_khz,
               exposure.pulse_repetition_hz, exposure.duty_cycle)
-    if not all(float(value) == float(value) and abs(float(value)) != float("inf") for value in values):
-        raise ValueError("pulse timing values must be finite")
-    if start_ms < 0 or block_ms <= 0 or exposure.pressure_pa < 0 or exposure.carrier_frequency_khz <= 0:
-        raise ValueError("pulse timing values are invalid")
-    if exposure.pulse_repetition_hz <= 0 or not 0 < exposure.duty_cycle <= 1:
-        raise ValueError("pulse repetition and duty cycle are invalid")
-    period_ms = 1000.0 / exposure.pulse_repetition_hz
-    on_ms = exposure.duty_cycle * period_ms
-    end_ms = start_ms + block_ms
-    first_cycle = int(start_ms // period_ms) - 1
-    last_cycle = int(end_ms // period_ms) + 1
-    overlap = 0.0
-    for cycle in range(first_cycle, last_cycle + 1):
-        on_start = cycle * period_ms
-        on_end = on_start + on_ms
-        overlap += max(0.0, min(end_ms, on_end) - max(start_ms, on_start))
-    return float(min(1.0, max(0.0, overlap / block_ms)))
+    if (not all(finite(v) for v in values) or exposure.pressure_pa < 0
+            or exposure.carrier_frequency_khz <= 0 or exposure.pulse_repetition_hz <= 0
+            or not 0 < exposure.duty_cycle <= 1 or exposure.route not in TUS_ROUTES - {"sham"}
+            or not exposure.target_population):
+        raise ValueError("invalid acoustic exposure")
+
+
+def _integer_grid(dt_ms, exposure, offset=0):
+    """Integer arithmetic avoids spurious near-zero pulses at exact boundaries."""
+    period = Fraction(1000) / Fraction(str(exposure.pulse_repetition_hz))
+    width = period * Fraction(str(exposure.duty_cycle))
+    intervals = (Fraction(str(dt_ms)), period, width, Fraction(str(offset)))
+    scale = math.lcm(*(q.denominator for q in intervals))
+    return (scale, *(int(q*scale) for q in intervals))
+
+
+def _cum_on(t, period, on):
+    cycles, remainder = divmod(t, period)
+    return cycles*on + min(remainder, on)
+
+
+def pulse_overlap_fraction(start_ms: float, block_ms: float, exposure: AcousticExposure) -> float:
+    """Exact overlap of a half-open interval with a periodic envelope, ignoring the carrier."""
+    validate_exposure(exposure)
+    if not finite(start_ms) or not finite(block_ms) or start_ms < 0 or block_ms <= 0:
+        raise ValueError("invalid pulse timing values")
+    _, step, period, on, t = _integer_grid(block_ms, exposure, start_ms)
+    return (_cum_on(t+step, period, on) - _cum_on(t, period, on))/step
+
+
+class ExposureSchedule:
+    """Causal right-edge delivery, separating queued and integrated peaks per targeted cell."""
+
+    def __init__(self, spec: TUSSpec, exposure: AcousticExposure | None, gain: float,
+                 dt_ms: float, ticks_per_block: int, blocks: int):
+        if not finite(gain) or gain < 0:
+            raise ValueError("tus_gain_nS_per_pa must be finite and non-negative")
+        if exposure is None and gain != 0:
+            raise ValueError("gain requires an acoustic exposure")
+        self.exposure = exposure
+        self.gain = float(gain)
+        self.blocks, self.steps = blocks, ticks_per_block
+        self.total_ticks = blocks*ticks_per_block
+        self.route = spec.route
+        self.peak = 0.
+        self.target = None
+        self.scale, self.step, self.period, self.on = 1, 1, 1, 0
+        if exposure is not None:
+            validate_exposure(exposure)
+            if spec.route != exposure.route or spec.route == "sham":
+                raise ValueError("acoustic exposure route does not match selected TUS route")
+            if exposure.target_population not in spec.target_populations:
+                raise ValueError("acoustic exposure target is not in the selected TUS route")
+            self.target = exposure.target_population
+            self.peak = float(exposure.pressure_pa)*self.gain
+            if not finite(self.peak):
+                raise ValueError("non-finite synthetic drive")
+            self.scale, self.step, self.period, self.on, _ = _integer_grid(dt_ms, exposure)
+        self.active_blocks = 0
+        self.scheduled = 0
+        self.on_ticks = 0
+        self.pending = 0.
+        self.peaks = []
+        self.hasher = sha256()
+
+    def deliver(self, backend, block: int):
+        if self.exposure is None:
+            return
+        first = block*self.steps
+        if backend._tick != first:
+            raise RuntimeError("exposure and neural clocks disagree")
+        total = _cum_on(first*self.step, self.period, self.on)
+        end = _cum_on((first+self.steps)*self.step, self.period, self.on)
+        if end == total:
+            return
+        self.on_ticks += end-total
+        self.active_blocks += 1
+        if not self.peak:
+            return
+        count = len(backend.population_gids(self.target))
+        for future in range(1,self.steps+1):
+            tick = first+future
+            current = _cum_on(tick*self.step, self.period, self.on)
+            width = current-total
+            total = current
+            if width <= 0:
+                continue
+            weight = self.peak*(width/self.scale)/REFERENCE_MS
+            if not finite(weight) or weight <= 0:
+                raise ValueError("unrepresentable per-step gain")
+            for local_id in range(count):
+                backend.inject(self.target, local_id, future, 0, weight)
+            self.hasher.update(struct.pack("<qd", tick, weight))
+            self.scheduled += 1
+            self.peaks.append(weight)
+            if tick == self.total_ticks:
+                self.pending = weight
+
+    def receipt(self):
+        expected = _cum_on(self.total_ticks*self.step,self.period,self.on)
+        if self.on_ticks != expected:
+            raise RuntimeError("incomplete exposure schedule")
+        total = math.fsum(self.peaks)
+        return dict(route=self.route, target_population=self.target,
+                    exposure=asdict(self.exposure) if self.exposure else None,
+                    status=("sham" if self.route == "sham" else "missing_no_drive" if self.exposure is None
+                            else "synthetic_zero_drive" if not self.peak else "synthetic_excitatory_conductance"),
+                    pressure_calibrated=False, carrier_resolved=False, biological_validation=False,
+                    reference_ms=REFERENCE_MS, gain_nS_per_pa=self.gain, on_ms=expected/self.scale,
+                    active_blocks=self.active_blocks, effective_blocks=expected/(self.step*self.steps),
+                    active_time_fraction=expected/(self.step*self.total_ticks),
+                    arrival_convention="right_edge_first_response_next_step", scheduled_events_per_cell=self.scheduled,
+                    pending_events_per_cell=int(self.pending>0), pending_peak_nS_per_cell=self.pending,
+                    scheduled_peak_sum_nS_per_cell=total, integrated_peak_sum_nS_per_cell=math.fsum(
+                        self.peaks[:-1]) if self.pending else total,
+                    tick_peak_sha256=self.hasher.hexdigest())
 
 
 def apply_transfer(spec: TUSSpec, exposure: AcousticExposure | None, populations: Mapping[str, int]) -> TransferOutput:
     if spec.route not in TUS_ROUTES:
         raise ValueError(f"unknown TUS route: {spec.route}")
     if spec.route == "sham":
+        if exposure is not None:
+            raise ValueError("sham cannot carry an exposure")
         return TransferOutput(spec.route, {}, {}, spec.evidence_tier)
     if exposure is None:
         raise ValueError(f"route {spec.route} requires an acoustic exposure")
-    if exposure.route != spec.route or exposure.target_population not in populations:
+    validate_exposure(exposure)
+    if (exposure.route != spec.route or exposure.target_population not in populations
+            or exposure.target_population not in spec.target_populations):
         raise ValueError("exposure route or target population does not match the TUS specification")
-    if exposure.pressure_pa < 0 or exposure.carrier_frequency_khz <= 0 or exposure.pulse_repetition_hz <= 0:
-        raise ValueError("invalid acoustic exposure")
-    if not 0 < exposure.duty_cycle <= 1:
-        raise ValueError("duty_cycle must be in (0, 1]")
-    # No biological gain is assumed here.  The unit transfer is a placeholder
-    # that carries the measured exposure into the model without changing graph
-    # weights.  Calibration will replace this with a fitted cell-type response.
+    # Declaration only. Exposures have no calibrated transfer into a conductance.
     return TransferOutput(
         spec.route,
         {exposure.target_population: 0.0},

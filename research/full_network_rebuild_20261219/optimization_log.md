@@ -180,3 +180,11 @@ results or synchronization settings were overwritten.
 - 分支 codex/full-network-rebuild-20261219，起点 01681125。独立工作树中的 v2 草稿、波形和动物登记接口仍未验收。3 个独立复核进程因平台用量中断，保留其代码和原始记录。使用 Python 3.10.12，PYTHONPATH=.:src，单线程数值库。
 - 已读 cycle_02/protocol.md 和 solver、cohort、replay 的事前判据。执行 python -m pytest -q tests/unit/test_full_network_contract.py tests/unit/test_full_network_runner.py tests/unit/test_full_network_spec.py，5 失败、21 通过，见 cycle_02/logs/v2_draft_before_backend.txt。保留初始 10 失败版本。独立求解器旧版 A/B/C 通过，D 为 13 项失败。
 - 执行 python scripts/research/audit_network_delivery.py --output research/full_network_rebuild_20261219/cycle_02/checks/delivery_before.json，种子 20261219，10 ms，步长 0.1 ms。六组中仅零增益通过，首个 50% 夹具在四种块长下单细胞累计峰值为 0.25、0.05、0.025、0.0125 nS，零压力仍入队。工程单位按 cycle_02/timing_contract.md。未更改原始物理测量。先修连接和随机数合同，再修投递。
+
+### 2026-12-20 01:26 UTC · 图、时钟和投递
+
+- 基于 d320ee12，在结构种子 20261219 固定配对，计算种子单独控制初始抽样和 IO。旧版本多种子会同时改变结构。v2 清单绑定 22 群实际方程、全通路地址与选择掩模。默认入口、兼容 strict=False 和交换均须验证。显式假设不能升级成实测资料。
+- 原始 HDF5 两侧的独立复核脚本为 scripts/research/audit_network_graph.py，参数 --output research/full_network_rebuild_20261219/cycle_02/checks/bsb_addresses.json。20 组逐对一致。29 个原有自连接与 448 个零权重 IO 自群地址原样保留。Golgi 未接收网络输入。网络中的 MF→PC 简化通路和颗粒细胞中继可能重复计入相同驱动，待独立消融。
+- 执行 python scripts/research/independent_network_solver.py --source WORKTREE --assays ABCD --output research/full_network_rebuild_20261219/solver/repaired_ABCD.json，独立 ODE 和离散求解、错误投递与不应期拒绝均通过。独立算法共享导出的图和初态。改动之后须按源码摘要区分验证对象。
+- 按 timing_contract.md 将每步已完成开通时长乘以合成峰值系数，0.5 ms 仅用于兼容原默认累计量。python scripts/research/audit_network_delivery.py --output research/full_network_rebuild_20261219/cycle_02/checks/delivery_repaired.json 的六组 24 个条件通过，固定步长下逐次注入、尖峰、Lat→VL 终末读数均与块长无关。末刻事件只计排队。该读数不能解释为声学剂量。
+- python -m pytest -q tests/unit/test_full_network_{spec,runner,mechanism,route_controls,contract,independent_solver}.py 为 38 项通过，另行执行 tests/unit/test_full_network_{contract,delivery}.py 为 44 项通过，两组有重叠。原日志保持在 cycle_02/logs。下一项是分群端点、短窗不可估计情况和真实输入接口。

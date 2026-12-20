@@ -14,9 +14,9 @@ from typing import Mapping
 
 import numpy as np
 
-from .backend import NeuralCircuit, PORTS
+from .runner import FullNetworkRunner, DiseaseProfile
 from .spec import FullNetworkManifest
-from .tus import AcousticExposure, pulse_overlap_fraction
+from .tus import AcousticExposure
 
 
 @dataclass(frozen=True)
@@ -75,80 +75,15 @@ def _run_state(
     dt_ms: float,
     exchange_ms: float,
 ) -> tuple[dict[str, object], dict[str, float]]:
-    if state.tus_gain_nS_per_pa < 0 or not np.isfinite(state.tus_gain_nS_per_pa):
-        raise ValueError("tus_gain_nS_per_pa must be finite and non-negative")
-    if duration_ms <= 0 or not np.isfinite(duration_ms):
-        raise ValueError("duration_ms must be finite and positive")
-    if exchange_ms <= 0 or not np.isfinite(exchange_ms):
-        raise ValueError("exchange_ms must be finite and positive")
-    if not np.isclose(round(duration_ms / exchange_ms) * exchange_ms, duration_ms, rtol=0.0, atol=1e-9):
-        raise ValueError("duration_ms must be an integer multiple of exchange_ms")
-    if state.exposure is not None and state.exposure.route != state.tus_route:
-        raise ValueError("state exposure route does not match state tus_route")
-    routes = {route.route: route for route in manifest.tus_routes}
-    if state.tus_route not in routes:
-        raise ValueError(f"unknown state TUS route: {state.tus_route}")
-    if state.tus_route == "sham" and state.exposure is not None:
-        raise ValueError("sham state cannot receive an acoustic exposure")
-    route_targets = routes[state.tus_route].target_populations
-    if state.exposure is not None:
-        if (
-            not np.isfinite(state.exposure.pressure_pa)
-            or state.exposure.pressure_pa < 0
-            or not np.isfinite(state.exposure.carrier_frequency_khz)
-            or state.exposure.carrier_frequency_khz <= 0
-            or not np.isfinite(state.exposure.pulse_repetition_hz)
-            or state.exposure.pulse_repetition_hz <= 0
-            or not np.isfinite(state.exposure.duty_cycle)
-            or not 0 < state.exposure.duty_cycle <= 1
-        ):
-            raise ValueError("invalid acoustic exposure")
-        if state.exposure.target_population not in route_targets:
-            raise ValueError("acoustic exposure target is not in the selected TUS route")
-    targets = (state.exposure.target_population,) if state.exposure is not None else route_targets
-    backend = NeuralCircuit(
-        seed=seed,
-        mode="MP",
-        dt_ms=dt_ms,
-        exchange_ms=exchange_ms,
-        overrides=state.pathway_overrides,
-        intrinsic_overrides=state.intrinsic_overrides,
-    )
-    try:
-        n_blocks = int(round(duration_ms / exchange_ms))
-        active_blocks = 0
-        active_fraction = 0.0
-        for block in range(n_blocks):
-            overlap_fraction = (
-                pulse_overlap_fraction(block * exchange_ms, exchange_ms, state.exposure)
-                if state.exposure is not None
-                else 0.0
-            )
-            tus_active = overlap_fraction > 0
-            if tus_active:
-                active_blocks += 1
-            active_fraction += overlap_fraction
-            if tus_active and state.tus_gain_nS_per_pa > 0:
-                weight = float(state.exposure.pressure_pa * state.tus_gain_nS_per_pa * overlap_fraction)
-                for target in targets:
-                    if target not in backend._lookup:
-                        continue
-                    for local_id in range(len(backend._lookup[target])):
-                        backend.inject(target, local_id, 1, PORTS.index("EX"), weight)
-            backend.advance(np.zeros(4), 0.0, np.zeros((4, 4)), np.zeros(4))
-        spike_times, spike_ids = backend.spikes()
-        return {
-            "spike_count": float(len(spike_times)),
-            "active_tus_blocks": float(active_blocks),
-            "active_tus_fraction": float(active_fraction),
-            "duration_ms": float(duration_ms),
-            "n_cells": float(len(backend.cells)),
-            "spike_times": spike_times,
-            "spike_ids": spike_ids,
-            "population_gids": {name: backend.population_gids(name) for name in backend.population_names},
-        }, backend.terminal_dose()
-    finally:
-        backend.close()
+    if any(c.parameter_overrides for c in manifest.conditions):
+        raise ValueError("explicit exchange states cannot inherit implicit disease overrides")
+    profile = DiseaseProfile(state.name,state.pathway_overrides,"hypothesis",state.intrinsic_overrides)
+    runner = FullNetworkRunner(manifest,seed=seed,dt_ms=dt_ms,exchange_ms=exchange_ms,
+                               disease_profiles={"SCA_unspecified":profile})
+    condition = "D_sham" if state.tus_route=="sham" else "D_TUS"
+    receipt, raw = runner.run_raw(condition,duration_ms=duration_ms,tus_route_override=state.tus_route,
+                                  exposure=state.exposure,tus_gain_nS_per_pa=state.tus_gain_nS_per_pa)
+    return raw,dict(receipt.terminal_dose)
 
 
 def _cell_metrics(times: np.ndarray) -> dict[str, float]:
