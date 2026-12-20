@@ -12,9 +12,9 @@ from dn_sca_tus.full_network import (
 def _write_events(path):
     path.write_text(
         "animal_id,cell_id,event_time_ms,peak_pA,rise_ms,decay_ms,receptor,source_label,evidence_label\n"
-        "A01,E07,10.0,25,0.5,3.0,EPSC,unspecified,public-neighbor\n"
-        "A01,E07,20.0,30,0.6,3.2,EPSC,unspecified,public-neighbor\n"
-        "A01,E07,30.0,18,1.0,8.0,IPSC,unspecified,public-neighbor\n",
+        "A01,E07,10.0,25,0.5,3.0,EPSC,unspecified,synthetic\n"
+        "A01,E07,20.0,30,0.6,3.2,EPSC,unspecified,synthetic\n"
+        "A01,E07,30.0,18,1.0,8.0,IPSC,unspecified,synthetic\n",
         encoding="utf-8",
     )
 
@@ -29,7 +29,7 @@ def test_synaptic_event_import_preserves_receptor_and_source(tmp_path):
     summary = summarize_synaptic_events(table)
     assert summary["claim_boundary"].startswith("Event labels do not identify")
     assert summary["rows"][0]["event_count"] == 2
-    assert summary["rows"][0]["source_labels"] == ["measured_unspecified_source"]
+    assert summary["rows"][0]["source_labels"] == ["synthetic"]
 
     splits = split_synaptic_events(table, {"A01": "held_out"})
     assert tuple(splits) == ("held_out",)

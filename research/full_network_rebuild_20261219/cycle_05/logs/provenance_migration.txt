@@ -1,0 +1,12 @@
+..........................F............................................. [ 63%]
+..........................................                               [100%]
+=================================== FAILURES ===================================
+___ test_real_raw_drive_requires_registered_digest_and_matching_preparation ____
+tests/unit/test_full_network_replay.py:194: in test_real_raw_drive_requires_registered_digest_and_matching_preparation
+    waveform=load_current_waveform(write(tmp_path,rows),animal_splits=cohort)
+src/dn_sca_tus/full_network/replay.py:246: in load_current_waveform
+    raise ValueError("non-synthetic waveforms require a sample and registry")
+E   ValueError: non-synthetic waveforms require a sample and registry
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_replay.py::test_real_raw_drive_requires_registered_digest_and_matching_preparation
+1 failed, 113 passed in 3.72s

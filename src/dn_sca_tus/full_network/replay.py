@@ -9,7 +9,8 @@ conductance conversion or alignment of independent clocks is performed here.
 from __future__ import annotations
 
 import csv
-from dataclasses import asdict, dataclass, fields
+import io
+from dataclasses import asdict, dataclass, field, fields
 import hashlib
 import json
 import math
@@ -20,6 +21,8 @@ from typing import Mapping
 import numpy as np
 
 from .spec import CONDITIONS
+from .origin import RegisteredSource, bind
+from .cohort import Registry
 from .synaptic import RECEPTORS, SynapticEventTable, _DEVELOPMENT, _authorize_replay, _identifier
 
 
@@ -101,8 +104,10 @@ class _Recording:
     event_polarity: int | None
     event_count: int | None
 
+    _source: RegisteredSource | None = field(default=None, kw_only=True, repr=False, compare=False)
+
     def _metadata(self):
-        return {f.name: getattr(self, f.name) for f in fields(_Recording)}
+        return {f.name: getattr(self, f.name) for f in fields(_Recording) if not f.name.startswith("_")}
 
     def _validate_recording(self):
         if self.split not in _DEVELOPMENT or self.condition == "D_TUS":
@@ -111,6 +116,8 @@ class _Recording:
             raise ValueError("unsupported evidence label for replay")
         if self.source_kind not in {"raw_csv", "synthetic_samples", "synthetic_events"}:
             raise ValueError("unknown current source")
+        if self.evidence_label != "synthetic" and type(self._source) is not RegisteredSource:
+            raise ValueError("registry and original source are required for non-synthetic replay")
         if self.source_kind == "synthetic_events":
             if self.event_polarity not in (-1, 1) or not self.event_count or self.event_count < 1:
                 raise ValueError("synthetic event provenance missing")
@@ -177,6 +184,14 @@ class CurrentReplay(_Recording):
         _validate_array(self.mean_current_pA, n, self.replay_sha256)
         if not math.isfinite(self.charge_pA_ms):
             raise ValueError("non-finite replay charge")
+        if self._source is not None:
+            source = self._source
+            raw = load_current_waveform(source.path, registry=source.registry, sample_id=source.sample_id)
+            if raw._metadata() != self._metadata():
+                raise ValueError("replay metadata differs from the registered original")
+            expected = _bin_means(raw, self.dt_ms, self.duration_ms, self.start_ms)
+            if not np.array_equal(expected, self.mean_current_pA) or _sha(expected) != self.replay_sha256:
+                raise ValueError("replay differs from rebinning the registered original")
 
     def receipt(self) -> dict:
         self.validate()
@@ -190,6 +205,7 @@ class CurrentReplay(_Recording):
             "array_encoding": "little-endian float64 signed pA in time order",
             "sample_rule": "left_hold_one_interval_including_last",
             "bin_rule": "right_edge_available_half_open_interval_mean",
+            "original_rebinned": self._source is not None,
             "baseline_subtracted": False, "pathway_assignment": None,
             "conductance_conversion": False, "biological_validation": False,
         }
@@ -204,41 +220,41 @@ def _waveform(values, metadata):
     return waveform
 
 
-def load_current_waveform(path: str | Path, *, animal_splits: Mapping[str, str]) -> CurrentWaveform:
-    """Load one immutable uniform record, preserving its acquisition origin.
-
-    Exact schema and constant per-record metadata are intentional. The file
-    digest refers to the same bytes used for import. Numeric tokens remain
-    undecoded until all rows pass split and single-recording checks.
-    """
-    digest = hashlib.sha256()
-    with Path(path).open("rb") as source:
-        def lines():
-            for line in source:
-                digest.update(line)
-                yield line.decode("utf-8")
-
-        reader = csv.reader(lines(), strict=True)
-        try:
-            header = next(reader, ())
-            if len(header) != len(WAVEFORM_COLUMNS) or set(header) != set(WAVEFORM_COLUMNS):
-                raise ValueError("missing, duplicate or unexpected waveform columns")
-            tokens = []
-            metadata = None
-            for i, row in enumerate(reader, 2):
-                if len(row) != len(header):
-                    raise ValueError(f"invalid waveform CSV width at row {i}")
-                info = dict(zip(header, row))
-                sample = (info.pop("time_ms"), info.pop("current_pA"))
-                if metadata is None:
-                    owner = _authorize_replay(animal_splits, info["animal_id"], info["split"],
-                                       info["condition"], info["evidence_label"])
-                    metadata = info
-                elif metadata != info:
-                    raise ValueError(f"multiple recordings or changing metadata at row {i}")
-                tokens.append(sample)
-        except csv.Error as exc:
-            raise ValueError(f"invalid waveform CSV: {exc}") from exc
+def load_current_waveform(path: str | Path, *, animal_splits: Mapping[str, str] | None = None,
+                          registry: Registry | None = None, sample_id: str | None = None) -> CurrentWaveform:
+    """Load one original. Biological files require a registered, independently hashed cell."""
+    source = bind(path, registry, sample_id, animal_splits)
+    if source is not None:
+        animal_splits = source.registry.cohort
+        payload = source.read("synaptic_current")
+    else:
+        payload = Path(path).read_bytes()
+    reader = csv.reader(io.StringIO(payload.decode("utf-8"), newline=""), strict=True)
+    try:
+        header = next(reader, ())
+        if len(header) != len(WAVEFORM_COLUMNS) or set(header) != set(WAVEFORM_COLUMNS):
+            raise ValueError("missing, duplicate or unexpected waveform columns")
+        tokens = []
+        metadata = None
+        for i, row in enumerate(reader, 2):
+            if len(row) != len(header):
+                raise ValueError(f"invalid waveform CSV width at row {i}")
+            info = dict(zip(header, row))
+            sample = (info.pop("time_ms"), info.pop("current_pA"))
+            if metadata is None:
+                if info["evidence_label"] != "synthetic" and source is None:
+                    raise ValueError("non-synthetic waveforms require a sample and registry")
+                owner = _authorize_replay(animal_splits, info["animal_id"], info["split"],
+                                           info["condition"], info["evidence_label"])
+                if source is not None:
+                    source.check_cell("synaptic_current", owner, info["cell_id"], info["receptor"],
+                                      info["evidence_label"], info["preparation"])
+                metadata = info
+            elif metadata != info:
+                raise ValueError(f"multiple recordings or changing metadata at row {i}")
+            tokens.append(sample)
+    except csv.Error as exc:
+        raise ValueError(f"invalid waveform CSV: {exc}") from exc
     if not tokens:
         raise ValueError("empty waveform")
     metadata["animal_id"] = owner
@@ -258,7 +274,7 @@ def load_current_waveform(path: str | Path, *, animal_splits: Mapping[str, str])
             raise ValueError(f"gap, duplicate or irregular time at row {i + 2}")
         values[i] = _number(float(value), "current_pA")
         previous = stamp
-    metadata.update(source_kind="raw_csv", source_sha256=digest.hexdigest())
+    metadata.update(source_kind="raw_csv", source_sha256=hashlib.sha256(payload).hexdigest(), _source=source)
     return _waveform(values, metadata)
 
 
@@ -294,13 +310,7 @@ def _window(record, dt_ms, duration_ms, start_ms):
     return offset, end, dt, count
 
 
-def replay_current(
-    waveform: CurrentWaveform, *, dt_ms: float, duration_ms: float, start_ms: float = 0.0,
-) -> CurrentReplay:
-    """Conserve signed charge by splitting each bin only at measured sample edges."""
-    if not isinstance(waveform, CurrentWaveform):
-        raise ValueError("exactly one independent recording is required")
-    waveform.validate()
+def _bin_means(waveform, dt_ms, duration_ms, start_ms):
     offset, end, dt, count = _window(waveform, dt_ms, duration_ms, start_ms)
     sample = _ps(waveform.sample_interval_ms, "sample_interval_ms")
     # Relative integer ticks also avoid cancellation when replaying late segments.
@@ -310,9 +320,20 @@ def replay_current(
     weights = np.diff(edges) / dt
     currents = waveform.current_pA[edges[:-1] // sample]
     means = _freeze(np.add.reduceat(currents * weights, np.searchsorted(edges, bins[:-1])))
+    return means
+
+
+def replay_current(
+    waveform: CurrentWaveform, *, dt_ms: float, duration_ms: float, start_ms: float = 0.0,
+) -> CurrentReplay:
+    """Conserve signed charge by splitting each bin only at measured sample edges."""
+    if not isinstance(waveform, CurrentWaveform):
+        raise ValueError("exactly one independent recording is required")
+    waveform.validate()
+    means = _bin_means(waveform, dt_ms, duration_ms, start_ms)
     replay = CurrentReplay(**waveform._metadata(), start_ms=float(start_ms),
                            duration_ms=float(duration_ms), dt_ms=float(dt_ms),
-                           mean_current_pA=means, replay_sha256=_sha(means))
+                           mean_current_pA=means, replay_sha256=_sha(means), _source=waveform._source)
     replay.validate()
     return replay
 
@@ -424,6 +445,9 @@ class CurrentDrive:
                     or sample.source_sha256!=r.source_sha256 or sample.preparation!=r.preparation
                     or sample.evidence_label!=r.evidence_label):
                 raise ValueError("replay provenance conflicts with registered sample")
+            if r._source is not None and (r._source.registry.sha256!=self.registry.sha256
+                    or r._source.registry.resolve(r._source.sample_id)!=sample):
+                raise ValueError("registered original binding changed")
             registry_sha=self.registry.sha256
         dt=_ps(backend.dt_ms,"dt_ms")
         onset=_ps(self.onset_ms,"onset_ms")

@@ -1,0 +1,609 @@
+{
+  "animal_count": 0,
+  "behavior_validation": false,
+  "biological_validation": false,
+  "body_import_and_split": {
+    "cohort_partition": {
+      "train": [
+        "A01",
+        "A01"
+      ]
+    },
+    "legacy_alias_partition": {
+      "held_out": [
+        "a01"
+      ],
+      "train": [
+        "A01"
+      ]
+    },
+    "legacy_pilot_error": "unknown body data split: ['pilot']",
+    "synthetic_input": [
+      "animal_id,time_s,limb,position_cm,velocity_cm_s,contact,trial_id,phase",
+      "A,2,LH,1,0,0,T1,pre",
+      "A,1,LH,1,0,0,T1,pre",
+      "A,1,LH,1,0,0,T1,pre",
+      "B,0,LH,3,12,1,T2,post"
+    ],
+    "untrusted_label_injection_test_only": {
+      "animal_ids": [
+        "A",
+        "B"
+      ],
+      "claim_boundary": "Measured body trace summary only. No neural-to-body causal generation is implemented.",
+      "evidence_label": "animal-confirmatory",
+      "limbs": {
+        "LF": {
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null,
+          "sample_count": 0
+        },
+        "LH": {
+          "contact_fraction": 0.25,
+          "mean_velocity_cm_s": 3.0,
+          "sample_count": 4
+        },
+        "RF": {
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null,
+          "sample_count": 0
+        },
+        "RH": {
+          "contact_fraction": null,
+          "mean_velocity_cm_s": null,
+          "sample_count": 0
+        }
+      },
+      "model_status": "measured_trace_interface_only",
+      "source_path": "synthetic_mixed.csv"
+    }
+  },
+  "closed_loop": false,
+  "commit": "dbb4150108a530cdba53fec6e91cdac3d7ac519e",
+  "directed_graph": {
+    "excitatory_only": {
+      "afferent_projections": {
+        "Ia": {
+          "LF": {
+            "source_cells": 8,
+            "to_Lat": 225,
+            "to_own_MN": 32,
+            "to_own_SpIN": 16
+          },
+          "LH": {
+            "source_cells": 8,
+            "to_Lat": 0,
+            "to_own_MN": 32,
+            "to_own_SpIN": 16
+          },
+          "RF": {
+            "source_cells": 8,
+            "to_Lat": 0,
+            "to_own_MN": 32,
+            "to_own_SpIN": 16
+          },
+          "RH": {
+            "source_cells": 8,
+            "to_Lat": 0,
+            "to_own_MN": 32,
+            "to_own_SpIN": 16
+          }
+        },
+        "Skin": {
+          "LF": {
+            "source_cells": 4,
+            "to_Lat": 225,
+            "to_own_MN": 32,
+            "to_own_SpIN": 16
+          },
+          "LH": {
+            "source_cells": 4,
+            "to_Lat": 0,
+            "to_own_MN": 32,
+            "to_own_SpIN": 16
+          },
+          "RF": {
+            "source_cells": 4,
+            "to_Lat": 0,
+            "to_own_MN": 32,
+            "to_own_SpIN": 16
+          },
+          "RH": {
+            "source_cells": 4,
+            "to_Lat": 0,
+            "to_own_MN": 32,
+            "to_own_SpIN": 16
+          }
+        }
+      },
+      "edges": 43216,
+      "from_IPN_MN": {
+        "LF": 32,
+        "LH": 32,
+        "RF": 32,
+        "RH": 32
+      },
+      "from_Lat_MN": {
+        "LF": 16,
+        "LH": 0,
+        "RF": 0,
+        "RH": 0
+      },
+      "from_Lat_MN_muscles": {
+        "extend": 0,
+        "flex": 8,
+        "protract": 8,
+        "retract": 0
+      },
+      "from_Lat_SpIN": {
+        "LF": 8,
+        "LH": 0,
+        "RF": 0,
+        "RH": 0
+      }
+    },
+    "gid_count": 2576,
+    "graph_binary_sha256_int32_le": "c84cfb286678db8208d179008655bdf140d5cc63c8f7d406f3baf93fd6fe90f6",
+    "n_lat": 225,
+    "nonzero_all_receptors": {
+      "afferent_projections": {
+        "Ia": {
+          "LF": {
+            "source_cells": 8,
+            "to_Lat": 225,
+            "to_own_MN": 32,
+            "to_own_SpIN": 16
+          },
+          "LH": {
+            "source_cells": 8,
+            "to_Lat": 0,
+            "to_own_MN": 32,
+            "to_own_SpIN": 16
+          },
+          "RF": {
+            "source_cells": 8,
+            "to_Lat": 0,
+            "to_own_MN": 32,
+            "to_own_SpIN": 16
+          },
+          "RH": {
+            "source_cells": 8,
+            "to_Lat": 0,
+            "to_own_MN": 32,
+            "to_own_SpIN": 16
+          }
+        },
+        "Skin": {
+          "LF": {
+            "source_cells": 4,
+            "to_Lat": 225,
+            "to_own_MN": 32,
+            "to_own_SpIN": 16
+          },
+          "LH": {
+            "source_cells": 4,
+            "to_Lat": 0,
+            "to_own_MN": 32,
+            "to_own_SpIN": 16
+          },
+          "RF": {
+            "source_cells": 4,
+            "to_Lat": 0,
+            "to_own_MN": 32,
+            "to_own_SpIN": 16
+          },
+          "RH": {
+            "source_cells": 4,
+            "to_Lat": 0,
+            "to_own_MN": 32,
+            "to_own_SpIN": 16
+          }
+        }
+      },
+      "edges": 70428,
+      "from_IPN_MN": {
+        "LF": 32,
+        "LH": 32,
+        "RF": 32,
+        "RH": 32
+      },
+      "from_Lat_MN": {
+        "LF": 16,
+        "LH": 0,
+        "RF": 0,
+        "RH": 0
+      },
+      "from_Lat_MN_muscles": {
+        "extend": 0,
+        "flex": 8,
+        "protract": 8,
+        "retract": 0
+      },
+      "from_Lat_SpIN": {
+        "LF": 8,
+        "LH": 0,
+        "RF": 0,
+        "RH": 0
+      }
+    },
+    "registered_edges": 70876,
+    "structure_seed": 20261219,
+    "targets": {
+      "LF": {
+        "MN": 32,
+        "SpIN": 16
+      },
+      "LH": {
+        "MN": 32,
+        "SpIN": 16
+      },
+      "RF": {
+        "MN": 32,
+        "SpIN": 16
+      },
+      "RH": {
+        "MN": 32,
+        "SpIN": 16
+      }
+    }
+  },
+  "event_cases": {
+    "empty": {
+      "input": [],
+      "reported": {
+        "beam_time_s": null,
+        "drags": 0,
+        "falls": 0,
+        "incomplete": true,
+        "pauses": 0,
+        "refused": false,
+        "slips": 0,
+        "speed_cm_s": null,
+        "valid_steps": 0
+      }
+    },
+    "forepaw_and_orphan_duplicate": {
+      "input": [
+        {
+          "event": "step",
+          "limb": "LF",
+          "scorable": false,
+          "time_s": 1
+        },
+        {
+          "event": "slip",
+          "limb": "RH",
+          "step_id": 7,
+          "time_s": 1.2
+        },
+        {
+          "event": "slip",
+          "limb": "RH",
+          "step_id": 7,
+          "time_s": 1.2
+        }
+      ],
+      "reported": {
+        "beam_time_s": null,
+        "drags": 0,
+        "falls": 0,
+        "incomplete": true,
+        "pauses": 0,
+        "refused": false,
+        "slips": 2,
+        "speed_cm_s": null,
+        "valid_steps": 1
+      }
+    },
+    "incompatible_outcomes": {
+      "input": [
+        {
+          "event": "refused",
+          "time_s": 1
+        },
+        {
+          "event": "fall",
+          "time_s": 2
+        },
+        {
+          "event": "complete",
+          "time_s": 3
+        },
+        {
+          "event": "failure",
+          "time_s": 3.5
+        },
+        {
+          "event": "step",
+          "time_s": 4
+        }
+      ],
+      "reported": {
+        "beam_time_s": 3.0,
+        "drags": 0,
+        "falls": 1,
+        "incomplete": false,
+        "pauses": 0,
+        "refused": true,
+        "slips": 0,
+        "speed_cm_s": null,
+        "valid_steps": 1
+      }
+    },
+    "mixed_animals_phases": {
+      "input": [
+        {
+          "animal_id": "A",
+          "event": "start",
+          "phase": "pre",
+          "time_s": 10
+        },
+        {
+          "animal_id": "A",
+          "event": "complete",
+          "phase": "pre",
+          "speed_cm_s": 4,
+          "time_s": 16
+        },
+        {
+          "animal_id": "B",
+          "event": "complete",
+          "phase": "post",
+          "speed_cm_s": 8,
+          "time_s": 4
+        }
+      ],
+      "reported": {
+        "beam_time_s": 4.0,
+        "drags": 0,
+        "falls": 0,
+        "incomplete": false,
+        "pauses": 0,
+        "refused": false,
+        "slips": 0,
+        "speed_cm_s": 6.0,
+        "valid_steps": 0
+      }
+    },
+    "negative_speed": {
+      "input": [
+        {
+          "event": "complete",
+          "speed_cm_s": -4,
+          "time_s": 4
+        }
+      ],
+      "reported": {
+        "beam_time_s": 4.0,
+        "drags": 0,
+        "falls": 0,
+        "incomplete": false,
+        "pauses": 0,
+        "refused": false,
+        "slips": 0,
+        "speed_cm_s": -4.0,
+        "valid_steps": 0
+      }
+    },
+    "offset": {
+      "input": [
+        {
+          "event": "start",
+          "time_s": 10
+        },
+        {
+          "event": "complete",
+          "time_s": 14
+        }
+      ],
+      "reported": {
+        "beam_time_s": 14.0,
+        "drags": 0,
+        "falls": 0,
+        "incomplete": false,
+        "pauses": 0,
+        "refused": false,
+        "slips": 0,
+        "speed_cm_s": null,
+        "valid_steps": 0
+      }
+    },
+    "unsupported_label": {
+      "input": [
+        {
+          "event": "failure",
+          "time_s": 2
+        },
+        {
+          "event": "complete",
+          "time_s": 3
+        }
+      ],
+      "reported": {
+        "beam_time_s": 3.0,
+        "drags": 0,
+        "falls": 0,
+        "incomplete": false,
+        "pauses": 0,
+        "refused": false,
+        "slips": 0,
+        "speed_cm_s": null,
+        "valid_steps": 0
+      }
+    }
+  },
+  "evidence_label": "synthetic",
+  "fixed_neural_run_changed_annotations": {
+    "empty": {
+      "animal_count": 0,
+      "behavior": {
+        "beam_time_s": null,
+        "drags": 0,
+        "falls": 0,
+        "incomplete": true,
+        "pauses": 0,
+        "refused": false,
+        "slips": 0,
+        "speed_cm_s": null,
+        "valid_steps": 0
+      },
+      "biological_validation": false,
+      "condition": "H_sham",
+      "duration_ms": 20.0,
+      "external_input_sha256": "61188447d78f993ff3d9ff57be537445c00a8509ef9a02e4d710f3bb653821f3",
+      "n_spikes": 1580,
+      "seed": 5,
+      "spike_sha256": "804d1a3a2969a7dd375fb7bca3e4f55ef599df3fe7e82cbef9746f72114bf7f2"
+    },
+    "offset": {
+      "animal_count": 0,
+      "behavior": {
+        "beam_time_s": 14.0,
+        "drags": 0,
+        "falls": 0,
+        "incomplete": false,
+        "pauses": 0,
+        "refused": false,
+        "slips": 0,
+        "speed_cm_s": null,
+        "valid_steps": 0
+      },
+      "biological_validation": false,
+      "condition": "H_sham",
+      "duration_ms": 20.0,
+      "external_input_sha256": "61188447d78f993ff3d9ff57be537445c00a8509ef9a02e4d710f3bb653821f3",
+      "n_spikes": 1580,
+      "seed": 5,
+      "spike_sha256": "804d1a3a2969a7dd375fb7bca3e4f55ef599df3fe7e82cbef9746f72114bf7f2"
+    }
+  },
+  "legacy_wheel": {
+    "0.0": {
+      "command_mm_s": 0.0,
+      "contact_rising_edges": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "duration_ms": 1000.0,
+      "max_activation": 0.0,
+      "wheel_mm": 0.0
+    },
+    "74.9": {
+      "command_mm_s": 74.9,
+      "contact_rising_edges": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "duration_ms": 1000.0,
+      "max_activation": 0.0,
+      "wheel_mm": -74.45472684157734
+    },
+    "hind_only": {
+      "confirmed": 0,
+      "elapsed_ms": 10
+    },
+    "left_fore_only": {
+      "confirmed": 1,
+      "elapsed_ms": 10
+    }
+  },
+  "paired_perturbation": {
+    "groups": {
+      "CFA_L5ET_R": {
+        "count_185": 240,
+        "count_250": 398,
+        "identical_times_and_gids": false
+      },
+      "IPN_L": {
+        "count_185": 99,
+        "count_250": 99,
+        "identical_times_and_gids": true
+      },
+      "Lat_E_L": {
+        "count_185": 1448,
+        "count_250": 4555,
+        "identical_times_and_gids": false
+      },
+      "MN_LF": {
+        "count_185": 610,
+        "count_250": 621,
+        "identical_times_and_gids": false
+      },
+      "MN_LH": {
+        "count_185": 576,
+        "count_250": 576,
+        "identical_times_and_gids": true
+      },
+      "MN_RF": {
+        "count_185": 569,
+        "count_250": 569,
+        "identical_times_and_gids": true
+      },
+      "MN_RH": {
+        "count_185": 573,
+        "count_250": 573,
+        "identical_times_and_gids": true
+      },
+      "RF_BS": {
+        "count_185": 132,
+        "count_250": 132,
+        "identical_times_and_gids": true
+      },
+      "VL_R": {
+        "count_185": 532,
+        "count_250": 899,
+        "identical_times_and_gids": false
+      }
+    },
+    "runs": {
+      "185": {
+        "animal_count": 0,
+        "biological_validation": false,
+        "condition": "D_sham",
+        "dt_ms": 0.1,
+        "duration_ms": 500.0,
+        "exchange_ms": 0.5,
+        "external_input_sha256": "16d8b90ad91fb1b327cf3f99cb362dff37af28451756c11cff16ae975ef1696e",
+        "overrides": {
+          "intrinsic": {
+            "Lat_E_L": {
+              "bias_pA": 185.0
+            }
+          },
+          "pathways": {},
+          "profile_name": "Lat_bias_probe",
+          "source": "named_hypothesis"
+        },
+        "seed": 5,
+        "spike_sha256": "d5c6063373dd4a7bc96100274aeb025a16796f0632a51a4f0a08aba1b2680a6e"
+      },
+      "250": {
+        "animal_count": 0,
+        "biological_validation": false,
+        "condition": "D_sham",
+        "dt_ms": 0.1,
+        "duration_ms": 500.0,
+        "exchange_ms": 0.5,
+        "external_input_sha256": "16d8b90ad91fb1b327cf3f99cb362dff37af28451756c11cff16ae975ef1696e",
+        "overrides": {
+          "intrinsic": {
+            "Lat_E_L": {
+              "bias_pA": 250.0
+            }
+          },
+          "pathways": {},
+          "profile_name": "Lat_bias_probe",
+          "source": "named_hypothesis"
+        },
+        "seed": 5,
+        "spike_sha256": "2eecafc4180ce6a44e1ae58bd1cda3c1716893673c427d3731af20e7719c6120"
+      }
+    },
+    "scope": "synthetic Lat bias perturbation only, no TUS, common 2 Hz phase, zero sensory drive"
+  },
+  "selected_existing_tests_passed": 7
+}

@@ -176,6 +176,8 @@ def _training_inputs(rows, registry, subjects, preparation, missing):
         if (not isinstance(metric, str) or MEASUREMENTS.get(metric) !=
                 (sample.modality, row["unit"], row["constraint"])):
             raise ValueError("unregistered measurement, unit or constraint")
+        if sample.component is not None and sample.component != metric.upper():
+            raise ValueError("recorded receptor conflicts with proposed input constraint")
         if (sample.sample_id, metric) in used:
             raise ValueError("duplicate sample and measurement")
         used.add((sample.sample_id, metric))

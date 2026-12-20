@@ -51,3 +51,7 @@
 旧收据中的 tus_active_fraction 单位是等效交换块数。3 s 延迟刺激记录的 500 表示开通 250 ms 除以 0.5 ms，原 tus_active_time_fraction 为正确比例 1/12。新收据的两个 fraction 字段统一为开通时间比例，另列等效块数与正驱动比例。[修复前失败](cycle_04/logs/fraction_before.txt)与[复算](cycle_04/checks/gate_units_02.json)均保留。本次变更没有改变投递时序。
 
 [独立生统审查](cycle_05/animal_peer/README.md)在 dbb41501 指出原始电流与回放数组可脱节、单细胞可重复计入、可过早或重复打开部分留出等缺口。旧验证不支持真实动物确认性分析，后续接入以修复和反例复测为准。
+
+## 电流和事件原件核验
+
+[原始反例](cycle_05/animal_peer/probe.json)说明旧代码能把合成电流替换到具有另一份来源摘要的回放中。当前原始波形须在运行前从登记文件重分箱，核对元数据及数组。事件摘要和导出也须重新核实原件。未登记的生物和公开样本、无证据分类、校准与留出混用均不可用于开发。参见[故障测试](../../tests/unit/test_full_network_origin.py)和[重放复算](cycle_05/replay_02/receipt.json)。这些测试均为合成资料，登记人员提供的原始身份真实性仍须独立保管。

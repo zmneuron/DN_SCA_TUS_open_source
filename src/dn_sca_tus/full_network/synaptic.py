@@ -7,7 +7,7 @@ not infer whether an EPSC came from mossy fibers or climbing fibers, or whether
 an IPSC came from Purkinje cells or a local inhibitory source.
 """
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 import csv
 from hashlib import sha256
 import io
@@ -16,7 +16,8 @@ from typing import Mapping
 
 import numpy as np
 
-from .cohort import Cohort, SPLITS, EVIDENCE
+from .cohort import Cohort, Registry, SPLITS, EVIDENCE, _key
+from .origin import RegisteredSource, bind
 from .spec import CONDITIONS, finite
 
 
@@ -113,8 +114,20 @@ class SynapticEventTable:
     source_kind: str
     evidence_label: str
     source_sha256: str | None = None
+    _source: RegisteredSource | None = field(default=None, kw_only=True, repr=False, compare=False)
 
     def validate(self) -> None:
+        self._validate_rows()
+        if self._source is not None:
+            origin = self._source
+            verified = load_synaptic_events(origin.path, registry=origin.registry, sample_id=origin.sample_id,
+                                            source_kind=self.source_kind, evidence_label=self.evidence_label)
+            if verified != self:
+                raise ValueError("events do not match the registered original")
+
+    def _validate_rows(self) -> None:
+        if self.evidence_label != "synthetic" and type(self._source) is not RegisteredSource:
+            raise ValueError("event access requires a registered original")
         if self.evidence_label not in EVIDENCE:
             raise ValueError("unrecognized evidence for event table")
         if self.source_kind=="synthetic" and self.evidence_label!="synthetic":
@@ -124,7 +137,8 @@ class SynapticEventTable:
         partitions, windows, last = {}, {}, {}
         for event in self.events:
             event.validate()
-            stream=(event.animal_id,event.cell_id,event.recording_id,event.receptor)
+            stream=(_key(event.animal_id), _key(event.cell_id),
+                    _key(event.recording_id) if event.recording_id else None, event.receptor)
             if stream in last and event.event_time_ms<=last[stream]:
                 raise ValueError("duplicate or unordered event on one recording")
             last[stream]=event.event_time_ms
@@ -153,6 +167,8 @@ def load_synaptic_events(
     evidence_label: str = "pending",
     source_label_column: str | None = None,
     animal_splits: Mapping[str, str] | None = None,
+    registry: Registry | None = None,
+    sample_id: str | None = None,
 ) -> SynapticEventTable:
     """Load a CSV event table without assigning pathway identity.
 
@@ -162,7 +178,15 @@ def load_synaptic_events(
     """
 
     path = Path(path)
-    content=path.read_bytes()
+    origin = bind(path, registry, sample_id, animal_splits)
+    if origin is not None:
+        if source_label_column is not None:
+            raise ValueError("registered event files cannot relabel unverified pathway sources")
+        path = origin.path
+        animal_splits = registry.cohort
+        content = origin.read("synaptic_events")
+    else:
+        content = path.read_bytes()
     reader=csv.reader(io.StringIO(content.decode("utf-8"),newline=""),strict=True)
     fields=tuple(next(reader,()))
     missing=[column for column in REQUIRED_COLUMNS if column not in fields]
@@ -198,11 +222,19 @@ def load_synaptic_events(
             owner=_authorize_replay(animal_splits,owner,split,condition,label)
             if isinstance(animal_splits,Cohort):
                 condition=animal_splits.resolve(owner).condition
-        if label=="animal" and not row.get("recording_id"):
-            raise ValueError("a biological event needs a recording identity")
+        if origin is not None:
+            sample = origin.sample("synaptic_events")
+            row["cell_id"] = origin.check_cell("synaptic_events", owner, row["cell_id"],
+                                               row["receptor"], label, sample.preparation)
+            if not row.get("recording_id"):
+                raise ValueError("a biological event needs a recording identity")
         staged.append((row_number,row,owner,split,condition,label))
     if len(labels)>1 or (source_kind=="synthetic" and labels!={"synthetic"}):
         raise ValueError("mixed or relabelled evidence")
+    if labels != {"synthetic"} and origin is None:
+        raise ValueError("invalid synaptic event access: a verified registry and sample are required")
+    if origin is not None and len({row[1]["recording_id"] for row in staged}) != 1:
+        raise ValueError("a registered event file must contain one recording")
     events=[]
     for row_number,row,owner,split,condition,label in staged:
         try:
@@ -221,8 +253,8 @@ def load_synaptic_events(
             raise ValueError(f"invalid synaptic event at CSV row {row_number}: {exc}") from exc
         events.append(event)
     table=SynapticEventTable(tuple(events),str(path),source_kind,next(iter(labels),evidence_label),
-                             sha256(content).hexdigest())
-    table.validate()
+                             sha256(content).hexdigest(), _source=origin)
+    table._validate_rows()
     return table
 
 
@@ -318,6 +350,8 @@ def split_synaptic_events(
     """
 
     table.validate()
+    if table._source is not None and animal_splits != table._source.registry.cohort:
+        raise ValueError("cannot reassign a registered event file")
     unknown_splits = set(animal_splits.values()) - DATA_SPLITS
     if unknown_splits:
         raise ValueError(f"unknown data split: {sorted(unknown_splits)}")

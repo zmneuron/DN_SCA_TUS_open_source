@@ -1,0 +1,47 @@
+{
+  "schema": "lcn-subtype-intake/1",
+  "evidence_label": "synthetic",
+  "registry_sha256": "4422d6d0f66abd3a4db3eb1b45aa991273853ddc5fdfd3165f3467aee3f058ce",
+  "source_locator": "synthetic:metadata-test-only",
+  "source_sha256": "5e44de9f2fd387d71b3b98f1e483c35625a3ae4f228915d9cdaeca7c0a2948fb",
+  "species": null,
+  "subtype": null,
+  "model_line": null,
+  "genotype": null,
+  "genetic_background": null,
+  "genotype_method": null,
+  "preparation": "synthetic",
+  "nucleus": "Lat",
+  "laterality": null,
+  "cell_class": null,
+  "identity_method": null,
+  "training_subjects": [
+    {
+      "animal_id": "sim-input",
+      "age": null,
+      "age_unit": null,
+      "disease_stage": null
+    }
+  ],
+  "input_measurements": [
+    {
+      "animal_id": "alias-input",
+      "sample_id": "sample-sim-input",
+      "measurement": "epsc",
+      "unit": "pA",
+      "constraint": "excitatory_waveform",
+      "source_sha256": "467d0c028993c27eb6d240cb77ac56d0e3e24736a3b58f22b88bab2241ab57d7"
+    },
+    {
+      "animal_id": "alias-input",
+      "sample_id": "sample-sim-input",
+      "measurement": "epsc",
+      "unit": "pA",
+      "constraint": "excitatory_waveform",
+      "source_sha256": "467d0c028993c27eb6d240cb77ac56d0e3e24736a3b58f22b88bab2241ab57d7"
+    }
+  ],
+  "holdout_animal_ids": [
+    "sim-reserve"
+  ]
+}

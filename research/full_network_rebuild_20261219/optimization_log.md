@@ -240,3 +240,8 @@ results or synchronization settings were overwritten.
 - 交叉核查发现历史字段 tus_active_fraction 载入的实际是 effective_blocks。8 项不同块长与零增益用例全部失败，见 cycle_04/logs/fraction_before.txt。新增 gate-and-scheduled-drive/2，tus_active_fraction 与 tus_active_time_fraction 使用开通毫秒除以总毫秒。旧数值由 tus_effective_blocks 保存，positive_drive_time_fraction 和 positive_drive_blocks 另计正增益非零驱动，末时间步待消费状态仍单独列示。单测保留对等效块数 1.0 的原断言，新增比例 0.5 的独立断言。
 - python -m pytest -q tests/unit/test_full_network_{gate_units,field_prior,runner,spec,exposure_window,delivery,route_controls}.py 共 53 项通过。python scripts/research/audit_full_network_numerics.py --output research/full_network_rebuild_20261219/cycle_04/checks/gate_units_02.json，三步长主条件和四种门控均已重跑。旧路线快照和图表另行标明历史语义。
 - 第五轮前已保存独立生统复核脚本和结果于 cycle_05/animal_peer。默认图外侧核至后足的有向可达数为零，主代理以稀疏图最短路另算。行为接口将分离可观测数据与网络预测。
+
+### 2026-12-20 02:07 UTC · 原件与电流、事件逐项核对
+
+- 39bca211。真实或公开样本新增 unit_id，突触记录另有 EPSC/IPSC component，同一鼠、同一模态、同一统计单元、同一输入类型不能重复登记。必须先汇总技术重复。拒绝将体模作为动物材料。既有动物标签夹具原来先从文件计算再自行登记摘要，严格入口下 1 项迁移失败，保留于 cycle_05/logs/provenance_migration.txt。已改为读前登记原件，旧路径加入拒绝断言。七列表例改标 synthetic，公开近邻首次加入有登记和无登记的正反测试。
+- python -m pytest -q tests/unit/test_full_network_{origin,replay,synaptic,disease,cohort}.py 137 项通过，含双换数组与摘要、记录号、细胞、受体、原件改动、重复匿名标识、未分类导出及留出前置封锁。python scripts/research/audit_network_replay.py --output research/full_network_rebuild_20261219/cycle_05/replay_02 和 audit_subtype_intake.py --output research/full_network_rebuild_20261219/cycle_05/intake_02 重跑通过。合成重放与独立电荷计算最大差 7.11e−15 pA。受体列进一步与资料约束配对。下一步校验全队列冻结、存档与一次性揭盲。

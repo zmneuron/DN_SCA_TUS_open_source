@@ -191,8 +191,12 @@ def test_real_raw_drive_requires_registered_digest_and_matching_preparation(tmp_
     for row in rows:
         row.update(evidence_label="animal",preparation="terminal_slice")
     cohort=Cohort((Animal("a","l","train","D_sham","b"),),"animal")
-    waveform=load_current_waveform(write(tmp_path,rows),animal_splits=cohort)
-    sample=Sample("s","a","synaptic_current","terminal_slice",waveform.source_sha256,"confirmed","animal")
+    path=write(tmp_path,rows)
+    with pytest.raises(ValueError,match="registry"):
+        load_current_waveform(path,animal_splits=cohort)
+    sample=Sample("s","a","synaptic_current","terminal_slice",sha256(path.read_bytes()).hexdigest(),
+                  "confirmed","animal","c","EPSC")
+    waveform=load_current_waveform(path,registry=cohort.register((sample,)),sample_id="s")
     command=CurrentDrive(replay_current(waveform,dt_ms=.1,duration_ms=.1),"Lat_E_L",0,
                          registry=cohort.register((sample,)),sample_id="s")
     runner=FullNetworkRunner(build_default_manifest())

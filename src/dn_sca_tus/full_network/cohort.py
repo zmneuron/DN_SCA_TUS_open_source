@@ -94,6 +94,8 @@ class Sample:
     source_sha256: str
     identity_status: str = "pending"
     evidence_label: str = "synthetic"
+    unit_id: str | None = None
+    component: str | None = None
 
 
 @dataclass(frozen=True)
@@ -247,7 +249,7 @@ class Registry:
     samples: tuple[Sample, ...]
 
     def __post_init__(self):
-        index, digests = {}, set()
+        index, digests, units = {}, set(), set()
         for sample in self.samples:
             if not isinstance(sample, Sample):
                 raise ValueError("expected Sample")
@@ -263,7 +265,24 @@ class Registry:
                 raise ValueError("sample evidence conflicts with registry")
             if sample.preparation == "synthetic" and sample.evidence_label != "synthetic":
                 raise ValueError("synthetic preparation cannot be relabelled")
-            index[key] = replace(sample, animal_id=owner.animal_id, source_sha256=digest)
+            if sample.evidence_label in {"animal", "public-neighbor"}:
+                if sample.preparation == "phantom":
+                    raise ValueError("phantom preparation cannot represent a biological recording")
+                if sample.unit_id is None:
+                    raise ValueError("a registered independent unit is required for biological samples")
+            if sample.component is not None:
+                if (sample.modality not in {"synaptic_current", "synaptic_events"}
+                        or sample.component not in {"EPSC", "IPSC"}):
+                    raise ValueError("unexpected sample component")
+            elif (sample.evidence_label in {"animal", "public-neighbor"}
+                    and sample.modality in {"synaptic_current", "synaptic_events"}):
+                raise ValueError("synaptic recordings require an explicit EPSC or IPSC component")
+            unit_id = sample.sample_id if sample.unit_id is None else sample.unit_id
+            unit = (owner.animal_id, _key(sample.modality), _key(unit_id), sample.component)
+            if unit in units:
+                raise ValueError("duplicate independent unit; summarize technical repeats first")
+            units.add(unit)
+            index[key] = replace(sample, animal_id=owner.animal_id, source_sha256=digest, unit_id=unit_id)
             digests.add(digest)
         object.__setattr__(self, "samples", tuple(index.values()))
         object.__setattr__(self, "_index", MappingProxyType(index))
