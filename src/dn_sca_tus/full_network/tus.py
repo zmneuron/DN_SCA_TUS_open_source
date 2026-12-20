@@ -41,7 +41,7 @@ class TransferOutput:
 
 @dataclass(frozen=True)
 class MeasuredFieldPrior:
-    """Measured probe and cross-section prior without pressure conversion."""
+    """Probe and voltage metadata. The skull ratio belongs to the 3 mm row alone."""
 
     center_frequency_mhz: float
     nominal_frequency_mhz: float
@@ -51,6 +51,8 @@ class MeasuredFieldPrior:
     evidence_label: str = "engineering_measured_field_prior"
 
     def validate(self) -> None:
+        if self.evidence_label != "engineering_measured_field_prior":
+            raise ValueError("a measured field prior cannot upgrade evidence")
         if not all(finite(v) for v in (self.center_frequency_mhz, self.nominal_frequency_mhz,
                                       *self.xy_output_range_mv, *self.xz_output_range_mv,
                                       self.skull_attenuation_factor)):
@@ -67,19 +69,30 @@ class MeasuredFieldPrior:
             raise ValueError("skull attenuation factor must be in (0, 1]")
 
 
-def load_measured_field_prior(receipt_path: str | Path) -> MeasuredFieldPrior:
-    """Load the user-provided ultrasound receipt without inventing pressure units."""
+# The pinned object here is the original engineering metadata, not a
+# calibration. New revisions require separate raw-material review before use.
+FIELD_RECEIPT_SHA256 = "f4babb581739df999e2a6fbab6d5c2526ae44defc9261cfe42ff9d63b09ef07b"
 
-    data = json.loads(Path(receipt_path).read_text(encoding="utf-8"))
+
+def load_measured_field_prior(receipt_path: str | Path) -> MeasuredFieldPrior:
+    """Only accept the archived voltage-prior revision. No pressure conversion."""
+    encoded = Path(receipt_path).read_bytes()
+    if sha256(encoded).hexdigest() != FIELD_RECEIPT_SHA256:
+        raise ValueError("unreviewed or modified measured-field receipt")
+    data = json.loads(encoded)
     transducer = data["transducer"]
     field = data["measured_field_tables"]
+    if (data["schema"] != "ultrasound_parameter_audit/1"
+            or data["source_kind"] != "user_attached_measured_parameter_archive"
+            or field["table_unit_as_reported"] != "mV output"):
+        raise ValueError("unsupported ultrasound provenance or unit")
     prior = MeasuredFieldPrior(
-        center_frequency_mhz=float(transducer["measured_center_frequency_mhz"]),
-        nominal_frequency_mhz=float(transducer["nominal_frequency_mhz"]),
-        xy_output_range_mv=(float(field["xy_numeric_min_mV"]), float(field["xy_numeric_max_mV"])),
-        xz_output_range_mv=(float(field["xz_numeric_min_mV"]), float(field["xz_numeric_max_mV"])),
-        skull_attenuation_factor=float(field["skull_sheet_reported_attenuation_factor"]),
-        evidence_label=str(data["evidence_label"]),
+        center_frequency_mhz=transducer["measured_center_frequency_mhz"],
+        nominal_frequency_mhz=transducer["nominal_frequency_mhz"],
+        xy_output_range_mv=(field["xy_numeric_min_mV"], field["xy_numeric_max_mV"]),
+        xz_output_range_mv=(field["xz_numeric_min_mV"], field["xz_numeric_max_mV"]),
+        skull_attenuation_factor=field["skull_sheet_reported_attenuation_factor"],
+        evidence_label=data["evidence_label"],
     )
     prior.validate()
     return prior
@@ -138,6 +151,7 @@ class ExposureSchedule:
             raise ValueError("gain requires an acoustic exposure")
         self.exposure = exposure
         self.gain = float(gain)
+        self.dt_ms = float(dt_ms)
         self.blocks, self.steps = blocks, ticks_per_block
         self.total_ticks = blocks*ticks_per_block
         self.route = spec.route
@@ -164,6 +178,7 @@ class ExposureSchedule:
         self.pending = 0.
         self.peaks = []
         self.hasher = sha256()
+        self.target_gids = None
 
     def _cumulative(self, tick):
         return _cum_on(tick*self.step, self.period, self.on, self.onset, self.stop)
@@ -182,7 +197,9 @@ class ExposureSchedule:
         self.active_blocks += 1
         if not self.peak:
             return
-        count = len(backend.population_gids(self.target))
+        if self.target_gids is None:
+            self.target_gids = backend.population_gids(self.target).astype("<i4")
+        count = len(self.target_gids)
         for future in range(1,self.steps+1):
             tick = first+future
             current = self._cumulative(tick)
@@ -209,7 +226,14 @@ class ExposureSchedule:
         if self.on_ticks != expected:
             raise RuntimeError("incomplete exposure schedule")
         total = math.fsum(self.peaks)
+        addresses = self.target_gids.tobytes() if self.target_gids is not None else b""
+        n_targets = len(addresses) // 4
+        # Common EX waveform at each listed address. Route and carrier labels
+        # intentionally do not distinguish physically identical model inputs.
+        delivery_hash = sha256(struct.pack("<dq", self.dt_ms, n_targets) + addresses + self.hasher.digest()).hexdigest()
         return dict(route=self.route, target_population=self.target,
+                    scheduled_target_count=n_targets, scheduled_gids_sha256=sha256(addresses).hexdigest(),
+                    scheduled_spatial_tick_peak_sha256=delivery_hash,
                     exposure=asdict(self.exposure) if self.exposure else None,
                     status=("sham" if self.route == "sham" else "missing_no_drive" if self.exposure is None
                             else "synthetic_zero_drive" if not self.peak else "synthetic_excitatory_conductance"),

@@ -1,0 +1,14 @@
+FFFFFFFFFFF                                                              [100%]
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_field_prior.py::test_mislabeled_or_modified_prior[None-evidence_label-animal-confirmatory]
+FAILED tests/unit/test_full_network_field_prior.py::test_mislabeled_or_modified_prior[None-source_kind-calibrated_hydrophone]
+FAILED tests/unit/test_full_network_field_prior.py::test_mislabeled_or_modified_prior[None-attachment_sha256-1111111111111111111111111111111111111111111111111111111111111111]
+FAILED tests/unit/test_full_network_field_prior.py::test_mislabeled_or_modified_prior[None-schema-ultrasound_parameter_audit/2]
+FAILED tests/unit/test_full_network_field_prior.py::test_mislabeled_or_modified_prior[transducer-measured_center_frequency_mhz-True]
+FAILED tests/unit/test_full_network_field_prior.py::test_mislabeled_or_modified_prior[transducer-measured_center_frequency_mhz-0.48]
+FAILED tests/unit/test_full_network_field_prior.py::test_mislabeled_or_modified_prior[transducer-measured_center_frequency_mhz-0.51]
+FAILED tests/unit/test_full_network_field_prior.py::test_mislabeled_or_modified_prior[measured_field_tables-skull_sheet_reported_attenuation_factor-0.95]
+FAILED tests/unit/test_full_network_field_prior.py::test_mislabeled_or_modified_prior[measured_field_tables-xy_numeric_min_mV-4.9]
+FAILED tests/unit/test_full_network_field_prior.py::test_mislabeled_or_modified_prior[measured_field_tables-table_unit_as_reported-Pa]
+FAILED tests/unit/test_full_network_field_prior.py::test_manual_prior_never_upgrades_evidence
+11 failed in 0.20s
