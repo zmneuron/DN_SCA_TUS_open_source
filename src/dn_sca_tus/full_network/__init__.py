@@ -14,6 +14,7 @@ from .spec import (
     build_default_manifest,
 )
 from .behavior import BehaviorMetrics, summarize_behavior
+from .beam import BeamPolicy, TrialSlot, beam_plan, freeze_beam_plan, evaluate_beam, read_schedule
 from .conditions import ConditionRun, assert_same_scaffold, make_condition_run
 from .tus import AcousticExposure, MeasuredFieldPrior, TransferOutput, apply_transfer, load_measured_field_prior, pulse_overlap_fraction
 from .disease import DiseaseProfile, IntakeReview, load_subtype_intake
@@ -43,6 +44,7 @@ __all__ = [
     "load_measured_field_prior",
     "pulse_overlap_fraction",
     "BehaviorMetrics",
+    "BeamPolicy", "TrialSlot", "beam_plan", "freeze_beam_plan", "evaluate_beam", "read_schedule",
     "summarize_behavior",
     "FullNetworkRunner",
     "RunReceipt",

@@ -61,9 +61,11 @@ class SourceHandoff:
     expected_sha256: str
 
 
-def _inventory(registry, outcome_files, feature_files, clamp_files):
+def _inventory(registry, outcome_files, feature_files, clamp_files, beam_files):
     from .cohort import _encode, HOLDOUTS
-    files = {"observation":dict(outcome_files),
+    if beam_files and (outcome_files or feature_files or clamp_files):
+        raise ValueError("do not combine behavioral development and protected outcome handoffs")
+    files = {"observation":dict(outcome_files or {}), "beam":dict(beam_files or {}),
              "feature":dict(feature_files or {}), "clamp":dict(clamp_files or {})}
     staged = {(role,key):value for role,paths in files.items() for key,value in paths.items()}
     pins = pin_paths(staged,staged)
@@ -71,7 +73,10 @@ def _inventory(registry, outcome_files, feature_files, clamp_files):
     for role, key in sorted(staged):
         sample = registry.resolve(key)
         owner = registry.cohort.resolve(sample.animal_id)
-        if (owner.split not in HOLDOUTS or sample.sample_id!=key
+        if (sample.sample_id!=key
+                or role!="beam" and owner.split not in HOLDOUTS
+                or role=="beam" and (owner.split in HOLDOUTS or sample.modality!="beam_trial"
+                    or owner.condition=="D_TUS" and registry.cohort.evidence_label!="synthetic")
                 or role=="observation" and sample.modality!="spontaneous"
                 or role=="feature" and sample.modality not in {"synaptic_summary","passive_intrinsic"}
                 or role=="clamp" and (sample.modality!="synaptic_summary" or key not in files["feature"])):
@@ -84,14 +89,14 @@ def _inventory(registry, outcome_files, feature_files, clamp_files):
     return staged,pins,content
 
 
-def handoff_bytes(registry, *, outcome_files, feature_files=None, clamp_files=None):
+def handoff_bytes(registry, *, outcome_files=None, feature_files=None, clamp_files=None, beam_files=None):
     """Acquisition-side inventory of a staged snapshot, using pre-existing registry digests."""
-    return _inventory(registry,outcome_files,feature_files,clamp_files)[2]
+    return _inventory(registry,outcome_files,feature_files,clamp_files,beam_files)[2]
 
 
-def stage_sources(registry, handoff, *, outcome_files, feature_files=None, clamp_files=None):
+def stage_sources(registry, handoff, *, outcome_files=None, feature_files=None, clamp_files=None, beam_files=None):
     """Validate the first mapping before issuing a permit or opening any study records."""
-    staged,pins,content = _inventory(registry,outcome_files,feature_files,clamp_files)
+    staged,pins,content = _inventory(registry,outcome_files,feature_files,clamp_files,beam_files)
     digest = sha256(content).hexdigest()
     if handoff is not None:
         if (type(handoff) is not SourceHandoff or type(handoff.content) is not bytes
@@ -102,7 +107,7 @@ def stage_sources(registry, handoff, *, outcome_files, feature_files=None, clamp
         if registry.cohort.evidence_label in {"animal","public-neighbor"}:
             raise ValueError("measured files need a separately registered source handoff")
         for (role,key),path in staged.items():
-            if Path(path).name != key + (".json" if role=="clamp" else ".csv"):
+            if Path(path).name != key + (".json" if role in ("clamp","beam") else ".csv"):
                 raise ValueError("supply a source handoff for noncanonical simulation file names")
         mode = "engineering_sample_filenames"
     return pins,dict(schema="source-handoff/1",mode=mode,sha256=digest,
