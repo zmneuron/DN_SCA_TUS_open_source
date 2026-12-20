@@ -1,0 +1,862 @@
+{
+  "H_sham": {
+    "comparison": {
+      "passed": true,
+      "n_values": 54096,
+      "n_failures": 0,
+      "first_error": null,
+      "largest_scaled": 3.7838792933783214e-14,
+      "abs_max_by_column": {
+        "positive_bins": 0.0,
+        "sum_peaks_nS": 7.105427357601002e-15,
+        "area_nS_ms": 1.3642420526593924e-11,
+        "last_tick": 0.0,
+        "sum_gap_ticks": 0.0,
+        "sum_squared_gap_ticks": 0.0,
+        "max_peak_nS": 2.220446049250313e-16
+      }
+    },
+    "spikes_and_terminal_unchanged": true,
+    "archived_spikes_sha256": "d69eb312b848e71ecada8f56200da97abd6e72b5ff6779c3753a034986f4172f",
+    "positive_arrivals": {
+      "mossy_fibers_to_purkinje": {
+        "positive_edge_arrivals": 32056,
+        "sum_peaks_nS": 1626.2834663138615
+      },
+      "mossy_fibers_to_dn_excitatory_glutamatergic": {
+        "positive_edge_arrivals": 2878,
+        "sum_peaks_nS": 596.7742652823214
+      },
+      "mossy_fibers_to_dn_excitatory_glutamatergic_slow": {
+        "positive_edge_arrivals": 2864,
+        "sum_peaks_nS": 411.55736324613656
+      },
+      "purkinje_to_dn_excitatory_glutamatergic": {
+        "positive_edge_arrivals": 353596,
+        "sum_peaks_nS": 58056.621395313865
+      },
+      "dn_inhibitory_local_to_excitatory": {
+        "positive_edge_arrivals": 3832,
+        "sum_peaks_nS": 92.34079651285874
+      },
+      "dn_excitatory_to_inhibitory_local": {
+        "positive_edge_arrivals": 1228,
+        "sum_peaks_nS": 183.9140786196745
+      },
+      "io_to_purkinje": {
+        "positive_edge_arrivals": 62,
+        "sum_peaks_nS": 1254.0361090511258
+      },
+      "dn_inhibitory_nucleo_olivary_to_io": {
+        "positive_edge_arrivals": 8127,
+        "sum_peaks_nS": 137.04335978574932
+      },
+      "purkinje_to_dn_inhibitory_nucleo_olivary": {
+        "positive_edge_arrivals": 126697,
+        "sum_peaks_nS": 4244.393932942343
+      },
+      "dn_excitatory_to_inhibitory_nucleo_olivary": {
+        "positive_edge_arrivals": 1854,
+        "sum_peaks_nS": 185.06120748276084
+      },
+      "dn_inhibitory_local_to_local": {
+        "positive_edge_arrivals": 578,
+        "sum_peaks_nS": 141.11333714471994
+      },
+      "dn_inhibitory_local_to_nucleo_olivary": {
+        "positive_edge_arrivals": 1207,
+        "sum_peaks_nS": 58.06705557562066
+      },
+      "dn_rim_excitatory_to_excitatory": {
+        "positive_edge_arrivals": 288,
+        "sum_peaks_nS": 55.89120050341367
+      },
+      "io_to_dn_excitatory_glutamatergic": {
+        "positive_edge_arrivals": 314,
+        "sum_peaks_nS": 34.431043256689314
+      },
+      "io_to_dn_inhibitory_local": {
+        "positive_edge_arrivals": 89,
+        "sum_peaks_nS": 17.29241583119357
+      },
+      "io_to_dn_inhibitory_nucleo_olivary": {
+        "positive_edge_arrivals": 269,
+        "sum_peaks_nS": 52.29347161924902
+      },
+      "mossy_fibers_to_dn_inhibitory_local": {
+        "positive_edge_arrivals": 641,
+        "sum_peaks_nS": 181.28990156387368
+      },
+      "mossy_fibers_to_dn_inhibitory_nucleo_olivary": {
+        "positive_edge_arrivals": 1926,
+        "sum_peaks_nS": 270.17014638547573
+      },
+      "purkinje_to_dn_inhibitory_local": {
+        "positive_edge_arrivals": 41896,
+        "sum_peaks_nS": 187.09921592146733
+      },
+      "Ia_to_MF": {
+        "positive_edge_arrivals": 1136,
+        "sum_peaks_nS": 249.92000000000002
+      },
+      "Skin_to_MF": {
+        "positive_edge_arrivals": 154,
+        "sum_peaks_nS": 58.51999999999999
+      },
+      "Ia_to_IPN": {
+        "positive_edge_arrivals": 137,
+        "sum_peaks_nS": 274.0
+      },
+      "Skin_to_IPN": {
+        "positive_edge_arrivals": 19,
+        "sum_peaks_nS": 38.0
+      },
+      "Lat_to_VL": {
+        "positive_edge_arrivals": 528,
+        "sum_peaks_nS": 528.0
+      },
+      "IPN_to_VL": {
+        "positive_edge_arrivals": 2068,
+        "sum_peaks_nS": 1861.2000000000005
+      },
+      "VL_to_CFA_L23": {
+        "positive_edge_arrivals": 2672,
+        "sum_peaks_nS": 2672.0
+      },
+      "VL_to_CFA_L5": {
+        "positive_edge_arrivals": 1380,
+        "sum_peaks_nS": 1380.0
+      },
+      "CFA_L23_to_L5": {
+        "positive_edge_arrivals": 1642,
+        "sum_peaks_nS": 1642.0
+      },
+      "CFA_L23_to_L6": {
+        "positive_edge_arrivals": 1653,
+        "sum_peaks_nS": 1653.0
+      },
+      "CFA_L23_to_I": {
+        "positive_edge_arrivals": 1655,
+        "sum_peaks_nS": 1655.0
+      },
+      "CFA_I_to_L5": {
+        "positive_edge_arrivals": 1836,
+        "sum_peaks_nS": 2754.0
+      },
+      "CFA_L6_to_VL": {
+        "positive_edge_arrivals": 3480,
+        "sum_peaks_nS": 1740.0
+      },
+      "CFA_L6_to_TRN": {
+        "positive_edge_arrivals": 870,
+        "sum_peaks_nS": 870.0
+      },
+      "TRN_to_VL": {
+        "positive_edge_arrivals": 2715,
+        "sum_peaks_nS": 4072.5
+      },
+      "Skin_to_CFA_L23_via_S1": {
+        "positive_edge_arrivals": 93,
+        "sum_peaks_nS": 93.0
+      },
+      "IPN_to_RF": {
+        "positive_edge_arrivals": 536,
+        "sum_peaks_nS": 536.0
+      },
+      "Skin_to_RF": {
+        "positive_edge_arrivals": 38,
+        "sum_peaks_nS": 57.0
+      },
+      "RF_to_SpIN": {
+        "positive_edge_arrivals": 2179,
+        "sum_peaks_nS": 2179.0
+      },
+      "CFA_L5_to_SpIN": {
+        "positive_edge_arrivals": 238,
+        "sum_peaks_nS": 571.1999999999998
+      },
+      "Ia_to_SpIN": {
+        "positive_edge_arrivals": 372,
+        "sum_peaks_nS": 1041.6000000000001
+      },
+      "Skin_to_SpIN": {
+        "positive_edge_arrivals": 77,
+        "sum_peaks_nS": 154.0
+      },
+      "SpIN_to_MN": {
+        "positive_edge_arrivals": 5344,
+        "sum_peaks_nS": 1710.0799999999997
+      },
+      "MF_to_Granule": {
+        "positive_edge_arrivals": 28310,
+        "sum_peaks_nS": 14155.0
+      },
+      "Granule_to_PC": {
+        "positive_edge_arrivals": 58304,
+        "sum_peaks_nS": 29152.0
+      },
+      "Granule_to_Basket": {
+        "positive_edge_arrivals": 9688,
+        "sum_peaks_nS": 2906.3999999999996
+      },
+      "Granule_to_Stellate": {
+        "positive_edge_arrivals": 9694,
+        "sum_peaks_nS": 2908.1999999999994
+      },
+      "Basket_to_PC": {
+        "positive_edge_arrivals": 57764,
+        "sum_peaks_nS": 5776.400000000001
+      },
+      "Stellate_to_PC": {
+        "positive_edge_arrivals": 56488,
+        "sum_peaks_nS": 5648.800000000001
+      }
+    },
+    "passed": true
+  },
+  "D_sham": {
+    "comparison": {
+      "passed": true,
+      "n_values": 54096,
+      "n_failures": 0,
+      "first_error": null,
+      "largest_scaled": 3.7838792933783214e-14,
+      "abs_max_by_column": {
+        "positive_bins": 0.0,
+        "sum_peaks_nS": 7.105427357601002e-15,
+        "area_nS_ms": 1.3642420526593924e-11,
+        "last_tick": 0.0,
+        "sum_gap_ticks": 0.0,
+        "sum_squared_gap_ticks": 0.0,
+        "max_peak_nS": 2.220446049250313e-16
+      }
+    },
+    "spikes_and_terminal_unchanged": true,
+    "archived_spikes_sha256": "d69eb312b848e71ecada8f56200da97abd6e72b5ff6779c3753a034986f4172f",
+    "positive_arrivals": {
+      "mossy_fibers_to_purkinje": {
+        "positive_edge_arrivals": 32056,
+        "sum_peaks_nS": 1626.2834663138615
+      },
+      "mossy_fibers_to_dn_excitatory_glutamatergic": {
+        "positive_edge_arrivals": 2878,
+        "sum_peaks_nS": 596.7742652823214
+      },
+      "mossy_fibers_to_dn_excitatory_glutamatergic_slow": {
+        "positive_edge_arrivals": 2864,
+        "sum_peaks_nS": 411.55736324613656
+      },
+      "purkinje_to_dn_excitatory_glutamatergic": {
+        "positive_edge_arrivals": 353596,
+        "sum_peaks_nS": 58056.621395313865
+      },
+      "dn_inhibitory_local_to_excitatory": {
+        "positive_edge_arrivals": 3832,
+        "sum_peaks_nS": 92.34079651285874
+      },
+      "dn_excitatory_to_inhibitory_local": {
+        "positive_edge_arrivals": 1228,
+        "sum_peaks_nS": 183.9140786196745
+      },
+      "io_to_purkinje": {
+        "positive_edge_arrivals": 62,
+        "sum_peaks_nS": 1254.0361090511258
+      },
+      "dn_inhibitory_nucleo_olivary_to_io": {
+        "positive_edge_arrivals": 8127,
+        "sum_peaks_nS": 137.04335978574932
+      },
+      "purkinje_to_dn_inhibitory_nucleo_olivary": {
+        "positive_edge_arrivals": 126697,
+        "sum_peaks_nS": 4244.393932942343
+      },
+      "dn_excitatory_to_inhibitory_nucleo_olivary": {
+        "positive_edge_arrivals": 1854,
+        "sum_peaks_nS": 185.06120748276084
+      },
+      "dn_inhibitory_local_to_local": {
+        "positive_edge_arrivals": 578,
+        "sum_peaks_nS": 141.11333714471994
+      },
+      "dn_inhibitory_local_to_nucleo_olivary": {
+        "positive_edge_arrivals": 1207,
+        "sum_peaks_nS": 58.06705557562066
+      },
+      "dn_rim_excitatory_to_excitatory": {
+        "positive_edge_arrivals": 288,
+        "sum_peaks_nS": 55.89120050341367
+      },
+      "io_to_dn_excitatory_glutamatergic": {
+        "positive_edge_arrivals": 314,
+        "sum_peaks_nS": 34.431043256689314
+      },
+      "io_to_dn_inhibitory_local": {
+        "positive_edge_arrivals": 89,
+        "sum_peaks_nS": 17.29241583119357
+      },
+      "io_to_dn_inhibitory_nucleo_olivary": {
+        "positive_edge_arrivals": 269,
+        "sum_peaks_nS": 52.29347161924902
+      },
+      "mossy_fibers_to_dn_inhibitory_local": {
+        "positive_edge_arrivals": 641,
+        "sum_peaks_nS": 181.28990156387368
+      },
+      "mossy_fibers_to_dn_inhibitory_nucleo_olivary": {
+        "positive_edge_arrivals": 1926,
+        "sum_peaks_nS": 270.17014638547573
+      },
+      "purkinje_to_dn_inhibitory_local": {
+        "positive_edge_arrivals": 41896,
+        "sum_peaks_nS": 187.09921592146733
+      },
+      "Ia_to_MF": {
+        "positive_edge_arrivals": 1136,
+        "sum_peaks_nS": 249.92000000000002
+      },
+      "Skin_to_MF": {
+        "positive_edge_arrivals": 154,
+        "sum_peaks_nS": 58.51999999999999
+      },
+      "Ia_to_IPN": {
+        "positive_edge_arrivals": 137,
+        "sum_peaks_nS": 274.0
+      },
+      "Skin_to_IPN": {
+        "positive_edge_arrivals": 19,
+        "sum_peaks_nS": 38.0
+      },
+      "Lat_to_VL": {
+        "positive_edge_arrivals": 528,
+        "sum_peaks_nS": 528.0
+      },
+      "IPN_to_VL": {
+        "positive_edge_arrivals": 2068,
+        "sum_peaks_nS": 1861.2000000000005
+      },
+      "VL_to_CFA_L23": {
+        "positive_edge_arrivals": 2672,
+        "sum_peaks_nS": 2672.0
+      },
+      "VL_to_CFA_L5": {
+        "positive_edge_arrivals": 1380,
+        "sum_peaks_nS": 1380.0
+      },
+      "CFA_L23_to_L5": {
+        "positive_edge_arrivals": 1642,
+        "sum_peaks_nS": 1642.0
+      },
+      "CFA_L23_to_L6": {
+        "positive_edge_arrivals": 1653,
+        "sum_peaks_nS": 1653.0
+      },
+      "CFA_L23_to_I": {
+        "positive_edge_arrivals": 1655,
+        "sum_peaks_nS": 1655.0
+      },
+      "CFA_I_to_L5": {
+        "positive_edge_arrivals": 1836,
+        "sum_peaks_nS": 2754.0
+      },
+      "CFA_L6_to_VL": {
+        "positive_edge_arrivals": 3480,
+        "sum_peaks_nS": 1740.0
+      },
+      "CFA_L6_to_TRN": {
+        "positive_edge_arrivals": 870,
+        "sum_peaks_nS": 870.0
+      },
+      "TRN_to_VL": {
+        "positive_edge_arrivals": 2715,
+        "sum_peaks_nS": 4072.5
+      },
+      "Skin_to_CFA_L23_via_S1": {
+        "positive_edge_arrivals": 93,
+        "sum_peaks_nS": 93.0
+      },
+      "IPN_to_RF": {
+        "positive_edge_arrivals": 536,
+        "sum_peaks_nS": 536.0
+      },
+      "Skin_to_RF": {
+        "positive_edge_arrivals": 38,
+        "sum_peaks_nS": 57.0
+      },
+      "RF_to_SpIN": {
+        "positive_edge_arrivals": 2179,
+        "sum_peaks_nS": 2179.0
+      },
+      "CFA_L5_to_SpIN": {
+        "positive_edge_arrivals": 238,
+        "sum_peaks_nS": 571.1999999999998
+      },
+      "Ia_to_SpIN": {
+        "positive_edge_arrivals": 372,
+        "sum_peaks_nS": 1041.6000000000001
+      },
+      "Skin_to_SpIN": {
+        "positive_edge_arrivals": 77,
+        "sum_peaks_nS": 154.0
+      },
+      "SpIN_to_MN": {
+        "positive_edge_arrivals": 5344,
+        "sum_peaks_nS": 1710.0799999999997
+      },
+      "MF_to_Granule": {
+        "positive_edge_arrivals": 28310,
+        "sum_peaks_nS": 14155.0
+      },
+      "Granule_to_PC": {
+        "positive_edge_arrivals": 58304,
+        "sum_peaks_nS": 29152.0
+      },
+      "Granule_to_Basket": {
+        "positive_edge_arrivals": 9688,
+        "sum_peaks_nS": 2906.3999999999996
+      },
+      "Granule_to_Stellate": {
+        "positive_edge_arrivals": 9694,
+        "sum_peaks_nS": 2908.1999999999994
+      },
+      "Basket_to_PC": {
+        "positive_edge_arrivals": 57764,
+        "sum_peaks_nS": 5776.400000000001
+      },
+      "Stellate_to_PC": {
+        "positive_edge_arrivals": 56488,
+        "sum_peaks_nS": 5648.800000000001
+      }
+    },
+    "passed": true
+  },
+  "H_TUS": {
+    "comparison": {
+      "passed": true,
+      "n_values": 54096,
+      "n_failures": 0,
+      "first_error": null,
+      "largest_scaled": 3.836947689726277e-14,
+      "abs_max_by_column": {
+        "positive_bins": 0.0,
+        "sum_peaks_nS": 5.684341886080802e-14,
+        "area_nS_ms": 1.0743406164692715e-11,
+        "last_tick": 0.0,
+        "sum_gap_ticks": 0.0,
+        "sum_squared_gap_ticks": 0.0,
+        "max_peak_nS": 2.220446049250313e-16
+      }
+    },
+    "spikes_and_terminal_unchanged": true,
+    "archived_spikes_sha256": "93dbfb62b51f2384288d3e1d56cb6573fa47f1d2e1a491057780cde402ff8a12",
+    "positive_arrivals": {
+      "mossy_fibers_to_purkinje": {
+        "positive_edge_arrivals": 32056,
+        "sum_peaks_nS": 1626.2834663138615
+      },
+      "mossy_fibers_to_dn_excitatory_glutamatergic": {
+        "positive_edge_arrivals": 2878,
+        "sum_peaks_nS": 596.7742652823214
+      },
+      "mossy_fibers_to_dn_excitatory_glutamatergic_slow": {
+        "positive_edge_arrivals": 2864,
+        "sum_peaks_nS": 411.55736324613656
+      },
+      "purkinje_to_dn_excitatory_glutamatergic": {
+        "positive_edge_arrivals": 353596,
+        "sum_peaks_nS": 58056.9646850466
+      },
+      "dn_inhibitory_local_to_excitatory": {
+        "positive_edge_arrivals": 3736,
+        "sum_peaks_nS": 89.93499152869558
+      },
+      "dn_excitatory_to_inhibitory_local": {
+        "positive_edge_arrivals": 1291,
+        "sum_peaks_nS": 192.8278760752452
+      },
+      "io_to_purkinje": {
+        "positive_edge_arrivals": 62,
+        "sum_peaks_nS": 1254.1820065946413
+      },
+      "dn_inhibitory_nucleo_olivary_to_io": {
+        "positive_edge_arrivals": 8139,
+        "sum_peaks_nS": 137.20979921875897
+      },
+      "purkinje_to_dn_inhibitory_nucleo_olivary": {
+        "positive_edge_arrivals": 126689,
+        "sum_peaks_nS": 4244.2019153110305
+      },
+      "dn_excitatory_to_inhibitory_nucleo_olivary": {
+        "positive_edge_arrivals": 1938,
+        "sum_peaks_nS": 192.95922586439585
+      },
+      "dn_inhibitory_local_to_local": {
+        "positive_edge_arrivals": 568,
+        "sum_peaks_nS": 138.59571962267302
+      },
+      "dn_inhibitory_local_to_nucleo_olivary": {
+        "positive_edge_arrivals": 1166,
+        "sum_peaks_nS": 56.017414935753976
+      },
+      "dn_rim_excitatory_to_excitatory": {
+        "positive_edge_arrivals": 378,
+        "sum_peaks_nS": 70.31637452442804
+      },
+      "io_to_dn_excitatory_glutamatergic": {
+        "positive_edge_arrivals": 314,
+        "sum_peaks_nS": 34.44358768446366
+      },
+      "io_to_dn_inhibitory_local": {
+        "positive_edge_arrivals": 89,
+        "sum_peaks_nS": 17.292792358204178
+      },
+      "io_to_dn_inhibitory_nucleo_olivary": {
+        "positive_edge_arrivals": 269,
+        "sum_peaks_nS": 52.294445344297344
+      },
+      "mossy_fibers_to_dn_inhibitory_local": {
+        "positive_edge_arrivals": 641,
+        "sum_peaks_nS": 181.28990156387368
+      },
+      "mossy_fibers_to_dn_inhibitory_nucleo_olivary": {
+        "positive_edge_arrivals": 1926,
+        "sum_peaks_nS": 270.17014638547573
+      },
+      "purkinje_to_dn_inhibitory_local": {
+        "positive_edge_arrivals": 41896,
+        "sum_peaks_nS": 187.10091491010638
+      },
+      "Ia_to_MF": {
+        "positive_edge_arrivals": 1136,
+        "sum_peaks_nS": 249.92000000000002
+      },
+      "Skin_to_MF": {
+        "positive_edge_arrivals": 154,
+        "sum_peaks_nS": 58.51999999999999
+      },
+      "Ia_to_IPN": {
+        "positive_edge_arrivals": 137,
+        "sum_peaks_nS": 274.0
+      },
+      "Skin_to_IPN": {
+        "positive_edge_arrivals": 19,
+        "sum_peaks_nS": 38.0
+      },
+      "Lat_to_VL": {
+        "positive_edge_arrivals": 540,
+        "sum_peaks_nS": 540.0
+      },
+      "IPN_to_VL": {
+        "positive_edge_arrivals": 2068,
+        "sum_peaks_nS": 1861.2000000000005
+      },
+      "VL_to_CFA_L23": {
+        "positive_edge_arrivals": 2847,
+        "sum_peaks_nS": 2847.0
+      },
+      "VL_to_CFA_L5": {
+        "positive_edge_arrivals": 1464,
+        "sum_peaks_nS": 1464.0
+      },
+      "CFA_L23_to_L5": {
+        "positive_edge_arrivals": 1715,
+        "sum_peaks_nS": 1715.0
+      },
+      "CFA_L23_to_L6": {
+        "positive_edge_arrivals": 1701,
+        "sum_peaks_nS": 1701.0
+      },
+      "CFA_L23_to_I": {
+        "positive_edge_arrivals": 1706,
+        "sum_peaks_nS": 1706.0
+      },
+      "CFA_I_to_L5": {
+        "positive_edge_arrivals": 1836,
+        "sum_peaks_nS": 2754.0
+      },
+      "CFA_L6_to_VL": {
+        "positive_edge_arrivals": 3480,
+        "sum_peaks_nS": 1740.0
+      },
+      "CFA_L6_to_TRN": {
+        "positive_edge_arrivals": 870,
+        "sum_peaks_nS": 870.0
+      },
+      "TRN_to_VL": {
+        "positive_edge_arrivals": 2715,
+        "sum_peaks_nS": 4072.5
+      },
+      "Skin_to_CFA_L23_via_S1": {
+        "positive_edge_arrivals": 93,
+        "sum_peaks_nS": 93.0
+      },
+      "IPN_to_RF": {
+        "positive_edge_arrivals": 536,
+        "sum_peaks_nS": 536.0
+      },
+      "Skin_to_RF": {
+        "positive_edge_arrivals": 38,
+        "sum_peaks_nS": 57.0
+      },
+      "RF_to_SpIN": {
+        "positive_edge_arrivals": 2179,
+        "sum_peaks_nS": 2179.0
+      },
+      "CFA_L5_to_SpIN": {
+        "positive_edge_arrivals": 250,
+        "sum_peaks_nS": 600.0
+      },
+      "Ia_to_SpIN": {
+        "positive_edge_arrivals": 372,
+        "sum_peaks_nS": 1041.6000000000001
+      },
+      "Skin_to_SpIN": {
+        "positive_edge_arrivals": 77,
+        "sum_peaks_nS": 154.0
+      },
+      "SpIN_to_MN": {
+        "positive_edge_arrivals": 5336,
+        "sum_peaks_nS": 1707.5199999999995
+      },
+      "MF_to_Granule": {
+        "positive_edge_arrivals": 28310,
+        "sum_peaks_nS": 14155.0
+      },
+      "Granule_to_PC": {
+        "positive_edge_arrivals": 58304,
+        "sum_peaks_nS": 29152.0
+      },
+      "Granule_to_Basket": {
+        "positive_edge_arrivals": 9688,
+        "sum_peaks_nS": 2906.3999999999996
+      },
+      "Granule_to_Stellate": {
+        "positive_edge_arrivals": 9694,
+        "sum_peaks_nS": 2908.1999999999994
+      },
+      "Basket_to_PC": {
+        "positive_edge_arrivals": 57764,
+        "sum_peaks_nS": 5776.400000000001
+      },
+      "Stellate_to_PC": {
+        "positive_edge_arrivals": 56488,
+        "sum_peaks_nS": 5648.800000000001
+      }
+    },
+    "passed": true
+  },
+  "D_TUS": {
+    "comparison": {
+      "passed": true,
+      "n_values": 54096,
+      "n_failures": 0,
+      "first_error": null,
+      "largest_scaled": 3.836947689726277e-14,
+      "abs_max_by_column": {
+        "positive_bins": 0.0,
+        "sum_peaks_nS": 5.684341886080802e-14,
+        "area_nS_ms": 1.0743406164692715e-11,
+        "last_tick": 0.0,
+        "sum_gap_ticks": 0.0,
+        "sum_squared_gap_ticks": 0.0,
+        "max_peak_nS": 2.220446049250313e-16
+      }
+    },
+    "spikes_and_terminal_unchanged": true,
+    "archived_spikes_sha256": "93dbfb62b51f2384288d3e1d56cb6573fa47f1d2e1a491057780cde402ff8a12",
+    "positive_arrivals": {
+      "mossy_fibers_to_purkinje": {
+        "positive_edge_arrivals": 32056,
+        "sum_peaks_nS": 1626.2834663138615
+      },
+      "mossy_fibers_to_dn_excitatory_glutamatergic": {
+        "positive_edge_arrivals": 2878,
+        "sum_peaks_nS": 596.7742652823214
+      },
+      "mossy_fibers_to_dn_excitatory_glutamatergic_slow": {
+        "positive_edge_arrivals": 2864,
+        "sum_peaks_nS": 411.55736324613656
+      },
+      "purkinje_to_dn_excitatory_glutamatergic": {
+        "positive_edge_arrivals": 353596,
+        "sum_peaks_nS": 58056.9646850466
+      },
+      "dn_inhibitory_local_to_excitatory": {
+        "positive_edge_arrivals": 3736,
+        "sum_peaks_nS": 89.93499152869558
+      },
+      "dn_excitatory_to_inhibitory_local": {
+        "positive_edge_arrivals": 1291,
+        "sum_peaks_nS": 192.8278760752452
+      },
+      "io_to_purkinje": {
+        "positive_edge_arrivals": 62,
+        "sum_peaks_nS": 1254.1820065946413
+      },
+      "dn_inhibitory_nucleo_olivary_to_io": {
+        "positive_edge_arrivals": 8139,
+        "sum_peaks_nS": 137.20979921875897
+      },
+      "purkinje_to_dn_inhibitory_nucleo_olivary": {
+        "positive_edge_arrivals": 126689,
+        "sum_peaks_nS": 4244.2019153110305
+      },
+      "dn_excitatory_to_inhibitory_nucleo_olivary": {
+        "positive_edge_arrivals": 1938,
+        "sum_peaks_nS": 192.95922586439585
+      },
+      "dn_inhibitory_local_to_local": {
+        "positive_edge_arrivals": 568,
+        "sum_peaks_nS": 138.59571962267302
+      },
+      "dn_inhibitory_local_to_nucleo_olivary": {
+        "positive_edge_arrivals": 1166,
+        "sum_peaks_nS": 56.017414935753976
+      },
+      "dn_rim_excitatory_to_excitatory": {
+        "positive_edge_arrivals": 378,
+        "sum_peaks_nS": 70.31637452442804
+      },
+      "io_to_dn_excitatory_glutamatergic": {
+        "positive_edge_arrivals": 314,
+        "sum_peaks_nS": 34.44358768446366
+      },
+      "io_to_dn_inhibitory_local": {
+        "positive_edge_arrivals": 89,
+        "sum_peaks_nS": 17.292792358204178
+      },
+      "io_to_dn_inhibitory_nucleo_olivary": {
+        "positive_edge_arrivals": 269,
+        "sum_peaks_nS": 52.294445344297344
+      },
+      "mossy_fibers_to_dn_inhibitory_local": {
+        "positive_edge_arrivals": 641,
+        "sum_peaks_nS": 181.28990156387368
+      },
+      "mossy_fibers_to_dn_inhibitory_nucleo_olivary": {
+        "positive_edge_arrivals": 1926,
+        "sum_peaks_nS": 270.17014638547573
+      },
+      "purkinje_to_dn_inhibitory_local": {
+        "positive_edge_arrivals": 41896,
+        "sum_peaks_nS": 187.10091491010638
+      },
+      "Ia_to_MF": {
+        "positive_edge_arrivals": 1136,
+        "sum_peaks_nS": 249.92000000000002
+      },
+      "Skin_to_MF": {
+        "positive_edge_arrivals": 154,
+        "sum_peaks_nS": 58.51999999999999
+      },
+      "Ia_to_IPN": {
+        "positive_edge_arrivals": 137,
+        "sum_peaks_nS": 274.0
+      },
+      "Skin_to_IPN": {
+        "positive_edge_arrivals": 19,
+        "sum_peaks_nS": 38.0
+      },
+      "Lat_to_VL": {
+        "positive_edge_arrivals": 540,
+        "sum_peaks_nS": 540.0
+      },
+      "IPN_to_VL": {
+        "positive_edge_arrivals": 2068,
+        "sum_peaks_nS": 1861.2000000000005
+      },
+      "VL_to_CFA_L23": {
+        "positive_edge_arrivals": 2847,
+        "sum_peaks_nS": 2847.0
+      },
+      "VL_to_CFA_L5": {
+        "positive_edge_arrivals": 1464,
+        "sum_peaks_nS": 1464.0
+      },
+      "CFA_L23_to_L5": {
+        "positive_edge_arrivals": 1715,
+        "sum_peaks_nS": 1715.0
+      },
+      "CFA_L23_to_L6": {
+        "positive_edge_arrivals": 1701,
+        "sum_peaks_nS": 1701.0
+      },
+      "CFA_L23_to_I": {
+        "positive_edge_arrivals": 1706,
+        "sum_peaks_nS": 1706.0
+      },
+      "CFA_I_to_L5": {
+        "positive_edge_arrivals": 1836,
+        "sum_peaks_nS": 2754.0
+      },
+      "CFA_L6_to_VL": {
+        "positive_edge_arrivals": 3480,
+        "sum_peaks_nS": 1740.0
+      },
+      "CFA_L6_to_TRN": {
+        "positive_edge_arrivals": 870,
+        "sum_peaks_nS": 870.0
+      },
+      "TRN_to_VL": {
+        "positive_edge_arrivals": 2715,
+        "sum_peaks_nS": 4072.5
+      },
+      "Skin_to_CFA_L23_via_S1": {
+        "positive_edge_arrivals": 93,
+        "sum_peaks_nS": 93.0
+      },
+      "IPN_to_RF": {
+        "positive_edge_arrivals": 536,
+        "sum_peaks_nS": 536.0
+      },
+      "Skin_to_RF": {
+        "positive_edge_arrivals": 38,
+        "sum_peaks_nS": 57.0
+      },
+      "RF_to_SpIN": {
+        "positive_edge_arrivals": 2179,
+        "sum_peaks_nS": 2179.0
+      },
+      "CFA_L5_to_SpIN": {
+        "positive_edge_arrivals": 250,
+        "sum_peaks_nS": 600.0
+      },
+      "Ia_to_SpIN": {
+        "positive_edge_arrivals": 372,
+        "sum_peaks_nS": 1041.6000000000001
+      },
+      "Skin_to_SpIN": {
+        "positive_edge_arrivals": 77,
+        "sum_peaks_nS": 154.0
+      },
+      "SpIN_to_MN": {
+        "positive_edge_arrivals": 5336,
+        "sum_peaks_nS": 1707.5199999999995
+      },
+      "MF_to_Granule": {
+        "positive_edge_arrivals": 28310,
+        "sum_peaks_nS": 14155.0
+      },
+      "Granule_to_PC": {
+        "positive_edge_arrivals": 58304,
+        "sum_peaks_nS": 29152.0
+      },
+      "Granule_to_Basket": {
+        "positive_edge_arrivals": 9688,
+        "sum_peaks_nS": 2906.3999999999996
+      },
+      "Granule_to_Stellate": {
+        "positive_edge_arrivals": 9694,
+        "sum_peaks_nS": 2908.1999999999994
+      },
+      "Basket_to_PC": {
+        "positive_edge_arrivals": 57764,
+        "sum_peaks_nS": 5776.400000000001
+      },
+      "Stellate_to_PC": {
+        "positive_edge_arrivals": 56488,
+        "sum_peaks_nS": 5648.800000000001
+      }
+    },
+    "passed": true
+  }
+}

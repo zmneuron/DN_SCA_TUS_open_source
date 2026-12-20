@@ -42,10 +42,10 @@ def compare(a,b):
 def static_check(runner,folder,key,raws,rows):
     prefix=f"{key}_s{SEED}_dt0.1_T500"
     reference=ARCHIVE/"population_v2"/prefix
-    original=json.loads(reference.with_suffix(".json").read_text())
+    original=json.loads(reference.with_name(prefix+".json").read_text())
     report={}
     arrays={}
-    with np.load(reference.with_suffix(".npz"),allow_pickle=False) as stored:
+    with np.load(reference.with_name(prefix+".npz"),allow_pickle=False) as stored:
         for name,raw in raws.items():
             stamp=raw["receipt"]
             net=runner._backend(stamp["overrides"]["pathways"],stamp["overrides"]["intrinsic"])

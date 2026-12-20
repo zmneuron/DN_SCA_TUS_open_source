@@ -210,3 +210,9 @@ results or synchronization settings were overwritten.
 - 版本 969dafe8 后按 cycle_03/protocol.md。python scripts/research/verify_network_release.py --output research/full_network_rebuild_20261219/cycle_03/nest_release ，19 条化学通路的历史读回字段无差异，两次固定刺激时间序列的真实 NEST 3.9.0 权重记录和独立资源递推最大差 3.56e-15 以内。IO 电连接由原历史 0.15 变为工程零权重，未进行电耦合等效。NEST 只核对突触，不核对全脑电生理。
 - 加入可选电流及端口观测后，执行 python scripts/research/independent_network_solver.py --source WORKTREE --assays ABCD --output research/full_network_rebuild_20261219/cycle_03/checks/native_ABCD.json ，通过，独立求解器轨迹 NPZ 与第二轮完全同哈希。python scripts/research/audit_network_fi.py --output research/full_network_rebuild_20261219/cycle_03/fi ，11,010 个细胞条件与离散递推闭式解全部一致。连续 ODE 对 0.1、0.05、0.025 ms 的计数差异分别有 210、106、50 个单元条件，最多 1 个尖峰。没有动物测量。
 - 原生端口观察器新增同格合并、跨窗尾迹和错误电流测试 3 项通过；第三轮 65 项核心回归通过。下一步按端口从第二轮逐尖峰独立恢复真实到达和电导，检查 EX 中的合成输入和慢分量。
+
+### 2026-12-20 01:41 UTC · 端口重算和显式刺激起止
+
+- 在 aa714f55 首次执行 scripts/research/audit_network_ports.py --output research/full_network_rebuild_20261219/cycle_03/ports，文件名 dt0.1_T500 的小数被 Path.with_suffix 误截。失败见 cycle_03/logs/ports.txt，保留目录。修复拼接后用 --output research/full_network_rebuild_20261219/cycle_03/ports_02 重跑。16 个状态全部逐尖峰、终末读数一致，实际消费的每格峰值计数、时间矩、电导面积与独立递推相符。第二轮存档的 5 s 主种子慢通路跨 5 个窗口的最大归一化差约 1.04e−13，见 ports_02/long_lat.csv。顶层机制收据同步到含端口端点的 PC × 偏置交换，前版保存在 cycle_02/population_v2。
+- 首 100 ms 慢电导均值为 0，100–500 ms 为 0.429 nS，2–5 s 达 2.218 nS。该通路与启动时间的关联需要进一步用共同历史检查。EX 包含外源工程投递，等效钳制电荷只作单位检查，不能冒充实测 EPSC 或 IPSC。
+- 先用八个新测试复现起止窗口接口的缺失，再加入 onset_ms 和 stop_ms 与分数边界，旧接口默认从零时刻覆盖全程。运行 python -m pytest -q tests/unit/test_full_network_{exposure_window,delivery,spec,route_controls}.py，30 项通过，失败和复测存于 cycle_03/logs/window_*。下一步运行延后开始的同历史比较。

@@ -1,0 +1,149 @@
+FFFFFFFF                                                                 [100%]
+=================================== FAILURES ===================================
+_______________ test_non_aligned_window_is_phase_locked_to_onset _______________
+
+    def test_non_aligned_window_is_phase_locked_to_onset():
+>       exp=pulse()
+
+tests/unit/test_full_network_exposure_window.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def pulse():
+>       return AcousticExposure("direct_lcn",500.,480.,1000.,.25,"Lat_E_L",onset_ms=.37,stop_ms=1.44)
+E       TypeError: AcousticExposure.__init__() got an unexpected keyword argument 'onset_ms'
+
+tests/unit/test_full_network_exposure_window.py:10: TypeError
+_________ test_arbitrary_overlaps_are_conservative_and_not_sent_early __________
+
+    def test_arbitrary_overlaps_are_conservative_and_not_sent_early():
+>       trials=[trial(block,pulse(),1.e-5,duration=2.) for block in (.1,.5,1.,2.)]
+
+tests/unit/test_full_network_exposure_window.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit/test_full_network_exposure_window.py:21: in <listcomp>
+    trials=[trial(block,pulse(),1.e-5,duration=2.) for block in (.1,.5,1.,2.)]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def pulse():
+>       return AcousticExposure("direct_lcn",500.,480.,1000.,.25,"Lat_E_L",onset_ms=.37,stop_ms=1.44)
+E       TypeError: AcousticExposure.__init__() got an unexpected keyword argument 'onset_ms'
+
+tests/unit/test_full_network_exposure_window.py:10: TypeError
+_______ test_invalid_gate_cannot_generate_mislabeled_exposure[-0.1-1.0] ________
+
+start = -0.1, stop = 1.0
+
+    @pytest.mark.parametrize("start,stop", [(-.1,1.),(.1,.1),(3.,4.),(.5,3.),(False,1.),(1.,float("nan"))])
+    def test_invalid_gate_cannot_generate_mislabeled_exposure(start,stop):
+        with pytest.raises(ValueError):
+            FullNetworkRunner(build_default_manifest()).run(
+>               "H_TUS",duration_ms=2.,exposure=replace(pulse(),onset_ms=start,stop_ms=stop))
+
+tests/unit/test_full_network_exposure_window.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def pulse():
+>       return AcousticExposure("direct_lcn",500.,480.,1000.,.25,"Lat_E_L",onset_ms=.37,stop_ms=1.44)
+E       TypeError: AcousticExposure.__init__() got an unexpected keyword argument 'onset_ms'
+
+tests/unit/test_full_network_exposure_window.py:10: TypeError
+________ test_invalid_gate_cannot_generate_mislabeled_exposure[0.1-0.1] ________
+
+start = 0.1, stop = 0.1
+
+    @pytest.mark.parametrize("start,stop", [(-.1,1.),(.1,.1),(3.,4.),(.5,3.),(False,1.),(1.,float("nan"))])
+    def test_invalid_gate_cannot_generate_mislabeled_exposure(start,stop):
+        with pytest.raises(ValueError):
+            FullNetworkRunner(build_default_manifest()).run(
+>               "H_TUS",duration_ms=2.,exposure=replace(pulse(),onset_ms=start,stop_ms=stop))
+
+tests/unit/test_full_network_exposure_window.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def pulse():
+>       return AcousticExposure("direct_lcn",500.,480.,1000.,.25,"Lat_E_L",onset_ms=.37,stop_ms=1.44)
+E       TypeError: AcousticExposure.__init__() got an unexpected keyword argument 'onset_ms'
+
+tests/unit/test_full_network_exposure_window.py:10: TypeError
+________ test_invalid_gate_cannot_generate_mislabeled_exposure[3.0-4.0] ________
+
+start = 3.0, stop = 4.0
+
+    @pytest.mark.parametrize("start,stop", [(-.1,1.),(.1,.1),(3.,4.),(.5,3.),(False,1.),(1.,float("nan"))])
+    def test_invalid_gate_cannot_generate_mislabeled_exposure(start,stop):
+        with pytest.raises(ValueError):
+            FullNetworkRunner(build_default_manifest()).run(
+>               "H_TUS",duration_ms=2.,exposure=replace(pulse(),onset_ms=start,stop_ms=stop))
+
+tests/unit/test_full_network_exposure_window.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def pulse():
+>       return AcousticExposure("direct_lcn",500.,480.,1000.,.25,"Lat_E_L",onset_ms=.37,stop_ms=1.44)
+E       TypeError: AcousticExposure.__init__() got an unexpected keyword argument 'onset_ms'
+
+tests/unit/test_full_network_exposure_window.py:10: TypeError
+________ test_invalid_gate_cannot_generate_mislabeled_exposure[0.5-3.0] ________
+
+start = 0.5, stop = 3.0
+
+    @pytest.mark.parametrize("start,stop", [(-.1,1.),(.1,.1),(3.,4.),(.5,3.),(False,1.),(1.,float("nan"))])
+    def test_invalid_gate_cannot_generate_mislabeled_exposure(start,stop):
+        with pytest.raises(ValueError):
+            FullNetworkRunner(build_default_manifest()).run(
+>               "H_TUS",duration_ms=2.,exposure=replace(pulse(),onset_ms=start,stop_ms=stop))
+
+tests/unit/test_full_network_exposure_window.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def pulse():
+>       return AcousticExposure("direct_lcn",500.,480.,1000.,.25,"Lat_E_L",onset_ms=.37,stop_ms=1.44)
+E       TypeError: AcousticExposure.__init__() got an unexpected keyword argument 'onset_ms'
+
+tests/unit/test_full_network_exposure_window.py:10: TypeError
+_______ test_invalid_gate_cannot_generate_mislabeled_exposure[False-1.0] _______
+
+start = False, stop = 1.0
+
+    @pytest.mark.parametrize("start,stop", [(-.1,1.),(.1,.1),(3.,4.),(.5,3.),(False,1.),(1.,float("nan"))])
+    def test_invalid_gate_cannot_generate_mislabeled_exposure(start,stop):
+        with pytest.raises(ValueError):
+            FullNetworkRunner(build_default_manifest()).run(
+>               "H_TUS",duration_ms=2.,exposure=replace(pulse(),onset_ms=start,stop_ms=stop))
+
+tests/unit/test_full_network_exposure_window.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def pulse():
+>       return AcousticExposure("direct_lcn",500.,480.,1000.,.25,"Lat_E_L",onset_ms=.37,stop_ms=1.44)
+E       TypeError: AcousticExposure.__init__() got an unexpected keyword argument 'onset_ms'
+
+tests/unit/test_full_network_exposure_window.py:10: TypeError
+________ test_invalid_gate_cannot_generate_mislabeled_exposure[1.0-nan] ________
+
+start = 1.0, stop = nan
+
+    @pytest.mark.parametrize("start,stop", [(-.1,1.),(.1,.1),(3.,4.),(.5,3.),(False,1.),(1.,float("nan"))])
+    def test_invalid_gate_cannot_generate_mislabeled_exposure(start,stop):
+        with pytest.raises(ValueError):
+            FullNetworkRunner(build_default_manifest()).run(
+>               "H_TUS",duration_ms=2.,exposure=replace(pulse(),onset_ms=start,stop_ms=stop))
+
+tests/unit/test_full_network_exposure_window.py:38: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def pulse():
+>       return AcousticExposure("direct_lcn",500.,480.,1000.,.25,"Lat_E_L",onset_ms=.37,stop_ms=1.44)
+E       TypeError: AcousticExposure.__init__() got an unexpected keyword argument 'onset_ms'
+
+tests/unit/test_full_network_exposure_window.py:10: TypeError
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_exposure_window.py::test_non_aligned_window_is_phase_locked_to_onset
+FAILED tests/unit/test_full_network_exposure_window.py::test_arbitrary_overlaps_are_conservative_and_not_sent_early
+FAILED tests/unit/test_full_network_exposure_window.py::test_invalid_gate_cannot_generate_mislabeled_exposure[-0.1-1.0]
+FAILED tests/unit/test_full_network_exposure_window.py::test_invalid_gate_cannot_generate_mislabeled_exposure[0.1-0.1]
+FAILED tests/unit/test_full_network_exposure_window.py::test_invalid_gate_cannot_generate_mislabeled_exposure[3.0-4.0]
+FAILED tests/unit/test_full_network_exposure_window.py::test_invalid_gate_cannot_generate_mislabeled_exposure[0.5-3.0]
+FAILED tests/unit/test_full_network_exposure_window.py::test_invalid_gate_cannot_generate_mislabeled_exposure[False-1.0]
+FAILED tests/unit/test_full_network_exposure_window.py::test_invalid_gate_cannot_generate_mislabeled_exposure[1.0-nan]
+8 failed in 0.31s

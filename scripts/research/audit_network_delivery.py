@@ -26,7 +26,9 @@ def expected(duration, dt, exp, gain):
     width = period * Q(str(exp.duty_cycle))
     peak = Q(str(exp.pressure_pa)) * Q(str(gain))
     events = defaultdict(Q)
-    start = Q(0)
+    start = Q(str(exp.onset_ms))
+    if exp.stop_ms is not None:
+        end = min(end, Q(str(exp.stop_ms)))
     while start < end:
         stop = min(end, start + width)
         for tick in range(int(start // step) + 1, math.ceil(stop / step) + 1):

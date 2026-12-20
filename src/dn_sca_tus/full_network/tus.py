@@ -27,6 +27,8 @@ class AcousticExposure:
     pulse_repetition_hz: float
     duty_cycle: float
     target_population: str
+    onset_ms: float = 0.
+    stop_ms: float | None = None
 
 
 @dataclass(frozen=True)
@@ -93,6 +95,9 @@ def validate_exposure(exposure: AcousticExposure) -> None:
     if (not all(finite(v) for v in values) or exposure.pressure_pa < 0
             or exposure.carrier_frequency_khz <= 0 or exposure.pulse_repetition_hz <= 0
             or not 0 < exposure.duty_cycle <= 1 or exposure.route not in TUS_ROUTES - {"sham"}
+            or not finite(exposure.onset_ms) or exposure.onset_ms < 0
+            or (exposure.stop_ms is not None and (not finite(exposure.stop_ms)
+                                                   or exposure.stop_ms <= exposure.onset_ms))
             or not exposure.target_population):
         raise ValueError("invalid acoustic exposure")
 
@@ -101,13 +106,15 @@ def _integer_grid(dt_ms, exposure, offset=0):
     """Integer arithmetic avoids spurious near-zero pulses at exact boundaries."""
     period = Fraction(1000) / Fraction(str(exposure.pulse_repetition_hz))
     width = period * Fraction(str(exposure.duty_cycle))
-    intervals = (Fraction(str(dt_ms)), period, width, Fraction(str(offset)))
+    intervals = (Fraction(str(dt_ms)), period, width, Fraction(str(offset)),
+                 Fraction(str(exposure.onset_ms)), Fraction(str(exposure.stop_ms or 0)))
     scale = math.lcm(*(q.denominator for q in intervals))
     return (scale, *(int(q*scale) for q in intervals))
 
 
-def _cum_on(t, period, on):
-    cycles, remainder = divmod(t, period)
+def _cum_on(t, period, on, onset, stop):
+    relative = max(0, (min(t,stop) if stop else t) - onset)
+    cycles, remainder = divmod(relative, period)
     return cycles*on + min(remainder, on)
 
 
@@ -116,8 +123,8 @@ def pulse_overlap_fraction(start_ms: float, block_ms: float, exposure: AcousticE
     validate_exposure(exposure)
     if not finite(start_ms) or not finite(block_ms) or start_ms < 0 or block_ms <= 0:
         raise ValueError("invalid pulse timing values")
-    _, step, period, on, t = _integer_grid(block_ms, exposure, start_ms)
-    return (_cum_on(t+step, period, on) - _cum_on(t, period, on))/step
+    _, step, period, on, t, onset, stop = _integer_grid(block_ms, exposure, start_ms)
+    return (_cum_on(t+step, period, on, onset, stop) - _cum_on(t, period, on, onset, stop))/step
 
 
 class ExposureSchedule:
@@ -136,7 +143,7 @@ class ExposureSchedule:
         self.route = spec.route
         self.peak = 0.
         self.target = None
-        self.scale, self.step, self.period, self.on = 1, 1, 1, 0
+        self.scale, self.step, self.period, self.on, self.onset, self.stop = 1, 1, 1, 0, 0, 0
         if exposure is not None:
             validate_exposure(exposure)
             if spec.route != exposure.route or spec.route == "sham":
@@ -147,7 +154,10 @@ class ExposureSchedule:
             self.peak = float(exposure.pressure_pa)*self.gain
             if not finite(self.peak):
                 raise ValueError("non-finite synthetic drive")
-            self.scale, self.step, self.period, self.on, _ = _integer_grid(dt_ms, exposure)
+            self.scale, self.step, self.period, self.on, _, self.onset, self.stop = _integer_grid(dt_ms, exposure)
+            if self.onset >= self.total_ticks*self.step or self.stop > self.total_ticks*self.step:
+                raise ValueError("exposure gate lies outside simulation window")
+        self.first_arrival = self.last_arrival = None
         self.active_blocks = 0
         self.scheduled = 0
         self.on_ticks = 0
@@ -155,14 +165,17 @@ class ExposureSchedule:
         self.peaks = []
         self.hasher = sha256()
 
+    def _cumulative(self, tick):
+        return _cum_on(tick*self.step, self.period, self.on, self.onset, self.stop)
+
     def deliver(self, backend, block: int):
         if self.exposure is None:
             return
         first = block*self.steps
         if backend._tick != first:
             raise RuntimeError("exposure and neural clocks disagree")
-        total = _cum_on(first*self.step, self.period, self.on)
-        end = _cum_on((first+self.steps)*self.step, self.period, self.on)
+        total = self._cumulative(first)
+        end = self._cumulative(first+self.steps)
         if end == total:
             return
         self.on_ticks += end-total
@@ -172,7 +185,7 @@ class ExposureSchedule:
         count = len(backend.population_gids(self.target))
         for future in range(1,self.steps+1):
             tick = first+future
-            current = _cum_on(tick*self.step, self.period, self.on)
+            current = self._cumulative(tick)
             width = current-total
             total = current
             if width <= 0:
@@ -183,13 +196,16 @@ class ExposureSchedule:
             for local_id in range(count):
                 backend.inject(self.target, local_id, future, 0, weight)
             self.hasher.update(struct.pack("<qd", tick, weight))
+            if self.first_arrival is None:
+                self.first_arrival = tick
+            self.last_arrival = tick
             self.scheduled += 1
             self.peaks.append(weight)
             if tick == self.total_ticks:
                 self.pending = weight
 
     def receipt(self):
-        expected = _cum_on(self.total_ticks*self.step,self.period,self.on)
+        expected = self._cumulative(self.total_ticks)
         if self.on_ticks != expected:
             raise RuntimeError("incomplete exposure schedule")
         total = math.fsum(self.peaks)
@@ -202,6 +218,7 @@ class ExposureSchedule:
                     active_blocks=self.active_blocks, effective_blocks=expected/(self.step*self.steps),
                     active_time_fraction=expected/(self.step*self.total_ticks),
                     arrival_convention="right_edge_first_response_next_step", scheduled_events_per_cell=self.scheduled,
+                    first_arrival_tick=self.first_arrival, last_arrival_tick=self.last_arrival,
                     pending_events_per_cell=int(self.pending>0), pending_peak_nS_per_cell=self.pending,
                     scheduled_peak_sum_nS_per_cell=total, integrated_peak_sum_nS_per_cell=math.fsum(
                         self.peaks[:-1]) if self.pending else total,
