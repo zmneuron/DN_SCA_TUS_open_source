@@ -1,0 +1,350 @@
+{
+  "combined_packet_can_be_transductive": [
+    {
+      "final_feature": 80,
+      "held_feature": 80,
+      "held_mae": 1.0,
+      "held_prediction": 4.0
+    },
+    {
+      "final_feature": 160,
+      "held_feature": 80,
+      "held_mae": 3.0,
+      "held_prediction": 6.0
+    }
+  ],
+  "commit": "2d1ac473c8cb4654a9c39eecf233f2d10b594cde",
+  "direct_role_overlap": [
+    {
+      "algorithm_execution_verified": false,
+      "biological_validation": false,
+      "declared_uses": [],
+      "mae": 3.0,
+      "opened_as_artifact_before_reservation": true,
+      "prediction_type": "conditional_on_independent_measurements",
+      "role": "code_sha256",
+      "target": "source_sha256"
+    },
+    {
+      "algorithm_execution_verified": false,
+      "biological_validation": false,
+      "declared_uses": [],
+      "mae": 3.0,
+      "opened_as_artifact_before_reservation": true,
+      "prediction_type": "conditional_on_independent_measurements",
+      "role": "code_sha256",
+      "target": "original_sha256"
+    },
+    {
+      "algorithm_execution_verified": false,
+      "biological_validation": false,
+      "declared_uses": [],
+      "mae": 3.0,
+      "opened_as_artifact_before_reservation": true,
+      "prediction_type": "conditional_on_independent_measurements",
+      "role": "model_sha256",
+      "target": "source_sha256"
+    },
+    {
+      "algorithm_execution_verified": false,
+      "biological_validation": false,
+      "declared_uses": [],
+      "mae": 3.0,
+      "opened_as_artifact_before_reservation": true,
+      "prediction_type": "conditional_on_independent_measurements",
+      "role": "model_sha256",
+      "target": "original_sha256"
+    },
+    {
+      "algorithm_execution_verified": false,
+      "biological_validation": false,
+      "declared_uses": [],
+      "mae": 3.0,
+      "opened_as_artifact_before_reservation": true,
+      "prediction_type": "conditional_on_independent_measurements",
+      "role": "parameters_sha256",
+      "target": "source_sha256"
+    },
+    {
+      "algorithm_execution_verified": false,
+      "biological_validation": false,
+      "declared_uses": [],
+      "mae": 3.0,
+      "opened_as_artifact_before_reservation": true,
+      "prediction_type": "conditional_on_independent_measurements",
+      "role": "parameters_sha256",
+      "target": "original_sha256"
+    }
+  ],
+  "fixtures": "synthetic only, including mock animal labels",
+  "intake": {
+    "alternate_direct_constructor_status": "awaiting_independent_source_review",
+    "blocked_from_csv": [
+      "capacitance",
+      "input_resistance",
+      "threshold",
+      "time_constant",
+      "fi_curve"
+    ],
+    "intake_only_modality": "intrinsic",
+    "original_payloads_exist": false,
+    "top_level_source_is_holdout_digest": {
+      "animal_effect_estimated": false,
+      "automatic_activation": false,
+      "biological_validation": false,
+      "disease_status": "unparameterized_neutral",
+      "dossier_sha256": "4f54258521537ae59f4fc6d96d8b9dc4de9467fb4c5bc1ad0d7594b68d9480be",
+      "evidence_label": "animal",
+      "holdout_ids": 1,
+      "holdout_outcomes_read": false,
+      "missing": [],
+      "original_payloads_verified": false,
+      "runtime_profile": "SCA_unspecified",
+      "status": "awaiting_independent_source_review",
+      "training_samples": 1,
+      "training_subjects": 1
+    }
+  },
+  "known_target_copy_in_summary_only": {
+    "final_confirmatory": {
+      "algorithm_execution_verified": false,
+      "animal_confirmatory": false,
+      "biological_validation": false,
+      "declared_origin": "synthetic",
+      "detector_quality_verified": false,
+      "independent_origin_verified": false,
+      "input_verification": {
+        "EPSC": "summary_only"
+      },
+      "mae": 0.0,
+      "n": 1,
+      "original_verified_by_program": false,
+      "prediction_type": "conditional_on_independent_measurements",
+      "required_estimable": true,
+      "scientific_validation": false,
+      "source_handoff_mode": "engineering_sample_filenames",
+      "verified_origin": null
+    },
+    "held_out": {
+      "algorithm_execution_verified": false,
+      "animal_confirmatory": false,
+      "biological_validation": false,
+      "declared_origin": "synthetic",
+      "detector_quality_verified": false,
+      "independent_origin_verified": false,
+      "input_verification": {
+        "EPSC": "summary_only"
+      },
+      "mae": 0.0,
+      "n": 1,
+      "original_verified_by_program": false,
+      "prediction_type": "conditional_on_independent_measurements",
+      "required_estimable": true,
+      "scientific_validation": false,
+      "source_handoff_mode": "engineering_sample_filenames",
+      "verified_origin": null
+    }
+  },
+  "mock_animal_constant_no_execution": {
+    "held_out": {
+      "algorithm_execution_verified": false,
+      "animal_confirmatory": false,
+      "biological_validation": false,
+      "declared_origin": "animal",
+      "detector_quality_verified": false,
+      "independent_origin_verified": false,
+      "input_verification": {
+        "passive": "summary_only"
+      },
+      "mae": 3.0,
+      "n": 1,
+      "original_verified_by_program": false,
+      "prediction_type": "conditional_on_independent_measurements",
+      "required_estimable": true,
+      "scientific_validation": false,
+      "source_handoff_mode": "external_inventory_matched",
+      "verified_origin": null
+    }
+  },
+  "mock_external_final_overlap": {
+    "algorithm_execution_verified": false,
+    "biological_validation": false,
+    "declared_origin": "animal",
+    "opened_before_either_reservation": true,
+    "prediction_type": "conditional_on_independent_measurements",
+    "role": "parameters_sha256",
+    "source_handoff": "external_inventory_matched",
+    "split": "final_confirmatory",
+    "verified_origin": null
+  },
+  "network_runs": 0,
+  "open_log": [
+    {
+      "case": "overlap_code_sha256_source_sha256",
+      "disclosure_opened": false,
+      "file": "spikes-0.csv",
+      "phase": "predictor_envelope_before_seal"
+    },
+    {
+      "case": "overlap_code_sha256_source_sha256",
+      "disclosure_opened": true,
+      "file": "spikes-0.csv",
+      "phase": "unblind"
+    },
+    {
+      "case": "overlap_code_sha256_original_sha256",
+      "disclosure_opened": false,
+      "file": "original-spikes-0.txt",
+      "phase": "predictor_envelope_before_seal"
+    },
+    {
+      "case": "overlap_model_sha256_source_sha256",
+      "disclosure_opened": false,
+      "file": "spikes-0.csv",
+      "phase": "predictor_envelope_before_seal"
+    },
+    {
+      "case": "overlap_model_sha256_source_sha256",
+      "disclosure_opened": true,
+      "file": "spikes-0.csv",
+      "phase": "unblind"
+    },
+    {
+      "case": "overlap_model_sha256_original_sha256",
+      "disclosure_opened": false,
+      "file": "original-spikes-0.txt",
+      "phase": "predictor_envelope_before_seal"
+    },
+    {
+      "case": "overlap_parameters_sha256_source_sha256",
+      "disclosure_opened": false,
+      "file": "spikes-0.csv",
+      "phase": "predictor_envelope_before_seal"
+    },
+    {
+      "case": "overlap_parameters_sha256_source_sha256",
+      "disclosure_opened": true,
+      "file": "spikes-0.csv",
+      "phase": "unblind"
+    },
+    {
+      "case": "overlap_parameters_sha256_original_sha256",
+      "disclosure_opened": false,
+      "file": "original-spikes-0.txt",
+      "phase": "predictor_envelope_before_seal"
+    },
+    {
+      "case": "mock_external_final_overlap",
+      "disclosure_opened": false,
+      "file": "spikes-1.csv",
+      "phase": "mock_external_predictor_envelope_before_seal"
+    },
+    {
+      "case": "mock_external_final_overlap",
+      "disclosure_opened": true,
+      "file": "spikes-1.csv",
+      "phase": "mock_external_unblind_final_confirmatory"
+    },
+    {
+      "case": "artifact_mismatch",
+      "disclosure_opened": false,
+      "file": "spikes-0.csv",
+      "phase": "predictor_mismatched_artifact"
+    }
+  ],
+  "profile": {
+    "accepted_configuration_only": [
+      {
+        "case": "named_external_scalar",
+        "evidence": "hypothesis",
+        "name": "scaled_input",
+        "peak_nS": 0.3,
+        "source": "named_hypothesis"
+      },
+      {
+        "case": "legacy_external_scalar",
+        "evidence": "hypothesis",
+        "name": "legacy_pathway",
+        "peak_nS": 0.3,
+        "source": "legacy_pathway_hypothesis"
+      },
+      {
+        "case": "explicitly_unchanged_scalar",
+        "evidence": "hypothesis",
+        "name": "scaled_input",
+        "peak_nS": 0.8,
+        "source": "named_hypothesis"
+      }
+    ],
+    "condition_routes": [
+      {
+        "name": "H_sham",
+        "profile": "healthy",
+        "route": "sham"
+      },
+      {
+        "name": "H_TUS",
+        "profile": "healthy",
+        "route": "direct_lcn"
+      },
+      {
+        "name": "D_sham",
+        "profile": "SCA_unspecified",
+        "route": "sham"
+      },
+      {
+        "name": "D_TUS",
+        "profile": "SCA_unspecified",
+        "route": "direct_lcn"
+      }
+    ],
+    "default_nS": 0.8,
+    "no_backend_constructed": true,
+    "profile_fields": [
+      "name",
+      "pathway_overrides",
+      "evidence_label",
+      "intrinsic_overrides"
+    ]
+  },
+  "refused_controls": {
+    "bad_preprocessing_hash": "preprocessing artifact differs from declared input verification",
+    "changed_artifact_digest": "algorithm version differs from plan",
+    "coarse_cv_bound": "IEI CV incompatible with positive intervals and sample count",
+    "csv_to_intake_capacitance": "unregistered measurement, unit or constraint",
+    "csv_to_intake_fi_curve": "unregistered measurement, unit or constraint",
+    "csv_to_intake_input_resistance": "unregistered measurement, unit or constraint",
+    "csv_to_intake_threshold": "unregistered measurement, unit or constraint",
+    "csv_to_intake_time_constant": "unregistered measurement, unit or constraint",
+    "direct_intrinsic_mixed_with_spike_protocol": "undeclared sample modality",
+    "dossier_object_as_runtime_profile": "only an explicit SCA_unspecified engineering hypothesis is permitted",
+    "double_sham_isolated_exposure": "isolate an active synthetic drive against sham, with other inputs fixed",
+    "exchange_paired_treatment": "only engineering exchange modes are available",
+    "holdout_fit": "fit forbidden for split held_out",
+    "holdout_sample_as_training_input": "fit forbidden for split held_out",
+    "implicit_manifest_override": "implicit condition overrides forbidden; use an explicit hypothesis",
+    "intrinsic_csv_import": "undeclared sample modality",
+    "mixed_named_legacy": "cannot mix legacy and named disease overrides",
+    "nonhypothesis_evidence": "only a named engineering hypothesis is allowed",
+    "overlap_feature_target_path": "overlapping input and observation files",
+    "rate_count_mismatch": "event rate conflicts with integer count and frozen duration",
+    "real_subtype_as_runtime_name": "reserved subtype or evidence label in engineering hypothesis",
+    "registered_holdout_current": "data access forbidden for this split",
+    "same_cell": "prediction inputs and outcomes require independent cells in this design",
+    "same_original": "duplicate source payload or shared original",
+    "same_replay_without_replay": "one identical recording, window and target required",
+    "spontaneous_as_feature": "invalid input feature list or acquisition duration",
+    "unbound_input_receipt": "missing protected conditional receipt or undeclared feature access",
+    "wrong_component": "recorded receptor conflicts with proposed input constraint"
+  },
+  "summary_CV_under_one_event_per_slot_assumption": {
+    "exported_cv": 2.4,
+    "input_verification": {
+      "EPSC": "summary_only"
+    },
+    "n": 10,
+    "slots": 10,
+    "upper_bound": 1.1858541225631423
+  },
+  "unconditional_label_when_model_hash_equals_target": "no_conditional_inputs_declared"
+}

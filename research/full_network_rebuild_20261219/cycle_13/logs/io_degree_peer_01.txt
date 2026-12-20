@@ -1,0 +1,19 @@
+analysis.sha256: OK
+report_zh.md: OK
+audit.py: OK
+file_sha256.json: OK
+port_mismatches.json: OK
+source_check.json: OK
+summary.json: OK
+all_io_emissions.tsv: OK
+archives.tsv: OK
+pairs.tsv: OK
+port_error.tsv: OK
+source_counts.tsv: OK
+sources.tsv: OK
+witness.tsv: OK
+witness_changed_bins.tsv: OK
+audit.log: OK
+a8dfce67844314e1aabfe0609fcdfca1832e009245084855a47b7cb429894ca4  SHA256SUMS
+pc_a	pc_b	io_a	io_b	classification	distinct	spikes_equal	emissions_equal	consumed_equal	sufficient_rule
+1222	1223	1967	1965	different_deliveries	1	0	0	0	0

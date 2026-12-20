@@ -1,0 +1,471 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF      [100%]
+=================================== FAILURES ===================================
+_ test_conditional_role_reuse_never_reaches_ledger[source-0-5-source_sha256-code_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-0-5-source_sha256-model_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-0-5-source_sha256-parameters_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-0-5-source_sha256-preprocessing_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:48: in test_conditional_role_reuse_never_reaches_ledger
+    freeze_inputs(reg,**kw,**opts)
+src/dn_sca_tus/full_network/conditional.py:172: in freeze_inputs
+    _check_preprocessing(channels,rules,preprocessing_sha256)
+src/dn_sca_tus/full_network/conditional.py:54: in _check_preprocessing
+    raise ValueError("preprocessing artifact differs from declared input verification")
+E   ValueError: preprocessing artifact differs from declared input verification
+
+During handling of the above exception, another exception occurred:
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'holdout'
+E    Input: 'preprocessing artifact differs from declared input verification'
+_ test_conditional_role_reuse_never_reaches_ledger[source-0-5-source_sha256-detector_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-0-5-original_sha256-code_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-0-5-original_sha256-model_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-0-5-original_sha256-parameters_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-0-5-original_sha256-preprocessing_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:48: in test_conditional_role_reuse_never_reaches_ledger
+    freeze_inputs(reg,**kw,**opts)
+src/dn_sca_tus/full_network/conditional.py:172: in freeze_inputs
+    _check_preprocessing(channels,rules,preprocessing_sha256)
+src/dn_sca_tus/full_network/conditional.py:54: in _check_preprocessing
+    raise ValueError("preprocessing artifact differs from declared input verification")
+E   ValueError: preprocessing artifact differs from declared input verification
+
+During handling of the above exception, another exception occurred:
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'holdout'
+E    Input: 'preprocessing artifact differs from declared input verification'
+_ test_conditional_role_reuse_never_reaches_ledger[source-0-5-original_sha256-detector_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-2-5-source_sha256-code_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-2-5-source_sha256-model_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-2-5-source_sha256-parameters_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-2-5-source_sha256-preprocessing_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:48: in test_conditional_role_reuse_never_reaches_ledger
+    freeze_inputs(reg,**kw,**opts)
+src/dn_sca_tus/full_network/conditional.py:172: in freeze_inputs
+    _check_preprocessing(channels,rules,preprocessing_sha256)
+src/dn_sca_tus/full_network/conditional.py:54: in _check_preprocessing
+    raise ValueError("preprocessing artifact differs from declared input verification")
+E   ValueError: preprocessing artifact differs from declared input verification
+
+During handling of the above exception, another exception occurred:
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'holdout'
+E    Input: 'preprocessing artifact differs from declared input verification'
+_ test_conditional_role_reuse_never_reaches_ledger[source-2-5-source_sha256-detector_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-2-5-original_sha256-code_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-2-5-original_sha256-model_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-2-5-original_sha256-parameters_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-2-5-original_sha256-preprocessing_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:48: in test_conditional_role_reuse_never_reaches_ledger
+    freeze_inputs(reg,**kw,**opts)
+src/dn_sca_tus/full_network/conditional.py:172: in freeze_inputs
+    _check_preprocessing(channels,rules,preprocessing_sha256)
+src/dn_sca_tus/full_network/conditional.py:54: in _check_preprocessing
+    raise ValueError("preprocessing artifact differs from declared input verification")
+E   ValueError: preprocessing artifact differs from declared input verification
+
+During handling of the above exception, another exception occurred:
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'holdout'
+E    Input: 'preprocessing artifact differs from declared input verification'
+_ test_conditional_role_reuse_never_reaches_ledger[source-2-5-original_sha256-detector_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-1-0-source_sha256-code_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-1-0-source_sha256-model_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-1-0-source_sha256-parameters_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-1-0-source_sha256-preprocessing_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:48: in test_conditional_role_reuse_never_reaches_ledger
+    freeze_inputs(reg,**kw,**opts)
+src/dn_sca_tus/full_network/conditional.py:172: in freeze_inputs
+    _check_preprocessing(channels,rules,preprocessing_sha256)
+src/dn_sca_tus/full_network/conditional.py:54: in _check_preprocessing
+    raise ValueError("preprocessing artifact differs from declared input verification")
+E   ValueError: preprocessing artifact differs from declared input verification
+
+During handling of the above exception, another exception occurred:
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'holdout'
+E    Input: 'preprocessing artifact differs from declared input verification'
+_ test_conditional_role_reuse_never_reaches_ledger[source-1-0-source_sha256-detector_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-1-0-original_sha256-code_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-1-0-original_sha256-model_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-1-0-original_sha256-parameters_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-1-0-original_sha256-preprocessing_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:48: in test_conditional_role_reuse_never_reaches_ledger
+    freeze_inputs(reg,**kw,**opts)
+src/dn_sca_tus/full_network/conditional.py:172: in freeze_inputs
+    _check_preprocessing(channels,rules,preprocessing_sha256)
+src/dn_sca_tus/full_network/conditional.py:54: in _check_preprocessing
+    raise ValueError("preprocessing artifact differs from declared input verification")
+E   ValueError: preprocessing artifact differs from declared input verification
+
+During handling of the above exception, another exception occurred:
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'holdout'
+E    Input: 'preprocessing artifact differs from declared input verification'
+_ test_conditional_role_reuse_never_reaches_ledger[source-1-0-original_sha256-detector_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-3-4-source_sha256-code_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-3-4-source_sha256-model_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-3-4-source_sha256-parameters_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-3-4-source_sha256-preprocessing_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:48: in test_conditional_role_reuse_never_reaches_ledger
+    freeze_inputs(reg,**kw,**opts)
+src/dn_sca_tus/full_network/conditional.py:172: in freeze_inputs
+    _check_preprocessing(channels,rules,preprocessing_sha256)
+src/dn_sca_tus/full_network/conditional.py:54: in _check_preprocessing
+    raise ValueError("preprocessing artifact differs from declared input verification")
+E   ValueError: preprocessing artifact differs from declared input verification
+
+During handling of the above exception, another exception occurred:
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'holdout'
+E    Input: 'preprocessing artifact differs from declared input verification'
+_ test_conditional_role_reuse_never_reaches_ledger[source-3-4-source_sha256-detector_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-3-4-original_sha256-code_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-3-4-original_sha256-model_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-3-4-original_sha256-parameters_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_conditional_role_reuse_never_reaches_ledger[source-3-4-original_sha256-preprocessing_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:48: in test_conditional_role_reuse_never_reaches_ledger
+    freeze_inputs(reg,**kw,**opts)
+src/dn_sca_tus/full_network/conditional.py:172: in freeze_inputs
+    _check_preprocessing(channels,rules,preprocessing_sha256)
+src/dn_sca_tus/full_network/conditional.py:54: in _check_preprocessing
+    raise ValueError("preprocessing artifact differs from declared input verification")
+E   ValueError: preprocessing artifact differs from declared input verification
+
+During handling of the above exception, another exception occurred:
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'holdout'
+E    Input: 'preprocessing artifact differs from declared input verification'
+_ test_conditional_role_reuse_never_reaches_ledger[source-3-4-original_sha256-detector_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:47: in test_conditional_role_reuse_never_reaches_ledger
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_matching_preprocessor_can_still_be_a_held_original ____________
+tests/unit/test_full_network_algorithm_roles.py:57: in test_matching_preprocessor_can_still_be_a_held_original
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_direct_freeze_protects_both_splits[source_sha256-source-0-5-model_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:80: in test_direct_freeze_protects_both_splits
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_direct_freeze_protects_both_splits[source_sha256-source-0-5-preprocessing_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:80: in test_direct_freeze_protects_both_splits
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_direct_freeze_protects_both_splits[source_sha256-source-0-5-detector_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:80: in test_direct_freeze_protects_both_splits
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_direct_freeze_protects_both_splits[source_sha256-source-2-5-model_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:80: in test_direct_freeze_protects_both_splits
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_direct_freeze_protects_both_splits[source_sha256-source-2-5-preprocessing_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:80: in test_direct_freeze_protects_both_splits
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_direct_freeze_protects_both_splits[source_sha256-source-2-5-detector_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:80: in test_direct_freeze_protects_both_splits
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_direct_freeze_protects_both_splits[original_sha256-source-0-5-model_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:80: in test_direct_freeze_protects_both_splits
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_direct_freeze_protects_both_splits[original_sha256-source-0-5-preprocessing_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:80: in test_direct_freeze_protects_both_splits
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_direct_freeze_protects_both_splits[original_sha256-source-0-5-detector_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:80: in test_direct_freeze_protects_both_splits
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_direct_freeze_protects_both_splits[original_sha256-source-2-5-model_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:80: in test_direct_freeze_protects_both_splits
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_direct_freeze_protects_both_splits[original_sha256-source-2-5-preprocessing_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:80: in test_direct_freeze_protects_both_splits
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_direct_freeze_protects_both_splits[original_sha256-source-2-5-detector_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:80: in test_direct_freeze_protects_both_splits
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____ test_disease_dossier_cannot_name_held_record_as_origin[source_sha256] _____
+tests/unit/test_full_network_algorithm_roles.py:94: in test_disease_dossier_cannot_name_held_record_as_origin
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___ test_disease_dossier_cannot_name_held_record_as_origin[original_sha256] ____
+tests/unit/test_full_network_algorithm_roles.py:94: in test_disease_dossier_cannot_name_held_record_as_origin
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_predictor_does_not_open_a_file_even_when_an_artifact_is_misplaced[code_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:112: in test_predictor_does_not_open_a_file_even_when_an_artifact_is_misplaced
+    assert calls==[]
+E   AssertionError: assert [PosixPath('/.../parameters')] == []
+E     
+E     Left contains 4 more items, first extra item: PosixPath('/tmp/pytest-of-root/pytest-428/test_predictor_does_not_open_a0/algorithms/preprocessing')
+E     Use -v to get more diff
+_ test_predictor_does_not_open_a_file_even_when_an_artifact_is_misplaced[model_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:112: in test_predictor_does_not_open_a_file_even_when_an_artifact_is_misplaced
+    assert calls==[]
+E   AssertionError: assert [PosixPath('/.../parameters')] == []
+E     
+E     Left contains 4 more items, first extra item: PosixPath('/tmp/pytest-of-root/pytest-428/test_predictor_does_not_open_a1/algorithms/preprocessing')
+E     Use -v to get more diff
+_ test_predictor_does_not_open_a_file_even_when_an_artifact_is_misplaced[parameters_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:112: in test_predictor_does_not_open_a_file_even_when_an_artifact_is_misplaced
+    assert calls==[]
+E   AssertionError: assert [PosixPath('/...rce-2-5.csv')] == []
+E     
+E     Left contains 4 more items, first extra item: PosixPath('/tmp/pytest-of-root/pytest-428/test_predictor_does_not_open_a2/algorithms/preprocessing')
+E     Use -v to get more diff
+_ test_predictor_does_not_open_a_file_even_when_an_artifact_is_misplaced[preprocessing_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:112: in test_predictor_does_not_open_a_file_even_when_an_artifact_is_misplaced
+    assert calls==[]
+E   AssertionError: assert [PosixPath('/.../parameters')] == []
+E     
+E     Left contains 4 more items, first extra item: PosixPath('/tmp/pytest-of-root/pytest-428/test_predictor_does_not_open_a3/sealed/source-2-5.csv')
+E     Use -v to get more diff
+______________ test_anonymous_algorithm_bytes_locked[code_sha256] ______________
+tests/unit/test_full_network_algorithm_roles.py:125: in test_anonymous_algorithm_bytes_locked
+    good = prediction_response(packet,predictions(packet),artifacts=approved)
+src/dn_sca_tus/full_network/conditional.py:349: in prediction_response
+    preprocessing = Path(artifacts["preprocessing_sha256"]).read_bytes()
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/pathlib.py:960: in __new__
+    self = cls._from_parts(args)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/pathlib.py:594: in _from_parts
+    drv, root, parts = self._parse_args(args)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/pathlib.py:583: in _parse_args
+    raise TypeError(
+E   TypeError: argument should be a str object or an os.PathLike object returning str, not <class 'bytes'>
+_____________ test_anonymous_algorithm_bytes_locked[model_sha256] ______________
+tests/unit/test_full_network_algorithm_roles.py:125: in test_anonymous_algorithm_bytes_locked
+    good = prediction_response(packet,predictions(packet),artifacts=approved)
+src/dn_sca_tus/full_network/conditional.py:349: in prediction_response
+    preprocessing = Path(artifacts["preprocessing_sha256"]).read_bytes()
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/pathlib.py:960: in __new__
+    self = cls._from_parts(args)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/pathlib.py:594: in _from_parts
+    drv, root, parts = self._parse_args(args)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/pathlib.py:583: in _parse_args
+    raise TypeError(
+E   TypeError: argument should be a str object or an os.PathLike object returning str, not <class 'bytes'>
+___________ test_anonymous_algorithm_bytes_locked[parameters_sha256] ___________
+tests/unit/test_full_network_algorithm_roles.py:125: in test_anonymous_algorithm_bytes_locked
+    good = prediction_response(packet,predictions(packet),artifacts=approved)
+src/dn_sca_tus/full_network/conditional.py:349: in prediction_response
+    preprocessing = Path(artifacts["preprocessing_sha256"]).read_bytes()
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/pathlib.py:960: in __new__
+    self = cls._from_parts(args)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/pathlib.py:594: in _from_parts
+    drv, root, parts = self._parse_args(args)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/pathlib.py:583: in _parse_args
+    raise TypeError(
+E   TypeError: argument should be a str object or an os.PathLike object returning str, not <class 'bytes'>
+_________ test_anonymous_algorithm_bytes_locked[preprocessing_sha256] __________
+tests/unit/test_full_network_algorithm_roles.py:125: in test_anonymous_algorithm_bytes_locked
+    good = prediction_response(packet,predictions(packet),artifacts=approved)
+src/dn_sca_tus/full_network/conditional.py:349: in prediction_response
+    preprocessing = Path(artifacts["preprocessing_sha256"]).read_bytes()
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/pathlib.py:960: in __new__
+    self = cls._from_parts(args)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/pathlib.py:594: in _from_parts
+    drv, root, parts = self._parse_args(args)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/pathlib.py:583: in _parse_args
+    raise TypeError(
+E   TypeError: argument should be a str object or an os.PathLike object returning str, not <class 'bytes'>
+_______ test_previous_plan_conflict_detected_before_next_access[export] ________
+tests/unit/test_full_network_algorithm_roles.py:157: in test_previous_plan_conflict_detected_before_next_access
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____ test_previous_plan_conflict_detected_before_next_access[submission] ______
+tests/unit/test_full_network_algorithm_roles.py:157: in test_previous_plan_conflict_detected_before_next_access
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______ test_previous_plan_conflict_detected_before_next_access[unblind] _______
+tests/unit/test_full_network_algorithm_roles.py:157: in test_previous_plan_conflict_detected_before_next_access
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___ test_previous_plan_conflict_detected_before_next_access[direct_unblind] ____
+tests/unit/test_full_network_algorithm_roles.py:157: in test_previous_plan_conflict_detected_before_next_access
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-0-5-source_sha256-code_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-0-5-source_sha256-model_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-0-5-source_sha256-parameters_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-0-5-source_sha256-preprocessing_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-0-5-source_sha256-detector_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-0-5-original_sha256-code_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-0-5-original_sha256-model_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-0-5-original_sha256-parameters_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-0-5-original_sha256-preprocessing_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-0-5-original_sha256-detector_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-2-5-source_sha256-code_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-2-5-source_sha256-model_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-2-5-source_sha256-parameters_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-2-5-source_sha256-preprocessing_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-2-5-source_sha256-detector_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-2-5-original_sha256-code_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-2-5-original_sha256-model_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-2-5-original_sha256-parameters_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-2-5-original_sha256-preprocessing_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-2-5-original_sha256-detector_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-1-0-source_sha256-code_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-1-0-source_sha256-model_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-1-0-source_sha256-parameters_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-1-0-source_sha256-preprocessing_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-1-0-source_sha256-detector_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-1-0-original_sha256-code_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-1-0-original_sha256-model_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-1-0-original_sha256-parameters_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-1-0-original_sha256-preprocessing_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-1-0-original_sha256-detector_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-3-4-source_sha256-code_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-3-4-source_sha256-model_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-3-4-source_sha256-parameters_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-3-4-source_sha256-preprocessing_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-3-4-source_sha256-detector_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-3-4-original_sha256-code_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-3-4-original_sha256-model_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-3-4-original_sha256-parameters_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-3-4-original_sha256-preprocessing_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_conditional_role_reuse_never_reaches_ledger[source-3-4-original_sha256-detector_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_matching_preprocessor_can_still_be_a_held_original
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_direct_freeze_protects_both_splits[source_sha256-source-0-5-model_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_direct_freeze_protects_both_splits[source_sha256-source-0-5-preprocessing_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_direct_freeze_protects_both_splits[source_sha256-source-0-5-detector_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_direct_freeze_protects_both_splits[source_sha256-source-2-5-model_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_direct_freeze_protects_both_splits[source_sha256-source-2-5-preprocessing_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_direct_freeze_protects_both_splits[source_sha256-source-2-5-detector_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_direct_freeze_protects_both_splits[original_sha256-source-0-5-model_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_direct_freeze_protects_both_splits[original_sha256-source-0-5-preprocessing_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_direct_freeze_protects_both_splits[original_sha256-source-0-5-detector_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_direct_freeze_protects_both_splits[original_sha256-source-2-5-model_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_direct_freeze_protects_both_splits[original_sha256-source-2-5-preprocessing_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_direct_freeze_protects_both_splits[original_sha256-source-2-5-detector_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_disease_dossier_cannot_name_held_record_as_origin[source_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_disease_dossier_cannot_name_held_record_as_origin[original_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_predictor_does_not_open_a_file_even_when_an_artifact_is_misplaced[code_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_predictor_does_not_open_a_file_even_when_an_artifact_is_misplaced[model_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_predictor_does_not_open_a_file_even_when_an_artifact_is_misplaced[parameters_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_predictor_does_not_open_a_file_even_when_an_artifact_is_misplaced[preprocessing_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_anonymous_algorithm_bytes_locked[code_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_anonymous_algorithm_bytes_locked[model_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_anonymous_algorithm_bytes_locked[parameters_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_anonymous_algorithm_bytes_locked[preprocessing_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_previous_plan_conflict_detected_before_next_access[export]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_previous_plan_conflict_detected_before_next_access[submission]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_previous_plan_conflict_detected_before_next_access[unblind]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_previous_plan_conflict_detected_before_next_access[direct_unblind]
+67 failed in 2.61s

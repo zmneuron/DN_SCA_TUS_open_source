@@ -1,0 +1,200 @@
+Topology 7b261bf52943237dd1ddf03eb1ea699381bae6c20954e3ad1c0d51ecfa634473 IO outdegree histogram Counter({3: 28, 2: 21, 4: 19, 1: 18, 5: 13, 6: 5, 7: 5, 0: 2, 10: 1})
+Checked cycle_12/mf_01 24 PC EX mismatches 0
+Checked cycle_12/bridge_01 4 PC EX mismatches 0
+Checked cycle_10/late_01 24 PC EX mismatches 0
+Max error 0.0
+Pair classes Counter({'different_deliveries': 48024, 'both_spiked': 7447, 'one_silent': 7068, 'both_silent': 1507, 'same_source_no_change': 574}) examples {'first': (1222, 1224, 1967, 2025), 'both_silent': (1222, 1224, 1967, 2025), 'one_silent': (1222, 1225, 1967, 2042), 'both_spiked': (1225, 1227, 2042, 2023)} assignments 4487986638506313463700344738584377982749313859616790566019527972391471519559981329554877836056234440716865625284791634492675287408160004048133807521534622608282830904347086075837569011740847391575743862350543022479594093745701016404138875944960000000000000000000000000000000
+Source counts 60 59 18 18 181
+{
+  "cycle_12/mf_01": {
+    "records": 24,
+    "seed": 20261219,
+    "spikes": 5660250,
+    "io_spikes": 4009,
+    "edge_emissions": 6450,
+    "edge_consumed": 6418,
+    "edge_pending": 32,
+    "observed_positive_contacts": 3646,
+    "potential_nonzero_from_unconnected": 24,
+    "actual_positive_source_emissions": 1848,
+    "positive_at_exact_stop": 0,
+    "witness_a_spikes": 0,
+    "witness_b_spikes": 0,
+    "distinct_2s_quiet_sources": 60,
+    "witness_pending": 0,
+    "full": {
+      "changed": 0,
+      "first_ms_min": null,
+      "first_ms_max": null,
+      "n_a": 0,
+      "n_b": 0,
+      "diff_ticks": 0,
+      "diff_pc_ticks": 0,
+      "L1_nS": 0.0,
+      "changed_contacts_per_run": {
+        "0": 24
+      },
+      "equal_contact_counts": 24,
+      "equal_peak_sums": 24
+    },
+    "before_2s": {
+      "changed": 0,
+      "first_ms_min": null,
+      "first_ms_max": null,
+      "n_a": 0,
+      "n_b": 0,
+      "diff_ticks": 0,
+      "diff_pc_ticks": 0,
+      "L1_nS": 0.0,
+      "changed_contacts_per_run": {
+        "0": 24
+      },
+      "equal_contact_counts": 24,
+      "equal_peak_sums": 24
+    },
+    "observed": {
+      "changed": 0,
+      "first_ms_min": null,
+      "first_ms_max": null,
+      "n_a": 0,
+      "n_b": 0,
+      "diff_ticks": 0,
+      "diff_pc_ticks": 0,
+      "L1_nS": 0.0,
+      "changed_contacts_per_run": {
+        "0": 24
+      },
+      "equal_contact_counts": 24,
+      "equal_peak_sums": 24
+    }
+  },
+  "cycle_12/bridge_01": {
+    "records": 4,
+    "seed": 20261219,
+    "spikes": 1019409,
+    "io_spikes": 671,
+    "edge_emissions": 1080,
+    "edge_consumed": 1072,
+    "edge_pending": 8,
+    "observed_positive_contacts": 608,
+    "potential_nonzero_from_unconnected": 4,
+    "actual_positive_source_emissions": 310,
+    "positive_at_exact_stop": 0,
+    "witness_a_spikes": 0,
+    "witness_b_spikes": 0,
+    "distinct_2s_quiet_sources": 60,
+    "witness_pending": 0,
+    "full": {
+      "changed": 0,
+      "first_ms_min": null,
+      "first_ms_max": null,
+      "n_a": 0,
+      "n_b": 0,
+      "diff_ticks": 0,
+      "diff_pc_ticks": 0,
+      "L1_nS": 0.0,
+      "changed_contacts_per_run": {
+        "0": 4
+      },
+      "equal_contact_counts": 4,
+      "equal_peak_sums": 4
+    },
+    "before_2s": {
+      "changed": 0,
+      "first_ms_min": null,
+      "first_ms_max": null,
+      "n_a": 0,
+      "n_b": 0,
+      "diff_ticks": 0,
+      "diff_pc_ticks": 0,
+      "L1_nS": 0.0,
+      "changed_contacts_per_run": {
+        "0": 4
+      },
+      "equal_contact_counts": 4,
+      "equal_peak_sums": 4
+    },
+    "observed": {
+      "changed": 0,
+      "first_ms_min": null,
+      "first_ms_max": null,
+      "n_a": 0,
+      "n_b": 0,
+      "diff_ticks": 0,
+      "diff_pc_ticks": 0,
+      "L1_nS": 0.0,
+      "changed_contacts_per_run": {
+        "0": 4
+      },
+      "equal_contact_counts": 4,
+      "equal_peak_sums": 4
+    }
+  },
+  "cycle_10/late_01": {
+    "records": 24,
+    "seed": 202612271,
+    "spikes": 12010016,
+    "io_spikes": 11185,
+    "edge_emissions": 26684,
+    "edge_consumed": 26656,
+    "edge_pending": 28,
+    "observed_positive_contacts": 17659,
+    "potential_nonzero_from_unconnected": 144,
+    "actual_positive_source_emissions": 8437,
+    "positive_at_exact_stop": 0,
+    "witness_a_spikes": 96,
+    "witness_b_spikes": 192,
+    "distinct_2s_quiet_sources": null,
+    "witness_pending": 0,
+    "full": {
+      "changed": 24,
+      "first_ms_min": 226.3,
+      "first_ms_max": 229.525,
+      "n_a": 72,
+      "n_b": 168,
+      "diff_ticks": 240,
+      "diff_pc_ticks": 480,
+      "L1_nS": 11140.816278096796,
+      "changed_contacts_per_run": {
+        "9": 12,
+        "11": 12
+      },
+      "equal_contact_counts": 0,
+      "equal_peak_sums": 0
+    },
+    "before_2s": {
+      "changed": 24,
+      "first_ms_min": 226.3,
+      "first_ms_max": 229.525,
+      "n_a": 12,
+      "n_b": 66,
+      "diff_ticks": 78,
+      "diff_pc_ticks": 156,
+      "L1_nS": 3373.2273192382772,
+      "changed_contacts_per_run": {
+        "2": 12,
+        "4": 6,
+        "5": 6
+      },
+      "equal_contact_counts": 0,
+      "equal_peak_sums": 0
+    },
+    "observed": {
+      "changed": 24,
+      "first_ms_min": 2036.2,
+      "first_ms_max": 3014.2,
+      "n_a": 60,
+      "n_b": 102,
+      "diff_ticks": 162,
+      "diff_pc_ticks": 324,
+      "L1_nS": 7767.588958858519,
+      "changed_contacts_per_run": {
+        "6": 6,
+        "7": 18
+      },
+      "equal_contact_counts": 0,
+      "equal_peak_sums": 0
+    }
+  }
+}
+ALL INTERNAL CHECKS PASSED
