@@ -20,7 +20,7 @@ from .spec import FullNetworkManifest, finite
 UNSPECIFIED = "SCA_unspecified"
 
 
-def _scalars(values, allowed, label):
+def _scalars(values, allowed, label, *, bounds=None):
     if not isinstance(values, Mapping):
         raise ValueError(f"{label} must be a mapping")
     result = {}
@@ -29,6 +29,8 @@ def _scalars(values, allowed, label):
             raise ValueError(f"Unknown {label}: {key}")
         if not finite(value):
             raise ValueError(f"non-finite {label}")
+        if bounds is not None and not bounds[0] <= value <= bounds[1]:
+            raise ValueError(f"out-of-range {label}")
         result[key] = float(value)
     return MappingProxyType(result)
 
@@ -52,10 +54,10 @@ class DiseaseProfile:
                                                "validated", "healthy", "neutral", "patient", "transcriptom"))):
             raise ValueError("reserved subtype or evidence label in engineering hypothesis")
         paths = {p.backend_name: p for p in manifest.pathways}
-        overrides = _scalars(self.pathway_overrides, paths, "pathway override")
+        overrides = _scalars(self.pathway_overrides, paths, "pathway override", bounds=(0,100))
         for name, value in overrides.items():
-            if not 0 <= value <= 100 or (paths[name].sign == "inactive" and value != 0):
-                raise ValueError("out-of-range weight or inactive pathway activation")
+            if paths[name].sign == "inactive" and value != 0:
+                raise ValueError("inactive pathway activation")
         intrinsic = {} if self.intrinsic_overrides is None else self.intrinsic_overrides
         if not isinstance(intrinsic, Mapping):
             raise ValueError("intrinsic overrides must be a mapping")

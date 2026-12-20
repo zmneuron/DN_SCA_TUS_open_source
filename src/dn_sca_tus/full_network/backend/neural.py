@@ -9,6 +9,7 @@ import math
 from numbers import Integral, Real
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 
 import numpy as np
@@ -82,7 +83,14 @@ def _library():
 
 
 def _finite(value):
-    return isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
+    """Require a finite C double and preserve the distinction between zero and nonzero."""
+    if not isinstance(value, Real) or isinstance(value, bool):
+        return False
+    try:
+        v = float(value)
+    except (OverflowError, ValueError, TypeError):
+        return False
+    return math.isfinite(v) and (v!=0. or bool(value==0))
 
 
 def _check_observed(values):
@@ -90,6 +98,11 @@ def _check_observed(values):
     if isinstance(values, np.ndarray):
         if values.dtype.kind not in "fiu" or (np.ma.isMaskedArray(values) and np.ma.is_masked(values)):
             raise ValueError("masked or non-numeric input")
+        if values.dtype.kind=="f" and values.dtype.itemsize>8:
+            with np.errstate(over="ignore",under="ignore",invalid="ignore"):
+                rounded = values.astype(np.float64)
+            if not np.isfinite(rounded).all() or np.any((values!=0)&(rounded==0)):
+                raise ValueError("unrepresentable input in binary64")
     elif isinstance(values, (tuple, list, range)):
         for value in values:
             _check_observed(value)
@@ -201,7 +214,7 @@ class NeuralCircuit:
                     for scale in ((1.,.5) if self._solver_index else (1.,)):
                         ratio = scale*self.dt_ms/tau
                         decay = math.exp(-ratio)
-                        if not (0. < decay < 1. and ratio*decay > 0.):
+                        if not (sys.float_info.min <= decay < 1. and ratio*decay > 0.):
                             raise ValueError(f"unresolved alpha decay or rise at {g}")
             self._lookup[g]=np.arange(self.starts[kind],self.starts[kind+1])
             for loc in range(n):
@@ -263,7 +276,7 @@ class NeuralCircuit:
                         elif mapping!="all":raise ValueError(f"Unknown mask {mapping}")
                         choices=choices[choices!=j]
                         pre.extend(structure_rng.choice(choices,count,replace=False));post.extend([j]*count)
-                if not _finite(overrides.get(name,weight)):
+                if not _finite(overrides.get(name,weight)) or not 0<=overrides.get(name,weight)<=100:
                     raise ValueError(f"Invalid projection weight {name}")
                 if weight == 0 and overrides.get(name, weight) != 0:
                     raise ValueError("inactive addresses cannot be activated as chemical synapses")
@@ -494,7 +507,9 @@ class NeuralCircuit:
 
     def verified_events(self, times, ids):
         """Compare each exported timestamp and GID with the native event list and totals."""
-        if (not self._ctx or times.ndim != 1 or ids.shape != times.shape or ids.dtype.kind not in "iu"
+        if (not self._ctx or not isinstance(times,np.ndarray) or not isinstance(ids,np.ndarray)
+                or np.ma.is_masked(times) or np.ma.is_masked(ids) or times.dtype.kind not in "fiu"
+                or times.ndim != 1 or ids.shape != times.shape or ids.dtype.kind not in "iu"
                 or not np.isfinite(times).all() or np.any(ids < 0) or np.any(ids >= len(self.cells))):
             raise RuntimeError("invalid native event export")
         ticks = np.rint(times / self.dt_ms)

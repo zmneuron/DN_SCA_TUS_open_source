@@ -4,10 +4,10 @@ from __future__ import annotations
 from dataclasses import dataclass, field, asdict
 from hashlib import sha256
 import json
-import math
-from numbers import Real
 from pathlib import Path
 from typing import Mapping, Tuple
+
+from .backend.neural import _finite as finite
 
 
 EVIDENCE_TIERS = {"direct", "literature", "public-neighbor", "engineering", "hypothesis", "pending"}
@@ -15,10 +15,6 @@ CONDITIONS = {"H_sham", "H_TUS", "D_sham", "D_TUS"}
 TUS_ROUTES = {"sham", "direct_lcn", "sensory_auditory", "off_focus"}
 SIGNS = {"excitatory", "inhibitory", "inactive"}
 MANIFEST_FILE = Path(__file__).with_name("manifest_v2.json")
-
-
-def finite(value) -> bool:
-    return isinstance(value, Real) and not isinstance(value, bool) and math.isfinite(value)
 
 
 def digest(data) -> str:

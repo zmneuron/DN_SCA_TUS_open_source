@@ -73,7 +73,13 @@ class Projection:
         _require(self.dt_ms>0 and self.alpha_tau>0 and self.rate_tau>0 and self.initial_hz>=0
                  and self.weight>=0 and self.lag>0 and all(math.isfinite(x) for x in
                  (self.dt_ms,self.alpha_tau,self.rate_tau,self.initial_hz,self.weight)), "invalid constant")
-        ticks,gids = events.T
+        _require(isinstance(events,np.ndarray) and not np.ma.is_masked(events) and
+                 events.dtype.kind in "iu" and events.ndim==2 and events.shape[1]==2,
+                 "expected unmasked integer event pairs")
+        ticks,gids = np.asarray(events).T
+        _require(np.all((ticks>0)&(ticks<=stop)&(gids>=0)&(gids<len(self.fanout))) and
+                 np.all((ticks[1:]>ticks[:-1])|((ticks[1:]==ticks[:-1])&(gids[1:]>gids[:-1]))),
+                 "invalid event order, time or GID")
         fanout = np.asarray(self.fanout,dtype=np.int64)
         per_spike = fanout[gids]
         active = (per_spike>0) & (self.weight>0)
