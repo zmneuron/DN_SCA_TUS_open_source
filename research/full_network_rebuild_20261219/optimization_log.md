@@ -442,3 +442,7 @@ results or synchronization settings were overwritten.
 
 - 70f5e82a → 9bcdd28f。python scripts/research/assemble_network_cycle12.py --output "$W/current_01"。20 组档案校验，首次 python scripts/research/verify_network_cycle12.py 读到字符串细胞数，未通过合计。保留首版、日志和脚本版本。未以字符串形式载入布尔标记。
 - 2dbb4de7。修复时从原数组导出原生类型并对照原 CSV，不在读取端自动转换。生成参数改为 --output "$W/current_02"。验收脚本锁定新索引，分别用 python scripts/research/verify_network_cycle12.py 和添加 --aliases 复核。五个旧入口均先与 HEAD 及 cycle_12/history 核对。更新四个本地维护入口后逐字节一致，66 项引用涉及 59 份文件，13 项篡改均拒绝。尚未更新的索引按独立提交程序处理，验收使用 python scripts/research/index_network_evidence.py --output <临时目录>/receipt_index.json 和 --verify <临时目录>/receipt_index.json，替换已归档且与 HEAD 及历史副本相同的旧入口后单独提交，再执行 --verify "$R/receipt_index.json"。下一项在新目录复核 IO→PC 在给定观察下的相容集合。
+
+### 2026-12-20 05:59 UTC · 第十二轮索引与下一轮的范围
+
+- 8540cb59 → 333d746b。按前述命令在 /tmp/receipt_cycle12.jiBgCfe7 构建并验收 4055 个文件共 323158926 字节。四个入口逐字节核对通过，旧索引对照历史与 HEAD 后单独更新并提交，再与 Git 及工作树核对通过。索引 SHA256 为 44ccd2da90eefed70500d6b075881f7b314e480a92d9bdd6e525a82bdd8e7f1a。后续加入新材料时用 --snapshot-only 核验这一版次。原始声场区未加入。U=research/full_network_rebuild_20261219/cycle_13。io_protocol.md 记录受控的工程逆推，复用 52 份历史档案，不重复仿真。
