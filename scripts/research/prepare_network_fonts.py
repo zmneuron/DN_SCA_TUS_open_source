@@ -14,12 +14,13 @@ FILE_SHA = "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da"
 OFL_SHA = "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
 
 
-def prepare(source, dest):
+def prepare(source, dest, scripts=None):
     font = source/"NotoSansSC.ttf"
     license_path = source/"OFL.txt"
     if hash_file(font) != FILE_SHA or hash_file(license_path) != OFL_SHA:
         raise ValueError("verify the specified upstream font and license")
-    scripts = [Path(__file__).with_name("plot_network_"+s+".py") for s in ("boundaries","integrators","detection")]
+    if scripts is None:
+        scripts = [Path(__file__).with_name("plot_network_"+s+".py") for s in ("boundaries","integrators","detection")]
     chars = set(range(32,127)) | {ord(c) for c in "–—±×μΩα→−"}
     for script in scripts:
         chars.update(ord(c) for c in script.read_text(encoding="utf8") if ord(c)>127)
@@ -58,5 +59,6 @@ if __name__ == "__main__":
     cli=argparse.ArgumentParser()
     cli.add_argument("--source",type=Path,required=True)
     cli.add_argument("--output",type=Path,required=True)
+    cli.add_argument("--script",type=Path,action="append",help="Limit font coverage to one or more plot scripts")
     args=cli.parse_args()
-    prepare(args.source,fresh(args.output))
+    prepare(args.source,fresh(args.output),args.script)

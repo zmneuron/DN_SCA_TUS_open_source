@@ -352,16 +352,24 @@ def routes(folder):
             for l,r in combinations(MAIN,2):
                 key = (seed,l,r,start,pop)
                 a,b = base[key],roster[key]
-                require(all(a[k]==b[k] for k in a) and int(a["stop"])==stop, "pair source mismatch")
+                require(all(a[k]==b[k] for k in a if k!="delta_cv") and int(a["stop"])==stop,
+                        "pair source mismatch")
+                require(bool(a["delta_cv"])==bool(b["delta_cv"]), "missingness differs")
+                if a["delta_cv"]:
+                    near(a["delta_cv"],b["delta_cv"])
                 (x,u),(y,v) = by_route[l],by_route[r]
                 same = np.array_equal(x,y)
                 delta = len(y)-len(x)
                 both = u.keys() & v.keys()
+                identity = sha256(np.array(sorted(both),dtype="<i4").tobytes()).hexdigest()
+                require(identity==b["common_gid_sha256"], "different GIDs despite equal counts")
                 nl,nr,nc = len(u),len(v),len(both)
                 require([int(b[k]) for k in ("same_count","same_window_events","delta_spikes",
                         "n_cv_left","n_cv_right","n_common","n_only_left","n_only_right")] ==
                         [int(delta==0),int(same),delta,nl,nr,nc,nl-nc,nr-nc], "mismatched route measures")
                 d = fsum(v.values())/nr-fsum(u.values())/nl if nl and nr else None
+                if d is not None:
+                    near(d,a["delta_cv"])
                 common = fsum(v[k]-u[k] for k in both)/nc if nc else None
                 for value,k in ((d,"delta_cv"),(common,"delta_cv_common")):
                     if value is None:
@@ -372,7 +380,7 @@ def routes(folder):
                 require(int(flip)==int(b["sign_flip"]), "flip misclassified")
                 results.append(dict(seed=seed,left=l,right=r,start=start,stop=stop,population=pop,
                     delta_spikes=delta,same_events=int(same),same_count_different_events=int(delta==0 and not same),
-                    n_left=nl,n_right=nr,n_common=nc,membership_changed=int(max(nl,nr)>nc),
+                    n_left=nl,n_right=nr,n_common=nc,common_gid_sha256=identity,membership_changed=int(max(nl,nr)>nc),
                     delta_cv=d,common_cv=common,flip=int(flip)))
     require(equivalence==ref["predicted_identical"], "missing equivalent control")
     for pop in RANGES:
