@@ -1,0 +1,23 @@
+{
+  "biological_validation": false,
+  "commit": "dbf13032d9a2af80c5d0d9c13ff30afd5d274c50",
+  "network_runs": 0,
+  "new_counterexample_cases": [
+    "synthetic_registration/wrong_cell",
+    "synthetic_registration/wrong_component",
+    "synthetic_registration/both_wrong",
+    "preflight/other_sample",
+    "preflight/unknown",
+    "preflight/missing",
+    "preflight/valid_sample_spelling",
+    "query/alias",
+    "query/cell_spelling",
+    "query/record_spelling",
+    "polarity/beyond_one",
+    "polarity/below_minus_one",
+    "cohort/partition_ＭＯＵＳＥ"
+  ],
+  "regression_count": 254,
+  "regression_failures": [],
+  "synthetic_only": true
+}

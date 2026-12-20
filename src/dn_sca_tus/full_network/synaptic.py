@@ -115,6 +115,11 @@ class SynapticEventTable:
     evidence_label: str
     source_sha256: str | None = None
     _source: RegisteredSource | None = field(default=None, kw_only=True, repr=False, compare=False)
+    _cohort: Cohort | None = field(default=None, kw_only=True, repr=False, compare=False)
+
+    @property
+    def _owners(self):
+        return self._source.registry.cohort if self._source is not None else self._cohort
 
     def validate(self) -> None:
         self._validate_rows()
@@ -137,6 +142,11 @@ class SynapticEventTable:
         partitions, windows, last, spellings = {}, {}, {}, {}
         for event in self.events:
             event.validate()
+            if self._owners is not None:
+                animal=self._owners.resolve(event.animal_id)
+                if (animal.animal_id!=event.animal_id or animal.split!=event.split
+                        or animal.condition!=event.condition or self._owners.evidence_label!=self.evidence_label):
+                    raise ValueError("event conflicts with its cohort")
             stream=(_key(event.animal_id), _key(event.cell_id),
                     _key(event.recording_id) if event.recording_id else None, event.receptor)
             if stream in last and event.event_time_ms<=last[stream]:
@@ -258,7 +268,8 @@ def load_synaptic_events(
             raise ValueError(f"invalid synaptic event at CSV row {row_number}: {exc}") from exc
         events.append(event)
     table=SynapticEventTable(tuple(events),str(path),source_kind,next(iter(labels),evidence_label),
-                             sha256(content).hexdigest(), _source=origin)
+                             sha256(content).hexdigest(), _source=origin,
+                             _cohort=animal_splits if isinstance(animal_splits,Cohort) and origin is None else None)
     table._validate_rows()
     return table
 
@@ -332,10 +343,14 @@ def event_times_for_replay(
     table.validate()
     if receptor not in RECEPTORS:
         raise ValueError(f"unknown receptor {receptor}")
+    if table._owners is not None:
+        animal_id=table._owners.resolve(animal_id).animal_id
+    animal,cell=_key(animal_id),_key(cell_id)
+    recording=None if recording_id is None else _key(recording_id)
     selection = [
         event for event in table.events
-        if event.animal_id == animal_id and event.cell_id == cell_id and event.receptor == receptor
-        and (recording_id is None or event.recording_id == recording_id)
+        if _key(event.animal_id) == animal and _key(event.cell_id) == cell and event.receptor == receptor
+        and (recording is None or (event.recording_id is not None and _key(event.recording_id)==recording))
     ]
     if len({event.recording_id for event in selection}) > 1:
         raise ValueError("select one recording_id; independent clocks cannot be merged")
@@ -354,9 +369,18 @@ def split_synaptic_events(
     event cannot be used to create a second split for the same animal.
     """
 
-    table.validate()
-    if table._source is not None and animal_splits != table._source.registry.cohort:
+    if table._owners is not None and animal_splits != table._owners:
         raise ValueError("cannot reassign a registered event file")
+    if (table._owners is None and isinstance(animal_splits,Cohort)
+            and table.evidence_label=="synthetic"):
+        # A trusted assignment can disambiguate animal aliases, never cells or clocks.
+        # Validate the merged sequence so duplicates and split conflicts remain errors.
+        rows=[]
+        for e in table.events:
+            _identifier(e.animal_id,"animal_id")
+            rows.append(replace(e,animal_id=animal_splits.resolve(e.animal_id).animal_id))
+        table=replace(table,events=tuple(rows))
+    table.validate()
     unknown_splits = set(animal_splits.values()) - DATA_SPLITS
     if unknown_splits:
         raise ValueError(f"unknown data split: {sorted(unknown_splits)}")
@@ -377,7 +401,8 @@ def split_synaptic_events(
         elif event.evidence_label=="animal":
             raise ValueError("animal events require the shared cohort registry")
         groups[split].append(replace(event,animal_id=owner,split=split,condition=condition))
-    out={split:replace(table,events=tuple(events)) for split,events in groups.items() if events}
+    cohort=animal_splits if isinstance(animal_splits,Cohort) and table._source is None else None
+    out={split:replace(table,events=tuple(events),_cohort=cohort) for split,events in groups.items() if events}
     for part in out.values():
         part.validate()
     return out

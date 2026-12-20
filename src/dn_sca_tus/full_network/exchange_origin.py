@@ -13,9 +13,7 @@ def _declaration(drive):
         return None
     if not isinstance(drive, CurrentDrive):
         raise ValueError("a single verified replay is required")
-    return dict(population=drive.population, local_id=int(drive.local_id), onset_ms=float(drive.onset_ms),
-                registry_sha256=None if drive.registry is None else drive.registry.sha256,
-                sample_id=drive.sample_id, recording=drive.replay.receipt())
+    return drive.declaration()
 
 
 def declare(mode, d, u):

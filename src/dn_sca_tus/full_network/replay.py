@@ -22,7 +22,7 @@ import numpy as np
 
 from .spec import CONDITIONS
 from .origin import RegisteredSource, bind
-from .cohort import Registry
+from .cohort import Registry, _key
 from .synaptic import RECEPTORS, SynapticEventTable, _DEVELOPMENT, _authorize_replay, _identifier
 
 
@@ -397,7 +397,8 @@ def synthesize_events(
                 or event.evidence_label != "synthetic"):
             raise ValueError("one synthetic recording, receptor and split required")
     table.validate()
-    if _number(polarity, "polarity") not in (-1, 1):
+    if (isinstance(polarity, bool) or not isinstance(polarity, Real)
+            or polarity not in (-1, 1)):
         raise ValueError("explicit polarity must be -1 or +1 in outward-positive convention")
     start = _ps(start_ms, "start_ms")
     step = _ps(sample_interval_ms, "sample_interval_ms")
@@ -461,24 +462,29 @@ class CurrentDrive:
     registry: object | None = None
     sample_id: str | None = None
 
-    def plan(self,backend,condition,duration_ms):
-        from .cohort import Registry
+    def declaration(self):
+        """Identical checks on both exchange arms and the later scheduled command."""
         from .backend.neural import _integer
         if not isinstance(self.replay,CurrentReplay):
             raise ValueError("one current recording required")
         r=self.replay
-        r.validate()
-        if _ps(r.dt_ms,"dt_ms")!=_ps(backend.dt_ms,"backend.dt_ms"):
-            raise ValueError("current and neural step differ")
-        if r.condition not in {"synthetic",condition}:
-            raise ValueError("current source condition differs from model condition")
-        registry_sha=None
-        if r.evidence_label!="synthetic" or self.registry is not None or self.sample_id is not None:
-            if not isinstance(self.registry,Registry) or not self.sample_id:
+        record=r.receipt()
+        _identifier(self.population,"population")
+        if self.population in {"Ia","Skin"}:
+            raise ValueError("phase encoders cannot receive current")
+        local=_integer(self.local_id,"local_id",0,2**31)
+        onset=_ps(self.onset_ms,"onset_ms")
+        if onset<0 or onset%_ps(r.dt_ms,"dt_ms"):
+            raise ValueError("onset must be a nonnegative neural tick")
+        registry_sha=sample_id=None
+        if (r._source is not None or r.evidence_label!="synthetic"
+                or self.registry is not None or self.sample_id is not None):
+            if type(self.registry) is not Registry or not self.sample_id:
                 raise ValueError("a registered measurement requires sample and registry")
             sample,=self.registry.authorize(_DEVELOPMENT[r.split],[self.sample_id])
             owner=self.registry.cohort.require(r.animal_id,split=r.split,condition=r.condition)
             if (sample.animal_id!=owner or sample.modality!="synaptic_current"
+                    or _key(sample.unit_id)!=_key(r.cell_id) or sample.component!=r.receptor
                     or sample.source_sha256!=r.source_sha256 or sample.preparation!=r.preparation
                     or sample.evidence_label!=r.evidence_label):
                 raise ValueError("replay provenance conflicts with registered sample")
@@ -486,16 +492,24 @@ class CurrentDrive:
                     or r._source.registry.resolve(r._source.sample_id)!=sample):
                 raise ValueError("registered original binding changed")
             registry_sha=self.registry.sha256
+            sample_id=sample.sample_id
+        return dict(population=self.population,local_id=local,onset_ms=float(self.onset_ms),
+                    registry_sha256=registry_sha,sample_id=sample_id,recording=record)
+
+    def plan(self,backend,condition,duration_ms):
+        from .backend.neural import _integer
+        declaration=self.declaration()
+        r=self.replay
+        if _ps(r.dt_ms,"dt_ms")!=_ps(backend.dt_ms,"backend.dt_ms"):
+            raise ValueError("current and neural step differ")
+        if r.condition not in {"synthetic",condition}:
+            raise ValueError("current source condition differs from model condition")
         dt=_ps(backend.dt_ms,"dt_ms")
         onset=_ps(self.onset_ms,"onset_ms")
-        if onset<0 or onset%dt:
-            raise ValueError("onset must be a nonnegative neural tick")
         n=_steps(_ps(duration_ms,"duration_ms"),dt)
         count=len(r.mean_current_pA)
         if onset//dt+count>n:
             raise ValueError("replay window cannot be truncated")
-        if self.population in {"Ia","Skin"}:
-            raise ValueError("phase encoders cannot receive current")
         gids=backend.population_gids(self.population)
         gid=int(gids[_integer(self.local_id,"local_id",0,len(gids))])
         # Bin k is not known until the start of step k+1. Outward positive to inward positive.
@@ -504,8 +518,7 @@ class CurrentDrive:
         commanded=stop-first
         trace=np.zeros(n,dtype="<f8")
         trace[first:stop]=-r.mean_current_pA[:commanded]
-        info=dict(recording=r.receipt(),population=self.population,local_id=int(self.local_id),gid=gid,
-                  sample_id=self.sample_id,registry_sha256=registry_sha,onset_ms=float(self.onset_ms),
+        info=dict(**declaration,gid=gid,
                   delay_ticks=1,sign="inward_pA = -outward_pA",source_ticks=count,
                   scheduled_ticks=commanded,pending_ticks=count-commanded,
                   pending_outward_pA_ms=math.fsum(r.mean_current_pA[commanded:])*r.dt_ms,
@@ -522,6 +535,7 @@ def verify_delivery(drive: CurrentDrive, backend, events, trace, info):
     as padding, but those steps are not part of either reported denominator.
     """
     r = drive.replay
+    declaration = drive.declaration()
     dt = backend.dt_ms
     n = backend._tick
     gid = int(backend.population_gids(drive.population)[drive.local_id])
@@ -530,11 +544,12 @@ def verify_delivery(drive: CurrentDrive, backend, events, trace, info):
     stop = min(n, first + count)
     scheduled = stop - first
     pending = count - scheduled
-    if (info["gid"] != gid or info["population"] != drive.population or info["local_id"] != drive.local_id
+    if (any(info.get(k) != v or k not in info for k,v in declaration.items())
+            or info["gid"] != gid or _ps(dt,"dt_ms") != _ps(r.dt_ms,"replay.dt_ms")
             or info["delay_ticks"] != 1 or info["source_ticks"] != count
             or info["scheduled_ticks"] != scheduled or info["pending_ticks"] != pending
-            or pending not in (0, 1) or info["onset_ms"] != drive.onset_ms
-            or info["recording"] != r.receipt()):
+            or pending not in (0, 1) or info.get("sign") != "inward_pA = -outward_pA"
+            or info.get("biological_validation") is not False):
         raise RuntimeError("current command identity or recording clock changed")
     expected = np.zeros(n, dtype=_FLOAT)
     expected[first:stop] = -r.mean_current_pA[:scheduled]

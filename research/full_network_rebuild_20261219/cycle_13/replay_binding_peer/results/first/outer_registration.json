@@ -1,0 +1,130 @@
+{
+  "known_variant": {
+    "pair_with_official": {
+      "accepted": false,
+      "detail": "one identical recording, window and target required",
+      "error": "ValueError"
+    },
+    "plan": {
+      "accepted": true,
+      "value": {
+        "cmd": [
+          0.0,
+          24.0,
+          36.0,
+          0.0,
+          0.0
+        ],
+        "component": "EPSC",
+        "gid": 1582,
+        "inward": 6.0,
+        "rebinned": true,
+        "registry_sha256": "5d360d6b8481d85e899b4f68507a14e7f98a56445439292fe24e97f63e5cf532",
+        "sample": "ＷＡＶＥ",
+        "source_sha256": "93a48e518ba9f2c2bbd65fac65f0e56b567fc8214ea745d7e1f46dc98691320b",
+        "unit": "cell"
+      }
+    },
+    "same": {
+      "accepted": true,
+      "value": {
+        "id": "ＷＡＶＥ",
+        "registry_sha256": "5d360d6b8481d85e899b4f68507a14e7f98a56445439292fe24e97f63e5cf532"
+      }
+    }
+  },
+  "missing": {
+    "pair_with_official": {
+      "accepted": false,
+      "detail": "one identical recording, window and target required",
+      "error": "ValueError"
+    },
+    "plan": {
+      "accepted": false,
+      "detail": "a registered measurement requires sample and registry",
+      "error": "ValueError"
+    },
+    "same": {
+      "accepted": true,
+      "value": {
+        "id": null,
+        "registry_sha256": "5d360d6b8481d85e899b4f68507a14e7f98a56445439292fe24e97f63e5cf532"
+      }
+    }
+  },
+  "official": {
+    "pair_with_official": {
+      "accepted": true,
+      "value": {
+        "id": "wave",
+        "registry_sha256": "5d360d6b8481d85e899b4f68507a14e7f98a56445439292fe24e97f63e5cf532"
+      }
+    },
+    "plan": {
+      "accepted": true,
+      "value": {
+        "cmd": [
+          0.0,
+          24.0,
+          36.0,
+          0.0,
+          0.0
+        ],
+        "component": "EPSC",
+        "gid": 1582,
+        "inward": 6.0,
+        "rebinned": true,
+        "registry_sha256": "5d360d6b8481d85e899b4f68507a14e7f98a56445439292fe24e97f63e5cf532",
+        "sample": "wave",
+        "source_sha256": "93a48e518ba9f2c2bbd65fac65f0e56b567fc8214ea745d7e1f46dc98691320b",
+        "unit": "cell"
+      }
+    },
+    "same": {
+      "accepted": true,
+      "value": {
+        "id": "wave",
+        "registry_sha256": "5d360d6b8481d85e899b4f68507a14e7f98a56445439292fe24e97f63e5cf532"
+      }
+    }
+  },
+  "other_sample": {
+    "pair_with_official": {
+      "accepted": false,
+      "detail": "one identical recording, window and target required",
+      "error": "ValueError"
+    },
+    "plan": {
+      "accepted": false,
+      "detail": "replay provenance conflicts with registered sample",
+      "error": "ValueError"
+    },
+    "same": {
+      "accepted": true,
+      "value": {
+        "id": "other",
+        "registry_sha256": "5d360d6b8481d85e899b4f68507a14e7f98a56445439292fe24e97f63e5cf532"
+      }
+    }
+  },
+  "same_registry_resolution": true,
+  "unknown": {
+    "pair_with_official": {
+      "accepted": false,
+      "detail": "one identical recording, window and target required",
+      "error": "ValueError"
+    },
+    "plan": {
+      "accepted": false,
+      "detail": "unregistered sample ID",
+      "error": "ValueError"
+    },
+    "same": {
+      "accepted": true,
+      "value": {
+        "id": "wrong",
+        "registry_sha256": "5d360d6b8481d85e899b4f68507a14e7f98a56445439292fe24e97f63e5cf532"
+      }
+    }
+  }
+}

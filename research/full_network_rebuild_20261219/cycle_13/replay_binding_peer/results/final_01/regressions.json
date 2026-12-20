@@ -1,0 +1,2647 @@
+[
+  {
+    "case": "sample/window_0/command",
+    "expected": [
+      0.0,
+      24.0,
+      36.0,
+      0.0,
+      0.0
+    ],
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": [
+        0.0,
+        24.0,
+        36.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": "sample/window_0/declaration",
+    "expected": null,
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": null
+    }
+  },
+  {
+    "case": "sample/window_0/inward",
+    "expected": 6.0,
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": 6.0
+    }
+  },
+  {
+    "case": "sample/window_1/command",
+    "expected": [
+      0.0,
+      -12.0,
+      -18.0,
+      0.0,
+      0.0
+    ],
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": [
+        0.0,
+        -12.0,
+        -18.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": "sample/window_1/declaration",
+    "expected": null,
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": null
+    }
+  },
+  {
+    "case": "sample/window_1/inward",
+    "expected": -3.0,
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": -3.0
+    }
+  },
+  {
+    "case": "sample/stale_start/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/stale_start/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/stale_start/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/stale_start/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/wrong_receptor/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/wrong_receptor/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/wrong_receptor/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/wrong_receptor/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/wrong_hold/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/wrong_hold/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/wrong_hold/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/wrong_hold/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/wrong_cell/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/wrong_cell/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/wrong_cell/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/wrong_cell/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/wrong_dt/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/wrong_dt/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/wrong_dt/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/wrong_dt/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/wrong_recording/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/wrong_recording/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/wrong_recording/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/wrong_recording/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/wrong_source/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/wrong_source/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/wrong_source/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/wrong_source/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/bins_and_hash/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/bins_and_hash/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/bins_and_hash/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/bins_and_hash/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/changed_sample_0/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/changed_sample_0/window",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/changed_sample_-1/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "sample/changed_sample_-1/window",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/window_0/command",
+    "expected": [
+      0.0,
+      -17.0,
+      -17.0,
+      0.0,
+      0.0
+    ],
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": [
+        0.0,
+        -17.0,
+        -17.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": "uniform/window_0/declaration",
+    "expected": null,
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": null
+    }
+  },
+  {
+    "case": "uniform/window_1/command",
+    "expected": [
+      0.0,
+      -17.0,
+      -17.0,
+      0.0,
+      0.0
+    ],
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": [
+        0.0,
+        -17.0,
+        -17.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": "uniform/window_1/declaration",
+    "expected": null,
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": null
+    }
+  },
+  {
+    "case": "uniform/stale_start/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/stale_start/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/stale_start/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/stale_start/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/wrong_receptor/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/wrong_receptor/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/wrong_receptor/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/wrong_receptor/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/wrong_hold/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/wrong_hold/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/wrong_hold/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/wrong_hold/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/wrong_cell/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/wrong_cell/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/wrong_cell/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/wrong_cell/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/wrong_dt/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/wrong_dt/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/wrong_dt/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/wrong_dt/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/wrong_recording/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/wrong_recording/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/wrong_recording/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/wrong_recording/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/wrong_source/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/wrong_source/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/wrong_source/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/wrong_source/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/changed_sample_0/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/changed_sample_0/window",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/changed_sample_-1/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "uniform/changed_sample_-1/window",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/window_0/command",
+    "expected": [
+      0.0,
+      24.0,
+      36.0,
+      0.0,
+      0.0
+    ],
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": [
+        0.0,
+        24.0,
+        36.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": "csv/window_0/declaration",
+    "expected": null,
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": null
+    }
+  },
+  {
+    "case": "csv/window_0/inward",
+    "expected": 6.0,
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": 6.0
+    }
+  },
+  {
+    "case": "csv/window_1/command",
+    "expected": [
+      0.0,
+      -12.0,
+      -18.0,
+      0.0,
+      0.0
+    ],
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": [
+        0.0,
+        -12.0,
+        -18.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": "csv/window_1/declaration",
+    "expected": null,
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": null
+    }
+  },
+  {
+    "case": "csv/window_1/inward",
+    "expected": -3.0,
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": -3.0
+    }
+  },
+  {
+    "case": "csv/stale_start/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/stale_start/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/stale_start/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/stale_start/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/wrong_receptor/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/wrong_receptor/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/wrong_receptor/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/wrong_receptor/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/wrong_hold/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/wrong_hold/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/wrong_hold/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/wrong_hold/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/wrong_cell/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/wrong_cell/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/wrong_cell/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/wrong_cell/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/wrong_dt/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/wrong_dt/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/wrong_dt/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/wrong_dt/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/wrong_recording/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/wrong_recording/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/wrong_recording/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/wrong_recording/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/wrong_source/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/wrong_source/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/wrong_source/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/wrong_source/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/bins_and_hash/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/bins_and_hash/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/bins_and_hash/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/bins_and_hash/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/changed_sample_0/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/changed_sample_0/window",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/changed_sample_-1/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "csv/changed_sample_-1/window",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/window_0/command",
+    "expected": [
+      0.0,
+      24.0,
+      36.0,
+      0.0,
+      0.0
+    ],
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": [
+        0.0,
+        24.0,
+        36.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": "engineering/window_0/declaration",
+    "expected": "wave",
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": "wave"
+    }
+  },
+  {
+    "case": "engineering/window_0/inward",
+    "expected": 6.0,
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": 6.0
+    }
+  },
+  {
+    "case": "engineering/window_1/command",
+    "expected": [
+      0.0,
+      -12.0,
+      -18.0,
+      0.0,
+      0.0
+    ],
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": [
+        0.0,
+        -12.0,
+        -18.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": "engineering/window_1/declaration",
+    "expected": "wave",
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": "wave"
+    }
+  },
+  {
+    "case": "engineering/window_1/inward",
+    "expected": -3.0,
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": -3.0
+    }
+  },
+  {
+    "case": "engineering/stale_start/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/stale_start/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/stale_start/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/stale_start/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/wrong_receptor/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/wrong_receptor/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/wrong_receptor/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/wrong_receptor/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/wrong_hold/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/wrong_hold/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/wrong_hold/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/wrong_hold/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/wrong_cell/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/wrong_cell/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/wrong_cell/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/wrong_cell/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/wrong_dt/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/wrong_dt/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/wrong_dt/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/wrong_dt/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/wrong_recording/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/wrong_recording/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/wrong_recording/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/wrong_recording/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/wrong_source/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/wrong_source/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/wrong_source/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/wrong_source/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/bins_and_hash/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/bins_and_hash/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/bins_and_hash/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/bins_and_hash/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/registration/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/registration/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/registration/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/registration/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/path/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/path/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/path/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/path/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/removed/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "registry and original source are required for non-synthetic replay",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/removed/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "registry and original source are required for non-synthetic replay",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/removed/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "registry and original source are required for non-synthetic replay",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/removed/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "registry and original source are required for non-synthetic replay",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/changed_sample_0/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/changed_sample_0/window",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/changed_sample_-1/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/changed_sample_-1/window",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/changed_file/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "registered original digest mismatch",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/changed_file/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "registered original digest mismatch",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/changed_file/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "registered original digest mismatch",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/changed_file/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "registered original digest mismatch",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "engineering/restored_original",
+    "expected": 6.0,
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": 6.0
+    }
+  },
+  {
+    "case": "events/window_0/command",
+    "expected": [
+      0.0,
+      -0.0,
+      22.813004618105644,
+      0.0,
+      0.0
+    ],
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": [
+        0.0,
+        -0.0,
+        22.813004618105644,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": "events/window_0/declaration",
+    "expected": null,
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": null
+    }
+  },
+  {
+    "case": "events/window_1/command",
+    "expected": [
+      0.0,
+      33.630397290217914,
+      34.64435496568019,
+      0.0,
+      0.0
+    ],
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": [
+        0.0,
+        33.630397290217914,
+        34.64435496568019,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "case": "events/window_1/declaration",
+    "expected": null,
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": null
+    }
+  },
+  {
+    "case": "events/stale_start/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/stale_start/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/stale_start/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/stale_start/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/wrong_receptor/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/wrong_receptor/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/wrong_receptor/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/wrong_receptor/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/wrong_hold/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/wrong_hold/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/wrong_hold/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/wrong_hold/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/wrong_cell/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/wrong_cell/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/wrong_cell/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/wrong_cell/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/wrong_dt/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/wrong_dt/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/wrong_dt/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/wrong_dt/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/wrong_recording/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/wrong_recording/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/wrong_recording/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/wrong_recording/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/wrong_source/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/wrong_source/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/wrong_source/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/wrong_source/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/bins_and_hash/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/bins_and_hash/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/bins_and_hash/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/bins_and_hash/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/polarity/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/polarity/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/polarity/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/polarity/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/count/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/count/receipt",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/count/plan",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/count/declaration",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/changed_sample_0/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/changed_sample_0/window",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/changed_sample_-1/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "events/changed_sample_-1/window",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "recording, window or current identity changed since creation",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "alias/cell/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "multiple spellings of one normalized event identity",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "alias/cell/summary",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "multiple spellings of one normalized event identity",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "alias/cell/partition",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "multiple spellings of one normalized event identity",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "alias/cell/query",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "multiple spellings of one normalized event identity",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "alias/cell/synthesize",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "one synthetic recording, receptor and split required",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "alias/animal/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "multiple spellings of one normalized event identity",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "alias/animal/summary",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "multiple spellings of one normalized event identity",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "alias/animal/partition",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "multiple spellings of one normalized event identity",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "alias/animal/query",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "multiple spellings of one normalized event identity",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "alias/animal/synthesize",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "one synthetic recording, receptor and split required",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "alias/rec/validate",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "multiple spellings of one normalized event identity",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "alias/rec/summary",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "multiple spellings of one normalized event identity",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "alias/rec/partition",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "multiple spellings of one normalized event identity",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "alias/rec/query",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "multiple spellings of one normalized event identity",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "alias/rec/synthesize",
+    "expected": "reject",
+    "passed": true,
+    "result": {
+      "accepted": false,
+      "detail": "one synthetic recording, receptor and split required",
+      "error": "ValueError"
+    }
+  },
+  {
+    "case": "valid_pair/animal",
+    "expected": [
+      1,
+      1
+    ],
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": [
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "case": "valid_pair/cell",
+    "expected": [
+      1,
+      1
+    ],
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": [
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "case": "valid_pair/rec",
+    "expected": [
+      1,
+      1
+    ],
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": [
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "case": "valid_pair/receptor",
+    "expected": [
+      1,
+      1
+    ],
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": [
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "case": "polarity/int_minus",
+    "expected": true,
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": true
+    }
+  },
+  {
+    "case": "polarity/int_plus",
+    "expected": true,
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": true
+    }
+  },
+  {
+    "case": "polarity/np_int_minus",
+    "expected": true,
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": true
+    }
+  },
+  {
+    "case": "polarity/np_int_plus",
+    "expected": true,
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": true
+    }
+  },
+  {
+    "case": "polarity/python_true",
+    "expected": false,
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": false
+    }
+  },
+  {
+    "case": "polarity/python_false",
+    "expected": false,
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": false
+    }
+  },
+  {
+    "case": "polarity/numpy_true",
+    "expected": false,
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": false
+    }
+  },
+  {
+    "case": "polarity/numpy_false",
+    "expected": false,
+    "passed": true,
+    "result": {
+      "accepted": true,
+      "value": false
+    }
+  }
+]

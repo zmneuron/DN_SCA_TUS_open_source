@@ -1,0 +1,70 @@
+{
+  "below_minus_one": {
+    "accepted": true,
+    "value": {
+      "event_polarity": -1,
+      "input": "-1152921504606846977/1152921504606846976",
+      "source": "ca9acdf9b3473186c4155b49ef45a8a288a34317f87cc2b0207c30836829ecf9"
+    }
+  },
+  "beyond_one": {
+    "accepted": true,
+    "value": {
+      "event_polarity": 1,
+      "input": "1152921504606846977/1152921504606846976",
+      "source": "62bceb737909a1967a6e22cf47166269c97097e0b50e161bf9ba87be83328b99"
+    }
+  },
+  "int_minus": {
+    "accepted": true,
+    "value": {
+      "event_polarity": -1,
+      "input": "-1",
+      "source": "ca9acdf9b3473186c4155b49ef45a8a288a34317f87cc2b0207c30836829ecf9"
+    }
+  },
+  "int_plus": {
+    "accepted": true,
+    "value": {
+      "event_polarity": 1,
+      "input": "1",
+      "source": "62bceb737909a1967a6e22cf47166269c97097e0b50e161bf9ba87be83328b99"
+    }
+  },
+  "np_int_minus": {
+    "accepted": true,
+    "value": {
+      "event_polarity": -1,
+      "input": "-1",
+      "source": "ca9acdf9b3473186c4155b49ef45a8a288a34317f87cc2b0207c30836829ecf9"
+    }
+  },
+  "np_int_plus": {
+    "accepted": true,
+    "value": {
+      "event_polarity": 1,
+      "input": "1",
+      "source": "62bceb737909a1967a6e22cf47166269c97097e0b50e161bf9ba87be83328b99"
+    }
+  },
+  "numpy_false": {
+    "accepted": false,
+    "detail": "polarity must be a finite number",
+    "error": "ValueError"
+  },
+  "numpy_true": {
+    "accepted": false,
+    "detail": "polarity must be a finite number",
+    "error": "ValueError"
+  },
+  "python_false": {
+    "accepted": false,
+    "detail": "polarity must be a finite number",
+    "error": "ValueError"
+  },
+  "python_true": {
+    "accepted": false,
+    "detail": "polarity must be a finite number",
+    "error": "ValueError"
+  }
+}
