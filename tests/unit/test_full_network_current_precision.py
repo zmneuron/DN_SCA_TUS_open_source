@@ -70,7 +70,12 @@ def test_tie_retains_the_prior_rounding_failure(direction):
     for k in ["inward","absolute"]:
         name="applied_"+k+"_pA_ms"
         # Opposite side of the exact midpoint. Both values meet 1e-9.
-        native[name]=math.nextafter(native[name],math.inf)
+        side=direction if k=="inward" else 1
+        original=native[name]
+        native[name]=math.nextafter(original,side*math.inf)
+        coefficient=(8-849)*direction if k=="inward" else 849-6
+        exact=Q(99999.+27*2**-29)*coefficient/10
+        assert Q(original)+Q(native[name])==2*exact
     verify_delivery(*args)
     assert all(info[k]==x for k,x in native.items())
     assert max(abs(info[k]) for k in ["charge_balance_residual_pA_ms","absolute_charge_residual_pA_ms"])<=1.e-9
