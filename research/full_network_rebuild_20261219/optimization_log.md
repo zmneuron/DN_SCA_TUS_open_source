@@ -431,3 +431,9 @@ results or synchronization settings were overwritten.
 
 - 独立复审 bcdfd852 的 12 个边界例与 1 个普通对照，63 个读数通过，最大相对差 8.24e−14 以内。cycle_12/tail_final_peer/SHA256SUMS 的 11 项经 sha256sum -c 核实，见 logs/tail_final_peer_01.txt。它们只覆盖双单元夹具，未宣称旧 39 例在此版再次运行。
 - 37172f73。W=research/full_network_rebuild_20261219/cycle_12。python scripts/research/record_network_regression.py --output "$W/regression_01"。61 个 test_full_network_*.py 文件共 1433 项通过，140.52 秒，执行前后来源、测试及 12 项历史资料一致。historical_signed_inhibitory_gate_passed=false，未将旧结果变更为通过。按 inventory_protocol.md 继续对齐入口版本及通路占用。
+
+### 2026-12-20 05:55 UTC · 入口逐项比对与第十轮封存
+
+- e5e0affa → 7cea3ea3。python -m pytest -p no:cacheprovider -q tests/unit/test_research_network_inventory.py --tb=short 的 18 项独立证据读数测试通过，另计于 1433 项内核和接口回归之外。python scripts/research/check_network_inventory.py --output "$W/inventory_01"。19ad2e45 与 7475d1af 两个入口的 311 个数组、5712874 个元素、12000 个共有收据末端字段复核。共 27794 条尖峰时刻与 GID 相同；浮点末位差在 12 条的分源及合并表共 2328 个位置，最大缩放差 7.28e−15 以内。36 处收据差异均为对应档案和数组摘要。共同缺测 185472 个。新增八项字段列在 receipt.json，不倒填早期运行。
+- 对 1800 个新旧路径时窗核实接触数、峰和及 Lat→VL 投影，最大缩放差 4.25e−16 以内。另列七条历史 5 s 静息档案，覆盖不平衡的 5 个种子及 3 个网格。其余背景另列，详见 inventory_01/windows.csv。
+- 以 git show HEAD:<路径> 在 cycle_12/history 中封存四个旧入口和旧索引，逐字节核对当前入口及 cycle_10/current_01，SHA256SUMS 含 7cea3ea3 基准。python scripts/research/index_network_evidence.py --verify "$W/history/receipt_index.json" --snapshot-only 核准 d6967f83 的 3600 文件、277576934 字节。五项维护别名暂未更新。
