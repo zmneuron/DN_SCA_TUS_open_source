@@ -276,3 +276,8 @@ results or synchronization settings were overwritten.
 
 - b224fc32 → 84d0040a。首轮 12 项故障未拦住，第二轮单测对漏采负对照的 MN 额外非零要求和事前保留零记录相冲突，实际核查 20 ms 三条件为 30、30、0，按事后回归保留精确值及旧失败。文件见 cycle_06/logs/clock_{before,after,first_spike,after_02}.txt。修改运动计数按块核对，包括每个 GID，记录归一化指令神经步展开摘要，提供严格的整块交接与待发记录。71 项通过。
 - python scripts/research/audit_network_motor_clock.py --output research/full_network_rebuild_20261219/cycle_06/clock_01。20261219，40 ms，dt 0.1、0.05、0.025 ms，交换 0.1、0.5、1、2 ms，各含逐步指令、左端持有、逐步及波形和合成分数刺激。36 次共 406 项通过。默认时钟曾漏采，见 logs/clock_default_before.txt，改成 neural_step 后 24 项专测通过。旧诊断脚本显式 exchange_hold，重复至 clock_02 和 motor_paths_02 共 55 个 NPZ 同哈希，见 logs/clock_repro.txt。0.1 ms 神经步下逐步指令 40 ms 总开通 12 ms、MN 97 个尖峰，旧 0.5 ms 保持漏采全部、MN 1 个。不同 dt 结果仍有差别。下一项是平衡木试次、缺失、登记和轨迹。
+
+### 2026-12-20 02:43 UTC · 外部行为与仿真输出隔离
+
+- 基于 db8fef56。独立审查发现同样的尖峰仅凭另附事件就从未完成改为完成。先加 16 个反例全部失败，改为主运行器拒绝外部事件。缺测保留 incomplete=true、valid_steps=0，其他未观察到的计数留空，匿名事件不作后足分母。开始于 10 s、完成于 14 s 的过梁时间修正为 4 s。
+- python -m pytest -p no:cacheprovider -q tests/unit/test_full_network_{behavior,spec,runner}.py --tb=short。第一次复测 32 项通过，增加非法标签后 37 项通过。见 cycle_06/logs/behavior_{before,after,typed}.txt。下一项先核验神经步实际完结与掩码数据，再接入按分配试次登记的平衡木标注和轨迹。未引入动物、机体或肌肉参数。

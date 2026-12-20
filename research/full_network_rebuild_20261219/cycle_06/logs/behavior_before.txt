@@ -1,0 +1,87 @@
+FFFFFFFFFFFFFFFF                                                         [100%]
+=================================== FAILURES ===================================
+___________________ test_empty_is_not_a_measured_zero_trial ____________________
+tests/unit/test_full_network_behavior.py:13: in test_empty_is_not_a_measured_zero_trial
+    assert m.falls is m.slips is m.drags is m.pauses is m.refused is None
+E   assert 0 is False
+E    +  where 0 = BehaviorMetrics(beam_time_s=None, speed_cm_s=None, slips=0, pauses=0, drags=0, falls=0, refused=False, incomplete=True, valid_steps=0).pauses
+E    +  and   False = BehaviorMetrics(beam_time_s=None, speed_cm_s=None, slips=0, pauses=0, drags=0, falls=0, refused=False, incomplete=True, valid_steps=0).refused
+___________________ test_clock_offset_is_not_traversal_time ____________________
+tests/unit/test_full_network_behavior.py:20: in test_clock_offset_is_not_traversal_time
+    assert trial.beam_time_s==4.
+E   assert 14.0 == 4.0
+E    +  where 14.0 = BehaviorMetrics(beam_time_s=14.0, speed_cm_s=None, slips=0, pauses=0, drags=0, falls=0, refused=False, incomplete=False, valid_steps=0).beam_time_s
+___________ test_ambiguous_legacy_annotations_not_reported[events0] ____________
+tests/unit/test_full_network_behavior.py:35: in test_ambiguous_legacy_annotations_not_reported
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_ambiguous_legacy_annotations_not_reported[events1] ____________
+tests/unit/test_full_network_behavior.py:35: in test_ambiguous_legacy_annotations_not_reported
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_ambiguous_legacy_annotations_not_reported[events2] ____________
+tests/unit/test_full_network_behavior.py:35: in test_ambiguous_legacy_annotations_not_reported
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_ambiguous_legacy_annotations_not_reported[events3] ____________
+tests/unit/test_full_network_behavior.py:35: in test_ambiguous_legacy_annotations_not_reported
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_ambiguous_legacy_annotations_not_reported[events4] ____________
+tests/unit/test_full_network_behavior.py:35: in test_ambiguous_legacy_annotations_not_reported
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_ambiguous_legacy_annotations_not_reported[events5] ____________
+tests/unit/test_full_network_behavior.py:35: in test_ambiguous_legacy_annotations_not_reported
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_ambiguous_legacy_annotations_not_reported[events6] ____________
+tests/unit/test_full_network_behavior.py:35: in test_ambiguous_legacy_annotations_not_reported
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_ambiguous_legacy_annotations_not_reported[events7] ____________
+tests/unit/test_full_network_behavior.py:35: in test_ambiguous_legacy_annotations_not_reported
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_ambiguous_legacy_annotations_not_reported[events8] ____________
+tests/unit/test_full_network_behavior.py:35: in test_ambiguous_legacy_annotations_not_reported
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_ambiguous_legacy_annotations_not_reported[events9] ____________
+tests/unit/test_full_network_behavior.py:35: in test_ambiguous_legacy_annotations_not_reported
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_ambiguous_legacy_annotations_not_reported[events10] ___________
+tests/unit/test_full_network_behavior.py:35: in test_ambiguous_legacy_annotations_not_reported
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_ambiguous_legacy_annotations_not_reported[events11] ___________
+tests/unit/test_full_network_behavior.py:35: in test_ambiguous_legacy_annotations_not_reported
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_ambiguous_legacy_annotations_not_reported[events12] ___________
+tests/unit/test_full_network_behavior.py:35: in test_ambiguous_legacy_annotations_not_reported
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______ test_independent_annotations_cannot_create_a_generated_trajectory _______
+tests/unit/test_full_network_behavior.py:41: in test_independent_annotations_cannot_create_a_generated_trajectory
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_behavior.py::test_empty_is_not_a_measured_zero_trial
+FAILED tests/unit/test_full_network_behavior.py::test_clock_offset_is_not_traversal_time
+FAILED tests/unit/test_full_network_behavior.py::test_ambiguous_legacy_annotations_not_reported[events0]
+FAILED tests/unit/test_full_network_behavior.py::test_ambiguous_legacy_annotations_not_reported[events1]
+FAILED tests/unit/test_full_network_behavior.py::test_ambiguous_legacy_annotations_not_reported[events2]
+FAILED tests/unit/test_full_network_behavior.py::test_ambiguous_legacy_annotations_not_reported[events3]
+FAILED tests/unit/test_full_network_behavior.py::test_ambiguous_legacy_annotations_not_reported[events4]
+FAILED tests/unit/test_full_network_behavior.py::test_ambiguous_legacy_annotations_not_reported[events5]
+FAILED tests/unit/test_full_network_behavior.py::test_ambiguous_legacy_annotations_not_reported[events6]
+FAILED tests/unit/test_full_network_behavior.py::test_ambiguous_legacy_annotations_not_reported[events7]
+FAILED tests/unit/test_full_network_behavior.py::test_ambiguous_legacy_annotations_not_reported[events8]
+FAILED tests/unit/test_full_network_behavior.py::test_ambiguous_legacy_annotations_not_reported[events9]
+FAILED tests/unit/test_full_network_behavior.py::test_ambiguous_legacy_annotations_not_reported[events10]
+FAILED tests/unit/test_full_network_behavior.py::test_ambiguous_legacy_annotations_not_reported[events11]
+FAILED tests/unit/test_full_network_behavior.py::test_ambiguous_legacy_annotations_not_reported[events12]
+FAILED tests/unit/test_full_network_behavior.py::test_independent_annotations_cannot_create_a_generated_trajectory
+16 failed in 0.99s

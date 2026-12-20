@@ -19,7 +19,7 @@ import numpy as np
 from .backend import NeuralCircuit
 from .backend.neural import _integer, _ticks
 from .contract import validate_manifest, verify_backend
-from .behavior import summarize_behavior
+from .behavior import BehaviorMetrics
 from .ports import observe_meta
 from .motor import CommandClock, MotorRecorder
 from .replay import CurrentDrive
@@ -171,7 +171,9 @@ class FullNetworkRunner:
         hypothesis = profile is not None
         if output is not None and Path(output).exists():
             raise FileExistsError(output)
-        behavior = asdict(summarize_behavior(behavior_events))
+        if behavior_events:
+            raise ValueError("score external annotations separately from network-generated behavior")
+        behavior = asdict(BehaviorMetrics())
         clock = CommandClock(input_provider,input_sampling,self.ticks_per_block,self.dt_ms)
         motor = MotorRecorder(n_blocks,self.ticks_per_block,record_motor)
         backend = self._backend(overrides, intrinsic)
