@@ -337,3 +337,8 @@ results or synchronization settings were overwritten.
 
 - 3052cc19 → c9ff7064 → 9399ffd5。独立复核原文和 15 份存档复算及失败记录在 cycle_08/port_peer，归档前逐项核对 SHA256SUMS。先按 cycle_08/custody_protocol.md 执行新的留出门控试验。旧版 17 项失败、2 项通过，含接口缺失。修复后 python -m pytest -p no:cacheprovider -q tests/unit/test_full_network_{progression,cohort,holdout_access,clamp,conditional,measurements}.py --tb=short 共 269 项通过。正对照修改为首批至少一个可测 0，保留独立的首批全缺测反例。
 - python scripts/research/audit_network_progression.py --output research/full_network_rebuild_20261219/cycle_08/progression_01。7 个合成名单，独立 Python 打开事件监视覆盖冻结到两次访问尝试。56/56 通过，首批全空、仅静默且要求 CV、两尖峰而 CV 为空等 4 个场景未开最终文件。误差 0 和 1000000 Hz 的人为极端对照都按可估性继续。夹具生成及审查后归档摘要在监视窗外。无拟合，无网络随机数。下一项为高优先级计时反例，之后接续初次交接清单与电流去重。
+
+### 2026-12-20 03:48 UTC · 固定时钟、逐块投递与初始速率
+
+- dc492e99 → 4f21b73c → b86fc857。先读 cycle_08/port_peer 原件，登记 clock_protocol.md。运行 python -m pytest -p no:cacheprovider -q tests/unit/test_full_network_run_clock.py --tb=short，修正前 65 项失败、5 项通过。新字段空缺与可触发反例均保留。原生记录种子、整段是否切换模式及观察重置，配置冻结，按两种时钟精确核对宣称时间，逐块保证唯一和完整。声明格重新求和、亚浮点边界和无法表示的 α 形状或面积拒绝。执行 test_full_network_{run_clock,injection_audit,delivery,route_archive,runner,native,motor_clock,source_ports,exchange_origin,mechanism}.py，257 通过，1 失败。失败例试图在整块推进时向第 2 步插入临时模式，实际未触发。改为逐步命令并核对模式序列。test_full_network_{run_clock,gate_units}.py 共 78 项通过。日志 cycle_08/logs/clock_{before,after_01,after_02}.txt，保留最初失败。
+- python scripts/research/audit_network_run_clock.py --output research/full_network_rebuild_20261219/cycle_08/clock_01，种子 321082，9 个 1.5 ms 短例，观察 1–1.5 ms，合成门控 0–1 ms。再次使用该脚本 --source research/full_network_rebuild_20261219/cycle_08/clock_01 --output research/full_network_rebuild_20261219/cycle_08/clock_check_01，只读缓存做解析卷积，162 项通过，最大相对误差 2.19e−15 以内。首次额外检查 M0 在 3 ms 延迟前的既存速率。后续初始文件交接、盲包核验等级与同形原件冲突。
