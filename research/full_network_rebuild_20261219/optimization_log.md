@@ -188,3 +188,8 @@ results or synchronization settings were overwritten.
 - 执行 python scripts/research/independent_network_solver.py --source WORKTREE --assays ABCD --output research/full_network_rebuild_20261219/solver/repaired_ABCD.json，独立 ODE 和离散求解、错误投递与不应期拒绝均通过。独立算法共享导出的图和初态。改动之后须按源码摘要区分验证对象。
 - 按 timing_contract.md 将每步已完成开通时长乘以合成峰值系数，0.5 ms 仅用于兼容原默认累计量。python scripts/research/audit_network_delivery.py --output research/full_network_rebuild_20261219/cycle_02/checks/delivery_repaired.json 的六组 24 个条件通过，固定步长下逐次注入、尖峰、Lat→VL 终末读数均与块长无关。末刻事件只计排队。该读数不能解释为声学剂量。
 - python -m pytest -q tests/unit/test_full_network_{spec,runner,mechanism,route_controls,contract,independent_solver}.py 为 38 项通过，另行执行 tests/unit/test_full_network_{contract,delivery}.py 为 44 项通过，两组有重叠。原日志保持在 cycle_02/logs。下一项是分群端点、短窗不可估计情况和真实输入接口。
+
+### 2026-12-20 01:27 UTC · 第二版四条件复算
+
+- 执行 python scripts/research/audit_network_smoke_v2.py --output research/full_network_rebuild_20261219/cycle_02/smoke_v2，版本 9e8261e6。主种子 20261219，补查种子 1–5 的固定图。逐尖峰 NPZ、读数和独立校验文件见该目录，刷新顶层 backend_inventory.json 与 smoke_receipts.json 之前确认旧版字节已由 cycle_02/initial 保存。
+- 20 ms 条件对中 H 和 D 逐事件一致。0.1、0.05、0.025 ms 的无刺激计数为 1548、1539、1540，合成输入为 1550、1542、1543，差值随步长变化。无动物、无压力校准、无行为结果。小窗不能用于判定异常或回移。新增检查见 cycle_02/physiology_protocol.md。
