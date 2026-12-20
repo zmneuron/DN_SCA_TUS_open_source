@@ -1,0 +1,22 @@
+euler 0.1 {'seed': 202612271, 'solver': 'euler', 'dt_ms': 0.1, 'checks': 3522, 'max_scaled_error': 1.4210854715202004e-14}
+euler 0.05 {'seed': 202612271, 'solver': 'euler', 'dt_ms': 0.05, 'checks': 3522, 'max_scaled_error': 1.4210854715202004e-14}
+euler 0.025 {'seed': 202612271, 'solver': 'euler', 'dt_ms': 0.025, 'checks': 3522, 'max_scaled_error': 1.4210854715202004e-14}
+exponential_midpoint 0.1 {'seed': 202612271, 'solver': 'exponential_midpoint', 'dt_ms': 0.1, 'checks': 3522, 'max_scaled_error': 1.4210854715202004e-14}
+exponential_midpoint 0.05 {'seed': 202612271, 'solver': 'exponential_midpoint', 'dt_ms': 0.05, 'checks': 3522, 'max_scaled_error': 1.4210854715202004e-14}
+exponential_midpoint 0.025 {'seed': 202612271, 'solver': 'exponential_midpoint', 'dt_ms': 0.025, 'checks': 3522, 'max_scaled_error': 1.4210854715202004e-14}
+100 500 0 delta_input not_estimable None None
+100 500 0 delta_intrinsic not_estimable None None
+100 500 0 delta_total not_estimable None None
+100 500 0 interaction not_estimable None None
+2000 2400 93 delta_input same_sign_only -0.28937953538564026 -0.2614035522270684
+2000 2400 93 delta_intrinsic same_sign_only -0.10878109018513604 -0.04448688505102427
+2000 2400 93 delta_total same_sign_only -0.3014298413280493 -0.27972032149974985
+2000 2400 93 interaction same_sign_only 0.03504536005550417 0.09323578015542808
+2000 5000 196 delta_input same_sign_only -0.8485456638177198 -0.8181418410294248
+2000 5000 196 delta_intrinsic same_sign_only -0.03902079600975927 -0.008828241425704375
+2000 5000 196 delta_total same_sign_only -0.9462760048414409 -0.9171634205226802
+2000 5000 196 interaction same_sign_only -0.08683768904734701 -0.05870954501396192
+4600 5000 39 delta_input same_sign_only -0.2600390620074798 -0.2013409550053596
+4600 5000 39 delta_intrinsic same_sign_only -0.13331636330726895 -0.050282053165656065
+4600 5000 39 delta_total same_sign_only -0.27089985318226245 -0.21038405130675977
+4600 5000 39 interaction same_sign_only 0.04123895686425587 0.12245557213248631
