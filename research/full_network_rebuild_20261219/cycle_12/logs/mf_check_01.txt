@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/check_network_mf_switches.py", line 351, in <module>
+    audit(fresh(args.output),args.source,args.sha256)
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/check_network_mf_switches.py", line 299, in audit
+    sig,check,v,scores = one_trial(src,key,r,path,drive,bits,graph,groups,edges,paths,
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/check_network_mf_switches.py", line 251, in one_trial
+    deviation = observations(path,r,ev,*obs)
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/check_network_mf_switches.py", line 225, in observations
+    require(x.shape==y.shape and np.array_equal(x>0,y>0),"port presence or shape")
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/network_spike_support.py", line 17, in require
+    raise ValueError(message)
+ValueError: port presence or shape
