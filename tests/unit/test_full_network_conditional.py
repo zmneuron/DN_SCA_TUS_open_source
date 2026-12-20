@@ -88,7 +88,10 @@ def test_blinded_rows_are_the_only_predictor_input(tmp_path,monkeypatch):
     for split,scores in [("held_out",4.),("final_confirmatory",8.)]:
         result=unblind_holdout(r,**kw,split=split,outcomes=outcomes[split],freeze_sha256=keys[split])
         assert result["endpoints"]["firing_rate_hz"]["mae"]==scores
-        assert result["prediction_type"]=="conditional_on_independent_measurements"
+        assert result["prediction_type"]=="conditional_on_joint_anonymous_inputs"
+        assert result["feature_roster"]=="joint_across_registered_splits"
+        assert result["registered_holdout_overlap_checked"]
+        assert not result["row_independence_verified"] and not result["derived_input_lineage_verified"]
         assert not result["biological_validation"] and not result["acoustic_prediction_verified"]
     assert set(calls)=={path for f in outcomes.values() for path in f.files.values()}
 
@@ -177,7 +180,7 @@ def test_first_bad_submission_is_retained(tmp_path,change):
 def test_cannot_deny_conditional_access_or_change_artifact(tmp_path):
     r,opts,kw,files,artifacts,_=prepare(tmp_path)
     packet=issue_inputs(r,**kw,files=files)
-    artifacts["parameters_sha256"].write_text("different")
+    artifacts["parameters_sha256"]=b"different"
     with pytest.raises(ValueError):
         prediction_response(packet,{},artifacts=artifacts)
     kw.pop("plan_sha256")

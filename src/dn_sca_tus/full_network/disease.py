@@ -221,6 +221,7 @@ def load_subtype_intake(path: str | Path, *, registry: Registry | None = None) -
             raise ValueError("a matching cohort and registry are required")
         if {"source_locator", "source_sha256"}.intersection(missing):
             raise ValueError("documented origin required for records")
+        registry.exclude_holdout_payloads(row["source_sha256"])
     subjects = _subjects(row["training_subjects"], registry, missing)
     samples = _training_inputs(row["input_measurements"], registry, subjects, row["preparation"], missing)
     held = set()

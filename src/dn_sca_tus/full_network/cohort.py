@@ -253,6 +253,7 @@ class Registry:
 
     def __post_init__(self):
         index, digests, units = {}, set(), set()
+        held_payloads = set()
         for sample in self.samples:
             if not isinstance(sample, Sample):
                 raise ValueError("expected Sample")
@@ -295,8 +296,16 @@ class Registry:
             index[key] = replace(sample, animal_id=owner.animal_id, source_sha256=digest, unit_id=unit_id,
                                  original_sha256=original)
             digests.update((digest, original))
+            if owner.split in HOLDOUTS:
+                held_payloads.update((digest, original))
         object.__setattr__(self, "samples", tuple(index.values()))
         object.__setattr__(self, "_index", MappingProxyType(index))
+        object.__setattr__(self, "_held_payloads", frozenset(held_payloads))
+
+    def exclude_holdout_payloads(self, *digests: str) -> None:
+        """Check declared identities only. Derived or unregistered copies need external review."""
+        if self._held_payloads.intersection(_digest(value) for value in digests):
+            raise ValueError("holdout payload reused in a development or algorithm role")
 
     @property
     def sha256(self) -> str:
@@ -435,6 +444,7 @@ def freeze_holdout(registry: Registry, *, ledger: Path, split: str,
     """
     animals = _holdout(registry, split)
     required = _required(registry, custody)
+    registry.exclude_holdout_payloads(model_sha256, preprocessing_sha256)
     targets, names, predicted = {}, set(), {}
     for endpoint in endpoints:
         name = _key(endpoint.name)
@@ -489,7 +499,7 @@ def freeze_holdout(registry: Registry, *, ledger: Path, split: str,
     ledger.mkdir(parents=True, exist_ok=True)
     with _ledger_guard(ledger, registry.sha256, initialize=True):
         from .conditional import verify_binding
-        binding = verify_binding(ledger, custody, payload)
+        binding = verify_binding(ledger, custody, payload, registry=registry)
         payload.update(binding if binding is not None else dict(
             outcome_pins=pins,source_handoff=origin,input_verification={}))
         return persist(ledger, split, payload, required, custody)
@@ -571,6 +581,7 @@ def unblind_holdout(registry: Registry, *, ledger: Path, split: str,
     if (frozen.get("schema") != "animal-freeze/6" or frozen["split"] != split
             or frozen["registry_sha256"] != registry.sha256):
         raise ValueError("frozen registry or split mismatch")
+    registry.exclude_holdout_payloads(frozen["model_sha256"], frozen["preprocessing_sha256"])
     endpoints = {name: Endpoint(**fields) for name, fields in frozen["endpoints"].items()}
     from .measurements import SpikePolicy, SealedSpikeFiles, _read_reserved_spikes
     policy=None
@@ -589,12 +600,15 @@ def unblind_holdout(registry: Registry, *, ledger: Path, split: str,
                "biological_validation": False}
     with _ledger_guard(ledger, registry.sha256, initialize=False):
         from .conditional import verify_binding
-        binding = verify_binding(ledger, custody, frozen)
+        binding = verify_binding(ledger, custody, frozen, registry=registry)
         if binding is not None and any(v != frozen.get(k) for k,v in binding.items()):
             raise ValueError("staged outcomes differ from the approved input plan")
         receipt.update(
-            prediction_type=("conditional_on_independent_measurements"
+            prediction_type=("conditional_on_joint_anonymous_inputs"
                              if frozen["input_receipt_sha256"] else "no_conditional_inputs_declared"),
+            feature_roster=("joint_across_registered_splits" if binding is not None else None),
+            row_independence_verified=False, derived_input_lineage_verified=False,
+            registered_holdout_overlap_checked=True,
             input_receipt_sha256=frozen["input_receipt_sha256"],
             source_handoff=frozen["source_handoff"],
             input_verification=frozen["input_verification"],

@@ -1,5 +1,6 @@
 """Synthetic custodian-side waveform fixtures, isolated predictor and independent checks."""
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
@@ -50,10 +51,10 @@ def fixture(folder, *, edit=None, features=FEATURES, duration_ms=100., events=Tr
     artifacts={}
     for key,data in dict(code=PREDICTOR.encode(), parameters=b"no fit", model=b"arithmetic only",
                          preprocessing=preprocessing_bytes(channels,rules)).items():
-        artifacts[key+"_sha256"]=algorithms/key
+        artifacts[key+"_sha256"]=data
         with (algorithms/key).open("xb") as f:
             f.write(data)
-    pins={k:hash_file(p) for k,p in artifacts.items()}
+    pins={k:sha256(data).hexdigest() for k,data in artifacts.items()}
     people=[]; samples=[]; files={}; originals={}; outcomes={"held_out":{},"final_confirmatory":{}}
     for i in range(4):
         owner=f"CLAMP-MOUSE-{i}"
@@ -124,10 +125,10 @@ def fixture(folder, *, edit=None, features=FEATURES, duration_ms=100., events=Tr
 def execute(packet,artifacts):
     # The invocation below runs only this file's fixed local arithmetic fixture.
     code=artifacts["code_sha256"]
-    if hash_file(code)!=digest(PREDICTOR) or hash_file(code)!=packet["artifacts"]["code_sha256"]:
+    if code!=PREDICTOR.encode() or digest(PREDICTOR)!=packet["artifacts"]["code_sha256"]:
         raise ValueError("fixture code changed")
-    result=subprocess.run([sys.executable,"-I",str(code.resolve())],input=json.dumps(packet),text=True,
-                          capture_output=True,check=True,cwd=code.parent)
+    result=subprocess.run([sys.executable,"-I","-c",PREDICTOR],input=json.dumps(packet),text=True,
+                          capture_output=True,check=True)
     return prediction_response(packet,json.loads(result.stdout),artifacts=artifacts)
 
 

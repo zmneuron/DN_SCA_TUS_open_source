@@ -34,14 +34,7 @@ def csvfile(path, fields, rows):
         writer.writerows(rows)
 
 
-def fixture(folder, *, edit=None):
-    """No actual recordings. Both scoring and feature cells have distinct placeholder origins."""
-    inputs=fresh(folder/"custodian_inputs")
-    sealed=fresh(folder/"sealed")
-    algorithms=fresh(folder/"algorithms")
-    artifacts = {k+"_sha256":algorithms/k for k in ("code","parameters","model","preprocessing")}
-    sources = {
-        "code": '''import json,sys
+PREDICTOR = '''import json,sys
 packet = json.load(sys.stdin)
 assert packet["schema"] == "anonymous-conditional-inputs/3"
 for token, row in packet["rows"].items():
@@ -49,15 +42,25 @@ for token, row in packet["rows"].items():
                         "EPSC.mean_abs_peak", "IPSC.mean_abs_peak"}
 print(json.dumps({token:{"firing_rate_hz":x["EPSC.event_rate"]+x["IPSC.event_rate"]}
                   for token,x in packet["rows"].items()}))
-''',
+'''
+
+
+def fixture(folder, *, edit=None):
+    """No actual recordings. Both scoring and feature cells have distinct placeholder origins."""
+    inputs=fresh(folder/"custodian_inputs")
+    sealed=fresh(folder/"sealed")
+    algorithms=fresh(folder/"algorithms")
+    sources = {
+        "code":PREDICTOR,
         "model":"synthetic arithmetic check only, no network prediction",
         "parameters":"no fit or coefficients",
         "preprocessing":summary_preprocessing_bytes().decode(),
     }
-    for path in artifacts.values():
-        with path.open("x") as f:
-            f.write(sources[path.name])
-    pins = {name:hash_file(path) for name,path in artifacts.items()}
+    artifacts = {name+"_sha256":text.encode() for name,text in sources.items()}
+    for name,text in sources.items():
+        with (algorithms/name).open("xb") as f:
+            f.write(text.encode())
+    pins = {name:sha256(data).hexdigest() for name,data in artifacts.items()}
     policy=SpikePolicy("synthetic","Lat","left","glutamatergic","cell_attached",33.,35.,0.,1000.,
                        digest("no detector synthetic"),sampling_rate_hz=20000.)
     channels=(Channel("EPSC",("event_rate","mean_abs_peak"),1000.,-60.,sampling_rate_hz=20000.),
@@ -120,11 +123,10 @@ print(json.dumps({token:{"firing_rate_hz":x["EPSC.event_rate"]+x["IPSC.event_rat
 
 def execute(packet, artifacts):
     # Only this fixed, local fixture is run. No supplied code or uploaded program is executed.
-    check = artifacts["code_sha256"]
-    if hash_file(check)!=packet["artifacts"]["code_sha256"]:
+    if artifacts["code_sha256"]!=PREDICTOR.encode() or digest(PREDICTOR)!=packet["artifacts"]["code_sha256"]:
         raise ValueError("changed predictor")
-    output=subprocess.run([sys.executable,"-I",str(check.resolve())],input=json.dumps(packet),
-                          text=True,check=True,cwd=check.parent,capture_output=True)
+    output=subprocess.run([sys.executable,"-I","-c",PREDICTOR],input=json.dumps(packet),
+                          text=True,check=True,capture_output=True)
     return prediction_response(packet,json.loads(output.stdout),artifacts=artifacts)
 
 
@@ -146,7 +148,8 @@ def main(folder):
         predicted=[row["prediction"] for row in score["animals"]]
         if (observed != ([4.,0.],[3.,1.])[j] or predicted != ([5.,7.],[9.,11.])[j]
                 or score["mae"] != [4.,8.][j] or result["animal_confirmatory"]
-                or result["prediction_type"] != "conditional_on_independent_measurements"):
+                or result["prediction_type"] != "conditional_on_joint_anonymous_inputs"
+                or result["row_independence_verified"] or result["derived_input_lineage_verified"]):
             reasons.append(split)
         scores[split]=dict(observed=observed,predicted=predicted,mae=score["mae"])
     for text in ("D_TUS","H_sham","BLIND-","source-","held_out","final_confirmatory","spike_count"):

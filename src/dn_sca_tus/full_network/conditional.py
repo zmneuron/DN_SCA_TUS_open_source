@@ -150,6 +150,7 @@ def freeze_inputs(registry: Registry, *, ledger: Path, custody: Custody,
         raise ValueError("invalid prediction seed")
     if type(measurement_policy) is not SpikePolicy:
         raise ValueError("spike measurement contract required")
+    registry.exclude_holdout_payloads(code_sha256, model_sha256, parameters_sha256, preprocessing_sha256)
     measurement_policy.validate_roster(registry)
     endpoints = {e.name:asdict(e) for e in measurement_policy.endpoints(endpoint_names)}
     channels = tuple(channels)
@@ -201,13 +202,16 @@ def freeze_inputs(registry: Registry, *, ledger: Path, custody: Custody,
         return digest
 
 
-def _plan(ledger, custody, registry_digest, digest):
+def _plan(ledger, custody, registry, digest):
     ledger, root = _layout(ledger, custody)
     plan = _read(root/PLAN)
     if (_digest(digest) != _sha(plan) or plan["ledger_sha256"] != _sha(str(ledger))
-            or plan["registry_sha256"] != registry_digest or plan["custody_sha256"] != custody.identity):
+            or plan["registry_sha256"] != registry.sha256 or plan["custody_sha256"] != custody.identity):
         raise ValueError("conditional plan, registry, custody or ledger changed")
     _match(ledger/PLAN, {"sha256":digest}, False)
+    # Old, not-yet-opened plans must meet the same separation rule as newly created ones.
+    registry.exclude_holdout_payloads(*(plan[k] for k in ALGORITHMS),
+                                      plan["measurement"]["settings"]["detector_sha256"])
     return plan
 
 
@@ -269,7 +273,7 @@ def issue_inputs(registry: Registry, *, ledger: Path, custody: Custody, plan_sha
     """Reserve once, then export de-identified medians. Never export the crosswalk."""
     ledger, root = _layout(ledger,custody)
     with _ledger_guard(ledger,registry.sha256,initialize=False):
-        plan = _plan(ledger,custody,registry.sha256,plan_sha256)
+        plan = _plan(ledger,custody,registry,plan_sha256)
         expected = {s for rows in plan["records"].values() for ids in rows.values() for s in ids}
         files = dict(files)
         if set(files) != expected:
@@ -342,13 +346,13 @@ def issue_inputs(registry: Registry, *, ledger: Path, custody: Custody, plan_sha
         raise
 
 
-def prediction_response(packet: dict, predictions: Mapping, *, artifacts: Mapping[str,Path]) -> dict:
-    """Predictor-side envelope. Verify artifact bytes, without requesting animal metadata."""
-    if packet.get("schema") != "anonymous-conditional-inputs/3" or set(artifacts) != set(ALGORITHMS):
-        raise ValueError("expected an anonymous feature packet and four frozen algorithm files")
-    preprocessing = Path(artifacts["preprocessing_sha256"]).read_bytes()
-    actual = {k:sha256(preprocessing if k=="preprocessing_sha256" else Path(v).read_bytes()).hexdigest()
-              for k,v in artifacts.items()}
+def prediction_response(packet: dict, predictions: Mapping, *, artifacts: dict[str,bytes]) -> dict:
+    """Use immutable algorithm bytes supplied by the isolated predictor. Never open a path here."""
+    if (packet.get("schema") != "anonymous-conditional-inputs/3" or type(artifacts) is not dict
+            or set(artifacts) != set(ALGORITHMS) or any(type(v) is not bytes for v in artifacts.values())):
+        raise ValueError("expected an anonymous packet and four frozen algorithm byte strings")
+    preprocessing = artifacts["preprocessing_sha256"]
+    actual = {k:sha256(v).hexdigest() for k,v in artifacts.items()}
     if actual != packet["artifacts"]:
         raise ValueError("algorithm version differs from plan")
     schema = json.loads(preprocessing).get("schema")
@@ -386,7 +390,7 @@ def seal_predictions(registry: Registry, *, ledger: Path, custody: Custody,
     """Receive one response for the combined anonymous roster before any unblinding."""
     ledger, root = _layout(ledger,custody)
     with _ledger_guard(ledger,registry.sha256,initialize=False):
-        plan = _plan(ledger,custody,registry.sha256,plan_sha256)
+        plan = _plan(ledger,custody,registry,plan_sha256)
         issued = _issued(ledger, root, plan, plan_sha256)
         if any((root/name).exists() for name in (BOUND,"inputs.submitted.json","protocol.json")):
             raise ValueError("conditional prediction already submitted")
@@ -434,7 +438,7 @@ def seal_predictions(registry: Registry, *, ledger: Path, custody: Custody,
     return keys
 
 
-def verify_binding(ledger, custody, payload):
+def verify_binding(ledger, custody, payload, *, registry):
     """Both freezing and single-use disclosure must match the same protected receipt."""
     pinned = (ledger/PLAN).exists() or (custody is not None and (custody.location/PLAN).exists())
     digest = payload["input_receipt_sha256"]
@@ -446,7 +450,7 @@ def verify_binding(ledger, custody, payload):
     binding = _read(root/BOUND)
     if _digest(digest) != _sha(binding):
         raise ValueError("conditional receipt changed")
-    plan = _plan(ledger,custody,payload["registry_sha256"],binding["plan_sha256"])
+    plan = _plan(ledger,custody,registry,binding["plan_sha256"])
     issued = _issued(ledger, root, plan, binding["plan_sha256"])
     _match(root/"inputs.submitted.json",{"plan_sha256":_sha(plan),"issued_sha256":_sha(issued)},False)
     if (_sha(issued) != binding["issued_sha256"] or (root/"inputs.prediction_failed.json").exists()
