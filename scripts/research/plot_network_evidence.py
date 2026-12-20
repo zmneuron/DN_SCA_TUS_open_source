@@ -28,6 +28,7 @@ MARKERS = ("o","s","^","D")
 
 
 def setup():
+    verify_inputs(FONT_DIR,"74953285018c171c7f572550e39de6762ce0543710b47438546e87a967aeb0cc")
     for attr,file,weight in (("CN","Regular.ttf","normal"), ("BOLD","Bold.ttf","bold")):
         face = FontProperties(fname=str(FONT_DIR/file),family=plate.FAMILY,weight=weight)
         setattr(plate,attr,face)
