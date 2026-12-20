@@ -18,7 +18,7 @@ import statistics
 from types import MappingProxyType
 from typing import Mapping
 
-from .cohort import (Animal, Cohort, Endpoint, MISSING, Outcome, Registry, Sample, _digest,
+from .cohort import (Animal, Cohort, Endpoint, HOLDOUTS, Outcome, Registry, Sample, _digest,
                      _key, _number)
 from .spec import finite
 
@@ -27,7 +27,8 @@ SAMPLE_HEADER = ("sample_id","animal_id","modality","preparation","source_sha256
                  "evidence_label","unit_id","component","original_sha256")
 SPIKE_HEADER = ("sample_id","animal_id","unit_id","split","condition","evidence_label","preparation",
                 "identity_status","nucleus","laterality","cell_class","recording_mode","temperature_C",
-                "start_ms","stop_ms","qc_status","spike_count","spike_times_ms_json")
+                "start_ms","stop_ms","time_unit","sampling_rate_hz","valid_duration_ms",
+                "detector_sha256","original_sha256","qc_status","spike_count","spike_times_ms_json")
 SPIKE_UNITS = MappingProxyType({"firing_rate_hz":"Hz","isi_cv":"1","cv2":"1",
                                 "long_pause_fraction":"fraction","long_pause_time_fraction":"fraction"})
 
@@ -104,12 +105,24 @@ class SpikePolicy:
             raise ValueError("invalid spontaneous endpoint roster")
         return tuple(Endpoint(k,"spontaneous",self.preparation,SPIKE_UNITS[k]) for k in chosen)
 
+    def validate_roster(self, registry):
+        self.validate()
+        if self.preparation == "synthetic" and registry.cohort.evidence_label != "synthetic":
+            raise ValueError("synthetic observations cannot be relabelled")
+        for sample in registry.samples:
+            if (registry.cohort.split_for(sample.animal_id) in HOLDOUTS
+                    and _key(sample.modality) == "spontaneous"
+                    and (sample.modality != "spontaneous" or sample.preparation != self.preparation)):
+                raise ValueError("separate holdout preparations before freezing spontaneous data")
+
     def payload(self,endpoints):
         by_name={e.name:asdict(e) for e in self.endpoints(endpoints)}
         if by_name!=endpoints:
             raise ValueError("spontaneous endpoint units or preparation differ from frozen policy")
-        return {"schema":"detected-spike-measurement/1","settings":asdict(self),
-                "interval":"(start,stop]","sd":"sample","minimum_complete_intervals_cv":2}
+        return {"schema":"detected-spike-measurement/2","settings":asdict(self),
+                "interval":"(start,stop]","sd":"sample","minimum_complete_intervals_cv":2,
+                "time_unit":"ms","full_observation_required":True,
+                "original_verified_by_program":False, "detector_quality_verified":False}
 
 
 @dataclass(frozen=True)
@@ -152,7 +165,7 @@ def _check_row(registry, sample, row):
             or _key(row["unit_id"])!=_key(sample.unit_id)
             or row["evidence_label"]!=sample.evidence_label or row["preparation"]!=sample.preparation
             or row["identity_status"]!=sample.identity_status):
-        raise ValueError("source metadata conflicts with signed roster")
+        raise ValueError("source metadata conflicts with registered roster")
 
 
 def _observe_cell(registry, sample, path, policy):
@@ -161,14 +174,21 @@ def _observe_cell(registry, sample, path, policy):
         raise ValueError("spike source digest mismatch")
     row, = exact_rows(payload,SPIKE_HEADER)
     _check_row(registry,sample,row)
+    if _digest(row["original_sha256"]) != sample.original_sha256:
+        raise ValueError("spike provenance differs from the registered original")
     status=row["qc_status"]
     if status!="valid":
-        if (status not in MISSING-{"silent","pending"} or row["spike_count"] or row["spike_times_ms_json"]):
+        if (status not in {"failed", "qc_failed", "missing", "incomplete", "not_collected"}
+                or row["spike_count"] or row["spike_times_ms_json"]):
             raise ValueError("technical failure must have a reason and no spike values")
         return status, {}
     if sample.identity_status!="confirmed":
         raise ValueError("unconfirmed cells need an explicit QC exclusion")
-    if (any(row[k]!=getattr(policy,k) for k in ("nucleus","laterality","cell_class","recording_mode","preparation"))
+    if (row["time_unit"] != "ms" or _number(float(row["sampling_rate_hz"])) <= 0
+            or _digest(row["detector_sha256"]) != _digest(policy.detector_sha256)
+            or not math.isclose(_number(float(row["valid_duration_ms"])),
+                                policy.stop_ms-policy.start_ms,abs_tol=1e-10,rel_tol=0)
+            or any(row[k]!=getattr(policy,k) for k in ("nucleus","laterality","cell_class","recording_mode","preparation"))
             or not policy.min_temperature_C<=_number(float(row["temperature_C"]))<=policy.max_temperature_C
             or float(row["start_ms"])!=policy.start_ms or float(row["stop_ms"])!=policy.stop_ms):
         raise ValueError("recording conditions differ from frozen measurement policy")

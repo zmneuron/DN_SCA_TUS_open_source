@@ -1,0 +1,87 @@
+F............................FFFFFF....FF.....................F...       [100%]
+=================================== FAILURES ===================================
+_________________________ test_exact_template_columns __________________________
+tests/unit/test_full_network_measurements.py:86: in test_exact_template_columns
+    assert {"detector_sha256","original_sha256","sampling_rate_hz","valid_duration_ms","time_unit"}<=set(SPIKE_HEADER)
+E   AssertionError: assert {'detector_sh..._duration_ms'} <= {'animal_id',...erality', ...}
+E     
+E     Extra items in the left set:
+E     'detector_sha256'
+E     'original_sha256'
+E     'time_unit'
+E     'valid_duration_ms'
+E     'sampling_rate_hz'
+_ test_malformed_cell_spends_access_and_cannot_be_retried[valid_duration_ms-999] _
+tests/unit/test_full_network_measurements.py:154: in test_malformed_cell_spends_access_and_cannot_be_retried
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____ test_malformed_cell_spends_access_and_cannot_be_retried[time_unit-s] _____
+tests/unit/test_full_network_measurements.py:154: in test_malformed_cell_spends_access_and_cannot_be_retried
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_malformed_cell_spends_access_and_cannot_be_retried[detector_sha256-4aa009153649a0a7c1425387f3da9c72330ad069ea9f69ce1640abe46f92a83b] _
+tests/unit/test_full_network_measurements.py:154: in test_malformed_cell_spends_access_and_cannot_be_retried
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_malformed_cell_spends_access_and_cannot_be_retried[original_sha256-d352b4d2411b43b09e2de91e2b732ec70caae82f21030a68df16af91f21e31a0] _
+tests/unit/test_full_network_measurements.py:154: in test_malformed_cell_spends_access_and_cannot_be_retried
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_malformed_cell_spends_access_and_cannot_be_retried[sampling_rate_hz-0] __
+tests/unit/test_full_network_measurements.py:154: in test_malformed_cell_spends_access_and_cannot_be_retried
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_malformed_cell_spends_access_and_cannot_be_retried[sampling_rate_hz-NaN] _
+tests/unit/test_full_network_measurements.py:154: in test_malformed_cell_spends_access_and_cannot_be_retried
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________ test_separate_cross_checks_on_unit_and_raw_source _______________
+tests/unit/test_full_network_measurements.py:189: in test_separate_cross_checks_on_unit_and_raw_source
+    r.cohort.register((*r.samples,other))
+src/dn_sca_tus/full_network/cohort.py:206: in register
+    return Registry(self, tuple(samples))
+<string>:5: in __init__
+    ???
+src/dn_sca_tus/full_network/cohort.py:264: in __post_init__
+    raise ValueError("duplicate sample ID, source payload or shared original")
+E   ValueError: duplicate sample ID, source payload or shared original
+
+During handling of the above exception, another exception occurred:
+tests/unit/test_full_network_measurements.py:188: in test_separate_cross_checks_on_unit_and_raw_source
+    with pytest.raises(ValueError,match="duplicate independent unit"):
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'duplicate independent unit'
+E    Input: 'duplicate sample ID, source payload or shared original'
+_______________ test_wrong_preparation_or_unit_cannot_be_hidden ________________
+tests/unit/test_full_network_measurements.py:195: in test_wrong_preparation_or_unit_cannot_be_hidden
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________________ test_canonical_units_cannot_be_duplicated ___________________
+tests/unit/test_full_network_holdout_access.py:149: in test_canonical_units_cannot_be_duplicated
+    r.cohort.register((*r.samples,replace(r.samples[-1],unit_id=" Ｃ１ ",sample_id="other",
+src/dn_sca_tus/full_network/cohort.py:206: in register
+    return Registry(self, tuple(samples))
+<string>:5: in __init__
+    ???
+src/dn_sca_tus/full_network/cohort.py:264: in __post_init__
+    raise ValueError("duplicate sample ID, source payload or shared original")
+E   ValueError: duplicate sample ID, source payload or shared original
+
+During handling of the above exception, another exception occurred:
+tests/unit/test_full_network_holdout_access.py:148: in test_canonical_units_cannot_be_duplicated
+    with pytest.raises(ValueError,match="duplicate independent unit"):
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'duplicate independent unit'
+E    Input: 'duplicate sample ID, source payload or shared original'
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_measurements.py::test_exact_template_columns
+FAILED tests/unit/test_full_network_measurements.py::test_malformed_cell_spends_access_and_cannot_be_retried[valid_duration_ms-999]
+FAILED tests/unit/test_full_network_measurements.py::test_malformed_cell_spends_access_and_cannot_be_retried[time_unit-s]
+FAILED tests/unit/test_full_network_measurements.py::test_malformed_cell_spends_access_and_cannot_be_retried[detector_sha256-4aa009153649a0a7c1425387f3da9c72330ad069ea9f69ce1640abe46f92a83b]
+FAILED tests/unit/test_full_network_measurements.py::test_malformed_cell_spends_access_and_cannot_be_retried[original_sha256-d352b4d2411b43b09e2de91e2b732ec70caae82f21030a68df16af91f21e31a0]
+FAILED tests/unit/test_full_network_measurements.py::test_malformed_cell_spends_access_and_cannot_be_retried[sampling_rate_hz-0]
+FAILED tests/unit/test_full_network_measurements.py::test_malformed_cell_spends_access_and_cannot_be_retried[sampling_rate_hz-NaN]
+FAILED tests/unit/test_full_network_measurements.py::test_separate_cross_checks_on_unit_and_raw_source
+FAILED tests/unit/test_full_network_measurements.py::test_wrong_preparation_or_unit_cannot_be_hidden
+FAILED tests/unit/test_full_network_holdout_access.py::test_canonical_units_cannot_be_duplicated
+10 failed, 56 passed in 0.98s

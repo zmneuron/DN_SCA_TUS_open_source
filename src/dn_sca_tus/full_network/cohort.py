@@ -260,8 +260,6 @@ class Registry:
             _key(sample.modality)
             digest = _digest(sample.source_sha256)
             original = digest if sample.original_sha256 is None else _digest(sample.original_sha256)
-            if key in index or {digest,original} & digests:
-                raise ValueError("duplicate sample ID, source payload or shared original")
             if sample.identity_status not in IDENTITY or sample.preparation not in PREPARATIONS:
                 raise ValueError("unknown identity or preparation")
             if sample.evidence_label != self.cohort.evidence_label:
@@ -282,8 +280,15 @@ class Registry:
                 raise ValueError("synaptic recordings require an explicit EPSC or IPSC component")
             unit_id = sample.sample_id if sample.unit_id is None else sample.unit_id
             unit = (owner.animal_id, _key(sample.modality), _key(unit_id), sample.component)
+            conflicts = []
             if unit in units:
-                raise ValueError("duplicate independent unit; summarize technical repeats first")
+                conflicts.append("duplicate independent unit; summarize technical repeats first")
+            if key in index:
+                conflicts.append("duplicate sample ID")
+            if {digest, original} & digests:
+                conflicts.append("duplicate source payload or shared original")
+            if conflicts:
+                raise ValueError(", ".join(conflicts))
             units.add(unit)
             index[key] = replace(sample, animal_id=owner.animal_id, source_sha256=digest, unit_id=unit_id,
                                  original_sha256=original)
@@ -426,6 +431,8 @@ def freeze_holdout(registry: Registry, *, ledger: Path, split: str,
     if registry.cohort.evidence_label in {"animal","public-neighbor"} and measurement_policy is None:
         raise ValueError("measured holdout requires a frozen measurement policy")
     measurement = measurement_policy.payload(targets) if measurement_policy is not None else None
+    if measurement_policy is not None:
+        measurement_policy.validate_roster(registry)
     lineage, used, preparations = [], set(), {}
     for use in uses:
         sources = registry.authorize(use.action, use.sample_ids)
@@ -446,7 +453,7 @@ def freeze_holdout(registry: Registry, *, ledger: Path, split: str,
     if any(set(rows) != {a.animal_id for a in animals} for rows in predicted.values()):
         raise ValueError("incomplete prediction roster")
     payload = {
-        "schema": "animal-freeze/2", "registry_sha256": registry.sha256,
+        "schema": "animal-freeze/3", "registry_sha256": registry.sha256,
         "input_receipt_sha256": None if input_receipt_sha256 is None else _digest(input_receipt_sha256),
         "evidence_label": registry.cohort.evidence_label, "split": split,
         "model_sha256": _digest(model_sha256), "uses": lineage,
@@ -525,7 +532,7 @@ def unblind_holdout(registry: Registry, *, ledger: Path, split: str,
     if hashlib.sha256(content).hexdigest() != _digest(freeze_sha256):
         raise ValueError("freeze digest mismatch")
     frozen = json.loads(content)
-    if (frozen["schema"] != "animal-freeze/2" or frozen["split"] != split
+    if (frozen.get("schema") != "animal-freeze/3" or frozen["split"] != split
             or frozen["registry_sha256"] != registry.sha256):
         raise ValueError("frozen registry or split mismatch")
     endpoints = {name: Endpoint(**fields) for name, fields in frozen["endpoints"].items()}
@@ -535,6 +542,7 @@ def unblind_holdout(registry: Registry, *, ledger: Path, split: str,
         if type(outcomes) is not SealedSpikeFiles:
             raise ValueError("frozen spike policy requires sealed files")
         policy=SpikePolicy(**frozen["measurement"]["settings"])
+        policy.validate_roster(registry)
         if policy.payload(frozen["endpoints"])!=frozen["measurement"]:
             raise ValueError("altered measurement policy")
     elif registry.cohort.evidence_label in {"animal","public-neighbor"}:
@@ -574,5 +582,8 @@ def unblind_holdout(registry: Registry, *, ledger: Path, split: str,
         _write_once(ledger / f"{split}.scores.json", result)
         return result
     except Exception as exc:
-        _write_once(ledger / f"{split}.failed.json", {**receipt, "error": type(exc).__name__})
+        failure = {**receipt, "error": type(exc).__name__}
+        _write_once(ledger / f"{split}.failed.json", failure)
+        if custody:
+            _write_once(custody.location / f"{split}.failed.json", failure)
         raise
