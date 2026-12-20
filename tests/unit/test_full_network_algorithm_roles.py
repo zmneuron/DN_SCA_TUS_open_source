@@ -168,3 +168,26 @@ def test_previous_plan_conflict_detected_before_next_access(tmp_path,monkeypatch
         assert not (kw["custody"].location/"inputs.submitted.json").exists()
     else:
         assert not (kw["ledger"]/"held_out.opened.json").exists()
+
+@pytest.mark.parametrize("origin",["source_sha256","original_sha256"])
+def test_acquisition_filter_cannot_reference_other_split_payload(tmp_path,origin):
+    from dn_sca_tus.full_network.clamp import preprocessing_bytes
+    from scripts.research.audit_network_clamp import fixture as clamp_fixture
+    r,opts,kw,*_ = clamp_fixture(tmp_path)
+    first,second = opts["clamp_rules"]
+    key = getattr(r.resolve("fixture-2-2"),origin)
+    opts["clamp_rules"] = (replace(first,acquisition_filter_sha256=key),second)
+    content = preprocessing_bytes(opts["channels"],opts["clamp_rules"])
+    opts["preprocessing_sha256"] = sha256(content).hexdigest()
+    with pytest.raises(ValueError,match="holdout"):
+        freeze_inputs(r,**kw,**opts)
+    assert not kw["ledger"].exists()
+
+
+def test_training_hash_does_not_implicate_other_records():
+    registry,_ = subtype()
+    held = Sample("held","sim-reserve","spontaneous","synthetic",digest("observations"),"confirmed")
+    both = registry.cohort.register([*registry.samples,held])
+    both.exclude_holdout_payloads(registry.samples[0].source_sha256)
+    with pytest.raises(ValueError,match="holdout"):
+        both.exclude_holdout_payloads(held.source_sha256)

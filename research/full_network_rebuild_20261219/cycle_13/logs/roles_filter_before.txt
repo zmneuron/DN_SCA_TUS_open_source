@@ -1,0 +1,14 @@
+FF.                                                                      [100%]
+=================================== FAILURES ===================================
+_ test_acquisition_filter_cannot_reference_other_split_payload[source_sha256] __
+tests/unit/test_full_network_algorithm_roles.py:182: in test_acquisition_filter_cannot_reference_other_split_payload
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_acquisition_filter_cannot_reference_other_split_payload[original_sha256] _
+tests/unit/test_full_network_algorithm_roles.py:182: in test_acquisition_filter_cannot_reference_other_split_payload
+    with pytest.raises(ValueError,match="holdout"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_acquisition_filter_cannot_reference_other_split_payload[source_sha256]
+FAILED tests/unit/test_full_network_algorithm_roles.py::test_acquisition_filter_cannot_reference_other_split_payload[original_sha256]
+2 failed, 1 passed, 67 deselected in 0.40s
