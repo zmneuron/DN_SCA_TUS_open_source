@@ -1,0 +1,354 @@
+{
+  "commit": "c409646063c6474f929c299dae1c0c581d95b82a",
+  "biological_validation": false,
+  "animal_count": 0,
+  "artifact_files_checked": 30,
+  "archive_conditions": 15,
+  "exact_stat_mismatches": 0,
+  "relative_tolerance": 1e-10,
+  "absolute_tolerance": 0.0,
+  "approximate_mismatches": 0,
+  "max_relative_error_by_array": {
+    "arrivals": 9.119160602959956e-16,
+    "combined": 9.58698319652805e-14,
+    "delivered": 9.58698319652805e-14,
+    "fixed_g": 4.675554803871281e-14,
+    "fixed_v": 2.1910327454949096e-16,
+    "terminal": 8.984442400114865e-15
+  },
+  "zero_changes": 0,
+  "cross_source_overlaps_in_archive": 0,
+  "grid_checks": {
+    "1000": [
+      {
+        "file": "20261219-1000-zero",
+        "dt_ms": 0.1,
+        "raster_same_as_zero": true,
+        "graph_identical_to_zero": true,
+        "graph_contacts": 123381,
+        "external_positive_calls": 0,
+        "graph_bins": 110447,
+        "external_bins": 0,
+        "external_area_per_target_nS_ms": 0.0,
+        "prewindow_contacts": 14495,
+        "exactly_at_start": 195,
+        "exactly_at_stop": 123
+      },
+      {
+        "file": "20261219-1000-tiny",
+        "dt_ms": 0.1,
+        "raster_same_as_zero": true,
+        "graph_identical_to_zero": true,
+        "graph_contacts": 123381,
+        "external_positive_calls": 67500,
+        "graph_bins": 110447,
+        "external_bins": 67500,
+        "external_area_per_target_nS_ms": 9.780153291216968e-96,
+        "prewindow_contacts": 14495,
+        "exactly_at_start": 195,
+        "exactly_at_stop": 123
+      },
+      {
+        "file": "20261219-1000-standard",
+        "dt_ms": 0.1,
+        "raster_same_as_zero": false,
+        "graph_identical_to_zero": false,
+        "graph_contacts": 123517,
+        "external_positive_calls": 67500,
+        "graph_bins": 110587,
+        "external_bins": 67500,
+        "external_area_per_target_nS_ms": 0.9780153291216983,
+        "prewindow_contacts": 14495,
+        "exactly_at_start": 195,
+        "exactly_at_stop": 123
+      }
+    ],
+    "500": [
+      {
+        "file": "20261219-500-zero",
+        "dt_ms": 0.05,
+        "raster_same_as_zero": true,
+        "graph_identical_to_zero": true,
+        "graph_contacts": 123332,
+        "external_positive_calls": 0,
+        "graph_bins": 116432,
+        "external_bins": 0,
+        "external_area_per_target_nS_ms": 0.0,
+        "prewindow_contacts": 14545,
+        "exactly_at_start": 107,
+        "exactly_at_stop": 71
+      },
+      {
+        "file": "20261219-500-tiny",
+        "dt_ms": 0.05,
+        "raster_same_as_zero": true,
+        "graph_identical_to_zero": true,
+        "graph_contacts": 123332,
+        "external_positive_calls": 135000,
+        "graph_bins": 116432,
+        "external_bins": 135000,
+        "external_area_per_target_nS_ms": 9.784398763588411e-96,
+        "prewindow_contacts": 14545,
+        "exactly_at_start": 107,
+        "exactly_at_stop": 71
+      },
+      {
+        "file": "20261219-500-standard",
+        "dt_ms": 0.05,
+        "raster_same_as_zero": false,
+        "graph_identical_to_zero": false,
+        "graph_contacts": 123332,
+        "external_positive_calls": 135000,
+        "graph_bins": 116444,
+        "external_bins": 135000,
+        "external_area_per_target_nS_ms": 0.9784398763588428,
+        "prewindow_contacts": 14545,
+        "exactly_at_start": 107,
+        "exactly_at_stop": 71
+      }
+    ],
+    "250": [
+      {
+        "file": "20261219-250-zero",
+        "dt_ms": 0.025,
+        "raster_same_as_zero": true,
+        "graph_identical_to_zero": true,
+        "graph_contacts": 123320,
+        "external_positive_calls": 0,
+        "graph_bins": 119786,
+        "external_bins": 0,
+        "external_area_per_target_nS_ms": 0.0,
+        "prewindow_contacts": 14549,
+        "exactly_at_start": 59,
+        "exactly_at_stop": 14
+      },
+      {
+        "file": "20261219-250-tiny",
+        "dt_ms": 0.025,
+        "raster_same_as_zero": true,
+        "graph_identical_to_zero": true,
+        "graph_contacts": 123320,
+        "external_positive_calls": 270000,
+        "graph_bins": 119786,
+        "external_bins": 270000,
+        "external_area_per_target_nS_ms": 9.785460477203734e-96,
+        "prewindow_contacts": 14549,
+        "exactly_at_start": 59,
+        "exactly_at_stop": 14
+      },
+      {
+        "file": "20261219-250-standard",
+        "dt_ms": 0.025,
+        "raster_same_as_zero": false,
+        "graph_identical_to_zero": false,
+        "graph_contacts": 123320,
+        "external_positive_calls": 270000,
+        "graph_bins": 119786,
+        "external_bins": 270000,
+        "external_area_per_target_nS_ms": 0.9785460477203684,
+        "prewindow_contacts": 14549,
+        "exactly_at_start": 59,
+        "exactly_at_stop": 14
+      }
+    ]
+  },
+  "clock": {
+    "cached_steps": {
+      "reported_duration": 1.0,
+      "native_duration": 0.5,
+      "nominal_observation": [
+        0.5,
+        1.0
+      ],
+      "actual_observation": [
+        0.25,
+        0.5
+      ],
+      "recorded_blocks": 2,
+      "on_ms": 0.5,
+      "events_integrated": 9,
+      "peak_integrated": 0.0045000000000000005,
+      "events_pending": 1,
+      "delivered_area": 0.00032984814980468427,
+      "gate_verification": true,
+      "source_verification": true
+    },
+    "ulp_pulse": {
+      "reported_duration": 0.5,
+      "native_duration": 0.5,
+      "nominal_observation": [
+        0.0,
+        0.5
+      ],
+      "actual_observation": [
+        0.0,
+        0.5
+      ],
+      "recorded_blocks": 1,
+      "on_ms": 4e-17,
+      "events_integrated": 1,
+      "peak_integrated": 4.0000000000000004e-19,
+      "events_pending": 0,
+      "delivered_area": 8.336466712207098e-21,
+      "gate_verification": true,
+      "source_verification": true,
+      "float_width_ms": 5.551115123125783e-17,
+      "ulp_ms": 5.551115123125783e-17
+    },
+    "literal": {
+      "ticks": [
+        1,
+        2,
+        3
+      ],
+      "peaks": [
+        0.001,
+        0.001,
+        0.001
+      ],
+      "scheduled": 3,
+      "total": 0.003
+    },
+    "computed": {
+      "ticks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "peaks": [
+        0.001,
+        0.001,
+        0.001,
+        4.0000000000000004e-19
+      ],
+      "scheduled": 4,
+      "total": 0.0030000000000000005
+    }
+  },
+  "adversarial": {
+    "duplicate_before_start": {
+      "status": "accepted_duplicate_pre_window",
+      "declared_ticks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "actual_ticks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "reported_verified": true,
+      "reported_integrated": 10,
+      "expected_centroid_ms": 0.55,
+      "actual_centroid_ms": 0.3,
+      "correct_area_nS_ms": 0.0041795333210420576,
+      "accepted_area_nS_ms": 0.004825203228791803,
+      "relative_error": 0.15448373254953854
+    },
+    "underflow_exchange": {
+      "mode": "isolated_synthetic_exposure",
+      "isolated": true,
+      "per_target": {
+        "DD": {
+          "peak_sum_nS": 0.0,
+          "area_nS_ms": 0.0,
+          "calls": 0,
+          "peak_count_checked": true,
+          "integrated_peak_nS": 0.0,
+          "max_hG_over_C": 0.013333333333333336
+        },
+        "UD": {
+          "peak_sum_nS": 0.005,
+          "area_nS_ms": 0.0,
+          "calls": 5,
+          "peak_count_checked": true,
+          "integrated_peak_nS": 0.005,
+          "max_hG_over_C": 0.013333333333333336
+        },
+        "DU": {
+          "peak_sum_nS": 0.0,
+          "area_nS_ms": 0.0,
+          "calls": 0,
+          "peak_count_checked": true,
+          "integrated_peak_nS": 0.0,
+          "max_hG_over_C": 0.013333333333333336
+        },
+        "UU": {
+          "peak_sum_nS": 0.005,
+          "area_nS_ms": 0.0021361196371786602,
+          "calls": 5,
+          "peak_count_checked": true,
+          "integrated_peak_nS": 0.005,
+          "max_hG_over_C": 0.013333333333333336
+        }
+      },
+      "same_stats_as_sham_D": false,
+      "same_raster_as_sham_D": true,
+      "sampled_decay": 0.0,
+      "expected_continuous_area_D_per_target": 6.795704571147613e-07,
+      "Lat_decomposition": {
+        "readouts": {
+          "DD": 0.0,
+          "UD": 0.0,
+          "DU": 0.0,
+          "UU": 0.00213611963717866
+        },
+        "delta_input": 0.0,
+        "delta_intrinsic": 0.0,
+        "delta_total": 0.00213611963717866,
+        "interaction": 0.00213611963717866,
+        "closure_error": 0.0,
+        "n": {
+          "DD": 225,
+          "UD": 225,
+          "DU": 225,
+          "UU": 225
+        }
+      }
+    },
+    "mr_collision": {
+      "status": "PASS",
+      "graph_injected_local_collisions": 183,
+      "vl_latin_contacts": 47,
+      "local_ex_bins": 2590,
+      "local_ex_injected": 2590,
+      "local_ex_graph": 183,
+      "surrogate_bins": 4480,
+      "surrogate_peak_max_abs_delta": 6.217248937900877e-15,
+      "surrogate_area_max_abs_delta": 7.105427357601002e-15,
+      "pending_per_target": 1,
+      "pending_peak_per_target": 0.001,
+      "integrated_events_per_target": 78
+    },
+    "mutable_runner": {
+      "status": "accepted_receipt_drift",
+      "actual_seed": 321082,
+      "reported_seed": 999,
+      "actual_mode": "MP",
+      "reported_mode": "MR",
+      "vl_latin": "included_in_fast_ex",
+      "reported_dt_ms": 0.05,
+      "actual_dt_ms": 0.1,
+      "clock_dt_ms": 0.1,
+      "reported_end_tick": 5,
+      "implied_duration_ms": 0.25,
+      "reported_duration_ms": 0.5
+    }
+  }
+}

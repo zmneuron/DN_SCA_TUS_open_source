@@ -1,0 +1,74 @@
+{
+  "cached_steps": {
+    "reported_duration": 1.0,
+    "native_duration": 0.5,
+    "nominal_observation": [
+      0.5,
+      1.0
+    ],
+    "actual_observation": [
+      0.25,
+      0.5
+    ],
+    "recorded_blocks": 2,
+    "on_ms": 0.5,
+    "events_integrated": 9,
+    "peak_integrated": 0.0045000000000000005,
+    "events_pending": 1,
+    "delivered_area": 0.00032984814980468427,
+    "gate_verification": true,
+    "source_verification": true
+  },
+  "ulp_pulse": {
+    "reported_duration": 0.5,
+    "native_duration": 0.5,
+    "nominal_observation": [
+      0.0,
+      0.5
+    ],
+    "actual_observation": [
+      0.0,
+      0.5
+    ],
+    "recorded_blocks": 1,
+    "on_ms": 4e-17,
+    "events_integrated": 1,
+    "peak_integrated": 4.0000000000000004e-19,
+    "events_pending": 0,
+    "delivered_area": 8.336466712207098e-21,
+    "gate_verification": true,
+    "source_verification": true,
+    "float_width_ms": 5.551115123125783e-17,
+    "ulp_ms": 5.551115123125783e-17
+  },
+  "literal": {
+    "ticks": [
+      1,
+      2,
+      3
+    ],
+    "peaks": [
+      0.001,
+      0.001,
+      0.001
+    ],
+    "scheduled": 3,
+    "total": 0.003
+  },
+  "computed": {
+    "ticks": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "peaks": [
+      0.001,
+      0.001,
+      0.001,
+      4.0000000000000004e-19
+    ],
+    "scheduled": 4,
+    "total": 0.0030000000000000005
+  }
+}

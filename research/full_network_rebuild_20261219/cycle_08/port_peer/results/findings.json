@@ -1,0 +1,77 @@
+[
+  {
+    "id": "A",
+    "priority": "P1",
+    "status": "FAIL",
+    "scope": "public runner time contract",
+    "evidence": [
+      "cached_steps.json",
+      "clock_probes.json"
+    ],
+    "description": "A stale cached block size halved the actual run and observation times while both native checks were true."
+  },
+  {
+    "id": "B",
+    "priority": "P1",
+    "status": "FAIL",
+    "scope": "callback mutation of public settings",
+    "evidence": [
+      "mutable.json",
+      "short_probes.json"
+    ],
+    "description": "Returned seed, mode and dt differ from the backend after a callback changed the runner."
+  },
+  {
+    "id": "C",
+    "priority": "P2",
+    "status": "FAIL",
+    "scope": "direct schedule API before the observation window",
+    "evidence": [
+      "duplicate.json",
+      "short_probes.json"
+    ],
+    "description": "Duplicate and omitted equal-width blocks pass both verifiers. The observed tail differs by 15.448 percent."
+  },
+  {
+    "id": "D",
+    "priority": "P2",
+    "status": "LIMIT",
+    "scope": "extreme alpha time constant in a four-state synthetic comparison",
+    "evidence": [
+      "tau_exchange.json",
+      "tau_UD.json",
+      "tau_UD.npz"
+    ],
+    "description": "Five consumed peaks produce zero sampled conductance at dt/tau=2000. The command isolation flag alone does not guarantee resolvable conductance."
+  },
+  {
+    "id": "E",
+    "priority": "P3",
+    "status": "LIMIT",
+    "scope": "one ULP gate timing difference",
+    "evidence": [
+      "clock_probes.json",
+      "ulp_pulse.json"
+    ],
+    "description": "Equivalent intended arithmetic can generate an additional positive bin from a different floating point input."
+  },
+  {
+    "id": "F",
+    "priority": "control",
+    "status": "PASS",
+    "scope": "15 independently reconstructed archived synthetic conditions",
+    "evidence": [
+      "offline_checks.json"
+    ]
+  },
+  {
+    "id": "G",
+    "priority": "control",
+    "status": "PASS",
+    "scope": "MR surrogate plus colliding graph and external peaks and one pending peak per target",
+    "evidence": [
+      "collision_mr.json",
+      "mr_reference.npz"
+    ]
+  }
+]
