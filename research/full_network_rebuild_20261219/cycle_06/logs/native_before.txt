@@ -1,0 +1,184 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                                     [100%]
+=================================== FAILURES ===================================
+_______________ test_native_fault_rejected_before_receipt[input] _______________
+tests/unit/test_full_network_native.py:78: in test_native_fault_rejected_before_receipt
+    with pytest.raises((ValueError, RuntimeError), match="native"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+________________ test_native_fault_rejected_before_receipt[dt] _________________
+tests/unit/test_full_network_native.py:78: in test_native_fault_rejected_before_receipt
+    with pytest.raises((ValueError, RuntimeError), match="native"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+___________ test_native_fault_rejected_before_receipt[initial_rate] ____________
+tests/unit/test_full_network_native.py:78: in test_native_fault_rejected_before_receipt
+    with pytest.raises((ValueError, RuntimeError), match="native"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+_____________ test_native_fault_rejected_before_receipt[rate_tau] ______________
+tests/unit/test_full_network_native.py:78: in test_native_fault_rejected_before_receipt
+    with pytest.raises((ValueError, RuntimeError), match="native"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+________________ test_native_fault_rejected_before_receipt[v0] _________________
+tests/unit/test_full_network_native.py:78: in test_native_fault_rejected_before_receipt
+    with pytest.raises((ValueError, RuntimeError), match="native"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+_______________ test_native_fault_rejected_before_receipt[decay] _______________
+tests/unit/test_full_network_native.py:78: in test_native_fault_rejected_before_receipt
+    with pytest.raises((ValueError, RuntimeError), match="native"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+_______________ test_native_fault_rejected_before_receipt[seed] ________________
+tests/unit/test_full_network_native.py:78: in test_native_fault_rejected_before_receipt
+    with pytest.raises((ValueError, RuntimeError), match="native"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+_______________ test_native_fault_rejected_before_receipt[rate] ________________
+tests/unit/test_full_network_native.py:78: in test_native_fault_rejected_before_receipt
+    with pytest.raises((ValueError, RuntimeError), match="native"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+_______________ test_native_fault_rejected_before_receipt[slope] _______________
+tests/unit/test_full_network_native.py:78: in test_native_fault_rejected_before_receipt
+    with pytest.raises((ValueError, RuntimeError), match="native"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+______________ test_native_fault_rejected_before_receipt[stance] _______________
+tests/unit/test_full_network_native.py:78: in test_native_fault_rejected_before_receipt
+    with pytest.raises((ValueError, RuntimeError), match="native"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+_______________ test_native_fault_rejected_before_receipt[burst] _______________
+tests/unit/test_full_network_native.py:78: in test_native_fault_rejected_before_receipt
+    with pytest.raises((ValueError, RuntimeError), match="native"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+_______________ test_native_fault_rejected_before_receipt[skip] ________________
+tests/unit/test_full_network_native.py:78: in test_native_fault_rejected_before_receipt
+    with pytest.raises((ValueError, RuntimeError), match="native"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+_______________ test_native_fault_rejected_before_receipt[mode] ________________
+tests/unit/test_full_network_native.py:78: in test_native_fault_rejected_before_receipt
+    with pytest.raises((ValueError, RuntimeError), match="native"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+____________ test_native_fault_rejected_before_receipt[engagement] _____________
+tests/unit/test_full_network_native.py:78: in test_native_fault_rejected_before_receipt
+    with pytest.raises((ValueError, RuntimeError), match="native"):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+____________ test_strict_assay_must_start_clean[address_truncated] _____________
+tests/unit/test_full_network_native.py:104: in test_strict_assay_must_start_clean
+    with pytest.raises(ValueError, match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________ test_strict_assay_must_start_clean[address_extra] _______________
+tests/unit/test_full_network_native.py:104: in test_strict_assay_must_start_clean
+    with pytest.raises(ValueError, match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________________ test_strict_assay_must_start_clean[started] __________________
+tests/unit/test_full_network_native.py:104: in test_strict_assay_must_start_clean
+    with pytest.raises(ValueError, match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________________ test_strict_assay_must_start_clean[queued] __________________
+tests/unit/test_full_network_native.py:104: in test_strict_assay_must_start_clean
+    with pytest.raises(ValueError, match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________________ test_strict_assay_must_start_clean[counts] __________________
+tests/unit/test_full_network_native.py:104: in test_strict_assay_must_start_clean
+    with pytest.raises(ValueError, match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________________ test_strict_assay_must_start_clean[motor] ___________________
+tests/unit/test_full_network_native.py:104: in test_strict_assay_must_start_clean
+    with pytest.raises(ValueError, match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________________ test_strict_assay_must_start_clean[units] ___________________
+tests/unit/test_full_network_native.py:104: in test_strict_assay_must_start_clean
+    with pytest.raises(ValueError, match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________________ test_strict_assay_must_start_clean[tick] ___________________
+tests/unit/test_full_network_native.py:104: in test_strict_assay_must_start_clean
+    with pytest.raises(ValueError, match="network contract"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________________ test_no_aggregate_only_export_check[time] ___________________
+tests/unit/test_full_network_native.py:129: in test_no_aggregate_only_export_check
+    with pytest.raises(RuntimeError):
+E   Failed: DID NOT RAISE <class 'RuntimeError'>
+___________________ test_no_aggregate_only_export_check[gid] ___________________
+tests/unit/test_full_network_native.py:129: in test_no_aggregate_only_export_check
+    with pytest.raises(RuntimeError):
+E   Failed: DID NOT RAISE <class 'RuntimeError'>
+_______________ test_no_aggregate_only_export_check[population] ________________
+tests/unit/test_full_network_native.py:129: in test_no_aggregate_only_export_check
+    with pytest.raises(RuntimeError):
+E   Failed: DID NOT RAISE <class 'RuntimeError'>
+_____________ test_no_aggregate_only_export_check[fractional_time] _____________
+tests/unit/test_full_network_native.py:129: in test_no_aggregate_only_export_check
+    with pytest.raises(RuntimeError):
+E   Failed: DID NOT RAISE <class 'RuntimeError'>
+_______________________ test_do_not_demask_or_coerce[0] ________________________
+tests/unit/test_full_network_native.py:149: in test_do_not_demask_or_coerce
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______________________ test_do_not_demask_or_coerce[2] ________________________
+tests/unit/test_full_network_native.py:149: in test_do_not_demask_or_coerce
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______________________ test_do_not_demask_or_coerce[3] ________________________
+tests/unit/test_full_network_native.py:149: in test_do_not_demask_or_coerce
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______________________ test_do_not_demask_or_coerce[4] ________________________
+tests/unit/test_full_network_native.py:149: in test_do_not_demask_or_coerce
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______________________ test_do_not_demask_or_coerce[dc] _______________________
+tests/unit/test_full_network_native.py:149: in test_do_not_demask_or_coerce
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________________ test_do_not_demask_or_coerce[wave] ______________________
+tests/unit/test_full_network_native.py:149: in test_do_not_demask_or_coerce
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________________ test_do_not_demask_or_coerce[bool_wave] ____________________
+tests/unit/test_full_network_native.py:149: in test_do_not_demask_or_coerce
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________________ test_do_not_demask_or_coerce[nested] _____________________
+tests/unit/test_full_network_native.py:149: in test_do_not_demask_or_coerce
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________ test_motor_handoff_must_not_use_missing_count _________________
+tests/unit/test_full_network_native.py:158: in test_motor_handoff_must_not_use_missing_count
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______________ test_check_tick_when_per_step_counters_available _______________
+tests/unit/test_full_network_native.py:169: in test_check_tick_when_per_step_counters_available
+    with pytest.raises(RuntimeError):
+E   Failed: DID NOT RAISE <class 'RuntimeError'>
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_native.py::test_native_fault_rejected_before_receipt[input]
+FAILED tests/unit/test_full_network_native.py::test_native_fault_rejected_before_receipt[dt]
+FAILED tests/unit/test_full_network_native.py::test_native_fault_rejected_before_receipt[initial_rate]
+FAILED tests/unit/test_full_network_native.py::test_native_fault_rejected_before_receipt[rate_tau]
+FAILED tests/unit/test_full_network_native.py::test_native_fault_rejected_before_receipt[v0]
+FAILED tests/unit/test_full_network_native.py::test_native_fault_rejected_before_receipt[decay]
+FAILED tests/unit/test_full_network_native.py::test_native_fault_rejected_before_receipt[seed]
+FAILED tests/unit/test_full_network_native.py::test_native_fault_rejected_before_receipt[rate]
+FAILED tests/unit/test_full_network_native.py::test_native_fault_rejected_before_receipt[slope]
+FAILED tests/unit/test_full_network_native.py::test_native_fault_rejected_before_receipt[stance]
+FAILED tests/unit/test_full_network_native.py::test_native_fault_rejected_before_receipt[burst]
+FAILED tests/unit/test_full_network_native.py::test_native_fault_rejected_before_receipt[skip]
+FAILED tests/unit/test_full_network_native.py::test_native_fault_rejected_before_receipt[mode]
+FAILED tests/unit/test_full_network_native.py::test_native_fault_rejected_before_receipt[engagement]
+FAILED tests/unit/test_full_network_native.py::test_strict_assay_must_start_clean[address_truncated]
+FAILED tests/unit/test_full_network_native.py::test_strict_assay_must_start_clean[address_extra]
+FAILED tests/unit/test_full_network_native.py::test_strict_assay_must_start_clean[started]
+FAILED tests/unit/test_full_network_native.py::test_strict_assay_must_start_clean[queued]
+FAILED tests/unit/test_full_network_native.py::test_strict_assay_must_start_clean[counts]
+FAILED tests/unit/test_full_network_native.py::test_strict_assay_must_start_clean[motor]
+FAILED tests/unit/test_full_network_native.py::test_strict_assay_must_start_clean[units]
+FAILED tests/unit/test_full_network_native.py::test_strict_assay_must_start_clean[tick]
+FAILED tests/unit/test_full_network_native.py::test_no_aggregate_only_export_check[time]
+FAILED tests/unit/test_full_network_native.py::test_no_aggregate_only_export_check[gid]
+FAILED tests/unit/test_full_network_native.py::test_no_aggregate_only_export_check[population]
+FAILED tests/unit/test_full_network_native.py::test_no_aggregate_only_export_check[fractional_time]
+FAILED tests/unit/test_full_network_native.py::test_do_not_demask_or_coerce[0]
+FAILED tests/unit/test_full_network_native.py::test_do_not_demask_or_coerce[2]
+FAILED tests/unit/test_full_network_native.py::test_do_not_demask_or_coerce[3]
+FAILED tests/unit/test_full_network_native.py::test_do_not_demask_or_coerce[4]
+FAILED tests/unit/test_full_network_native.py::test_do_not_demask_or_coerce[dc]
+FAILED tests/unit/test_full_network_native.py::test_do_not_demask_or_coerce[wave]
+FAILED tests/unit/test_full_network_native.py::test_do_not_demask_or_coerce[bool_wave]
+FAILED tests/unit/test_full_network_native.py::test_do_not_demask_or_coerce[nested]
+FAILED tests/unit/test_full_network_native.py::test_motor_handoff_must_not_use_missing_count
+FAILED tests/unit/test_full_network_native.py::test_check_tick_when_per_step_counters_available
+36 failed in 8.94s
