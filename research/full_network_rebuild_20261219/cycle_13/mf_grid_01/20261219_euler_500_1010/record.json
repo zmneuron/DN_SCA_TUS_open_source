@@ -1,0 +1,420 @@
+{
+  "model_id": "sca_lcn_tus_full_network",
+  "condition": "D_sham",
+  "seed": 20261219,
+  "duration_ms": 2000.0,
+  "manifest_total_cells": 2576,
+  "dynamic_backend_cells": 2576,
+  "dynamic_backend_edges": 70876,
+  "dynamic_backend_pathways": 50,
+  "registered_backend_edges": 46540,
+  "backend_status": "canonical",
+  "disease_profile": "SCA_unspecified",
+  "disease_status": "profiled_hypothesis",
+  "tus_route": "sham",
+  "tus_gain_nS_per_pa": 0.0,
+  "n_spikes": 258574,
+  "terminal_dose": {
+    "native_arrived_peak_sum_nS": 91237.0,
+    "delivered_peak_sum_nS": 91237.0,
+    "delivered_alpha_area_nS_ms": 247699.30740797837
+  },
+  "terminal_window": {
+    "native_arrived_peak_sum_nS": 53291.0,
+    "delivered_peak_sum_nS": 53291.0,
+    "delivered_alpha_area_nS_ms": 144757.62121902747
+  },
+  "terminal_window_ms": [
+    1000.0,
+    2000.0
+  ],
+  "numerics": {
+    "membrane_solver": "euler",
+    "dt_ms": 0.05,
+    "max_hG_over_C": 0.011050165552524808,
+    "peak_tick": 19876,
+    "peak_gid": 2347,
+    "membrane_updates": 91713378,
+    "updates_over_one": 0,
+    "euler_guard": true,
+    "conductance_sample": "right",
+    "spike_check": "right_edge",
+    "refractory_steps_excluded": true,
+    "cross_grid_convergence_verified": false
+  },
+  "behavior": {
+    "beam_time_s": null,
+    "speed_cm_s": null,
+    "slips": null,
+    "pauses": null,
+    "drags": null,
+    "falls": null,
+    "refused": null,
+    "incomplete": true,
+    "valid_steps": 0,
+    "observed": false,
+    "generated": false,
+    "terminal": "not_collected",
+    "scope": "missing_behavior"
+  },
+  "tus_active_blocks": 0,
+  "tus_active_time_fraction": 0.0,
+  "tus_active_fraction": 0.0,
+  "tus_effective_blocks": 0.0,
+  "evidence_label": "hypothesis",
+  "graph": {
+    "verified_cell_fields": 33488,
+    "verified_native_buffers": 9,
+    "native_cell_index_sha256": "b98e7c146f39718717026ba67f2157ecd18220e0c23eaeba69f826ba46d63234",
+    "native_initial_state_verified": true,
+    "native_decay_terms": 15456,
+    "native_loss_terms": 7728,
+    "native_rate_loss": 0.0004998750208307294,
+    "native_low_histories_verified": true,
+    "native_midpoint_terms": 0,
+    "native_rate_history_verified": true,
+    "native_escape_streams": 112,
+    "native_settings_sha256": "84f3363c1bd2fdcab228c5e80d23b83d4e0a599ee7429b57007d0a75e5a72957",
+    "topology_sha256": "7b261bf52943237dd1ddf03eb1ea699381bae6c20954e3ad1c0d51ecfa634473",
+    "manifest_scaffold_sha256": "40647365d751479d0c29e033cd2aa1662c261e1f2a2fc44920957677e9d48a9a",
+    "rate_filter_initial_Hz": 60.0,
+    "slow_rate_tau_ms": 100,
+    "structure_seed": 20261219,
+    "registered_pairs": 46540,
+    "engineered_pairs": 24336,
+    "effective_synapses_sha256": "060415384da6390fd46e9dd3b9a348d67a40d3b15a9204c6183270d5f1244b2e",
+    "effective_cells_sha256": "053542a608ab15ab542541bd9095526fe9ad592089347a24f83aab6176d3f551",
+    "verified": true
+  },
+  "spike_sha256": "3fa7e041780d68358415984748c2f8e40bd1a1356f0456ccbc6ab6226cd62bc1",
+  "dt_ms": 0.05,
+  "exchange_ms": 0.5,
+  "mode": "MP",
+  "exposure_delivery": {
+    "timing_schema": "gate-and-scheduled-drive/3",
+    "route": "sham",
+    "target_population": null,
+    "complete_block_sequence": true,
+    "completed_blocks": 4000,
+    "declared_bins_verified": true,
+    "gate_boundary_policy": "reject_one_ulp_slivers",
+    "consumed_alpha_resolution_checked": false,
+    "native_queue_verified": true,
+    "native_injection_count": 0,
+    "cycle_starts": 0,
+    "gate_onsets": 0,
+    "continuous_time_centroid_ms": null,
+    "scheduled_peak_centroid_ms": null,
+    "integrated_peak_centroid_ms": null,
+    "integrated_events_per_cell": 0,
+    "positive_drive_blocks": 0,
+    "positive_drive_time_fraction": 0.0,
+    "scheduled_target_count": 0,
+    "scheduled_gids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scheduled_spatial_tick_peak_sha256": "d24ead0396bd97d84727498d7e4decdc26937a325974040f41827d8a48776dee",
+    "exposure": null,
+    "status": "sham",
+    "pressure_calibrated": false,
+    "carrier_resolved": false,
+    "biological_validation": false,
+    "reference_ms": 0.5,
+    "gain_nS_per_pa": 0.0,
+    "on_ms": 0.0,
+    "active_blocks": 0,
+    "effective_blocks": 0.0,
+    "active_time_fraction": 0.0,
+    "arrival_convention": "right_edge_first_response_next_step",
+    "scheduled_events_per_cell": 0,
+    "first_arrival_tick": null,
+    "last_arrival_tick": null,
+    "pending_events_per_cell": 0,
+    "pending_peak_nS_per_cell": 0.0,
+    "scheduled_peak_sum_nS_per_cell": 0.0,
+    "integrated_peak_sum_nS_per_cell": 0.0,
+    "tick_peak_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "population_spike_counts": {
+    "MF_L": 8412,
+    "Granule_L": 101685,
+    "Golgi_L": 0,
+    "Basket_L": 4562,
+    "Stellate_L": 4451,
+    "PC_L": 48132,
+    "Lat_E_L": 26726,
+    "Lat_I_local_L": 1256,
+    "Lat_I_NO_L": 10526,
+    "IO_L": 156,
+    "IPN_L": 1734,
+    "RF_BS": 2047,
+    "VL_R": 6183,
+    "TRN_R": 957,
+    "CFA_L23E_R": 4896,
+    "CFA_L5ET_R": 1852,
+    "CFA_L6CT_R": 1912,
+    "CFA_I_R": 1930,
+    "SpIN": 13281,
+    "MN": 11060,
+    "Ia": 4544,
+    "Skin": 2272
+  },
+  "overrides": {
+    "pathways": {
+      "MF_to_Granule": 0.0,
+      "Basket_to_PC": 0.0,
+      "Stellate_to_PC": 0.0
+    },
+    "intrinsic": {},
+    "profile_name": "mf_switches_1010",
+    "source": "named_hypothesis"
+  },
+  "external_input_sha256": "7a428d398b27a5f6d955aa30d4ced1e6eebbf01ec88f33511d63182d830b73dc",
+  "command_clock": {
+    "schema": "sampled-neural-commands/1",
+    "sampling": "exchange_hold",
+    "provider_calls": 4000,
+    "dt_ms": 0.05,
+    "ticks": 40000,
+    "held_steps": 10,
+    "engagement_integral_ms": 1700.0,
+    "expanded_sha256": "91a3d7a515b960b1db89657b683e304d14a2ea5ea95b272e938bd189913ac911",
+    "columns": [
+      "phase_rad[4]",
+      "spindle[4,4]",
+      "load[4]",
+      "shear[4]",
+      "engagement"
+    ],
+    "sampling_convention": "left_edge_zero_order_hold",
+    "layout": "time-major little-endian float64",
+    "applied_scope": "sampled commands before internal rhythm and afferent transforms",
+    "substep_coverage_verified": false,
+    "generated_feedback": false,
+    "native_run_verified": true,
+    "native_start_window_tick": 20000,
+    "native_intervals_verified": true,
+    "native_events_verified": 258574,
+    "native_port_bindings_verified": true,
+    "native_end_tick": 40000
+  },
+  "motor_output": {
+    "schema": "motor-spike-blocks/2",
+    "limbs": [
+      "LF",
+      "RF",
+      "LH",
+      "RH"
+    ],
+    "muscles": [
+      "protract",
+      "retract",
+      "flex",
+      "extend"
+    ],
+    "counter_resolution_steps": 10,
+    "per_tick_counts_verified": false,
+    "blocks": 4000,
+    "block_ms": 0.5,
+    "units_per_pool": 8,
+    "motor_gid_start": 2400,
+    "spike_count": 11060,
+    "pools": [
+      [
+        756,
+        522,
+        566,
+        1016
+      ],
+      [
+        707,
+        518,
+        500,
+        1012
+      ],
+      [
+        706,
+        514,
+        496,
+        1014
+      ],
+      [
+        705,
+        519,
+        494,
+        1015
+      ]
+    ],
+    "units_sha256": "3f820ddbfba9077ee325f5e23134522e947d78d3887893b4c3132f4fbfa21738",
+    "layout": "block,limb,muscle,unit little-endian int32",
+    "verified_from_raster": true,
+    "interval": "(block_start,block_stop]",
+    "first_available_ms": 0.5,
+    "last_available_ms": 2000.0,
+    "body_connected": false,
+    "behavioral_prediction": false,
+    "feedback_generated": false,
+    "neuromuscular_delay_ms": null,
+    "biological_validation": false
+  },
+  "port_observation": {
+    "start_ms": 1000.0,
+    "stop_ms": 2000.0,
+    "raw_columns": [
+      "positive_bins",
+      "sum_peaks_nS",
+      "area_nS_ms",
+      "last_tick",
+      "sum_gap_ticks",
+      "sum_squared_gap_ticks",
+      "max_peak_nS"
+    ],
+    "ports": [
+      "ex",
+      "in",
+      "slow"
+    ],
+    "stats_sha256": "b6ef98704f2e2b5c066b27e16deefffa96fe668f165f6aac7ed5a48368ced682",
+    "interval": "[start,stop) for arrival ticks, (start,stop] for right-edge conductance",
+    "aggregation": "coincident arrivals on one receptor summed at each tick",
+    "ex_scope": "fast excitatory, including mapped synthetic EX and delivered Lat-to-VL",
+    "slow_scope": "separate slow excitation at Lat_E_L only",
+    "clamp_proxy_mV": -60.0,
+    "reversals_mV": [
+      0.0,
+      -80.0,
+      0.0
+    ],
+    "measured_EPSC_IPSC": false,
+    "biological_validation": false,
+    "source_split": {
+      "schema": "native-source-observation/1",
+      "native_window_verified": true,
+      "small_areas_checked_before_rounding": 0,
+      "peak_bins": "Counts and peak sums use representable per-step deliveries",
+      "delivered_sources": [
+        "graph",
+        "injected",
+        "surrogate"
+      ],
+      "arrival_sources": [
+        "graph",
+        "injected"
+      ],
+      "arrival_ports": [
+        "ex",
+        "in",
+        "slow",
+        "latin"
+      ],
+      "arrival_columns": [
+        "positive_count",
+        "sum_peaks_nS"
+      ],
+      "start_tick": 20000,
+      "stop_tick": 40000,
+      "arrivals_sha256": "8fc6e48bb22f39097ca19168e512449af2c315464cbe8b8ee292044abe6ac7a5",
+      "delivered_sha256": "87ae4eba4ffb0b42fc43ffe4420224843e10830fe3e05f532e02ee26704df337",
+      "graph_positive_contacts": 2891306,
+      "injected_positive_calls": 0,
+      "aggregated_bins": 2737388,
+      "graph_bins": 2737388,
+      "injection_bins": 0,
+      "surrogate_bins": 0,
+      "graph_contacts_verified_from_spikes": true,
+      "synthetic_gate_history_checked": true,
+      "vl_latin": "included_in_fast_ex",
+      "current_command_excluded": true,
+      "physiological_event_rate": false,
+      "biological_validation": false
+    }
+  },
+  "waveform_drive": null,
+  "terminal_readout": "Lat_E_L_to_VL_R_conductance_not_acoustic_dose",
+  "terminal_scope": "terminal_dose full run, terminal_window arrivals [start,stop), area (start,stop]",
+  "biological_validation": false,
+  "animal_count": 0,
+  "terminal_projection": {
+    "schema": "terminal-projection/1",
+    "projection": "Lat_E_L_to_VL_R",
+    "mode": "MP",
+    "edge_count": 768,
+    "source_count": 64,
+    "target_count": 64,
+    "projection_edge_sha256": "57e2359ea26a90bb2c222e88941d12b3c29292d952e7bb3dbe52bfae31567b53",
+    "delay_ticks": 60,
+    "dt_ms": 0.05,
+    "contact_peak_nS": 1.0,
+    "alpha_tau_ms": 1.0,
+    "initial_filter_Hz": 60.0,
+    "initial_delivered_rate_nS_per_ms": 0.0,
+    "rate_filter_tau_ms": 100,
+    "emitted_contacts": 91378,
+    "pending_contacts": 141,
+    "pending_at_stop": 0,
+    "pending_peak_nS": 141.0,
+    "checked_from_spikes": true,
+    "is_acoustic_dose": false,
+    "trajectory_convergence_verified": false,
+    "area_definition": "Right-edge sum and analytic integral for the same discrete impulses",
+    "peak_definition": "Sum projection contributions before final binary64 rounding",
+    "origin_definition": "Initial rate, graph arrivals before start, graph arrivals in [start,stop)",
+    "continuous_input_reconstructed": false,
+    "full": {
+      "start_tick": 0,
+      "stop_tick": 40000,
+      "arrived_contacts": 91237,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 91237.0,
+      "delivered_peak_nS": 91237.0,
+      "area_right_nS_ms": 247699.30740797915,
+      "area_exact_nS_ms": 247747.05866560462,
+      "right_minus_exact_nS_ms": -47.75125762546668,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "within": {
+          "delivered_peak_nS": 91237.0,
+          "area_right_nS_ms": 247699.30740797915,
+          "area_exact_nS_ms": 247747.05866560462
+        }
+      }
+    },
+    "window": {
+      "start_tick": 20000,
+      "stop_tick": 40000,
+      "arrived_contacts": 53291,
+      "contacts_at_start": 0,
+      "arrived_peak_nS": 53291.0,
+      "delivered_peak_nS": 53291.0,
+      "area_right_nS_ms": 144757.62121902723,
+      "area_exact_nS_ms": 144786.4447815317,
+      "right_minus_exact_nS_ms": -28.823562504461734,
+      "initial_fraction": 0.0,
+      "origins": {
+        "initial": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 0.0,
+          "area_exact_nS_ms": 0.0
+        },
+        "before": {
+          "delivered_peak_nS": 0.0,
+          "area_right_nS_ms": 184.74960916099874,
+          "area_exact_nS_ms": 187.30837863400302
+        },
+        "within": {
+          "delivered_peak_nS": 53291.0,
+          "area_right_nS_ms": 144572.87160986624,
+          "area_exact_nS_ms": 144599.1364028977
+        }
+      }
+    }
+  }
+}

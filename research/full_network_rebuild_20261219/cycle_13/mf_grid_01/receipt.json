@@ -1,0 +1,244 @@
+{
+  "evidence_label": "engineering",
+  "animal_count": 0,
+  "biological_validation": false,
+  "git_base": "7a3ca9f3006201e7021a7f6a5f71b74b22032dc0",
+  "command": [
+    "scripts/research/audit_network_mf_grid.py",
+    "--output",
+    "research/full_network_rebuild_20261219/cycle_13/mf_grid_01",
+    "--workers",
+    "6"
+  ],
+  "python": "3.10.12",
+  "numpy": "1.26.4",
+  "platform": "Linux-5.10.0-216.0.0.115.oe2203sp4.aarch64-aarch64-with-glibc2.34",
+  "source_sha256": {
+    "research/full_network_rebuild_20261219/cycle_12/mf_01/sha256.json": "86c0db6a8f1f7509c1e47191b84b92030ab09d2aa9ff4d5cc5afdb890c0d25e5",
+    "research/full_network_rebuild_20261219/cycle_12/mf_protocol.md": "a72ba8482b481786568d27679ba273ee61b6c265c68599fa19af496966281c77",
+    "research/full_network_rebuild_20261219/cycle_13/mf_grid_protocol.md": "5a1a88a76d7725b63c0f50eeabc42c0f5b7d17a1073a94cc1b23b80fa1ec8dcc",
+    "scripts/research/audit_network_mf_grid.py": "cebf8ef61e00d5a4cd8fad504de450177cf5a4371838630e2ef4fa48ab35b7f4",
+    "scripts/research/audit_network_mf_switches.py": "1dabbc0315e800956329ead551d37e3abc778cdd4b02a792d1c4570a730d815d",
+    "scripts/research/independent_network_solver.py": "940a0ea31a2d494a8826a4fc1ee8c0fc27e06616edcac342e44c6637608bed8c",
+    "scripts/research/network_artifacts.py": "d6d1418fb7f9347cf6b98f9179b207d8818daaaf1d4ef0f8a397a88a84a7f744",
+    "scripts/research/network_rescore.py": "f222d279606ec42f132d419ec929c875781dce5976125e175a6f9836b8a8ef50",
+    "src/dn_sca_tus/full_network/__init__.py": "3c7a76d6f95bd11fa0a8dd35265abdbb73d0e4f632eac4bf8c117ec5f03c8ba4",
+    "src/dn_sca_tus/full_network/backend/__init__.py": "4e2f37bd3a9cc4f85e17259576b621d196bc7d4077828b81a5eccfbcaa7bb47c",
+    "src/dn_sca_tus/full_network/backend/neural.py": "45e1ed5f0138f8145fb1d2af41164b68c1359a2f302d4d32268049530ae21c05",
+    "src/dn_sca_tus/full_network/backend/neural_kernel.c": "2373b5a1817373472b0cee74d80e0689b9ba2572bc0924cf9e68a971ea7c6289",
+    "src/dn_sca_tus/full_network/backend/neural_parameters.json": "0f1ab174eaab45bf8a01a0ed316eaf0c4abf98424380a6ce9d38b2b5bc144883",
+    "src/dn_sca_tus/full_network/backend/scaffold_edges.npz": "d2ffc31a75129538990fc96886894e31148fe14402ee23f4a890707cd71f8c6f",
+    "src/dn_sca_tus/full_network/beam.py": "91d9a9ad7b043a71a2fbfa28aaa365250626973eab63af9ddc3a0e82819f6544",
+    "src/dn_sca_tus/full_network/beam_intake.py": "774f76d7941dbda64e9b15d3ffc2e7e7a04b25b66cde257dff34d606b3765393",
+    "src/dn_sca_tus/full_network/beam_stats.py": "6b0852b0b7438d239b3b63dbcbbdd2604455100be1de511bc9e7da296909a8a0",
+    "src/dn_sca_tus/full_network/beam_trial.py": "5d08187839f1b681c7539d025f39a1a77ee62c5e813c124617f21933c898a345",
+    "src/dn_sca_tus/full_network/behavior.py": "e4c5654a2236b268f85162da8d3b0eda1e3cee756a8b6676b08c1a84fd292b6b",
+    "src/dn_sca_tus/full_network/body.py": "5b9185e5d89883609982db8570828e12572a18d6ab18402dbfae5ee989c86a2a",
+    "src/dn_sca_tus/full_network/cell_contract.py": "4d3ff337267c00eb83e729fdf900cef16b51bb8d8a2f0bac6844fd4cb0a4cb1e",
+    "src/dn_sca_tus/full_network/clamp.py": "54984e0cf3abe215cf1226a4c45a9685f0da636908a712d355ae41f159672d0f",
+    "src/dn_sca_tus/full_network/cohort.py": "67410f0aeded0cd86f2f588e6b754854b2703eecdd6e67bd46ffc3d11c5ca64b",
+    "src/dn_sca_tus/full_network/conditional.py": "aa3b0b15ae8c76e931104e988937fd14a1880fa3ba38756aebe78f500456f634",
+    "src/dn_sca_tus/full_network/conditions.py": "f6261c9aa233f2ba8c0f7d0bda26504871b6024061eaff91db99cec83dcfbcd0",
+    "src/dn_sca_tus/full_network/contract.py": "71ff338fa299bd70934b96d7ee32747c0385171fd130512f2490ddda49a3e1c6",
+    "src/dn_sca_tus/full_network/custody.py": "6d872fef2c3b79a2e0d0d6c9f8482336b2ed39931ea19fd45bf3555304dfc4d7",
+    "src/dn_sca_tus/full_network/disease.py": "bf47769f507ea2a3b68a6034eab4fad3bb21ef992d2d9b57aee531bd785f826d",
+    "src/dn_sca_tus/full_network/endpoints.py": "4f20eb9bf45592fe011976dd4be01ecd78ff477879535b48b5ae24d3d3106a74",
+    "src/dn_sca_tus/full_network/exchange_origin.py": "5e481520ac356751e0e9b9608c1de571e70150530f4dd78ba85b5c64ef34be06",
+    "src/dn_sca_tus/full_network/file_access.py": "73b77991c8cea9a5d29161919d7f4a5cdb484c0def3cb0b722ac4b26aaad74c9",
+    "src/dn_sca_tus/full_network/interval_support.py": "a40dc86b868069adec5fe3dbad6bfbf9636aaaadf213996614a1daa00e6cdfd4",
+    "src/dn_sca_tus/full_network/manifest_v2.json": "3e257866a379731598cc63d7aad23a4afc866f3e423f19148897323aa77b609e",
+    "src/dn_sca_tus/full_network/measurements.py": "be68707fdaefa94f2acabed3234468314a8ce021138b1a4904032e69e2a0225a",
+    "src/dn_sca_tus/full_network/mechanism.py": "5a2c87d008c80184f50d8873dbd78b79d76531922fd69db51b1e52ee03cb11af",
+    "src/dn_sca_tus/full_network/motor.py": "3608461ae2fd3915ddc0a9738dd4eda004dcc03d4e3ecb6dac419fa4ff832530",
+    "src/dn_sca_tus/full_network/origin.py": "6e9374f5621abea824af62cacfbcc21d125bf7a00c03ea46e759c91724b312d8",
+    "src/dn_sca_tus/full_network/ports.py": "2f901378eef84964bbcbcd29cd515da61bfc6753ff69807e945c3e4a8ee998f0",
+    "src/dn_sca_tus/full_network/refinement.py": "ca838a38e30af972c72038b9eb6a8752b22af7adf59a22e4d581700dde8be72b",
+    "src/dn_sca_tus/full_network/replay.py": "95bab7ea8e8183d88789c6b62be80c2327c35c409f6c266fc2b3415b9add0296",
+    "src/dn_sca_tus/full_network/route_controls.py": "a659aade659dd94de84d440e43da43cb861db749e7676646b9e487adbedd3312",
+    "src/dn_sca_tus/full_network/runner.py": "76f40d00c7720124d462d38695b580eb5891767c21d5afdcfd8212d851dbf06d",
+    "src/dn_sca_tus/full_network/source_ports.py": "bd58f5caa594ee919549aba626a11391f0e892c0590957b0279ffbba676fb0e8",
+    "src/dn_sca_tus/full_network/spec.py": "93834e1f4cc42deb070d2c18ce9078065851936ea00de16c1e987763b2e264ff",
+    "src/dn_sca_tus/full_network/subtype_pair.py": "ef52df01303dca1244c72f0ac18bac1f16043366ec457c47eb9f038a7eb7d4f9",
+    "src/dn_sca_tus/full_network/synaptic.py": "2d4e993a7f44f7d5d5040e35aeb00bb4df81deb157d0c4ec3f7c34b3fd2ba238",
+    "src/dn_sca_tus/full_network/terminal.py": "dc7888a8497c8919144f819353e912554149db012a2730981f11e45fdbe5e836",
+    "src/dn_sca_tus/full_network/tus.py": "3ffd42eacc4334a6eb0c1f86ee38315c6ffe4dd4c91414c9e240cfd84d76fb2b"
+  },
+  "results": {
+    "20261219_euler_250_1001": {
+      "complete": true,
+      "events": 255928,
+      "peak_hG_C": 0.005446244334143414,
+      "event_digest": "d932e2fb056cabb7e593a166384c5c45aae296abe5a8accdbde3463a0d299fd1"
+    },
+    "20261219_euler_250_1010": {
+      "complete": true,
+      "events": 258571,
+      "peak_hG_C": 0.005535161351120254,
+      "event_digest": "95bfa7235bd269376a3bee3b4c03083c37c54bd583bba7e1a3137f21a32d9738"
+    },
+    "20261219_euler_250_1101": {
+      "complete": true,
+      "events": 302578,
+      "peak_hG_C": 0.005490191422469742,
+      "event_digest": "080261349caeaa7f3883208641aec926a11088bed151bc3e242ec16d89fc847a"
+    },
+    "20261219_euler_250_1110": {
+      "complete": true,
+      "events": 306441,
+      "peak_hG_C": 0.0054606469681834,
+      "event_digest": "8beb8bcddae9d551db03cbf32d97f98ac22d00593938eae9de5a88be366dfb14"
+    },
+    "20261219_euler_500_1001": {
+      "complete": true,
+      "events": 255996,
+      "peak_hG_C": 0.01095186233597576,
+      "event_digest": "6f0f7d1dbdf47865f87e96fc8b5d5997570fa2198f32f346f128838e503ce2e4"
+    },
+    "20261219_euler_500_1010": {
+      "complete": true,
+      "events": 258574,
+      "peak_hG_C": 0.011050165552524808,
+      "event_digest": "3fa7e041780d68358415984748c2f8e40bd1a1356f0456ccbc6ab6226cd62bc1"
+    },
+    "20261219_euler_500_1101": {
+      "complete": true,
+      "events": 302615,
+      "peak_hG_C": 0.01090293159549594,
+      "event_digest": "71a7a09a969dc88e26cf1075d941993980d58e3cf5578bed8f2914fb7793332a"
+    },
+    "20261219_euler_500_1110": {
+      "complete": true,
+      "events": 306409,
+      "peak_hG_C": 0.011222129058744389,
+      "event_digest": "b18206efb5c841ce0ce499d10dbe15473568d98c57bdf268949336f96b04f10c"
+    },
+    "20261219_exponential_midpoint_1000_1001": {
+      "complete": true,
+      "events": 255089,
+      "peak_hG_C": 0.02177394726310158,
+      "event_digest": "2c8225b4fa36245326dfbfadf14fd11d19fad6cfcef849385616225fd9a4eb5b"
+    },
+    "20261219_exponential_midpoint_1000_1010": {
+      "complete": true,
+      "events": 257713,
+      "peak_hG_C": 0.022044732966939415,
+      "event_digest": "194433a204d17a05aade4f6810247f5ca39024641190410c234ef048c11971b0"
+    },
+    "20261219_exponential_midpoint_1000_1101": {
+      "complete": true,
+      "events": 301537,
+      "peak_hG_C": 0.021783788036770387,
+      "event_digest": "41eaab4701f70322ddad7bcf6583ccfbe3bf8a55105717f30372c16407e244e0"
+    },
+    "20261219_exponential_midpoint_1000_1110": {
+      "complete": true,
+      "events": 305262,
+      "peak_hG_C": 0.021815412578409014,
+      "event_digest": "cd08504e375132841f12af79a6c8e2e8c61ae3799c8899129cc2b84a3ff43970"
+    },
+    "20261219_exponential_midpoint_250_1001": {
+      "complete": true,
+      "events": 255689,
+      "peak_hG_C": 0.005460994177182056,
+      "event_digest": "8bd11f831501ffc746b816336dfa122f34117ce8261952b67cd7d313b1ad1f4c"
+    },
+    "20261219_exponential_midpoint_250_1010": {
+      "complete": true,
+      "events": 258284,
+      "peak_hG_C": 0.005536997624284871,
+      "event_digest": "715ced3d425416d219d235631f2cfc8dfd806fd5f354be540906ed2f133c2bc4"
+    },
+    "20261219_exponential_midpoint_250_1101": {
+      "complete": true,
+      "events": 302312,
+      "peak_hG_C": 0.005460994177182056,
+      "event_digest": "4e43898cac4e3ea5e3786596ba93454f2452c0db2b91151af656f1de2b3a4674"
+    },
+    "20261219_exponential_midpoint_250_1110": {
+      "complete": true,
+      "events": 306043,
+      "peak_hG_C": 0.0054661610731261195,
+      "event_digest": "1026de68f8499b22fa3664405eb3c869355776092ffecbcadd6529fdd10aae47"
+    },
+    "20261219_exponential_midpoint_500_1001": {
+      "complete": true,
+      "events": 255484,
+      "peak_hG_C": 0.0110326058174891,
+      "event_digest": "077bdd777e3d2d59d6459eed83839bef926c56319397efe9597d1c614d67f6e7"
+    },
+    "20261219_exponential_midpoint_500_1010": {
+      "complete": true,
+      "events": 258043,
+      "peak_hG_C": 0.010997992913541725,
+      "event_digest": "fa962e64695fbf1c0652afed26fd62c0414ff437a7102d450ddaf79cb79c633d"
+    },
+    "20261219_exponential_midpoint_500_1101": {
+      "complete": true,
+      "events": 301952,
+      "peak_hG_C": 0.01093923274298325,
+      "event_digest": "d1666b8a89becbb9b38be1dae367b4c613e70be977b3dd98cadb825a388b597a"
+    },
+    "20261219_exponential_midpoint_500_1110": {
+      "complete": true,
+      "events": 305726,
+      "peak_hG_C": 0.010930355132071192,
+      "event_digest": "4c740004d93064e75bfb99403b5f69c71e753d841e707c251b54ba17f276692d"
+    },
+    "20261220_euler_1000_1001": {
+      "complete": true,
+      "events": 256507,
+      "peak_hG_C": 0.02151741713896227,
+      "event_digest": "f7b71fcd2bc8f0872189603bdcaa50fb5f3279c78593128dfcfccab104b1ab0a"
+    },
+    "20261220_euler_1000_1010": {
+      "complete": true,
+      "events": 258950,
+      "peak_hG_C": 0.02191254662009126,
+      "event_digest": "0fc55c5a890be6489387e5f892a0a0f52368728a3f3e2c670be389c259c53411"
+    },
+    "20261220_euler_1000_1101": {
+      "complete": true,
+      "events": 303132,
+      "peak_hG_C": 0.021371087819838517,
+      "event_digest": "fe62aa8868cfed2a93fb6810c3429f8639279c687f93e22a3a47cc73433d3a5b"
+    },
+    "20261220_euler_1000_1110": {
+      "complete": true,
+      "events": 306720,
+      "peak_hG_C": 0.021578352480987356,
+      "event_digest": "1dd6576acfa5f4c94da668f0062c27dd77ad7e73faa8689b5e90ed84ad1acd17"
+    },
+    "20261221_euler_1000_1001": {
+      "complete": true,
+      "events": 256851,
+      "peak_hG_C": 0.021514019810069493,
+      "event_digest": "19e21c3d1a695f4c2320daf0750b2cafccac508fa93f32576014282faa28f875"
+    },
+    "20261221_euler_1000_1010": {
+      "complete": true,
+      "events": 259600,
+      "peak_hG_C": 0.022040891434889662,
+      "event_digest": "0951164f0cd17838a061c67862662cd4dbc9c613bfca2174646de0c98e261a17"
+    },
+    "20261221_euler_1000_1101": {
+      "complete": true,
+      "events": 303544,
+      "peak_hG_C": 0.021492191450924826,
+      "event_digest": "02ff4bba3727f1955a3fefddfc686beb133a25c72c16159f20f02049eb1c8978"
+    },
+    "20261221_euler_1000_1110": {
+      "complete": true,
+      "events": 307458,
+      "peak_hG_C": 0.020984756612297838,
+      "event_digest": "3336cc0817c9d903e261deddb143849e9766c84de3fa8aa674e1a7d47ca9f212"
+    }
+  },
+  "unchanged": true,
+  "new_success": 28,
+  "prior": 4,
+  "requested_new": 28,
+  "acoustic_intervention": false,
+  "default_disease_unchanged": true,
+  "generated_behavior": false,
+  "independent_recalculation": false
+}
