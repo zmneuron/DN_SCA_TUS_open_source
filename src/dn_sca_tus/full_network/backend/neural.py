@@ -58,6 +58,8 @@ def _library():
     lib.neural_set_membrane.argtypes = [ptr,integer]
     lib.neural_numerics.argtypes = [ptr,ptr]
     lib.neural_reset_window.argtypes = [ptr]
+    lib.neural_reset_port_area.argtypes = [ptr]
+    lib.neural_reset_port_area.restype = None
     lib.neural_window.argtypes = [ptr,ptr]
     lib.neural_watch_waveform.argtypes = [ptr,integer,integer,ptr,ptr]
     lib.neural_track_sources.argtypes = [ptr,integer]
@@ -359,6 +361,7 @@ class NeuralCircuit:
         if not self._ctx:
             raise RuntimeError("Closed circuit")
         self._observation = np.zeros((len(self.cells),3,7),dtype=np.float64)
+        self._lib.neural_reset_port_area(self._ctx)
         self._observation_start = self._tick
 
     def port_stats(self):
