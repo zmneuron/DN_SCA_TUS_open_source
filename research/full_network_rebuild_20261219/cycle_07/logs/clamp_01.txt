@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/audit_network_clamp.py", line 195, in <module>
+    raise SystemExit(run(p.parse_args().output))
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/audit_network_clamp.py", line 180, in run
+    results[name]=case(folder,name)
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/audit_network_clamp.py", line 172, in case
+    return dict(plan_sha256=plan,private=root.relative_to(folder).as_posix(),keys=keys,mae=scores,
+  File "/root/work/DN_SCA_TUS_open_source/.venv/lib/python3.10/pathlib.py", line 818, in relative_to
+    raise ValueError("{!r} is not in the subpath of {!r}"
+ValueError: '/root/work/DN_SCA_TUS_full_network_rebuild/research/full_network_rebuild_20261219/cycle_07/clamp_01/valid/private/85da8434c70bf817c2ac9335166317668a0ec40e2b135919aa200edbd2e9d23a' is not in the subpath of 'research/full_network_rebuild_20261219/cycle_07/clamp_01/valid' OR one path is relative and the other is absolute.
