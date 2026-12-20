@@ -22,7 +22,7 @@ def fixture():
                               ("response","train","D_TUS"), ("control","train","H_sham"),
                               ("reserve","held_out","D_sham"))))
     samples = tuple(Sample(f"sample-{a.animal_id}", a.animal_id, "synaptic_current", "synthetic",
-                           sha256(a.animal_id.encode()).hexdigest(), "confirmed")
+                           sha256(a.animal_id.encode()).hexdigest(), "confirmed", component="EPSC")
                     for a in cohort.animals if a.split == "train")
     registry = cohort.register(samples)
     record = json.loads(TEMPLATE.read_text())

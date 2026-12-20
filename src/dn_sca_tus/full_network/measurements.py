@@ -22,9 +22,32 @@ from .cohort import (Animal, Cohort, Endpoint, HOLDOUTS, Outcome, Registry, Samp
 from .spec import finite
 from .file_access import ensure_paths, read_pinned
 
+@dataclass(frozen=True)
+class MeasurementSpec:
+    """One candidate measurement for source review, never a model assignment."""
+    modality: str
+    unit: str
+    constraint: str
+    component: str | None = None
+    passive_feature: str | None = None
+
+
+PASSIVE_MODALITY = "passive_intrinsic"
+MEASUREMENTS = MappingProxyType({
+    "input_resistance": MeasurementSpec(PASSIVE_MODALITY, "MOhm", "effective_resistance",
+                                        passive_feature="input_resistance"),
+    "capacitance": MeasurementSpec(PASSIVE_MODALITY, "pF", "C_pF", passive_feature="capacitance"),
+    "time_constant": MeasurementSpec(PASSIVE_MODALITY, "ms", "effective_tau", passive_feature="tau"),
+    "threshold": MeasurementSpec("spike_threshold", "mV", "Vth_mV"),
+    "fi_curve": MeasurementSpec("fi_response", "pA_Hz", "intrinsic_response"),
+    "epsc": MeasurementSpec("synaptic_current", "pA", "excitatory_waveform", component="EPSC"),
+    "ipsc": MeasurementSpec("synaptic_current", "pA", "inhibitory_waveform", component="IPSC"),
+})
+PASSIVE_UNITS = MappingProxyType({m.passive_feature: m.unit for m in MEASUREMENTS.values()
+                                  if m.passive_feature is not None})
 FILE_MODALITIES = frozenset({
-    "spontaneous", "synaptic_current", "synaptic_events", "synaptic_summary",
-    "passive_intrinsic", "beam_trial", "body_trace", "fi_response",
+    "spontaneous", "synaptic_events", "synaptic_summary", "beam_trial", "body_trace",
+    *(m.modality for m in MEASUREMENTS.values()),
 })
 ANIMAL_HEADER = ("animal_id","litter_id","split","condition","batch_id","aliases_json","evidence_label")
 SAMPLE_HEADER = ("sample_id","animal_id","modality","preparation","source_sha256","identity_status",

@@ -15,6 +15,7 @@ from types import MappingProxyType
 
 from .backend.neural import INTRINSIC_FIELD_INDEX, POPULATIONS
 from .cohort import Registry, HOLDOUTS, _digest, _key
+from .measurements import MEASUREMENTS
 from .spec import FullNetworkManifest, finite
 
 UNSPECIFIED = "SCA_unspecified"
@@ -89,17 +90,6 @@ def resolve_hypothesis(manifest, profiles, legacy):
     return None, None
 
 
-# Each row describes a candidate constraint, never a numerical model assignment.
-# Recording voltages and currents alone cannot identify an upstream cell type.
-MEASUREMENTS = MappingProxyType({
-    "capacitance": ("intrinsic", "pF", "C_pF"),
-    "input_resistance": ("intrinsic", "MOhm", "effective_resistance"),
-    "threshold": ("intrinsic", "mV", "Vth_mV"),
-    "time_constant": ("intrinsic", "ms", "effective_tau"),
-    "fi_curve": ("intrinsic", "pA_Hz", "intrinsic_response"),
-    "epsc": ("synaptic_current", "pA", "excitatory_waveform"),
-    "ipsc": ("synaptic_current", "pA", "inhibitory_waveform"),
-})
 _META = frozenset({"species", "subtype", "model_line", "genotype", "genetic_background",
                    "genotype_method", "preparation", "nucleus", "laterality", "cell_class",
                    "identity_method", "source_locator", "source_sha256", "registry_sha256"})
@@ -122,11 +112,14 @@ class IntakeReview:
     training_samples: int
     holdout_ids: int
     status: str
+    training_units: int
+    measurement_rows: int
 
     def receipt(self):
         return dict(asdict(self), runtime_profile=UNSPECIFIED,
                     disease_status="unparameterized_neutral", automatic_activation=False,
                     original_payloads_verified=False, biological_validation=False,
+                    measurement_values_verified=False, scope="declared_metadata_only",
                     holdout_outcomes_read=False, animal_effect_estimated=False)
 
 
@@ -165,7 +158,7 @@ def _subjects(rows, registry, missing):
 
 
 def _training_inputs(rows, registry, subjects, preparation, missing):
-    used, samples, owners = set(), set(), set()
+    used, samples, owners, units = set(), set(), set(), set()
     for row in rows:
         _exact(row, ("animal_id", "sample_id", "measurement", "unit", "constraint",
                      "source_sha256"))
@@ -175,19 +168,21 @@ def _training_inputs(rows, registry, subjects, preparation, missing):
                 or sample.source_sha256 != _digest(row["source_sha256"])):
             raise ValueError("input origin, animal or preparation mismatch")
         metric = row["measurement"]
-        if (not isinstance(metric, str) or MEASUREMENTS.get(metric) !=
-                (sample.modality, row["unit"], row["constraint"])):
+        spec = MEASUREMENTS.get(metric) if isinstance(metric, str) else None
+        if spec is None or (sample.modality, row["unit"], row["constraint"]) != (
+                spec.modality, spec.unit, spec.constraint):
             raise ValueError("unregistered measurement, unit or constraint")
-        if sample.component is not None and sample.component != metric.upper():
-            raise ValueError("recorded receptor conflicts with proposed input constraint")
+        if sample.component != spec.component:
+            raise ValueError("sample component missing or inconsistent with measurement")
         if (sample.sample_id, metric) in used:
             raise ValueError("duplicate sample and measurement")
         used.add((sample.sample_id, metric))
         owners.add(owner)
         samples.add(sample.sample_id)
+        units.add((owner, _key(sample.unit_id)))
     if owners != subjects:
         missing.add("measurement_for_each_subject")
-    return samples
+    return len(samples), len(units)
 
 
 def load_subtype_intake(path: str | Path, *, registry: Registry | None = None) -> IntakeReview:
@@ -223,7 +218,8 @@ def load_subtype_intake(path: str | Path, *, registry: Registry | None = None) -
             raise ValueError("documented origin required for records")
         registry.check_development_sources(row["source_sha256"])
     subjects = _subjects(row["training_subjects"], registry, missing)
-    samples = _training_inputs(row["input_measurements"], registry, subjects, row["preparation"], missing)
+    samples, units = _training_inputs(row["input_measurements"], registry, subjects,
+                                      row["preparation"], missing)
     held = set()
     for name in row["holdout_animal_ids"]:
         animal = registry.cohort.resolve(name)
@@ -233,5 +229,7 @@ def load_subtype_intake(path: str | Path, *, registry: Registry | None = None) -
         held.add(animal.animal_id)
     status = ("synthetic_interface_only" if label=="synthetic" else
               "pending_metadata" if missing else "awaiting_independent_source_review")
-    return IntakeReview(sha256(encoded).hexdigest(), label, tuple(sorted(missing)), len(subjects),
-                        len(samples), len(held), status)
+    return IntakeReview(dossier_sha256=sha256(encoded).hexdigest(), evidence_label=label,
+                        missing=tuple(sorted(missing)), training_subjects=len(subjects),
+                        training_samples=samples, holdout_ids=len(held), status=status,
+                        training_units=units, measurement_rows=len(row["input_measurements"]))

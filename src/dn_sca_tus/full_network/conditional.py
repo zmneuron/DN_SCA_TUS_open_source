@@ -24,7 +24,8 @@ from .cohort import (
 from .custody import Custody, _match, _read, disclosure_policy, write_once
 from . import clamp
 from .file_access import ensure_paths, stage_sources, read_pinned
-from .measurements import SpikePolicy, _check_row, acquisition_samples, exact_rows, observation_ids
+from .measurements import (PASSIVE_MODALITY, PASSIVE_UNITS, SpikePolicy, _check_row,
+                           acquisition_samples, exact_rows, observation_ids)
 
 FEATURE_HEADER = (
     "sample_id", "animal_id", "unit_id", "split", "condition", "evidence_label",
@@ -32,7 +33,7 @@ FEATURE_HEADER = (
     "temperature_C", "recording_mode", "component", "holding_mV", "duration_ms",
     "sampling_rate_hz", "event_count", "iei_sd", "original_sha256", "preprocessing_sha256", "feature", "unit", "value",
 )
-PASSIVE = MappingProxyType({"input_resistance": "MOhm", "capacitance": "pF", "tau": "ms"})
+PASSIVE = PASSIVE_UNITS
 SYNAPTIC = MappingProxyType({"event_rate": "Hz", "mean_abs_peak": "pA", "mean_abs_charge": "pC",
                               "rise": "ms", "decay": "ms", "iei_cv": "1"})
 ALGORITHMS = ("code_sha256", "model_sha256", "parameters_sha256", "preprocessing_sha256")
@@ -98,7 +99,7 @@ class Channel:
     @property
     def pair(self):
         if self.name == "passive":
-            return "passive_intrinsic", None
+            return PASSIVE_MODALITY, None
         return "synaptic_summary", self.name
 
 
