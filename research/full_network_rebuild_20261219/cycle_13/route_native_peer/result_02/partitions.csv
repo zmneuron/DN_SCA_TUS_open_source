@@ -1,0 +1,628 @@
+grid,window,group,readout,n_arms,classes,members
+100,full,MF_L,count,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,full,MF_L,per_gid,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,full,MF_L,events,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,full,Granule_L,count,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,full,Granule_L,per_gid,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,full,Granule_L,events,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,full,Golgi_L,count,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,full,Golgi_L,per_gid,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,full,Golgi_L,events,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,full,Basket_L,count,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,full,Basket_L,per_gid,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,full,Basket_L,events,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,full,Stellate_L,count,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,full,Stellate_L,per_gid,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,full,Stellate_L,events,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,full,PC_L,count,10,5,100_sham 100_cfa 100_cfa_high 100_direct | 100_io 100_io_b 100_io_label | 100_io_high | 100_mf | 100_pc
+100,full,PC_L,per_gid,10,5,100_sham 100_cfa 100_cfa_high 100_direct | 100_io 100_io_b 100_io_label | 100_io_high | 100_mf | 100_pc
+100,full,PC_L,events,10,7,100_sham 100_cfa 100_cfa_high | 100_io 100_io_label | 100_io_high | 100_io_b | 100_direct | 100_mf | 100_pc
+100,full,Lat_E_L,count,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_direct
+100,full,Lat_E_L,per_gid,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_direct
+100,full,Lat_E_L,events,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_direct
+100,full,Lat_I_local_L,count,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_b 100_io_label 100_direct 100_pc | 100_io_high 100_mf
+100,full,Lat_I_local_L,per_gid,10,3,100_sham 100_cfa 100_cfa_high 100_io 100_io_b 100_io_label 100_direct 100_pc | 100_io_high | 100_mf
+100,full,Lat_I_local_L,events,10,4,100_sham 100_cfa 100_cfa_high 100_direct 100_pc | 100_io 100_io_b 100_io_label | 100_io_high | 100_mf
+100,full,Lat_I_NO_L,count,10,5,100_sham 100_cfa 100_cfa_high 100_pc | 100_io 100_io_b 100_io_label | 100_io_high | 100_direct | 100_mf
+100,full,Lat_I_NO_L,per_gid,10,5,100_sham 100_cfa 100_cfa_high 100_pc | 100_io 100_io_b 100_io_label | 100_io_high | 100_direct | 100_mf
+100,full,Lat_I_NO_L,events,10,7,100_sham 100_cfa 100_cfa_high | 100_io 100_io_label | 100_io_high | 100_io_b | 100_direct | 100_mf | 100_pc
+100,full,IO_L,count,10,2,100_sham 100_cfa 100_cfa_high 100_direct 100_mf 100_pc | 100_io 100_io_high 100_io_b 100_io_label
+100,full,IO_L,per_gid,10,2,100_sham 100_cfa 100_cfa_high 100_direct 100_mf 100_pc | 100_io 100_io_high 100_io_b 100_io_label
+100,full,IO_L,events,10,7,100_sham 100_cfa 100_cfa_high | 100_io 100_io_label | 100_io_high | 100_io_b | 100_direct | 100_mf | 100_pc
+100,full,IPN_L,count,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,full,IPN_L,per_gid,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,full,IPN_L,events,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,full,RF_BS,count,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,full,RF_BS,per_gid,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,full,RF_BS,events,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,full,VL_R,count,10,4,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa | 100_cfa_high | 100_direct
+100,full,VL_R,per_gid,10,4,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa | 100_cfa_high | 100_direct
+100,full,VL_R,events,10,4,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa | 100_cfa_high | 100_direct
+100,full,TRN_R,count,10,2,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc | 100_cfa 100_cfa_high
+100,full,TRN_R,per_gid,10,2,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc | 100_cfa 100_cfa_high
+100,full,TRN_R,events,10,4,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa | 100_cfa_high | 100_direct
+100,full,CFA_L23E_R,count,10,4,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa | 100_cfa_high | 100_direct
+100,full,CFA_L23E_R,per_gid,10,4,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa | 100_cfa_high | 100_direct
+100,full,CFA_L23E_R,events,10,4,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa | 100_cfa_high | 100_direct
+100,full,CFA_L5ET_R,count,10,3,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa 100_cfa_high | 100_direct
+100,full,CFA_L5ET_R,per_gid,10,4,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa | 100_cfa_high | 100_direct
+100,full,CFA_L5ET_R,events,10,4,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa | 100_cfa_high | 100_direct
+100,full,CFA_L6CT_R,count,10,2,100_sham 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa 100_direct
+100,full,CFA_L6CT_R,per_gid,10,2,100_sham 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa 100_direct
+100,full,CFA_L6CT_R,events,10,4,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa | 100_cfa_high | 100_direct
+100,full,CFA_I_R,count,10,2,100_sham 100_cfa 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc | 100_cfa_high
+100,full,CFA_I_R,per_gid,10,2,100_sham 100_cfa 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc | 100_cfa_high
+100,full,CFA_I_R,events,10,4,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa | 100_cfa_high | 100_direct
+100,full,SpIN,count,10,3,100_sham 100_cfa 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa_high | 100_direct
+100,full,SpIN,per_gid,10,3,100_sham 100_cfa 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa_high | 100_direct
+100,full,SpIN,events,10,4,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa | 100_cfa_high | 100_direct
+100,full,MN,count,10,2,100_sham 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa 100_direct
+100,full,MN,per_gid,10,4,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa | 100_cfa_high | 100_direct
+100,full,MN,events,10,4,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa | 100_cfa_high | 100_direct
+100,full,Ia,count,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,full,Ia,per_gid,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,full,Ia,events,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,full,Skin,count,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,full,Skin,per_gid,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,full,Skin,events,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,full,total,count,10,8,100_sham | 100_cfa | 100_cfa_high | 100_io 100_io_b 100_io_label | 100_io_high | 100_direct | 100_mf | 100_pc
+100,full,total,per_gid,10,8,100_sham | 100_cfa | 100_cfa_high | 100_io 100_io_b 100_io_label | 100_io_high | 100_direct | 100_mf | 100_pc
+100,full,total,events,10,9,100_sham | 100_cfa | 100_cfa_high | 100_io 100_io_label | 100_io_high | 100_io_b | 100_direct | 100_mf | 100_pc
+100,full,total,terminal,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_direct
+100,window,MF_L,count,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,window,MF_L,per_gid,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,window,MF_L,events,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,window,MF_L,graph_arrivals,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,MF_L,graph_area,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,MF_L,injected_area,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,window,Granule_L,count,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,window,Granule_L,per_gid,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,window,Granule_L,events,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,window,Granule_L,graph_arrivals,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,window,Granule_L,graph_area,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,window,Granule_L,injected_area,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,Golgi_L,count,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,Golgi_L,per_gid,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,Golgi_L,events,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,Golgi_L,graph_arrivals,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,Golgi_L,graph_area,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,Golgi_L,injected_area,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,Basket_L,count,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,window,Basket_L,per_gid,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,window,Basket_L,events,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,window,Basket_L,graph_arrivals,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,window,Basket_L,graph_area,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,window,Basket_L,injected_area,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,Stellate_L,count,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,window,Stellate_L,per_gid,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,window,Stellate_L,events,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,window,Stellate_L,graph_arrivals,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,window,Stellate_L,graph_area,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,window,Stellate_L,injected_area,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,PC_L,count,10,4,100_sham 100_cfa 100_cfa_high 100_direct | 100_io 100_io_high 100_io_label 100_mf | 100_io_b | 100_pc
+100,window,PC_L,per_gid,10,6,100_sham 100_cfa 100_cfa_high 100_direct | 100_io 100_io_label | 100_io_high | 100_io_b | 100_mf | 100_pc
+100,window,PC_L,events,10,7,100_sham 100_cfa 100_cfa_high | 100_io 100_io_label | 100_io_high | 100_io_b | 100_direct | 100_mf | 100_pc
+100,window,PC_L,graph_arrivals,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_pc | 100_mf
+100,window,PC_L,graph_area,10,7,100_sham 100_cfa 100_cfa_high | 100_io 100_io_label | 100_io_high | 100_io_b | 100_direct | 100_mf | 100_pc
+100,window,PC_L,injected_area,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf | 100_pc
+100,window,Lat_E_L,count,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,Lat_E_L,per_gid,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,Lat_E_L,events,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,Lat_E_L,graph_arrivals,10,7,100_sham 100_cfa 100_cfa_high | 100_io 100_io_label | 100_io_high | 100_io_b | 100_direct | 100_mf | 100_pc
+100,window,Lat_E_L,graph_area,10,7,100_sham 100_cfa 100_cfa_high | 100_io 100_io_label | 100_io_high | 100_io_b | 100_direct | 100_mf | 100_pc
+100,window,Lat_E_L,injected_area,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_direct
+100,window,Lat_I_local_L,count,10,3,100_sham 100_cfa 100_cfa_high 100_io 100_io_b 100_io_label 100_direct 100_pc | 100_io_high | 100_mf
+100,window,Lat_I_local_L,per_gid,10,3,100_sham 100_cfa 100_cfa_high 100_io 100_io_b 100_io_label 100_direct 100_pc | 100_io_high | 100_mf
+100,window,Lat_I_local_L,events,10,4,100_sham 100_cfa 100_cfa_high 100_direct 100_pc | 100_io 100_io_b 100_io_label | 100_io_high | 100_mf
+100,window,Lat_I_local_L,graph_arrivals,10,7,100_sham 100_cfa 100_cfa_high | 100_io 100_io_label | 100_io_high | 100_io_b | 100_direct | 100_mf | 100_pc
+100,window,Lat_I_local_L,graph_area,10,7,100_sham 100_cfa 100_cfa_high | 100_io 100_io_label | 100_io_high | 100_io_b | 100_direct | 100_mf | 100_pc
+100,window,Lat_I_local_L,injected_area,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,Lat_I_NO_L,count,10,5,100_sham 100_cfa 100_cfa_high 100_pc | 100_io 100_io_b 100_io_label | 100_io_high | 100_direct | 100_mf
+100,window,Lat_I_NO_L,per_gid,10,5,100_sham 100_cfa 100_cfa_high 100_pc | 100_io 100_io_b 100_io_label | 100_io_high | 100_direct | 100_mf
+100,window,Lat_I_NO_L,events,10,7,100_sham 100_cfa 100_cfa_high | 100_io 100_io_label | 100_io_high | 100_io_b | 100_direct | 100_mf | 100_pc
+100,window,Lat_I_NO_L,graph_arrivals,10,7,100_sham 100_cfa 100_cfa_high | 100_io 100_io_label | 100_io_high | 100_io_b | 100_direct | 100_mf | 100_pc
+100,window,Lat_I_NO_L,graph_area,10,7,100_sham 100_cfa 100_cfa_high | 100_io 100_io_label | 100_io_high | 100_io_b | 100_direct | 100_mf | 100_pc
+100,window,Lat_I_NO_L,injected_area,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,IO_L,count,10,2,100_sham 100_cfa 100_cfa_high 100_direct 100_mf 100_pc | 100_io 100_io_high 100_io_b 100_io_label
+100,window,IO_L,per_gid,10,2,100_sham 100_cfa 100_cfa_high 100_direct 100_mf 100_pc | 100_io 100_io_high 100_io_b 100_io_label
+100,window,IO_L,events,10,6,100_sham 100_cfa 100_cfa_high 100_pc | 100_io 100_io_label | 100_io_high | 100_io_b | 100_direct | 100_mf
+100,window,IO_L,graph_arrivals,10,7,100_sham 100_cfa 100_cfa_high | 100_io 100_io_label | 100_io_high | 100_io_b | 100_direct | 100_mf | 100_pc
+100,window,IO_L,graph_area,10,7,100_sham 100_cfa 100_cfa_high | 100_io 100_io_label | 100_io_high | 100_io_b | 100_direct | 100_mf | 100_pc
+100,window,IO_L,injected_area,10,4,100_sham 100_cfa 100_cfa_high 100_direct 100_mf 100_pc | 100_io 100_io_label | 100_io_high | 100_io_b
+100,window,IPN_L,count,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,IPN_L,per_gid,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,IPN_L,events,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,IPN_L,graph_arrivals,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,IPN_L,graph_area,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,IPN_L,injected_area,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,RF_BS,count,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,RF_BS,per_gid,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,RF_BS,events,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,RF_BS,graph_arrivals,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,RF_BS,graph_area,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,RF_BS,injected_area,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,VL_R,count,10,2,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa 100_cfa_high 100_direct
+100,window,VL_R,per_gid,10,4,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa | 100_cfa_high | 100_direct
+100,window,VL_R,events,10,4,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa | 100_cfa_high | 100_direct
+100,window,VL_R,graph_arrivals,10,2,100_sham 100_cfa 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc | 100_cfa_high
+100,window,VL_R,graph_area,10,4,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa | 100_cfa_high | 100_direct
+100,window,VL_R,injected_area,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,TRN_R,count,10,2,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc | 100_cfa 100_cfa_high
+100,window,TRN_R,per_gid,10,2,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc | 100_cfa 100_cfa_high
+100,window,TRN_R,events,10,3,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc | 100_cfa | 100_cfa_high
+100,window,TRN_R,graph_arrivals,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,TRN_R,graph_area,10,4,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa | 100_cfa_high | 100_direct
+100,window,TRN_R,injected_area,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,CFA_L23E_R,count,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,CFA_L23E_R,per_gid,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,CFA_L23E_R,events,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,CFA_L23E_R,graph_arrivals,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,CFA_L23E_R,graph_area,10,4,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa | 100_cfa_high | 100_direct
+100,window,CFA_L23E_R,injected_area,10,3,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc | 100_cfa | 100_cfa_high
+100,window,CFA_L5ET_R,count,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,CFA_L5ET_R,per_gid,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,CFA_L5ET_R,events,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,CFA_L5ET_R,graph_arrivals,10,2,100_sham 100_cfa 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc | 100_cfa_high
+100,window,CFA_L5ET_R,graph_area,10,4,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa | 100_cfa_high | 100_direct
+100,window,CFA_L5ET_R,injected_area,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,CFA_L6CT_R,count,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,CFA_L6CT_R,per_gid,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,CFA_L6CT_R,events,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,CFA_L6CT_R,graph_arrivals,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,CFA_L6CT_R,graph_area,10,4,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa | 100_cfa_high | 100_direct
+100,window,CFA_L6CT_R,injected_area,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,CFA_I_R,count,10,2,100_sham 100_cfa 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc | 100_cfa_high
+100,window,CFA_I_R,per_gid,10,2,100_sham 100_cfa 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc | 100_cfa_high
+100,window,CFA_I_R,events,10,4,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa | 100_cfa_high | 100_direct
+100,window,CFA_I_R,graph_arrivals,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,CFA_I_R,graph_area,10,4,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa | 100_cfa_high | 100_direct
+100,window,CFA_I_R,injected_area,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,SpIN,count,10,2,100_sham 100_cfa 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa_high 100_direct
+100,window,SpIN,per_gid,10,2,100_sham 100_cfa 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa_high 100_direct
+100,window,SpIN,events,10,4,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa | 100_cfa_high | 100_direct
+100,window,SpIN,graph_arrivals,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,SpIN,graph_area,10,4,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa | 100_cfa_high | 100_direct
+100,window,SpIN,injected_area,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,MN,count,10,3,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc | 100_cfa | 100_cfa_high
+100,window,MN,per_gid,10,4,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa | 100_cfa_high | 100_direct
+100,window,MN,events,10,4,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa | 100_cfa_high | 100_direct
+100,window,MN,graph_arrivals,10,2,100_sham 100_cfa 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa_high 100_direct
+100,window,MN,graph_area,10,4,100_sham 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_cfa | 100_cfa_high | 100_direct
+100,window,MN,injected_area,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,Ia,count,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,Ia,per_gid,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,Ia,events,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,Ia,graph_arrivals,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,Ia,graph_area,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,Ia,injected_area,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,Skin,count,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,Skin,per_gid,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,Skin,events,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,Skin,graph_arrivals,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,Skin,graph_area,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,Skin,injected_area,10,1,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_direct 100_mf 100_pc
+100,window,total,count,10,8,100_sham | 100_cfa | 100_cfa_high | 100_io 100_io_high 100_io_label | 100_io_b | 100_direct | 100_mf | 100_pc
+100,window,total,per_gid,10,9,100_sham | 100_cfa | 100_cfa_high | 100_io 100_io_label | 100_io_high | 100_io_b | 100_direct | 100_mf | 100_pc
+100,window,total,events,10,9,100_sham | 100_cfa | 100_cfa_high | 100_io 100_io_label | 100_io_high | 100_io_b | 100_direct | 100_mf | 100_pc
+100,window,total,terminal,10,2,100_sham 100_cfa 100_cfa_high 100_io 100_io_high 100_io_b 100_io_label 100_mf 100_pc | 100_direct
+100,window,total,graph_arrivals,10,8,100_sham 100_cfa | 100_cfa_high | 100_io 100_io_label | 100_io_high | 100_io_b | 100_direct | 100_mf | 100_pc
+100,window,total,graph_area,10,9,100_sham | 100_cfa | 100_cfa_high | 100_io 100_io_label | 100_io_high | 100_io_b | 100_direct | 100_mf | 100_pc
+100,window,total,injected_area,10,9,100_sham | 100_cfa | 100_cfa_high | 100_io 100_io_label | 100_io_high | 100_io_b | 100_direct | 100_mf | 100_pc
+050,full,MF_L,count,2,1,050_io 050_io_b
+050,full,MF_L,per_gid,2,1,050_io 050_io_b
+050,full,MF_L,events,2,1,050_io 050_io_b
+050,full,Granule_L,count,2,1,050_io 050_io_b
+050,full,Granule_L,per_gid,2,1,050_io 050_io_b
+050,full,Granule_L,events,2,1,050_io 050_io_b
+050,full,Golgi_L,count,2,1,050_io 050_io_b
+050,full,Golgi_L,per_gid,2,1,050_io 050_io_b
+050,full,Golgi_L,events,2,1,050_io 050_io_b
+050,full,Basket_L,count,2,1,050_io 050_io_b
+050,full,Basket_L,per_gid,2,1,050_io 050_io_b
+050,full,Basket_L,events,2,1,050_io 050_io_b
+050,full,Stellate_L,count,2,1,050_io 050_io_b
+050,full,Stellate_L,per_gid,2,1,050_io 050_io_b
+050,full,Stellate_L,events,2,1,050_io 050_io_b
+050,full,PC_L,count,2,1,050_io 050_io_b
+050,full,PC_L,per_gid,2,1,050_io 050_io_b
+050,full,PC_L,events,2,2,050_io | 050_io_b
+050,full,Lat_E_L,count,2,1,050_io 050_io_b
+050,full,Lat_E_L,per_gid,2,1,050_io 050_io_b
+050,full,Lat_E_L,events,2,1,050_io 050_io_b
+050,full,Lat_I_local_L,count,2,1,050_io 050_io_b
+050,full,Lat_I_local_L,per_gid,2,1,050_io 050_io_b
+050,full,Lat_I_local_L,events,2,2,050_io | 050_io_b
+050,full,Lat_I_NO_L,count,2,1,050_io 050_io_b
+050,full,Lat_I_NO_L,per_gid,2,1,050_io 050_io_b
+050,full,Lat_I_NO_L,events,2,2,050_io | 050_io_b
+050,full,IO_L,count,2,1,050_io 050_io_b
+050,full,IO_L,per_gid,2,1,050_io 050_io_b
+050,full,IO_L,events,2,2,050_io | 050_io_b
+050,full,IPN_L,count,2,1,050_io 050_io_b
+050,full,IPN_L,per_gid,2,1,050_io 050_io_b
+050,full,IPN_L,events,2,1,050_io 050_io_b
+050,full,RF_BS,count,2,1,050_io 050_io_b
+050,full,RF_BS,per_gid,2,1,050_io 050_io_b
+050,full,RF_BS,events,2,1,050_io 050_io_b
+050,full,VL_R,count,2,1,050_io 050_io_b
+050,full,VL_R,per_gid,2,1,050_io 050_io_b
+050,full,VL_R,events,2,1,050_io 050_io_b
+050,full,TRN_R,count,2,1,050_io 050_io_b
+050,full,TRN_R,per_gid,2,1,050_io 050_io_b
+050,full,TRN_R,events,2,1,050_io 050_io_b
+050,full,CFA_L23E_R,count,2,1,050_io 050_io_b
+050,full,CFA_L23E_R,per_gid,2,1,050_io 050_io_b
+050,full,CFA_L23E_R,events,2,1,050_io 050_io_b
+050,full,CFA_L5ET_R,count,2,1,050_io 050_io_b
+050,full,CFA_L5ET_R,per_gid,2,1,050_io 050_io_b
+050,full,CFA_L5ET_R,events,2,1,050_io 050_io_b
+050,full,CFA_L6CT_R,count,2,1,050_io 050_io_b
+050,full,CFA_L6CT_R,per_gid,2,1,050_io 050_io_b
+050,full,CFA_L6CT_R,events,2,1,050_io 050_io_b
+050,full,CFA_I_R,count,2,1,050_io 050_io_b
+050,full,CFA_I_R,per_gid,2,1,050_io 050_io_b
+050,full,CFA_I_R,events,2,1,050_io 050_io_b
+050,full,SpIN,count,2,1,050_io 050_io_b
+050,full,SpIN,per_gid,2,1,050_io 050_io_b
+050,full,SpIN,events,2,1,050_io 050_io_b
+050,full,MN,count,2,1,050_io 050_io_b
+050,full,MN,per_gid,2,1,050_io 050_io_b
+050,full,MN,events,2,1,050_io 050_io_b
+050,full,Ia,count,2,1,050_io 050_io_b
+050,full,Ia,per_gid,2,1,050_io 050_io_b
+050,full,Ia,events,2,1,050_io 050_io_b
+050,full,Skin,count,2,1,050_io 050_io_b
+050,full,Skin,per_gid,2,1,050_io 050_io_b
+050,full,Skin,events,2,1,050_io 050_io_b
+050,full,total,count,2,1,050_io 050_io_b
+050,full,total,per_gid,2,1,050_io 050_io_b
+050,full,total,events,2,2,050_io | 050_io_b
+050,full,total,terminal,2,1,050_io 050_io_b
+050,window,MF_L,count,2,1,050_io 050_io_b
+050,window,MF_L,per_gid,2,1,050_io 050_io_b
+050,window,MF_L,events,2,1,050_io 050_io_b
+050,window,MF_L,graph_arrivals,2,1,050_io 050_io_b
+050,window,MF_L,graph_area,2,1,050_io 050_io_b
+050,window,MF_L,injected_area,2,1,050_io 050_io_b
+050,window,Granule_L,count,2,1,050_io 050_io_b
+050,window,Granule_L,per_gid,2,1,050_io 050_io_b
+050,window,Granule_L,events,2,1,050_io 050_io_b
+050,window,Granule_L,graph_arrivals,2,1,050_io 050_io_b
+050,window,Granule_L,graph_area,2,1,050_io 050_io_b
+050,window,Granule_L,injected_area,2,1,050_io 050_io_b
+050,window,Golgi_L,count,2,1,050_io 050_io_b
+050,window,Golgi_L,per_gid,2,1,050_io 050_io_b
+050,window,Golgi_L,events,2,1,050_io 050_io_b
+050,window,Golgi_L,graph_arrivals,2,1,050_io 050_io_b
+050,window,Golgi_L,graph_area,2,1,050_io 050_io_b
+050,window,Golgi_L,injected_area,2,1,050_io 050_io_b
+050,window,Basket_L,count,2,1,050_io 050_io_b
+050,window,Basket_L,per_gid,2,1,050_io 050_io_b
+050,window,Basket_L,events,2,1,050_io 050_io_b
+050,window,Basket_L,graph_arrivals,2,1,050_io 050_io_b
+050,window,Basket_L,graph_area,2,1,050_io 050_io_b
+050,window,Basket_L,injected_area,2,1,050_io 050_io_b
+050,window,Stellate_L,count,2,1,050_io 050_io_b
+050,window,Stellate_L,per_gid,2,1,050_io 050_io_b
+050,window,Stellate_L,events,2,1,050_io 050_io_b
+050,window,Stellate_L,graph_arrivals,2,1,050_io 050_io_b
+050,window,Stellate_L,graph_area,2,1,050_io 050_io_b
+050,window,Stellate_L,injected_area,2,1,050_io 050_io_b
+050,window,PC_L,count,2,1,050_io 050_io_b
+050,window,PC_L,per_gid,2,1,050_io 050_io_b
+050,window,PC_L,events,2,2,050_io | 050_io_b
+050,window,PC_L,graph_arrivals,2,1,050_io 050_io_b
+050,window,PC_L,graph_area,2,2,050_io | 050_io_b
+050,window,PC_L,injected_area,2,1,050_io 050_io_b
+050,window,Lat_E_L,count,2,1,050_io 050_io_b
+050,window,Lat_E_L,per_gid,2,1,050_io 050_io_b
+050,window,Lat_E_L,events,2,1,050_io 050_io_b
+050,window,Lat_E_L,graph_arrivals,2,2,050_io | 050_io_b
+050,window,Lat_E_L,graph_area,2,2,050_io | 050_io_b
+050,window,Lat_E_L,injected_area,2,1,050_io 050_io_b
+050,window,Lat_I_local_L,count,2,1,050_io 050_io_b
+050,window,Lat_I_local_L,per_gid,2,1,050_io 050_io_b
+050,window,Lat_I_local_L,events,2,2,050_io | 050_io_b
+050,window,Lat_I_local_L,graph_arrivals,2,2,050_io | 050_io_b
+050,window,Lat_I_local_L,graph_area,2,2,050_io | 050_io_b
+050,window,Lat_I_local_L,injected_area,2,1,050_io 050_io_b
+050,window,Lat_I_NO_L,count,2,1,050_io 050_io_b
+050,window,Lat_I_NO_L,per_gid,2,1,050_io 050_io_b
+050,window,Lat_I_NO_L,events,2,2,050_io | 050_io_b
+050,window,Lat_I_NO_L,graph_arrivals,2,2,050_io | 050_io_b
+050,window,Lat_I_NO_L,graph_area,2,2,050_io | 050_io_b
+050,window,Lat_I_NO_L,injected_area,2,1,050_io 050_io_b
+050,window,IO_L,count,2,1,050_io 050_io_b
+050,window,IO_L,per_gid,2,1,050_io 050_io_b
+050,window,IO_L,events,2,2,050_io | 050_io_b
+050,window,IO_L,graph_arrivals,2,2,050_io | 050_io_b
+050,window,IO_L,graph_area,2,2,050_io | 050_io_b
+050,window,IO_L,injected_area,2,2,050_io | 050_io_b
+050,window,IPN_L,count,2,1,050_io 050_io_b
+050,window,IPN_L,per_gid,2,1,050_io 050_io_b
+050,window,IPN_L,events,2,1,050_io 050_io_b
+050,window,IPN_L,graph_arrivals,2,1,050_io 050_io_b
+050,window,IPN_L,graph_area,2,1,050_io 050_io_b
+050,window,IPN_L,injected_area,2,1,050_io 050_io_b
+050,window,RF_BS,count,2,1,050_io 050_io_b
+050,window,RF_BS,per_gid,2,1,050_io 050_io_b
+050,window,RF_BS,events,2,1,050_io 050_io_b
+050,window,RF_BS,graph_arrivals,2,1,050_io 050_io_b
+050,window,RF_BS,graph_area,2,1,050_io 050_io_b
+050,window,RF_BS,injected_area,2,1,050_io 050_io_b
+050,window,VL_R,count,2,1,050_io 050_io_b
+050,window,VL_R,per_gid,2,1,050_io 050_io_b
+050,window,VL_R,events,2,1,050_io 050_io_b
+050,window,VL_R,graph_arrivals,2,1,050_io 050_io_b
+050,window,VL_R,graph_area,2,1,050_io 050_io_b
+050,window,VL_R,injected_area,2,1,050_io 050_io_b
+050,window,TRN_R,count,2,1,050_io 050_io_b
+050,window,TRN_R,per_gid,2,1,050_io 050_io_b
+050,window,TRN_R,events,2,1,050_io 050_io_b
+050,window,TRN_R,graph_arrivals,2,1,050_io 050_io_b
+050,window,TRN_R,graph_area,2,1,050_io 050_io_b
+050,window,TRN_R,injected_area,2,1,050_io 050_io_b
+050,window,CFA_L23E_R,count,2,1,050_io 050_io_b
+050,window,CFA_L23E_R,per_gid,2,1,050_io 050_io_b
+050,window,CFA_L23E_R,events,2,1,050_io 050_io_b
+050,window,CFA_L23E_R,graph_arrivals,2,1,050_io 050_io_b
+050,window,CFA_L23E_R,graph_area,2,1,050_io 050_io_b
+050,window,CFA_L23E_R,injected_area,2,1,050_io 050_io_b
+050,window,CFA_L5ET_R,count,2,1,050_io 050_io_b
+050,window,CFA_L5ET_R,per_gid,2,1,050_io 050_io_b
+050,window,CFA_L5ET_R,events,2,1,050_io 050_io_b
+050,window,CFA_L5ET_R,graph_arrivals,2,1,050_io 050_io_b
+050,window,CFA_L5ET_R,graph_area,2,1,050_io 050_io_b
+050,window,CFA_L5ET_R,injected_area,2,1,050_io 050_io_b
+050,window,CFA_L6CT_R,count,2,1,050_io 050_io_b
+050,window,CFA_L6CT_R,per_gid,2,1,050_io 050_io_b
+050,window,CFA_L6CT_R,events,2,1,050_io 050_io_b
+050,window,CFA_L6CT_R,graph_arrivals,2,1,050_io 050_io_b
+050,window,CFA_L6CT_R,graph_area,2,1,050_io 050_io_b
+050,window,CFA_L6CT_R,injected_area,2,1,050_io 050_io_b
+050,window,CFA_I_R,count,2,1,050_io 050_io_b
+050,window,CFA_I_R,per_gid,2,1,050_io 050_io_b
+050,window,CFA_I_R,events,2,1,050_io 050_io_b
+050,window,CFA_I_R,graph_arrivals,2,1,050_io 050_io_b
+050,window,CFA_I_R,graph_area,2,1,050_io 050_io_b
+050,window,CFA_I_R,injected_area,2,1,050_io 050_io_b
+050,window,SpIN,count,2,1,050_io 050_io_b
+050,window,SpIN,per_gid,2,1,050_io 050_io_b
+050,window,SpIN,events,2,1,050_io 050_io_b
+050,window,SpIN,graph_arrivals,2,1,050_io 050_io_b
+050,window,SpIN,graph_area,2,1,050_io 050_io_b
+050,window,SpIN,injected_area,2,1,050_io 050_io_b
+050,window,MN,count,2,1,050_io 050_io_b
+050,window,MN,per_gid,2,1,050_io 050_io_b
+050,window,MN,events,2,1,050_io 050_io_b
+050,window,MN,graph_arrivals,2,1,050_io 050_io_b
+050,window,MN,graph_area,2,1,050_io 050_io_b
+050,window,MN,injected_area,2,1,050_io 050_io_b
+050,window,Ia,count,2,1,050_io 050_io_b
+050,window,Ia,per_gid,2,1,050_io 050_io_b
+050,window,Ia,events,2,1,050_io 050_io_b
+050,window,Ia,graph_arrivals,2,1,050_io 050_io_b
+050,window,Ia,graph_area,2,1,050_io 050_io_b
+050,window,Ia,injected_area,2,1,050_io 050_io_b
+050,window,Skin,count,2,1,050_io 050_io_b
+050,window,Skin,per_gid,2,1,050_io 050_io_b
+050,window,Skin,events,2,1,050_io 050_io_b
+050,window,Skin,graph_arrivals,2,1,050_io 050_io_b
+050,window,Skin,graph_area,2,1,050_io 050_io_b
+050,window,Skin,injected_area,2,1,050_io 050_io_b
+050,window,total,count,2,1,050_io 050_io_b
+050,window,total,per_gid,2,1,050_io 050_io_b
+050,window,total,events,2,2,050_io | 050_io_b
+050,window,total,terminal,2,1,050_io 050_io_b
+050,window,total,graph_arrivals,2,2,050_io | 050_io_b
+050,window,total,graph_area,2,2,050_io | 050_io_b
+050,window,total,injected_area,2,2,050_io | 050_io_b
+025,full,MF_L,count,2,1,025_io 025_io_b
+025,full,MF_L,per_gid,2,1,025_io 025_io_b
+025,full,MF_L,events,2,1,025_io 025_io_b
+025,full,Granule_L,count,2,1,025_io 025_io_b
+025,full,Granule_L,per_gid,2,1,025_io 025_io_b
+025,full,Granule_L,events,2,1,025_io 025_io_b
+025,full,Golgi_L,count,2,1,025_io 025_io_b
+025,full,Golgi_L,per_gid,2,1,025_io 025_io_b
+025,full,Golgi_L,events,2,1,025_io 025_io_b
+025,full,Basket_L,count,2,1,025_io 025_io_b
+025,full,Basket_L,per_gid,2,1,025_io 025_io_b
+025,full,Basket_L,events,2,1,025_io 025_io_b
+025,full,Stellate_L,count,2,1,025_io 025_io_b
+025,full,Stellate_L,per_gid,2,1,025_io 025_io_b
+025,full,Stellate_L,events,2,1,025_io 025_io_b
+025,full,PC_L,count,2,1,025_io 025_io_b
+025,full,PC_L,per_gid,2,1,025_io 025_io_b
+025,full,PC_L,events,2,2,025_io | 025_io_b
+025,full,Lat_E_L,count,2,1,025_io 025_io_b
+025,full,Lat_E_L,per_gid,2,1,025_io 025_io_b
+025,full,Lat_E_L,events,2,1,025_io 025_io_b
+025,full,Lat_I_local_L,count,2,1,025_io 025_io_b
+025,full,Lat_I_local_L,per_gid,2,1,025_io 025_io_b
+025,full,Lat_I_local_L,events,2,2,025_io | 025_io_b
+025,full,Lat_I_NO_L,count,2,1,025_io 025_io_b
+025,full,Lat_I_NO_L,per_gid,2,1,025_io 025_io_b
+025,full,Lat_I_NO_L,events,2,2,025_io | 025_io_b
+025,full,IO_L,count,2,1,025_io 025_io_b
+025,full,IO_L,per_gid,2,1,025_io 025_io_b
+025,full,IO_L,events,2,2,025_io | 025_io_b
+025,full,IPN_L,count,2,1,025_io 025_io_b
+025,full,IPN_L,per_gid,2,1,025_io 025_io_b
+025,full,IPN_L,events,2,1,025_io 025_io_b
+025,full,RF_BS,count,2,1,025_io 025_io_b
+025,full,RF_BS,per_gid,2,1,025_io 025_io_b
+025,full,RF_BS,events,2,1,025_io 025_io_b
+025,full,VL_R,count,2,1,025_io 025_io_b
+025,full,VL_R,per_gid,2,1,025_io 025_io_b
+025,full,VL_R,events,2,1,025_io 025_io_b
+025,full,TRN_R,count,2,1,025_io 025_io_b
+025,full,TRN_R,per_gid,2,1,025_io 025_io_b
+025,full,TRN_R,events,2,1,025_io 025_io_b
+025,full,CFA_L23E_R,count,2,1,025_io 025_io_b
+025,full,CFA_L23E_R,per_gid,2,1,025_io 025_io_b
+025,full,CFA_L23E_R,events,2,1,025_io 025_io_b
+025,full,CFA_L5ET_R,count,2,1,025_io 025_io_b
+025,full,CFA_L5ET_R,per_gid,2,1,025_io 025_io_b
+025,full,CFA_L5ET_R,events,2,1,025_io 025_io_b
+025,full,CFA_L6CT_R,count,2,1,025_io 025_io_b
+025,full,CFA_L6CT_R,per_gid,2,1,025_io 025_io_b
+025,full,CFA_L6CT_R,events,2,1,025_io 025_io_b
+025,full,CFA_I_R,count,2,1,025_io 025_io_b
+025,full,CFA_I_R,per_gid,2,1,025_io 025_io_b
+025,full,CFA_I_R,events,2,1,025_io 025_io_b
+025,full,SpIN,count,2,1,025_io 025_io_b
+025,full,SpIN,per_gid,2,1,025_io 025_io_b
+025,full,SpIN,events,2,1,025_io 025_io_b
+025,full,MN,count,2,1,025_io 025_io_b
+025,full,MN,per_gid,2,1,025_io 025_io_b
+025,full,MN,events,2,1,025_io 025_io_b
+025,full,Ia,count,2,1,025_io 025_io_b
+025,full,Ia,per_gid,2,1,025_io 025_io_b
+025,full,Ia,events,2,1,025_io 025_io_b
+025,full,Skin,count,2,1,025_io 025_io_b
+025,full,Skin,per_gid,2,1,025_io 025_io_b
+025,full,Skin,events,2,1,025_io 025_io_b
+025,full,total,count,2,1,025_io 025_io_b
+025,full,total,per_gid,2,1,025_io 025_io_b
+025,full,total,events,2,2,025_io | 025_io_b
+025,full,total,terminal,2,1,025_io 025_io_b
+025,window,MF_L,count,2,1,025_io 025_io_b
+025,window,MF_L,per_gid,2,1,025_io 025_io_b
+025,window,MF_L,events,2,1,025_io 025_io_b
+025,window,MF_L,graph_arrivals,2,1,025_io 025_io_b
+025,window,MF_L,graph_area,2,1,025_io 025_io_b
+025,window,MF_L,injected_area,2,1,025_io 025_io_b
+025,window,Granule_L,count,2,1,025_io 025_io_b
+025,window,Granule_L,per_gid,2,1,025_io 025_io_b
+025,window,Granule_L,events,2,1,025_io 025_io_b
+025,window,Granule_L,graph_arrivals,2,1,025_io 025_io_b
+025,window,Granule_L,graph_area,2,1,025_io 025_io_b
+025,window,Granule_L,injected_area,2,1,025_io 025_io_b
+025,window,Golgi_L,count,2,1,025_io 025_io_b
+025,window,Golgi_L,per_gid,2,1,025_io 025_io_b
+025,window,Golgi_L,events,2,1,025_io 025_io_b
+025,window,Golgi_L,graph_arrivals,2,1,025_io 025_io_b
+025,window,Golgi_L,graph_area,2,1,025_io 025_io_b
+025,window,Golgi_L,injected_area,2,1,025_io 025_io_b
+025,window,Basket_L,count,2,1,025_io 025_io_b
+025,window,Basket_L,per_gid,2,1,025_io 025_io_b
+025,window,Basket_L,events,2,1,025_io 025_io_b
+025,window,Basket_L,graph_arrivals,2,1,025_io 025_io_b
+025,window,Basket_L,graph_area,2,1,025_io 025_io_b
+025,window,Basket_L,injected_area,2,1,025_io 025_io_b
+025,window,Stellate_L,count,2,1,025_io 025_io_b
+025,window,Stellate_L,per_gid,2,1,025_io 025_io_b
+025,window,Stellate_L,events,2,1,025_io 025_io_b
+025,window,Stellate_L,graph_arrivals,2,1,025_io 025_io_b
+025,window,Stellate_L,graph_area,2,1,025_io 025_io_b
+025,window,Stellate_L,injected_area,2,1,025_io 025_io_b
+025,window,PC_L,count,2,1,025_io 025_io_b
+025,window,PC_L,per_gid,2,1,025_io 025_io_b
+025,window,PC_L,events,2,2,025_io | 025_io_b
+025,window,PC_L,graph_arrivals,2,1,025_io 025_io_b
+025,window,PC_L,graph_area,2,2,025_io | 025_io_b
+025,window,PC_L,injected_area,2,1,025_io 025_io_b
+025,window,Lat_E_L,count,2,1,025_io 025_io_b
+025,window,Lat_E_L,per_gid,2,1,025_io 025_io_b
+025,window,Lat_E_L,events,2,1,025_io 025_io_b
+025,window,Lat_E_L,graph_arrivals,2,2,025_io | 025_io_b
+025,window,Lat_E_L,graph_area,2,2,025_io | 025_io_b
+025,window,Lat_E_L,injected_area,2,1,025_io 025_io_b
+025,window,Lat_I_local_L,count,2,1,025_io 025_io_b
+025,window,Lat_I_local_L,per_gid,2,1,025_io 025_io_b
+025,window,Lat_I_local_L,events,2,2,025_io | 025_io_b
+025,window,Lat_I_local_L,graph_arrivals,2,2,025_io | 025_io_b
+025,window,Lat_I_local_L,graph_area,2,2,025_io | 025_io_b
+025,window,Lat_I_local_L,injected_area,2,1,025_io 025_io_b
+025,window,Lat_I_NO_L,count,2,1,025_io 025_io_b
+025,window,Lat_I_NO_L,per_gid,2,1,025_io 025_io_b
+025,window,Lat_I_NO_L,events,2,2,025_io | 025_io_b
+025,window,Lat_I_NO_L,graph_arrivals,2,2,025_io | 025_io_b
+025,window,Lat_I_NO_L,graph_area,2,2,025_io | 025_io_b
+025,window,Lat_I_NO_L,injected_area,2,1,025_io 025_io_b
+025,window,IO_L,count,2,1,025_io 025_io_b
+025,window,IO_L,per_gid,2,1,025_io 025_io_b
+025,window,IO_L,events,2,2,025_io | 025_io_b
+025,window,IO_L,graph_arrivals,2,2,025_io | 025_io_b
+025,window,IO_L,graph_area,2,2,025_io | 025_io_b
+025,window,IO_L,injected_area,2,2,025_io | 025_io_b
+025,window,IPN_L,count,2,1,025_io 025_io_b
+025,window,IPN_L,per_gid,2,1,025_io 025_io_b
+025,window,IPN_L,events,2,1,025_io 025_io_b
+025,window,IPN_L,graph_arrivals,2,1,025_io 025_io_b
+025,window,IPN_L,graph_area,2,1,025_io 025_io_b
+025,window,IPN_L,injected_area,2,1,025_io 025_io_b
+025,window,RF_BS,count,2,1,025_io 025_io_b
+025,window,RF_BS,per_gid,2,1,025_io 025_io_b
+025,window,RF_BS,events,2,1,025_io 025_io_b
+025,window,RF_BS,graph_arrivals,2,1,025_io 025_io_b
+025,window,RF_BS,graph_area,2,1,025_io 025_io_b
+025,window,RF_BS,injected_area,2,1,025_io 025_io_b
+025,window,VL_R,count,2,1,025_io 025_io_b
+025,window,VL_R,per_gid,2,1,025_io 025_io_b
+025,window,VL_R,events,2,1,025_io 025_io_b
+025,window,VL_R,graph_arrivals,2,1,025_io 025_io_b
+025,window,VL_R,graph_area,2,1,025_io 025_io_b
+025,window,VL_R,injected_area,2,1,025_io 025_io_b
+025,window,TRN_R,count,2,1,025_io 025_io_b
+025,window,TRN_R,per_gid,2,1,025_io 025_io_b
+025,window,TRN_R,events,2,1,025_io 025_io_b
+025,window,TRN_R,graph_arrivals,2,1,025_io 025_io_b
+025,window,TRN_R,graph_area,2,1,025_io 025_io_b
+025,window,TRN_R,injected_area,2,1,025_io 025_io_b
+025,window,CFA_L23E_R,count,2,1,025_io 025_io_b
+025,window,CFA_L23E_R,per_gid,2,1,025_io 025_io_b
+025,window,CFA_L23E_R,events,2,1,025_io 025_io_b
+025,window,CFA_L23E_R,graph_arrivals,2,1,025_io 025_io_b
+025,window,CFA_L23E_R,graph_area,2,1,025_io 025_io_b
+025,window,CFA_L23E_R,injected_area,2,1,025_io 025_io_b
+025,window,CFA_L5ET_R,count,2,1,025_io 025_io_b
+025,window,CFA_L5ET_R,per_gid,2,1,025_io 025_io_b
+025,window,CFA_L5ET_R,events,2,1,025_io 025_io_b
+025,window,CFA_L5ET_R,graph_arrivals,2,1,025_io 025_io_b
+025,window,CFA_L5ET_R,graph_area,2,1,025_io 025_io_b
+025,window,CFA_L5ET_R,injected_area,2,1,025_io 025_io_b
+025,window,CFA_L6CT_R,count,2,1,025_io 025_io_b
+025,window,CFA_L6CT_R,per_gid,2,1,025_io 025_io_b
+025,window,CFA_L6CT_R,events,2,1,025_io 025_io_b
+025,window,CFA_L6CT_R,graph_arrivals,2,1,025_io 025_io_b
+025,window,CFA_L6CT_R,graph_area,2,1,025_io 025_io_b
+025,window,CFA_L6CT_R,injected_area,2,1,025_io 025_io_b
+025,window,CFA_I_R,count,2,1,025_io 025_io_b
+025,window,CFA_I_R,per_gid,2,1,025_io 025_io_b
+025,window,CFA_I_R,events,2,1,025_io 025_io_b
+025,window,CFA_I_R,graph_arrivals,2,1,025_io 025_io_b
+025,window,CFA_I_R,graph_area,2,1,025_io 025_io_b
+025,window,CFA_I_R,injected_area,2,1,025_io 025_io_b
+025,window,SpIN,count,2,1,025_io 025_io_b
+025,window,SpIN,per_gid,2,1,025_io 025_io_b
+025,window,SpIN,events,2,1,025_io 025_io_b
+025,window,SpIN,graph_arrivals,2,1,025_io 025_io_b
+025,window,SpIN,graph_area,2,1,025_io 025_io_b
+025,window,SpIN,injected_area,2,1,025_io 025_io_b
+025,window,MN,count,2,1,025_io 025_io_b
+025,window,MN,per_gid,2,1,025_io 025_io_b
+025,window,MN,events,2,1,025_io 025_io_b
+025,window,MN,graph_arrivals,2,1,025_io 025_io_b
+025,window,MN,graph_area,2,1,025_io 025_io_b
+025,window,MN,injected_area,2,1,025_io 025_io_b
+025,window,Ia,count,2,1,025_io 025_io_b
+025,window,Ia,per_gid,2,1,025_io 025_io_b
+025,window,Ia,events,2,1,025_io 025_io_b
+025,window,Ia,graph_arrivals,2,1,025_io 025_io_b
+025,window,Ia,graph_area,2,1,025_io 025_io_b
+025,window,Ia,injected_area,2,1,025_io 025_io_b
+025,window,Skin,count,2,1,025_io 025_io_b
+025,window,Skin,per_gid,2,1,025_io 025_io_b
+025,window,Skin,events,2,1,025_io 025_io_b
+025,window,Skin,graph_arrivals,2,1,025_io 025_io_b
+025,window,Skin,graph_area,2,1,025_io 025_io_b
+025,window,Skin,injected_area,2,1,025_io 025_io_b
+025,window,total,count,2,1,025_io 025_io_b
+025,window,total,per_gid,2,1,025_io 025_io_b
+025,window,total,events,2,2,025_io | 025_io_b
+025,window,total,terminal,2,1,025_io 025_io_b
+025,window,total,graph_arrivals,2,2,025_io | 025_io_b
+025,window,total,graph_area,2,2,025_io | 025_io_b
+025,window,total,injected_area,2,2,025_io | 025_io_b
