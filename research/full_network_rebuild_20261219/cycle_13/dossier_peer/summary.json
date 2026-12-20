@@ -1,0 +1,62 @@
+{
+  "biological_validation": false,
+  "boundary_accepted": [
+    "cross_owner_same_component",
+    "cross_current_payloads",
+    "same_source_new_unit",
+    "wrong_top_digest",
+    "unrelated_top_record",
+    "incompatible_roster_policy",
+    "held_unit_failed",
+    "listed_subject_without_measurements",
+    "threshold_no_active_method",
+    "cross_prep_two_nominally_valid_protocols"
+  ],
+  "checks": {
+    "boundary": 11,
+    "negative": 80,
+    "positive": 11
+  },
+  "commit": "95470755ace4da969eff6d593588e892b03bad81",
+  "main_receipt": {
+    "animal_effect_estimated": false,
+    "automatic_activation": false,
+    "biological_validation": false,
+    "disease_status": "unparameterized_neutral",
+    "dossier_sha256": "d7774f2c9712be1b8a1321debfa53f3fa5d11c1d4cbfb5e184ca4e079169f74d",
+    "evidence_label": "synthetic",
+    "holdout_ids": 1,
+    "holdout_outcomes_read": false,
+    "measurement_rows": 7,
+    "measurement_values_verified": false,
+    "missing": [
+      "disease_stage",
+      "subtype",
+      "training_age"
+    ],
+    "original_payloads_verified": false,
+    "runtime_profile": "SCA_unspecified",
+    "scope": "declared_metadata_only",
+    "status": "synthetic_interface_only",
+    "training_samples": 5,
+    "training_subjects": 1,
+    "training_units": 2
+  },
+  "negative_rejected": 80,
+  "network_runs": 0,
+  "passive_feature_units": {
+    "capacitance": "pF",
+    "input_resistance": "MOhm",
+    "tau": "ms"
+  },
+  "pending_template": "pending_metadata",
+  "registry_sha256": "5cfeb6d39a5bfac1767b2dcf119a68249032e4495fffe039a17a96d209dce3f2",
+  "rejected_api": 4,
+  "same_registry_roster_failure": [
+    "missing_held_recording",
+    "cross_prep_with_shared_policy"
+  ],
+  "source": "synthetic metadata only",
+  "source_payloads_opened_by_production": 0,
+  "unexpected": []
+}

@@ -1,0 +1,150 @@
+[
+  {
+    "case": "complete",
+    "inconsistencies_in_export_metadata": [],
+    "inventory_disagreements": {},
+    "top_digest_matches_locator": true
+  },
+  {
+    "case": "cross_owner_same_component",
+    "inconsistencies_in_export_metadata": [
+      [
+        "exc",
+        "animal_id",
+        "A",
+        "C"
+      ],
+      [
+        "exc",
+        "sample_id",
+        "exc",
+        "other_exc"
+      ]
+    ],
+    "inventory_disagreements": {
+      "exc": [
+        "source_sha256",
+        "original_sha256"
+      ]
+    },
+    "top_digest_matches_locator": true
+  },
+  {
+    "case": "cross_current_payloads",
+    "inconsistencies_in_export_metadata": [
+      [
+        "exc",
+        "component",
+        "EPSC",
+        "IPSC"
+      ],
+      [
+        "exc",
+        "unit_id",
+        "unit-b",
+        "Unit-B"
+      ],
+      [
+        "exc",
+        "sample_id",
+        "exc",
+        "inh"
+      ],
+      [
+        "inh",
+        "component",
+        "IPSC",
+        "EPSC"
+      ],
+      [
+        "inh",
+        "unit_id",
+        "Unit-B",
+        "unit-b"
+      ],
+      [
+        "inh",
+        "sample_id",
+        "inh",
+        "exc"
+      ]
+    ],
+    "inventory_disagreements": {
+      "exc": [
+        "source_sha256",
+        "original_sha256"
+      ],
+      "inh": [
+        "source_sha256",
+        "original_sha256"
+      ]
+    },
+    "top_digest_matches_locator": true
+  },
+  {
+    "case": "same_source_new_unit",
+    "inconsistencies_in_export_metadata": [
+      [
+        "fi",
+        "unit_id",
+        "unit-a-protocol-fi",
+        "ｕｎｉｔ－ａ"
+      ]
+    ],
+    "inventory_disagreements": {
+      "fi": [
+        "unit_id"
+      ]
+    },
+    "top_digest_matches_locator": true
+  },
+  {
+    "case": "wrong_top_digest",
+    "inconsistencies_in_export_metadata": [],
+    "inventory_disagreements": {},
+    "top_digest_matches_locator": false
+  },
+  {
+    "case": "unrelated_top_record",
+    "inconsistencies_in_export_metadata": [],
+    "inventory_disagreements": {
+      "exc": [
+        "not in declared inventory"
+      ],
+      "fi": [
+        "not in declared inventory"
+      ],
+      "inh": [
+        "not in declared inventory"
+      ],
+      "passive": [
+        "not in declared inventory"
+      ],
+      "threshold": [
+        "not in declared inventory"
+      ]
+    },
+    "top_digest_matches_locator": true
+  },
+  {
+    "case": "threshold_no_active_method",
+    "inconsistencies_in_export_metadata": [
+      [
+        "threshold_passive_only",
+        "active_firing_declared",
+        false,
+        "passive membrane only, no active firing protocol and no onset criterion"
+      ]
+    ],
+    "inventory_disagreements": {},
+    "top_digest_matches_locator": true
+  },
+  {
+    "case": "cross_prep_two_nominally_valid_protocols",
+    "dossier_prep": "terminal_slice",
+    "inconsistencies_in_export_metadata": [],
+    "inventory_disagreements": {},
+    "roster_prep": "in_vivo",
+    "top_digest_matches_locator": true
+  }
+]
