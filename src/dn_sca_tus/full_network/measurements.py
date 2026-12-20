@@ -126,7 +126,7 @@ class SpikePolicy:
 
     def validate_roster(self, registry):
         self.validate()
-        registry.exclude_holdout_payloads(self.detector_sha256)
+        registry.check_development_sources(self.detector_sha256)
         if self.preparation == "synthetic" and registry.cohort.evidence_label != "synthetic":
             raise ValueError("synthetic observations cannot be relabelled")
         if any(s.modality not in FILE_MODALITIES for s in registry.samples):

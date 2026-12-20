@@ -253,7 +253,7 @@ class Registry:
 
     def __post_init__(self):
         index, digests, units = {}, set(), set()
-        held_payloads = set()
+        held_payloads, prospective_payloads = set(), set()
         for sample in self.samples:
             if not isinstance(sample, Sample):
                 raise ValueError("expected Sample")
@@ -298,14 +298,20 @@ class Registry:
             digests.update((digest, original))
             if owner.split in HOLDOUTS:
                 held_payloads.update((digest, original))
+            elif owner.condition == "D_TUS":
+                prospective_payloads.update((digest, original))
         object.__setattr__(self, "samples", tuple(index.values()))
         object.__setattr__(self, "_index", MappingProxyType(index))
         object.__setattr__(self, "_held_payloads", frozenset(held_payloads))
+        object.__setattr__(self, "_prospective_payloads", frozenset(prospective_payloads))
 
-    def exclude_holdout_payloads(self, *digests: str) -> None:
+    def check_development_sources(self, *digests: str) -> None:
         """Check declared identities only. Derived or unregistered copies need external review."""
-        if self._held_payloads.intersection(_digest(value) for value in digests):
+        declared = {_digest(value) for value in digests}
+        if declared & self._held_payloads:
             raise ValueError("holdout payload reused in a development or algorithm role")
+        if declared & self._prospective_payloads:
+            raise ValueError("D_TUS payload forbidden during prospective development")
 
     @property
     def sha256(self) -> str:
@@ -444,7 +450,7 @@ def freeze_holdout(registry: Registry, *, ledger: Path, split: str,
     """
     animals = _holdout(registry, split)
     required = _required(registry, custody)
-    registry.exclude_holdout_payloads(model_sha256, preprocessing_sha256)
+    registry.check_development_sources(model_sha256, preprocessing_sha256)
     targets, names, predicted = {}, set(), {}
     for endpoint in endpoints:
         name = _key(endpoint.name)
@@ -581,7 +587,7 @@ def unblind_holdout(registry: Registry, *, ledger: Path, split: str,
     if (frozen.get("schema") != "animal-freeze/6" or frozen["split"] != split
             or frozen["registry_sha256"] != registry.sha256):
         raise ValueError("frozen registry or split mismatch")
-    registry.exclude_holdout_payloads(frozen["model_sha256"], frozen["preprocessing_sha256"])
+    registry.check_development_sources(frozen["model_sha256"], frozen["preprocessing_sha256"])
     endpoints = {name: Endpoint(**fields) for name, fields in frozen["endpoints"].items()}
     from .measurements import SpikePolicy, SealedSpikeFiles, _read_reserved_spikes
     policy=None

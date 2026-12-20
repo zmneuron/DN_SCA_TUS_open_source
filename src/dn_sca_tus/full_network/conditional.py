@@ -150,7 +150,7 @@ def freeze_inputs(registry: Registry, *, ledger: Path, custody: Custody,
         raise ValueError("invalid prediction seed")
     if type(measurement_policy) is not SpikePolicy:
         raise ValueError("spike measurement contract required")
-    registry.exclude_holdout_payloads(code_sha256, model_sha256, parameters_sha256, preprocessing_sha256)
+    registry.check_development_sources(code_sha256, model_sha256, parameters_sha256, preprocessing_sha256)
     measurement_policy.validate_roster(registry)
     endpoints = {e.name:asdict(e) for e in measurement_policy.endpoints(endpoint_names)}
     channels = tuple(channels)
@@ -171,7 +171,7 @@ def freeze_inputs(registry: Registry, *, ledger: Path, custody: Custody,
                 registry.resolve(s).original_sha256 == registry.resolve(s).source_sha256 for s in raw)):
             raise ValueError("need one distinct original per synaptic summary")
     _check_preprocessing(channels,rules,preprocessing_sha256)
-    registry.exclude_holdout_payloads(*(rule.acquisition_filter_sha256 for rule in rules))
+    registry.check_development_sources(*(rule.acquisition_filter_sha256 for rule in rules))
     pins, origin = stage_sources(registry,handoff,outcome_files=outcome_files,
                                  feature_files=feature_files,clamp_files=raw)
     plan = {
@@ -211,7 +211,7 @@ def _plan(ledger, custody, registry, digest):
         raise ValueError("conditional plan, registry, custody or ledger changed")
     _match(ledger/PLAN, {"sha256":digest}, False)
     # Old, not-yet-opened plans must meet the same separation rule as newly created ones.
-    registry.exclude_holdout_payloads(
+    registry.check_development_sources(
         plan["measurement"]["settings"]["detector_sha256"], *(plan[k] for k in ALGORITHMS),
         *(rule["acquisition_filter_sha256"] for rule in plan.get("clamp_rules", ())))
     return plan
@@ -287,16 +287,18 @@ def issue_inputs(registry: Registry, *, ledger: Path, custody: Custody, plan_sha
         ensure_paths(originals,plan.get("clamp_pins",{}),location_only=True)
         if any((root/name).exists() for name in (ACCESS, ISSUED, BOUND, "inputs.failed.json","protocol.json")):
             raise ValueError("conditional inputs already attempted or locked")
-        write_once(root/ACCESS,{"plan_sha256":plan_sha256})
-    try:
-        ensure_paths(files,plan["feature_pins"])
-        ensure_paths(originals,plan.get("clamp_pins",{}))
+        # Resolve pure version/contract conflicts first. Reading a staged sample
+        # still requires the single-use marker, including failed data attempts.
         policy = SpikePolicy(**plan["measurement"]["settings"])
         channels = [Channel(**c) for c in plan["channels"]]
         rules = {r["component"]:clamp.ClampRule(**r) for r in plan.get("clamp_rules",())}
         _check_preprocessing(channels,tuple(rules.values()),plan["preprocessing_sha256"])
         if plan["input_verification"] != _levels((c.name for c in channels),bool(rules)):
             raise ValueError("inconsistent input verification")
+        write_once(root/ACCESS,{"plan_sha256":plan_sha256})
+    try:
+        ensure_paths(files,plan["feature_pins"])
+        ensure_paths(originals,plan.get("clamp_pins",{}))
         audits = {}
         tokens, values = {}, {}
         for owner, recordings in plan["records"].items():

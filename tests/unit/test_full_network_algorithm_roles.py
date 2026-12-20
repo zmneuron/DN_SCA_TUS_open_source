@@ -135,7 +135,7 @@ def test_previous_plan_conflict_detected_before_next_access(tmp_path,monkeypatch
     reg,opts,kw,files,_,outcomes = fixture(tmp_path)
     opts["parameters_sha256"]=reg.resolve("source-2-5").source_sha256
     with monkeypatch.context() as legacy:
-        legacy.setattr(Registry,"exclude_holdout_payloads",lambda *args:None,raising=False)
+        legacy.setattr(Registry,"check_development_sources",lambda *args:None)
         if position=="direct_unblind":
             args = ordinary(opts)
             args["model_sha256"]=opts["parameters_sha256"]
@@ -188,9 +188,9 @@ def test_training_hash_does_not_implicate_other_records():
     registry,_ = subtype()
     held = Sample("held","sim-reserve","spontaneous","synthetic",digest("observations"),"confirmed")
     both = registry.cohort.register([*registry.samples,held])
-    both.exclude_holdout_payloads(registry.samples[0].source_sha256)
+    both.check_development_sources(registry.samples[0].source_sha256)
     with pytest.raises(ValueError,match="holdout"):
-        both.exclude_holdout_payloads(held.source_sha256)
+        both.check_development_sources(held.source_sha256)
 
 @pytest.mark.parametrize("split",["train","pilot","calibration","internal_validation"])
 @pytest.mark.parametrize("identity",["source_sha256","original_sha256"])
