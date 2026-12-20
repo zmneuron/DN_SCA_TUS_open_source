@@ -1,0 +1,302 @@
+{
+  "commit": "68fd14ada9f6dbebb150927b7b98b989ba7d539d",
+  "work": "/tmp/dn-biostats-68fd14ad.GHhc3UEp/probes-0057htfo",
+  "status": "synthetic placeholders only; animal/public-neighbor used solely as test labels",
+  "tests": {
+    "shared_litter": {
+      "accepted": false,
+      "reason": "ValueError litter crosses splits"
+    },
+    "shared_alias": {
+      "accepted": false,
+      "reason": "ValueError duplicate animal ID or alias"
+    },
+    "dtus": {
+      "accepted": false,
+      "reason": "ValueError D_TUS outcomes forbidden during prospective development"
+    },
+    "same_cell": {
+      "accepted": false,
+      "reason": "ValueError duplicate independent unit; summarize technical repeats first"
+    },
+    "missing_unit": {
+      "accepted": false,
+      "reason": "ValueError a registered independent unit is required for biological samples"
+    },
+    "reused_original": {
+      "accepted": false,
+      "reason": "ValueError duplicate source payload or shared original"
+    },
+    "phantom": {
+      "accepted": false,
+      "reason": "ValueError phantom preparation cannot represent a biological recording"
+    },
+    "no_custody": {
+      "accepted": false,
+      "reason": "ValueError measured evidence needs a separate custodian"
+    },
+    "no_policy": {
+      "accepted": false,
+      "reason": "ValueError measured holdout requires a frozen measurement policy"
+    },
+    "mixed_fit": {
+      "accepted": false,
+      "reason": "ValueError mixed preparations across development uses"
+    },
+    "negative_prediction": {
+      "accepted": false,
+      "reason": "ValueError invalid negative endpoint"
+    },
+    "pending_7_columns": {
+      "accepted": false,
+      "reason": "ValueError invalid synaptic event access: a verified registry and sample are required"
+    },
+    "unregistered_manual": {
+      "accepted": false,
+      "reason": "ValueError event access requires a registered original"
+    },
+    "cohort_unregistered": {
+      "accepted": false,
+      "reason": "ValueError invalid synaptic event access: a verified registry and sample are required"
+    },
+    "same_cell_variants": {
+      "accepted": false,
+      "reason": "ValueError duplicate or unordered event on one recording"
+    },
+    "registered_event": {
+      "accepted": true,
+      "output": 1
+    },
+    "waveform_cohort_only": {
+      "accepted": false,
+      "reason": "ValueError non-synthetic waveforms require a sample and registry"
+    },
+    "normal_drive": {
+      "accepted": true,
+      "output": {
+        "trace": [
+          0.0,
+          -5.0
+        ],
+        "rebinned": true
+      }
+    },
+    "swapped_array_only": {
+      "accepted": false,
+      "reason": "ValueError current array or its SHA-256 digest is invalid"
+    },
+    "swapped_array_and_replay_hash": {
+      "accepted": false,
+      "reason": "ValueError replay differs from rebinning the registered original"
+    },
+    "swapped_metadata": {
+      "accepted": false,
+      "reason": "ValueError replay metadata differs from the registered original"
+    },
+    "synthetic_as_raw": {
+      "accepted": false,
+      "reason": "ValueError registry and original source are required for non-synthetic replay"
+    },
+    "arbitrary_negative_raw_outcome": {
+      "accepted": false,
+      "reason": "ValueError frozen spike policy requires sealed files",
+      "file_reads": 0
+    },
+    "valid_zero_and_qc": {
+      "accepted": true,
+      "output": {
+        "firing_rate_hz": [
+          {
+            "animal_id": "U",
+            "condition": "D_TUS",
+            "n_registered_samples": 2,
+            "n_eligible": 2,
+            "missing_reasons": {},
+            "observed": 50.0,
+            "prediction": 0.0,
+            "absolute_error": 50.0
+          },
+          {
+            "animal_id": "S",
+            "condition": "D_TUS",
+            "n_registered_samples": 1,
+            "n_eligible": 1,
+            "missing_reasons": {},
+            "observed": 0.0,
+            "prediction": 0.0,
+            "absolute_error": 0.0
+          },
+          {
+            "animal_id": "T",
+            "condition": "D_TUS",
+            "n_registered_samples": 1,
+            "n_eligible": 0,
+            "missing_reasons": {
+              "qc_failed": 1
+            },
+            "observed": null,
+            "prediction": 0.0,
+            "absolute_error": null
+          }
+        ],
+        "isi_cv": [
+          {
+            "animal_id": "U",
+            "condition": "D_TUS",
+            "n_registered_samples": 2,
+            "n_eligible": 1,
+            "missing_reasons": {
+              "silent": 1
+            },
+            "observed": 0.0,
+            "prediction": 0.0,
+            "absolute_error": 0.0
+          },
+          {
+            "animal_id": "S",
+            "condition": "D_TUS",
+            "n_registered_samples": 1,
+            "n_eligible": 0,
+            "missing_reasons": {
+              "silent": 1
+            },
+            "observed": null,
+            "prediction": 0.0,
+            "absolute_error": null
+          },
+          {
+            "animal_id": "T",
+            "condition": "D_TUS",
+            "n_registered_samples": 1,
+            "n_eligible": 0,
+            "missing_reasons": {
+              "qc_failed": 1
+            },
+            "observed": null,
+            "prediction": 0.0,
+            "absolute_error": null
+          }
+        ]
+      },
+      "file_reads": 4
+    },
+    "repeat_same": {
+      "accepted": false,
+      "reason": "ValueError ledger entry already exists for an attempted disclosure",
+      "file_reads": 0
+    },
+    "repeat_stale_score": {
+      "accepted": false,
+      "reason": "ValueError ledger entry already exists for an attempted disclosure",
+      "file_reads": 0
+    },
+    "repeat_copy": {
+      "accepted": false,
+      "reason": "ValueError unregistered ledger, custodian or split roster",
+      "file_reads": 0
+    },
+    "repeat_other_ledger_same_custody": {
+      "accepted": false,
+      "reason": "ValueError study ledger or protocol mismatch",
+      "file_reads": 0
+    },
+    "repeat_new_ledger_new_root": {
+      "accepted": true,
+      "output": {
+        "firing_rate_hz": [
+          {
+            "animal_id": "U",
+            "condition": "D_TUS",
+            "n_registered_samples": 2,
+            "n_eligible": 2,
+            "missing_reasons": {},
+            "observed": 50.0,
+            "prediction": 0.0,
+            "absolute_error": 50.0
+          },
+          {
+            "animal_id": "S",
+            "condition": "D_TUS",
+            "n_registered_samples": 1,
+            "n_eligible": 1,
+            "missing_reasons": {},
+            "observed": 0.0,
+            "prediction": 0.0,
+            "absolute_error": 0.0
+          },
+          {
+            "animal_id": "T",
+            "condition": "D_TUS",
+            "n_registered_samples": 1,
+            "n_eligible": 0,
+            "missing_reasons": {
+              "qc_failed": 1
+            },
+            "observed": null,
+            "prediction": 0.0,
+            "absolute_error": null
+          }
+        ],
+        "isi_cv": [
+          {
+            "animal_id": "U",
+            "condition": "D_TUS",
+            "n_registered_samples": 2,
+            "n_eligible": 1,
+            "missing_reasons": {
+              "silent": 1
+            },
+            "observed": 0.0,
+            "prediction": 0.0,
+            "absolute_error": 0.0
+          },
+          {
+            "animal_id": "S",
+            "condition": "D_TUS",
+            "n_registered_samples": 1,
+            "n_eligible": 0,
+            "missing_reasons": {
+              "silent": 1
+            },
+            "observed": null,
+            "prediction": 0.0,
+            "absolute_error": null
+          },
+          {
+            "animal_id": "T",
+            "condition": "D_TUS",
+            "n_registered_samples": 1,
+            "n_eligible": 0,
+            "missing_reasons": {
+              "qc_failed": 1
+            },
+            "observed": null,
+            "prediction": 0.0,
+            "absolute_error": null
+          }
+        ]
+      },
+      "file_reads": 4
+    },
+    "open_held_without_final_freeze": {
+      "accepted": false,
+      "reason": "ValueError all registered holdouts must be frozen before access",
+      "file_reads": 0
+    },
+    "open_final_before_held": {
+      "accepted": false,
+      "reason": "ValueError held_out scoring must succeed first",
+      "file_reads": 0
+    },
+    "open_held_after_joint": {
+      "accepted": true,
+      "output": 2.0,
+      "file_reads": 2
+    },
+    "open_final_after_held": {
+      "accepted": true,
+      "output": 2.0,
+      "file_reads": 2
+    }
+  }
+}

@@ -79,7 +79,7 @@ def main(folder):
     table(fixture/"animals.csv",ANIMAL_HEADER,animals)
     table(fixture/"samples.csv",SAMPLE_HEADER,samples)
     registry=load_registry(fixture/"animals.csv",fixture/"samples.csv",evidence_label="synthetic")
-    policy=SpikePolicy("synthetic","Lat","left","glutamatergic","cell_attached",33.,35.,0.,1000.,detector)
+    policy=SpikePolicy("synthetic","Lat","left","glutamatergic","cell_attached",33.,35.,0.,1000.,detector,sampling_rate_hz=20000.)
     args=dict(ledger=folder/"ledger", split="held_out",custody=Custody(folder/"protected","file-tests"))
     key=freeze_holdout(registry,**args,model_sha256=digest("constant zero synthetic comparator"),
                preprocessing_sha256=digest("none"),measurement_policy=policy,uses=(),endpoints=policy.endpoints(),

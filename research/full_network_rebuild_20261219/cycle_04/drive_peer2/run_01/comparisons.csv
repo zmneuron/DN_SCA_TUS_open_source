@@ -1,0 +1,11 @@
+left,right,same_grid,same_scheduled,same_external_block,same_external_expanded,same_raster,same_terminal,same_ports,same_behavior,max_port_diff
+baseline,native_pc,True,False,True,True,False,True,False,True,69990.0
+short_sham,short_pending,True,False,True,True,True,True,True,True,0.0
+short_pending,pending_flushed,False,True,False,False,False,True,False,True,24.0
+longer_sham,pending_flushed,True,False,True,True,True,True,False,True,20.0
+prf10_0.1,prf20_0.1,True,True,True,True,True,True,True,True,0.0
+prf10_0.025,prf20_0.025,True,False,True,True,True,True,False,True,35.0
+zero_exchange_half,zero_exchange_one,False,True,False,True,True,True,True,True,0.0
+zero_exchange_half,moving_exchange_half,True,True,True,True,True,True,True,True,0.0
+moving_exchange_half,moving_exchange_tenth,False,True,False,False,False,False,False,True,47489.0
+behavior_ms,behavior_s,True,True,True,True,True,True,True,False,0.0

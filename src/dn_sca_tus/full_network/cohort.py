@@ -567,6 +567,7 @@ def unblind_holdout(registry: Registry, *, ledger: Path, split: str,
         raise ValueError("cannot submit unrestricted measured outcomes")
     receipt = {"freeze_sha256": freeze_sha256, "split": split, "registry_sha256": registry.sha256,
                "evidence_label": registry.cohort.evidence_label, "animal_confirmatory": False,
+               "declared_origin": registry.cohort.evidence_label, "verified_origin": None,
                "biological_validation": False}
     with _ledger_guard(ledger, registry.sha256, initialize=False):
         from .conditional import verify_binding
@@ -577,7 +578,7 @@ def unblind_holdout(registry: Registry, *, ledger: Path, split: str,
             prediction_type=("conditional_on_independent_measurements"
                              if frozen["input_receipt_sha256"] else "no_conditional_inputs_declared"),
             input_receipt_sha256=frozen["input_receipt_sha256"],
-            acoustic_prediction_verified=False,
+            acoustic_prediction_verified=False, algorithm_execution_verified=False,
         )
         reserve(ledger, split, required, custody, freeze_sha256, receipt)
     try:

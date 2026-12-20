@@ -1,0 +1,72 @@
+{
+  "commit": "68fd14ada9f6dbebb150927b7b98b989ba7d539d",
+  "work": "/tmp/dn-biostats-68fd14ad.GHhc3UEp/probes-5sjjigaq",
+  "status": "synthetic placeholders only; animal/public-neighbor used solely as test labels",
+  "tests": {
+    "same_mouse_no_typo": {
+      "accepted": true,
+      "output": {
+        "mae": 50.0,
+        "n_registered": 1,
+        "n_estimable": 1,
+        "n_missing": 0,
+        "animals": [
+          {
+            "animal_id": "U",
+            "condition": "D_TUS",
+            "n_registered_samples": 2,
+            "n_eligible": 2,
+            "missing_reasons": {},
+            "observed": 50.0,
+            "prediction": 0.0,
+            "absolute_error": 50.0
+          }
+        ]
+      }
+    },
+    "same_mouse_typo": {
+      "accepted": true,
+      "output": {
+        "mae": 0.0,
+        "n_registered": 1,
+        "n_estimable": 1,
+        "n_missing": 0,
+        "animals": [
+          {
+            "animal_id": "U",
+            "condition": "D_TUS",
+            "n_registered_samples": 1,
+            "n_eligible": 1,
+            "missing_reasons": {},
+            "observed": 0.0,
+            "prediction": 0.0,
+            "absolute_error": 0.0
+          }
+        ]
+      }
+    },
+    "pause_literal_precision": {
+      "accepted": true,
+      "output": {
+        "exact_gaps": [
+          "100.000000000000001",
+          "99.999999999999999"
+        ],
+        "truth": 0.5,
+        "actual": 0.0,
+        "actual_time_fraction": 0.0
+      }
+    },
+    "declaration_without_algorithm_execution": {
+      "accepted": true,
+      "output": {
+        "mae": 2.0,
+        "predictor_executed": false,
+        "algorithm_execution_verified_in_binding": false,
+        "algorithm_execution_verified_in_score": "missing",
+        "evidence_label": "synthetic",
+        "biological_validation": false
+      }
+    }
+  }
+}

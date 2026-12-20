@@ -24,7 +24,7 @@ def h(value):
 
 def policy(**changes):
     return replace(SpikePolicy("terminal_slice","Lat","left","glutamatergic","cell_attached",
-                               33.,35.,0.,1000.,h("detector")), **changes)
+                               33.,35.,0.,1000.,h("detector"),sampling_rate_hz=20000.), **changes)
 
 
 def write_csv(path, fields, rows):
@@ -221,3 +221,41 @@ def test_decimal_boundaries_and_short_window():
 def test_bad_csv(wrong):
     with pytest.raises(ValueError):
         list(exact_rows(wrong.encode(),("a","b")))
+
+
+def test_mistyped_modality_cannot_exclude_recorded_cell(tmp_path):
+    fixture(tmp_path)
+    p=tmp_path/"samples.csv"
+    p.write_text(p.read_text().replace("spontaneous","spontaneuos",1))
+    with pytest.raises(ValueError):
+        load_registry(tmp_path/"animals.csv",p,evidence_label="synthetic")
+
+
+@pytest.mark.parametrize("field,value",[("sampling_rate_hz",0.5),("sampling_rate_hz",22000),
+       ("spike_times_ms_json","[9.951,9.96,100]"),("spike_times_ms_json","[0.001,0.002,5]")])
+def test_clock_frozen_and_duplicate_sample_slot_rejected(tmp_path,field,value):
+    def edit(i,row):
+        if i==0:
+            row[field]=value
+    r,files=fixture(tmp_path,mutate=edit)
+    with pytest.raises(ValueError):
+        unblind(tmp_path,r,files,freeze(tmp_path,r))
+
+
+def test_no_implicit_drop_of_outcome_subject(tmp_path):
+    r,files=fixture(tmp_path)
+    other=Animal("lost","l3","held_out","D_TUS","b")
+    bigger=Cohort((*r.cohort.animals,other)).register(r.samples)
+    with pytest.raises(ValueError):
+        freeze(tmp_path,bigger)
+
+
+@pytest.mark.parametrize("text,expected",[("[28.1,128.100000000000001,228.1]",.5),
+                                             ("[28.1,128.1,228.1]",0.)])
+def test_literal_precision_at_the_pause_boundary(tmp_path,text,expected):
+    def edit(i,row):
+        row["spike_times_ms_json"]=text
+    r,files=fixture(tmp_path,mutate=edit)
+    score=unblind(tmp_path,r,files,freeze(tmp_path,r))
+    assert score["endpoints"]["long_pause_fraction"]["animals"][0]["observed"]==expected
+    assert score["endpoints"]["long_pause_time_fraction"]["animals"][0]["observed"]==pytest.approx(expected)

@@ -1,0 +1,391 @@
+{
+  "commit": "68fd14ada9f6dbebb150927b7b98b989ba7d539d",
+  "work": "/tmp/dn-biostats-68fd14ad.GHhc3UEp/probes-_gs4gkjz",
+  "status": "synthetic placeholders only; animal/public-neighbor used solely as test labels",
+  "tests": {
+    "baseline": {
+      "accepted": true,
+      "output": {
+        "packet_fields": [
+          "schema",
+          "seed",
+          "artifacts",
+          "units",
+          "targets",
+          "rows"
+        ],
+        "scores": {
+          "held_out": {
+            "observed": [
+              4.0,
+              0.0
+            ],
+            "pred": [
+              5.0,
+              7.0
+            ],
+            "mae": 4.0,
+            "D_TUS_MAE": 1.0,
+            "n": 2
+          },
+          "final_confirmatory": {
+            "observed": [
+              3.0,
+              1.0
+            ],
+            "pred": [
+              9.0,
+              11.0
+            ],
+            "mae": 8.0,
+            "D_TUS_MAE": 6.0,
+            "n": 2
+          }
+        },
+        "receipt": {
+          "evidence_label": "synthetic",
+          "animal_confirmatory": false,
+          "biological_validation": false,
+          "prediction_type": "conditional_on_independent_measurements",
+          "external_custody_verified": false
+        }
+      }
+    },
+    "swap_before_seal": {
+      "accepted": true,
+      "output": {
+        "packet_fields": [
+          "schema",
+          "seed",
+          "artifacts",
+          "units",
+          "targets",
+          "rows"
+        ],
+        "scores": {
+          "held_out": {
+            "observed": [
+              4.0,
+              0.0
+            ],
+            "pred": [
+              11.0,
+              7.0
+            ],
+            "mae": 7.0,
+            "D_TUS_MAE": 7.0,
+            "n": 2
+          },
+          "final_confirmatory": {
+            "observed": [
+              3.0,
+              1.0
+            ],
+            "pred": [
+              9.0,
+              5.0
+            ],
+            "mae": 5.0,
+            "D_TUS_MAE": 6.0,
+            "n": 2
+          }
+        },
+        "receipt": {
+          "evidence_label": "synthetic",
+          "animal_confirmatory": false,
+          "biological_validation": false,
+          "prediction_type": "conditional_on_independent_measurements",
+          "external_custody_verified": false
+        }
+      }
+    },
+    "sampling_rate": {
+      "accepted": true,
+      "output": {
+        "packet_fields": [
+          "schema",
+          "seed",
+          "artifacts",
+          "units",
+          "targets",
+          "rows"
+        ],
+        "scores": {
+          "held_out": {
+            "observed": [
+              4.0,
+              0.0
+            ],
+            "pred": [
+              5.0,
+              7.0
+            ],
+            "mae": 4.0,
+            "D_TUS_MAE": 1.0,
+            "n": 2
+          },
+          "final_confirmatory": {
+            "observed": [
+              3.0,
+              1.0
+            ],
+            "pred": [
+              9.0,
+              11.0
+            ],
+            "mae": 8.0,
+            "D_TUS_MAE": 6.0,
+            "n": 2
+          }
+        },
+        "receipt": {
+          "evidence_label": "synthetic",
+          "animal_confirmatory": false,
+          "biological_validation": false,
+          "prediction_type": "conditional_on_independent_measurements",
+          "external_custody_verified": false
+        }
+      }
+    },
+    "bad_iei_cv": {
+      "accepted": true,
+      "output": {
+        "packet_fields": [
+          "schema",
+          "seed",
+          "artifacts",
+          "units",
+          "targets",
+          "rows"
+        ],
+        "scores": {
+          "held_out": {
+            "observed": [
+              4.0,
+              0.0
+            ],
+            "pred": [
+              1000.0,
+              1000.0
+            ],
+            "mae": 998.0,
+            "D_TUS_MAE": 996.0,
+            "n": 2
+          },
+          "final_confirmatory": {
+            "observed": [
+              3.0,
+              1.0
+            ],
+            "pred": [
+              1000.0,
+              1000.0
+            ],
+            "mae": 998.0,
+            "D_TUS_MAE": 997.0,
+            "n": 2
+          }
+        },
+        "receipt": {
+          "evidence_label": "synthetic",
+          "animal_confirmatory": false,
+          "biological_validation": false,
+          "prediction_type": "conditional_on_independent_measurements",
+          "external_custody_verified": false
+        }
+      }
+    },
+    "missing_count_cv": {
+      "accepted": true,
+      "output": {
+        "packet_fields": [
+          "schema",
+          "seed",
+          "artifacts",
+          "units",
+          "targets",
+          "rows"
+        ],
+        "scores": {
+          "held_out": {
+            "observed": [
+              4.0,
+              0.0
+            ],
+            "pred": [
+              1000.0,
+              1000.0
+            ],
+            "mae": 998.0,
+            "D_TUS_MAE": 996.0,
+            "n": 2
+          },
+          "final_confirmatory": {
+            "observed": [
+              3.0,
+              1.0
+            ],
+            "pred": [
+              1000.0,
+              1000.0
+            ],
+            "mae": 998.0,
+            "D_TUS_MAE": 997.0,
+            "n": 2
+          }
+        },
+        "receipt": {
+          "evidence_label": "synthetic",
+          "animal_confirmatory": false,
+          "biological_validation": false,
+          "prediction_type": "conditional_on_independent_measurements",
+          "external_custody_verified": false
+        }
+      }
+    },
+    "excluded_by_typo": {
+      "accepted": true,
+      "output": {
+        "packet_fields": [
+          "schema",
+          "seed",
+          "artifacts",
+          "units",
+          "targets",
+          "rows"
+        ],
+        "scores": {
+          "held_out": {
+            "observed": [
+              null,
+              0.0
+            ],
+            "pred": [
+              5.0,
+              7.0
+            ],
+            "mae": 7.0,
+            "D_TUS_MAE": null,
+            "n": 1
+          },
+          "final_confirmatory": {
+            "observed": [
+              3.0,
+              1.0
+            ],
+            "pred": [
+              9.0,
+              11.0
+            ],
+            "mae": 8.0,
+            "D_TUS_MAE": 6.0,
+            "n": 2
+          }
+        },
+        "receipt": {
+          "evidence_label": "synthetic",
+          "animal_confirmatory": false,
+          "biological_validation": false,
+          "prediction_type": "conditional_on_independent_measurements",
+          "external_custody_verified": false
+        }
+      }
+    },
+    "identical_cell": {
+      "accepted": true,
+      "output": {
+        "packet_fields": [
+          "schema",
+          "seed",
+          "artifacts",
+          "units",
+          "targets",
+          "rows"
+        ],
+        "scores": {
+          "held_out": {
+            "observed": [
+              4.0,
+              0.0
+            ],
+            "pred": [
+              5.0,
+              7.0
+            ],
+            "mae": 4.0,
+            "D_TUS_MAE": 1.0,
+            "n": 2
+          },
+          "final_confirmatory": {
+            "observed": [
+              3.0,
+              1.0
+            ],
+            "pred": [
+              9.0,
+              11.0
+            ],
+            "mae": 8.0,
+            "D_TUS_MAE": 6.0,
+            "n": 2
+          }
+        },
+        "receipt": {
+          "evidence_label": "synthetic",
+          "animal_confirmatory": false,
+          "biological_validation": false,
+          "prediction_type": "conditional_on_independent_measurements",
+          "external_custody_verified": false
+        }
+      }
+    },
+    "metadata_upgrade": {
+      "accepted": true,
+      "output": {
+        "packet_fields": [
+          "schema",
+          "seed",
+          "artifacts",
+          "units",
+          "targets",
+          "rows"
+        ],
+        "scores": {
+          "held_out": {
+            "observed": [
+              4.0,
+              0.0
+            ],
+            "pred": [
+              5.0,
+              7.0
+            ],
+            "mae": 4.0,
+            "D_TUS_MAE": 1.0,
+            "n": 2
+          },
+          "final_confirmatory": {
+            "observed": [
+              3.0,
+              1.0
+            ],
+            "pred": [
+              9.0,
+              11.0
+            ],
+            "mae": 8.0,
+            "D_TUS_MAE": 6.0,
+            "n": 2
+          }
+        },
+        "receipt": {
+          "evidence_label": "animal",
+          "animal_confirmatory": false,
+          "biological_validation": false,
+          "prediction_type": "conditional_on_independent_measurements",
+          "external_custody_verified": false
+        }
+      }
+    }
+  }
+}

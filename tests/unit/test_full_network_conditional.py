@@ -63,7 +63,9 @@ def test_blinded_rows_are_the_only_predictor_input(tmp_path,monkeypatch):
     r,opts,kw,files,artifacts,outcomes=prepare(tmp_path)
     calls=access_log(monkeypatch,{path for f in outcomes.values() for path in f.files.values()})
     packet=issue_inputs(r,**kw,files=files)
-    assert set(packet)=={"schema","targets","units","rows","artifacts","seed"}
+    assert set(packet)=={"schema","targets","units","rows","artifacts","seed",
+                         "declared_origin","verified_origin","biological_validation","algorithm_execution_verified"}
+    assert packet["declared_origin"]=="synthetic" and packet["verified_origin"] is None
     assert len(packet["rows"])==4 and list(packet["rows"])==sorted(packet["rows"])
     assert all(len(k)==32 and int(k,16)>=0 for k in packet["rows"])
     assert sorted(row["EPSC.event_rate"] for row in packet["rows"].values())==[3,4,5,6]
@@ -95,9 +97,9 @@ def test_blinded_rows_are_the_only_predictor_input(tmp_path,monkeypatch):
                                  "recovery","dose","pathway","disease","animal_id","batch","seed"])
 def test_no_foreign_predictors(name):
     with pytest.raises(ValueError):
-        Channel("EPSC",(name,),1000,-60)
+        Channel("EPSC",(name,),1000,-60,sampling_rate_hz=20000)
     with pytest.raises(ValueError):
-        Channel("passive",(name,),1000)
+        Channel("passive",(name,),1000,sampling_rate_hz=20000)
 
 
 @pytest.mark.parametrize("key,value",[
@@ -205,3 +207,93 @@ def test_post_freeze_tampering_blocks_before_disclosure(tmp_path,monkeypatch,fil
 def test_locked_template_columns():
     with Path("models/full_network/animal_data_templates/conditional.csv").open() as f:
         assert tuple(f.read().strip().split(","))==FEATURE_HEADER
+
+
+def test_mapping_changed_after_issue_before_return(tmp_path):
+    r,_,kw,files,artifacts,_=prepare(tmp_path)
+    packet=issue_inputs(r,**kw,files=files)
+    response=execute(packet,artifacts)
+    path=kw["custody"].location/ISSUED
+    x=json.loads(path.read_bytes())
+    a,b=[next(k for k,v in x["mapping"].items() if v==target) for target in ("BLIND-0","BLIND-3")]
+    x["mapping"][a],x["mapping"][b]=x["mapping"][b],x["mapping"][a]
+    path.write_text(json.dumps(x,sort_keys=True,separators=(",",":")))
+    with pytest.raises(ValueError):
+        seal_predictions(r,**kw,response=response)
+    assert not (kw["ledger"]/"held_out.freeze.json").exists()
+
+
+def test_same_cell_cannot_be_both_feature_and_target(tmp_path):
+    r,opts,shared,*_=fixture(tmp_path)
+    bad=r.cohort.register(tuple(replace(s,unit_id="cell-0") if s.sample_id=="source-0-5" else s
+                             for s in r.samples))
+    with pytest.raises(ValueError):
+        freeze_inputs(bad,**shared,**opts)
+
+
+@pytest.mark.parametrize("include_rate",[True,False])
+def test_iei_cv_cannot_exceed_its_positive_sample_bound(tmp_path,include_rate):
+    def edit(i,n,rows):
+        if n<3:
+            rows[0]["value"]=3
+            rows[1].update(feature="iei_cv",unit="1",value=1000)
+            for row in rows:
+                if "event_count" in row:
+                    row["event_count"]=3
+            if not include_rate:
+                rows.pop(0)
+    r,opts,shared,files,*_=fixture(tmp_path,edit=edit)
+    ch=replace(opts["channels"][0],features=("event_rate","iei_cv") if include_rate else ("iei_cv",))
+    opts["channels"]=(ch,*opts["channels"][1:])
+    plan=freeze_inputs(r,**shared,**opts)
+    with pytest.raises(ValueError):
+        issue_inputs(r,**shared,files=files,plan_sha256=plan)
+
+
+@pytest.mark.parametrize("change",["count","rate","convention","no_count","slot_conflict"])
+def test_channel_count_and_sample_provenance(tmp_path,change):
+    def edit(i,n,rows):
+        if i==n==0:
+            for row in rows:
+                field,value={"count":("event_count","8"),"rate":("sampling_rate_hz",1),
+                       "convention":("iei_sd","population"),"no_count":("event_count",""),
+                       "slot_conflict":("event_count","20001")}[change]
+                if field in FEATURE_HEADER:
+                    row[field]=value
+                    if change=="slot_conflict" and row["feature"]=="event_rate":
+                        row["value"]=20001
+    r,_,kw,files,*_=prepare(tmp_path,edit)
+    with pytest.raises(ValueError):
+        issue_inputs(r,**kw,files=files)
+
+
+@pytest.mark.parametrize("method",["symlink","hardlink","copy"])
+def test_file_replacement_caught_before_decoding(tmp_path,method):
+    r,_,kw,files,_,outcomes=prepare(tmp_path)
+    dest=files["source-0-0"]
+    src=next(iter(outcomes["held_out"].files.values()))
+    dest.rename(tmp_path/"archived.csv")
+    if method=="symlink":
+        dest.symlink_to(src)
+    elif method=="hardlink":
+        os.link(src,dest)
+    else:
+        dest.write_bytes((tmp_path/"archived.csv").read_bytes())
+    with pytest.raises(ValueError):
+        issue_inputs(r,**kw,files=files)
+    assert not (kw["custody"].location/ACCESS).exists()
+
+
+def test_self_reported_numbers_never_attest_prediction_execution(tmp_path):
+    r,_,kw,files,artifacts,outcomes=prepare(tmp_path)
+    packet=issue_inputs(r,**kw,files=files)
+    predictions={name:{"firing_rate_hz":0.} for name in packet["rows"]}
+    response=prediction_response(packet,predictions,artifacts=artifacts)
+    keys=seal_predictions(r,**kw,response=response)
+    kw.pop("plan_sha256")
+    score=unblind_holdout(r,**kw,split="held_out",outcomes=outcomes["held_out"],
+                          freeze_sha256=keys["held_out"])
+    for doc in (packet,score):
+        assert doc.get("algorithm_execution_verified") is False
+        assert doc["verified_origin"] is None and doc["declared_origin"]=="synthetic"
+        assert not doc["biological_validation"]

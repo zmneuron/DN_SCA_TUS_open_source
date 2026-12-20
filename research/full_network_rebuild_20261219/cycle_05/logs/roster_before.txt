@@ -1,0 +1,79 @@
+FFFFFFFFF...FFFFFF                                                       [100%]
+=================================== FAILURES ===================================
+________________ test_mapping_changed_after_issue_before_return ________________
+tests/unit/test_full_network_conditional.py:219: in test_mapping_changed_after_issue_before_return
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______________ test_same_cell_cannot_be_both_feature_and_target _______________
+tests/unit/test_full_network_conditional.py:228: in test_same_cell_cannot_be_both_feature_and_target
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________ test_iei_cv_cannot_exceed_its_positive_sample_bound[True] ___________
+tests/unit/test_full_network_conditional.py:247: in test_iei_cv_cannot_exceed_its_positive_sample_bound
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________ test_iei_cv_cannot_exceed_its_positive_sample_bound[False] __________
+tests/unit/test_full_network_conditional.py:247: in test_iei_cv_cannot_exceed_its_positive_sample_bound
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______________ test_channel_count_and_sample_provenance[count] ________________
+tests/unit/test_full_network_conditional.py:264: in test_channel_count_and_sample_provenance
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________ test_channel_count_and_sample_provenance[rate] ________________
+tests/unit/test_full_network_conditional.py:264: in test_channel_count_and_sample_provenance
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_channel_count_and_sample_provenance[convention] _____________
+tests/unit/test_full_network_conditional.py:264: in test_channel_count_and_sample_provenance
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________ test_channel_count_and_sample_provenance[no_count] ______________
+tests/unit/test_full_network_conditional.py:264: in test_channel_count_and_sample_provenance
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_channel_count_and_sample_provenance[slot_conflict] ____________
+tests/unit/test_full_network_conditional.py:264: in test_channel_count_and_sample_provenance
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_mistyped_modality_cannot_exclude_recorded_cell ______________
+tests/unit/test_full_network_measurements.py:230: in test_mistyped_modality_cannot_exclude_recorded_cell
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__ test_clock_frozen_and_duplicate_sample_slot_rejected[sampling_rate_hz-0.5] __
+tests/unit/test_full_network_measurements.py:241: in test_clock_frozen_and_duplicate_sample_slot_rejected
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_clock_frozen_and_duplicate_sample_slot_rejected[sampling_rate_hz-22000] _
+tests/unit/test_full_network_measurements.py:241: in test_clock_frozen_and_duplicate_sample_slot_rejected
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_clock_frozen_and_duplicate_sample_slot_rejected[spike_times_ms_json-[9.951,9.96,100]] _
+tests/unit/test_full_network_measurements.py:241: in test_clock_frozen_and_duplicate_sample_slot_rejected
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_clock_frozen_and_duplicate_sample_slot_rejected[spike_times_ms_json-[0.001,0.002,5]] _
+tests/unit/test_full_network_measurements.py:241: in test_clock_frozen_and_duplicate_sample_slot_rejected
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________________ test_no_implicit_drop_of_outcome_subject ___________________
+tests/unit/test_full_network_measurements.py:249: in test_no_implicit_drop_of_outcome_subject
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_conditional.py::test_mapping_changed_after_issue_before_return
+FAILED tests/unit/test_full_network_conditional.py::test_same_cell_cannot_be_both_feature_and_target
+FAILED tests/unit/test_full_network_conditional.py::test_iei_cv_cannot_exceed_its_positive_sample_bound[True]
+FAILED tests/unit/test_full_network_conditional.py::test_iei_cv_cannot_exceed_its_positive_sample_bound[False]
+FAILED tests/unit/test_full_network_conditional.py::test_channel_count_and_sample_provenance[count]
+FAILED tests/unit/test_full_network_conditional.py::test_channel_count_and_sample_provenance[rate]
+FAILED tests/unit/test_full_network_conditional.py::test_channel_count_and_sample_provenance[convention]
+FAILED tests/unit/test_full_network_conditional.py::test_channel_count_and_sample_provenance[no_count]
+FAILED tests/unit/test_full_network_conditional.py::test_channel_count_and_sample_provenance[slot_conflict]
+FAILED tests/unit/test_full_network_measurements.py::test_mistyped_modality_cannot_exclude_recorded_cell
+FAILED tests/unit/test_full_network_measurements.py::test_clock_frozen_and_duplicate_sample_slot_rejected[sampling_rate_hz-0.5]
+FAILED tests/unit/test_full_network_measurements.py::test_clock_frozen_and_duplicate_sample_slot_rejected[sampling_rate_hz-22000]
+FAILED tests/unit/test_full_network_measurements.py::test_clock_frozen_and_duplicate_sample_slot_rejected[spike_times_ms_json-[9.951,9.96,100]]
+FAILED tests/unit/test_full_network_measurements.py::test_clock_frozen_and_duplicate_sample_slot_rejected[spike_times_ms_json-[0.001,0.002,5]]
+FAILED tests/unit/test_full_network_measurements.py::test_no_implicit_drop_of_outcome_subject
+15 failed, 3 passed, 109 deselected in 0.81s

@@ -7,7 +7,7 @@ File checks cannot attest physical separation or actual model execution.
 """
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from hashlib import sha256
 import math
 from pathlib import Path
@@ -22,13 +22,13 @@ from .cohort import (
 )
 from .custody import Custody, _match, _read, write_once
 from .file_access import ensure_paths, pin_paths, read_pinned
-from .measurements import SpikePolicy, _check_row, exact_rows, observation_ids
+from .measurements import SpikePolicy, _check_row, acquisition_samples, exact_rows, observation_ids
 
 FEATURE_HEADER = (
     "sample_id", "animal_id", "unit_id", "split", "condition", "evidence_label",
     "preparation", "identity_status", "nucleus", "laterality", "cell_class",
     "temperature_C", "recording_mode", "component", "holding_mV", "duration_ms",
-    "original_sha256", "preprocessing_sha256", "feature", "unit", "value",
+    "sampling_rate_hz", "event_count", "iei_sd", "original_sha256", "preprocessing_sha256", "feature", "unit", "value",
 )
 PASSIVE = MappingProxyType({"input_resistance": "MOhm", "capacitance": "pF", "tau": "ms"})
 SYNAPTIC = MappingProxyType({"event_rate": "Hz", "mean_abs_peak": "pA", "mean_abs_charge": "pC",
@@ -47,6 +47,7 @@ class Channel:
     features: tuple[str, ...]
     duration_ms: float
     holding_mV: float | None = None
+    sampling_rate_hz: float = field(kw_only=True)
 
     def __post_init__(self):
         if self.name not in {"passive", "EPSC", "IPSC"}:
@@ -55,6 +56,7 @@ class Channel:
         if (not self.features or len(set(self.features)) != len(self.features)
                 or set(self.features) - self.units.keys() or _number(self.duration_ms) <= 0):
             raise ValueError("invalid input feature list or acquisition duration")
+        acquisition_samples(self.duration_ms, self.sampling_rate_hz)
         if self.name == "passive":
             if self.holding_mV is not None:
                 raise ValueError("no voltage clamp holding value for passive current clamp")
@@ -90,6 +92,7 @@ def _roster(registry, policy, channels):
     if not owners or registry.cohort.evidence_label not in {"animal", "synthetic", "public-neighbor"}:
         raise ValueError("no eligible registered holdout")
     rows = {owner:{ch.name:[] for ch in channels} for owner in sorted(owners)}
+    targets = {(s.animal_id,_key(s.unit_id)) for s in registry.samples if s.modality == "spontaneous"}
     for sample in registry.samples:
         if sample.animal_id not in rows:
             continue
@@ -99,6 +102,8 @@ def _roster(registry, policy, channels):
         if (sample.modality != key[0] or sample.identity_status != "confirmed"
                 or sample.preparation != policy.preparation):
             raise ValueError("ambiguous feature identity or preparation")
+        if (sample.animal_id, _key(sample.unit_id)) in targets:
+            raise ValueError("prediction inputs and outcomes require independent cells in this design")
         rows[sample.animal_id][pairs[key]].append(sample.sample_id)
     if any(not ids for entry in rows.values() for ids in entry.values()):
         raise ValueError("incomplete conditional inputs for the registered roster")
@@ -178,9 +183,18 @@ def _features(path, registry, sample, channel, policy, preprocessing, pin):
                 or any(row[k] != getattr(policy,k) for k in ("nucleus","laterality","cell_class"))
                 or not policy.min_temperature_C <= _number(float(row["temperature_C"])) <= policy.max_temperature_C
                 or _number(float(row["duration_ms"])) != channel.duration_ms
+                or _number(float(row["sampling_rate_hz"])) != channel.sampling_rate_hz
                 or (passive and row["holding_mV"])
                 or (not passive and _number(float(row["holding_mV"])) != channel.holding_mV)):
             raise ValueError("independent input conflicts with frozen protocol")
+        if passive:
+            if row["event_count"] or row["iei_sd"]:
+                raise ValueError("event metadata on a passive recording")
+        else:
+            n = int(row["event_count"])
+            if (str(n)!=row["event_count"] or row["iei_sd"]!="sample"
+                    or not 0 <= n <= acquisition_samples(channel.duration_ms,channel.sampling_rate_hz)):
+                raise ValueError("invalid event count, sampling clock or standard deviation rule")
         key = row["feature"]
         if key not in channel.features or row["unit"] != channel.units[key] or key in result:
             raise ValueError("unexpected, duplicated or incorrectly scaled input")
@@ -189,15 +203,15 @@ def _features(path, registry, sample, channel, policy, preprocessing, pin):
             raise ValueError("measurement outside its domain")
         if key == "event_rate":
             count = x * channel.duration_ms / 1000.
-            if not math.isfinite(count) or abs(count-round(count)) > 1e-8:
+            if not math.isfinite(count) or abs(count-n) > 1e-8:
                 raise ValueError("event rate conflicts with integer count and frozen duration")
+        if not passive and key != "event_rate" and not n:
+            raise ValueError("no peak or interval statistics at zero events")
+        if key == "iei_cv" and (n<3 or x>=math.sqrt(n-1)):
+            raise ValueError("IEI CV incompatible with positive intervals and sample count")
         result[key] = x
     if set(result) != set(channel.features):
         raise ValueError("incomplete recording features")
-    if "event_rate" in result:
-        n = round(result["event_rate"]*channel.duration_ms/1000.)
-        if (not n and len(result)>1) or (n<3 and "iei_cv" in result):
-            raise ValueError("statistics undefined for this event count")
     return result
 
 
@@ -233,14 +247,18 @@ def issue_inputs(registry: Registry, *, ledger: Path, custody: Custody, plan_sha
                     row[f"{ch.name}.{key}"] = _number(median(obs[key] for obs in summaries))
             values[token] = row
         packet = {
-            "schema":"anonymous-conditional-inputs/1", "seed":plan["seed"],
+            "schema":"anonymous-conditional-inputs/2", "seed":plan["seed"],
+            "declared_origin":plan["evidence_label"], "verified_origin":None,
+            "biological_validation":False, "algorithm_execution_verified":False,
             "artifacts":{k:plan[k] for k in ALGORITHMS},
             "units":{f"{c.name}.{k}":c.units[k] for c in channels for k in c.features},
             "targets":{k:e["unit"] for k,e in plan["endpoints"].items()},
             "rows":{t:values[t] for t in sorted(values)},
         }
         issue = {"plan_sha256":plan_sha256,"packet_sha256":_sha(packet),"mapping":tokens}
-        write_once(root/ISSUED,issue)
+        issue["nonce"] = token_hex(32)
+        released = write_once(root/ISSUED,issue)
+        write_once(ledger/ISSUED,{"issued_sha256":released})
         return packet
     except Exception as exc:
         write_once(root/"inputs.failed.json",{"plan_sha256":plan_sha256,"error":type(exc).__name__})
@@ -249,7 +267,7 @@ def issue_inputs(registry: Registry, *, ledger: Path, custody: Custody, plan_sha
 
 def prediction_response(packet: dict, predictions: Mapping, *, artifacts: Mapping[str,Path]) -> dict:
     """Predictor-side envelope. Verify artifact bytes, without requesting animal metadata."""
-    if packet.get("schema") != "anonymous-conditional-inputs/1" or set(artifacts) != set(ALGORITHMS):
+    if packet.get("schema") != "anonymous-conditional-inputs/2" or set(artifacts) != set(ALGORITHMS):
         raise ValueError("expected an anonymous feature packet and four frozen algorithm files")
     actual = {k:sha256(Path(v).read_bytes()).hexdigest() for k,v in artifacts.items()}
     if actual != packet["artifacts"]:
@@ -258,9 +276,10 @@ def prediction_response(packet: dict, predictions: Mapping, *, artifacts: Mappin
             "seed":packet["seed"], "artifacts":actual, "predictions":dict(predictions)}
 
 
-def _issued(root, plan, digest):
+def _issued(ledger, root, plan, digest):
     _match(root/ACCESS, {"plan_sha256":digest}, False)
     issued = _read(root/ISSUED)
+    _match(ledger/ISSUED, {"issued_sha256":_sha(issued)}, False)
     owners = list(issued["mapping"].values())
     if (issued.get("plan_sha256") != digest or len(owners) != len(set(owners))
             or set(owners) != set(plan["records"]) or (root/"inputs.failed.json").exists()):
@@ -274,7 +293,7 @@ def seal_predictions(registry: Registry, *, ledger: Path, custody: Custody,
     ledger, root = _layout(ledger,custody)
     with _ledger_guard(ledger,registry.sha256,initialize=False):
         plan = _plan(ledger,custody,registry.sha256,plan_sha256)
-        issued = _issued(root, plan, plan_sha256)
+        issued = _issued(ledger, root, plan, plan_sha256)
         if any((root/name).exists() for name in (BOUND,"inputs.submitted.json","protocol.json")):
             raise ValueError("conditional prediction already submitted")
         token = {"plan_sha256":plan_sha256, "issued_sha256":_sha(issued)}
@@ -331,7 +350,7 @@ def verify_binding(ledger, custody, payload):
     if _digest(digest) != _sha(binding):
         raise ValueError("conditional receipt changed")
     plan = _plan(ledger,custody,payload["registry_sha256"],binding["plan_sha256"])
-    issued = _issued(root, plan, binding["plan_sha256"])
+    issued = _issued(ledger, root, plan, binding["plan_sha256"])
     _match(root/"inputs.submitted.json",{"plan_sha256":_sha(plan),"issued_sha256":_sha(issued)},False)
     if (_sha(issued) != binding["issued_sha256"] or (root/"inputs.prediction_failed.json").exists()
             or any(plan[k] != payload[k] for k in ("uses","model_sha256","preprocessing_sha256",

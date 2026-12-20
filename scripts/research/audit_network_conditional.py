@@ -42,7 +42,7 @@ def fixture(folder, *, edit=None):
     sources = {
         "code": '''import json,sys
 packet = json.load(sys.stdin)
-assert packet["schema"] == "anonymous-conditional-inputs/1"
+assert packet["schema"] == "anonymous-conditional-inputs/2"
 for token, row in packet["rows"].items():
     assert set(row) == {"passive.input_resistance", "EPSC.event_rate", "IPSC.event_rate",
                         "EPSC.mean_abs_peak", "IPSC.mean_abs_peak"}
@@ -58,10 +58,10 @@ print(json.dumps({token:{"firing_rate_hz":x["EPSC.event_rate"]+x["IPSC.event_rat
             f.write(sources[path.name])
     pins = {name:hash_file(path) for name,path in artifacts.items()}
     policy=SpikePolicy("synthetic","Lat","left","glutamatergic","cell_attached",33.,35.,0.,1000.,
-                       digest("no detector synthetic"))
-    channels=(Channel("EPSC",("event_rate","mean_abs_peak"),1000.,-60.),
-              Channel("IPSC",("event_rate","mean_abs_peak"),1000.,0.),
-              Channel("passive",("input_resistance",),1000.))
+                       digest("no detector synthetic"),sampling_rate_hz=20000.)
+    channels=(Channel("EPSC",("event_rate","mean_abs_peak"),1000.,-60.,sampling_rate_hz=20000.),
+              Channel("IPSC",("event_rate","mean_abs_peak"),1000.,0.,sampling_rate_hz=20000.),
+              Channel("passive",("input_resistance",),1000.,sampling_rate_hz=20000.))
     animals=[]
     samples=[]
     files={}
@@ -98,7 +98,8 @@ print(json.dumps({token:{"firing_rate_hz":x["EPSC.event_rate"]+x["IPSC.event_rat
                 mode="voltage_clamp" if component else "current_clamp"
                 values={"event_rate":[1,3,20,2,0][n]+i,"mean_abs_peak":10+n,"input_resistance":40+i}
                 rows=[dict(**recording,recording_mode=mode,component=component,holding_mV=ch.holding_mV,
-                           duration_ms=ch.duration_ms,preprocessing_sha256=pins["preprocessing_sha256"],
+                           sampling_rate_hz=ch.sampling_rate_hz,event_count=values["event_rate"] if component else "",
+                           iei_sd="sample" if component else "",duration_ms=ch.duration_ms,preprocessing_sha256=pins["preprocessing_sha256"],
                            feature=key,unit=ch.units[key],value=values[key]) for key in ch.features]
                 if edit:
                     edit(i,n,rows)

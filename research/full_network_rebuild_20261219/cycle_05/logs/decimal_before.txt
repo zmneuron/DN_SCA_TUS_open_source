@@ -1,0 +1,16 @@
+FF.                                                                      [100%]
+=================================== FAILURES ===================================
+_________ test_self_reported_numbers_never_attest_prediction_execution _________
+tests/unit/test_full_network_conditional.py:297: in test_self_reported_numbers_never_attest_prediction_execution
+    assert doc.get("algorithm_execution_verified") is False
+E   AssertionError: assert None is False
+E    +  where None = <built-in method get of dict object at 0xffffa84c3900>('algorithm_execution_verified')
+E    +    where <built-in method get of dict object at 0xffffa84c3900> = {'artifacts': {'code_sha256': '92b60844a2381db512db153986297219def0afc798ac98ea2a121cad5424d00a', 'model_sha256': 'db5...': {'EPSC.event_rate': 6.0, 'EPSC.mean_abs_peak': 11.0, 'IPSC.event_rate': 5.0, 'IPSC.mean_abs_peak': 13.0, ...}}, ...}.get
+_ test_literal_precision_at_the_pause_boundary[[28.1,128.100000000000001,228.1]-0.5] _
+tests/unit/test_full_network_measurements.py:260: in test_literal_precision_at_the_pause_boundary
+    assert score["endpoints"]["long_pause_fraction"]["animals"][0]["observed"]==expected
+E   assert 0.0 == 0.5
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_conditional.py::test_self_reported_numbers_never_attest_prediction_execution
+FAILED tests/unit/test_full_network_measurements.py::test_literal_precision_at_the_pause_boundary[[28.1,128.100000000000001,228.1]-0.5]
+2 failed, 1 passed, 127 deselected in 0.40s

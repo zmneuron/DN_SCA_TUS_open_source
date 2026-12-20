@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import csv
 from dataclasses import asdict, dataclass
-from decimal import Decimal
+from decimal import Decimal, ROUND_CEILING, localcontext
 import io
 import json
 import math
@@ -22,6 +22,10 @@ from .cohort import (Animal, Cohort, Endpoint, HOLDOUTS, Outcome, Registry, Samp
 from .spec import finite
 from .file_access import ensure_paths, read_pinned
 
+FILE_MODALITIES = frozenset({
+    "spontaneous", "synaptic_current", "synaptic_events", "synaptic_summary",
+    "passive_intrinsic", "beam_trial", "body_trace", "fi_response",
+})
 ANIMAL_HEADER = ("animal_id","litter_id","split","condition","batch_id","aliases_json","evidence_label")
 SAMPLE_HEADER = ("sample_id","animal_id","modality","preparation","source_sha256","identity_status",
                  "evidence_label","unit_id","component","original_sha256")
@@ -62,6 +66,8 @@ def load_registry(animals: str|Path, samples: str|Path, *, evidence_label: str) 
     cohort=Cohort(tuple(people),evidence_label)
     units=[]
     for row in exact_rows(Path(samples).read_bytes(),SAMPLE_HEADER):
+        if row["modality"] not in FILE_MODALITIES:
+            raise ValueError("undeclared sample modality")
         _key(row["unit_id"])
         _digest(row["original_sha256"])
         row["component"]=row["component"] or None
@@ -69,6 +75,16 @@ def load_registry(animals: str|Path, samples: str|Path, *, evidence_label: str) 
     if not people and evidence_label!="pending":
         raise ValueError("no registered animals")
     return cohort.register(units)
+
+
+def acquisition_samples(duration_ms, sampling_rate_hz):
+    if (not finite(duration_ms) or not finite(sampling_rate_hz)
+            or duration_ms <= 0 or sampling_rate_hz <= 0):
+        raise ValueError("invalid sampling clock")
+    samples = Decimal(str(duration_ms)) * Decimal(str(sampling_rate_hz)) / 1000
+    if samples != int(samples) or samples < 1:
+        raise ValueError("full measurement window must span a positive integer number of samples")
+    return int(samples)
 
 
 @dataclass(frozen=True)
@@ -83,6 +99,7 @@ class SpikePolicy:
     start_ms: float
     stop_ms: float
     detector_sha256: str
+    sampling_rate_hz: float
     pause_threshold_ms: float = 100.
 
     def validate(self):
@@ -97,6 +114,8 @@ class SpikePolicy:
                 or not 0<=self.start_ms<self.stop_ms or self.min_temperature_C>self.max_temperature_C
                 or self.pause_threshold_ms!=100.):
             raise ValueError("invalid recording window, temperature or pause rule")
+        elapsed = Decimal(str(self.stop_ms))-Decimal(str(self.start_ms))
+        acquisition_samples(float(elapsed), self.sampling_rate_hz)
 
     def endpoints(self, names=None):
         self.validate()
@@ -109,6 +128,12 @@ class SpikePolicy:
         self.validate()
         if self.preparation == "synthetic" and registry.cohort.evidence_label != "synthetic":
             raise ValueError("synthetic observations cannot be relabelled")
+        if any(s.modality not in FILE_MODALITIES for s in registry.samples):
+            raise ValueError("undeclared sample modality")
+        required = {a.animal_id for a in registry.cohort.animals if a.split in HOLDOUTS}
+        observed = {s.animal_id for s in registry.samples if s.modality == "spontaneous"}
+        if required - observed:
+            raise ValueError("a registered recording or an explicit missing record is required for each holdout")
         for sample in registry.samples:
             if (registry.cohort.split_for(sample.animal_id) in HOLDOUTS
                     and _key(sample.modality) == "spontaneous"
@@ -119,9 +144,10 @@ class SpikePolicy:
         by_name={e.name:asdict(e) for e in self.endpoints(endpoints)}
         if by_name!=endpoints:
             raise ValueError("spontaneous endpoint units or preparation differ from frozen policy")
-        return {"schema":"detected-spike-measurement/2","settings":asdict(self),
+        return {"schema":"detected-spike-measurement/3","settings":asdict(self),
                 "interval":"(start,stop]","sd":"sample","minimum_complete_intervals_cv":2,
                 "time_unit":"ms","full_observation_required":True,
+                "timestamp_rule":"interpolated times, at most one event per (k-1,k] acquisition slot",
                 "original_verified_by_program":False, "detector_quality_verified":False}
 
 
@@ -139,12 +165,18 @@ class SealedSpikeFiles:
 def _spike_metrics(times, policy):
     """Decimal differences avoid changing exact 100 ms pauses through floating subtraction."""
     elapsed=Decimal(str(policy.stop_ms))-Decimal(str(policy.start_ms))
-    if not isinstance(times,list) or not all(finite(t) for t in times):
+    if not isinstance(times,list) or not all(
+            t.is_finite() if isinstance(t,Decimal) else finite(t) for t in times):
         raise ValueError("finite spike times required")
     values=[Decimal(str(t)) for t in times]
     if (any(t<=Decimal(str(policy.start_ms)) or t>Decimal(str(policy.stop_ms)) for t in values)
             or any(b<=a for a,b in zip(values,values[1:]))):
         raise ValueError("duplicate, unordered or out-of-window spike")
+    origin = Decimal(str(policy.start_ms))
+    scale = Decimal(str(policy.sampling_rate_hz)) / 1000
+    slots = [int(((t-origin)*scale).to_integral_value(rounding=ROUND_CEILING)) for t in values]
+    if len(set(slots)) != len(slots):
+        raise ValueError("multiple events within the same sampled interval")
     gaps=[b-a for a,b in zip(values,values[1:])]
     result={k:None for k in SPIKE_UNITS}
     result["firing_rate_hz"]=len(times)*1000/float(elapsed)
@@ -182,7 +214,7 @@ def _observe_cell(registry, sample, path, policy, pin):
         return status, {}
     if sample.identity_status!="confirmed":
         raise ValueError("unconfirmed cells need an explicit QC exclusion")
-    if (row["time_unit"] != "ms" or _number(float(row["sampling_rate_hz"])) <= 0
+    if (row["time_unit"] != "ms" or _number(float(row["sampling_rate_hz"])) != policy.sampling_rate_hz
             or _digest(row["detector_sha256"]) != _digest(policy.detector_sha256)
             or not math.isclose(_number(float(row["valid_duration_ms"])),
                                 policy.stop_ms-policy.start_ms,abs_tol=1e-10,rel_tol=0)
@@ -190,8 +222,11 @@ def _observe_cell(registry, sample, path, policy, pin):
             or not policy.min_temperature_C<=_number(float(row["temperature_C"]))<=policy.max_temperature_C
             or float(row["start_ms"])!=policy.start_ms or float(row["stop_ms"])!=policy.stop_ms):
         raise ValueError("recording conditions differ from frozen measurement policy")
-    times=json.loads(row["spike_times_ms_json"])
-    values=_spike_metrics(times,policy)
+    # Preserve the supplied decimal strings at the strict pause boundary.
+    times = json.loads(row["spike_times_ms_json"], parse_float=Decimal, parse_int=Decimal)
+    with localcontext() as ctx:
+        ctx.prec = 64
+        values = _spike_metrics(times,policy)
     if str(len(times))!=row["spike_count"]:
         raise ValueError("spike count conflicts with detected times")
     return "silent" if not times else "not_estimable", values
