@@ -1,0 +1,219 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                              [100%]
+=================================== FAILURES ===================================
+_ test_cross_preparation_cannot_masquerade_as_algorithm[ordinary-model_sha256-in_vivo-terminal_slice-source_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[ordinary-model_sha256-in_vivo-terminal_slice-original_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[ordinary-model_sha256-terminal_slice-in_vivo-source_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[ordinary-model_sha256-terminal_slice-in_vivo-original_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[ordinary-preprocessing_sha256-in_vivo-terminal_slice-source_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[ordinary-preprocessing_sha256-in_vivo-terminal_slice-original_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[ordinary-preprocessing_sha256-terminal_slice-in_vivo-source_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[ordinary-preprocessing_sha256-terminal_slice-in_vivo-original_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[ordinary-detector_sha256-in_vivo-terminal_slice-source_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[ordinary-detector_sha256-in_vivo-terminal_slice-original_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[ordinary-detector_sha256-terminal_slice-in_vivo-source_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[ordinary-detector_sha256-terminal_slice-in_vivo-original_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[conditional-code_sha256-in_vivo-terminal_slice-source_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[conditional-code_sha256-in_vivo-terminal_slice-original_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[conditional-code_sha256-terminal_slice-in_vivo-source_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[conditional-code_sha256-terminal_slice-in_vivo-original_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[conditional-parameters_sha256-in_vivo-terminal_slice-source_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[conditional-parameters_sha256-in_vivo-terminal_slice-original_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[conditional-parameters_sha256-terminal_slice-in_vivo-source_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[conditional-parameters_sha256-terminal_slice-in_vivo-original_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[conditional-detector_sha256-in_vivo-terminal_slice-source_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[conditional-detector_sha256-in_vivo-terminal_slice-original_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[conditional-detector_sha256-terminal_slice-in_vivo-source_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[conditional-detector_sha256-terminal_slice-in_vivo-original_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[conditional-model_sha256-in_vivo-terminal_slice-source_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[conditional-model_sha256-in_vivo-terminal_slice-original_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[conditional-model_sha256-terminal_slice-in_vivo-source_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[conditional-model_sha256-terminal_slice-in_vivo-original_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[conditional-preprocessing_sha256-in_vivo-terminal_slice-source_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[conditional-preprocessing_sha256-in_vivo-terminal_slice-original_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[conditional-preprocessing_sha256-terminal_slice-in_vivo-source_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_cross_preparation_cannot_masquerade_as_algorithm[conditional-preprocessing_sha256-terminal_slice-in_vivo-original_sha256] _
+tests/unit/test_full_network_domain.py:121: in test_cross_preparation_cannot_masquerade_as_algorithm
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________ test_cross_preparation_filter_cannot_be_hidden[source_sha256] _________
+tests/unit/test_full_network_domain.py:138: in test_cross_preparation_filter_cannot_be_hidden
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______ test_cross_preparation_filter_cannot_be_hidden[original_sha256] ________
+tests/unit/test_full_network_domain.py:138: in test_cross_preparation_filter_cannot_be_hidden
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__ test_matched_source_overlap_needs_an_explicit_use_and_a_receipt[True-True] __
+tests/unit/test_full_network_domain.py:168: in test_matched_source_overlap_needs_an_explicit_use_and_a_receipt
+    assert score["algorithm_overlap_with_declared_samples"] == 1
+E   KeyError: 'algorithm_overlap_with_declared_samples'
+_ test_matched_source_overlap_needs_an_explicit_use_and_a_receipt[True-False] __
+tests/unit/test_full_network_domain.py:152: in test_matched_source_overlap_needs_an_explicit_use_and_a_receipt
+    with pytest.raises(ValueError, match="undeclared"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_matched_source_overlap_needs_an_explicit_use_and_a_receipt[False-True] __
+tests/unit/test_full_network_domain.py:168: in test_matched_source_overlap_needs_an_explicit_use_and_a_receipt
+    assert score["algorithm_overlap_with_declared_samples"] == 1
+E   KeyError: 'algorithm_overlap_with_declared_samples'
+_ test_matched_source_overlap_needs_an_explicit_use_and_a_receipt[False-False] _
+tests/unit/test_full_network_domain.py:152: in test_matched_source_overlap_needs_an_explicit_use_and_a_receipt
+    with pytest.raises(ValueError, match="undeclared"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________ test_migrated_algorithm_roles_do_not_get_next_permit[issue] __________
+tests/unit/test_full_network_domain.py:191: in test_migrated_algorithm_roles_do_not_get_next_permit
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________ test_migrated_algorithm_roles_do_not_get_next_permit[submit] _________
+tests/unit/test_full_network_domain.py:191: in test_migrated_algorithm_roles_do_not_get_next_permit
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________ test_migrated_algorithm_roles_do_not_get_next_permit[sealed] _________
+tests/unit/test_full_network_domain.py:191: in test_migrated_algorithm_roles_do_not_get_next_permit
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________ test_migrated_algorithm_roles_do_not_get_next_permit[direct] _________
+tests/unit/test_full_network_domain.py:191: in test_migrated_algorithm_roles_do_not_get_next_permit
+    with pytest.raises(ValueError, match="preparation"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________ test_free_synthetic_outcomes_explicitly_unchecked _______________
+tests/unit/test_full_network_domain.py:218: in test_free_synthetic_outcomes_explicitly_unchecked
+    assert score["algorithm_overlap_with_declared_samples"] is None
+E   KeyError: 'algorithm_overlap_with_declared_samples'
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[ordinary-model_sha256-in_vivo-terminal_slice-source_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[ordinary-model_sha256-in_vivo-terminal_slice-original_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[ordinary-model_sha256-terminal_slice-in_vivo-source_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[ordinary-model_sha256-terminal_slice-in_vivo-original_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[ordinary-preprocessing_sha256-in_vivo-terminal_slice-source_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[ordinary-preprocessing_sha256-in_vivo-terminal_slice-original_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[ordinary-preprocessing_sha256-terminal_slice-in_vivo-source_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[ordinary-preprocessing_sha256-terminal_slice-in_vivo-original_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[ordinary-detector_sha256-in_vivo-terminal_slice-source_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[ordinary-detector_sha256-in_vivo-terminal_slice-original_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[ordinary-detector_sha256-terminal_slice-in_vivo-source_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[ordinary-detector_sha256-terminal_slice-in_vivo-original_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[conditional-code_sha256-in_vivo-terminal_slice-source_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[conditional-code_sha256-in_vivo-terminal_slice-original_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[conditional-code_sha256-terminal_slice-in_vivo-source_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[conditional-code_sha256-terminal_slice-in_vivo-original_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[conditional-parameters_sha256-in_vivo-terminal_slice-source_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[conditional-parameters_sha256-in_vivo-terminal_slice-original_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[conditional-parameters_sha256-terminal_slice-in_vivo-source_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[conditional-parameters_sha256-terminal_slice-in_vivo-original_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[conditional-detector_sha256-in_vivo-terminal_slice-source_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[conditional-detector_sha256-in_vivo-terminal_slice-original_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[conditional-detector_sha256-terminal_slice-in_vivo-source_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[conditional-detector_sha256-terminal_slice-in_vivo-original_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[conditional-model_sha256-in_vivo-terminal_slice-source_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[conditional-model_sha256-in_vivo-terminal_slice-original_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[conditional-model_sha256-terminal_slice-in_vivo-source_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[conditional-model_sha256-terminal_slice-in_vivo-original_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[conditional-preprocessing_sha256-in_vivo-terminal_slice-source_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[conditional-preprocessing_sha256-in_vivo-terminal_slice-original_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[conditional-preprocessing_sha256-terminal_slice-in_vivo-source_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_cannot_masquerade_as_algorithm[conditional-preprocessing_sha256-terminal_slice-in_vivo-original_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_filter_cannot_be_hidden[source_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_cross_preparation_filter_cannot_be_hidden[original_sha256]
+FAILED tests/unit/test_full_network_domain.py::test_matched_source_overlap_needs_an_explicit_use_and_a_receipt[True-True]
+FAILED tests/unit/test_full_network_domain.py::test_matched_source_overlap_needs_an_explicit_use_and_a_receipt[True-False]
+FAILED tests/unit/test_full_network_domain.py::test_matched_source_overlap_needs_an_explicit_use_and_a_receipt[False-True]
+FAILED tests/unit/test_full_network_domain.py::test_matched_source_overlap_needs_an_explicit_use_and_a_receipt[False-False]
+FAILED tests/unit/test_full_network_domain.py::test_migrated_algorithm_roles_do_not_get_next_permit[issue]
+FAILED tests/unit/test_full_network_domain.py::test_migrated_algorithm_roles_do_not_get_next_permit[submit]
+FAILED tests/unit/test_full_network_domain.py::test_migrated_algorithm_roles_do_not_get_next_permit[sealed]
+FAILED tests/unit/test_full_network_domain.py::test_migrated_algorithm_roles_do_not_get_next_permit[direct]
+FAILED tests/unit/test_full_network_domain.py::test_free_synthetic_outcomes_explicitly_unchecked
+43 failed, 39 deselected in 2.05s
