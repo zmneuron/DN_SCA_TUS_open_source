@@ -1,0 +1,12 @@
+entry PASS 3 [('address_use.csv', 25), ('conditions.csv', 12), ('pathways.csv', 2)]
+relay PASS 4 [('relays.csv', 32)]
+support PASS 1 [('interactions.csv', 60), ('support.csv', 225)]
+io PASS 3 [('candidates.csv', 360), ('classes.csv', 5), ('first.csv', 24)]
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/network_figure_tables.py", line 355, in routes
+    require(all(a[k]==b[k] for k in a) and int(a["stop"])==stop, "pair source mismatch")
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/network_figure_tables.py", line 44, in require
+    raise ValueError(what)
+ValueError: pair source mismatch
+['routes']
