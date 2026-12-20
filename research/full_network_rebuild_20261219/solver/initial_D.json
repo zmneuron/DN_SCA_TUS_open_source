@@ -1,0 +1,467 @@
+{
+  "schema": "independent-network-solver/1",
+  "started_utc": "2026-12-19T21:44:10.546240+00:00",
+  "seed": 20261219,
+  "evidence_label": "engineering",
+  "biological_validation": false,
+  "animal_confirmatory": false,
+  "script_sha256": "d5f126c026d061bd6d953a355edad4dff026018f2f47b8add8ec48f774387c11",
+  "preanalysis_sha256": "8c7b1ec2aca9d1cc5eab3cee6fb90e0aae074b2aae20d7e333abd332402f7a1e",
+  "environment": {
+    "python": "3.9.9",
+    "numpy": "1.21.4",
+    "scipy": "1.6.2",
+    "compiler": "cc (GCC) 10.3.1"
+  },
+  "assays": {
+    "D": {
+      "passed": false,
+      "injections": [
+        {
+          "case": "wrong_slow",
+          "method": "inject",
+          "population": "PC_L",
+          "local_id": 0,
+          "ticks_ahead": 1,
+          "receptor": 2,
+          "weight_nS": 1.0,
+          "passed": false,
+          "rejected": false,
+          "delta_from_sham_at_gid_0": [
+            {
+              "V_mV": 0.0,
+              "g_ex_nS": 0.0,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            },
+            {
+              "V_mV": 0.0,
+              "g_ex_nS": 0.0,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            },
+            {
+              "V_mV": 0.0,
+              "g_ex_nS": 0.0,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            },
+            {
+              "V_mV": 0.0,
+              "g_ex_nS": 0.0,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            }
+          ],
+          "affected_gid": 1222,
+          "any_change": false
+        },
+        {
+          "case": "wrong_latin",
+          "method": "inject",
+          "population": "Lat_E_L",
+          "local_id": 0,
+          "ticks_ahead": 1,
+          "receptor": 3,
+          "weight_nS": 1.0,
+          "passed": false,
+          "rejected": false,
+          "delta_from_sham_at_gid_0": [
+            {
+              "V_mV": 0.0,
+              "g_ex_nS": 0.0,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            },
+            {
+              "V_mV": 0.0,
+              "g_ex_nS": 0.0,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            },
+            {
+              "V_mV": 0.0,
+              "g_ex_nS": 0.0,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            },
+            {
+              "V_mV": 0.0,
+              "g_ex_nS": 0.0,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            }
+          ],
+          "affected_gid": 1582,
+          "any_change": false
+        },
+        {
+          "case": "ia_ex",
+          "method": "inject",
+          "population": "Ia",
+          "local_id": 0,
+          "ticks_ahead": 1,
+          "receptor": 0,
+          "weight_nS": 1.0,
+          "passed": false,
+          "rejected": false,
+          "delta_from_sham_at_gid_0": [
+            {
+              "encoder_phase_cycles": 0.0
+            },
+            {
+              "encoder_phase_cycles": 0.0
+            },
+            {
+              "encoder_phase_cycles": 0.0
+            },
+            {
+              "encoder_phase_cycles": 0.0
+            }
+          ],
+          "affected_gid": 2528,
+          "any_change": false
+        },
+        {
+          "case": "skin_in",
+          "method": "inject",
+          "population": "Skin",
+          "local_id": 0,
+          "ticks_ahead": 1,
+          "receptor": 1,
+          "weight_nS": 1.0,
+          "passed": false,
+          "rejected": false,
+          "delta_from_sham_at_gid_0": [
+            {
+              "encoder_phase_cycles": 0.0
+            },
+            {
+              "encoder_phase_cycles": 0.0
+            },
+            {
+              "encoder_phase_cycles": 0.0
+            },
+            {
+              "encoder_phase_cycles": 0.0
+            }
+          ],
+          "affected_gid": 2560,
+          "any_change": false
+        },
+        {
+          "case": "fractional_tick",
+          "method": "inject",
+          "population": "Lat_E_L",
+          "local_id": 0,
+          "ticks_ahead": 1.5,
+          "receptor": 0,
+          "weight_nS": 1.0,
+          "passed": false,
+          "rejected": false,
+          "delta_from_sham_at_gid_0": [
+            {
+              "V_mV": 0.0,
+              "g_ex_nS": 0.0,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            },
+            {
+              "V_mV": 0.008526100202551845,
+              "g_ex_nS": 0.20841166780517742,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            },
+            {
+              "V_mV": 0.0241437488420857,
+              "g_ex_nS": 0.3834959818154709,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            },
+            {
+              "V_mV": 0.0455934608326487,
+              "g_ex_nS": 0.5292500041531688,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            }
+          ],
+          "affected_gid": 1582,
+          "any_change": true
+        },
+        {
+          "case": "fractional_id",
+          "method": "inject",
+          "population": "PC_L",
+          "local_id": 0.5,
+          "ticks_ahead": 1,
+          "receptor": 0,
+          "weight_nS": 1.0,
+          "passed": false,
+          "rejected": false,
+          "delta_from_sham_at_gid_0": [
+            {
+              "V_mV": 0.0,
+              "g_ex_nS": 0.0,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            },
+            {
+              "V_mV": 0.004594297639144429,
+              "g_ex_nS": 0.2256422804202738,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            },
+            {
+              "V_mV": 0.012938188846916887,
+              "g_ex_nS": 0.41206825575063016,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            },
+            {
+              "V_mV": 0.024300857414871757,
+              "g_ex_nS": 0.5643897292246243,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            }
+          ],
+          "affected_gid": 1222,
+          "any_change": true
+        },
+        {
+          "case": "wrong_slow",
+          "method": "inject_conductance",
+          "population": "PC_L",
+          "local_id": 0,
+          "ticks_ahead": 1,
+          "receptor": 2,
+          "weight_nS": 1.0,
+          "passed": false,
+          "rejected": false,
+          "delta_from_sham_at_gid_0": [
+            {
+              "V_mV": 0.0,
+              "g_ex_nS": 0.0,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            },
+            {
+              "V_mV": 0.0,
+              "g_ex_nS": 0.0,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            },
+            {
+              "V_mV": 0.0,
+              "g_ex_nS": 0.0,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            },
+            {
+              "V_mV": 0.0,
+              "g_ex_nS": 0.0,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            }
+          ],
+          "affected_gid": 1222,
+          "any_change": false
+        },
+        {
+          "case": "wrong_latin",
+          "method": "inject_conductance",
+          "population": "Lat_E_L",
+          "local_id": 0,
+          "ticks_ahead": 1,
+          "receptor": 3,
+          "weight_nS": 1.0,
+          "passed": false,
+          "rejected": false,
+          "delta_from_sham_at_gid_0": [
+            {
+              "V_mV": 0.0,
+              "g_ex_nS": 0.0,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            },
+            {
+              "V_mV": 0.0,
+              "g_ex_nS": 0.0,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            },
+            {
+              "V_mV": 0.0,
+              "g_ex_nS": 0.0,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            },
+            {
+              "V_mV": 0.0,
+              "g_ex_nS": 0.0,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            }
+          ],
+          "affected_gid": 1582,
+          "any_change": false
+        },
+        {
+          "case": "ia_ex",
+          "method": "inject_conductance",
+          "population": "Ia",
+          "local_id": 0,
+          "ticks_ahead": 1,
+          "receptor": 0,
+          "weight_nS": 1.0,
+          "passed": false,
+          "rejected": false,
+          "delta_from_sham_at_gid_0": [
+            {
+              "encoder_phase_cycles": 0.0
+            },
+            {
+              "encoder_phase_cycles": 0.0
+            },
+            {
+              "encoder_phase_cycles": 0.0
+            },
+            {
+              "encoder_phase_cycles": 0.0
+            }
+          ],
+          "affected_gid": 2528,
+          "any_change": false
+        },
+        {
+          "case": "skin_in",
+          "method": "inject_conductance",
+          "population": "Skin",
+          "local_id": 0,
+          "ticks_ahead": 1,
+          "receptor": 1,
+          "weight_nS": 1.0,
+          "passed": false,
+          "rejected": false,
+          "delta_from_sham_at_gid_0": [
+            {
+              "encoder_phase_cycles": 0.0
+            },
+            {
+              "encoder_phase_cycles": 0.0
+            },
+            {
+              "encoder_phase_cycles": 0.0
+            },
+            {
+              "encoder_phase_cycles": 0.0
+            }
+          ],
+          "affected_gid": 2560,
+          "any_change": false
+        },
+        {
+          "case": "fractional_tick",
+          "method": "inject_conductance",
+          "population": "Lat_E_L",
+          "local_id": 0,
+          "ticks_ahead": 1.5,
+          "receptor": 0,
+          "weight_nS": 1.0,
+          "passed": false,
+          "rejected": false,
+          "delta_from_sham_at_gid_0": [
+            {
+              "V_mV": 0.0,
+              "g_ex_nS": 0.0,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            },
+            {
+              "V_mV": 0.008526100202551845,
+              "g_ex_nS": 0.20841166780517742,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            },
+            {
+              "V_mV": 0.0241437488420857,
+              "g_ex_nS": 0.3834959818154709,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            },
+            {
+              "V_mV": 0.0455934608326487,
+              "g_ex_nS": 0.5292500041531688,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            }
+          ],
+          "affected_gid": 1582,
+          "any_change": true
+        },
+        {
+          "case": "fractional_id",
+          "method": "inject_conductance",
+          "population": "PC_L",
+          "local_id": 0.5,
+          "ticks_ahead": 1,
+          "receptor": 0,
+          "weight_nS": 1.0,
+          "passed": false,
+          "rejected": false,
+          "delta_from_sham_at_gid_0": [
+            {
+              "V_mV": 0.0,
+              "g_ex_nS": 0.0,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            },
+            {
+              "V_mV": 0.004594297639144429,
+              "g_ex_nS": 0.2256422804202738,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            },
+            {
+              "V_mV": 0.012938188846916887,
+              "g_ex_nS": 0.41206825575063016,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            },
+            {
+              "V_mV": 0.024300857414871757,
+              "g_ex_nS": 0.5643897292246243,
+              "g_in_nS": 0.0,
+              "g_mf_slow_nS": 0.0
+            }
+          ],
+          "affected_gid": 1222,
+          "any_change": true
+        }
+      ],
+      "refractory": {
+        "passed": false,
+        "dt_ms": 0.25,
+        "gid": 1582,
+        "configured_ms": 0.6,
+        "inferred_euler_ms": 0.5000000000000011,
+        "inferred_exponential_ms": 0.4984243558627988,
+        "reset_mV": -68.0,
+        "first_spike_ms": 19.5,
+        "voltages_after_spike_mV": [
+          -68.0,
+          -68.0,
+          -67.6336190469681
+        ]
+      }
+    }
+  },
+  "source": "2bbb590105e6863b177d7f83bde57b9d3062388e",
+  "backend_sha256": {
+    "neural.py": "3ac55f91d65c18de7b7ceaf6fad8a461dd1d0e4a426b7e98ba16f853eb2ac53a",
+    "neural_kernel.c": "52ceaf18e3d96d937c488795fa215719ec55358cef61dcd3e721f9975bd816dd",
+    "neural_parameters.json": "0f1ab174eaab45bf8a01a0ed316eaf0c4abf98424380a6ce9d38b2b5bc144883",
+    "scaffold_edges.npz": "d2ffc31a75129538990fc96886894e31148fe14402ee23f4a890707cd71f8c6f"
+  },
+  "all_requested_passed": false,
+  "finished_utc": "2026-12-19T21:44:15.785515+00:00"
+}

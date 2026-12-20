@@ -29,7 +29,7 @@ def make_condition_run(manifest: FullNetworkManifest, condition_name: str) -> Co
         tus_route=condition.tus_route,
         population_counts=dict(manifest.population_counts),
         parameter_overrides=dict(condition.parameter_overrides),
-        scaffold_id=f"{manifest.model_id}:{manifest.version}:fixed-scaffold",
+        scaffold_id=f"{manifest.model_id}:{manifest.version}:{manifest.scaffold_sha256}",
     )
 
 

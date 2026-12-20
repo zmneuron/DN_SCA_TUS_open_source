@@ -7,12 +7,15 @@ not infer whether an EPSC came from mossy fibers or climbing fibers, or whether
 an IPSC came from Purkinje cells or a local inhibitory source.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import csv
 from pathlib import Path
-from typing import Iterable, Mapping
+from typing import Mapping
 
 import numpy as np
+
+from .cohort import Cohort, SPLITS
+from .spec import CONDITIONS
 
 
 REQUIRED_COLUMNS = (
@@ -25,7 +28,33 @@ REQUIRED_COLUMNS = (
     "receptor",
 )
 RECEPTORS = {"EPSC", "IPSC"}
-DATA_SPLITS = {"train", "calibration", "held_out", "final_confirmatory"}
+DATA_SPLITS = SPLITS
+_DEVELOPMENT = {"train": "fit", "calibration": "calibrate"}
+
+
+def _identifier(value, name):
+    if (not isinstance(value, str) or value.strip() != value or not value.isprintable()
+            or value.casefold() in {"", "none", "na", "n/a", "null", "nan", "pending", "unknown", "-", "?"}):
+        raise ValueError(f"invalid or missing {name}")
+
+
+def _authorize_replay(animal_splits, animal_id, split, condition, evidence_label):
+    """Check access before decoding any time, voltage, amplitude or kinetics."""
+    _identifier(animal_id, "animal_id")
+    if not isinstance(animal_splits, Mapping) or animal_id not in animal_splits:
+        raise ValueError("unregistered animal ID")
+    if split not in _DEVELOPMENT or animal_splits[animal_id] not in _DEVELOPMENT:
+        raise ValueError("replay forbidden outside train and calibration")
+    if animal_splits[animal_id] != split:
+        raise ValueError("split conflicts with registry")
+    if condition == "D_TUS":
+        raise ValueError("D_TUS outcomes forbidden during prospective development")
+    if isinstance(animal_splits, Cohort):
+        if evidence_label != animal_splits.evidence_label:
+            raise ValueError("evidence conflicts with registry")
+        animal_splits.authorize(_DEVELOPMENT[split], [animal_id])
+        return animal_splits.require(animal_id, split=split, condition=condition)
+    return animal_id
 
 
 @dataclass(frozen=True)
@@ -39,10 +68,21 @@ class SynapticEvent:
     receptor: str
     source_label: str = "measured_unspecified_source"
     evidence_label: str = "pending"
+    recording_id: str | None = None
+    split: str | None = None
+    condition: str | None = None
 
     def validate(self) -> None:
-        if not self.animal_id or not self.cell_id:
-            raise ValueError("animal_id and cell_id are required")
+        _identifier(self.animal_id, "animal_id")
+        _identifier(self.cell_id, "cell_id")
+        if self.recording_id is not None:
+            _identifier(self.recording_id, "recording_id")
+        if self.split is not None and self.split not in DATA_SPLITS:
+            raise ValueError("unknown event split")
+        if self.condition is not None and self.condition not in CONDITIONS | {"synthetic"}:
+            raise ValueError("unknown event condition")
+        if not self.evidence_label or not self.source_label:
+            raise ValueError("missing evidence or source label")
         values = (self.event_time_ms, self.peak_pA, self.rise_ms, self.decay_ms)
         if not all(np.isfinite(value) for value in values):
             raise ValueError("synaptic event values must be finite")
@@ -62,8 +102,14 @@ class SynapticEventTable:
     def validate(self) -> None:
         if not self.events:
             raise ValueError("synaptic event table is empty")
+        partitions = {}
         for event in self.events:
             event.validate()
+            pair = (event.split, event.condition)
+            if partitions.setdefault(event.animal_id, pair) != pair:
+                raise ValueError("one animal has conflicting splits or conditions")
+            if self.evidence_label != "pending" and event.evidence_label != self.evidence_label:
+                raise ValueError("event and table evidence conflict")
 
     @property
     def animals(self) -> tuple[str, ...]:
@@ -80,6 +126,7 @@ def load_synaptic_events(
     source_kind: str = "future_experiment",
     evidence_label: str = "pending",
     source_label_column: str | None = None,
+    animal_splits: Mapping[str, str] | None = None,
 ) -> SynapticEventTable:
     """Load a CSV event table without assigning pathway identity.
 
@@ -90,17 +137,32 @@ def load_synaptic_events(
 
     path = Path(path)
     with path.open(newline="", encoding="utf-8") as handle:
-        reader = csv.DictReader(handle)
+        reader = csv.DictReader(handle, strict=True)
         fields = tuple(reader.fieldnames or ())
         missing = [column for column in REQUIRED_COLUMNS if column not in fields]
         if missing:
             raise ValueError(f"missing synaptic event columns: {missing}")
+        if len(fields) != len(set(fields)) or (source_label_column and source_label_column not in fields):
+            raise ValueError("duplicate event header or missing requested source label column")
         events: list[SynapticEvent] = []
         for row_number, row in enumerate(reader, start=2):
             try:
+                if None in row or None in row.values():
+                    raise ValueError("incorrect CSV row width")
+                owner = row["animal_id"].strip()
+                label = row.get("evidence_label", evidence_label).strip()
+                split, condition = row.get("split"), row.get("condition")
+                if (split is not None and split not in _DEVELOPMENT) or condition == "D_TUS":
+                    raise ValueError("events forbidden during development")
+                if animal_splits is not None:
+                    if split is None:
+                        split = animal_splits.get(owner)
+                    owner = _authorize_replay(animal_splits, owner, split, condition, label)
                 event = SynapticEvent(
-                    animal_id=str(row["animal_id"]).strip(),
-                    cell_id=str(row["cell_id"]).strip(),
+                    animal_id=owner,
+                    cell_id=row["cell_id"].strip(),
+                    recording_id=row.get("recording_id"),
+                    split=split, condition=condition,
                     event_time_ms=float(row["event_time_ms"]),
                     peak_pA=float(row["peak_pA"]),
                     rise_ms=float(row["rise_ms"]),
@@ -111,11 +173,7 @@ def load_synaptic_events(
                         if source_label_column and source_label_column in row and row[source_label_column]
                         else "measured_unspecified_source"
                     ),
-                    evidence_label=(
-                        str(row["evidence_label"]).strip()
-                        if row.get("evidence_label")
-                        else evidence_label
-                    ),
+                    evidence_label=label,
                 )
                 event.validate()
             except (TypeError, ValueError) as exc:
@@ -134,11 +192,13 @@ def summarize_synaptic_events(table: SynapticEventTable) -> dict[str, object]:
     """
 
     table.validate()
-    grouped: dict[tuple[str, str, str], list[SynapticEvent]] = {}
+    grouped: dict[tuple[str, str, str, str], list[SynapticEvent]] = {}
     for event in table.events:
-        grouped.setdefault((event.animal_id, event.cell_id, event.receptor), []).append(event)
+        _check_event_access(event)
+        key = (event.animal_id, event.cell_id, event.recording_id or "", event.receptor)
+        grouped.setdefault(key, []).append(event)
     rows = []
-    for (animal_id, cell_id, receptor), events in sorted(grouped.items()):
+    for (animal_id, cell_id, recording_id, receptor), events in sorted(grouped.items()):
         peaks = np.asarray([event.peak_pA for event in events], dtype=float)
         rises = np.asarray([event.rise_ms for event in events], dtype=float)
         decays = np.asarray([event.decay_ms for event in events], dtype=float)
@@ -146,6 +206,8 @@ def summarize_synaptic_events(table: SynapticEventTable) -> dict[str, object]:
             {
                 "animal_id": animal_id,
                 "cell_id": cell_id,
+                "recording_id": recording_id or None,
+                "split": events[0].split,
                 "receptor": receptor,
                 "event_count": len(events),
                 "peak_mean_pA": float(np.mean(peaks)),
@@ -168,18 +230,29 @@ def summarize_synaptic_events(table: SynapticEventTable) -> dict[str, object]:
     }
 
 
-def event_times_for_replay(table: SynapticEventTable, *, animal_id: str, cell_id: str, receptor: str) -> np.ndarray:
-    """Return sorted event times for a single cell, preserving receptor identity."""
+def _check_event_access(event):
+    if (event.split is not None and event.split not in _DEVELOPMENT) or event.condition == "D_TUS":
+        raise ValueError("events forbidden during development")
 
+
+def event_times_for_replay(
+    table: SynapticEventTable, *, animal_id: str, cell_id: str, receptor: str,
+    recording_id: str | None = None,
+) -> np.ndarray:
+    """Legacy times only. Never pool separate recordings on the same cell."""
     table.validate()
     if receptor not in RECEPTORS:
         raise ValueError(f"unknown receptor {receptor}")
-    values = [
-        event.event_time_ms
-        for event in table.events
+    selection = [
+        event for event in table.events
         if event.animal_id == animal_id and event.cell_id == cell_id and event.receptor == receptor
+        and (recording_id is None or event.recording_id == recording_id)
     ]
-    return np.sort(np.asarray(values, dtype=float))
+    if len({event.recording_id for event in selection}) > 1:
+        raise ValueError("select one recording_id; independent clocks cannot be merged")
+    for event in selection:
+        _check_event_access(event)
+    return np.sort(np.asarray([event.event_time_ms for event in selection], dtype=float))
 
 
 def split_synaptic_events(
@@ -201,7 +274,15 @@ def split_synaptic_events(
         raise ValueError(f"missing animal split assignments: {missing}")
     groups: dict[str, list[SynapticEvent]] = {split: [] for split in DATA_SPLITS}
     for event in table.events:
-        groups[animal_splits[event.animal_id]].append(event)
+        split = animal_splits[event.animal_id]
+        if event.split is not None and event.split != split:
+            raise ValueError("event split conflicts with registry")
+        owner = event.animal_id
+        if isinstance(animal_splits, Cohort):
+            owner = animal_splits.require(owner, split=split, condition=event.condition)
+            if event.evidence_label != animal_splits.evidence_label:
+                raise ValueError("event evidence conflicts with registry")
+        groups[split].append(replace(event, animal_id=owner, split=split))
     return {
         split: SynapticEventTable(tuple(events), table.source_path, table.source_kind, table.evidence_label)
         for split, events in groups.items()

@@ -1,0 +1,389 @@
+"""Single-recording voltage-clamp current replay, in signed outward-positive pA.
+
+Each sample is a left-endpoint value held for exactly one sample interval.
+A returned bin is available at its *right* edge. It is the integrated current
+over that completed step divided by its duration, never a point estimate at
+the left edge. No filter, baseline subtraction, sign flip, route assignment,
+conductance conversion or alignment of independent clocks is performed here.
+"""
+from __future__ import annotations
+
+import csv
+from dataclasses import asdict, dataclass, fields
+import hashlib
+import json
+import math
+from numbers import Real
+from pathlib import Path
+from typing import Mapping
+
+import numpy as np
+
+from .spec import CONDITIONS
+from .synaptic import RECEPTORS, SynapticEventTable, _DEVELOPMENT, _authorize_replay, _identifier
+
+
+WAVEFORM_COLUMNS = (
+    "animal_id", "cell_id", "recording_id", "receptor", "condition",
+    "split", "evidence_label", "preparation", "identity_status",
+    "clamp_mode", "holding_mV", "sign_convention",
+    "record_start_ms", "record_stop_ms", "sample_interval_ms",
+    "time_ms", "current_pA",
+)
+_PS_PER_MS = 1_000_000_000
+_FLOAT = np.dtype("<f8")
+
+
+def _number(value, name: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, Real) or not math.isfinite(value):
+        raise ValueError(f"{name} must be a finite number")
+    return float(value)
+
+
+def _ps(value, name: str) -> int:
+    """Resolve declared grid boundaries to integer picoseconds, avoiding tick drift."""
+    value = _number(value, name)
+    if abs(value) > np.iinfo(np.int64).max / _PS_PER_MS:
+        raise ValueError(f"{name} exceeds the clock range")
+    ticks = round(value * _PS_PER_MS)
+    if abs(ticks) > np.iinfo(np.int64).max or not math.isclose(
+        ticks / _PS_PER_MS, value, rel_tol=1e-15, abs_tol=1e-15
+    ):
+        raise ValueError(f"{name} must be resolvable to a picosecond")
+    return ticks
+
+
+def _steps(duration: int, interval: int) -> int:
+    if duration <= 0 or interval <= 0 or duration % interval:
+        raise ValueError("positive duration must be an integer multiple of the positive step")
+    return duration // interval
+
+
+def _freeze(values) -> np.ndarray:
+    array = np.asarray(values)
+    if (array.ndim != 1 or not array.size or array.dtype.kind not in "iuf"
+            or not np.isfinite(array).all()):
+        raise ValueError("expected a nonempty finite one-dimensional current in pA")
+    # A bytes base prevents undoing read-only protection with setflags(write=True).
+    return np.frombuffer(array.astype(_FLOAT, copy=False).tobytes(), dtype=_FLOAT)
+
+
+def _sha(array):
+    return hashlib.sha256(array).hexdigest()
+
+
+def _recipe_sha(data):
+    return hashlib.sha256(json.dumps(
+        data, sort_keys=True, allow_nan=False, separators=(",", ":")
+    ).encode()).hexdigest()
+
+
+@dataclass(frozen=True)
+class _Recording:
+    animal_id: str
+    cell_id: str
+    recording_id: str
+    receptor: str
+    condition: str
+    split: str
+    evidence_label: str
+    preparation: str
+    identity_status: str
+    clamp_mode: str
+    holding_mV: float
+    sign_convention: str
+    record_start_ms: float
+    record_stop_ms: float
+    sample_interval_ms: float
+    source_kind: str
+    source_sha256: str
+    waveform_sha256: str
+    event_polarity: int | None
+    event_count: int | None
+
+    def _metadata(self):
+        return {f.name: getattr(self, f.name) for f in fields(_Recording)}
+
+    def _validate_recording(self):
+        if self.split not in _DEVELOPMENT or self.condition == "D_TUS":
+            raise ValueError("replay forbidden for this split or condition")
+        if self.evidence_label not in {"synthetic", "engineering", "public-neighbor", "animal"}:
+            raise ValueError("unsupported evidence label for replay")
+        if self.source_kind not in {"raw_csv", "synthetic_samples", "synthetic_events"}:
+            raise ValueError("unknown current source")
+        if self.source_kind == "synthetic_events":
+            if self.event_polarity not in (-1, 1) or not self.event_count or self.event_count < 1:
+                raise ValueError("synthetic event provenance missing")
+        elif self.event_polarity is not None or self.event_count is not None:
+            raise ValueError("event metadata on a non-event waveform")
+        if self.evidence_label == "synthetic":
+            if self.preparation != "synthetic" or self.condition not in CONDITIONS | {"synthetic"}:
+                raise ValueError("inconsistent synthetic preparation or condition")
+        elif (self.source_kind != "raw_csv" or self.preparation not in {"terminal_slice", "in_vivo", "ex_vivo"}
+              or self.condition not in CONDITIONS):
+            raise ValueError("unsupported preparation, condition or evidence upgrade")
+        if self.identity_status != "confirmed":
+            raise ValueError("unconfirmed identity cannot enter current replay")
+        for name in ("animal_id", "cell_id", "recording_id"):
+            _identifier(getattr(self, name), name)
+        if self.receptor not in RECEPTORS:
+            raise ValueError("expected one EPSC or IPSC recording")
+        if self.clamp_mode != "voltage_clamp" or self.sign_convention != "outward_positive":
+            raise ValueError("require voltage_clamp and outward_positive signed pA")
+        _number(self.holding_mV, "holding_mV")
+        for digest in (self.source_sha256, self.waveform_sha256):
+            if len(digest) != 64 or any(ch not in "0123456789abcdef" for ch in digest):
+                raise ValueError("invalid SHA-256 digest")
+        start = _ps(self.record_start_ms, "record_start_ms")
+        stop = _ps(self.record_stop_ms, "record_stop_ms")
+        interval = _ps(self.sample_interval_ms, "sample_interval_ms")
+        return _steps(stop - start, interval)
+
+
+def _validate_array(array, size, digest):
+    if (not isinstance(array, np.ndarray) or array.shape != (size,) or array.dtype != _FLOAT
+            or not array.flags.c_contiguous or array.flags.writeable
+            or not np.isfinite(array).all() or _sha(array) != digest):
+        raise ValueError("current array or its SHA-256 digest is invalid")
+
+
+@dataclass(frozen=True)
+class CurrentWaveform(_Recording):
+    current_pA: np.ndarray
+
+    def validate(self):
+        _validate_array(self.current_pA, self._validate_recording(), self.waveform_sha256)
+
+    @property
+    def charge_pA_ms(self):
+        return math.fsum(self.current_pA) * self.sample_interval_ms
+
+
+@dataclass(frozen=True)
+class CurrentReplay(_Recording):
+    start_ms: float
+    duration_ms: float
+    dt_ms: float
+    mean_current_pA: np.ndarray
+    replay_sha256: str
+
+    @property
+    def charge_pA_ms(self):
+        return math.fsum(self.mean_current_pA) * self.dt_ms
+
+    def validate(self):
+        self._validate_recording()
+        _, _, _, n = _window(self, self.dt_ms, self.duration_ms, self.start_ms)
+        _validate_array(self.mean_current_pA, n, self.replay_sha256)
+        if not math.isfinite(self.charge_pA_ms):
+            raise ValueError("non-finite replay charge")
+
+    def receipt(self) -> dict:
+        self.validate()
+        return {
+            "schema": "single-recording-current-replay/1",
+            **self._metadata(),
+            "start_ms": self.start_ms, "duration_ms": self.duration_ms,
+            "dt_ms": self.dt_ms, "steps": len(self.mean_current_pA),
+            "charge_pA_ms": self.charge_pA_ms, "charge_pC": self.charge_pA_ms / 1000,
+            "replay_sha256": self.replay_sha256,
+            "array_encoding": "little-endian float64 signed pA in time order",
+            "sample_rule": "left_hold_one_interval_including_last",
+            "bin_rule": "right_edge_available_half_open_interval_mean",
+            "baseline_subtracted": False, "pathway_assignment": None,
+            "conductance_conversion": False, "biological_validation": False,
+        }
+
+
+def _waveform(values, metadata):
+    current = _freeze(values)
+    metadata.setdefault("event_polarity", None)
+    metadata.setdefault("event_count", None)
+    waveform = CurrentWaveform(**metadata, current_pA=current, waveform_sha256=_sha(current))
+    waveform.validate()
+    return waveform
+
+
+def load_current_waveform(path: str | Path, *, animal_splits: Mapping[str, str]) -> CurrentWaveform:
+    """Load one immutable uniform record, preserving its acquisition origin.
+
+    Exact schema and constant per-record metadata are intentional. The file
+    digest refers to the same bytes used for import. Numeric tokens remain
+    undecoded until all rows pass split and single-recording checks.
+    """
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as source:
+        def lines():
+            for line in source:
+                digest.update(line)
+                yield line.decode("utf-8")
+
+        reader = csv.reader(lines(), strict=True)
+        try:
+            header = next(reader, ())
+            if len(header) != len(WAVEFORM_COLUMNS) or set(header) != set(WAVEFORM_COLUMNS):
+                raise ValueError("missing, duplicate or unexpected waveform columns")
+            tokens = []
+            metadata = None
+            for i, row in enumerate(reader, 2):
+                if len(row) != len(header):
+                    raise ValueError(f"invalid waveform CSV width at row {i}")
+                info = dict(zip(header, row))
+                sample = (info.pop("time_ms"), info.pop("current_pA"))
+                if metadata is None:
+                    owner = _authorize_replay(animal_splits, info["animal_id"], info["split"],
+                                       info["condition"], info["evidence_label"])
+                    metadata = info
+                elif metadata != info:
+                    raise ValueError(f"multiple recordings or changing metadata at row {i}")
+                tokens.append(sample)
+        except csv.Error as exc:
+            raise ValueError(f"invalid waveform CSV: {exc}") from exc
+    if not tokens:
+        raise ValueError("empty waveform")
+    metadata["animal_id"] = owner
+    for key in ("holding_mV", "record_start_ms", "record_stop_ms", "sample_interval_ms"):
+        metadata[key] = _number(float(metadata[key]), key)
+    start = _ps(metadata["record_start_ms"], "record_start_ms")
+    stop = _ps(metadata["record_stop_ms"], "record_stop_ms")
+    step = _ps(metadata["sample_interval_ms"], "sample_interval_ms")
+    if len(tokens) != _steps(stop - start, step):
+        raise ValueError("missing samples or inconsistent record boundaries")
+    values = np.empty(len(tokens))
+    previous = -math.inf
+    for i, (time, value) in enumerate(tokens):
+        stamp = _number(float(time), "time_ms")
+        expected = (start + i * step) / _PS_PER_MS
+        if stamp <= previous or abs(stamp - expected) > 1e-9:
+            raise ValueError(f"gap, duplicate or irregular time at row {i + 2}")
+        values[i] = _number(float(value), "current_pA")
+        previous = stamp
+    metadata.update(source_kind="raw_csv", source_sha256=digest.hexdigest())
+    return _waveform(values, metadata)
+
+
+def make_synthetic_waveform(
+    current_pA, *, sample_interval_ms, receptor, holding_mV,
+    animal_id="synthetic_mouse", cell_id="synthetic_cell",
+    recording_id="synthetic_recording", start_ms=0.0,
+) -> CurrentWaveform:
+    """Create an engineering fixture. Never use this to reclassify raw recordings."""
+    values = _freeze(current_pA)
+    t0 = _ps(start_ms, "start_ms")
+    interval = _ps(sample_interval_ms, "sample_interval_ms")
+    metadata = dict(
+        animal_id=animal_id, cell_id=cell_id, recording_id=recording_id,
+        receptor=receptor, condition="synthetic", split="train", evidence_label="synthetic",
+        preparation="synthetic", identity_status="confirmed", clamp_mode="voltage_clamp",
+        holding_mV=_number(holding_mV, "holding_mV"), sign_convention="outward_positive",
+        record_start_ms=t0 / _PS_PER_MS, record_stop_ms=(t0 + interval * len(values)) / _PS_PER_MS,
+        sample_interval_ms=interval / _PS_PER_MS, source_kind="synthetic_samples",
+    )
+    metadata["source_sha256"] = _recipe_sha(dict(**metadata, waveform_sha256=_sha(values)))
+    return _waveform(values, metadata)
+
+
+def _window(record, dt_ms, duration_ms, start_ms):
+    offset = _ps(start_ms, "start_ms") - _ps(record.record_start_ms, "record_start_ms")
+    dt = _ps(dt_ms, "dt_ms")
+    duration = _ps(duration_ms, "duration_ms")
+    count = _steps(duration, dt)
+    end = offset + duration
+    if offset < 0 or end > _ps(record.record_stop_ms, "record_stop_ms") - _ps(record.record_start_ms, "record_start_ms"):
+        raise ValueError("requested replay extends beyond recording")
+    return offset, end, dt, count
+
+
+def replay_current(
+    waveform: CurrentWaveform, *, dt_ms: float, duration_ms: float, start_ms: float = 0.0,
+) -> CurrentReplay:
+    """Conserve signed charge by splitting each bin only at measured sample edges."""
+    if not isinstance(waveform, CurrentWaveform):
+        raise ValueError("exactly one independent recording is required")
+    waveform.validate()
+    offset, end, dt, count = _window(waveform, dt_ms, duration_ms, start_ms)
+    sample = _ps(waveform.sample_interval_ms, "sample_interval_ms")
+    # Relative integer ticks also avoid cancellation when replaying late segments.
+    bins = offset + np.arange(count + 1, dtype=np.int64) * dt
+    interior = np.arange((offset // sample + 1) * sample, end, sample, dtype=np.int64)
+    edges = np.union1d(bins, interior)
+    weights = np.diff(edges) / dt
+    currents = waveform.current_pA[edges[:-1] // sample]
+    means = _freeze(np.add.reduceat(currents * weights, np.searchsorted(edges, bins[:-1])))
+    replay = CurrentReplay(**waveform._metadata(), start_ms=float(start_ms),
+                           duration_ms=float(duration_ms), dt_ms=float(dt_ms),
+                           mean_current_pA=means, replay_sha256=_sha(means))
+    replay.validate()
+    return replay
+
+
+def synthesize_events(
+    table: SynapticEventTable, *, animal_splits: Mapping[str, str],
+    sample_interval_ms: float, duration_ms: float, holding_mV: float,
+    polarity: int, start_ms: float = 0.0,
+) -> CurrentWaveform:
+    """Sample peak-normalized difference-of-exponentials with explicit polarity.
+
+    Only labelled synthetic events from a single known recording are accepted.
+    The two kinetics are exponential time constants, not 10–90% rise times.
+    The analytic peak may fall between samples. No prehistory or infinite tail
+    is silently added outside the supplied window.
+    """
+    if table.source_kind != "synthetic" or table.evidence_label != "synthetic" or not table.events:
+        raise ValueError("synthetic event table required")
+    first = table.events[0]
+    identity = (first.animal_id, first.cell_id, first.recording_id, first.receptor)
+    if first.recording_id is None or first.condition is None:
+        raise ValueError("explicit recording_id and condition required")
+    owner = _authorize_replay(animal_splits, first.animal_id, first.split, first.condition,
+                              first.evidence_label)
+    for event in table.events:
+        if (identity != (event.animal_id, event.cell_id, event.recording_id, event.receptor)
+                or event.split != first.split or event.condition != first.condition
+                or event.evidence_label != "synthetic"):
+            raise ValueError("one synthetic recording, receptor and split required")
+    table.validate()
+    if isinstance(polarity, bool) or polarity not in (-1, 1):
+        raise ValueError("explicit polarity must be -1 or +1 in outward-positive convention")
+    start = _ps(start_ms, "start_ms")
+    step = _ps(sample_interval_ms, "sample_interval_ms")
+    duration = _ps(duration_ms, "duration_ms")
+    count = _steps(duration, step)
+    grid = np.arange(count, dtype=np.int64) * step
+    current = np.zeros(count)
+    previous = -1
+    for event in table.events:
+        onset = _ps(event.event_time_ms, "event_time_ms") - start
+        if onset <= previous or not 0 <= onset < duration:
+            raise ValueError("event time outside recording, duplicate or unordered")
+        previous = onset
+        rise, decay = event.rise_ms, event.decay_ms
+        if rise >= decay:
+            raise ValueError("synthetic kernel requires 0 < rise < decay")
+        # Stable near equal time constants. The kernel is zero at onset.
+        ratio = (decay - rise) / rise
+        rate = ratio / decay
+        if not math.isfinite(rate) or not math.isfinite(ratio) or rate <= 0:
+            raise ValueError("unresolvable event kinetics")
+        peak_time = decay * (math.log1p(ratio) / ratio)
+        scale = math.exp(-peak_time / decay) * -math.expm1(-peak_time * rate)
+        if not math.isfinite(scale) or scale <= 0:
+            raise ValueError("unresolvable kernel peak")
+        index = np.searchsorted(grid, onset, side="right")
+        lag = (grid[index:] - onset) / _PS_PER_MS
+        kernel = np.exp(-lag / decay) * -np.expm1(-lag * rate) / scale
+        current[index:] += int(polarity) * event.peak_pA * kernel
+    metadata = dict(
+        animal_id=owner, cell_id=first.cell_id, recording_id=first.recording_id,
+        receptor=first.receptor, split=first.split, condition=first.condition,
+        evidence_label="synthetic", preparation="synthetic", identity_status="confirmed",
+        clamp_mode="voltage_clamp", holding_mV=_number(holding_mV, "holding_mV"),
+        sign_convention="outward_positive", record_start_ms=start / _PS_PER_MS,
+        record_stop_ms=(start + duration) / _PS_PER_MS, sample_interval_ms=step / _PS_PER_MS,
+        source_kind="synthetic_events", event_polarity=int(polarity), event_count=len(table.events),
+    )
+    metadata["source_sha256"] = _recipe_sha({
+        "kernel": "peak_normalized_biexponential/1", **metadata,
+        "events": [asdict(event) for event in table.events],
+    })
+    return _waveform(current, metadata)

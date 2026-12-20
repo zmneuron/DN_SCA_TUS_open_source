@@ -1,0 +1,468 @@
+{
+  "schema": "independent-network-solver/1",
+  "started_utc": "2026-12-19T21:45:01.569751+00:00",
+  "seed": 20261219,
+  "evidence_label": "engineering",
+  "biological_validation": false,
+  "animal_confirmatory": false,
+  "script_sha256": "05ce5f00cc3805ab16c1caa135cfb70853fe5b5efdd91ef48561637f308f2945",
+  "preanalysis_sha256": "8c7b1ec2aca9d1cc5eab3cee6fb90e0aae074b2aae20d7e333abd332402f7a1e",
+  "environment": {
+    "python": "3.9.9",
+    "numpy": "1.21.4",
+    "scipy": "1.6.2",
+    "compiler": "cc (GCC) 10.3.1"
+  },
+  "assays": {
+    "A": {
+      "passed": true,
+      "rows": [
+        {
+          "population": "PC_L",
+          "gid": 1222,
+          "dt_ms": 0.1,
+          "bias_pA": 563.8956996508917,
+          "initial_mV": -68.19045177520974,
+          "continuous_times_ms": [
+            13.553760440916609,
+            29.54089818176721,
+            45.52803592261782,
+            61.51517366346842,
+            77.50231140431902,
+            93.48944914516963,
+            109.47658688602023
+          ],
+          "observed_times_ms": [
+            13.600000000000001,
+            29.6,
+            45.6,
+            61.6,
+            77.60000000000001,
+            93.60000000000001,
+            109.60000000000001
+          ],
+          "expected_isi_ms": 15.987137740850601,
+          "passed": true,
+          "first_error_ms": 0.046239559083392834,
+          "max_isi_error_ms": 0.012862259149406086,
+          "max_drift_ms": 0.12341311397977961,
+          "max_clamp_error_mV": 0.0,
+          "resumed": true,
+          "full_clamp_intervals": 7
+        },
+        {
+          "population": "Lat_E_L",
+          "gid": 1582,
+          "dt_ms": 0.1,
+          "bias_pA": 186.8043813221242,
+          "initial_mV": -58.189556212349196,
+          "continuous_times_ms": [
+            19.622154176453847,
+            47.99488581560814,
+            76.36761745476244,
+            104.74034909391673
+          ],
+          "observed_times_ms": [
+            19.6,
+            48.0,
+            76.4,
+            104.80000000000001
+          ],
+          "expected_isi_ms": 28.3727316391543,
+          "passed": true,
+          "first_error_ms": 0.022154176453845764,
+          "max_isi_error_ms": 0.027268360845706496,
+          "max_drift_ms": 0.05965090608327728,
+          "max_clamp_error_mV": 0.0,
+          "resumed": true,
+          "full_clamp_intervals": 4
+        },
+        {
+          "population": "Lat_I_local_L",
+          "gid": 1807,
+          "dt_ms": 0.1,
+          "bias_pA": 55.753212058359075,
+          "initial_mV": -69.02968012846954,
+          "continuous_times_ms": [
+            25.123979187768924,
+            55.046877516263734,
+            84.96977584475854,
+            114.89267417325335
+          ],
+          "observed_times_ms": [
+            25.1,
+            55.0,
+            84.9,
+            114.80000000000001
+          ],
+          "expected_isi_ms": 29.922898328494806,
+          "passed": true,
+          "first_error_ms": 0.023979187768922827,
+          "max_isi_error_ms": 0.022898328494807885,
+          "max_drift_ms": 0.09267417325334293,
+          "max_clamp_error_mV": 0.0,
+          "resumed": true,
+          "full_clamp_intervals": 4
+        },
+        {
+          "population": "Lat_I_NO_L",
+          "gid": 1844,
+          "dt_ms": 0.1,
+          "bias_pA": 22.237846405262655,
+          "initial_mV": -50.35942735300985,
+          "continuous_times_ms": [
+            23.99285615692005,
+            58.439142228348324,
+            92.8854282997766
+          ],
+          "observed_times_ms": [
+            24.0,
+            58.5,
+            93.0
+          ],
+          "expected_isi_ms": 34.446286071428275,
+          "passed": true,
+          "first_error_ms": 0.0071438430799517505,
+          "max_isi_error_ms": 0.05371392857172452,
+          "max_drift_ms": 0.11457170022339369,
+          "max_clamp_error_mV": 0.0,
+          "resumed": true,
+          "full_clamp_intervals": 3
+        },
+        {
+          "population": "PC_L",
+          "gid": 1222,
+          "dt_ms": 0.05,
+          "bias_pA": 563.8956996508917,
+          "initial_mV": -68.19045177520974,
+          "continuous_times_ms": [
+            13.553760440916609,
+            29.54089818176721,
+            45.52803592261782,
+            61.51517366346842,
+            77.50231140431902,
+            93.48944914516963,
+            109.47658688602023
+          ],
+          "observed_times_ms": [
+            13.55,
+            29.55,
+            45.550000000000004,
+            61.550000000000004,
+            77.55000000000001,
+            93.55000000000001,
+            109.55000000000001
+          ],
+          "expected_isi_ms": 15.987137740850601,
+          "passed": true,
+          "first_error_ms": 0.0037604409166078767,
+          "max_isi_error_ms": 0.012862259149406086,
+          "max_drift_ms": 0.07341311397978245,
+          "max_clamp_error_mV": 0.0,
+          "resumed": true,
+          "full_clamp_intervals": 7
+        },
+        {
+          "population": "Lat_E_L",
+          "gid": 1582,
+          "dt_ms": 0.05,
+          "bias_pA": 186.8043813221242,
+          "initial_mV": -58.189556212349196,
+          "continuous_times_ms": [
+            19.622154176453847,
+            47.99488581560814,
+            76.36761745476244,
+            104.74034909391673
+          ],
+          "observed_times_ms": [
+            19.6,
+            47.95,
+            76.3,
+            104.65
+          ],
+          "expected_isi_ms": 28.3727316391543,
+          "passed": true,
+          "first_error_ms": 0.022154176453845764,
+          "max_isi_error_ms": 0.022731639154304872,
+          "max_drift_ms": 0.0903490939167284,
+          "max_clamp_error_mV": 0.0,
+          "resumed": true,
+          "full_clamp_intervals": 4
+        },
+        {
+          "population": "Lat_I_local_L",
+          "gid": 1807,
+          "dt_ms": 0.05,
+          "bias_pA": 55.753212058359075,
+          "initial_mV": -69.02968012846954,
+          "continuous_times_ms": [
+            25.123979187768924,
+            55.046877516263734,
+            84.96977584475854,
+            114.89267417325335
+          ],
+          "observed_times_ms": [
+            25.1,
+            55.0,
+            84.9,
+            114.80000000000001
+          ],
+          "expected_isi_ms": 29.922898328494806,
+          "passed": true,
+          "first_error_ms": 0.023979187768922827,
+          "max_isi_error_ms": 0.022898328494807885,
+          "max_drift_ms": 0.09267417325334293,
+          "max_clamp_error_mV": 0.0,
+          "resumed": true,
+          "full_clamp_intervals": 4
+        },
+        {
+          "population": "Lat_I_NO_L",
+          "gid": 1844,
+          "dt_ms": 0.05,
+          "bias_pA": 22.237846405262655,
+          "initial_mV": -50.35942735300985,
+          "continuous_times_ms": [
+            23.99285615692005,
+            58.439142228348324,
+            92.8854282997766
+          ],
+          "observed_times_ms": [
+            24.0,
+            58.45,
+            92.9
+          ],
+          "expected_isi_ms": 34.446286071428275,
+          "passed": true,
+          "first_error_ms": 0.0071438430799517505,
+          "max_isi_error_ms": 0.003713928571727365,
+          "max_drift_ms": 0.014571700223399375,
+          "max_clamp_error_mV": 0.0,
+          "resumed": true,
+          "full_clamp_intervals": 3
+        },
+        {
+          "population": "PC_L",
+          "gid": 1222,
+          "dt_ms": 0.025,
+          "bias_pA": 563.8956996508917,
+          "initial_mV": -68.19045177520974,
+          "continuous_times_ms": [
+            13.553760440916609,
+            29.54089818176721,
+            45.52803592261782,
+            61.51517366346842,
+            77.50231140431902,
+            93.48944914516963,
+            109.47658688602023
+          ],
+          "observed_times_ms": [
+            13.55,
+            29.55,
+            45.550000000000004,
+            61.550000000000004,
+            77.55000000000001,
+            93.55000000000001,
+            109.55000000000001
+          ],
+          "expected_isi_ms": 15.987137740850601,
+          "passed": true,
+          "first_error_ms": 0.0037604409166078767,
+          "max_isi_error_ms": 0.012862259149406086,
+          "max_drift_ms": 0.07341311397978245,
+          "max_clamp_error_mV": 0.0,
+          "resumed": true,
+          "full_clamp_intervals": 7
+        },
+        {
+          "population": "Lat_E_L",
+          "gid": 1582,
+          "dt_ms": 0.025,
+          "bias_pA": 186.8043813221242,
+          "initial_mV": -58.189556212349196,
+          "continuous_times_ms": [
+            19.622154176453847,
+            47.99488581560814,
+            76.36761745476244,
+            104.74034909391673
+          ],
+          "observed_times_ms": [
+            19.625,
+            48.0,
+            76.375,
+            104.75
+          ],
+          "expected_isi_ms": 28.3727316391543,
+          "passed": true,
+          "first_error_ms": 0.0028458235461528147,
+          "max_isi_error_ms": 0.002268360845700812,
+          "max_drift_ms": 0.009650906083265909,
+          "max_clamp_error_mV": 0.0,
+          "resumed": true,
+          "full_clamp_intervals": 4
+        },
+        {
+          "population": "Lat_I_local_L",
+          "gid": 1807,
+          "dt_ms": 0.025,
+          "bias_pA": 55.753212058359075,
+          "initial_mV": -69.02968012846954,
+          "continuous_times_ms": [
+            25.123979187768924,
+            55.046877516263734,
+            84.96977584475854,
+            114.89267417325335
+          ],
+          "observed_times_ms": [
+            25.125,
+            55.050000000000004,
+            84.97500000000001,
+            114.9
+          ],
+          "expected_isi_ms": 29.922898328494806,
+          "passed": true,
+          "first_error_ms": 0.0010208122310757517,
+          "max_isi_error_ms": 0.0021016715051977997,
+          "max_drift_ms": 0.007325826746651387,
+          "max_clamp_error_mV": 0.0,
+          "resumed": true,
+          "full_clamp_intervals": 4
+        },
+        {
+          "population": "Lat_I_NO_L",
+          "gid": 1844,
+          "dt_ms": 0.025,
+          "bias_pA": 22.237846405262655,
+          "initial_mV": -50.35942735300985,
+          "continuous_times_ms": [
+            23.99285615692005,
+            58.439142228348324,
+            92.8854282997766
+          ],
+          "observed_times_ms": [
+            24.0,
+            58.45,
+            92.9
+          ],
+          "expected_isi_ms": 34.446286071428275,
+          "passed": true,
+          "first_error_ms": 0.0071438430799517505,
+          "max_isi_error_ms": 0.003713928571727365,
+          "max_drift_ms": 0.014571700223399375,
+          "max_clamp_error_mV": 0.0,
+          "resumed": true,
+          "full_clamp_intervals": 3
+        }
+      ]
+    },
+    "B": {
+      "passed": true,
+      "pulses_ms_port_nS": [
+        [
+          1.0,
+          0,
+          1.5
+        ],
+        [
+          2.0,
+          1,
+          0.8
+        ],
+        [
+          3.0,
+          2,
+          1.5
+        ],
+        [
+          4.0,
+          0,
+          0.5
+        ]
+      ],
+      "rows": [
+        {
+          "passed": true,
+          "gid": 1582,
+          "dt_ms": 0.1,
+          "spikes": 0,
+          "first_nonzero_ticks": [
+            11,
+            21,
+            31
+          ],
+          "expected_first_nonzero_ticks": [
+            11,
+            21,
+            31
+          ],
+          "max_error": {
+            "V_mV": 0.032628019503803785,
+            "g_ex_nS": 2.220446049250313e-15,
+            "g_in_nS": 8.326672684688674e-16,
+            "g_mf_slow_nS": 6.994405055138486e-15
+          },
+          "voltage_error_ratio": null
+        },
+        {
+          "passed": true,
+          "gid": 1582,
+          "dt_ms": 0.05,
+          "spikes": 0,
+          "first_nonzero_ticks": [
+            21,
+            41,
+            61
+          ],
+          "expected_first_nonzero_ticks": [
+            21,
+            41,
+            61
+          ],
+          "max_error": {
+            "V_mV": 0.016587178222721377,
+            "g_ex_nS": 1.5543122344752192e-15,
+            "g_in_nS": 3.552713678800501e-15,
+            "g_mf_slow_nS": 1.0436096431476471e-14
+          },
+          "voltage_error_ratio": 0.5083722050854983
+        },
+        {
+          "passed": true,
+          "gid": 1582,
+          "dt_ms": 0.025,
+          "spikes": 0,
+          "first_nonzero_ticks": [
+            41,
+            81,
+            121
+          ],
+          "expected_first_nonzero_ticks": [
+            41,
+            81,
+            121
+          ],
+          "max_error": {
+            "V_mV": 0.00836399453739034,
+            "g_ex_nS": 6.217248937900877e-15,
+            "g_in_nS": 7.105427357601002e-15,
+            "g_mf_slow_nS": 3.26405569239796e-14
+          },
+          "voltage_error_ratio": 0.5042445692139009
+        }
+      ]
+    }
+  },
+  "source": "2bbb590105e6863b177d7f83bde57b9d3062388e",
+  "backend_sha256": {
+    "neural.py": "3ac55f91d65c18de7b7ceaf6fad8a461dd1d0e4a426b7e98ba16f853eb2ac53a",
+    "neural_kernel.c": "52ceaf18e3d96d937c488795fa215719ec55358cef61dcd3e721f9975bd816dd",
+    "neural_parameters.json": "0f1ab174eaab45bf8a01a0ed316eaf0c4abf98424380a6ce9d38b2b5bc144883",
+    "scaffold_edges.npz": "d2ffc31a75129538990fc96886894e31148fe14402ee23f4a890707cd71f8c6f"
+  },
+  "all_requested_passed": true,
+  "traces": {
+    "name": "initial_AB.npz",
+    "sha256": "ab886876269fff07a5a8eede050c1757dca78cc2cf2a4bb55e800fb33f3f866d"
+  },
+  "finished_utc": "2026-12-19T21:45:08.717825+00:00"
+}

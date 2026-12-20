@@ -1,0 +1,514 @@
+"""Shared animal registry and prospective, mouse-weighted prediction audit.
+
+The registry is a custodian-side crosswalk, never a model feature matrix.
+Only declared provenance can be checked locally. The ledger needs independent
+access control and a separately retained freeze digest for real deployments.
+No return value establishes animal-confirmatory evidence.
+"""
+from __future__ import annotations
+
+from collections import Counter, defaultdict
+from collections.abc import Iterable, Mapping
+from contextlib import contextmanager
+from dataclasses import asdict, dataclass, is_dataclass, replace
+import hashlib
+import json
+import math
+from numbers import Real
+from pathlib import Path
+import re
+from statistics import median
+from types import MappingProxyType
+import unicodedata
+
+from .spec import CONDITIONS
+
+
+SPLITS = frozenset({"pilot", "train", "calibration", "internal_validation",
+                    "held_out", "final_confirmatory"})
+HOLDOUTS = frozenset({"held_out", "final_confirmatory"})
+EVIDENCE = frozenset({"pending", "animal", "synthetic", "public-neighbor",
+                      "engineering", "hypothesis"})
+PREPARATIONS = frozenset({"terminal_slice", "in_vivo", "ex_vivo", "behavior",
+                          "synthetic", "phantom", "pending"})
+IDENTITY = frozenset({"confirmed", "unconfirmed", "uncertain", "failed", "pending"})
+MISSING = frozenset({"missing", "silent", "failed", "refused", "incomplete",
+                     "not_collected", "qc_failed", "not_estimable", "pending"})
+_ACTIONS = {"pilot": "pilot", "fit": "train", "preprocess": "train",
+            "calibrate": "calibration", "select": "internal_validation"}
+_UNKNOWN = {"", "none", "null", "nan", "n/a", "na", "unknown", "pending", "?", "-"}
+
+
+def _key(value: str) -> str:
+    """Never infer a match from a shared numeric suffix or token similarity."""
+    if not isinstance(value, str):
+        raise ValueError("identifier must be a string")
+    normalized = unicodedata.normalize("NFKC", value).strip().casefold()
+    if normalized in _UNKNOWN or not normalized.isprintable():
+        raise ValueError("missing or invalid identifier")
+    return normalized
+
+
+def _digest(value: str) -> str:
+    if not isinstance(value, str) or not re.fullmatch("[a-fA-F0-9]{64}", value):
+        raise ValueError("expected SHA-256 digest")
+    return value.lower()
+
+
+def _encode(value: object) -> bytes:
+    return json.dumps(value, sort_keys=True, allow_nan=False, ensure_ascii=False,
+                      separators=(",", ":")).encode("utf-8")
+
+
+def _sha(value: object) -> str:
+    return hashlib.sha256(_encode(value)).hexdigest()
+
+
+def _number(value: float) -> float:
+    if isinstance(value, bool) or not isinstance(value, Real) or not math.isfinite(value):
+        raise ValueError("finite numeric value required")
+    return float(value)
+
+
+@dataclass(frozen=True)
+class Animal:
+    animal_id: str
+    litter_id: str
+    split: str
+    condition: str
+    batch_id: str
+    aliases: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class Sample:
+    """One independent sample, with a digest of its own source payload.
+
+    Summarize repeated events/frames within this unit before submitting an
+    outcome. Multiple endpoints may reference this same sample ID.
+    """
+    sample_id: str
+    animal_id: str
+    modality: str
+    preparation: str
+    source_sha256: str
+    identity_status: str = "pending"
+    evidence_label: str = "synthetic"
+
+
+@dataclass(frozen=True)
+class Cohort(Mapping[str, str]):
+    """One authorized split per animal and litter across all modalities."""
+
+    animals: tuple[Animal, ...]
+    evidence_label: str = "synthetic"
+
+    def __post_init__(self):
+        if self.evidence_label not in EVIDENCE:
+            raise ValueError("invalid or unsupported evidence label")
+        index, litters, names = {}, {}, []
+        frozen = []
+        for animal in self.animals:
+            if not isinstance(animal, Animal) or isinstance(animal.aliases, str):
+                raise ValueError("expected Animal with a sequence of aliases")
+            animal = replace(animal, aliases=tuple(animal.aliases))
+            if animal.split not in SPLITS or animal.condition not in CONDITIONS:
+                raise ValueError("unknown split or condition")
+            _key(animal.batch_id)
+            litter = _key(animal.litter_id)
+            if litters.setdefault(litter, animal.split) != animal.split:
+                raise ValueError("litter crosses splits")
+            for name in (animal.animal_id,) + animal.aliases:
+                key = _key(name)
+                if key in index:
+                    raise ValueError("duplicate animal ID or alias")
+                index[key] = animal
+                names.append(name)
+            frozen.append(animal)
+        object.__setattr__(self, "animals", tuple(frozen))
+        object.__setattr__(self, "_names", tuple(names))
+        object.__setattr__(self, "_index", MappingProxyType(index))
+
+    def __iter__(self):
+        return iter(self._names)
+
+    def __len__(self):
+        # Mapping length counts registered names, including aliases.
+        return len(self._names)
+
+    def __getitem__(self, key):
+        return self._index[_key(key)].split
+
+    def resolve(self, animal_id: str) -> Animal:
+        try:
+            return self._index[_key(animal_id)]
+        except KeyError as exc:
+            raise ValueError("unregistered animal ID") from exc
+
+    def split_for(self, animal_id: str) -> str:
+        return self.resolve(animal_id).split
+
+    def animal_splits(self) -> Mapping[str, str]:
+        return MappingProxyType(dict(self))
+
+    def require(self, animal_id: str, *, split: str, condition: str | None = None) -> str:
+        animal = self.resolve(animal_id)
+        if split != animal.split or (condition is not None and condition != animal.condition):
+            raise ValueError("row split or condition conflicts with registry")
+        return animal.animal_id
+
+    def partition(self, rows: Iterable, *, key: str = "animal_id") -> dict[str, tuple]:
+        """Validate metadata, canonicalize IDs and route rows without granting fit access."""
+        groups = defaultdict(list)
+        for row in rows:
+            fields = row if isinstance(row, Mapping) else vars(row)
+            animal = self.resolve(fields.get(key))
+            for field in {"animal_id", "mouse_id"}.intersection(fields):
+                if self.resolve(fields[field]) != animal:
+                    raise ValueError("conflicting row animal IDs")
+            for field in ("split", "condition", "evidence_label", "litter_id", "batch_id"):
+                expected = self.evidence_label if field == "evidence_label" else getattr(animal, field)
+                if field in fields and fields[field] != expected:
+                    raise ValueError(f"row {field} conflicts with registry")
+            ids = {field: animal.animal_id for field in {key, "mouse_id", "animal_id"}
+                   if field in fields and fields[field] != animal.animal_id}
+            if ids:
+                if isinstance(row, Mapping):
+                    row = {**row, **ids}
+                elif is_dataclass(row):
+                    row = replace(row, **ids)
+                else:
+                    raise ValueError("aliases require mapping or dataclass rows")
+            groups[animal.split].append(row)
+        return {name: tuple(group) for name, group in groups.items()}
+
+    def authorize(self, action: str, animal_ids: Iterable[str]) -> tuple[str, ...]:
+        """Development access in the prospective D_TUS (U) prediction design."""
+        if action not in _ACTIONS or self.evidence_label == "pending":
+            raise ValueError("unsupported action or pending evidence")
+        owners = []
+        for name in animal_ids:
+            animal = self.resolve(name)
+            if animal.split != _ACTIONS[action]:
+                raise ValueError(f"{action} forbidden for split {animal.split}")
+            if animal.condition == "D_TUS":
+                raise ValueError("D_TUS outcomes forbidden during prospective development")
+            owners.append(animal.animal_id)
+        if not owners:
+            raise ValueError("empty development input")
+        return tuple(owners)
+
+    def register(self, samples: Iterable[Sample]) -> Registry:
+        return Registry(self, tuple(samples))
+
+    def balance(self) -> dict:
+        return {split: _balance(a for a in self.animals if a.split == split)
+                for split in sorted(SPLITS)}
+
+
+def _balance(animals: Iterable[Animal]) -> dict:
+    """All pairwise condition contrasts need one connected batch design.
+
+    With additive fixed batch effects this bipartite connectivity criterion
+    equals full rank of [condition, batch] with one reference level omitted.
+    """
+    animals = tuple(animals)
+    counts = Counter(a.condition for a in animals)
+    by_batch = defaultdict(Counter)
+    litters = defaultdict(set)
+    for animal in animals:
+        by_batch[_key(animal.batch_id)][animal.condition] += 1
+        litters[animal.condition].add(_key(animal.litter_id))
+    connected = {"H_sham"}
+    for _ in CONDITIONS:
+        for cells in by_batch.values():
+            if connected.intersection(cells):
+                connected.update(cells)
+    missing = sorted(CONDITIONS.difference(counts))
+    status = ("missing_conditions" if missing else
+              "batch_confounded" if connected != CONDITIONS else "connected")
+    return {
+        "status": status, "n_animals": len(animals),
+        "n_litters": len({_key(a.litter_id) for a in animals}),
+        "by_condition": {c: counts[c] for c in sorted(CONDITIONS)},
+        "litters_by_condition": {c: len(litters[c]) for c in sorted(CONDITIONS)},
+        "batch_by_condition": {b: {c: by_batch[b][c] for c in sorted(CONDITIONS)}
+                               for b in sorted(by_batch)},
+        "missing_conditions": missing,
+        "batch_adjusted_identifiable": status == "connected",
+    }
+
+
+@dataclass(frozen=True)
+class Registry:
+    """Register all modalities together before any outcome processing."""
+
+    cohort: Cohort
+    samples: tuple[Sample, ...]
+
+    def __post_init__(self):
+        index, digests = {}, set()
+        for sample in self.samples:
+            if not isinstance(sample, Sample):
+                raise ValueError("expected Sample")
+            owner = self.cohort.resolve(sample.animal_id)
+            key = _key(sample.sample_id)
+            _key(sample.modality)
+            digest = _digest(sample.source_sha256)
+            if key in index or digest in digests:
+                raise ValueError("duplicate sample ID or source payload")
+            if sample.identity_status not in IDENTITY or sample.preparation not in PREPARATIONS:
+                raise ValueError("unknown identity or preparation")
+            if sample.evidence_label != self.cohort.evidence_label:
+                raise ValueError("sample evidence conflicts with registry")
+            if sample.preparation == "synthetic" and sample.evidence_label != "synthetic":
+                raise ValueError("synthetic preparation cannot be relabelled")
+            index[key] = replace(sample, animal_id=owner.animal_id, source_sha256=digest)
+            digests.add(digest)
+        object.__setattr__(self, "samples", tuple(index.values()))
+        object.__setattr__(self, "_index", MappingProxyType(index))
+
+    @property
+    def sha256(self) -> str:
+        return _sha({"cohort": asdict(self.cohort), "samples": [asdict(s) for s in self.samples]})
+
+    def resolve(self, sample_id: str) -> Sample:
+        try:
+            return self._index[_key(sample_id)]
+        except KeyError as exc:
+            raise ValueError("unregistered sample ID") from exc
+
+    def authorize(self, action: str, sample_ids: Iterable[str]) -> tuple[Sample, ...]:
+        samples = tuple(self.resolve(s) for s in sample_ids)
+        self.cohort.authorize(action, (s.animal_id for s in samples))
+        if len(set(samples)) != len(samples):
+            raise ValueError("duplicate development sample")
+        if any(s.identity_status != "confirmed" or s.preparation == "pending" for s in samples):
+            raise ValueError("unconfirmed identity or pending preparation")
+        if len({(s.modality, s.preparation) for s in samples}) > 1:
+            raise ValueError("separate modalities and preparations for development")
+        return samples
+
+
+@dataclass(frozen=True)
+class Endpoint:
+    name: str
+    modality: str
+    preparation: str
+    unit: str
+
+
+@dataclass(frozen=True)
+class DevelopmentUse:
+    action: str
+    sample_ids: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Prediction:
+    animal_id: str
+    endpoint: str
+    value: float
+
+
+@dataclass(frozen=True)
+class Outcome:
+    """One result per independent sample and endpoint in its declared unit."""
+
+    sample_id: str
+    endpoint: str
+    value: float | None = None
+    status: str = "measured"
+
+
+def _holdout(registry: Registry, split: str) -> tuple[Animal, ...]:
+    if split not in HOLDOUTS:
+        raise ValueError("only held_out and final_confirmatory can be frozen")
+    animals = tuple(a for a in registry.cohort.animals if a.split == split)
+    if not animals or registry.cohort.evidence_label == "pending":
+        raise ValueError("waiting for a registered holdout and evidence")
+    return animals
+
+
+def _write_once(path: Path, payload: dict) -> str:
+    content = _encode(payload)
+    try:
+        with path.open("xb") as stream:
+            stream.write(content)
+    except FileExistsError as exc:
+        raise ValueError(f"ledger entry already exists: {path.name}") from exc
+    return hashlib.sha256(content).hexdigest()
+
+
+@contextmanager
+def _ledger_guard(ledger: Path, registry_sha256: str, *, initialize: bool):
+    """Serialize split commits and pin one registry across both split files."""
+    lock = ledger / ".cohort-lock"
+    try:
+        lock.mkdir()
+    except FileExistsError as exc:
+        raise ValueError("ledger busy or interrupted, review custody records") from exc
+    try:
+        pin = ledger / "registry.json"
+        token = {"registry_sha256": registry_sha256}
+        if initialize and not pin.exists():
+            _write_once(pin, token)
+        if not pin.exists() or pin.read_bytes() != _encode(token):
+            raise ValueError("ledger registry mismatch across splits")
+        yield
+    finally:
+        lock.rmdir()
+
+
+def freeze_holdout(registry: Registry, *, ledger: Path, split: str,
+                   endpoints: Iterable[Endpoint], predictions: Iterable[Prediction],
+                   uses: Iterable[DevelopmentUse], model_sha256: str,
+                   preprocessing_sha256: str) -> str:
+    """Freeze all endpoints and all predictions together, without outcomes.
+
+    Keep the returned digest outside the custodian's ledger. Each split has one
+    fixed file name, independent of model version, endpoint or roster digest.
+    """
+    animals = _holdout(registry, split)
+    targets, names, predicted = {}, set(), {}
+    for endpoint in endpoints:
+        name = _key(endpoint.name)
+        _key(endpoint.modality)
+        _key(endpoint.unit)
+        if name in names or endpoint.preparation not in PREPARATIONS - {"pending"}:
+            raise ValueError("duplicate endpoint or invalid preparation")
+        names.add(name)
+        targets[endpoint.name] = asdict(endpoint)
+        predicted[endpoint.name] = {}
+    if not targets:
+        raise ValueError("at least one endpoint is required")
+    lineage, used = [], set()
+    for use in uses:
+        sources = registry.authorize(use.action, use.sample_ids)
+        for source in sources:
+            key = (use.action, source.sample_id)
+            if key in used:
+                raise ValueError("duplicate development sample for action")
+            used.add(key)
+        lineage.append({"action": use.action, "sample_ids": [s.sample_id for s in sources]})
+    for pred in predictions:
+        owner = registry.cohort.require(pred.animal_id, split=split)
+        if pred.endpoint not in targets or owner in predicted[pred.endpoint]:
+            raise ValueError("duplicate prediction or unknown endpoint")
+        predicted[pred.endpoint][owner] = _number(pred.value)
+    if any(set(rows) != {a.animal_id for a in animals} for rows in predicted.values()):
+        raise ValueError("incomplete prediction roster")
+    payload = {
+        "schema": "animal-freeze/1", "registry_sha256": registry.sha256,
+        "evidence_label": registry.cohort.evidence_label, "split": split,
+        "model_sha256": _digest(model_sha256), "uses": lineage,
+        "preprocessing_sha256": _digest(preprocessing_sha256),
+        "endpoints": targets, "predictions": predicted,
+        "estimator": "median_of_eligible_samples_then_equal_mouse_mae",
+    }
+    ledger = Path(ledger)
+    ledger.mkdir(parents=True, exist_ok=True)
+    with _ledger_guard(ledger, registry.sha256, initialize=True):
+        if any((ledger / f"{s}.opened.json").exists() for s in HOLDOUTS):
+            raise ValueError("cannot freeze predictions after unblinding")
+        return _write_once(ledger / f"{split}.freeze.json", payload)
+
+
+def _score_endpoint(registry: Registry, animals: tuple[Animal, ...],
+                    endpoint: Endpoint, predictions: dict, observed: dict) -> dict:
+    samples = defaultdict(list)
+    for sample in registry.samples:
+        if sample.modality == endpoint.modality and sample.preparation == endpoint.preparation:
+            samples[sample.animal_id].append(sample)
+    rows, estimable = [], []
+    for animal in animals:
+        units = samples[animal.animal_id]
+        reasons, values = Counter(), []
+        if not units:
+            reasons["no_registered_sample"] += 1
+        for sample in units:
+            result = observed.get((sample.sample_id, endpoint.name))
+            if sample.identity_status != "confirmed":
+                reasons["identity_" + sample.identity_status] += 1
+            elif result is None:
+                reasons["no_outcome"] += 1
+            elif result.status != "measured":
+                reasons[result.status] += 1
+            else:
+                values.append(float(result.value))
+        measured = _number(median(values)) if values else None
+        prediction = predictions[animal.animal_id]
+        if values:
+            estimable.append(animal)
+        rows.append({
+            "animal_id": animal.animal_id, "condition": animal.condition,
+            "n_registered_samples": len(units), "n_eligible": len(values),
+            "missing_reasons": dict(reasons), "observed": measured,
+            "prediction": prediction,
+            "absolute_error": _number(abs(measured - prediction)) if values else None,
+        })
+
+    def summarize(group):
+        errors = [r["absolute_error"] for r in group if r["absolute_error"] is not None]
+        return {
+            "n_registered": len(group), "n_estimable": len(errors),
+            "n_missing": len(group) - len(errors),
+            "mae": math.fsum(e / len(errors) for e in errors) if errors else None,
+        }
+
+    return {
+        **asdict(endpoint), **summarize(rows), "animals": rows,
+        "by_condition": {c: summarize([r for r in rows if r["condition"] == c])
+                         for c in sorted(CONDITIONS)},
+        "estimable_balance": _balance(estimable),
+    }
+
+
+def unblind_holdout(registry: Registry, *, ledger: Path, split: str,
+                    freeze_sha256: str, outcomes: Iterable[Outcome]) -> dict:
+    """Consume a single split before iterating the outcomes, even on failure.
+
+    The custodian should supply a lazy iterable that only opens outcomes when
+    iterated. No independent treatment-effect or causal estimate is returned.
+    """
+    animals = _holdout(registry, split)
+    ledger = Path(ledger)
+    content = (ledger / f"{split}.freeze.json").read_bytes()
+    if hashlib.sha256(content).hexdigest() != _digest(freeze_sha256):
+        raise ValueError("freeze digest mismatch")
+    frozen = json.loads(content)
+    if (frozen["schema"] != "animal-freeze/1" or frozen["split"] != split
+            or frozen["registry_sha256"] != registry.sha256):
+        raise ValueError("frozen registry or split mismatch")
+    endpoints = {name: Endpoint(**fields) for name, fields in frozen["endpoints"].items()}
+    receipt = {"freeze_sha256": freeze_sha256, "split": split, "registry_sha256": registry.sha256,
+               "evidence_label": registry.cohort.evidence_label, "animal_confirmatory": False,
+               "biological_validation": False}
+    with _ledger_guard(ledger, registry.sha256, initialize=False):
+        _write_once(ledger / f"{split}.opened.json", receipt)
+    try:
+        observed = {}
+        for outcome in outcomes:
+            sample = registry.resolve(outcome.sample_id)
+            registry.cohort.require(sample.animal_id, split=split)
+            endpoint = endpoints.get(outcome.endpoint)
+            if (endpoint is None or endpoint.modality != sample.modality
+                    or endpoint.preparation != sample.preparation):
+                raise ValueError("wrong endpoint, modality or preparation")
+            key = (sample.sample_id, outcome.endpoint)
+            if key in observed:
+                raise ValueError("duplicate sample outcome")
+            if outcome.status == "measured":
+                _number(outcome.value)
+            elif outcome.status not in MISSING or outcome.value is not None:
+                raise ValueError("missing outcomes need a reason and no value")
+            observed[key] = outcome
+        scores = {name: _score_endpoint(registry, animals, endpoint,
+                                        frozen["predictions"][name], observed)
+                  for name, endpoint in endpoints.items()}
+        result = {**receipt, "registered_balance": _balance(animals), "endpoints": scores}
+        _write_once(ledger / f"{split}.scores.json", result)
+        return result
+    except Exception as exc:
+        _write_once(ledger / f"{split}.failed.json", {**receipt, "error": type(exc).__name__})
+        raise

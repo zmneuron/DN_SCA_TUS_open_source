@@ -174,3 +174,9 @@ results or synchronization settings were overwritten.
 - 使用本机项目环境 /root/.cache/dn-sca-tus-arm64/bin/python 3.10.12，PYTHONPATH=.:src，OPENBLAS_NUM_THREADS=1。执行 scripts/research/check_archived_network_timing.py --source-root /root/work/DN_SCA_TUS_open_source --output research/full_network_rebuild_20261219/cycle_02/checks/legacy_timing.json，并执行 python -m pytest -q tests/unit/test_full_network_timing*.py。12 份归档索引的哈希和文件大小核对后，复制到隔离树下的忽略目录。历史测试 4 通过，旧的 3 项失败记录保留。原符号判据仍失败。
 - 独立从 inc 侧地址与原始十份模拟尖峰矩阵复算，共 954,502 个触发，4,500 个基线跨越左边界，5,689 个能在响应开始前满足阈值。检查结果与历史十次计数、效应、区间吻合。该结果不能用于校准新图。HDF5 探查第一次使用 in 键失败，查明应为 inc。
 - 本轮反例用 python -m pytest -q tests/unit/test_full_network_contract.py --tb=short。10 项预期失败见 cycle_02/logs/contract_before.txt，缩小复现见 contract_minimal_before.txt。严格模式放过保持总数的改动，机制路径另建后端；修改 Lat_E_L 初值还改变了未指定的随机偏置。下一步核查 20 条 BSB 通路、30 条工程通路及配对初始化。
+
+### 2026-12-20 01:21 UTC · 第 2 轮接续，固化修复前状态
+
+- 分支 codex/full-network-rebuild-20261219，起点 01681125。独立工作树中的 v2 草稿、波形和动物登记接口仍未验收。3 个独立复核进程因平台用量中断，保留其代码和原始记录。使用 Python 3.10.12，PYTHONPATH=.:src，单线程数值库。
+- 已读 cycle_02/protocol.md 和 solver、cohort、replay 的事前判据。执行 python -m pytest -q tests/unit/test_full_network_contract.py tests/unit/test_full_network_runner.py tests/unit/test_full_network_spec.py，5 失败、21 通过，见 cycle_02/logs/v2_draft_before_backend.txt。保留初始 10 失败版本。独立求解器旧版 A/B/C 通过，D 为 13 项失败。
+- 执行 python scripts/research/audit_network_delivery.py --output research/full_network_rebuild_20261219/cycle_02/checks/delivery_before.json，种子 20261219，10 ms，步长 0.1 ms。六组中仅零增益通过，首个 50% 夹具在四种块长下单细胞累计峰值为 0.25、0.05、0.025、0.0125 nS，零压力仍入队。工程单位按 cycle_02/timing_contract.md。未更改原始物理测量。先修连接和随机数合同，再修投递。

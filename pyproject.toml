@@ -48,3 +48,7 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+
+[tool.setuptools.package-data]
+"dn_sca_tus.full_network" = ["manifest_v2.json"]
+"dn_sca_tus.full_network.backend" = ["neural_kernel.c", "neural_parameters.json", "scaffold_edges.npz"]

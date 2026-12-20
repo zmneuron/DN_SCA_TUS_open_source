@@ -1,0 +1,9 @@
+# From /root/work/DN_SCA_TUS_full_network_rebuild
+cd research/full_network_rebuild_20261219/solver && sha256sum -c preregistration.sha256 && cd ../../..
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:src python3 scripts/research/independent_network_solver.py --source 2bbb5901 --assays D --output research/full_network_rebuild_20261219/solver/initial_D.json
+# Initial D returned 1. The original 13 failures are retained.
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:src python3 scripts/research/independent_network_solver.py --source 2bbb5901 --assays AB --output research/full_network_rebuild_20261219/solver/initial_AB.json
+# Initial A and B returned 0.
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:src python3 scripts/research/independent_network_solver.py --source 2bbb5901 --assays C --output research/full_network_rebuild_20261219/solver/initial_C.json
+# Initial C returned 0.
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:src python3 -m pytest -p no:cacheprovider -q tests/unit/test_full_network_independent_solver.py

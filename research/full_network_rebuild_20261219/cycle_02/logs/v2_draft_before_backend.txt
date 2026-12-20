@@ -1,0 +1,62 @@
+.F..FF.F.F................                                               [100%]
+=================================== FAILURES ===================================
+__ test_count_preserving_manifest_faults_rejected[balanced_population_counts] __
+
+case = 'balanced_population_counts'
+
+    @pytest.mark.parametrize("case", ["balanced_population_counts","equation","sign","delay","name","rule","count"])
+    def test_count_preserving_manifest_faults_rejected(case):
+>       with pytest.raises((ValueError, RuntimeError)):
+E       Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+
+tests/unit/test_full_network_contract.py:44: Failed
+____________ test_count_preserving_manifest_faults_rejected[delay] _____________
+
+case = 'delay'
+
+    @pytest.mark.parametrize("case", ["balanced_population_counts","equation","sign","delay","name","rule","count"])
+    def test_count_preserving_manifest_faults_rejected(case):
+>       with pytest.raises((ValueError, RuntimeError)):
+E       Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+
+tests/unit/test_full_network_contract.py:44: Failed
+_____________ test_count_preserving_manifest_faults_rejected[name] _____________
+
+case = 'name'
+
+    @pytest.mark.parametrize("case", ["balanced_population_counts","equation","sign","delay","name","rule","count"])
+    def test_count_preserving_manifest_faults_rejected(case):
+>       with pytest.raises((ValueError, RuntimeError)):
+E       Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+
+tests/unit/test_full_network_contract.py:44: Failed
+____________ test_count_preserving_manifest_faults_rejected[count] _____________
+
+case = 'count'
+
+    @pytest.mark.parametrize("case", ["balanced_population_counts","equation","sign","delay","name","rule","count"])
+    def test_count_preserving_manifest_faults_rejected(case):
+>       with pytest.raises((ValueError, RuntimeError)):
+E       Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+
+tests/unit/test_full_network_contract.py:44: Failed
+___________ test_intrinsic_initial_override_preserves_random_context ___________
+
+    def test_intrinsic_initial_override_preserves_random_context():
+        original = NeuralCircuit(seed=20261219)
+        changed = NeuralCircuit(seed=20261219, intrinsic_overrides={"Lat_E_L": {"init_mV": -60.0}})
+        try:
+            assert np.array_equal(original.edges, changed.edges)
+>           assert np.array_equal(original._fp[:,6], changed._fp[:,6])
+E           assert False
+E            +  where False = <function array_equal at 0xffff9ce313f0>(array([115.08495935, 116.3928148 , 116.31521762, ...,   1.        ,\n         1.        ,   1.        ]), array([115.08495935, 116.3928148 , 116.31521762, ...,   1.        ,\n         1.        ,   1.        ]))
+E            +    where <function array_equal at 0xffff9ce313f0> = np.array_equal
+
+tests/unit/test_full_network_contract.py:60: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_contract.py::test_count_preserving_manifest_faults_rejected[balanced_population_counts]
+FAILED tests/unit/test_full_network_contract.py::test_count_preserving_manifest_faults_rejected[delay]
+FAILED tests/unit/test_full_network_contract.py::test_count_preserving_manifest_faults_rejected[name]
+FAILED tests/unit/test_full_network_contract.py::test_count_preserving_manifest_faults_rejected[count]
+FAILED tests/unit/test_full_network_contract.py::test_intrinsic_initial_override_preserves_random_context
+5 failed, 21 passed in 3.75s
