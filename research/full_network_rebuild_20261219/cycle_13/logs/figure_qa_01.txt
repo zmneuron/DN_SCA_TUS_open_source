@@ -1,0 +1,57 @@
+Nature Figure Rendered Collision Audit
+pdf: research/full_network_rebuild_20261219/cycle_13/figures_01/entry/entry.pdf
+pages: 1
+visible text boxes: 77
+stroke paths: 59
+
+
+summary: 0 fail, 0 warn, 22 contained fill overlays, 0 contained image overlays
+verdict: PASS
+note: contained overlays can be intentional; WARN findings need final-size visual review
+Nature Figure Rendered Collision Audit
+pdf: research/full_network_rebuild_20261219/cycle_13/figures_01/relay/relay.pdf
+pages: 1
+visible text boxes: 75
+stroke paths: 112
+
+
+summary: 0 fail, 0 warn, 0 contained fill overlays, 0 contained image overlays
+verdict: PASS
+note: contained overlays can be intentional; WARN findings need final-size visual review
+Nature Figure Rendered Collision Audit
+pdf: research/full_network_rebuild_20261219/cycle_13/figures_01/support/support.pdf
+pages: 1
+visible text boxes: 69
+stroke paths: 85
+
+
+summary: 0 fail, 0 warn, 4 contained fill overlays, 0 contained image overlays
+verdict: PASS
+note: contained overlays can be intentional; WARN findings need final-size visual review
+Nature Figure Rendered Collision Audit
+pdf: research/full_network_rebuild_20261219/cycle_13/figures_01/io/io.pdf
+pages: 1
+visible text boxes: 70
+stroke paths: 57
+
+
+summary: 0 fail, 0 warn, 8 contained fill overlays, 0 contained image overlays
+verdict: PASS
+note: contained overlays can be intentional; WARN findings need final-size visual review
+Nature Figure Rendered Collision Audit
+pdf: research/full_network_rebuild_20261219/cycle_13/figures_01/routes/routes.pdf
+pages: 1
+visible text boxes: 78
+stroke paths: 53
+
+[FAIL] page 1 text-stroke: Text is crossed by 1 stroked path(s) — '+0.456'
+  text bbox: (212.8928680419922, 301.0128173828125, 236.38934326171875, 307.3628234863281)
+
+summary: 1 fail, 0 warn, 16 contained fill overlays, 0 contained image overlays
+verdict: FIX BEFORE DELIVERY
+note: contained overlays can be intentional; WARN findings need final-size visual review
+cycle_13/figures_01/entry/entry.pdf 222 0 True
+cycle_13/figures_01/relay/relay.pdf 269 0 True
+cycle_13/figures_01/support/support.pdf 225 0 True
+cycle_13/figures_01/io/io.pdf 288 0 True
+cycle_13/figures_01/routes/routes.pdf 305 0 True

@@ -1,0 +1,48 @@
+{
+  "pdf": "research/full_network_rebuild_20261219/cycle_13/figures_01/routes/routes.pdf",
+  "auditable": true,
+  "verdict": "FIX BEFORE DELIVERY",
+  "page_count": 1,
+  "visible_text_box_count": 78,
+  "text_trace_count": 78,
+  "stroke_path_count": 53,
+  "filled_region_count": 56,
+  "image_region_count": 0,
+  "summary": {
+    "fail": 1,
+    "warn": 0,
+    "contained_fill_overlays": 16,
+    "contained_image_overlays": 0
+  },
+  "thresholds": {
+    "text_inset_pt": 0.6,
+    "min_overlap_ratio": 0.05,
+    "clipping_tolerance_pt": 0.5
+  },
+  "findings": [
+    {
+      "severity": "FAIL",
+      "kind": "text-stroke",
+      "page": 1,
+      "message": "Text is crossed by 1 stroked path(s)",
+      "text": "+0.456",
+      "text_bbox": [
+        212.8928680419922,
+        301.0128173828125,
+        236.38934326171875,
+        307.3628234863281
+      ],
+      "other_text": null,
+      "other_bbox": [
+        217.27011108398438,
+        268.1865234375,
+        217.27011108398438,
+        365.862060546875
+      ],
+      "object_count": 1,
+      "object_indexes": [
+        32
+      ]
+    }
+  ]
+}
