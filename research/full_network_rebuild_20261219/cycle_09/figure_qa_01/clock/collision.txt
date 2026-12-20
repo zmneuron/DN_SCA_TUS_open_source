@@ -1,0 +1,16 @@
+Nature Figure Rendered Collision Audit
+pdf: research/full_network_rebuild_20261219/cycle_09/figures_01/clock/clock.pdf
+pages: 1
+visible text boxes: 36
+stroke paths: 56
+
+[FAIL] page 1 text-stroke: Text is crossed by 1 stroked path(s) — '0.1 ms'
+  text bbox: (212.965087890625, 123.93003845214844, 234.7442626953125, 130.3300323486328)
+[FAIL] page 1 text-stroke: Text is crossed by 1 stroked path(s) — '0.025 ms'
+  text bbox: (212.965087890625, 142.70504760742188, 242.88507080078125, 149.10504150390625)
+[FAIL] page 1 text-stroke: Text is crossed by 1 stroked path(s) — 'Lat'
+  text bbox: (477.4960632324219, 106.779052734375, 487.4934387207031, 113.17904663085938)
+
+summary: 3 fail, 0 warn, 6 contained fill overlays, 0 contained image overlays
+verdict: FIX BEFORE DELIVERY
+note: contained overlays can be intentional; WARN findings need final-size visual review

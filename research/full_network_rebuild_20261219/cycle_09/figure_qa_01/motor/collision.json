@@ -1,0 +1,97 @@
+{
+  "pdf": "research/full_network_rebuild_20261219/cycle_09/figures_01/motor/motor.pdf",
+  "auditable": true,
+  "verdict": "FIX BEFORE DELIVERY",
+  "page_count": 1,
+  "visible_text_box_count": 33,
+  "text_trace_count": 33,
+  "stroke_path_count": 70,
+  "filled_region_count": 57,
+  "image_region_count": 0,
+  "summary": {
+    "fail": 3,
+    "warn": 0,
+    "contained_fill_overlays": 3,
+    "contained_image_overlays": 0
+  },
+  "thresholds": {
+    "text_inset_pt": 0.6,
+    "min_overlap_ratio": 0.05,
+    "clipping_tolerance_pt": 0.5
+  },
+  "findings": [
+    {
+      "severity": "FAIL",
+      "kind": "text-stroke",
+      "page": 1,
+      "message": "Text is crossed by 1 stroked path(s)",
+      "text": "原图",
+      "text_bbox": [
+        452.6835632324219,
+        161.0199737548828,
+        459.08355712890625,
+        167.41998291015625
+      ],
+      "other_text": null,
+      "other_bbox": [
+        457.8247375488281,
+        83.33859252929688,
+        457.8247375488281,
+        192.78993225097656
+      ],
+      "object_count": 1,
+      "object_indexes": [
+        29
+      ]
+    },
+    {
+      "severity": "FAIL",
+      "kind": "text-stroke",
+      "page": 1,
+      "message": "Text is crossed by 1 stroked path(s)",
+      "text": "断开 Lat 至 VL",
+      "text_bbox": [
+        452.6835632324219,
+        170.78245544433594,
+        489.3555603027344,
+        177.18246459960938
+      ],
+      "other_text": null,
+      "other_bbox": [
+        457.8247375488281,
+        83.33859252929688,
+        457.8247375488281,
+        192.78993225097656
+      ],
+      "object_count": 1,
+      "object_indexes": [
+        29
+      ]
+    },
+    {
+      "severity": "FAIL",
+      "kind": "text-stroke",
+      "page": 1,
+      "message": "Text is crossed by 2 stroked path(s)",
+      "text": "断开皮层至脊髓",
+      "text_bbox": [
+        452.6835632324219,
+        180.5449676513672,
+        491.08355712890625,
+        186.94497680664062
+      ],
+      "other_text": null,
+      "other_bbox": [
+        457.8247375488281,
+        83.33859252929688,
+        490.2198791503906,
+        192.78993225097656
+      ],
+      "object_count": 2,
+      "object_indexes": [
+        29,
+        31
+      ]
+    }
+  ]
+}
