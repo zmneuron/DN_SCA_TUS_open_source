@@ -74,6 +74,32 @@ def _match(actual, reference, label):
         raise ArithmeticError("inconsistent source observations: "+label)
 
 
+def _check_areas(backend,merged,individual,start):
+    """Check linearity before rounding when a component is near underflow.
+
+    Each export is still checked bit for bit against its own rounded value.
+    Summing the already rounded components can falsely reject a positive
+    merged area even when every component is correctly reported as zero.
+    """
+    low = merged<np.finfo(float).tiny
+    _match(merged[~low],individual[:,~low].sum(0),"merged area")
+    if not low.any():
+        return 0
+    guarded = backend._area_guards(start)[:,low]
+    visible = np.vstack((merged[low],individual[:,low]))
+    if not np.isfinite(guarded).all() or np.any(guarded<0):
+        raise ArithmeticError("invalid low-range source history")
+    with np.errstate(under="ignore"):
+        combined = guarded[1:].sum(0)
+        if not np.array_equal(np.ldexp(guarded,-256),visible):
+            raise ArithmeticError("inconsistent final area rounding")
+        # If neither sum can be represented, both must independently map to
+        # zero. Avoid inferring relative accuracy for invisible guard digits.
+        supported = (visible[0]>0)|(np.ldexp(combined,-256)>0)
+    _match(guarded[0,supported],combined[supported],"merged area before rounding")
+    return int(np.count_nonzero(supported))
+
+
 def verify_sources(backend, events, schedule, stats, data, start):
     """Check raw multiplicities, unmerged inputs, and linearity of the merged alpha observer."""
     backend.verify_port_export(stats,data,start)
@@ -112,12 +138,15 @@ def verify_sources(backend, events, schedule, stats, data, start):
     if (np.any(graph[:,:,0]>actual_graph[:,:,0])
             or np.any((graph[:,:,0]>0)!=(actual_graph[:,:,0]>0))):
         raise RuntimeError("impossible graph contact to bin assignment")
-    _match(stats[:,:,1:3],delivered.sum(0)[:,:,1:3],"merged peak or area")
+    _match(stats[:,:,1],delivered[:,:,:,1].sum(0),"merged peak")
+    guarded = _check_areas(backend,stats[:,:,2],delivered[:,:,:,2],start)
     if (np.any(stats[:,:,0]<delivered[:,:,:,0].max(0))
             or np.any(stats[:,:,0]>delivered[:,:,:,0].sum(0))
             or np.any(stats[:,:,3]!=delivered[:,:,:,3].max(0))):
         raise RuntimeError("combined positive bins cannot be the union of arrivals")
     return dict(schema="native-source-observation/1", native_window_verified=True,
+        small_areas_checked_before_rounding=guarded,
+        peak_bins="Counts and peak sums use representable per-step deliveries",
         delivered_sources=SOURCES,arrival_sources=SOURCES[:2],arrival_ports=RAW_PORTS,
         arrival_columns=("positive_count","sum_peaks_nS"),start_tick=start,stop_tick=stop,
         arrivals_sha256=sha256(raw.astype("<f8",copy=False)).hexdigest(),

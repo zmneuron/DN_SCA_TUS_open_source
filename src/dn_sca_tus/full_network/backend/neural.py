@@ -64,6 +64,8 @@ def _library():
     lib.neural_watch_waveform.argtypes = [ptr,integer,integer,ptr,ptr]
     lib.neural_track_sources.argtypes = [ptr,integer]
     lib.neural_source_stats.argtypes = [ptr,integer,integer,integer,ptr,ptr]
+    lib.neural_area_guards.argtypes = [ptr,integer,integer,integer,ptr,ptr]
+    lib.neural_area_guards.restype = integer
     lib.neural_set_io_escape.argtypes = [ptr,ct.c_uint64,real,real]
     lib.neural_free.argtypes = [ptr]
     lib.neural_set_stance.argtypes = [ptr,real,integer]
@@ -403,6 +405,15 @@ class NeuralCircuit:
             out=sources[name]
             if (type(out) is not np.ndarray or out.dtype!=raw.dtype or not np.array_equal(raw,out)):
                 raise RuntimeError("source observation differs from the native record")
+
+    def _area_guards(self, start_tick):
+        """Unrounded low-range sums in nS ms times 2**256, for linearity checks."""
+        out = np.empty((4,len(self.cells),3),dtype=np.float64)
+        if (not self._ctx or self._observation is None or self._observation_start!=start_tick or
+                not self._lib.neural_area_guards(self._ctx,len(self.cells),start_tick,self._tick,
+                                                 self._observation.ctypes.data,out.ctypes.data)):
+            raise RuntimeError("low-range observations do not share a time window")
+        return out
 
     @staticmethod
     def _current_array(values, size):

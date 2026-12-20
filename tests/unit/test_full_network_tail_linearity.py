@@ -83,3 +83,25 @@ def test_single_ulp_tampering_always_rejected(who):
             verify_sources(n,ev,gate,st,src,9037)
     finally:
         n.close()
+
+
+@pytest.mark.parametrize("fault",["inside_half_ulp","negative","nonfinite","invisible_sum","lost_merged"])
+def test_hidden_source_corruption_must_not_pass_on_identical_rounded_output(fault,monkeypatch):
+    n,ev,gate = pair(9037,1.)
+    try:
+        held = n._area_guards(9037)
+        if fault=="inside_half_ulp":
+            held[1,1,0]*=.95
+        if fault=="negative":
+            held[1,1,0]*=-1
+        if fault=="nonfinite":
+            held[1,1,0]=np.nan
+        if fault=="invisible_sum":
+            held[1:,1,0]=0.
+        if fault=="lost_merged":
+            held[0,1,0]=0.
+        monkeypatch.setattr(n,"_area_guards",lambda start:held)
+        with pytest.raises(ArithmeticError):
+            verify_sources(n,ev,gate,n.port_stats(),n.port_sources(),9037)
+    finally:
+        n.close()

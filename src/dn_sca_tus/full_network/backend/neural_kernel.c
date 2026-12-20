@@ -336,6 +336,17 @@ void neural_reset_port_area(Net *c){
     for(int j=0;j<c->n*3;j++)c->tails[j].area=0.;
 }
 
+/* Expose the retained sums, not reconstructed values from rounded exports.
+ * Index 0 is the merged port, 1..3 are graph, injected and rate sources. */
+int neural_area_guards(const Net *c,int n,int start,int stop,const double *stats,double *out){
+    if(!c || !c->source_alpha || !stats || !out || c->stats!=stats ||
+       c->n!=n || start!=c->source_start || stop!=c->tick || stop<=start)return 0;
+    size_t m=(size_t)n*3;
+    for(size_t j=0;j<m;j++)out[j]=c->tails[j].area;
+    for(size_t j=0;j<3*m;j++)out[m+j]=c->source_alpha[j].tail.area;
+    return 1;
+}
+
 /* Optional non-intervening observation of consumed port peaks and alpha state.
  * A non-empty bin can contain several simultaneous presynaptic events. */
 enum { BIN_COUNT, PEAK_SUM, G_AREA, LAST_TICK, GAP_SUM, GAP_SQUARE_SUM, MAX_PEAK, NSTAT };
