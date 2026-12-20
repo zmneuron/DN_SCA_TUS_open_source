@@ -1,0 +1,10 @@
+metric,comparison,coarse,medium,fine,first_change,second_change,change_strictly_smaller,different_version_at_coarse
+E_spikes,euler,526,529,529,3,0,True,True
+E_spikes,exponential_midpoint,515,511,520,4,9,False,False
+E_spikes,Euler_minus_midpoint,11,18,9,7,9,False,True
+I_spikes,euler,-154,-145,-147,9,2,True,True
+I_spikes,exponential_midpoint,-151,-147,-147,4,0,True,False
+I_spikes,Euler_minus_midpoint,-3,2,0,5,2,True,True
+E_minus_I_spikes,euler,680,674,676,6,2,True,True
+E_minus_I_spikes,exponential_midpoint,666,658,667,8,9,False,False
+E_minus_I_spikes,Euler_minus_midpoint,14,16,9,2,7,False,True
