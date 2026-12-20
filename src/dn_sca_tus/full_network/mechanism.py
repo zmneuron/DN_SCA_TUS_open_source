@@ -84,6 +84,7 @@ def _run_state(
     exchange_ms: float,
     record_inputs: bool = False,
     start_ms: float = 0.,
+    membrane_solver: str = "euler",
 ) -> tuple[dict[str, object], dict[str, float]]:
     if any(c.parameter_overrides for c in manifest.conditions):
         raise ValueError("explicit exchange states cannot inherit implicit disease overrides")
@@ -92,12 +93,12 @@ def _run_state(
         profiles["SCA_unspecified"] = DiseaseProfile(state.name, state.pathway_overrides,
                                                      "hypothesis", state.intrinsic_overrides)
     runner = FullNetworkRunner(manifest, seed=seed, dt_ms=dt_ms, exchange_ms=exchange_ms,
-                               disease_profiles=profiles)
+                               disease_profiles=profiles,membrane_solver=membrane_solver)
     condition = "D_sham" if state.tus_route=="sham" else "D_TUS"
     receipt, raw = runner.run_raw(condition,duration_ms=duration_ms,tus_route_override=state.tus_route,
                                   exposure=state.exposure,tus_gain_nS_per_pa=state.tus_gain_nS_per_pa,
-                                  current_drive=state.current_drive,record_inputs=record_inputs,observation_start_ms=start_ms if record_inputs else 0.)
-    return raw,dict(receipt.terminal_dose)
+                                  current_drive=state.current_drive,record_inputs=record_inputs,observation_start_ms=start_ms)
+    return raw,dict(receipt.terminal_window)
 
 
 def _summarize_state(raw, start_ms=0., stop_ms=None):
@@ -123,6 +124,7 @@ def four_network_exchange_raw(
     metric: str = "spike_count",
     start_ms: float = 0.,
     record_inputs: bool = True,
+    membrane_solver: str = "euler",
 ) -> tuple[NetworkMechanismResult, dict]:
     """Run DD, UD, DU and UU with one fixed scaffold and one seed.
 
@@ -160,8 +162,12 @@ def four_network_exchange_raw(
             duration_ms=duration_ms,
             dt_ms=dt_ms,
             exchange_ms=exchange_ms,record_inputs=record_inputs,start_ms=start_ms,
+            membrane_solver=membrane_solver,
         )
         receipts[name]=raw["receipt"]
+        if (receipts[name]["numerics"]["membrane_solver"] != membrane_solver or
+                receipts[name]["terminal_window_ms"] != [start_ms,duration_ms]):
+            raise ValueError("inconsistent exchange solver or observation window")
         raws[name]=raw
         cells[name]=cell_endpoints(raw,start_ms)
         if record_inputs:

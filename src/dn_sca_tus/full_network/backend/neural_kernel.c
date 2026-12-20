@@ -28,11 +28,14 @@ typedef struct {
     int interval_start, wave_gid;
     double engagement, commands[28];
     const double *dc, *wave, *stats, *charge;
+    int solver, q_tick, q_gid;
+    double *half, max_q, updates, over_one;
+    double window_in, window_out, window_area;
 } Net;
 
 void neural_free(Net *c) {
     if(!c) return;
-    free(c->state); free(c->dec); free(c->io_threshold);free(c->io_rng);free(c->queue); free(c->rate); free(c->frozen);
+    free(c->state); free(c->dec); free(c->half); free(c->io_threshold);free(c->io_rng);free(c->queue); free(c->rate); free(c->frozen);
     free(c->refr); free(c->last); free(c->res); free(c->use); free(c->events); free(c);
 }
 Net *neural_new(int n,int np,int nslots,double dt,double rate_tau,double initial_rate_hz,
@@ -117,11 +120,36 @@ static int emit(Net *c,int tick,int gid) {
 static inline double clip(double x,double lo,double hi){return fmax(lo,fmin(hi,x));}
 void neural_set_stance(Net *c,double duty,int burst){c->stance_fraction=duty;c->swing_burst=burst;}
 
-/* Check the actual C-owned state, not just the constructor arguments. The
- * caller has independently reconstructed the decay, IO and rate arrays. */
+/* All cells use the same predeclared membrane scheme for the entire run.
+ * The right-edge conductance observations are common to both schemes. */
+int neural_set_membrane(Net *c,int solver){
+    if(!c || c->tick || c->half || (solver!=0 && solver!=1))return 0;
+    if(solver==1){
+        c->half=malloc((size_t)c->n*6*sizeof(double));
+        if(!c->half)return 0;
+        for(int i=0;i<c->n;i++){
+            for(int j=0;j<3;j++){
+                double u=(.5*c->dt)/c->fp[i*NFP+7+j];
+                int k=i*6+2*j;
+                c->half[k]=exp(-u);
+                c->half[k+1]=u*c->half[k];
+            }
+        }
+    }
+    c->solver=solver;
+    return 1;
+}
+
+void neural_numerics(const Net *c,double *out){
+    out[0]=c->solver; out[1]=c->max_q; out[2]=c->q_tick; out[3]=c->q_gid;
+    out[4]=c->updates; out[5]=c->over_one;
+}
+
+/* Read back the C-owned state. The caller independently reconstructed the
+ * decay, IO and rate arrays from the declared parameter and identity tables. */
 int neural_check_initial(const Net *c,int n,int np,int slots,const uintptr_t *buffers,
                          const double *controls,const double *decay,const double *rate,
-                         const uint64_t *rng,const double *threshold){
+                         const uint64_t *rng,const double *threshold,const double *half){
     if(!c || c->n!=n || c->npath!=np || c->nslots!=slots || c->tick!=0 ||
        c->mode!=2 || c->count || !c->io_threshold || !c->io_rng)return 1;
     const void *held[]={c->ip,c->fp,c->offset,c->edges,c->path,c->counts,c->input,
@@ -130,14 +158,18 @@ int neural_check_initial(const Net *c,int n,int np,int slots,const uintptr_t *bu
     const double actual[]={c->dt,c->stance_fraction,c->swing_burst,c->slow_decay,
                            c->io_lambda,c->io_slope,c->first_vl,c->last_vl};
     for(int k=0;k<8;k++)if(actual[k]!=controls[k])return 3;
-    if(c->impulse_in || c->impulse_out || c->g_lat_area || c->lat_x || c->lat_g)return 4;
+    if(c->solver!=(half!=NULL) || (c->half!=NULL)!=(half!=NULL))return 3;
+    if(c->impulse_in || c->impulse_out || c->g_lat_area || c->lat_x || c->lat_g ||
+       c->window_in || c->window_out || c->window_area || c->updates || c->over_one)return 4;
     for(int k=0;k<=SKIN;k++)if(c->counts[k])return 4;
     for(int k=0;k<16;k++)if(c->motor_counts[k])return 4;
     for(int k=0;k<128;k++)if(c->unit_counts[k])return 4;
     for(int i=0;i<n;i++){
         if(c->state[i*7]!=c->fp[i*NFP+10] || c->refr[i])return 5;
         for(int j=1;j<7;j++)if(c->state[7*i+j]!=0.)return 5;
-        for(int j=6*i;j<6*i+6;j++)if(c->dec[j]!=decay[j])return 6;
+        for(int j=6*i;j<6*i+6;j++){
+            if(c->dec[j]!=decay[j] || (half && c->half[j]!=half[j]))return 6;
+        }
         if(c->rate[i]!=rate[i] || c->frozen[i]!=0.)return 7;
         if(c->io_rng[i]!=rng[i] || c->io_threshold[i]!=threshold[i])return 8;
     }
@@ -150,8 +182,8 @@ int neural_check_initial(const Net *c,int n,int np,int slots,const uintptr_t *bu
 
 int neural_check_interval(const Net *c,int start,int stop,int mode,double engagement,
                           const double *input,const double *dc,int wave_gid,
-                          const double *wave,const double *stats,const double *charge){
-    return c && c->interval_start==start && c->tick==stop && c->mode==mode &&
+                          const double *wave,const double *stats,const double *charge,int solver){
+    return c && c->interval_start==start && c->tick==stop && c->mode==mode && c->solver==solver &&
            c->engagement==engagement && c->input==input &&
            !memcmp(c->commands,input,sizeof(c->commands)) &&
            c->dc==dc && c->wave_gid==wave_gid && c->wave==wave &&
@@ -238,14 +270,22 @@ int neural_advance(Net *c,int nsteps,int mode,double engagement,
                  * normalization preserves stationary expected alpha-conductance area. */
                 c->rate[i]=c->slow_decay*c->rate[i]+(1.-c->slow_decay)*a[3]/dt;
                 double delivered=(mode==2?a[3]:dt*(mode==1?c->rate[i]:c->frozen[i]));
-                a[0]+=delivered; c->impulse_in+=a[3]; latent_impulse+=delivered;
+                a[0]+=delivered; c->impulse_in+=a[3]; c->window_in+=a[3]; latent_impulse+=delivered;
             }
             const double *dec=c->dec+6*i;
             v[1]+=ep*a[0];v[3]+=ep*a[1];
+            if(kind==LAT)v[5]+=ep*a[2];
+            double midpoint_ex=0.,midpoint_in=0.;
+            if(c->solver==1){
+                const double *h=c->half+6*i;
+                midpoint_ex=h[0]*v[2]+h[1]*v[1];
+                midpoint_in=h[2]*v[4]+h[3]*v[3];
+                if(kind==LAT)midpoint_ex+=h[4]*v[6]+h[5]*v[5];
+            }
             v[2]=dec[0]*v[2]+dec[1]*v[1];v[1]*=dec[0];
             v[4]=dec[2]*v[4]+dec[3]*v[3];v[3]*=dec[2];
             double ge=v[2];
-            if(kind==LAT){v[5]+=ep*a[2];v[6]=dec[4]*v[6]+dec[5]*v[5];v[5]*=dec[4];ge+=v[6];}
+            if(kind==LAT){v[6]=dec[4]*v[6]+dec[5]*v[5];v[5]*=dec[4];ge+=v[6];}
             if(!isfinite(ge) || !isfinite(v[4]))return -1;
             if(stats){
                 double *s0=stats+i*3*NSTAT;
@@ -264,7 +304,21 @@ int neural_advance(Net *c,int nsteps,int mode,double engagement,
             if(i==wave_gid && wave)current+=wave[s];
             if(kind==MN||kind==SPIN||kind==MF)current+=p[11]*rhythm[4*limb+muscle];
             double old=v[0];
-            v[0]+=dt/p[0]*(p[1]*(p[2]-old)+current-ge*old+v[4]*(-80.-old));
+            double total=p[1]+(c->solver==1?midpoint_ex:ge)+(c->solver==1?midpoint_in:v[4]);
+            double q=dt*total/p[0];
+            if(!(q>0.) || !isfinite(q))return -1;
+            c->updates+=1.;
+            if(q>c->max_q){c->max_q=q; c->q_tick=end; c->q_gid=i;}
+            if(q>1.){
+                c->over_one+=1.;
+                if(c->solver==0)return -2;
+            }
+            if(c->solver==0){
+                v[0]+=dt/p[0]*(p[1]*(p[2]-old)+current-ge*old+v[4]*(-80.-old));
+            }else{
+                double equilibrium=(p[1]*p[2]+current-80.*midpoint_in)/total;
+                v[0]=old+(-expm1(-q))*(equilibrium-old);
+            }
             if(!isfinite(v[0]))return -1;
             int fire=v[0]>=p[3];
             if(kind==IO && c->io_rng){
@@ -276,11 +330,13 @@ int neural_advance(Net *c,int nsteps,int mode,double engagement,
             if(fire){v[0]=p[4];c->refr[i]=(int)llround(p[5]/dt);if(!emit(c,end,i))return 0;}
         }
         c->impulse_out+=latent_impulse;
+        c->window_out+=latent_impulse;
         if(c->last_vl>c->first_vl){
             const double *dec=c->dec+6*c->first_vl;
             c->lat_x+=ep*latent_impulse;
             c->lat_g=dec[0]*c->lat_g+dec[1]*c->lat_x; c->lat_x*=dec[0];
             c->g_lat_area+=c->lat_g*dt;
+            c->window_area+=c->lat_g*dt;
         }
         memset(arrival,0,(size_t)c->n*4*sizeof(double));
     }
@@ -293,6 +349,10 @@ void neural_events(Net *c,int *tick,int *gid){
 void neural_state(Net *c,int gid,double *out){memcpy(out,c->state+7*gid,7*sizeof(double));}
 
 void neural_dose(Net *c,double *out){out[0]=c->impulse_in;out[1]=c->impulse_out;out[2]=c->g_lat_area;}
+void neural_reset_window(Net *c){c->window_in=c->window_out=c->window_area=0.;}
+void neural_window(const Net *c,double *out){
+    out[0]=c->window_in; out[1]=c->window_out; out[2]=c->window_area;
+}
 /* Isolated receiver assay entry point; the closed-loop runner only calls advance(). */
 int neural_inject(Net *c,int gid,int ticks_ahead,int receptor,double weight){
     if(!c||gid<0||gid>=c->n||ticks_ahead<1||ticks_ahead>=c->nslots||receptor<0||receptor>3||!isfinite(weight)||weight<0)return 0;

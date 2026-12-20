@@ -67,10 +67,14 @@ def verify_initial(manifest, net, par):
                          math.exp(-net.dt_ms / par["slow_rate_tau_ms"]),
                          io["lambda0_per_ms"], io["tau_voltage_mV"], vl[0], vl[-1]+1],
                         dtype=np.float64)
-    ratios = net.dt_ms / net._fp[:, 7:10]
-    decay = np.empty((n, 6))
-    decay[:, ::2] = np.fromiter((math.exp(-x) for x in ratios.flat), float).reshape(n, 3)
-    decay[:, 1::2] = decay[:, ::2] * ratios
+    def alpha_terms(dt):
+        ratios = dt / net._fp[:, 7:10]
+        decay = np.empty((n, 6))
+        decay[:, ::2] = np.fromiter((math.exp(-x) for x in ratios.flat), float).reshape(n, 3)
+        decay[:, 1::2] = decay[:, ::2] * ratios
+        return decay
+    decay = alpha_terms(net.dt_ms)
+    half = alpha_terms(.5 * net.dt_ms) if net.membrane_solver == "exponential_midpoint" else None
     rng, threshold = _escape_initial(n, net.seed, net.population_gids("IO_L"))
     rate = np.zeros(n)
     indices = [i for i, p in enumerate(manifest.pathways) if p.port == "LATIN"]
@@ -78,12 +82,14 @@ def verify_initial(manifest, net, par):
     np.add.at(rate, targets, net._paths[pids, 0] * par["rate_filter_initial_Hz"] / 1000.)
     tables = (pointers, controls, decay, rate, rng, threshold)
     code = net._lib.neural_check_initial(net._ctx, n, len(manifest.pathways), slots,
-                                          *(a.ctypes.data for a in tables))
+                                          *(a.ctypes.data for a in tables),
+                                          None if half is None else half.ctypes.data)
     messages = ("ok", "clock or dimensions", "borrowed addresses", "global settings",
                 "counter history", "initial voltage or conductance", "conductance decay",
                 "rate prehistory", "IO stream", "release history", "nonempty event queue")
     _require(code == 0, f"native initial state differs ({messages[code]})")
     return dict(native_initial_state_verified=True, native_decay_terms=int(decay.size),
+                native_midpoint_terms=0 if half is None else int(half.size),
                 native_rate_history_verified=True, native_escape_streams=int(np.count_nonzero(threshold)),
                 native_settings_sha256=sha256(controls.astype("<f8").tobytes()).hexdigest())
 

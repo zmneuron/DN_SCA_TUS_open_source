@@ -110,3 +110,31 @@ def test_exchange_uses_same_window_even_without_port_stats():
     assert raw["DD"]["receipt"]["terminal_window_ms"] == [100., 110.]
     assert result.terminal_dose["DD"] == raw["DD"]["receipt"]["terminal_window"]
     assert raw["DD"]["receipt"]["port_observation"] is None
+
+
+@pytest.mark.parametrize("solver", ["euler", "exponential_midpoint"])
+def test_impulse_on_window_boundaries_and_history_is_not_lost(solver):
+    m = build_default_manifest()
+    net = FullNetworkRunner(m, membrane_solver=solver)._backend({p.backend_name: 0. for p in m.pathways})
+    try:
+        for t, weight in [(1, .5), (5, 2.), (10, 4.)]:
+            net.inject("VL_R", 0, t, 3, weight)
+        net.advance(*ZERO)
+        early = net.terminal_dose()
+        assert early == net.terminal_dose(window=True)
+        net.begin_terminal_window()
+        net.advance(*ZERO)
+        now = net.terminal_dose(window=True)
+        assert now["native_arrived_peak_sum_nS"] == now["delivered_peak_sum_nS"] == 2.
+        # Right-edge samples include the tail of the first impulse, tau_ex = 1 ms.
+        def area(t):
+            ages = .1*(np.arange(6, 11)-t)
+            return .1 * np.sum(ages*np.exp(1-ages))
+        assert now["delivered_alpha_area_nS_ms"] == pytest.approx(.5*area(1) + 2*area(5), abs=1e-12)
+        for k, value in net.terminal_dose().items():
+            assert value == pytest.approx(early[k]+now[k], rel=1e-12)
+        net.begin_terminal_window()
+        net.advance(*ZERO)
+        assert net.terminal_dose(window=True)["native_arrived_peak_sum_nS"] == 4.
+    finally:
+        net.close()

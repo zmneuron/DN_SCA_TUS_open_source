@@ -21,6 +21,7 @@ PORTS = ("EX","IN","SLOW","LATIN")
 LIMBS = ("LF","RF","LH","RH")
 MUSCLES = ("protract","retract","flex","extend")
 MODES = {"M0":0,"MR":1,"MP":2}
+MEMBRANE_SOLVERS = ("euler", "exponential_midpoint")
 INTRINSIC_FIELD_INDEX = {
     "C_pF": 0,
     "gL_nS": 1,
@@ -49,9 +50,13 @@ def _library():
     lib.neural_new.argtypes = [integer,integer,integer,real,real,real]+[ptr]*9
     lib.neural_new.restype = ptr
     lib.neural_advance.argtypes = [ptr,integer,integer,real,ptr,integer,ptr,ptr,ptr]
-    lib.neural_check_initial.argtypes = [ptr,integer,integer,integer]+[ptr]*6
-    lib.neural_check_interval.argtypes = [ptr,integer,integer,integer,real,ptr,ptr,integer,ptr,ptr,ptr]
+    lib.neural_check_initial.argtypes = [ptr,integer,integer,integer]+[ptr]*7
+    lib.neural_check_interval.argtypes = [ptr,integer,integer,integer,real,ptr,ptr,integer,ptr,ptr,ptr,integer]
     lib.neural_check_events.argtypes = [ptr,ct.c_size_t,ptr]
+    lib.neural_set_membrane.argtypes = [ptr,integer]
+    lib.neural_numerics.argtypes = [ptr,ptr]
+    lib.neural_reset_window.argtypes = [ptr]
+    lib.neural_window.argtypes = [ptr,ptr]
     lib.neural_set_io_escape.argtypes = [ptr,ct.c_uint64,real,real]
     lib.neural_free.argtypes = [ptr]
     lib.neural_set_stance.argtypes = [ptr,real,integer]
@@ -63,7 +68,8 @@ def _library():
     lib.neural_dose.argtypes = [ptr,ptr]
     lib.neural_events.argtypes = [ptr,ptr,ptr]
     lib.neural_state.argtypes = [ptr,integer,ptr]
-    for name in ("neural_events", "neural_state", "neural_free", "neural_dose"):
+    for name in ("neural_events", "neural_state", "neural_free", "neural_dose",
+                 "neural_numerics", "neural_reset_window", "neural_window"):
         getattr(lib, name).restype = None
     return lib
 
@@ -108,14 +114,28 @@ def _ticks(ms, dt):
     return ticks
 
 
+class MonotonicityError(FloatingPointError):
+    """A proposed explicit update would cross the frozen equilibrium."""
+
+    def __init__(self, diagnostics):
+        self.diagnostics = diagnostics
+        super().__init__(f"Euler monotonicity failure at tick {diagnostics['peak_tick']}, "
+                         f"GID {diagnostics['peak_gid']}, hG/C={diagnostics['max_hG_over_C']}")
+
+
 class NeuralCircuit:
     """Fixed graph and causal synaptic state, common prehistory across switchable delivery modes."""
     population_names = POPULATIONS
 
     def __init__(self, seed=1, mode="MP", dt_ms=.1, exchange_ms=.5, overrides=None,
-                 stance_fraction=None, swing_burst=None, intrinsic_overrides=None, structure_seed=20261219):
+                 stance_fraction=None, swing_burst=None, intrinsic_overrides=None, structure_seed=20261219,
+                 membrane_solver="euler"):
         self._lib = _library()
         self._ctx = None
+        if membrane_solver not in MEMBRANE_SOLVERS:
+            raise ValueError("unknown membrane solver")
+        self._membrane_solver = membrane_solver
+        self._solver_index = MEMBRANE_SOLVERS.index(membrane_solver)
         if not _finite(dt_ms) or not 0 < dt_ms <= .25:
             raise ValueError("neural dt_ms must be within (0,0.25]")
         self.dt_ms = float(dt_ms)
@@ -270,7 +290,28 @@ class NeuralCircuit:
             raise ValueError("Stance command fraction must be zero (harmonic reference) or in [0.5,0.9]")
         burst = par["swing_burst"] if swing_burst is None else swing_burst
         self._lib.neural_set_stance(self._ctx,duty,int(burst))
+        if not self._lib.neural_set_membrane(self._ctx, self._solver_index):
+            self.close()
+            raise MemoryError("cannot initialize membrane scheme")
 
+    @property
+    def membrane_solver(self):
+        return self._membrane_solver
+
+    def numerical_status(self):
+        if not self._ctx:
+            raise RuntimeError("Closed circuit")
+        row = np.empty(6, np.float64)
+        self._lib.neural_numerics(self._ctx, row.ctypes.data)
+        if row[0] != self._solver_index:
+            raise RuntimeError("native solver mismatch")
+        return dict(membrane_solver=self.membrane_solver, dt_ms=self.dt_ms,
+                    max_hG_over_C=float(row[1]), peak_tick=int(row[2]) if row[4] else None,
+                    peak_gid=int(row[3]) if row[4] else None, membrane_updates=int(row[4]),
+                    updates_over_one=int(row[5]), euler_guard=self.membrane_solver == "euler",
+                    conductance_sample="right" if self._solver_index == 0 else "midpoint",
+                    spike_check="right_edge", refractory_steps_excluded=True,
+                    cross_grid_convergence_verified=False)
 
     @property
     def mode(self):
@@ -346,12 +387,15 @@ class NeuralCircuit:
         ports = (dc_ptr, wave_gid, wave_ptr, stats_ptr, self._wave_charge.ctypes.data)
         ok = self._lib.neural_advance(self._ctx,steps,mode,float(engagement),*ports)
         if ok != 1:
+            diagnostics = self.numerical_status() if ok == -2 else None
             self.close()
+            if ok == -2:
+                raise MonotonicityError(diagnostics)
             if ok < 0:
                 raise FloatingPointError("non-finite neural state")
             raise MemoryError("Cannot save spike events")
         if not self._lib.neural_check_interval(self._ctx,self._tick,self._tick+steps,mode,
-                                               float(engagement),self._input.ctypes.data,*ports):
+                                               float(engagement),self._input.ctypes.data,*ports,self._solver_index):
             self.close()
             raise RuntimeError("native interval, mode or command differs from requested update")
         self._tick+=steps
@@ -397,11 +441,20 @@ class NeuralCircuit:
             raise RuntimeError("native per-population counts differ from exported events")
         return events.astype("<i4", copy=False)
 
-    def terminal_dose(self):
-        """Cumulative source-weighted terminal impulses and delivered conductance area."""
+    def begin_terminal_window(self):
+        """Start separate accumulators. Keep all synaptic, release and filter history."""
+        if not self._ctx:
+            raise RuntimeError("Closed circuit")
+        self._lib.neural_reset_window(self._ctx)
+
+    def terminal_dose(self, *, window=False):
+        """Lat→VL projection impulses and delivered conductance area."""
         if not self._ctx: raise RuntimeError("Closed circuit")
         a=np.empty(3)
-        self._lib.neural_dose(self._ctx,a.ctypes.data)
+        read = self._lib.neural_window if window else self._lib.neural_dose
+        read(self._ctx,a.ctypes.data)
+        if not np.isfinite(a).all():
+            raise FloatingPointError("non-finite terminal observation")
         return dict(zip(("native_arrived_peak_sum_nS","delivered_peak_sum_nS","delivered_alpha_area_nS_ms"),map(float,a)))
 
     def state(self,gid):

@@ -17,7 +17,7 @@ from typing import Callable, Mapping, Sequence
 import numpy as np
 
 from .backend import NeuralCircuit
-from .backend.neural import _integer, _ticks
+from .backend.neural import MEMBRANE_SOLVERS, _finite, _integer, _ticks
 from .contract import validate_manifest, verify_backend
 from .behavior import BehaviorMetrics
 from .ports import observe_meta
@@ -47,6 +47,9 @@ class RunReceipt:
     tus_gain_nS_per_pa: float
     n_spikes: int
     terminal_dose: Mapping[str, float]
+    terminal_window: Mapping[str, float]
+    terminal_window_ms: list[float]
+    numerics: Mapping[str, object]
     behavior: Mapping[str, object]
     tus_active_blocks: int
     tus_active_time_fraction: float
@@ -67,6 +70,7 @@ class RunReceipt:
     port_observation: Mapping[str, object] | None
     waveform_drive: Mapping[str, object] | None
     terminal_readout: str = "Lat_E_L_to_VL_R_conductance_not_acoustic_dose"
+    terminal_scope: str = "terminal_dose full run, terminal_window arrivals [start,stop), area (start,stop]"
     biological_validation: bool = False
     animal_count: int = 0
 
@@ -89,6 +93,7 @@ class FullNetworkRunner:
         mode: str = "MP",
         dt_ms: float | None = None,
         exchange_ms: float = 0.5,
+        membrane_solver: str = "euler",
         strict: bool = True,
         disease_overrides: Mapping[str, float] | None = None,
         disease_profiles: Mapping[str, DiseaseProfile] | None = None,
@@ -98,6 +103,9 @@ class FullNetworkRunner:
         self.manifest = manifest
         self.seed = _integer(manifest.seed if seed is None else seed, "seed", 0, 2**64)
         self.mode = mode
+        if membrane_solver not in MEMBRANE_SOLVERS:
+            raise ValueError("unknown membrane solver")
+        self.membrane_solver = membrane_solver
         dt_ms = manifest.dt_ms if dt_ms is None else dt_ms
         self.ticks_per_block = _ticks(exchange_ms,dt_ms)
         self.dt_ms = float(dt_ms)
@@ -110,8 +118,10 @@ class FullNetworkRunner:
     def _backend(self, overrides, intrinsic_overrides=None):
         backend = NeuralCircuit(seed=self.seed, structure_seed=self.manifest.seed, mode=self.mode,
                                 dt_ms=self.dt_ms, exchange_ms=self.exchange_ms, overrides=overrides,
-                                intrinsic_overrides=intrinsic_overrides)
+                                intrinsic_overrides=intrinsic_overrides, membrane_solver=self.membrane_solver)
         try:
+            if backend.membrane_solver != self.membrane_solver:
+                raise RuntimeError("native membrane scheme differs from the declared solver")
             backend.verified_graph = verify_backend(self.manifest,backend,overrides,
                                                     intrinsic_overrides=intrinsic_overrides)
         except Exception:
@@ -153,8 +163,8 @@ class FullNetworkRunner:
             raise ValueError("record_motor must be a boolean")
         if not isinstance(record_inputs,bool):
             raise ValueError("record_inputs must be a boolean")
-        if observation_start_ms and not record_inputs:
-            raise ValueError("observation window specified without recording")
+        if not _finite(observation_start_ms) or observation_start_ms < 0:
+            raise ValueError("invalid observation start in ms")
         observe_at = _ticks(observation_start_ms,self.exchange_ms) if observation_start_ms else 0
         if observe_at>=n_blocks:
             raise ValueError("input recording window must have positive duration")
@@ -184,8 +194,10 @@ class FullNetworkRunner:
                     raise ValueError("only a single validated CurrentDrive is accepted")
                 gid,trace,wave_info=current_drive.plan(backend,condition.name,duration_ms)
             for block in range(n_blocks):
-                if record_inputs and block==observe_at:
-                    backend.observe_ports()
+                if block == observe_at:
+                    backend.begin_terminal_window()
+                    if record_inputs:
+                        backend.observe_ports()
                 schedule.deliver(backend,block)
                 for _ in range(self.ticks_per_block//clock.span):
                     offset=backend._tick
@@ -225,6 +237,9 @@ class FullNetworkRunner:
                                 "profiled_hypothesis" if hypothesis else "unparameterized_neutral"),
                 tus_route=route,tus_gain_nS_per_pa=float(tus_gain_nS_per_pa),n_spikes=len(times),
                 terminal_dose=backend.terminal_dose(),behavior=behavior,
+                terminal_window=backend.terminal_dose(window=True),
+                terminal_window_ms=[float(observation_start_ms),float(duration_ms)],
+                numerics=backend.numerical_status(),
                 tus_active_blocks=delivery["active_blocks"],tus_active_time_fraction=delivery["active_time_fraction"],
                 tus_active_fraction=delivery["active_time_fraction"],tus_effective_blocks=delivery["effective_blocks"],
                 evidence_label=("engineering" if not disease else
