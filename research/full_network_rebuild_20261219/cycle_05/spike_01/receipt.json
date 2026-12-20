@@ -1,0 +1,96 @@
+{
+  "evidence_label": "engineering",
+  "animal_count": 0,
+  "biological_validation": false,
+  "git_base": "70c6d5c85882e362a4437a08be4982f85945e120",
+  "command": [
+    "scripts/research/audit_network_measurements.py",
+    "--output",
+    "research/full_network_rebuild_20261219/cycle_05/spike_01"
+  ],
+  "python": "3.10.12",
+  "numpy": "1.26.4",
+  "platform": "Linux-5.10.0-216.0.0.115.oe2203sp4.aarch64-aarch64-with-glibc2.34",
+  "source_sha256": {
+    "models/full_network/animal_data_templates/animals.csv": "8f4603c046ac5f249827cb58f90a7e84ce8f093228e32f1014e0e80f296431d9",
+    "models/full_network/animal_data_templates/current.csv": "65e9092d8881e6df3ffd5878a5ff3ece635c3b733ac3d22df82dbf4bf085c7ed",
+    "models/full_network/animal_data_templates/samples.csv": "24e4bb2b12cb5c422f0d8057b837bedcb9e539aa06588a32c2ca52329455c50a",
+    "models/full_network/animal_data_templates/spontaneous.csv": "434f17514dd7613997fda3bc0587dc1995fb1ade5073ba288ae263da30c05fd6",
+    "research/full_network_rebuild_20261219/cycle_05/protocol.md": "a1f30acc246337751c6bbdcec3f74a30f962c06ddeaee3e4e97b57bea9f7f372",
+    "scripts/research/audit_network_measurements.py": "840e20a23d09bff2ce56a200d3aead82e1431287ef0e38b6c53282077d3d555c",
+    "scripts/research/network_artifacts.py": "d6d1418fb7f9347cf6b98f9179b207d8818daaaf1d4ef0f8a397a88a84a7f744",
+    "src/dn_sca_tus/full_network/__init__.py": "88beb8b4f1f4826ee02923b0064660a7315428e1c5db785b5cbc4a65586ebbfb",
+    "src/dn_sca_tus/full_network/backend/__init__.py": "4e2f37bd3a9cc4f85e17259576b621d196bc7d4077828b81a5eccfbcaa7bb47c",
+    "src/dn_sca_tus/full_network/backend/neural.py": "92b71c5f1fbec717d6917da0c2d316586fabe85d3a55b3e00b3da999d907483d",
+    "src/dn_sca_tus/full_network/backend/neural_kernel.c": "5b2af641e12dfa3b6ae0ed185816f97b4d84aa1bd12d3c3e47d9835a74f76a84",
+    "src/dn_sca_tus/full_network/backend/neural_parameters.json": "0f1ab174eaab45bf8a01a0ed316eaf0c4abf98424380a6ce9d38b2b5bc144883",
+    "src/dn_sca_tus/full_network/backend/scaffold_edges.npz": "d2ffc31a75129538990fc96886894e31148fe14402ee23f4a890707cd71f8c6f",
+    "src/dn_sca_tus/full_network/behavior.py": "13c22d55fb3e41a7344c07e8f2114bfad3f36bcbcf4c58e23118f0913a116661",
+    "src/dn_sca_tus/full_network/body.py": "b9b29cb73a4666f3dec9cde9403151be0033b58a15ba69b8f6612afc00e63feb",
+    "src/dn_sca_tus/full_network/cohort.py": "974e9873e6e6baff9556b15ed303cc1ae1b89b8c0d642a84161e5e3296d1b1db",
+    "src/dn_sca_tus/full_network/conditions.py": "f6261c9aa233f2ba8c0f7d0bda26504871b6024061eaff91db99cec83dcfbcd0",
+    "src/dn_sca_tus/full_network/contract.py": "e961c505293dd652963d5be53740308b67b1210558a41f9afb290a8fcafa1d07",
+    "src/dn_sca_tus/full_network/custody.py": "9e73a15ed2e23c18b9c31cabc9406b4a807c0a63c9faf7f23d1105e68946e07c",
+    "src/dn_sca_tus/full_network/disease.py": "b32435160830a565603188bc9daddef4f5bbd634539bcac5299f5e2c41077207",
+    "src/dn_sca_tus/full_network/endpoints.py": "4f20eb9bf45592fe011976dd4be01ecd78ff477879535b48b5ae24d3d3106a74",
+    "src/dn_sca_tus/full_network/manifest_v2.json": "3e257866a379731598cc63d7aad23a4afc866f3e423f19148897323aa77b609e",
+    "src/dn_sca_tus/full_network/measurements.py": "87a80deda482daac33d288f57436db85d07892bae96a091322df7129a17d1036",
+    "src/dn_sca_tus/full_network/mechanism.py": "c272ca197239e313b580ba9e30ad5b0a2d36d8c7e100f219c67c4fa7b0dc5906",
+    "src/dn_sca_tus/full_network/origin.py": "6e9374f5621abea824af62cacfbcc21d125bf7a00c03ea46e759c91724b312d8",
+    "src/dn_sca_tus/full_network/ports.py": "2f901378eef84964bbcbcd29cd515da61bfc6753ff69807e945c3e4a8ee998f0",
+    "src/dn_sca_tus/full_network/replay.py": "fcd90a3ada31db4fdc268fde06459ad3f633cc334a2cd1c7c9dcd50fd4d0a8ad",
+    "src/dn_sca_tus/full_network/route_controls.py": "a659aade659dd94de84d440e43da43cb861db749e7676646b9e487adbedd3312",
+    "src/dn_sca_tus/full_network/runner.py": "af1b7df8e63d649645bb70c3f9cbf5f92baac6f6028fbf59617bc78d69438618",
+    "src/dn_sca_tus/full_network/spec.py": "5a0b08835aa4903d0685876275db15020839d3ca24c51ef8b290f18bed0498df",
+    "src/dn_sca_tus/full_network/synaptic.py": "ffa0d52c9774a2de8af6ad224b33a1f6ab949f3748b82bb6c780759329cfd2c1",
+    "src/dn_sca_tus/full_network/tus.py": "d4edbc6744dc1d375fa329d79df11d199fbad716fe8f07149fc3e1eb33fcdbad"
+  },
+  "data_origin": "synthetic timing subsets, no detected animal recordings",
+  "seed": null,
+  "simulated_roster_size": 256,
+  "tick_ms": 0.05,
+  "candidate_ticks": [
+    1,
+    2000,
+    2001,
+    2002,
+    4001,
+    8001,
+    18000,
+    20000
+  ],
+  "metrics": {
+    "cv2": {
+      "defined": 219,
+      "missing": 37,
+      "max_abs_error": 2.220446049250313e-16,
+      "mae_against_zero": 1.2590118437619213
+    },
+    "firing_rate_hz": {
+      "defined": 256,
+      "missing": 0,
+      "max_abs_error": 0.0,
+      "mae_against_zero": 4.0
+    },
+    "isi_cv": {
+      "defined": 219,
+      "missing": 37,
+      "max_abs_error": 4.440892098500626e-16,
+      "mae_against_zero": 1.0767508290610475
+    },
+    "long_pause_fraction": {
+      "defined": 247,
+      "missing": 9,
+      "max_abs_error": 0.0,
+      "mae_against_zero": 0.5052053209947946
+    },
+    "long_pause_time_fraction": {
+      "defined": 247,
+      "missing": 9,
+      "max_abs_error": 0.0,
+      "mae_against_zero": 0.7910972629913822
+    }
+  },
+  "failures": [],
+  "engineering_checks": true
+}

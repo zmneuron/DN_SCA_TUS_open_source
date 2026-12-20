@@ -254,3 +254,8 @@ results or synchronization settings were overwritten.
 
 - f6c20ed8。新增 13 项故障测试首次有 11 项不达标，已保存在 cycle_05/logs/holdout_before.txt。现按所登记的留出分区全集共同冻结，模型、终点、开发记录和预处理共用一个账本协议。每个分区在读取前独占核销。另设独立保管命名空间。单一目录不能抵御任意复制和删改，真实情况须依赖外部托管。python -m pytest -q tests/unit/test_full_network_{cohort,holdout_access}.py，含跨目录与并发共 70 项通过。
 - python scripts/research/audit_network_cohort.py --output research/full_network_rebuild_20261219/cycle_05/ledger_01 只调用两个顺序正确的惰性读取器，其他拒绝均在之前。预设合成 5 鼠标识中合格 2，等权 MAE 1，细胞混池反例 8。四条件和两批次的 256 种组合与独立秩检验无差异，175 缺组、67 连通、14 在条件齐全时批次混杂。下一轮在同一账本上接入盲态特征和冻结测量窗。
+
+### 2026-12-20 02:19 UTC · 封存的自发尖峰与同一批事件独立复算
+
+- 4b1639cb → fe6dba08 → 70c6d5c8。恢复时 151 项测试中 1 项报告冲突，复核原件摘要重复与细胞独立单元重复均真实存在。修复前 66 项定向测试有 10 项不符合预期，其中 7 项涉及模板未携带必需元数据、2 项涉及报错先后、1 项混合制备没有硬拒绝。保留 cycle_05/logs/spike_compat.txt、spike_before.txt 和各版代码。现在分别报告冲突，冻前拒绝混合制备，自发放电文件绑定独立原始摘要、检测流程、完整时长、采样率和 ms 时间单位。版本 animal-freeze/3 不自动迁移旧冻结资料。python -m pytest -p no:cacheprovider -q tests/unit/test_full_network_{measurements,cohort,holdout_access,origin,replay,synaptic,disease}.py --tb=short 共 203 项通过，见 spike_after.txt。
+- 执行 python scripts/research/audit_network_cohort.py --output research/full_network_rebuild_20261219/cycle_05/ledger_02，两个惰性读取器仍按序调用，批次和条件 256 种模式与矩阵秩核验完全相符。python scripts/research/audit_network_measurements.py --output research/full_network_rebuild_20261219/cycle_05/spike_01 将 8 个时刻的 256 种子集在单次揭盲中与网络评分和独立整数公式核对。无随机种子。1280 个三方读数最大绝对差 4.45e−16 以内。只测已检测的合成时间，未验证原始检测质量。下一步限制条件输入，核对匿名输出和冻结版本。
