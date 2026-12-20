@@ -1,0 +1,192 @@
+"""Strict roster import and cell-first scoring of already detected spontaneous spike trains.
+
+The prediction program must never receive the outcome files. A custodian
+materializes them only after reservation of the single allowed disclosure.
+Spikes are not detected here. Freeze the acquisition and detector separately.
+"""
+from __future__ import annotations
+
+import csv
+from dataclasses import asdict, dataclass
+from decimal import Decimal
+from hashlib import sha256
+import io
+import json
+import math
+from pathlib import Path
+import statistics
+from types import MappingProxyType
+from typing import Mapping
+
+from .cohort import (Animal, Cohort, Endpoint, MISSING, Outcome, Registry, Sample, _digest,
+                     _key, _number)
+from .spec import finite
+
+ANIMAL_HEADER = ("animal_id","litter_id","split","condition","batch_id","aliases_json","evidence_label")
+SAMPLE_HEADER = ("sample_id","animal_id","modality","preparation","source_sha256","identity_status",
+                 "evidence_label","unit_id","component","original_sha256")
+SPIKE_HEADER = ("sample_id","animal_id","unit_id","split","condition","evidence_label","preparation",
+                "identity_status","nucleus","laterality","cell_class","recording_mode","temperature_C",
+                "start_ms","stop_ms","qc_status","spike_count","spike_times_ms_json")
+SPIKE_UNITS = MappingProxyType({"firing_rate_hz":"Hz","isi_cv":"1","cv2":"1",
+                                "long_pause_fraction":"fraction","long_pause_time_fraction":"fraction"})
+
+
+def exact_rows(data: bytes, header):
+    """Reject unreviewed columns, ragged rows and duplicated headers."""
+    reader = csv.reader(io.StringIO(data.decode("utf-8-sig"),newline=""),strict=True)
+    try:
+        if tuple(next(reader,())) != header:
+            raise ValueError("unrecognized CSV columns or column order")
+        for i, row in enumerate(reader,2):
+            if len(row)!=len(header) or any(value.strip()!=value for value in row):
+                raise ValueError(f"invalid CSV row {i}")
+            yield dict(zip(header,row))
+    except csv.Error as exc:
+        raise ValueError("invalid CSV quoting") from exc
+
+
+def load_registry(animals: str|Path, samples: str|Path, *, evidence_label: str) -> Registry:
+    """Read the custodian's metadata crosswalk only. Never infer or randomize a split."""
+    if evidence_label not in {"synthetic","public-neighbor","animal","pending"}:
+        raise ValueError("a single declared dataset origin is required")
+    people=[]
+    for row in exact_rows(Path(animals).read_bytes(),ANIMAL_HEADER):
+        if row.pop("evidence_label")!=evidence_label or evidence_label=="pending":
+            raise ValueError("ambiguous or mixed animal origin")
+        aliases=json.loads(row.pop("aliases_json"))
+        if not isinstance(aliases,list):
+            raise ValueError("aliases must be a JSON array")
+        people.append(Animal(**row,aliases=tuple(aliases)))
+    cohort=Cohort(tuple(people),evidence_label)
+    units=[]
+    for row in exact_rows(Path(samples).read_bytes(),SAMPLE_HEADER):
+        _key(row["unit_id"])
+        _digest(row["original_sha256"])
+        row["component"]=row["component"] or None
+        units.append(Sample(**row))
+    if not people and evidence_label!="pending":
+        raise ValueError("no registered animals")
+    return cohort.register(units)
+
+
+@dataclass(frozen=True)
+class SpikePolicy:
+    preparation: str
+    nucleus: str
+    laterality: str
+    cell_class: str
+    recording_mode: str
+    min_temperature_C: float
+    max_temperature_C: float
+    start_ms: float
+    stop_ms: float
+    detector_sha256: str
+    pause_threshold_ms: float = 100.
+
+    def validate(self):
+        if (self.preparation not in {"terminal_slice","in_vivo","ex_vivo","synthetic"}
+                or self.nucleus!="Lat" or self.laterality not in {"left","right"}
+                or self.cell_class not in {"glutamatergic","gabaergic","glycinergic","mixed_inhibitory"}
+                or self.recording_mode not in {"cell_attached","extracellular","current_clamp","loose_patch"}):
+            raise ValueError("invalid spontaneous spike preparation or identity contract")
+        _digest(self.detector_sha256)
+        if (not all(finite(x) for x in (self.start_ms,self.stop_ms,self.min_temperature_C,
+                                        self.max_temperature_C,self.pause_threshold_ms))
+                or not 0<=self.start_ms<self.stop_ms or self.min_temperature_C>self.max_temperature_C
+                or self.pause_threshold_ms!=100.):
+            raise ValueError("invalid recording window, temperature or pause rule")
+
+    def endpoints(self, names=None):
+        self.validate()
+        chosen=tuple(SPIKE_UNITS if names is None else names)
+        if not chosen or not set(chosen)<=set(SPIKE_UNITS) or len(set(chosen))!=len(chosen):
+            raise ValueError("invalid spontaneous endpoint roster")
+        return tuple(Endpoint(k,"spontaneous",self.preparation,SPIKE_UNITS[k]) for k in chosen)
+
+    def payload(self,endpoints):
+        by_name={e.name:asdict(e) for e in self.endpoints(endpoints)}
+        if by_name!=endpoints:
+            raise ValueError("spontaneous endpoint units or preparation differ from frozen policy")
+        return {"schema":"detected-spike-measurement/1","settings":asdict(self),
+                "interval":"(start,stop]","sd":"sample","minimum_complete_intervals_cv":2}
+
+
+@dataclass(frozen=True)
+class SealedSpikeFiles:
+    """Custodian-side references, deliberately not iterable and never opened at construction."""
+    files: Mapping[str,Path]
+
+    def __post_init__(self):
+        if not isinstance(self.files, Mapping):
+            raise ValueError("one path per registered observation is required")
+        object.__setattr__(self,"files",MappingProxyType({k:Path(p) for k,p in self.files.items()}))
+
+
+def _spike_metrics(times, policy):
+    """Decimal differences avoid changing exact 100 ms pauses through floating subtraction."""
+    elapsed=Decimal(str(policy.stop_ms))-Decimal(str(policy.start_ms))
+    if not isinstance(times,list) or not all(finite(t) for t in times):
+        raise ValueError("finite spike times required")
+    values=[Decimal(str(t)) for t in times]
+    if (any(t<=Decimal(str(policy.start_ms)) or t>Decimal(str(policy.stop_ms)) for t in values)
+            or any(b<=a for a,b in zip(values,values[1:]))):
+        raise ValueError("duplicate, unordered or out-of-window spike")
+    gaps=[b-a for a,b in zip(values,values[1:])]
+    result={k:None for k in SPIKE_UNITS}
+    result["firing_rate_hz"]=len(times)*1000/float(elapsed)
+    if len(gaps)>=2:
+        result["isi_cv"]=float(statistics.stdev(gaps)/statistics.mean(gaps))
+        result["cv2"]=float(statistics.mean(2*abs(b-a)/(a+b) for a,b in zip(gaps,gaps[1:])))
+    threshold=Decimal(str(policy.pause_threshold_ms))
+    if elapsed>threshold and gaps:
+        long=[g for g in gaps if g>threshold]
+        result["long_pause_fraction"]=len(long)/len(gaps)
+        result["long_pause_time_fraction"]=float(sum(long)/sum(gaps))
+    return result
+
+
+def _check_row(registry, sample, row):
+    owner=registry.cohort.require(row["animal_id"], split=row["split"],condition=row["condition"])
+    if (owner!=sample.animal_id or registry.resolve(row["sample_id"])!=sample
+            or _key(row["unit_id"])!=_key(sample.unit_id)
+            or row["evidence_label"]!=sample.evidence_label or row["preparation"]!=sample.preparation
+            or row["identity_status"]!=sample.identity_status):
+        raise ValueError("source metadata conflicts with signed roster")
+
+
+def _observe_cell(registry, sample, path, policy):
+    payload=path.read_bytes()
+    if sha256(payload).hexdigest()!=sample.source_sha256:
+        raise ValueError("spike source digest mismatch")
+    row, = exact_rows(payload,SPIKE_HEADER)
+    _check_row(registry,sample,row)
+    status=row["qc_status"]
+    if status!="valid":
+        if (status not in MISSING-{"silent","pending"} or row["spike_count"] or row["spike_times_ms_json"]):
+            raise ValueError("technical failure must have a reason and no spike values")
+        return status, {}
+    if sample.identity_status!="confirmed":
+        raise ValueError("unconfirmed cells need an explicit QC exclusion")
+    if (any(row[k]!=getattr(policy,k) for k in ("nucleus","laterality","cell_class","recording_mode","preparation"))
+            or not policy.min_temperature_C<=_number(float(row["temperature_C"]))<=policy.max_temperature_C
+            or float(row["start_ms"])!=policy.start_ms or float(row["stop_ms"])!=policy.stop_ms):
+        raise ValueError("recording conditions differ from frozen measurement policy")
+    times=json.loads(row["spike_times_ms_json"])
+    values=_spike_metrics(times,policy)
+    if str(len(times))!=row["spike_count"]:
+        raise ValueError("spike count conflicts with detected times")
+    return "silent" if not times else "not_estimable", values
+
+
+def _read_reserved_spikes(registry, split, files, policy, endpoints):
+    """Called by the disclosure gate only after the split is reserved."""
+    expected={s.sample_id:s for s in registry.samples if s.modality=="spontaneous"
+              and s.preparation==policy.preparation and registry.cohort.split_for(s.animal_id)==split}
+    if set(files.files)!=set(expected):
+        raise ValueError("outcome file roster not identical to the registered sample list")
+    for name,sample in expected.items():
+        status,values=_observe_cell(registry,sample,files.files[name],policy)
+        for endpoint in endpoints:
+            value=values.get(endpoint)
+            yield Outcome(name,endpoint,value,"measured" if value is not None else status)

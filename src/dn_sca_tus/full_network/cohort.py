@@ -97,6 +97,7 @@ class Sample:
     evidence_label: str = "synthetic"
     unit_id: str | None = None
     component: str | None = None
+    original_sha256: str | None = None
 
 
 @dataclass(frozen=True)
@@ -258,8 +259,9 @@ class Registry:
             key = _key(sample.sample_id)
             _key(sample.modality)
             digest = _digest(sample.source_sha256)
-            if key in index or digest in digests:
-                raise ValueError("duplicate sample ID or source payload")
+            original = digest if sample.original_sha256 is None else _digest(sample.original_sha256)
+            if key in index or {digest,original} & digests:
+                raise ValueError("duplicate sample ID, source payload or shared original")
             if sample.identity_status not in IDENTITY or sample.preparation not in PREPARATIONS:
                 raise ValueError("unknown identity or preparation")
             if sample.evidence_label != self.cohort.evidence_label:
@@ -283,8 +285,9 @@ class Registry:
             if unit in units:
                 raise ValueError("duplicate independent unit; summarize technical repeats first")
             units.add(unit)
-            index[key] = replace(sample, animal_id=owner.animal_id, source_sha256=digest, unit_id=unit_id)
-            digests.add(digest)
+            index[key] = replace(sample, animal_id=owner.animal_id, source_sha256=digest, unit_id=unit_id,
+                                 original_sha256=original)
+            digests.update((digest, original))
         object.__setattr__(self, "samples", tuple(index.values()))
         object.__setattr__(self, "_index", MappingProxyType(index))
 
@@ -397,7 +400,7 @@ def freeze_holdout(registry: Registry, *, ledger: Path, split: str,
                    endpoints: Iterable[Endpoint], predictions: Iterable[Prediction],
                    uses: Iterable[DevelopmentUse], model_sha256: str,
                    preprocessing_sha256: str, custody: Custody | None = None,
-                   input_receipt_sha256: str | None = None) -> str:
+                   input_receipt_sha256: str | None = None, measurement_policy=None) -> str:
     """Freeze all endpoints and all predictions together, without outcomes.
 
     Keep the returned digest outside the custodian's ledger. Each split has one
@@ -417,6 +420,12 @@ def freeze_holdout(registry: Registry, *, ledger: Path, split: str,
         predicted[endpoint.name] = {}
     if not targets:
         raise ValueError("at least one endpoint is required")
+    from .measurements import SpikePolicy
+    if measurement_policy is not None and type(measurement_policy) is not SpikePolicy:
+        raise ValueError("unknown measurement policy")
+    if registry.cohort.evidence_label in {"animal","public-neighbor"} and measurement_policy is None:
+        raise ValueError("measured holdout requires a frozen measurement policy")
+    measurement = measurement_policy.payload(targets) if measurement_policy is not None else None
     lineage, used, preparations = [], set(), {}
     for use in uses:
         sources = registry.authorize(use.action, use.sample_ids)
@@ -442,7 +451,7 @@ def freeze_holdout(registry: Registry, *, ledger: Path, split: str,
         "evidence_label": registry.cohort.evidence_label, "split": split,
         "model_sha256": _digest(model_sha256), "uses": lineage,
         "preprocessing_sha256": _digest(preprocessing_sha256),
-        "endpoints": targets, "predictions": predicted,
+        "endpoints": targets, "predictions": predicted, "measurement":measurement,
         "estimator": "median_of_eligible_samples_then_equal_mouse_mae",
     }
     ledger = Path(ledger)
@@ -520,12 +529,24 @@ def unblind_holdout(registry: Registry, *, ledger: Path, split: str,
             or frozen["registry_sha256"] != registry.sha256):
         raise ValueError("frozen registry or split mismatch")
     endpoints = {name: Endpoint(**fields) for name, fields in frozen["endpoints"].items()}
+    from .measurements import SpikePolicy, SealedSpikeFiles, _read_reserved_spikes
+    policy=None
+    if frozen["measurement"] is not None:
+        if type(outcomes) is not SealedSpikeFiles:
+            raise ValueError("frozen spike policy requires sealed files")
+        policy=SpikePolicy(**frozen["measurement"]["settings"])
+        if policy.payload(frozen["endpoints"])!=frozen["measurement"]:
+            raise ValueError("altered measurement policy")
+    elif registry.cohort.evidence_label in {"animal","public-neighbor"}:
+        raise ValueError("cannot submit unrestricted measured outcomes")
     receipt = {"freeze_sha256": freeze_sha256, "split": split, "registry_sha256": registry.sha256,
                "evidence_label": registry.cohort.evidence_label, "animal_confirmatory": False,
                "biological_validation": False}
     with _ledger_guard(ledger, registry.sha256, initialize=False):
         reserve(ledger, split, required, custody, freeze_sha256, receipt)
     try:
+        if policy is not None:
+            outcomes = _read_reserved_spikes(registry,split,outcomes,policy,endpoints)
         observed = {}
         for outcome in outcomes:
             sample = registry.resolve(outcome.sample_id)
@@ -545,7 +566,9 @@ def unblind_holdout(registry: Registry, *, ledger: Path, split: str,
         scores = {name: _score_endpoint(registry, animals, endpoint,
                                         frozen["predictions"][name], observed)
                   for name, endpoint in endpoints.items()}
-        result = {**receipt, "registered_balance": _balance(animals), "endpoints": scores}
+        result = {**receipt, "registered_balance": _balance(animals), "endpoints": scores,
+                  "measurement":frozen["measurement"],
+                  "scored_values_sha256":_sha([asdict(o) for o in observed.values()])}
         if custody:
             _write_once(custody.location / f"{split}.scores.json", result)
         _write_once(ledger / f"{split}.scores.json", result)

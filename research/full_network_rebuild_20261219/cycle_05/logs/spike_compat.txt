@@ -1,0 +1,24 @@
+..................................................................F..... [ 47%]
+........................................................................ [ 95%]
+.......                                                                  [100%]
+=================================== FAILURES ===================================
+__________________ test_canonical_units_cannot_be_duplicated ___________________
+tests/unit/test_full_network_holdout_access.py:149: in test_canonical_units_cannot_be_duplicated
+    r.cohort.register((*r.samples,replace(r.samples[-1],unit_id=" Ｃ１ ",sample_id="other",
+src/dn_sca_tus/full_network/cohort.py:206: in register
+    return Registry(self, tuple(samples))
+<string>:5: in __init__
+    ???
+src/dn_sca_tus/full_network/cohort.py:264: in __post_init__
+    raise ValueError("duplicate sample ID, source payload or shared original")
+E   ValueError: duplicate sample ID, source payload or shared original
+
+During handling of the above exception, another exception occurred:
+tests/unit/test_full_network_holdout_access.py:148: in test_canonical_units_cannot_be_duplicated
+    with pytest.raises(ValueError,match="duplicate independent unit"):
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'duplicate independent unit'
+E    Input: 'duplicate sample ID, source payload or shared original'
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_holdout_access.py::test_canonical_units_cannot_be_duplicated
+1 failed, 150 passed in 4.74s
