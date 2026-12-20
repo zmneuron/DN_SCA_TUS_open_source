@@ -14,4 +14,6 @@ def test_gate_fraction_and_effective_blocks_have_distinct_units(exchange, gain):
     assert r.exposure_delivery["on_ms"]==2.
     assert r.exposure_delivery["positive_drive_time_fraction"]==(.25 if gain else 0.)
     assert r.exposure_delivery["positive_drive_blocks"]==(r.tus_active_blocks if gain else 0)
-    assert r.exposure_delivery["timing_schema"]=="gate-and-scheduled-drive/2"
+    assert r.exposure_delivery["timing_schema"]=="gate-and-scheduled-drive/3"
+    assert r.exposure_delivery["completed_blocks"]==int(8./exchange)
+    assert r.exposure_delivery["complete_block_sequence"] is True

@@ -1,0 +1,12 @@
+..........................F............................................. [ 27%]
+........................................................................ [ 55%]
+........................................................................ [ 83%]
+..........................................                               [100%]
+=================================== FAILURES ===================================
+_ test_incompatible_native_execution_does_not_produce_success[transient_mode] __
+tests/unit/test_full_network_run_clock.py:82: in test_incompatible_native_execution_does_not_produce_success
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_run_clock.py::test_incompatible_native_execution_does_not_produce_success[transient_mode]
+1 failed, 257 passed in 65.31s (0:01:05)

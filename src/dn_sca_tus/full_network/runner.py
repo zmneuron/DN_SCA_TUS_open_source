@@ -9,6 +9,7 @@ keeps the manifest/backend identity check enabled for future edits.
 """
 
 from dataclasses import dataclass, asdict
+from fractions import Fraction
 from hashlib import sha256
 from pathlib import Path
 import json
@@ -17,7 +18,7 @@ from typing import Callable, Mapping, Sequence
 import numpy as np
 
 from .backend import NeuralCircuit
-from .backend.neural import MEMBRANE_SOLVERS, _finite, _integer, _ticks
+from .backend.neural import MEMBRANE_SOLVERS, MODES, _finite, _integer, _ticks
 from .contract import validate_manifest, verify_backend
 from .behavior import BehaviorMetrics
 from .ports import observe_meta
@@ -83,8 +84,27 @@ class TusGainProfile:
     evidence_label: str = "pending"
 
 
+def _declared_ticks(ms, step_ms):
+    ticks = _ticks(ms,step_ms)
+    if Fraction(str(ms)) != ticks * Fraction(str(step_ms)):
+        raise ValueError("declared duration is not an exact multiple of the time step")
+    return ticks
+
+
+@dataclass(frozen=True, init=False, slots=True, eq=False)
 class FullNetworkRunner:
     """Run one condition on a fixed graph and emit a provenance receipt."""
+
+    manifest: FullNetworkManifest
+    seed: int
+    mode: str
+    membrane_solver: str
+    dt_ms: float
+    exchange_ms: float
+    ticks_per_block: int
+    strict: bool
+    _profile: DiseaseProfile | None
+    _profile_source: str | None
 
     def __init__(
         self,
@@ -101,20 +121,30 @@ class FullNetworkRunner:
     ) -> None:
         validate_manifest(manifest)
         assert_same_scaffold(manifest)
-        self.manifest = manifest
-        self.seed = _integer(manifest.seed if seed is None else seed, "seed", 0, 2**64)
-        self.mode = mode
+        object.__setattr__(self,"manifest",manifest)
+        object.__setattr__(self,"seed",_integer(manifest.seed if seed is None else seed, "seed", 0, 2**64))
+        if mode not in MODES:
+            raise ValueError("unknown neural mode")
+        object.__setattr__(self,"mode",mode)
         if membrane_solver not in MEMBRANE_SOLVERS:
             raise ValueError("unknown membrane solver")
-        self.membrane_solver = membrane_solver
+        object.__setattr__(self,"membrane_solver",membrane_solver)
         dt_ms = manifest.dt_ms if dt_ms is None else dt_ms
-        self.ticks_per_block = _ticks(exchange_ms,dt_ms)
-        self.dt_ms = float(dt_ms)
-        self.exchange_ms = float(exchange_ms)
+        object.__setattr__(self,"ticks_per_block",_declared_ticks(exchange_ms,dt_ms))
+        object.__setattr__(self,"dt_ms",float(dt_ms))
+        object.__setattr__(self,"exchange_ms",float(exchange_ms))
         # Keep the old keyword for callers. No entry point can bypass graph checks.
-        self.strict = True
-        self._profile, self._profile_source = resolve_hypothesis(
-            manifest, disease_profiles, disease_overrides)
+        object.__setattr__(self,"strict",True)
+        profile, source = resolve_hypothesis(manifest, disease_profiles, disease_overrides)
+        object.__setattr__(self,"_profile",profile)
+        object.__setattr__(self,"_profile_source",source)
+
+    def _verify_backend_settings(self, backend):
+        if ((backend.seed, backend.structure_seed, backend.mode, backend.membrane_solver,
+             backend.dt_ms, backend.exchange_ms, backend._nstep) !=
+                (self.seed, self.manifest.seed, self.mode, self.membrane_solver,
+                 self.dt_ms, self.exchange_ms, self.ticks_per_block)):
+            raise RuntimeError("backend settings differ from runner configuration")
 
     def _backend(self, overrides, intrinsic_overrides=None):
         backend = NeuralCircuit(seed=self.seed, structure_seed=self.manifest.seed, mode=self.mode,
@@ -157,16 +187,18 @@ class FullNetworkRunner:
         a whole exchange block. No command samples imply no body coupling.
         """
         condition = make_condition_run(self.manifest, condition_name)
-        n_blocks = _ticks(duration_ms, self.exchange_ms)
-        if n_blocks*self.ticks_per_block >= 2**31:
-            raise ValueError("duration exceeds the event clock range")
+        n_blocks = _declared_ticks(duration_ms, self.exchange_ms)
+        n_ticks = _declared_ticks(duration_ms, self.dt_ms)
+        if n_blocks*self.ticks_per_block != n_ticks:
+            raise ValueError("inconsistent neural and exchange clocks")
         if not isinstance(record_motor,bool):
             raise ValueError("record_motor must be a boolean")
         if not isinstance(record_inputs,bool):
             raise ValueError("record_inputs must be a boolean")
         if not _finite(observation_start_ms) or observation_start_ms < 0:
             raise ValueError("invalid observation start in ms")
-        observe_at = _ticks(observation_start_ms,self.exchange_ms) if observation_start_ms else 0
+        observe_at = _declared_ticks(observation_start_ms,self.exchange_ms) if observation_start_ms else 0
+        source_start = _declared_ticks(observation_start_ms,self.dt_ms) if observation_start_ms else 0
         if observe_at>=n_blocks:
             raise ValueError("input recording window must have positive duration")
         route = condition.tus_route if tus_route_override is None else tus_route_override
@@ -189,8 +221,8 @@ class FullNetworkRunner:
         motor = MotorRecorder(n_blocks,self.ticks_per_block,record_motor)
         backend = self._backend(overrides, intrinsic)
         try:
+            self._verify_backend_settings(backend)
             wave_info=None
-            source_start = observe_at*self.ticks_per_block
             if record_inputs:
                 backend.track_port_sources(source_start)
             if current_drive is not None:
@@ -200,6 +232,8 @@ class FullNetworkRunner:
                 backend.observe_waveform(gid,len(trace))
             for block in range(n_blocks):
                 if block == observe_at:
+                    if backend._tick != source_start:
+                        raise RuntimeError("terminal reset does not match declared window")
                     backend.begin_terminal_window()
                     if record_inputs:
                         backend.observe_ports()
@@ -212,11 +246,17 @@ class FullNetworkRunner:
                     clock.applied(backend._input,args[1])
                     motor.consume(pools,backend.recent_motor_unit_counts,clock.span)
                 motor.complete(block)
-            input_digest,clock_info=clock.receipt(n_blocks*self.ticks_per_block)
+            self._verify_backend_settings(backend)
+            backend.check_run(self.seed,self.dt_ms,self.mode,self.membrane_solver,source_start,n_ticks)
+            if (backend._tick != n_ticks or record_inputs and
+                    (backend._observation_start != source_start or backend._source_start != source_start)):
+                raise RuntimeError("observation boundaries differ from declared window")
+            input_digest,clock_info=clock.receipt(n_ticks)
             delivery = schedule.receipt(backend)
             times, gids = backend.spikes()
             events = backend.verified_events(times, gids)
-            clock_info.update(native_intervals_verified=True, native_events_verified=len(events),
+            clock_info.update(native_run_verified=True, native_start_window_tick=source_start,
+                              native_intervals_verified=True, native_events_verified=len(events),
                               native_port_bindings_verified=True, native_end_tick=backend._tick)
             motor_info=motor.receipt(events,backend.population_gids("MN"),self.exchange_ms)
             counts = dict(zip(backend.population_names,map(int,backend.population_counts)))

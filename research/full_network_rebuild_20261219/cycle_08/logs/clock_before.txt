@@ -1,0 +1,329 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.FFFFFFFFFFF.FFFFFFFFFFFFFFFFF...   [100%]
+=================================== FAILURES ===================================
+_________ test_public_settings_cannot_change_between_runs[dt_ms-0.05] __________
+tests/unit/test_full_network_run_clock.py:24: in test_public_settings_cannot_change_between_runs
+    with pytest.raises(AttributeError):
+E   Failed: DID NOT RAISE <class 'AttributeError'>
+_______ test_public_settings_cannot_change_between_runs[exchange_ms-1.0] _______
+tests/unit/test_full_network_run_clock.py:24: in test_public_settings_cannot_change_between_runs
+    with pytest.raises(AttributeError):
+E   Failed: DID NOT RAISE <class 'AttributeError'>
+___________ test_public_settings_cannot_change_between_runs[mode-MR] ___________
+tests/unit/test_full_network_run_clock.py:24: in test_public_settings_cannot_change_between_runs
+    with pytest.raises(AttributeError):
+E   Failed: DID NOT RAISE <class 'AttributeError'>
+__________ test_public_settings_cannot_change_between_runs[seed-999] ___________
+tests/unit/test_full_network_run_clock.py:24: in test_public_settings_cannot_change_between_runs
+    with pytest.raises(AttributeError):
+E   Failed: DID NOT RAISE <class 'AttributeError'>
+______ test_public_settings_cannot_change_between_runs[ticks_per_block-3] ______
+tests/unit/test_full_network_run_clock.py:24: in test_public_settings_cannot_change_between_runs
+    with pytest.raises(AttributeError):
+E   Failed: DID NOT RAISE <class 'AttributeError'>
+_ test_public_settings_cannot_change_between_runs[membrane_solver-exponential_midpoint] _
+tests/unit/test_full_network_run_clock.py:24: in test_public_settings_cannot_change_between_runs
+    with pytest.raises(AttributeError):
+E   Failed: DID NOT RAISE <class 'AttributeError'>
+________ test_public_settings_cannot_change_between_runs[manifest-None] ________
+tests/unit/test_full_network_run_clock.py:24: in test_public_settings_cannot_change_between_runs
+    with pytest.raises(AttributeError):
+E   Failed: DID NOT RAISE <class 'AttributeError'>
+______________ test_mutating_callback_cannot_create_receipt[seed] ______________
+tests/unit/test_full_network_run_clock.py:35: in test_mutating_callback_cannot_create_receipt
+    with pytest.raises((AttributeError,ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'AttributeError'>, <class 'ValueError'>, <class 'RuntimeError'>)
+______________ test_mutating_callback_cannot_create_receipt[mode] ______________
+tests/unit/test_full_network_run_clock.py:35: in test_mutating_callback_cannot_create_receipt
+    with pytest.raises((AttributeError,ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'AttributeError'>, <class 'ValueError'>, <class 'RuntimeError'>)
+_____________ test_mutating_callback_cannot_create_receipt[dt_ms] ______________
+tests/unit/test_full_network_run_clock.py:35: in test_mutating_callback_cannot_create_receipt
+    with pytest.raises((AttributeError,ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'AttributeError'>, <class 'ValueError'>, <class 'RuntimeError'>)
+_____________ test_consistent_interval_and_delivered_ticks[M0-0.1] _____________
+tests/unit/test_full_network_run_clock.py:49: in test_consistent_interval_and_delivered_ticks
+    assert r.exposure_delivery["complete_block_sequence"] is True
+E   KeyError: 'complete_block_sequence'
+____________ test_consistent_interval_and_delivered_ticks[M0-0.05] _____________
+tests/unit/test_full_network_run_clock.py:49: in test_consistent_interval_and_delivered_ticks
+    assert r.exposure_delivery["complete_block_sequence"] is True
+E   KeyError: 'complete_block_sequence'
+____________ test_consistent_interval_and_delivered_ticks[M0-0.025] ____________
+tests/unit/test_full_network_run_clock.py:49: in test_consistent_interval_and_delivered_ticks
+    assert r.exposure_delivery["complete_block_sequence"] is True
+E   KeyError: 'complete_block_sequence'
+_____________ test_consistent_interval_and_delivered_ticks[MR-0.1] _____________
+tests/unit/test_full_network_run_clock.py:49: in test_consistent_interval_and_delivered_ticks
+    assert r.exposure_delivery["complete_block_sequence"] is True
+E   KeyError: 'complete_block_sequence'
+____________ test_consistent_interval_and_delivered_ticks[MR-0.05] _____________
+tests/unit/test_full_network_run_clock.py:49: in test_consistent_interval_and_delivered_ticks
+    assert r.exposure_delivery["complete_block_sequence"] is True
+E   KeyError: 'complete_block_sequence'
+____________ test_consistent_interval_and_delivered_ticks[MR-0.025] ____________
+tests/unit/test_full_network_run_clock.py:49: in test_consistent_interval_and_delivered_ticks
+    assert r.exposure_delivery["complete_block_sequence"] is True
+E   KeyError: 'complete_block_sequence'
+_____________ test_consistent_interval_and_delivered_ticks[MP-0.1] _____________
+tests/unit/test_full_network_run_clock.py:49: in test_consistent_interval_and_delivered_ticks
+    assert r.exposure_delivery["complete_block_sequence"] is True
+E   KeyError: 'complete_block_sequence'
+____________ test_consistent_interval_and_delivered_ticks[MP-0.05] _____________
+tests/unit/test_full_network_run_clock.py:49: in test_consistent_interval_and_delivered_ticks
+    assert r.exposure_delivery["complete_block_sequence"] is True
+E   KeyError: 'complete_block_sequence'
+____________ test_consistent_interval_and_delivered_ticks[MP-0.025] ____________
+tests/unit/test_full_network_run_clock.py:49: in test_consistent_interval_and_delivered_ticks
+    assert r.exposure_delivery["complete_block_sequence"] is True
+E   KeyError: 'complete_block_sequence'
+_______ test_incompatible_native_execution_does_not_produce_success[dt] ________
+tests/unit/test_full_network_run_clock.py:82: in test_incompatible_native_execution_does_not_produce_success
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+____ test_incompatible_native_execution_does_not_produce_success[exchange] _____
+tests/unit/test_full_network_run_clock.py:82: in test_incompatible_native_execution_does_not_produce_success
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+______ test_incompatible_native_execution_does_not_produce_success[seed] _______
+tests/unit/test_full_network_run_clock.py:82: in test_incompatible_native_execution_does_not_produce_success
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+_____ test_incompatible_native_execution_does_not_produce_success[solver] ______
+tests/unit/test_full_network_run_clock.py:82: in test_incompatible_native_execution_does_not_produce_success
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+______ test_incompatible_native_execution_does_not_produce_success[mode] _______
+tests/unit/test_full_network_run_clock.py:82: in test_incompatible_native_execution_does_not_produce_success
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+______ test_incompatible_native_execution_does_not_produce_success[reset] ______
+tests/unit/test_full_network_run_clock.py:82: in test_incompatible_native_execution_does_not_produce_success
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+___ test_incompatible_native_execution_does_not_produce_success[reset_twice] ___
+tests/unit/test_full_network_run_clock.py:82: in test_incompatible_native_execution_does_not_produce_success
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+_ test_incompatible_native_execution_does_not_produce_success[transient_mode] __
+tests/unit/test_full_network_run_clock.py:82: in test_incompatible_native_execution_does_not_produce_success
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+_______________ test_fractional_ticks_not_mislabelled[override0] _______________
+tests/unit/test_full_network_run_clock.py:89: in test_fractional_ticks_not_mislabelled
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______________ test_fractional_ticks_not_mislabelled[override1] _______________
+tests/unit/test_full_network_run_clock.py:89: in test_fractional_ticks_not_mislabelled
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____ test_duplicate_skipped_extra_or_unobserved_block_fails[None-blocks0] _____
+tests/unit/test_full_network_run_clock.py:102: in test_duplicate_skipped_extra_or_unobserved_block_fails
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+_____ test_duplicate_skipped_extra_or_unobserved_block_fails[None-blocks1] _____
+tests/unit/test_full_network_run_clock.py:102: in test_duplicate_skipped_extra_or_unobserved_block_fails
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+_____ test_duplicate_skipped_extra_or_unobserved_block_fails[None-blocks2] _____
+tests/unit/test_full_network_run_clock.py:102: in test_duplicate_skipped_extra_or_unobserved_block_fails
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+_____ test_duplicate_skipped_extra_or_unobserved_block_fails[None-blocks3] _____
+tests/unit/test_full_network_run_clock.py:102: in test_duplicate_skipped_extra_or_unobserved_block_fails
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+_____ test_duplicate_skipped_extra_or_unobserved_block_fails[None-blocks4] _____
+tests/unit/test_full_network_run_clock.py:102: in test_duplicate_skipped_extra_or_unobserved_block_fails
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+_____ test_duplicate_skipped_extra_or_unobserved_block_fails[None-blocks5] _____
+tests/unit/test_full_network_run_clock.py:102: in test_duplicate_skipped_extra_or_unobserved_block_fails
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+_____ test_duplicate_skipped_extra_or_unobserved_block_fails[None-blocks6] _____
+tests/unit/test_full_network_run_clock.py:102: in test_duplicate_skipped_extra_or_unobserved_block_fails
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+__ test_duplicate_skipped_extra_or_unobserved_block_fails[exposure1-blocks0] ___
+tests/unit/test_full_network_run_clock.py:102: in test_duplicate_skipped_extra_or_unobserved_block_fails
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+__ test_duplicate_skipped_extra_or_unobserved_block_fails[exposure1-blocks2] ___
+tests/unit/test_full_network_run_clock.py:102: in test_duplicate_skipped_extra_or_unobserved_block_fails
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+__ test_duplicate_skipped_extra_or_unobserved_block_fails[exposure1-blocks3] ___
+tests/unit/test_full_network_run_clock.py:102: in test_duplicate_skipped_extra_or_unobserved_block_fails
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+__ test_duplicate_skipped_extra_or_unobserved_block_fails[exposure1-blocks4] ___
+tests/unit/test_full_network_run_clock.py:102: in test_duplicate_skipped_extra_or_unobserved_block_fails
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+__ test_duplicate_skipped_extra_or_unobserved_block_fails[exposure1-blocks5] ___
+tests/unit/test_full_network_run_clock.py:102: in test_duplicate_skipped_extra_or_unobserved_block_fails
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+__ test_duplicate_skipped_extra_or_unobserved_block_fails[exposure1-blocks6] ___
+tests/unit/test_full_network_run_clock.py:102: in test_duplicate_skipped_extra_or_unobserved_block_fails
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+____________________ test_partial_failure_consumes_schedule ____________________
+tests/unit/test_full_network_run_clock.py:116: in test_partial_failure_consumes_schedule
+    with pytest.raises(RuntimeError):
+E   Failed: DID NOT RAISE <class 'RuntimeError'>
+________________ test_history_must_match_declared_gate[arrival] ________________
+tests/unit/test_full_network_run_clock.py:131: in test_history_must_match_declared_gate
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+_________________ test_history_must_match_declared_gate[peak] __________________
+tests/unit/test_full_network_run_clock.py:131: in test_history_must_match_declared_gate
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+_______________ test_history_must_match_declared_gate[centroid] ________________
+tests/unit/test_full_network_run_clock.py:131: in test_history_must_match_declared_gate
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+________________ test_history_must_match_declared_gate[pending] ________________
+tests/unit/test_full_network_run_clock.py:131: in test_history_must_match_declared_gate
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+_________________ test_history_must_match_declared_gate[first] _________________
+tests/unit/test_full_network_run_clock.py:131: in test_history_must_match_declared_gate
+    with pytest.raises((ValueError,RuntimeError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>)
+____ test_unrepresentable_alpha_shape_rejected_early[euler-tau_ex_ms-5e-05] ____
+tests/unit/test_full_network_run_clock.py:139: in test_unrepresentable_alpha_shape_rejected_early
+    with pytest.raises(ValueError,match="alpha"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____ test_unrepresentable_alpha_shape_rejected_early[euler-tau_ex_ms-1e+50] ____
+tests/unit/test_full_network_run_clock.py:139: in test_unrepresentable_alpha_shape_rejected_early
+    with pytest.raises(ValueError,match="alpha"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____ test_unrepresentable_alpha_shape_rejected_early[euler-tau_in_ms-5e-05] ____
+tests/unit/test_full_network_run_clock.py:139: in test_unrepresentable_alpha_shape_rejected_early
+    with pytest.raises(ValueError,match="alpha"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____ test_unrepresentable_alpha_shape_rejected_early[euler-tau_in_ms-1e+50] ____
+tests/unit/test_full_network_run_clock.py:139: in test_unrepresentable_alpha_shape_rejected_early
+    with pytest.raises(ValueError,match="alpha"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_unrepresentable_alpha_shape_rejected_early[euler-tau_mf_slow_ms-5e-05] __
+tests/unit/test_full_network_run_clock.py:139: in test_unrepresentable_alpha_shape_rejected_early
+    with pytest.raises(ValueError,match="alpha"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_unrepresentable_alpha_shape_rejected_early[euler-tau_mf_slow_ms-1e+50] __
+tests/unit/test_full_network_run_clock.py:139: in test_unrepresentable_alpha_shape_rejected_early
+    with pytest.raises(ValueError,match="alpha"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_unrepresentable_alpha_shape_rejected_early[exponential_midpoint-tau_ex_ms-5e-05] _
+tests/unit/test_full_network_run_clock.py:139: in test_unrepresentable_alpha_shape_rejected_early
+    with pytest.raises(ValueError,match="alpha"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_unrepresentable_alpha_shape_rejected_early[exponential_midpoint-tau_ex_ms-1e+50] _
+tests/unit/test_full_network_run_clock.py:139: in test_unrepresentable_alpha_shape_rejected_early
+    with pytest.raises(ValueError,match="alpha"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_unrepresentable_alpha_shape_rejected_early[exponential_midpoint-tau_in_ms-5e-05] _
+tests/unit/test_full_network_run_clock.py:139: in test_unrepresentable_alpha_shape_rejected_early
+    with pytest.raises(ValueError,match="alpha"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_unrepresentable_alpha_shape_rejected_early[exponential_midpoint-tau_in_ms-1e+50] _
+tests/unit/test_full_network_run_clock.py:139: in test_unrepresentable_alpha_shape_rejected_early
+    with pytest.raises(ValueError,match="alpha"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_unrepresentable_alpha_shape_rejected_early[exponential_midpoint-tau_mf_slow_ms-5e-05] _
+tests/unit/test_full_network_run_clock.py:139: in test_unrepresentable_alpha_shape_rejected_early
+    with pytest.raises(ValueError,match="alpha"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_unrepresentable_alpha_shape_rejected_early[exponential_midpoint-tau_mf_slow_ms-1e+50] _
+tests/unit/test_full_network_run_clock.py:139: in test_unrepresentable_alpha_shape_rejected_early
+    with pytest.raises(ValueError,match="alpha"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_positive_weight_zero_sampled_area_is_not_effective ____________
+tests/unit/test_full_network_run_clock.py:145: in test_positive_weight_zero_sampled_area_is_not_effective
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_ test_unresolvable_positive_sliver_or_gap_is_rejected[0.3-0.30000000000000004] _
+tests/unit/test_full_network_run_clock.py:153: in test_unresolvable_positive_sliver_or_gap_is_rejected
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_unresolvable_positive_sliver_or_gap_is_rejected[0.0-0.30000000000000004] _
+tests/unit/test_full_network_run_clock.py:153: in test_unresolvable_positive_sliver_or_gap_is_rejected
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_unresolvable_positive_sliver_or_gap_is_rejected[0.0-0.29999999999999993] _
+tests/unit/test_full_network_run_clock.py:153: in test_unresolvable_positive_sliver_or_gap_is_rejected
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_unresolvable_positive_sliver_or_gap_is_rejected[0.29999999999999993-0.4] _
+tests/unit/test_full_network_run_clock.py:153: in test_unresolvable_positive_sliver_or_gap_is_rejected
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_run_clock.py::test_public_settings_cannot_change_between_runs[dt_ms-0.05]
+FAILED tests/unit/test_full_network_run_clock.py::test_public_settings_cannot_change_between_runs[exchange_ms-1.0]
+FAILED tests/unit/test_full_network_run_clock.py::test_public_settings_cannot_change_between_runs[mode-MR]
+FAILED tests/unit/test_full_network_run_clock.py::test_public_settings_cannot_change_between_runs[seed-999]
+FAILED tests/unit/test_full_network_run_clock.py::test_public_settings_cannot_change_between_runs[ticks_per_block-3]
+FAILED tests/unit/test_full_network_run_clock.py::test_public_settings_cannot_change_between_runs[membrane_solver-exponential_midpoint]
+FAILED tests/unit/test_full_network_run_clock.py::test_public_settings_cannot_change_between_runs[manifest-None]
+FAILED tests/unit/test_full_network_run_clock.py::test_mutating_callback_cannot_create_receipt[seed]
+FAILED tests/unit/test_full_network_run_clock.py::test_mutating_callback_cannot_create_receipt[mode]
+FAILED tests/unit/test_full_network_run_clock.py::test_mutating_callback_cannot_create_receipt[dt_ms]
+FAILED tests/unit/test_full_network_run_clock.py::test_consistent_interval_and_delivered_ticks[M0-0.1]
+FAILED tests/unit/test_full_network_run_clock.py::test_consistent_interval_and_delivered_ticks[M0-0.05]
+FAILED tests/unit/test_full_network_run_clock.py::test_consistent_interval_and_delivered_ticks[M0-0.025]
+FAILED tests/unit/test_full_network_run_clock.py::test_consistent_interval_and_delivered_ticks[MR-0.1]
+FAILED tests/unit/test_full_network_run_clock.py::test_consistent_interval_and_delivered_ticks[MR-0.05]
+FAILED tests/unit/test_full_network_run_clock.py::test_consistent_interval_and_delivered_ticks[MR-0.025]
+FAILED tests/unit/test_full_network_run_clock.py::test_consistent_interval_and_delivered_ticks[MP-0.1]
+FAILED tests/unit/test_full_network_run_clock.py::test_consistent_interval_and_delivered_ticks[MP-0.05]
+FAILED tests/unit/test_full_network_run_clock.py::test_consistent_interval_and_delivered_ticks[MP-0.025]
+FAILED tests/unit/test_full_network_run_clock.py::test_incompatible_native_execution_does_not_produce_success[dt]
+FAILED tests/unit/test_full_network_run_clock.py::test_incompatible_native_execution_does_not_produce_success[exchange]
+FAILED tests/unit/test_full_network_run_clock.py::test_incompatible_native_execution_does_not_produce_success[seed]
+FAILED tests/unit/test_full_network_run_clock.py::test_incompatible_native_execution_does_not_produce_success[solver]
+FAILED tests/unit/test_full_network_run_clock.py::test_incompatible_native_execution_does_not_produce_success[mode]
+FAILED tests/unit/test_full_network_run_clock.py::test_incompatible_native_execution_does_not_produce_success[reset]
+FAILED tests/unit/test_full_network_run_clock.py::test_incompatible_native_execution_does_not_produce_success[reset_twice]
+FAILED tests/unit/test_full_network_run_clock.py::test_incompatible_native_execution_does_not_produce_success[transient_mode]
+FAILED tests/unit/test_full_network_run_clock.py::test_fractional_ticks_not_mislabelled[override0]
+FAILED tests/unit/test_full_network_run_clock.py::test_fractional_ticks_not_mislabelled[override1]
+FAILED tests/unit/test_full_network_run_clock.py::test_duplicate_skipped_extra_or_unobserved_block_fails[None-blocks0]
+FAILED tests/unit/test_full_network_run_clock.py::test_duplicate_skipped_extra_or_unobserved_block_fails[None-blocks1]
+FAILED tests/unit/test_full_network_run_clock.py::test_duplicate_skipped_extra_or_unobserved_block_fails[None-blocks2]
+FAILED tests/unit/test_full_network_run_clock.py::test_duplicate_skipped_extra_or_unobserved_block_fails[None-blocks3]
+FAILED tests/unit/test_full_network_run_clock.py::test_duplicate_skipped_extra_or_unobserved_block_fails[None-blocks4]
+FAILED tests/unit/test_full_network_run_clock.py::test_duplicate_skipped_extra_or_unobserved_block_fails[None-blocks5]
+FAILED tests/unit/test_full_network_run_clock.py::test_duplicate_skipped_extra_or_unobserved_block_fails[None-blocks6]
+FAILED tests/unit/test_full_network_run_clock.py::test_duplicate_skipped_extra_or_unobserved_block_fails[exposure1-blocks0]
+FAILED tests/unit/test_full_network_run_clock.py::test_duplicate_skipped_extra_or_unobserved_block_fails[exposure1-blocks2]
+FAILED tests/unit/test_full_network_run_clock.py::test_duplicate_skipped_extra_or_unobserved_block_fails[exposure1-blocks3]
+FAILED tests/unit/test_full_network_run_clock.py::test_duplicate_skipped_extra_or_unobserved_block_fails[exposure1-blocks4]
+FAILED tests/unit/test_full_network_run_clock.py::test_duplicate_skipped_extra_or_unobserved_block_fails[exposure1-blocks5]
+FAILED tests/unit/test_full_network_run_clock.py::test_duplicate_skipped_extra_or_unobserved_block_fails[exposure1-blocks6]
+FAILED tests/unit/test_full_network_run_clock.py::test_partial_failure_consumes_schedule
+FAILED tests/unit/test_full_network_run_clock.py::test_history_must_match_declared_gate[arrival]
+FAILED tests/unit/test_full_network_run_clock.py::test_history_must_match_declared_gate[peak]
+FAILED tests/unit/test_full_network_run_clock.py::test_history_must_match_declared_gate[centroid]
+FAILED tests/unit/test_full_network_run_clock.py::test_history_must_match_declared_gate[pending]
+FAILED tests/unit/test_full_network_run_clock.py::test_history_must_match_declared_gate[first]
+FAILED tests/unit/test_full_network_run_clock.py::test_unrepresentable_alpha_shape_rejected_early[euler-tau_ex_ms-5e-05]
+FAILED tests/unit/test_full_network_run_clock.py::test_unrepresentable_alpha_shape_rejected_early[euler-tau_ex_ms-1e+50]
+FAILED tests/unit/test_full_network_run_clock.py::test_unrepresentable_alpha_shape_rejected_early[euler-tau_in_ms-5e-05]
+FAILED tests/unit/test_full_network_run_clock.py::test_unrepresentable_alpha_shape_rejected_early[euler-tau_in_ms-1e+50]
+FAILED tests/unit/test_full_network_run_clock.py::test_unrepresentable_alpha_shape_rejected_early[euler-tau_mf_slow_ms-5e-05]
+FAILED tests/unit/test_full_network_run_clock.py::test_unrepresentable_alpha_shape_rejected_early[euler-tau_mf_slow_ms-1e+50]
+FAILED tests/unit/test_full_network_run_clock.py::test_unrepresentable_alpha_shape_rejected_early[exponential_midpoint-tau_ex_ms-5e-05]
+FAILED tests/unit/test_full_network_run_clock.py::test_unrepresentable_alpha_shape_rejected_early[exponential_midpoint-tau_ex_ms-1e+50]
+FAILED tests/unit/test_full_network_run_clock.py::test_unrepresentable_alpha_shape_rejected_early[exponential_midpoint-tau_in_ms-5e-05]
+FAILED tests/unit/test_full_network_run_clock.py::test_unrepresentable_alpha_shape_rejected_early[exponential_midpoint-tau_in_ms-1e+50]
+FAILED tests/unit/test_full_network_run_clock.py::test_unrepresentable_alpha_shape_rejected_early[exponential_midpoint-tau_mf_slow_ms-5e-05]
+FAILED tests/unit/test_full_network_run_clock.py::test_unrepresentable_alpha_shape_rejected_early[exponential_midpoint-tau_mf_slow_ms-1e+50]
+FAILED tests/unit/test_full_network_run_clock.py::test_positive_weight_zero_sampled_area_is_not_effective
+FAILED tests/unit/test_full_network_run_clock.py::test_unresolvable_positive_sliver_or_gap_is_rejected[0.3-0.30000000000000004]
+FAILED tests/unit/test_full_network_run_clock.py::test_unresolvable_positive_sliver_or_gap_is_rejected[0.0-0.30000000000000004]
+FAILED tests/unit/test_full_network_run_clock.py::test_unresolvable_positive_sliver_or_gap_is_rejected[0.0-0.29999999999999993]
+FAILED tests/unit/test_full_network_run_clock.py::test_unresolvable_positive_sliver_or_gap_is_rejected[0.29999999999999993-0.4]
+65 failed, 5 passed in 10.59s

@@ -131,13 +131,26 @@ def _cum_on(t, period, on, onset, stop):
     return cycles*on + min(remainder, on)
 
 
+def _check_resolution(left, step, width, scale):
+    """Reject a sliver or gap indistinguishable from a one-ULP endpoint change."""
+    if not 0 < width < step:
+        return
+    gap = min(width, step-width)
+    right = left + step
+    if (math.nextafter(left/scale,math.inf) >= (left+gap)/scale
+            or math.nextafter(right/scale,-math.inf) <= (right-gap)/scale):
+        raise ValueError("unresolved gate boundary at the declared time precision")
+
+
 def pulse_overlap_fraction(start_ms: float, block_ms: float, exposure: AcousticExposure) -> float:
     """Exact overlap of a half-open interval with a periodic envelope, ignoring the carrier."""
     validate_exposure(exposure)
     if not finite(start_ms) or not finite(block_ms) or start_ms < 0 or block_ms <= 0:
         raise ValueError("invalid pulse timing values")
-    _, step, period, on, t, onset, stop = _integer_grid(block_ms, exposure, start_ms)
-    return (_cum_on(t+step, period, on, onset, stop) - _cum_on(t, period, on, onset, stop))/step
+    scale, step, period, on, t, onset, stop = _integer_grid(block_ms, exposure, start_ms)
+    width = _cum_on(t+step, period, on, onset, stop) - _cum_on(t, period, on, onset, stop)
+    _check_resolution(t,step,width,scale)
+    return width/step
 
 
 class ExposureSchedule:
@@ -145,6 +158,10 @@ class ExposureSchedule:
 
     def __init__(self, spec: TUSSpec, exposure: AcousticExposure | None, gain: float,
                  dt_ms: float, ticks_per_block: int, blocks: int, *, verify_native: bool = False):
+        if (not finite(dt_ms) or dt_ms<=0 or type(ticks_per_block) is not int or ticks_per_block<=0
+                or type(blocks) is not int or blocks<=0 or ticks_per_block*blocks >= 2**31
+                or type(verify_native) is not bool):
+            raise ValueError("invalid delivery clock or verification setting")
         if not finite(gain) or gain < 0:
             raise ValueError("tus_gain_nS_per_pa must be finite and non-negative")
         if exposure is None and gain != 0:
@@ -184,37 +201,57 @@ class ExposureSchedule:
         self.native_calls = 0
         self.weighted_ticks = 0
         self.pending_width = 0
+        self._next_block = 0
+        self._failed = False
+        self._backend = None
+        self._settings = self._configuration()
+
+    def _configuration(self):
+        return (self.dt_ms,self.blocks,self.steps,self.total_ticks,self.route,self.exposure,
+                self.gain,self.peak,self.target,self.scale,self.step,self.period,self.on,
+                self.onset,self.stop,self.verify_native)
 
     def _cumulative(self, tick):
         return _cum_on(tick*self.step, self.period, self.on, self.onset, self.stop)
 
     def deliver(self, backend, block: int):
-        if self.exposure is None:
-            return
-        first = block*self.steps
-        if backend._tick != first:
+        if self._failed:
+            raise RuntimeError("delivery previously failed")
+        self._failed = True
+        if (type(block) is not int or block != self._next_block or block >= self.blocks
+                or self._settings != self._configuration()):
+            raise RuntimeError("changed, repeated or out-of-order exposure block")
+        if self._backend is None:
+            self._backend = backend
+        if (self._backend is not backend or backend._tick != block*self.steps
+                or self.verify_native and (backend.dt_ms != self.dt_ms or backend._nstep != self.steps)):
             raise RuntimeError("exposure and neural clocks disagree")
+        if self.exposure is not None:
+            self._deliver(backend,block*self.steps)
+        self._next_block += 1
+        self._failed = False
+
+    def _deliver(self,backend,first):
         total = self._cumulative(first)
         end = self._cumulative(first+self.steps)
         if end == total:
             return
         self.on_ticks += end-total
         self.active_blocks += 1
-        if not self.peak:
-            return
-        if self.target_gids is None:
+        if self.peak and self.target_gids is None:
             self.target_gids = backend.population_gids(self.target).astype("<i4")
             if self.verify_native:
                 declared = [cell["gid"] for cell in backend.cells if cell["population"] == self.target]
                 if not declared or self.target_gids.tolist() != declared:
                     raise RuntimeError("scheduled targets differ from the verified cell table")
-        count = len(self.target_gids)
+        count = len(self.target_gids) if self.peak else 0
         for future in range(1,self.steps+1):
             tick = first+future
             current = self._cumulative(tick)
             width = current-total
             total = current
-            if width <= 0:
+            _check_resolution((tick-1)*self.step,self.step,width,self.scale)
+            if width <= 0 or not self.peak:
                 continue
             weight = self.peak*(width/self.scale)/REFERENCE_MS
             if not finite(weight) or weight <= 0:
@@ -251,17 +288,83 @@ class ExposureSchedule:
                    + part*(2*(self.onset+whole*self.period)+part))
         return cycles, (1 if self.on == self.period else cycles), moment2/(2*width*self.scale)
 
+    def _verify_history(self):
+        """Reconstruct right-edge arrivals without using the delivery accumulators."""
+        if self._failed or self._configuration() != self._settings:
+            raise RuntimeError("incomplete or changed exposure schedule")
+        complete = self._next_block == self.blocks
+        if not complete and (self.verify_native or self.exposure is not None or self._next_block):
+            raise RuntimeError("incomplete exposure block sequence")
+        expected_hash = sha256()
+        count = on_ticks = active = moment = tail = 0
+        first = last = None
+        pending = 0.
+        if self.exposure is not None:
+            scale, step, period, width, _, onset, stop = _integer_grid(self.dt_ms,self.exposure)
+            stop = stop or self.total_ticks*step
+            previous = 0
+            block_on = False
+            for tick in range(1,self.total_ticks+1):
+                elapsed = max(0,min(tick*step,stop)-onset)
+                cycles = elapsed//period
+                now = cycles*width + min(width,elapsed-cycles*period)
+                amount = now-previous
+                previous = now
+                on_ticks += amount
+                block_on |= amount>0
+                if tick%self.steps==0:
+                    active += int(block_on)
+                    block_on = False
+                if not amount or not self.peak:
+                    continue
+                peak = self.peak * (amount/scale) / REFERENCE_MS
+                if (count>=len(self.arrival_ticks) or count>=len(self.peaks)
+                        or self.arrival_ticks[count]!=tick or self.peaks[count]!=peak):
+                    raise RuntimeError("applied arrival differs from the declared gate")
+                expected_hash.update(struct.pack("<qd", tick, peak))
+                first = first or tick
+                last = tick
+                moment += tick*amount
+                count += 1
+                if tick==self.total_ticks:
+                    pending,tail = peak,amount
+        if ((count,on_ticks,active,moment,first,last,pending,tail) != (
+                self.scheduled,self.on_ticks,self.active_blocks,self.weighted_ticks,
+                self.first_arrival,self.last_arrival,self.pending,self.pending_width)
+                or count!=len(self.arrival_ticks) or count!=len(self.peaks)
+                or expected_hash.digest()!=self.hasher.digest()):
+            raise RuntimeError("arrival history differs from the declared gate")
+        return complete
+
+    def _check_alpha_resolution(self,backend):
+        consumed = self.scheduled-int(self.pending>0.)
+        if not consumed:
+            return
+        weight = min(self.peaks[:consumed])
+        tau_values = set(backend._fp[self.target_gids,7].tolist())
+        for tau in tau_values:
+            for scale in ((1.,.5) if backend.membrane_solver=="exponential_midpoint" else (1.,)):
+                age = scale*self.dt_ms/tau
+                first = (age*math.exp(-age))*(math.e*weight)
+                area = first*self.dt_ms
+                if not 0.<area<math.inf:
+                    raise ValueError("unrepresentable external alpha response on this grid")
+
     def receipt(self, backend=None):
+        complete = self._verify_history()
         expected = self._cumulative(self.total_ticks)
         if self.on_ticks != expected:
             raise RuntimeError("incomplete exposure schedule")
         total = math.fsum(self.peaks)
         addresses = self.target_gids.tobytes() if self.target_gids is not None else b""
         n_targets = len(addresses) // 4
-        if self.verify_native and (backend is None or backend._tick != self.total_ticks
+        if self.verify_native and (backend is None or backend is not self._backend
+                or backend._tick != self.total_ticks
                 or self.native_calls != n_targets*self.scheduled
                 or backend.injection_count != self.native_calls):
             raise RuntimeError("native injection count or final clock conflicts with schedule")
+        if self.verify_native:
+            self._check_alpha_resolution(backend)
         periods, openings, centroid = self._gate_geometry(expected)
         integrated_width = expected-self.pending_width
         integrated_moment = self.weighted_ticks-self.pending_width*self.total_ticks
@@ -269,7 +372,10 @@ class ExposureSchedule:
         # intentionally do not distinguish physically identical model inputs.
         delivery_hash = sha256(struct.pack("<dq", self.dt_ms, n_targets) + addresses + self.hasher.digest()).hexdigest()
         fraction = expected/(self.step*self.total_ticks)
-        return dict(timing_schema="gate-and-scheduled-drive/2", route=self.route, target_population=self.target,
+        return dict(timing_schema="gate-and-scheduled-drive/3", route=self.route, target_population=self.target,
+                    complete_block_sequence=complete, completed_blocks=self._next_block,
+                    declared_bins_verified=complete, gate_boundary_policy="reject_one_ulp_slivers",
+                    consumed_alpha_resolution_checked=self.verify_native and self.scheduled>int(self.pending>0.),
                     native_queue_verified=self.verify_native,
                     native_injection_count=self.native_calls if self.verify_native else None,
                     cycle_starts=periods,gate_onsets=openings,continuous_time_centroid_ms=centroid,

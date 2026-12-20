@@ -15,6 +15,8 @@ typedef struct {double peak[2]; uint32_t count[2];} Origin;
 typedef struct {double x, g, moments[7];} SourceAlpha;
 typedef struct {
     int n, npath, tick, nslots, mode, first_vl, last_vl;
+    int mixed_mode, window_start;
+    uint64_t window_resets, io_seed;
     double stance_fraction;
     int swing_burst;
     double dt, slow_decay, impulse_in, impulse_out, g_lat_area, lat_x, lat_g;
@@ -125,7 +127,7 @@ int neural_set_io_escape(Net *c,uint64_t seed,double lambda_ms,double slope_mV) 
     if(!c || c->tick || c->io_rng || !(lambda_ms>0) || !(slope_mV>0))return 0;
     c->io_threshold=calloc(c->n,sizeof(double));c->io_rng=calloc(c->n,sizeof(uint64_t));
     if(!c->io_threshold||!c->io_rng)return 0;
-    c->io_lambda=lambda_ms;c->io_slope=slope_mV;
+    c->io_seed=seed;c->io_lambda=lambda_ms;c->io_slope=slope_mV;
     for(int i=0;i<c->n;i++){
         if(c->ip[i*NIP]!=IO)continue;
         c->io_rng[i]=seed^(UINT64_C(0xd1b54a32d192ed03)*(uint64_t)(i+1));
@@ -239,6 +241,13 @@ int neural_check_interval(const Net *c,int start,int stop,int mode,double engage
            c->stats==stats && c->charge==charge;
 }
 
+/* FullNetworkRunner promises a single mode and a single terminal reset.
+ * Other lower-level protocols may still deliberately switch modes. */
+int neural_check_run(const Net *c,uint64_t seed,double dt,int mode,int solver,int start,int stop){
+    return c && c->io_seed==seed && c->dt==dt && c->mode==mode && !c->mixed_mode &&
+           c->solver==solver && c->window_resets==1 && c->window_start==start && c->tick==stop;
+}
+
 int neural_check_events(const Net *c,size_t n,const int32_t *events){
     if(!c || c->count!=n)return 0;
     for(size_t k=0;k<n;k++){
@@ -344,6 +353,7 @@ int neural_advance(Net *c,int nsteps,int mode,double engagement,
         afferent[16+2*k]=clip(load+.5*shear,0.,1.);
         afferent[17+2*k]=clip(load-.5*shear,0.,1.);
     }
+    if(c->tick && mode!=c->mode)c->mixed_mode=1;
     if(mode!=c->mode && mode==0)memcpy(c->frozen,c->rate,c->n*sizeof(double));
     c->mode=mode;
     memset(c->motor_counts,0,16*sizeof(double)); memset(c->unit_counts,0,128*sizeof(double));
@@ -455,7 +465,10 @@ void neural_events(Net *c,int *tick,int *gid){
 void neural_state(Net *c,int gid,double *out){memcpy(out,c->state+7*gid,7*sizeof(double));}
 
 void neural_dose(Net *c,double *out){out[0]=c->impulse_in;out[1]=c->impulse_out;out[2]=c->g_lat_area;}
-void neural_reset_window(Net *c){c->window_in=c->window_out=c->window_area=0.;}
+void neural_reset_window(Net *c){
+    c->window_start=c->tick; c->window_resets++;
+    c->window_in=c->window_out=c->window_area=0.;
+}
 void neural_window(const Net *c,double *out){
     out[0]=c->window_in; out[1]=c->window_out; out[2]=c->window_area;
 }

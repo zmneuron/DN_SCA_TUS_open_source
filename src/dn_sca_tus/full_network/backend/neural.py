@@ -52,6 +52,7 @@ def _library():
     lib.neural_advance.argtypes = [ptr,integer,integer,real,ptr,integer,ptr,ptr,ptr]
     lib.neural_check_initial.argtypes = [ptr,integer,integer,integer]+[ptr]*7
     lib.neural_check_interval.argtypes = [ptr,integer,integer,integer,real,ptr,ptr,integer,ptr,ptr,ptr,integer]
+    lib.neural_check_run.argtypes = [ptr,ct.c_uint64,real,integer,integer,integer,integer]
     lib.neural_check_events.argtypes = [ptr,ct.c_size_t,ptr]
     lib.neural_set_membrane.argtypes = [ptr,integer]
     lib.neural_numerics.argtypes = [ptr,ptr]
@@ -196,6 +197,12 @@ class NeuralCircuit:
                 raise ValueError(f"Invalid initial membrane potential override: {g}")
             if g not in ("Ia", "Skin"):
                 _ticks(ref, self.dt_ms)
+                for tau in (tex,tin,tslow):
+                    for scale in ((1.,.5) if self._solver_index else (1.,)):
+                        ratio = scale*self.dt_ms/tau
+                        decay = math.exp(-ratio)
+                        if not (0. < decay < 1. and ratio*decay > 0.):
+                            raise ValueError(f"unresolved alpha decay or rise at {g}")
             self._lookup[g]=np.arange(self.starts[kind],self.starts[kind+1])
             for loc in range(n):
                 limb=muscle=-1
@@ -503,6 +510,11 @@ class NeuralCircuit:
         if not np.array_equal(observed, self.population_counts):
             raise RuntimeError("native per-population counts differ from exported events")
         return events.astype("<i4", copy=False)
+
+    def check_run(self, seed, dt_ms, mode, solver, start, stop):
+        if not self._ctx or not self._lib.neural_check_run(
+                self._ctx, seed, dt_ms, MODES[mode], MEMBRANE_SOLVERS.index(solver), start, stop):
+            raise RuntimeError("native run configuration, clock or observation reset mismatch")
 
     def begin_terminal_window(self):
         """Start separate accumulators. Keep all synaptic, release and filter history."""
