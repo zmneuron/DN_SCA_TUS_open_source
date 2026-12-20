@@ -324,3 +324,5 @@
 ### 第十三轮 · 每次输出直接区分发放、到达与历史
 
 [投射接口](../../src/dn_sca_tus/full_network/terminal.py)的 terminal_projection.full.contact_flow 与 terminal_projection.window.contact_flow 只对正权投射源计数。开始时队列加窗内生成量减末端待发量得到到达量。跨过两个端点的接触另列，发放恰在起点的属于带入。MP 另将面积分成窗前已到达的尾迹、窗前及起点发出但窗中到达、窗中发出且到达。M0、MR 中图上接触仍有记录，膜驱动属于代理，mp_area 为空。[旧档复读](cycle_13/flow_check_01/receipt.json)保留 36 份旧字段与原值，未重新演化膜。该收据不能证明投射能造成 VL 放电差，也不代表有效超声压力。
+
+[第二套算法](cycle_13/route_grid_peer/REPORT_zh.md)的[逐项比对](cycle_13/route_grid_compare_01/receipt.json)复现方向失败。在仅取两份新指数中点的事后检查中，0.05、0.025 ms 下同一批 74 个 GID 的 MF 尾窗 CV 差为 +0.002392、−0.006962。排除旧档仍可翻转。对应的跨格 43 个地址中，MF 的 CV2 差在两窗均为负。不能把一个指标的方向套用到另一个，也不能用 CV2 的稳定符号事后替换 CV 作为主判据。

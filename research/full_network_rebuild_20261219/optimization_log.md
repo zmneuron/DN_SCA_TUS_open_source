@@ -539,3 +539,7 @@ U=research/full_network_rebuild_20261219/cycle_13。本节只处理合成登记�
 
 - b324b3e4 冻结 projection_flow_protocol.md。773773f4 首测 python -m pytest -q -p no:cacheprovider tests/unit/test_full_network_contact_flow.py --tb=short。12 项因缺少新子记录失败，2 个既有事件顺序检查通过，见 logs/flow_before_01.txt。6a6670f6 在 terminal.Projection 中按正权来源、队列跨越、到达和 MP 面积增加 contact_flow。原有窗口、求解器与数值不变。python -m pytest -q -p no:cacheprovider tests/unit/test_full_network_{contact_flow,terminal,rate_arrivals,rate_limit,rate_tail,projection_windows}.py --tb=short 运行时 145 项通过。增补三类总量或来源故障及空记录后再单测新增文件，18 项通过。见 logs/flow_after_{01,02}.txt。实际入口用 19 ms 三模式短例。MP 专属面积在 M0 和 MR 保持空值。
 - 7ea4c244 执行 python -u scripts/research/check_network_contact_flow.py --output "$U/flow_check_01"。36 份归档投射按原生值和原始 GID 重读，72 个新子记录，原投射 JSON 全部原样一致。与九臂 45 个整群和 10125 个 GID 记录、步长复查中的 32 窗一致。2 条旧档无原生投射，4 个窗口不认证。面积最大相对差分别 9.43×10⁻¹⁵ 和 1.73×10⁻¹⁴。见 logs/flow_check_01.txt 及 flow_check_01 下 new_fields.json、independent.csv、reconstruction.csv。无新增同参数仿真。下一项固定逐行动物输入的算术对照并验证无联动，继续归并步长独立复核。
+
+### 2026-12-20 08:57–08:58 UTC · 六格独立复算归并
+
+- 固定 2a09e078，核对 route_grid_peer 中 59 个 Git 来源、74 个清单文件加清单自身。独立包 SHA-256 7866d26a8b3b81a55ed865f05822e2b04b1f3cbe3d7edc550d875a824e9634b3。见 logs/route_grid_peer_01.txt。569f1218 执行 python scripts/research/compare_network_route_grid.py --output "$U/route_grid_compare_01"。相同原始事件的 18 臂、792 条分群、36 次投射、72 个可估名单、144 个差值一致，最大绝对差 3.47×10⁻¹⁸，其他 78 条独立探索配对未当作预设共同项。见 logs/route_grid_compare_01.txt。未再仿真。接下来完成逐行输入规则。
