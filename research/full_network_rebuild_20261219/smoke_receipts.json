@@ -2,11 +2,11 @@
   "evidence_label": "engineering",
   "animal_count": 0,
   "biological_validation": false,
-  "git_base": "7475d1af3e3c8e2da28f11de48c033d636d1dca1",
+  "git_base": "8703d614435af392b4d52260cd960c519b3b42ed",
   "command": [
     "scripts/research/audit_network_entry.py",
     "--output",
-    "research/full_network_rebuild_20261219/cycle_12/entry_01"
+    "research/full_network_rebuild_20261219/cycle_13/entry_01"
   ],
   "python": "3.10.12",
   "numpy": "1.26.4",
@@ -15,10 +15,10 @@
     "research/full_network_rebuild_20261219/cycle_10/smoke_protocol.md": "ce0704e36faee4cf1ea4a40c83af3fbb304224f371a37c19f74b563689be38be",
     "scripts/research/audit_network_entry.py": "b06f1b9cb2a52676f0f913950226a6f75ae12d316aa827c6619bd8e5d49810d5",
     "scripts/research/network_artifacts.py": "d6d1418fb7f9347cf6b98f9179b207d8818daaaf1d4ef0f8a397a88a84a7f744",
-    "src/dn_sca_tus/full_network/__init__.py": "85cb47edda5388a16a1a545bb00bb0d4520ccf51c44174bc32a6eb4fb5efdf74",
+    "src/dn_sca_tus/full_network/__init__.py": "3c7a76d6f95bd11fa0a8dd35265abdbb73d0e4f632eac4bf8c117ec5f03c8ba4",
     "src/dn_sca_tus/full_network/backend/__init__.py": "4e2f37bd3a9cc4f85e17259576b621d196bc7d4077828b81a5eccfbcaa7bb47c",
     "src/dn_sca_tus/full_network/backend/neural.py": "45e1ed5f0138f8145fb1d2af41164b68c1359a2f302d4d32268049530ae21c05",
-    "src/dn_sca_tus/full_network/backend/neural_kernel.c": "2373b5a1817373472b0cee74d80e0689b9ba2572bc0924cf9e68a971ea7c6289",
+    "src/dn_sca_tus/full_network/backend/neural_kernel.c": "e9d2471b8edfa7ccf58c439257384501d99271ae337b4fafa47384f1c9807a19",
     "src/dn_sca_tus/full_network/backend/neural_parameters.json": "0f1ab174eaab45bf8a01a0ed316eaf0c4abf98424380a6ce9d38b2b5bc144883",
     "src/dn_sca_tus/full_network/backend/scaffold_edges.npz": "d2ffc31a75129538990fc96886894e31148fe14402ee23f4a890707cd71f8c6f",
     "src/dn_sca_tus/full_network/beam.py": "91d9a9ad7b043a71a2fbfa28aaa365250626973eab63af9ddc3a0e82819f6544",
@@ -28,32 +28,35 @@
     "src/dn_sca_tus/full_network/behavior.py": "e4c5654a2236b268f85162da8d3b0eda1e3cee756a8b6676b08c1a84fd292b6b",
     "src/dn_sca_tus/full_network/body.py": "5b9185e5d89883609982db8570828e12572a18d6ab18402dbfae5ee989c86a2a",
     "src/dn_sca_tus/full_network/cell_contract.py": "4d3ff337267c00eb83e729fdf900cef16b51bb8d8a2f0bac6844fd4cb0a4cb1e",
-    "src/dn_sca_tus/full_network/clamp.py": "54984e0cf3abe215cf1226a4c45a9685f0da636908a712d355ae41f159672d0f",
-    "src/dn_sca_tus/full_network/cohort.py": "d6d43bbd961f68ab26946f5cef904d4acd7023ece8a24d16fe2d7e3edb6e9589",
-    "src/dn_sca_tus/full_network/conditional.py": "a35f8b7bf16f262a2ab9bbe0788f495a0b0e27b615d166efd23b105d72235099",
+    "src/dn_sca_tus/full_network/clamp.py": "aed21298cc5dc24101366e3ab000210121be29bde112c4e2282542eda969ac01",
+    "src/dn_sca_tus/full_network/cohort.py": "8bc80ae08e803be1f129e74f476450e93c45e096519020a4d49f79b6551acae1",
+    "src/dn_sca_tus/full_network/conditional.py": "869a1aaaa562f66fc4afc4b57e95b42476c92732186f45c8c6c432fea97c3c19",
     "src/dn_sca_tus/full_network/conditions.py": "f6261c9aa233f2ba8c0f7d0bda26504871b6024061eaff91db99cec83dcfbcd0",
     "src/dn_sca_tus/full_network/contract.py": "71ff338fa299bd70934b96d7ee32747c0385171fd130512f2490ddda49a3e1c6",
+    "src/dn_sca_tus/full_network/current_math.py": "28a5bd5b39ec395de1c6385439ba5cddfe6c2172e682020c06030c387664b81c",
     "src/dn_sca_tus/full_network/custody.py": "6d872fef2c3b79a2e0d0d6c9f8482336b2ed39931ea19fd45bf3555304dfc4d7",
-    "src/dn_sca_tus/full_network/disease.py": "d1e0f023772502c9d9cae8c1132635b952296c79913023b14354bda56aa1d8d9",
+    "src/dn_sca_tus/full_network/disease.py": "bf47769f507ea2a3b68a6034eab4fad3bb21ef992d2d9b57aee531bd785f826d",
     "src/dn_sca_tus/full_network/endpoints.py": "4f20eb9bf45592fe011976dd4be01ecd78ff477879535b48b5ae24d3d3106a74",
-    "src/dn_sca_tus/full_network/exchange_origin.py": "5e481520ac356751e0e9b9608c1de571e70150530f4dd78ba85b5c64ef34be06",
+    "src/dn_sca_tus/full_network/exchange_origin.py": "68a0d0c20966b25169fba95c958dc89f6883df5d3e04ec99104966799ce51bda",
     "src/dn_sca_tus/full_network/file_access.py": "73b77991c8cea9a5d29161919d7f4a5cdb484c0def3cb0b722ac4b26aaad74c9",
     "src/dn_sca_tus/full_network/interval_support.py": "a40dc86b868069adec5fe3dbad6bfbf9636aaaadf213996614a1daa00e6cdfd4",
     "src/dn_sca_tus/full_network/manifest_v2.json": "3e257866a379731598cc63d7aad23a4afc866f3e423f19148897323aa77b609e",
-    "src/dn_sca_tus/full_network/measurements.py": "fd021fa7907a6d2a14088e9175de647f91c3798085e7b562540d07ab07bb3231",
+    "src/dn_sca_tus/full_network/measurements.py": "8d1ee38fa290b6312253ba943ef08bf2907c297739e684a0dc9182cf1f36c1fc",
     "src/dn_sca_tus/full_network/mechanism.py": "5a2c87d008c80184f50d8873dbd78b79d76531922fd69db51b1e52ee03cb11af",
     "src/dn_sca_tus/full_network/motor.py": "3608461ae2fd3915ddc0a9738dd4eda004dcc03d4e3ecb6dac419fa4ff832530",
     "src/dn_sca_tus/full_network/origin.py": "6e9374f5621abea824af62cacfbcc21d125bf7a00c03ea46e759c91724b312d8",
     "src/dn_sca_tus/full_network/ports.py": "2f901378eef84964bbcbcd29cd515da61bfc6753ff69807e945c3e4a8ee998f0",
     "src/dn_sca_tus/full_network/refinement.py": "ca838a38e30af972c72038b9eb6a8752b22af7adf59a22e4d581700dde8be72b",
-    "src/dn_sca_tus/full_network/replay.py": "95bab7ea8e8183d88789c6b62be80c2327c35c409f6c266fc2b3415b9add0296",
+    "src/dn_sca_tus/full_network/replay.py": "706e47c34fc74fe31f0073b3594be2c86fb972b199cb0999efe5b5377e4f8830",
     "src/dn_sca_tus/full_network/route_controls.py": "a659aade659dd94de84d440e43da43cb861db749e7676646b9e487adbedd3312",
-    "src/dn_sca_tus/full_network/runner.py": "76f40d00c7720124d462d38695b580eb5891767c21d5afdcfd8212d851dbf06d",
+    "src/dn_sca_tus/full_network/runner.py": "249476711e659900b86d80904ffc0abe8bad7c4b4e22329de7e3a3a590b5df86",
+    "src/dn_sca_tus/full_network/scalar_control.py": "d62cdd1ea5b164bd41067ed73d582dd69c6a5cc1229c1b45649600356b6a9d0c",
     "src/dn_sca_tus/full_network/source_ports.py": "bd58f5caa594ee919549aba626a11391f0e892c0590957b0279ffbba676fb0e8",
     "src/dn_sca_tus/full_network/spec.py": "93834e1f4cc42deb070d2c18ce9078065851936ea00de16c1e987763b2e264ff",
-    "src/dn_sca_tus/full_network/synaptic.py": "2d4e993a7f44f7d5d5040e35aeb00bb4df81deb157d0c4ec3f7c34b3fd2ba238",
-    "src/dn_sca_tus/full_network/terminal.py": "dc7888a8497c8919144f819353e912554149db012a2730981f11e45fdbe5e836",
-    "src/dn_sca_tus/full_network/tus.py": "3ffd42eacc4334a6eb0c1f86ee38315c6ffe4dd4c91414c9e240cfd84d76fb2b"
+    "src/dn_sca_tus/full_network/subtype_pair.py": "ef52df01303dca1244c72f0ac18bac1f16043366ec457c47eb9f038a7eb7d4f9",
+    "src/dn_sca_tus/full_network/synaptic.py": "413f04e0bf7f8067b83c9fe0bf148163d938fcce54835f78e9d3bbc9d43fcb22",
+    "src/dn_sca_tus/full_network/terminal.py": "ef721454b207645a7746a13774f5ac73adffc7d84193b8fb9cb02e0d15759098",
+    "src/dn_sca_tus/full_network/tus.py": "9d8a68cf260390c9c8d10cfdd784badfe81635af9abd2fec5835767999e85895"
   },
   "schema": "full-network-engineering-smoke-multidt/3",
   "claim_boundary": "Synthetic gain, unparameterized disease, no animal measurements or embodied feedback.",
@@ -160,6 +163,13 @@
         "timing_schema": "gate-and-scheduled-drive/3",
         "route": "sham",
         "target_population": null,
+        "event_clock": {
+          "schema": "physical-ex-events/1",
+          "mode": "neural_step",
+          "step_ms": 0.1,
+          "neural_steps_per_bin": 1,
+          "physical_event_sha256": "c72841ab06928feffc0cbb2c16c904d18923bc5f2cc8dbfb2c6fb71b6834be9f"
+        },
         "complete_block_sequence": true,
         "completed_blocks": 40,
         "declared_bins_verified": true,
@@ -447,6 +457,33 @@
               "area_right_nS_ms": 526.7637099849068,
               "area_exact_nS_ms": 523.2982204178576
             }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 37,
+            "generated": 426,
+            "start_pending": 0,
+            "prewindow_arrivals": 0,
+            "current_arrivals": 257,
+            "still_in_flight_from_before": 0,
+            "arrived": 257,
+            "pending": 169,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "carried_in": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "generated_here": {
+                "area_right_nS_ms": 526.7637099849068,
+                "area_exact_nS_ms": 523.2982204178576
+              }
+            }
           }
         },
         "window": {
@@ -475,6 +512,33 @@
               "delivered_peak_nS": 211.0,
               "area_right_nS_ms": 401.8427594580499,
               "area_exact_nS_ms": 398.27386938446784
+            }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 30,
+            "generated": 346,
+            "start_pending": 34,
+            "prewindow_arrivals": 34,
+            "current_arrivals": 177,
+            "still_in_flight_from_before": 0,
+            "arrived": 211,
+            "pending": 169,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 52.20406552455222,
+                "area_exact_nS_ms": 53.314540833098555
+              },
+              "carried_in": {
+                "area_right_nS_ms": 92.11566255871448,
+                "area_exact_nS_ms": 92.18218699903295
+              },
+              "generated_here": {
+                "area_right_nS_ms": 309.7270968993354,
+                "area_exact_nS_ms": 306.09168238543486
+              }
             }
           }
         }
@@ -1026,6 +1090,13 @@
         "timing_schema": "gate-and-scheduled-drive/3",
         "route": "sham",
         "target_population": null,
+        "event_clock": {
+          "schema": "physical-ex-events/1",
+          "mode": "neural_step",
+          "step_ms": 0.1,
+          "neural_steps_per_bin": 1,
+          "physical_event_sha256": "c72841ab06928feffc0cbb2c16c904d18923bc5f2cc8dbfb2c6fb71b6834be9f"
+        },
         "complete_block_sequence": true,
         "completed_blocks": 40,
         "declared_bins_verified": true,
@@ -1313,6 +1384,33 @@
               "area_right_nS_ms": 526.7637099849068,
               "area_exact_nS_ms": 523.2982204178576
             }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 37,
+            "generated": 426,
+            "start_pending": 0,
+            "prewindow_arrivals": 0,
+            "current_arrivals": 257,
+            "still_in_flight_from_before": 0,
+            "arrived": 257,
+            "pending": 169,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "carried_in": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "generated_here": {
+                "area_right_nS_ms": 526.7637099849068,
+                "area_exact_nS_ms": 523.2982204178576
+              }
+            }
           }
         },
         "window": {
@@ -1341,6 +1439,33 @@
               "delivered_peak_nS": 211.0,
               "area_right_nS_ms": 401.8427594580499,
               "area_exact_nS_ms": 398.27386938446784
+            }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 30,
+            "generated": 346,
+            "start_pending": 34,
+            "prewindow_arrivals": 34,
+            "current_arrivals": 177,
+            "still_in_flight_from_before": 0,
+            "arrived": 211,
+            "pending": 169,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 52.20406552455222,
+                "area_exact_nS_ms": 53.314540833098555
+              },
+              "carried_in": {
+                "area_right_nS_ms": 92.11566255871448,
+                "area_exact_nS_ms": 92.18218699903295
+              },
+              "generated_here": {
+                "area_right_nS_ms": 309.7270968993354,
+                "area_exact_nS_ms": 306.09168238543486
+              }
             }
           }
         }
@@ -1892,6 +2017,13 @@
         "timing_schema": "gate-and-scheduled-drive/3",
         "route": "direct_lcn",
         "target_population": "Lat_E_L",
+        "event_clock": {
+          "schema": "physical-ex-events/1",
+          "mode": "neural_step",
+          "step_ms": 0.1,
+          "neural_steps_per_bin": 1,
+          "physical_event_sha256": "dc8e6b8232ff1713882d9be2dec02b95fde6b93507080971a2cfcfdc138b9c79"
+        },
         "complete_block_sequence": true,
         "completed_blocks": 40,
         "declared_bins_verified": true,
@@ -2188,6 +2320,33 @@
               "area_right_nS_ms": 540.6682334910364,
               "area_exact_nS_ms": 537.1097576046249
             }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 37,
+            "generated": 426,
+            "start_pending": 0,
+            "prewindow_arrivals": 0,
+            "current_arrivals": 257,
+            "still_in_flight_from_before": 0,
+            "arrived": 257,
+            "pending": 169,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "carried_in": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "generated_here": {
+                "area_right_nS_ms": 540.6682334910364,
+                "area_exact_nS_ms": 537.1097576046249
+              }
+            }
           }
         },
         "window": {
@@ -2216,6 +2375,33 @@
               "delivered_peak_nS": 211.0,
               "area_right_nS_ms": 415.74606249234785,
               "area_exact_nS_ms": 412.08412914532806
+            }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 30,
+            "generated": 346,
+            "start_pending": 34,
+            "prewindow_arrivals": 34,
+            "current_arrivals": 177,
+            "still_in_flight_from_before": 0,
+            "arrived": 211,
+            "pending": 169,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 50.68362480478969,
+                "area_exact_nS_ms": 51.85105763199489
+              },
+              "carried_in": {
+                "area_right_nS_ms": 92.13510793907112,
+                "area_exact_nS_ms": 92.20250624997792
+              },
+              "generated_here": {
+                "area_right_nS_ms": 323.61095455327677,
+                "area_exact_nS_ms": 319.8816228953502
+              }
             }
           }
         }
@@ -2767,6 +2953,13 @@
         "timing_schema": "gate-and-scheduled-drive/3",
         "route": "direct_lcn",
         "target_population": "Lat_E_L",
+        "event_clock": {
+          "schema": "physical-ex-events/1",
+          "mode": "neural_step",
+          "step_ms": 0.1,
+          "neural_steps_per_bin": 1,
+          "physical_event_sha256": "dc8e6b8232ff1713882d9be2dec02b95fde6b93507080971a2cfcfdc138b9c79"
+        },
         "complete_block_sequence": true,
         "completed_blocks": 40,
         "declared_bins_verified": true,
@@ -3063,6 +3256,33 @@
               "area_right_nS_ms": 540.6682334910364,
               "area_exact_nS_ms": 537.1097576046249
             }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 37,
+            "generated": 426,
+            "start_pending": 0,
+            "prewindow_arrivals": 0,
+            "current_arrivals": 257,
+            "still_in_flight_from_before": 0,
+            "arrived": 257,
+            "pending": 169,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "carried_in": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "generated_here": {
+                "area_right_nS_ms": 540.6682334910364,
+                "area_exact_nS_ms": 537.1097576046249
+              }
+            }
           }
         },
         "window": {
@@ -3091,6 +3311,33 @@
               "delivered_peak_nS": 211.0,
               "area_right_nS_ms": 415.74606249234785,
               "area_exact_nS_ms": 412.08412914532806
+            }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 30,
+            "generated": 346,
+            "start_pending": 34,
+            "prewindow_arrivals": 34,
+            "current_arrivals": 177,
+            "still_in_flight_from_before": 0,
+            "arrived": 211,
+            "pending": 169,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 50.68362480478969,
+                "area_exact_nS_ms": 51.85105763199489
+              },
+              "carried_in": {
+                "area_right_nS_ms": 92.13510793907112,
+                "area_exact_nS_ms": 92.20250624997792
+              },
+              "generated_here": {
+                "area_right_nS_ms": 323.61095455327677,
+                "area_exact_nS_ms": 319.8816228953502
+              }
             }
           }
         }
@@ -3642,6 +3889,13 @@
         "timing_schema": "gate-and-scheduled-drive/3",
         "route": "direct_lcn",
         "target_population": "Lat_E_L",
+        "event_clock": {
+          "schema": "physical-ex-events/1",
+          "mode": "neural_step",
+          "step_ms": 0.1,
+          "neural_steps_per_bin": 1,
+          "physical_event_sha256": "22a663adc7e23e9bf738a9207fc1f88f910558d6beb56884672554352b113225"
+        },
         "complete_block_sequence": true,
         "completed_blocks": 40,
         "declared_bins_verified": true,
@@ -3938,6 +4192,33 @@
               "area_right_nS_ms": 535.9969558113628,
               "area_exact_nS_ms": 532.4884637180065
             }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 37,
+            "generated": 426,
+            "start_pending": 0,
+            "prewindow_arrivals": 0,
+            "current_arrivals": 257,
+            "still_in_flight_from_before": 0,
+            "arrived": 257,
+            "pending": 169,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "carried_in": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "generated_here": {
+                "area_right_nS_ms": 535.9969558113628,
+                "area_exact_nS_ms": 532.4884637180065
+              }
+            }
           }
         },
         "window": {
@@ -3966,6 +4247,33 @@
               "delivered_peak_nS": 211.0,
               "area_right_nS_ms": 411.0747848126743,
               "area_exact_nS_ms": 407.4628352587098
+            }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 30,
+            "generated": 346,
+            "start_pending": 34,
+            "prewindow_arrivals": 34,
+            "current_arrivals": 177,
+            "still_in_flight_from_before": 0,
+            "arrived": 211,
+            "pending": 169,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 50.68362480478969,
+                "area_exact_nS_ms": 51.85105763199489
+              },
+              "carried_in": {
+                "area_right_nS_ms": 92.13510793907112,
+                "area_exact_nS_ms": 92.20250624997792
+              },
+              "generated_here": {
+                "area_right_nS_ms": 318.93967687360316,
+                "area_exact_nS_ms": 315.26032900873184
+              }
             }
           }
         }
@@ -4517,6 +4825,13 @@
         "timing_schema": "gate-and-scheduled-drive/3",
         "route": "direct_lcn",
         "target_population": "Lat_E_L",
+        "event_clock": {
+          "schema": "physical-ex-events/1",
+          "mode": "neural_step",
+          "step_ms": 0.1,
+          "neural_steps_per_bin": 1,
+          "physical_event_sha256": "22a663adc7e23e9bf738a9207fc1f88f910558d6beb56884672554352b113225"
+        },
         "complete_block_sequence": true,
         "completed_blocks": 40,
         "declared_bins_verified": true,
@@ -4813,6 +5128,33 @@
               "area_right_nS_ms": 535.9969558113628,
               "area_exact_nS_ms": 532.4884637180065
             }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 37,
+            "generated": 426,
+            "start_pending": 0,
+            "prewindow_arrivals": 0,
+            "current_arrivals": 257,
+            "still_in_flight_from_before": 0,
+            "arrived": 257,
+            "pending": 169,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "carried_in": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "generated_here": {
+                "area_right_nS_ms": 535.9969558113628,
+                "area_exact_nS_ms": 532.4884637180065
+              }
+            }
           }
         },
         "window": {
@@ -4841,6 +5183,33 @@
               "delivered_peak_nS": 211.0,
               "area_right_nS_ms": 411.0747848126743,
               "area_exact_nS_ms": 407.4628352587098
+            }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 30,
+            "generated": 346,
+            "start_pending": 34,
+            "prewindow_arrivals": 34,
+            "current_arrivals": 177,
+            "still_in_flight_from_before": 0,
+            "arrived": 211,
+            "pending": 169,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 50.68362480478969,
+                "area_exact_nS_ms": 51.85105763199489
+              },
+              "carried_in": {
+                "area_right_nS_ms": 92.13510793907112,
+                "area_exact_nS_ms": 92.20250624997792
+              },
+              "generated_here": {
+                "area_right_nS_ms": 318.93967687360316,
+                "area_exact_nS_ms": 315.26032900873184
+              }
             }
           }
         }
@@ -5392,6 +5761,13 @@
         "timing_schema": "gate-and-scheduled-drive/3",
         "route": "sham",
         "target_population": null,
+        "event_clock": {
+          "schema": "physical-ex-events/1",
+          "mode": "neural_step",
+          "step_ms": 0.05,
+          "neural_steps_per_bin": 1,
+          "physical_event_sha256": "c72841ab06928feffc0cbb2c16c904d18923bc5f2cc8dbfb2c6fb71b6834be9f"
+        },
         "complete_block_sequence": true,
         "completed_blocks": 40,
         "declared_bins_verified": true,
@@ -5679,6 +6055,33 @@
               "area_right_nS_ms": 526.021740824372,
               "area_exact_nS_ms": 524.1476628372837
             }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 36,
+            "generated": 417,
+            "start_pending": 0,
+            "prewindow_arrivals": 0,
+            "current_arrivals": 257,
+            "still_in_flight_from_before": 0,
+            "arrived": 257,
+            "pending": 160,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "carried_in": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "generated_here": {
+                "area_right_nS_ms": 526.021740824372,
+                "area_exact_nS_ms": 524.1476628372837
+              }
+            }
           }
         },
         "window": {
@@ -5707,6 +6110,33 @@
               "delivered_peak_nS": 211.0,
               "area_right_nS_ms": 401.0224103493526,
               "area_exact_nS_ms": 399.12264747056395
+            }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 29,
+            "generated": 337,
+            "start_pending": 34,
+            "prewindow_arrivals": 34,
+            "current_arrivals": 177,
+            "still_in_flight_from_before": 0,
+            "arrived": 211,
+            "pending": 160,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 51.9618691485859,
+                "area_exact_nS_ms": 52.529778785092866
+              },
+              "carried_in": {
+                "area_right_nS_ms": 92.16981065661321,
+                "area_exact_nS_ms": 92.18383263127282
+              },
+              "generated_here": {
+                "area_right_nS_ms": 308.85259969273943,
+                "area_exact_nS_ms": 306.9388148392911
+              }
             }
           }
         }
@@ -6258,6 +6688,13 @@
         "timing_schema": "gate-and-scheduled-drive/3",
         "route": "sham",
         "target_population": null,
+        "event_clock": {
+          "schema": "physical-ex-events/1",
+          "mode": "neural_step",
+          "step_ms": 0.05,
+          "neural_steps_per_bin": 1,
+          "physical_event_sha256": "c72841ab06928feffc0cbb2c16c904d18923bc5f2cc8dbfb2c6fb71b6834be9f"
+        },
         "complete_block_sequence": true,
         "completed_blocks": 40,
         "declared_bins_verified": true,
@@ -6545,6 +6982,33 @@
               "area_right_nS_ms": 526.021740824372,
               "area_exact_nS_ms": 524.1476628372837
             }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 36,
+            "generated": 417,
+            "start_pending": 0,
+            "prewindow_arrivals": 0,
+            "current_arrivals": 257,
+            "still_in_flight_from_before": 0,
+            "arrived": 257,
+            "pending": 160,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "carried_in": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "generated_here": {
+                "area_right_nS_ms": 526.021740824372,
+                "area_exact_nS_ms": 524.1476628372837
+              }
+            }
           }
         },
         "window": {
@@ -6573,6 +7037,33 @@
               "delivered_peak_nS": 211.0,
               "area_right_nS_ms": 401.0224103493526,
               "area_exact_nS_ms": 399.12264747056395
+            }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 29,
+            "generated": 337,
+            "start_pending": 34,
+            "prewindow_arrivals": 34,
+            "current_arrivals": 177,
+            "still_in_flight_from_before": 0,
+            "arrived": 211,
+            "pending": 160,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 51.9618691485859,
+                "area_exact_nS_ms": 52.529778785092866
+              },
+              "carried_in": {
+                "area_right_nS_ms": 92.16981065661321,
+                "area_exact_nS_ms": 92.18383263127282
+              },
+              "generated_here": {
+                "area_right_nS_ms": 308.85259969273943,
+                "area_exact_nS_ms": 306.9388148392911
+              }
             }
           }
         }
@@ -7124,6 +7615,13 @@
         "timing_schema": "gate-and-scheduled-drive/3",
         "route": "direct_lcn",
         "target_population": "Lat_E_L",
+        "event_clock": {
+          "schema": "physical-ex-events/1",
+          "mode": "neural_step",
+          "step_ms": 0.05,
+          "neural_steps_per_bin": 1,
+          "physical_event_sha256": "51053a06695ff3d7d377f736aeb29ca8672a2252e07172f5b3794f699bfcc25d"
+        },
         "complete_block_sequence": true,
         "completed_blocks": 40,
         "declared_bins_verified": true,
@@ -7420,6 +7918,33 @@
               "area_right_nS_ms": 538.5732943524065,
               "area_exact_nS_ms": 536.6705895253929
             }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 37,
+            "generated": 426,
+            "start_pending": 0,
+            "prewindow_arrivals": 0,
+            "current_arrivals": 257,
+            "still_in_flight_from_before": 0,
+            "arrived": 257,
+            "pending": 169,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "carried_in": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "generated_here": {
+                "area_right_nS_ms": 538.5732943524065,
+                "area_exact_nS_ms": 536.6705895253929
+              }
+            }
           }
         },
         "window": {
@@ -7448,6 +7973,33 @@
               "delivered_peak_nS": 211.0,
               "area_right_nS_ms": 413.573283777576,
               "area_exact_nS_ms": 411.6448784061714
+            }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 30,
+            "generated": 346,
+            "start_pending": 34,
+            "prewindow_arrivals": 34,
+            "current_arrivals": 177,
+            "still_in_flight_from_before": 0,
+            "arrived": 211,
+            "pending": 169,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 50.9294110309339,
+                "area_exact_nS_ms": 51.50712393841088
+              },
+              "carried_in": {
+                "area_right_nS_ms": 92.18955407928713,
+                "area_exact_nS_ms": 92.20401316629423
+              },
+              "generated_here": {
+                "area_right_nS_ms": 321.3837296982889,
+                "area_exact_nS_ms": 319.44086523987716
+              }
             }
           }
         }
@@ -7999,6 +8551,13 @@
         "timing_schema": "gate-and-scheduled-drive/3",
         "route": "direct_lcn",
         "target_population": "Lat_E_L",
+        "event_clock": {
+          "schema": "physical-ex-events/1",
+          "mode": "neural_step",
+          "step_ms": 0.05,
+          "neural_steps_per_bin": 1,
+          "physical_event_sha256": "51053a06695ff3d7d377f736aeb29ca8672a2252e07172f5b3794f699bfcc25d"
+        },
         "complete_block_sequence": true,
         "completed_blocks": 40,
         "declared_bins_verified": true,
@@ -8295,6 +8854,33 @@
               "area_right_nS_ms": 538.5732943524065,
               "area_exact_nS_ms": 536.6705895253929
             }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 37,
+            "generated": 426,
+            "start_pending": 0,
+            "prewindow_arrivals": 0,
+            "current_arrivals": 257,
+            "still_in_flight_from_before": 0,
+            "arrived": 257,
+            "pending": 169,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "carried_in": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "generated_here": {
+                "area_right_nS_ms": 538.5732943524065,
+                "area_exact_nS_ms": 536.6705895253929
+              }
+            }
           }
         },
         "window": {
@@ -8323,6 +8909,33 @@
               "delivered_peak_nS": 211.0,
               "area_right_nS_ms": 413.573283777576,
               "area_exact_nS_ms": 411.6448784061714
+            }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 30,
+            "generated": 346,
+            "start_pending": 34,
+            "prewindow_arrivals": 34,
+            "current_arrivals": 177,
+            "still_in_flight_from_before": 0,
+            "arrived": 211,
+            "pending": 169,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 50.9294110309339,
+                "area_exact_nS_ms": 51.50712393841088
+              },
+              "carried_in": {
+                "area_right_nS_ms": 92.18955407928713,
+                "area_exact_nS_ms": 92.20401316629423
+              },
+              "generated_here": {
+                "area_right_nS_ms": 321.3837296982889,
+                "area_exact_nS_ms": 319.44086523987716
+              }
             }
           }
         }
@@ -8874,6 +9487,13 @@
         "timing_schema": "gate-and-scheduled-drive/3",
         "route": "direct_lcn",
         "target_population": "Lat_E_L",
+        "event_clock": {
+          "schema": "physical-ex-events/1",
+          "mode": "neural_step",
+          "step_ms": 0.05,
+          "neural_steps_per_bin": 1,
+          "physical_event_sha256": "141113d9132a75d7b70288cb4291ccde7f0a11d8b5528f5f0fbf48bfa760b37f"
+        },
         "complete_block_sequence": true,
         "completed_blocks": 40,
         "declared_bins_verified": true,
@@ -9170,6 +9790,33 @@
               "area_right_nS_ms": 535.5831803409637,
               "area_exact_nS_ms": 533.6658121397079
             }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 37,
+            "generated": 426,
+            "start_pending": 0,
+            "prewindow_arrivals": 0,
+            "current_arrivals": 257,
+            "still_in_flight_from_before": 0,
+            "arrived": 257,
+            "pending": 169,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "carried_in": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "generated_here": {
+                "area_right_nS_ms": 535.5831803409637,
+                "area_exact_nS_ms": 533.6658121397079
+              }
+            }
           }
         },
         "window": {
@@ -9198,6 +9845,33 @@
               "delivered_peak_nS": 211.0,
               "area_right_nS_ms": 410.5831697661332,
               "area_exact_nS_ms": 408.6401010204864
+            }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 30,
+            "generated": 346,
+            "start_pending": 34,
+            "prewindow_arrivals": 34,
+            "current_arrivals": 177,
+            "still_in_flight_from_before": 0,
+            "arrived": 211,
+            "pending": 169,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 50.9294110309339,
+                "area_exact_nS_ms": 51.50712393841088
+              },
+              "carried_in": {
+                "area_right_nS_ms": 92.18084296684046,
+                "area_exact_nS_ms": 92.19510972458122
+              },
+              "generated_here": {
+                "area_right_nS_ms": 318.4023267992928,
+                "area_exact_nS_ms": 316.4449912959052
+              }
             }
           }
         }
@@ -9749,6 +10423,13 @@
         "timing_schema": "gate-and-scheduled-drive/3",
         "route": "direct_lcn",
         "target_population": "Lat_E_L",
+        "event_clock": {
+          "schema": "physical-ex-events/1",
+          "mode": "neural_step",
+          "step_ms": 0.05,
+          "neural_steps_per_bin": 1,
+          "physical_event_sha256": "141113d9132a75d7b70288cb4291ccde7f0a11d8b5528f5f0fbf48bfa760b37f"
+        },
         "complete_block_sequence": true,
         "completed_blocks": 40,
         "declared_bins_verified": true,
@@ -10045,6 +10726,33 @@
               "area_right_nS_ms": 535.5831803409637,
               "area_exact_nS_ms": 533.6658121397079
             }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 37,
+            "generated": 426,
+            "start_pending": 0,
+            "prewindow_arrivals": 0,
+            "current_arrivals": 257,
+            "still_in_flight_from_before": 0,
+            "arrived": 257,
+            "pending": 169,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "carried_in": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "generated_here": {
+                "area_right_nS_ms": 535.5831803409637,
+                "area_exact_nS_ms": 533.6658121397079
+              }
+            }
           }
         },
         "window": {
@@ -10073,6 +10781,33 @@
               "delivered_peak_nS": 211.0,
               "area_right_nS_ms": 410.5831697661332,
               "area_exact_nS_ms": 408.6401010204864
+            }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 30,
+            "generated": 346,
+            "start_pending": 34,
+            "prewindow_arrivals": 34,
+            "current_arrivals": 177,
+            "still_in_flight_from_before": 0,
+            "arrived": 211,
+            "pending": 169,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 50.9294110309339,
+                "area_exact_nS_ms": 51.50712393841088
+              },
+              "carried_in": {
+                "area_right_nS_ms": 92.18084296684046,
+                "area_exact_nS_ms": 92.19510972458122
+              },
+              "generated_here": {
+                "area_right_nS_ms": 318.4023267992928,
+                "area_exact_nS_ms": 316.4449912959052
+              }
             }
           }
         }
@@ -10624,6 +11359,13 @@
         "timing_schema": "gate-and-scheduled-drive/3",
         "route": "sham",
         "target_population": null,
+        "event_clock": {
+          "schema": "physical-ex-events/1",
+          "mode": "neural_step",
+          "step_ms": 0.025,
+          "neural_steps_per_bin": 1,
+          "physical_event_sha256": "c72841ab06928feffc0cbb2c16c904d18923bc5f2cc8dbfb2c6fb71b6834be9f"
+        },
         "complete_block_sequence": true,
         "completed_blocks": 40,
         "declared_bins_verified": true,
@@ -10911,6 +11653,33 @@
               "area_right_nS_ms": 525.4259896024029,
               "area_exact_nS_ms": 524.4447744066086
             }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 36,
+            "generated": 417,
+            "start_pending": 0,
+            "prewindow_arrivals": 0,
+            "current_arrivals": 257,
+            "still_in_flight_from_before": 0,
+            "arrived": 257,
+            "pending": 160,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "carried_in": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "generated_here": {
+                "area_right_nS_ms": 525.4259896024029,
+                "area_exact_nS_ms": 524.4447744066086
+              }
+            }
           }
         },
         "window": {
@@ -10939,6 +11708,33 @@
               "delivered_peak_nS": 211.0,
               "area_right_nS_ms": 400.40726912388436,
               "area_exact_nS_ms": 399.4197228842701
+            }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 29,
+            "generated": 337,
+            "start_pending": 34,
+            "prewindow_arrivals": 34,
+            "current_arrivals": 177,
+            "still_in_flight_from_before": 0,
+            "arrived": 211,
+            "pending": 160,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 52.10825805486625,
+                "area_exact_nS_ms": 52.39092374895795
+              },
+              "carried_in": {
+                "area_right_nS_ms": 92.18214931915634,
+                "area_exact_nS_ms": 92.18434388512917
+              },
+              "generated_here": {
+                "area_right_nS_ms": 308.225119804728,
+                "area_exact_nS_ms": 307.23537899914095
+              }
             }
           }
         }
@@ -11490,6 +12286,13 @@
         "timing_schema": "gate-and-scheduled-drive/3",
         "route": "sham",
         "target_population": null,
+        "event_clock": {
+          "schema": "physical-ex-events/1",
+          "mode": "neural_step",
+          "step_ms": 0.025,
+          "neural_steps_per_bin": 1,
+          "physical_event_sha256": "c72841ab06928feffc0cbb2c16c904d18923bc5f2cc8dbfb2c6fb71b6834be9f"
+        },
         "complete_block_sequence": true,
         "completed_blocks": 40,
         "declared_bins_verified": true,
@@ -11777,6 +12580,33 @@
               "area_right_nS_ms": 525.4259896024029,
               "area_exact_nS_ms": 524.4447744066086
             }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 36,
+            "generated": 417,
+            "start_pending": 0,
+            "prewindow_arrivals": 0,
+            "current_arrivals": 257,
+            "still_in_flight_from_before": 0,
+            "arrived": 257,
+            "pending": 160,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "carried_in": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "generated_here": {
+                "area_right_nS_ms": 525.4259896024029,
+                "area_exact_nS_ms": 524.4447744066086
+              }
+            }
           }
         },
         "window": {
@@ -11805,6 +12635,33 @@
               "delivered_peak_nS": 211.0,
               "area_right_nS_ms": 400.40726912388436,
               "area_exact_nS_ms": 399.4197228842701
+            }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 29,
+            "generated": 337,
+            "start_pending": 34,
+            "prewindow_arrivals": 34,
+            "current_arrivals": 177,
+            "still_in_flight_from_before": 0,
+            "arrived": 211,
+            "pending": 160,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 52.10825805486625,
+                "area_exact_nS_ms": 52.39092374895795
+              },
+              "carried_in": {
+                "area_right_nS_ms": 92.18214931915634,
+                "area_exact_nS_ms": 92.18434388512917
+              },
+              "generated_here": {
+                "area_right_nS_ms": 308.225119804728,
+                "area_exact_nS_ms": 307.23537899914095
+              }
             }
           }
         }
@@ -12356,6 +13213,13 @@
         "timing_schema": "gate-and-scheduled-drive/3",
         "route": "direct_lcn",
         "target_population": "Lat_E_L",
+        "event_clock": {
+          "schema": "physical-ex-events/1",
+          "mode": "neural_step",
+          "step_ms": 0.025,
+          "neural_steps_per_bin": 1,
+          "physical_event_sha256": "275715668f6aa8b58083a872afa22b970bd82720d9411f4a651712fa27591864"
+        },
         "complete_block_sequence": true,
         "completed_blocks": 40,
         "declared_bins_verified": true,
@@ -12652,6 +13516,33 @@
               "area_right_nS_ms": 537.8142884838649,
               "area_exact_nS_ms": 536.8236829091699
             }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 37,
+            "generated": 426,
+            "start_pending": 0,
+            "prewindow_arrivals": 0,
+            "current_arrivals": 257,
+            "still_in_flight_from_before": 0,
+            "arrived": 257,
+            "pending": 169,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "carried_in": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "generated_here": {
+                "area_right_nS_ms": 537.8142884838649,
+                "area_exact_nS_ms": 536.8236829091699
+              }
+            }
           }
         },
         "window": {
@@ -12680,6 +13571,33 @@
               "delivered_peak_nS": 211.0,
               "area_right_nS_ms": 412.7946122341188,
               "area_exact_nS_ms": 411.79766470752025
+            }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 30,
+            "generated": 346,
+            "start_pending": 34,
+            "prewindow_arrivals": 34,
+            "current_arrivals": 177,
+            "still_in_flight_from_before": 0,
+            "arrived": 211,
+            "pending": 169,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 50.79957708296254,
+                "area_exact_nS_ms": 51.09083941685199
+              },
+              "carried_in": {
+                "area_right_nS_ms": 92.20160497908958,
+                "area_exact_nS_ms": 92.20401316629423
+              },
+              "generated_here": {
+                "area_right_nS_ms": 320.59300725502925,
+                "area_exact_nS_ms": 319.593651541226
+              }
             }
           }
         }
@@ -13231,6 +14149,13 @@
         "timing_schema": "gate-and-scheduled-drive/3",
         "route": "direct_lcn",
         "target_population": "Lat_E_L",
+        "event_clock": {
+          "schema": "physical-ex-events/1",
+          "mode": "neural_step",
+          "step_ms": 0.025,
+          "neural_steps_per_bin": 1,
+          "physical_event_sha256": "275715668f6aa8b58083a872afa22b970bd82720d9411f4a651712fa27591864"
+        },
         "complete_block_sequence": true,
         "completed_blocks": 40,
         "declared_bins_verified": true,
@@ -13527,6 +14452,33 @@
               "area_right_nS_ms": 537.8142884838649,
               "area_exact_nS_ms": 536.8236829091699
             }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 37,
+            "generated": 426,
+            "start_pending": 0,
+            "prewindow_arrivals": 0,
+            "current_arrivals": 257,
+            "still_in_flight_from_before": 0,
+            "arrived": 257,
+            "pending": 169,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "carried_in": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "generated_here": {
+                "area_right_nS_ms": 537.8142884838649,
+                "area_exact_nS_ms": 536.8236829091699
+              }
+            }
           }
         },
         "window": {
@@ -13555,6 +14507,33 @@
               "delivered_peak_nS": 211.0,
               "area_right_nS_ms": 412.7946122341188,
               "area_exact_nS_ms": 411.79766470752025
+            }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 30,
+            "generated": 346,
+            "start_pending": 34,
+            "prewindow_arrivals": 34,
+            "current_arrivals": 177,
+            "still_in_flight_from_before": 0,
+            "arrived": 211,
+            "pending": 169,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 50.79957708296254,
+                "area_exact_nS_ms": 51.09083941685199
+              },
+              "carried_in": {
+                "area_right_nS_ms": 92.20160497908958,
+                "area_exact_nS_ms": 92.20401316629423
+              },
+              "generated_here": {
+                "area_right_nS_ms": 320.59300725502925,
+                "area_exact_nS_ms": 319.593651541226
+              }
             }
           }
         }
@@ -14106,6 +15085,13 @@
         "timing_schema": "gate-and-scheduled-drive/3",
         "route": "direct_lcn",
         "target_population": "Lat_E_L",
+        "event_clock": {
+          "schema": "physical-ex-events/1",
+          "mode": "neural_step",
+          "step_ms": 0.025,
+          "neural_steps_per_bin": 1,
+          "physical_event_sha256": "7701b1b77be3411c04b4dfe384de3daa7065c38404837bbe5f5b5458afac7e89"
+        },
         "complete_block_sequence": true,
         "completed_blocks": 40,
         "declared_bins_verified": true,
@@ -14402,6 +15388,33 @@
               "area_right_nS_ms": 535.6017450914278,
               "area_exact_nS_ms": 534.6116262506782
             }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 37,
+            "generated": 426,
+            "start_pending": 0,
+            "prewindow_arrivals": 0,
+            "current_arrivals": 257,
+            "still_in_flight_from_before": 0,
+            "arrived": 257,
+            "pending": 169,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "carried_in": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "generated_here": {
+                "area_right_nS_ms": 535.6017450914278,
+                "area_exact_nS_ms": 534.6116262506782
+              }
+            }
           }
         },
         "window": {
@@ -14430,6 +15443,33 @@
               "delivered_peak_nS": 211.0,
               "area_right_nS_ms": 410.5823636753654,
               "area_exact_nS_ms": 409.5859062450725
+            }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 30,
+            "generated": 346,
+            "start_pending": 34,
+            "prewindow_arrivals": 34,
+            "current_arrivals": 177,
+            "still_in_flight_from_before": 0,
+            "arrived": 211,
+            "pending": 169,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 51.15933859843779,
+                "area_exact_nS_ms": 51.44733940657911
+              },
+              "carried_in": {
+                "area_right_nS_ms": 92.19724942286625,
+                "area_exact_nS_ms": 92.19960986934885
+              },
+              "generated_here": {
+                "area_right_nS_ms": 318.38511425249914,
+                "area_exact_nS_ms": 317.3862963757237
+              }
             }
           }
         }
@@ -14981,6 +16021,13 @@
         "timing_schema": "gate-and-scheduled-drive/3",
         "route": "direct_lcn",
         "target_population": "Lat_E_L",
+        "event_clock": {
+          "schema": "physical-ex-events/1",
+          "mode": "neural_step",
+          "step_ms": 0.025,
+          "neural_steps_per_bin": 1,
+          "physical_event_sha256": "7701b1b77be3411c04b4dfe384de3daa7065c38404837bbe5f5b5458afac7e89"
+        },
         "complete_block_sequence": true,
         "completed_blocks": 40,
         "declared_bins_verified": true,
@@ -15277,6 +16324,33 @@
               "area_right_nS_ms": 535.6017450914278,
               "area_exact_nS_ms": 534.6116262506782
             }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 37,
+            "generated": 426,
+            "start_pending": 0,
+            "prewindow_arrivals": 0,
+            "current_arrivals": 257,
+            "still_in_flight_from_before": 0,
+            "arrived": 257,
+            "pending": 169,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "carried_in": {
+                "area_right_nS_ms": 0.0,
+                "area_exact_nS_ms": 0.0
+              },
+              "generated_here": {
+                "area_right_nS_ms": 535.6017450914278,
+                "area_exact_nS_ms": 534.6116262506782
+              }
+            }
           }
         },
         "window": {
@@ -15305,6 +16379,33 @@
               "delivered_peak_nS": 211.0,
               "area_right_nS_ms": 410.5823636753654,
               "area_exact_nS_ms": 409.5859062450725
+            }
+          },
+          "contact_flow": {
+            "schema": "projection-contact-flow/1",
+            "surrogate_delivery": false,
+            "scope": "positive graph contacts, emissions (start,stop], arrivals [start,stop)",
+            "projecting_spikes": 30,
+            "generated": 346,
+            "start_pending": 34,
+            "prewindow_arrivals": 34,
+            "current_arrivals": 177,
+            "still_in_flight_from_before": 0,
+            "arrived": 211,
+            "pending": 169,
+            "mp_area": {
+              "earlier_arrivals": {
+                "area_right_nS_ms": 51.15933859843779,
+                "area_exact_nS_ms": 51.44733940657911
+              },
+              "carried_in": {
+                "area_right_nS_ms": 92.19724942286625,
+                "area_exact_nS_ms": 92.19960986934885
+              },
+              "generated_here": {
+                "area_right_nS_ms": 318.38511425249914,
+                "area_exact_nS_ms": 317.3862963757237
+              }
             }
           }
         }
@@ -15787,25 +16888,41 @@
   "failures": [],
   "independent_check": true,
   "maintenance": {
-    "assembly_base": "2dbb4de735d74628487a1ab2f7ef6c42dcfaeb80",
+    "cycle": 13,
+    "assembly_base": "8ab91779049b1296f61899061846aab655224c5f",
+    "prior_aliases": {
+      "path": "cycle_13/history/SHA256SUMS",
+      "bytes": 534,
+      "sha256": "85b06fac0c583de17893fb6890994951f328300a6fcbe21f7f4a4dd4e1655dd4"
+    },
     "evidence_label": "engineering",
     "biological_validation": false,
-    "origin_and_counts": {
+    "prior_occupancy": {
       "path": "cycle_12/inventory_01/receipt.json",
       "bytes": 11648,
       "sha256": "11ed5c43c39a135cb7e549bc1040c1c5ca8cc4d989e84f44790807d3f96dde43"
     },
-    "prior_aliases": {
-      "path": "cycle_12/history/SHA256SUMS",
-      "bytes": 534,
-      "sha256": "a4da81fc7d1fcf9db4994f51cba38fe1e6255ffa0493537c8021dba4ee6caaa2"
+    "current_version_comparison": {
+      "path": "cycle_13/entry_compare_01/receipt.json",
+      "bytes": 8707,
+      "sha256": "52fa47cb36661808fcb2f564006fdaea16b26ac46274b98334f4ca27e99019b9"
+    },
+    "figures": {
+      "path": "cycle_13/figure_index.md",
+      "bytes": 7612,
+      "sha256": "1964487e743636b4f2ec7192c4e082dc92ebae0417d2b3e244c4b3e4e3643f4f"
+    },
+    "protocol": {
+      "path": "cycle_13/maintenance_protocol.md",
+      "bytes": 3547,
+      "sha256": "b98987beade99e04b36edca60c29aab04aaab7b437bc0adba0cad3f9127fca23"
     }
   },
   "passed": true,
   "archived_original": {
-    "path": "cycle_12/entry_01/smoke_receipts.json",
-    "bytes": 511566,
-    "sha256": "2cb05bee9bb07c6dadec33d0d2dbd1f8738b141658ca0fd9e53fcd957f461831"
+    "path": "cycle_13/entry_01/smoke_receipts.json",
+    "bytes": 552669,
+    "sha256": "17145af3dcc65b5c484b5e0fa0200a30077b42288474c6136b64feaaa909560a"
   },
   "observed_source": "engineering",
   "previous_ports": {
@@ -15868,31 +16985,116 @@
   },
   "independent_scope": "Offline engineering checks only. The H/D comparison is an unparameterized null control.",
   "version_comparison": {
-    "old_revision": "19ad2e45be72de6decb19b9adfced442e934445d",
-    "new_revision": "7475d1af3e3c8e2da28f11de48c033d636d1dca1",
-    "cases": 18,
-    "added_fields": [
-      "graph.native_loss_terms",
-      "graph.native_low_histories_verified",
-      "graph.native_rate_loss",
-      "graph.rate_filter_initial_Hz",
-      "graph.slow_rate_tau_ms",
-      "port_observation.source_split.peak_bins",
-      "port_observation.source_split.small_areas_checked_before_rounding",
-      "terminal_projection"
+    "evidence_label": "engineering",
+    "animal_count": 0,
+    "biological_validation": false,
+    "git_base": "4a565e6f1a35ebbd52a893ccef55da3e986ffaac",
+    "command": [
+      "scripts/research/compare_network_entry13.py",
+      "--entry-pin",
+      "7893823558ca63dd4664c7dcb22a6b1a2522a9be668cea835cfc74e50a92d146",
+      "--check-pin",
+      "b9e4d154a1699058ca4ed29be5056d08b5155dfd03c505b91d9f7b0b5ba7a608",
+      "--output",
+      "research/full_network_rebuild_20261219/cycle_13/entry_compare_01"
     ],
-    "receipt_changes": 36,
-    "common_receipt_leaves": 12000,
-    "arrays": 311,
-    "changed_words": 2328,
-    "array_elements": 5712874,
-    "nan_elements": 185472,
-    "events": 27794,
-    "max_scaled": 7.271960811294775e-15,
-    "changed_arrays": {
-      "stats": 12,
-      "delivered": 12
-    }
+    "python": "3.10.12",
+    "numpy": "1.26.4",
+    "platform": "Linux-5.10.0-216.0.0.115.oe2203sp4.aarch64-aarch64-with-glibc2.34",
+    "source_sha256": {
+      "research/full_network_rebuild_20261219/cycle_12/entry_01/sha256.json": "00b0edf7cf7f814f2c7e22e249f24849402cd3d468a86be1fe00f420e844e786",
+      "research/full_network_rebuild_20261219/cycle_12/entry_check_01/sha256.json": "106c9a4e80d735483a22f164fb605a4f162658a6b23799b6bd9343fb1ff5c391",
+      "research/full_network_rebuild_20261219/cycle_13/entry_01/sha256.json": "7893823558ca63dd4664c7dcb22a6b1a2522a9be668cea835cfc74e50a92d146",
+      "research/full_network_rebuild_20261219/cycle_13/entry_check_01/sha256.json": "b9e4d154a1699058ca4ed29be5056d08b5155dfd03c505b91d9f7b0b5ba7a608",
+      "research/full_network_rebuild_20261219/cycle_13/maintenance_protocol.md": "b98987beade99e04b36edca60c29aab04aaab7b437bc0adba0cad3f9127fca23",
+      "scripts/research/check_network_contact_flow.py": "38ecf6752caf585afe3dbd3616ecfc25fa1d669f03cf0107c9a0b4a373984ca4",
+      "scripts/research/check_network_entry.py": "4813f04ca0903f15f9f30d325bcffe7d5aaf45b3006298a2d4607ef2d702a1fa",
+      "scripts/research/check_network_inventory.py": "f3cf7dceb50634142803909e09d27d422bd4eb97d6db8440009298e07f293d7f",
+      "scripts/research/compare_network_entry13.py": "834ce0fabbe77fb769bac915b62a6339ea4893c66cdac9ad6eff95018660be27",
+      "scripts/research/network_artifacts.py": "d6d1418fb7f9347cf6b98f9179b207d8818daaaf1d4ef0f8a397a88a84a7f744",
+      "scripts/research/network_projection_windows.py": "20944e4ec3baac56c37f46043d8708098c3b18951c85e5d3afb22a2c2c91baa6",
+      "scripts/research/network_rescore.py": "f222d279606ec42f132d419ec929c875781dce5976125e175a6f9836b8a8ef50",
+      "scripts/research/network_spike_support.py": "cc32c7fdf2f2d3554e23d7fe4933cd0fd8547fe16ba4f82129b8a0248e0f5447",
+      "src/dn_sca_tus/full_network/__init__.py": "3c7a76d6f95bd11fa0a8dd35265abdbb73d0e4f632eac4bf8c117ec5f03c8ba4",
+      "src/dn_sca_tus/full_network/backend/__init__.py": "4e2f37bd3a9cc4f85e17259576b621d196bc7d4077828b81a5eccfbcaa7bb47c",
+      "src/dn_sca_tus/full_network/backend/neural.py": "45e1ed5f0138f8145fb1d2af41164b68c1359a2f302d4d32268049530ae21c05",
+      "src/dn_sca_tus/full_network/backend/neural_kernel.c": "e9d2471b8edfa7ccf58c439257384501d99271ae337b4fafa47384f1c9807a19",
+      "src/dn_sca_tus/full_network/backend/neural_parameters.json": "0f1ab174eaab45bf8a01a0ed316eaf0c4abf98424380a6ce9d38b2b5bc144883",
+      "src/dn_sca_tus/full_network/backend/scaffold_edges.npz": "d2ffc31a75129538990fc96886894e31148fe14402ee23f4a890707cd71f8c6f",
+      "src/dn_sca_tus/full_network/beam.py": "91d9a9ad7b043a71a2fbfa28aaa365250626973eab63af9ddc3a0e82819f6544",
+      "src/dn_sca_tus/full_network/beam_intake.py": "774f76d7941dbda64e9b15d3ffc2e7e7a04b25b66cde257dff34d606b3765393",
+      "src/dn_sca_tus/full_network/beam_stats.py": "6b0852b0b7438d239b3b63dbcbbdd2604455100be1de511bc9e7da296909a8a0",
+      "src/dn_sca_tus/full_network/beam_trial.py": "5d08187839f1b681c7539d025f39a1a77ee62c5e813c124617f21933c898a345",
+      "src/dn_sca_tus/full_network/behavior.py": "e4c5654a2236b268f85162da8d3b0eda1e3cee756a8b6676b08c1a84fd292b6b",
+      "src/dn_sca_tus/full_network/body.py": "5b9185e5d89883609982db8570828e12572a18d6ab18402dbfae5ee989c86a2a",
+      "src/dn_sca_tus/full_network/cell_contract.py": "4d3ff337267c00eb83e729fdf900cef16b51bb8d8a2f0bac6844fd4cb0a4cb1e",
+      "src/dn_sca_tus/full_network/clamp.py": "aed21298cc5dc24101366e3ab000210121be29bde112c4e2282542eda969ac01",
+      "src/dn_sca_tus/full_network/cohort.py": "8bc80ae08e803be1f129e74f476450e93c45e096519020a4d49f79b6551acae1",
+      "src/dn_sca_tus/full_network/conditional.py": "869a1aaaa562f66fc4afc4b57e95b42476c92732186f45c8c6c432fea97c3c19",
+      "src/dn_sca_tus/full_network/conditions.py": "f6261c9aa233f2ba8c0f7d0bda26504871b6024061eaff91db99cec83dcfbcd0",
+      "src/dn_sca_tus/full_network/contract.py": "71ff338fa299bd70934b96d7ee32747c0385171fd130512f2490ddda49a3e1c6",
+      "src/dn_sca_tus/full_network/current_math.py": "28a5bd5b39ec395de1c6385439ba5cddfe6c2172e682020c06030c387664b81c",
+      "src/dn_sca_tus/full_network/custody.py": "6d872fef2c3b79a2e0d0d6c9f8482336b2ed39931ea19fd45bf3555304dfc4d7",
+      "src/dn_sca_tus/full_network/disease.py": "bf47769f507ea2a3b68a6034eab4fad3bb21ef992d2d9b57aee531bd785f826d",
+      "src/dn_sca_tus/full_network/endpoints.py": "4f20eb9bf45592fe011976dd4be01ecd78ff477879535b48b5ae24d3d3106a74",
+      "src/dn_sca_tus/full_network/exchange_origin.py": "68a0d0c20966b25169fba95c958dc89f6883df5d3e04ec99104966799ce51bda",
+      "src/dn_sca_tus/full_network/file_access.py": "73b77991c8cea9a5d29161919d7f4a5cdb484c0def3cb0b722ac4b26aaad74c9",
+      "src/dn_sca_tus/full_network/interval_support.py": "a40dc86b868069adec5fe3dbad6bfbf9636aaaadf213996614a1daa00e6cdfd4",
+      "src/dn_sca_tus/full_network/manifest_v2.json": "3e257866a379731598cc63d7aad23a4afc866f3e423f19148897323aa77b609e",
+      "src/dn_sca_tus/full_network/measurements.py": "8d1ee38fa290b6312253ba943ef08bf2907c297739e684a0dc9182cf1f36c1fc",
+      "src/dn_sca_tus/full_network/mechanism.py": "5a2c87d008c80184f50d8873dbd78b79d76531922fd69db51b1e52ee03cb11af",
+      "src/dn_sca_tus/full_network/motor.py": "3608461ae2fd3915ddc0a9738dd4eda004dcc03d4e3ecb6dac419fa4ff832530",
+      "src/dn_sca_tus/full_network/origin.py": "6e9374f5621abea824af62cacfbcc21d125bf7a00c03ea46e759c91724b312d8",
+      "src/dn_sca_tus/full_network/ports.py": "2f901378eef84964bbcbcd29cd515da61bfc6753ff69807e945c3e4a8ee998f0",
+      "src/dn_sca_tus/full_network/refinement.py": "ca838a38e30af972c72038b9eb6a8752b22af7adf59a22e4d581700dde8be72b",
+      "src/dn_sca_tus/full_network/replay.py": "706e47c34fc74fe31f0073b3594be2c86fb972b199cb0999efe5b5377e4f8830",
+      "src/dn_sca_tus/full_network/route_controls.py": "a659aade659dd94de84d440e43da43cb861db749e7676646b9e487adbedd3312",
+      "src/dn_sca_tus/full_network/runner.py": "249476711e659900b86d80904ffc0abe8bad7c4b4e22329de7e3a3a590b5df86",
+      "src/dn_sca_tus/full_network/scalar_control.py": "d62cdd1ea5b164bd41067ed73d582dd69c6a5cc1229c1b45649600356b6a9d0c",
+      "src/dn_sca_tus/full_network/source_ports.py": "bd58f5caa594ee919549aba626a11391f0e892c0590957b0279ffbba676fb0e8",
+      "src/dn_sca_tus/full_network/spec.py": "93834e1f4cc42deb070d2c18ce9078065851936ea00de16c1e987763b2e264ff",
+      "src/dn_sca_tus/full_network/subtype_pair.py": "ef52df01303dca1244c72f0ac18bac1f16043366ec457c47eb9f038a7eb7d4f9",
+      "src/dn_sca_tus/full_network/synaptic.py": "413f04e0bf7f8067b83c9fe0bf148163d938fcce54835f78e9d3bbc9d43fcb22",
+      "src/dn_sca_tus/full_network/terminal.py": "ef721454b207645a7746a13774f5ac73adffc7d84193b8fb9cb02e0d15759098",
+      "src/dn_sca_tus/full_network/tus.py": "9d8a68cf260390c9c8d10cfdd784badfe81635af9abd2fec5835767999e85895"
+    },
+    "verified": true,
+    "source_commit": "8703d614435af392b4d52260cd960c519b3b42ed",
+    "prior_commit": "7475d1af3e3c8e2da28f11de48c033d636d1dca1",
+    "previous_version_same_cases": 18,
+    "path_windows": 1800,
+    "step_default": "neural_step",
+    "pending_cases": 6,
+    "raw_arrays": 311,
+    "raw_values": 5712874,
+    "changed_words": 0,
+    "prior_leaf_count": 13260,
+    "changed_leaves": 0,
+    "additions": [
+      "exposure_delivery.event_clock",
+      "terminal_projection.full.contact_flow",
+      "terminal_projection.window.contact_flow"
+    ],
+    "contact_rows": 36,
+    "max_flow_relative_error": 4.624446291272883e-16,
+    "identical_offline_tables": {
+      "pathways": "75a3ed1ed861bac16a1083ac80417edd9f90ee3e5e1f23ac87ad89b40c6540d8",
+      "arrivals": "5fcf88c68caff2867a2ca71d297930f98af2a3a319033842e83a16ba7e8ae20e",
+      "checked": "5c7db62164403733d4734f2680f3b8c69caf14d583301757bea0e064dcacc053",
+      "pairs": "01466014d1cff84aa8c6df755c74ac2aabb9dcf057d79908704437550d51fbbc",
+      "motor": "166459b0b262a069db7f47ec12ac55e1949e44e71d3d2d19b9b12cc47f41b27c"
+    },
+    "physical_clocks": 18,
+    "evidence_files": {
+      "cycle_12/entry_01": 21,
+      "cycle_12/entry_check_01": 6,
+      "cycle_13/entry_01": 21,
+      "cycle_13/entry_check_01": 6
+    },
+    "entry_pin": "7893823558ca63dd4664c7dcb22a6b1a2522a9be668cea835cfc74e50a92d146",
+    "check_pin": "b9e4d154a1699058ca4ed29be5056d08b5155dfd03c505b91d9f7b0b5ba7a608",
+    "simulations_in_check": 0,
+    "additional_independent_animals": 0
   },
   "cross_check": {
     "engineering_checks": true,
@@ -15903,46 +17105,137 @@
     "max_scaled_error": 1.1885713209870138e-14,
     "calibrated_acoustics": false
   },
+  "data_interfaces": {
+    "label": "Synthetic engineering fixtures, independent of the MP simulations",
+    "raw_replay_charge_checks": 8,
+    "failed_charges_retained": 2,
+    "acquisition_verified": false,
+    "ledger_reopened": false,
+    "real_animal_observations": 0,
+    "split_score_checks": 8,
+    "long_train_comparisons": 810,
+    "failed_disclosures_checked": 13,
+    "joint_input_rows_can_interact": true,
+    "scalar_predictions_checked": 40,
+    "real_prediction_validated": false,
+    "evidence": [
+      {
+        "path": "cycle_13/charge_check_01/receipt.json",
+        "bytes": 7066,
+        "sha256": "67025c7cf34f33a494a6149cc084ea161ed51d8d0b29e2fee46262cb197bdd88"
+      },
+      {
+        "path": "cycle_13/registration_01/receipt.json",
+        "bytes": 6562,
+        "sha256": "2221a6b3a832c4e5a83b243b123371caa30c77562f399424efe1cfb7c5ad1af3"
+      },
+      {
+        "path": "cycle_13/native_01/receipt.json",
+        "bytes": 8047,
+        "sha256": "875b0afc8d11de9d2f4766297299e49d82e2be15a7376fad4a442a947009d0ca"
+      },
+      {
+        "path": "cycle_13/delivery_check_01/receipt.json",
+        "bytes": 19109,
+        "sha256": "0390491eeeb185484ca658bb1b05d60f0791c33e28afd10fed9189922f99a1f3"
+      },
+      {
+        "path": "cycle_13/joint_check_01/receipt.json",
+        "bytes": 7175,
+        "sha256": "a3ebc60a8d89ad0db2e2a3b5ab37812f983f6322e67c1202228c90288c41683e"
+      },
+      {
+        "path": "cycle_13/scalar_check_01/receipt.json",
+        "bytes": 6834,
+        "sha256": "9efa2d35940fdf34c694b9116c5b712bdf608c0ef28646dae0b29ef598de4bfe"
+      },
+      {
+        "path": "cycle_13/acquisition_grid_01/receipt.json",
+        "bytes": 6492,
+        "sha256": "be820b84403003b4f2a72d772c895ee83af30e360ea3ef8c75725113c64194a0"
+      },
+      {
+        "path": "cycle_13/acquisition_peer_02/receipt.json",
+        "bytes": 10315,
+        "sha256": "4912ae3fbe34c63b9cdb327ead3e5ca84733687c8936d6a2e6590fc6b908141f"
+      },
+      {
+        "path": "cycle_13/acquisition_readback_01/receipt.json",
+        "bytes": 6711,
+        "sha256": "d3c2e45c0c1129fe709b1accc0eae0c35d1a839f6b1e288eb50fcebc9711453e"
+      },
+      {
+        "path": "cycle_13/dossier_control_01/receipt.json",
+        "bytes": 9127,
+        "sha256": "f6f071c8ed9ddeea1bec370825a748fd44578e8d3e23d85c8a485e26f321f576"
+      },
+      {
+        "path": "cycle_13/long_train_01/receipt.json",
+        "bytes": 7916,
+        "sha256": "59d0d53eb4e8f064ec98a3cd11a4dc224979884ebbda17931176f8752c4cd5e1"
+      },
+      {
+        "path": "cycle_13/clamp_check_01/receipt.json",
+        "bytes": 29508,
+        "sha256": "a140ba0d414347a5fe2ec21783858c4067a8005449fc2a84a1483badd3094020"
+      }
+    ]
+  },
   "supporting": [
     {
-      "path": "cycle_12/entry_01/sha256.json",
+      "path": "cycle_13/entry_01/sha256.json",
       "bytes": 2931,
-      "sha256": "00b0edf7cf7f814f2c7e22e249f24849402cd3d468a86be1fe00f420e844e786"
+      "sha256": "7893823558ca63dd4664c7dcb22a6b1a2522a9be668cea835cfc74e50a92d146"
     },
     {
-      "path": "cycle_12/entry_check_01/receipt.json",
-      "bytes": 7227,
-      "sha256": "d86f53b7c7631552b47a08e78eaa918724beb4288643799b911edd659c6f9033"
+      "path": "cycle_13/entry_check_01/receipt.json",
+      "bytes": 7586,
+      "sha256": "409e1873d14e28f3dc62de2291c4c7b3f99b4b77b107496a50a9ffb701ec8f8e"
     },
     {
-      "path": "cycle_12/entry_check_01/checked.csv",
+      "path": "cycle_13/entry_check_01/checked.csv",
       "bytes": 5837,
       "sha256": "5c7db62164403733d4734f2680f3b8c69caf14d583301757bea0e064dcacc053"
     },
     {
-      "path": "cycle_12/entry_check_01/motor.csv",
+      "path": "cycle_13/entry_check_01/motor.csv",
       "bytes": 576,
       "sha256": "166459b0b262a069db7f47ec12ac55e1949e44e71d3d2d19b9b12cc47f41b27c"
     },
     {
-      "path": "cycle_12/inventory_01/cases.csv",
-      "bytes": 6792,
-      "sha256": "4b1673b8adb3f7be48d9521a33ad37b86fa8d9748b383a6ef7a4a519f6d26618"
+      "path": "cycle_13/entry_compare_01/clocks.csv",
+      "bytes": 2113,
+      "sha256": "9f84583c68b891acb4b4f10c956ce78be1d0044c4a521f1e2fde4ba553f4c262"
     },
     {
-      "path": "cycle_12/inventory_01/array_changes.csv",
-      "bytes": 62908,
-      "sha256": "11b8b3fb88df5487dd9d47e4d97c76327084be2f0203f38cdd343740ffece61c"
+      "path": "cycle_13/entry_compare_01/flow.csv",
+      "bytes": 6208,
+      "sha256": "665ee1fd1fa40325584811eeb5da8b920b75c4a41dc61b4c76b9f8cad0f92cf9"
     },
     {
-      "path": "cycle_12/inventory_01/receipt_changes.csv",
-      "bytes": 6690,
-      "sha256": "0624b78e60980865eebf8377ffd7c645be1f69218ee4aa3bae9b50219b208bdf"
+      "path": "cycle_13/history/smoke_receipts.json",
+      "bytes": 516891,
+      "sha256": "23ff3a01344e801d683fd5ce52d68466429498b70b1a0f0d9dfcc3e9f60b0b1b"
     },
     {
-      "path": "cycle_12/history/smoke_receipts.json",
-      "bytes": 450932,
-      "sha256": "878e74473ca6b3020038c9a5d6a750f49ff42c58c3a398064298c67b6dec7963"
+      "path": "cycle_13/route_check_01/receipt.json",
+      "bytes": 1055,
+      "sha256": "faa5a459e9f5f4bd0a076a4b3d547b0f6fda6046ac6411a4b21f3272f7a2e6d4"
+    },
+    {
+      "path": "cycle_13/figures_02/entry/entry.pdf",
+      "bytes": 59404,
+      "sha256": "0d9768319dda4fb186506fc51bbdab0544c49cfce88329bda39008e51c2209a7"
+    },
+    {
+      "path": "cycle_13/figures_02/routes/routes.pdf",
+      "bytes": 58294,
+      "sha256": "62381b9e41c8ada0d1887fa6342ca33b20a48adab70e69f30db459f4da097d71"
+    },
+    {
+      "path": "cycle_13/vector_01/receipt.json",
+      "bytes": 14689,
+      "sha256": "5b5ae7a29db4e61fc6ad909315ed07692e67ede497f21d9e200f1eb53ff185ce"
     }
   ]
 }

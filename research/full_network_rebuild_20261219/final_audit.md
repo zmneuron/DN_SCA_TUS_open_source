@@ -1,8 +1,16 @@
 # 全网络独立工程审查动态记录
 
+## 第十三轮工程入口
+
+[动态后端与来源](backend_inventory.json) · [四条件短程](smoke_receipts.json) · [假刺激四态及另列的激活对照](mechanism_exchange_receipt.json) · [回归](full_network_test_receipt.json) · [六张工程图](cycle_13/figure_index.md) · [日志](optimization_log.md) · [分版本清单](receipt_index.json)。本轮固定副本位于 [current_02](cycle_13/current_02/sha256.json)。入口版本 8703d614，回归源自 fcce7b60，两个版本对应的模型源码摘要相同。四态沿用原始结果，当前版本重跑四态数为 0，未得到真实生理或行为预测。
+
+短程的 [311 个数组](cycle_13/entry_compare_01/raw.csv)含 5,712,874 个值，均与第十二轮逐位相同。18 个案例共检查 900 个通路与案例组合，分全程、观测窗两列。旧 13,260 个模拟收据字段无改动。此处 18 个数值案例不能算作动物。每格相同输入的 H 与中性 D 逐数组一致。不同合成门间总峰数相同，在三个积分步下分别有 90、174、256 个时刻与地址组合仅在一侧出现。按原公开窗口，23 条通路有正到达，50 条为登记通路数。
+
+**算术警示**　[历史联合分母](cycle_13/interaction_review_01/receipt.json)的符号及分母敏感性标志经有理数复核未变，图点 60 个未发现反号。对四态中 DD=UD 且 DU=UU 的两单元合成空效应，原版 CV2 [误报阈值反号](cycle_13/logs/interaction_pair_01.txt)。原算术不能普遍保证极小交互的符号正确。此处只登记现有结果及反例，修复和复验另记。历史抑制方向检验、旧 MF 端口 30 项失败及未通过的方向条件均保留。
+
 ## 第十二轮工程入口
 
-[结构、参数和地址](backend_inventory.json) · [四条件与部分格门控](smoke_receipts.json) · [四态交换及分母](mechanism_exchange_receipt.json) · [回归测试](full_network_test_receipt.json) · [运行日志](optimization_log.md) · [分版本证据](receipt_index.json)。当前四项维护入口按[固定摘要](cycle_12/current_02/sha256.json)核对。此前两批分别见[第十轮入口存档](cycle_12/history/SHA256SUMS)及[更早的归档](cycle_10/history/SHA256SUMS)。索引只覆盖所载提交中本审查目录的跟踪文件，排除索引自身及 raw。后续工作各自保存，历史索引可按原版次核验。默认病种未参数化，没有本实验室动物电生理、校准剂量、行为预测或疗效验证。
+[结构、参数和地址](cycle_13/history/backend_inventory.json) · [四条件与部分格门控](cycle_13/history/smoke_receipts.json) · [四态交换及分母](cycle_13/history/mechanism_exchange_receipt.json) · [回归测试](cycle_13/history/full_network_test_receipt.json) · [运行日志](optimization_log.md) · [当时索引](cycle_13/history/receipt_index.json)。第十二轮四项入口按[固定摘要](cycle_12/current_02/sha256.json)核对。此前两批分别见[第十轮入口存档](cycle_12/history/SHA256SUMS)及[更早的归档](cycle_10/history/SHA256SUMS)。索引只覆盖所载提交中本审查目录的跟踪文件，排除索引自身及 raw。后续工作各自保存，历史索引可按原版次核验。默认病种未参数化，没有本实验室动物电生理、校准剂量、行为预测或疗效验证。
 
 读图时请分开查阅[单元和驱动来源](cycle_12/inventory_01/populations.csv)、[逐通路的结构与时窗占用](cycle_12/inventory_01/pathways.csv)、[逐次运行](cycle_12/inventory_01/windows.csv)。新版入口的短程四条件来自 7475d1af，四态交换的六组设置保留原始仿真版本。新内核只复核其中两条轨迹。四态全部为假刺激下的参数交换，其 D/U 标签只标识两个合成输入轴。
 

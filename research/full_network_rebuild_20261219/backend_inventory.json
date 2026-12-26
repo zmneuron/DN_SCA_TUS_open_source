@@ -2,11 +2,11 @@
   "evidence_label": "engineering",
   "animal_count": 0,
   "biological_validation": false,
-  "git_base": "7475d1af3e3c8e2da28f11de48c033d636d1dca1",
+  "git_base": "8703d614435af392b4d52260cd960c519b3b42ed",
   "command": [
     "scripts/research/audit_network_entry.py",
     "--output",
-    "research/full_network_rebuild_20261219/cycle_12/entry_01"
+    "research/full_network_rebuild_20261219/cycle_13/entry_01"
   ],
   "python": "3.10.12",
   "numpy": "1.26.4",
@@ -15,10 +15,10 @@
     "research/full_network_rebuild_20261219/cycle_10/smoke_protocol.md": "ce0704e36faee4cf1ea4a40c83af3fbb304224f371a37c19f74b563689be38be",
     "scripts/research/audit_network_entry.py": "b06f1b9cb2a52676f0f913950226a6f75ae12d316aa827c6619bd8e5d49810d5",
     "scripts/research/network_artifacts.py": "d6d1418fb7f9347cf6b98f9179b207d8818daaaf1d4ef0f8a397a88a84a7f744",
-    "src/dn_sca_tus/full_network/__init__.py": "85cb47edda5388a16a1a545bb00bb0d4520ccf51c44174bc32a6eb4fb5efdf74",
+    "src/dn_sca_tus/full_network/__init__.py": "3c7a76d6f95bd11fa0a8dd35265abdbb73d0e4f632eac4bf8c117ec5f03c8ba4",
     "src/dn_sca_tus/full_network/backend/__init__.py": "4e2f37bd3a9cc4f85e17259576b621d196bc7d4077828b81a5eccfbcaa7bb47c",
     "src/dn_sca_tus/full_network/backend/neural.py": "45e1ed5f0138f8145fb1d2af41164b68c1359a2f302d4d32268049530ae21c05",
-    "src/dn_sca_tus/full_network/backend/neural_kernel.c": "2373b5a1817373472b0cee74d80e0689b9ba2572bc0924cf9e68a971ea7c6289",
+    "src/dn_sca_tus/full_network/backend/neural_kernel.c": "e9d2471b8edfa7ccf58c439257384501d99271ae337b4fafa47384f1c9807a19",
     "src/dn_sca_tus/full_network/backend/neural_parameters.json": "0f1ab174eaab45bf8a01a0ed316eaf0c4abf98424380a6ce9d38b2b5bc144883",
     "src/dn_sca_tus/full_network/backend/scaffold_edges.npz": "d2ffc31a75129538990fc96886894e31148fe14402ee23f4a890707cd71f8c6f",
     "src/dn_sca_tus/full_network/beam.py": "91d9a9ad7b043a71a2fbfa28aaa365250626973eab63af9ddc3a0e82819f6544",
@@ -28,32 +28,35 @@
     "src/dn_sca_tus/full_network/behavior.py": "e4c5654a2236b268f85162da8d3b0eda1e3cee756a8b6676b08c1a84fd292b6b",
     "src/dn_sca_tus/full_network/body.py": "5b9185e5d89883609982db8570828e12572a18d6ab18402dbfae5ee989c86a2a",
     "src/dn_sca_tus/full_network/cell_contract.py": "4d3ff337267c00eb83e729fdf900cef16b51bb8d8a2f0bac6844fd4cb0a4cb1e",
-    "src/dn_sca_tus/full_network/clamp.py": "54984e0cf3abe215cf1226a4c45a9685f0da636908a712d355ae41f159672d0f",
-    "src/dn_sca_tus/full_network/cohort.py": "d6d43bbd961f68ab26946f5cef904d4acd7023ece8a24d16fe2d7e3edb6e9589",
-    "src/dn_sca_tus/full_network/conditional.py": "a35f8b7bf16f262a2ab9bbe0788f495a0b0e27b615d166efd23b105d72235099",
+    "src/dn_sca_tus/full_network/clamp.py": "aed21298cc5dc24101366e3ab000210121be29bde112c4e2282542eda969ac01",
+    "src/dn_sca_tus/full_network/cohort.py": "8bc80ae08e803be1f129e74f476450e93c45e096519020a4d49f79b6551acae1",
+    "src/dn_sca_tus/full_network/conditional.py": "869a1aaaa562f66fc4afc4b57e95b42476c92732186f45c8c6c432fea97c3c19",
     "src/dn_sca_tus/full_network/conditions.py": "f6261c9aa233f2ba8c0f7d0bda26504871b6024061eaff91db99cec83dcfbcd0",
     "src/dn_sca_tus/full_network/contract.py": "71ff338fa299bd70934b96d7ee32747c0385171fd130512f2490ddda49a3e1c6",
+    "src/dn_sca_tus/full_network/current_math.py": "28a5bd5b39ec395de1c6385439ba5cddfe6c2172e682020c06030c387664b81c",
     "src/dn_sca_tus/full_network/custody.py": "6d872fef2c3b79a2e0d0d6c9f8482336b2ed39931ea19fd45bf3555304dfc4d7",
-    "src/dn_sca_tus/full_network/disease.py": "d1e0f023772502c9d9cae8c1132635b952296c79913023b14354bda56aa1d8d9",
+    "src/dn_sca_tus/full_network/disease.py": "bf47769f507ea2a3b68a6034eab4fad3bb21ef992d2d9b57aee531bd785f826d",
     "src/dn_sca_tus/full_network/endpoints.py": "4f20eb9bf45592fe011976dd4be01ecd78ff477879535b48b5ae24d3d3106a74",
-    "src/dn_sca_tus/full_network/exchange_origin.py": "5e481520ac356751e0e9b9608c1de571e70150530f4dd78ba85b5c64ef34be06",
+    "src/dn_sca_tus/full_network/exchange_origin.py": "68a0d0c20966b25169fba95c958dc89f6883df5d3e04ec99104966799ce51bda",
     "src/dn_sca_tus/full_network/file_access.py": "73b77991c8cea9a5d29161919d7f4a5cdb484c0def3cb0b722ac4b26aaad74c9",
     "src/dn_sca_tus/full_network/interval_support.py": "a40dc86b868069adec5fe3dbad6bfbf9636aaaadf213996614a1daa00e6cdfd4",
     "src/dn_sca_tus/full_network/manifest_v2.json": "3e257866a379731598cc63d7aad23a4afc866f3e423f19148897323aa77b609e",
-    "src/dn_sca_tus/full_network/measurements.py": "fd021fa7907a6d2a14088e9175de647f91c3798085e7b562540d07ab07bb3231",
+    "src/dn_sca_tus/full_network/measurements.py": "8d1ee38fa290b6312253ba943ef08bf2907c297739e684a0dc9182cf1f36c1fc",
     "src/dn_sca_tus/full_network/mechanism.py": "5a2c87d008c80184f50d8873dbd78b79d76531922fd69db51b1e52ee03cb11af",
     "src/dn_sca_tus/full_network/motor.py": "3608461ae2fd3915ddc0a9738dd4eda004dcc03d4e3ecb6dac419fa4ff832530",
     "src/dn_sca_tus/full_network/origin.py": "6e9374f5621abea824af62cacfbcc21d125bf7a00c03ea46e759c91724b312d8",
     "src/dn_sca_tus/full_network/ports.py": "2f901378eef84964bbcbcd29cd515da61bfc6753ff69807e945c3e4a8ee998f0",
     "src/dn_sca_tus/full_network/refinement.py": "ca838a38e30af972c72038b9eb6a8752b22af7adf59a22e4d581700dde8be72b",
-    "src/dn_sca_tus/full_network/replay.py": "95bab7ea8e8183d88789c6b62be80c2327c35c409f6c266fc2b3415b9add0296",
+    "src/dn_sca_tus/full_network/replay.py": "706e47c34fc74fe31f0073b3594be2c86fb972b199cb0999efe5b5377e4f8830",
     "src/dn_sca_tus/full_network/route_controls.py": "a659aade659dd94de84d440e43da43cb861db749e7676646b9e487adbedd3312",
-    "src/dn_sca_tus/full_network/runner.py": "76f40d00c7720124d462d38695b580eb5891767c21d5afdcfd8212d851dbf06d",
+    "src/dn_sca_tus/full_network/runner.py": "249476711e659900b86d80904ffc0abe8bad7c4b4e22329de7e3a3a590b5df86",
+    "src/dn_sca_tus/full_network/scalar_control.py": "d62cdd1ea5b164bd41067ed73d582dd69c6a5cc1229c1b45649600356b6a9d0c",
     "src/dn_sca_tus/full_network/source_ports.py": "bd58f5caa594ee919549aba626a11391f0e892c0590957b0279ffbba676fb0e8",
     "src/dn_sca_tus/full_network/spec.py": "93834e1f4cc42deb070d2c18ce9078065851936ea00de16c1e987763b2e264ff",
-    "src/dn_sca_tus/full_network/synaptic.py": "2d4e993a7f44f7d5d5040e35aeb00bb4df81deb157d0c4ec3f7c34b3fd2ba238",
-    "src/dn_sca_tus/full_network/terminal.py": "dc7888a8497c8919144f819353e912554149db012a2730981f11e45fdbe5e836",
-    "src/dn_sca_tus/full_network/tus.py": "3ffd42eacc4334a6eb0c1f86ee38315c6ffe4dd4c91414c9e240cfd84d76fb2b"
+    "src/dn_sca_tus/full_network/subtype_pair.py": "ef52df01303dca1244c72f0ac18bac1f16043366ec457c47eb9f038a7eb7d4f9",
+    "src/dn_sca_tus/full_network/synaptic.py": "413f04e0bf7f8067b83c9fe0bf148163d938fcce54835f78e9d3bbc9d43fcb22",
+    "src/dn_sca_tus/full_network/terminal.py": "ef721454b207645a7746a13774f5ac73adffc7d84193b8fb9cb02e0d15759098",
+    "src/dn_sca_tus/full_network/tus.py": "9d8a68cf260390c9c8d10cfdd784badfe81635af9abd2fec5835767999e85895"
   },
   "schema": "full-network-backend/3",
   "model_id": "sca_lcn_tus_full_network",
@@ -1224,289 +1227,43 @@
   "structure_is_biologically_validated": false,
   "behavior_model_connected": false,
   "maintenance": {
-    "assembly_base": "2dbb4de735d74628487a1ab2f7ef6c42dcfaeb80",
+    "cycle": 13,
+    "assembly_base": "8ab91779049b1296f61899061846aab655224c5f",
+    "prior_aliases": {
+      "path": "cycle_13/history/SHA256SUMS",
+      "bytes": 534,
+      "sha256": "85b06fac0c583de17893fb6890994951f328300a6fcbe21f7f4a4dd4e1655dd4"
+    },
     "evidence_label": "engineering",
     "biological_validation": false,
-    "origin_and_counts": {
+    "prior_occupancy": {
       "path": "cycle_12/inventory_01/receipt.json",
       "bytes": 11648,
       "sha256": "11ed5c43c39a135cb7e549bc1040c1c5ca8cc4d989e84f44790807d3f96dde43"
     },
-    "prior_aliases": {
-      "path": "cycle_12/history/SHA256SUMS",
-      "bytes": 534,
-      "sha256": "a4da81fc7d1fcf9db4994f51cba38fe1e6255ffa0493537c8021dba4ee6caaa2"
+    "current_version_comparison": {
+      "path": "cycle_13/entry_compare_01/receipt.json",
+      "bytes": 8707,
+      "sha256": "52fa47cb36661808fcb2f564006fdaea16b26ac46274b98334f4ca27e99019b9"
+    },
+    "figures": {
+      "path": "cycle_13/figure_index.md",
+      "bytes": 7612,
+      "sha256": "1964487e743636b4f2ec7192c4e082dc92ebae0417d2b3e244c4b3e4e3643f4f"
+    },
+    "protocol": {
+      "path": "cycle_13/maintenance_protocol.md",
+      "bytes": 3547,
+      "sha256": "b98987beade99e04b36edca60c29aab04aaab7b437bc0adba0cad3f9127fca23"
     }
   },
   "archived_original": {
-    "path": "cycle_12/entry_01/backend_inventory.json",
-    "bytes": 34871,
-    "sha256": "712d6eb529d9b2e3b6a38879cfc68275165770f9f820933ca19f7ae9b7310dbe"
+    "path": "cycle_13/entry_01/backend_inventory.json",
+    "bytes": 35230,
+    "sha256": "e288342b6f78a107243fd47fd5a0f65e8fba2188022d5596e7e76bdd5c9e5315"
   },
-  "supporting": [
-    {
-      "path": "cycle_12/entry_01/backend.npz",
-      "bytes": 264776,
-      "sha256": "c13dc0bb388a697eb3943a369ca044ba1fef40364eac8ad3d536b21f5ae0dc93"
-    },
-    {
-      "path": "cycle_12/entry_check_01/receipt.json",
-      "bytes": 7227,
-      "sha256": "d86f53b7c7631552b47a08e78eaa918724beb4288643799b911edd659c6f9033"
-    },
-    {
-      "path": "cycle_12/entry_check_01/pathways.csv",
-      "bytes": 3529,
-      "sha256": "75a3ed1ed861bac16a1083ac80417edd9f90ee3e5e1f23ac87ad89b40c6540d8"
-    },
-    {
-      "path": "cycle_12/entry_check_01/arrivals.csv",
-      "bytes": 66610,
-      "sha256": "5fcf88c68caff2867a2ca71d297930f98af2a3a319033842e83a16ba7e8ae20e"
-    },
-    {
-      "path": "cycle_12/inventory_01/pathways.csv",
-      "bytes": 18716,
-      "sha256": "caa7fa2dd3caf1eb34ecdd9e3af860d72fb56ab74ba1614da63936fabfaa4ea3"
-    },
-    {
-      "path": "cycle_12/inventory_01/populations.csv",
-      "bytes": 4150,
-      "sha256": "e8e487177e4f6602c2a321dcc8a7fdb6ad1c936d7a5ce59fa51e7ed937d75a75"
-    },
-    {
-      "path": "cycle_12/inventory_01/windows.csv",
-      "bytes": 80748,
-      "sha256": "1172db5adedef9f8b94a945719c0d3e6c7a7fa2fa7d5026181f90c189e25f375"
-    },
-    {
-      "path": "cycle_12/path_01/paths.csv",
-      "bytes": 3321634,
-      "sha256": "f2291300a65036116ec64b90cd0135ebbdb41732ae6d6371767b0bdd203b7aab"
-    },
-    {
-      "path": "cycle_12/path_01/receipt.json",
-      "bytes": 7505,
-      "sha256": "587e9403f9044346172c4d029af91fba60a30c01873fa362217000cd2672971f"
-    },
-    {
-      "path": "cycle_12/history/backend_inventory.json",
-      "bytes": 35748,
-      "sha256": "9e71743ed7f3dd260c0ad5736d24fbb7cf105b251648305e1270d055b7b9c55d"
-    },
-    {
-      "path": "cycle_11/mf_peer/mf_origin_review_zh.md",
-      "bytes": 16348,
-      "sha256": "3fee840e7da246137ded01944f2f5f266b7409a3cfbbd0dcd973fcb2bf51da9d"
-    }
-  ],
-  "pathway_activity": {
-    "reference": {
-      "entry_full": {
-        "records": 18,
-        "distinct_event_digests": 9,
-        "seed_grid_pairs": [
-          [
-            20261219,
-            0.025
-          ],
-          [
-            20261219,
-            0.05
-          ],
-          [
-            20261219,
-            0.1
-          ]
-        ],
-        "limits": {
-          "positive_weight": [
-            49,
-            49
-          ],
-          "source_spiking_paths": [
-            30,
-            30
-          ],
-          "eligible_paths": [
-            30,
-            30
-          ],
-          "released_by_stop_paths": [
-            26,
-            26
-          ],
-          "active_paths": [
-            23,
-            23
-          ],
-          "used_edges": [
-            14317,
-            14389
-          ],
-          "positive_contacts": [
-            14495,
-            14594
-          ],
-          "pending_contacts": [
-            4919,
-            5053
-          ]
-        }
-      },
-      "entry_window": {
-        "records": 18,
-        "distinct_event_digests": 9,
-        "seed_grid_pairs": [
-          [
-            20261219,
-            0.025
-          ],
-          [
-            20261219,
-            0.05
-          ],
-          [
-            20261219,
-            0.1
-          ]
-        ],
-        "limits": {
-          "positive_weight": [
-            49,
-            49
-          ],
-          "source_spiking_paths": [
-            30,
-            30
-          ],
-          "eligible_paths": [
-            30,
-            30
-          ],
-          "released_by_stop_paths": [
-            26,
-            26
-          ],
-          "active_paths": [
-            23,
-            23
-          ],
-          "used_edges": [
-            10905,
-            10985
-          ],
-          "positive_contacts": [
-            10905,
-            10985
-          ],
-          "pending_contacts": [
-            4919,
-            5053
-          ]
-        }
-      },
-      "intact_5s": {
-        "records": 7,
-        "distinct_event_digests": 7,
-        "seed_grid_pairs": [
-          [
-            20261219,
-            0.025
-          ],
-          [
-            20261219,
-            0.05
-          ],
-          [
-            20261219,
-            0.1
-          ],
-          [
-            20261220,
-            0.1
-          ],
-          [
-            20261221,
-            0.1
-          ],
-          [
-            20261222,
-            0.1
-          ],
-          [
-            20261223,
-            0.1
-          ]
-        ],
-        "limits": {
-          "positive_weight": [
-            49,
-            49
-          ],
-          "source_spiking_paths": [
-            49,
-            49
-          ],
-          "eligible_paths": [
-            49,
-            49
-          ],
-          "released_by_stop_paths": [
-            48,
-            48
-          ],
-          "active_paths": [
-            48,
-            48
-          ],
-          "used_edges": [
-            65494,
-            65974
-          ],
-          "positive_contacts": [
-            10204932,
-            10795480
-          ],
-          "pending_contacts": [
-            3675,
-            7834
-          ]
-        }
-      }
-    },
-    "window_counts": {
-      "cut_driven": 39,
-      "cut_rest": 39,
-      "other_intact_driven": 3,
-      "intact_5s": 7,
-      "other_intact_rest": 10,
-      "motor_cut": 12,
-      "motor_intact": 6,
-      "entry_full": 18,
-      "entry_window": 18,
-      "exchange_override": 48
-    },
-    "comparisons": 1800,
-    "max_scaled": 4.245347572313253e-16,
-    "unused_intact_ids": [
-      19,
-      44
-    ],
-    "legacy_proxy": 0,
-    "external_encoders": [
-      "Ia",
-      "Skin"
-    ],
-    "no_incoming": [
-      "Golgi_L",
-      "Ia",
-      "Skin"
-    ],
-    "window_note": "Release and source counts run through stop. Only arrivals in [start,stop) count for usage.",
-    "history_note": "The 5 s intact files are archived engineering runs, not runs of the revised solver.",
-    "addressing_note": "Edges are address rows. Distinct receptor rows can share the same source-target pair."
-  },
+  "address_count_scope": "Address rows include 448 disabled IO rows. MF to PC is a legacy granule proxy.",
+  "delivery_scope": "IO self-population pathway disabled. Golgi lacks graph inputs. Encoders lack generated feedback.",
   "source_table": [
     {
       "name": "MF_L",
@@ -1927,6 +1684,284 @@
       "generated_body_feedback": false
     }
   ],
-  "address_count_scope": "Address rows include 448 disabled IO rows. MF to PC is a legacy granule proxy.",
-  "delivery_scope": "IO self-population pathway disabled. Golgi lacks graph inputs. Encoders lack generated feedback."
+  "pathway_activity": {
+    "reference": {
+      "entry_full": {
+        "records": 18,
+        "distinct_event_digests": 9,
+        "seed_grid_pairs": [
+          [
+            20261219,
+            0.025
+          ],
+          [
+            20261219,
+            0.05
+          ],
+          [
+            20261219,
+            0.1
+          ]
+        ],
+        "limits": {
+          "positive_weight": [
+            49,
+            49
+          ],
+          "source_spiking_paths": [
+            30,
+            30
+          ],
+          "eligible_paths": [
+            30,
+            30
+          ],
+          "released_by_stop_paths": [
+            26,
+            26
+          ],
+          "active_paths": [
+            23,
+            23
+          ],
+          "used_edges": [
+            14317,
+            14389
+          ],
+          "positive_contacts": [
+            14495,
+            14594
+          ],
+          "pending_contacts": [
+            4919,
+            5053
+          ]
+        }
+      },
+      "entry_window": {
+        "records": 18,
+        "distinct_event_digests": 9,
+        "seed_grid_pairs": [
+          [
+            20261219,
+            0.025
+          ],
+          [
+            20261219,
+            0.05
+          ],
+          [
+            20261219,
+            0.1
+          ]
+        ],
+        "limits": {
+          "positive_weight": [
+            49,
+            49
+          ],
+          "source_spiking_paths": [
+            30,
+            30
+          ],
+          "eligible_paths": [
+            30,
+            30
+          ],
+          "released_by_stop_paths": [
+            26,
+            26
+          ],
+          "active_paths": [
+            23,
+            23
+          ],
+          "used_edges": [
+            10905,
+            10985
+          ],
+          "positive_contacts": [
+            10905,
+            10985
+          ],
+          "pending_contacts": [
+            4919,
+            5053
+          ]
+        }
+      },
+      "intact_5s": {
+        "records": 7,
+        "distinct_event_digests": 7,
+        "seed_grid_pairs": [
+          [
+            20261219,
+            0.025
+          ],
+          [
+            20261219,
+            0.05
+          ],
+          [
+            20261219,
+            0.1
+          ],
+          [
+            20261220,
+            0.1
+          ],
+          [
+            20261221,
+            0.1
+          ],
+          [
+            20261222,
+            0.1
+          ],
+          [
+            20261223,
+            0.1
+          ]
+        ],
+        "limits": {
+          "positive_weight": [
+            49,
+            49
+          ],
+          "source_spiking_paths": [
+            49,
+            49
+          ],
+          "eligible_paths": [
+            49,
+            49
+          ],
+          "released_by_stop_paths": [
+            48,
+            48
+          ],
+          "active_paths": [
+            48,
+            48
+          ],
+          "used_edges": [
+            65494,
+            65974
+          ],
+          "positive_contacts": [
+            10204932,
+            10795480
+          ],
+          "pending_contacts": [
+            3675,
+            7834
+          ]
+        }
+      }
+    },
+    "window_counts": {
+      "cut_driven": 39,
+      "cut_rest": 39,
+      "other_intact_driven": 3,
+      "intact_5s": 7,
+      "other_intact_rest": 10,
+      "motor_cut": 12,
+      "motor_intact": 6,
+      "entry_full": 18,
+      "entry_window": 18,
+      "exchange_override": 48
+    },
+    "comparisons": 1800,
+    "max_scaled": 4.245347572313253e-16,
+    "unused_intact_ids": [
+      19,
+      44
+    ],
+    "legacy_proxy": 0,
+    "external_encoders": [
+      "Ia",
+      "Skin"
+    ],
+    "no_incoming": [
+      "Golgi_L",
+      "Ia",
+      "Skin"
+    ],
+    "window_note": "Release and source counts run through stop. Only arrivals in [start,stop) count for usage.",
+    "history_note": "The 5 s intact files are archived engineering runs, not runs of the revised solver.",
+    "addressing_note": "Edges are address rows. Distinct receptor rows can share the same source-target pair."
+  },
+  "activity_scope": "Cycle 12 activity reused after exact entry and pathway matches. Long runs remain historical.",
+  "supporting": [
+    {
+      "path": "cycle_13/history/backend_inventory.json",
+      "bytes": 54873,
+      "sha256": "c55b43d9fd30c43079d19723d6e2caf677687a145ee99653002f5b7eab3560bd"
+    },
+    {
+      "path": "cycle_13/entry_01/backend.npz",
+      "bytes": 264776,
+      "sha256": "c13dc0bb388a697eb3943a369ca044ba1fef40364eac8ad3d536b21f5ae0dc93"
+    },
+    {
+      "path": "cycle_13/entry_check_01/receipt.json",
+      "bytes": 7586,
+      "sha256": "409e1873d14e28f3dc62de2291c4c7b3f99b4b77b107496a50a9ffb701ec8f8e"
+    },
+    {
+      "path": "cycle_13/entry_check_01/pathways.csv",
+      "bytes": 3529,
+      "sha256": "75a3ed1ed861bac16a1083ac80417edd9f90ee3e5e1f23ac87ad89b40c6540d8"
+    },
+    {
+      "path": "cycle_13/entry_check_01/arrivals.csv",
+      "bytes": 66610,
+      "sha256": "5fcf88c68caff2867a2ca71d297930f98af2a3a319033842e83a16ba7e8ae20e"
+    },
+    {
+      "path": "cycle_13/entry_compare_01/raw.csv",
+      "bytes": 61556,
+      "sha256": "cab6800a6b8520042c34c6ec4a416b85531a09e30dbb7718b29474cc7756c0e4"
+    },
+    {
+      "path": "cycle_13/io_cross_01/receipt.json",
+      "bytes": 8456,
+      "sha256": "b7c85fff710c882ffd6c05df39adb705227fec22a1a55f732d63af2bf0e6b860"
+    },
+    {
+      "path": "cycle_13/mf_grid_check_01/receipt.json",
+      "bytes": 7325,
+      "sha256": "92a87fcef102c6ebfcd19beb0007429a4cd2e002539eea425122d905dc4ec2be"
+    },
+    {
+      "path": "cycle_13/flow_check_01/receipt.json",
+      "bytes": 6952,
+      "sha256": "ebf9cae73ca56cc1a3fc31696dc21cb508eef4f3a4ca473bdd4ba166aeacd163"
+    },
+    {
+      "path": "cycle_12/inventory_01/pathways.csv",
+      "bytes": 18716,
+      "sha256": "caa7fa2dd3caf1eb34ecdd9e3af860d72fb56ab74ba1614da63936fabfaa4ea3"
+    },
+    {
+      "path": "cycle_12/inventory_01/populations.csv",
+      "bytes": 4150,
+      "sha256": "e8e487177e4f6602c2a321dcc8a7fdb6ad1c936d7a5ce59fa51e7ed937d75a75"
+    },
+    {
+      "path": "cycle_12/inventory_01/windows.csv",
+      "bytes": 80748,
+      "sha256": "1172db5adedef9f8b94a945719c0d3e6c7a7fa2fa7d5026181f90c189e25f375"
+    },
+    {
+      "path": "cycle_12/path_01/paths.csv",
+      "bytes": 3321634,
+      "sha256": "f2291300a65036116ec64b90cd0135ebbdb41732ae6d6371767b0bdd203b7aab"
+    },
+    {
+      "path": "cycle_12/path_01/receipt.json",
+      "bytes": 7505,
+      "sha256": "587e9403f9044346172c4d029af91fba60a30c01873fa362217000cd2672971f"
+    }
+  ]
 }

@@ -1503,18 +1503,34 @@
     }
   ],
   "maintenance": {
-    "assembly_base": "2dbb4de735d74628487a1ab2f7ef6c42dcfaeb80",
+    "cycle": 13,
+    "assembly_base": "8ab91779049b1296f61899061846aab655224c5f",
+    "prior_aliases": {
+      "path": "cycle_13/history/SHA256SUMS",
+      "bytes": 534,
+      "sha256": "85b06fac0c583de17893fb6890994951f328300a6fcbe21f7f4a4dd4e1655dd4"
+    },
     "evidence_label": "engineering",
     "biological_validation": false,
-    "origin_and_counts": {
+    "prior_occupancy": {
       "path": "cycle_12/inventory_01/receipt.json",
       "bytes": 11648,
       "sha256": "11ed5c43c39a135cb7e549bc1040c1c5ca8cc4d989e84f44790807d3f96dde43"
     },
-    "prior_aliases": {
-      "path": "cycle_12/history/SHA256SUMS",
-      "bytes": 534,
-      "sha256": "a4da81fc7d1fcf9db4994f51cba38fe1e6255ffa0493537c8021dba4ee6caaa2"
+    "current_version_comparison": {
+      "path": "cycle_13/entry_compare_01/receipt.json",
+      "bytes": 8707,
+      "sha256": "52fa47cb36661808fcb2f564006fdaea16b26ac46274b98334f4ca27e99019b9"
+    },
+    "figures": {
+      "path": "cycle_13/figure_index.md",
+      "bytes": 7612,
+      "sha256": "1964487e743636b4f2ec7192c4e082dc92ebae0417d2b3e244c4b3e4e3643f4f"
+    },
+    "protocol": {
+      "path": "cycle_13/maintenance_protocol.md",
+      "bytes": 3547,
+      "sha256": "b98987beade99e04b36edca60c29aab04aaab7b437bc0adba0cad3f9127fca23"
     }
   },
   "archived_original": {
@@ -1656,5 +1672,293 @@
         "sha256": "892fb7bc088dc733778e42f7298f12b0087d632a54baaa2133ec9788132e666d"
       }
     ]
-  }
+  },
+  "previous_entry": {
+    "path": "cycle_13/history/mechanism_exchange_receipt.json",
+    "bytes": 59227,
+    "sha256": "8d3aa9d91b2512ab4309cae14eeb71d58f8e616a6a7846252770bd214f244b8e"
+  },
+  "current_version_reruns": 0,
+  "active_route_controls": {
+    "label": "Synthetic active-minus-sham comparisons, separate from the four-state exchange",
+    "seed": 20261219,
+    "mode": "MP",
+    "settings": 6,
+    "original_archives": 18,
+    "additional_archives": 8,
+    "reused": 10,
+    "legacy_sham_events_only": 2,
+    "external_event_bin_us": 100,
+    "stop_ms": 2180,
+    "start_ms": [
+      2000,
+      2120.5
+    ],
+    "spike_intervals": "(start,stop]",
+    "contact_intervals": "[start,stop)",
+    "original_clock": {
+      "direct_pattern": {
+        "observed": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "n_supported": 2,
+        "n_undefined": 0,
+        "stable": false
+      },
+      "mf_fixed_pattern": {
+        "observed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "n_supported": 6,
+        "n_undefined": 0,
+        "stable": true
+      },
+      "mf_across_pattern": {
+        "observed": [
+          true,
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "n_supported": 4,
+        "n_undefined": 0,
+        "stable": false
+      }
+    },
+    "fixed_clock": {
+      "direct_pattern": {
+        "n_supported": 2,
+        "n_undefined": 0,
+        "stable": false,
+        "observed": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          true
+        ]
+      },
+      "mf_fixed_pattern": {
+        "n_supported": 6,
+        "n_undefined": 0,
+        "stable": true,
+        "observed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "mf_across_pattern": {
+        "n_supported": 4,
+        "n_undefined": 0,
+        "stable": false,
+        "observed": [
+          true,
+          true,
+          false,
+          true,
+          false,
+          true
+        ]
+      },
+      "mf_both_neural": {
+        "n_supported": 4,
+        "n_undefined": 0,
+        "stable": false,
+        "observed": [
+          true,
+          true,
+          false,
+          true,
+          false,
+          true
+        ]
+      },
+      "mf_both_fixed100": {
+        "n_supported": 4,
+        "n_undefined": 0,
+        "stable": false,
+        "observed": [
+          true,
+          true,
+          false,
+          true,
+          false,
+          true
+        ]
+      }
+    },
+    "common_gids_across_both_clocks": {
+      "direct": 39,
+      "mf": 43
+    },
+    "changed_event_lists": {
+      "all": 8,
+      "lat": 8,
+      "vl": 8
+    },
+    "biological_validation": false,
+    "numerical_convergence": false,
+    "causal_identification": false,
+    "pressure_calibrated": false,
+    "evidence": [
+      {
+        "path": "cycle_13/fixed_route_clock_protocol.md",
+        "bytes": 3838,
+        "sha256": "61a2e3699b92731d5d090fa25bed8cfa812cd37583d98034e32769297b68118b"
+      },
+      {
+        "path": "cycle_13/fixed_clock_01/receipt.json",
+        "bytes": 10506,
+        "sha256": "7d0a74896593663656b8127c27725bb97046a9d9891b8fb3117e581d33e80c39"
+      },
+      {
+        "path": "cycle_13/route_grid_check_01/patterns.csv",
+        "bytes": 1004,
+        "sha256": "65b3ab742071719de2a1c5f57e9f43b66db2ad25c3ffb664715c4524c8e3e286"
+      },
+      {
+        "path": "cycle_13/fixed_clock_check_01/receipt.json",
+        "bytes": 9002,
+        "sha256": "40f9cf528a848895fa3a26944018abd2411b33c03bf7fea8912dca5ab3ffed70"
+      },
+      {
+        "path": "cycle_13/fixed_clock_check_01/event_changes.csv",
+        "bytes": 3915,
+        "sha256": "b3a53766bca8b0a368aaafb9de20f29365fd78c6ab293524a756eff687a6dcb6"
+      },
+      {
+        "path": "cycle_13/fixed_clock_check_01/lat_gids.json",
+        "bytes": 36915,
+        "sha256": "88be82cc7e4376cca523164f8035550e914f8436a2d6897392443b44970ac04e"
+      },
+      {
+        "path": "cycle_13/fixed_clock_check_01/clock_contrasts.csv",
+        "bytes": 8632,
+        "sha256": "f3b6cacb49735892485e7bb5c8e91e78fb76f5562635d40b6b6b064f2de49560"
+      },
+      {
+        "path": "cycle_13/fixed_clock_check_01/patterns.csv",
+        "bytes": 1711,
+        "sha256": "67bf348da8a302c56c2596a946907d4eac2e511c8b0c2c76ecc84255dce5317b"
+      },
+      {
+        "path": "cycle_13/fixed_clock_peer/REPORT_zh.md",
+        "bytes": 6727,
+        "sha256": "52b2dac47f4c79fe8a097a3bfb943c4104e258a2a5af201351538b6e0414aa30"
+      },
+      {
+        "path": "cycle_13/fixed_clock_peer/SHA256SUMS",
+        "bytes": 2321,
+        "sha256": "f6a0a9c5a1a6430a35aa3c1dd247cf6bfe83a18f1bffd1ef0528e30e56a78dd8"
+      },
+      {
+        "path": "cycle_13/fixed_clock_compare_01/receipt.json",
+        "bytes": 6824,
+        "sha256": "ddee351c4e4126874f33b15d20fe64e969d2c9d7887ca10028fff1aaa66902dc"
+      },
+      {
+        "path": "cycle_13/fixed_clock_compare_01/split.csv",
+        "bytes": 5627,
+        "sha256": "9909748466a2d4284a8f6a001dd411c960a267be284922c934649edbfecd6139"
+      },
+      {
+        "path": "cycle_13/fixed_clock_compare_01/omit_one.csv",
+        "bytes": 1087,
+        "sha256": "fcba4b92cfbc2720dc4f3e7ee20f14680cdb9efa2d011951abd51048d681a7cb"
+      },
+      {
+        "path": "cycle_13/fixed_clock_figure_02/clock.pdf",
+        "bytes": 56430,
+        "sha256": "34d536c170012c47b4da8091586e0e2ffb3ee9701a116e2c2df90ef80d3edd30"
+      },
+      {
+        "path": "cycle_13/fixed_clock_vector_02/receipt.json",
+        "bytes": 7884,
+        "sha256": "fbc2df19619a40ad9981326d10b3b33bb1b853c8b5f6e8e66f94db1313ffaf9b"
+      },
+      {
+        "path": "cycle_13/logs/fixed_clock_vector_01.txt",
+        "bytes": 992,
+        "sha256": "cc6430ba64577c05dabf50bc9b3cdb01368c30bc44de5195e3d6a6022da76dfc"
+      }
+    ]
+  },
+  "contrast_audit": {
+    "archived_sign_differences": 0,
+    "archived_threshold_flags_changed": 0,
+    "cells_figure": {
+      "rows": 60,
+      "maximum_plotted_error": 5.551115123125783e-17,
+      "maximum_joint_error": 2.636779683484747e-16,
+      "maximum_joint_state_error": 2.220446049250313e-16,
+      "chart_sign_changes": 0,
+      "displayed_sign_changes": 0,
+      "joint_sign_changes": 0
+    },
+    "general_sign_safety": false,
+    "two_cell_null_false_reversal": true,
+    "endpoint_fix_in_snapshot": false,
+    "scope": "Archived means and plotted points only. The sequential sum can report a false sign on an exact null.",
+    "evidence": [
+      {
+        "path": "cycle_13/interaction_review_protocol.md",
+        "bytes": 2031,
+        "sha256": "35ced84bacde5c1dbfd86f18e2eeb21c95f891c6c37e4a84dd179926186f4f00"
+      },
+      {
+        "path": "cycle_13/interaction_review_01/receipt.json",
+        "bytes": 8427,
+        "sha256": "2f36f78e4dd435bdf6579861ef9cfa20c987692b9721d41be7d1900cd5260c50"
+      },
+      {
+        "path": "cycle_13/interaction_review_01/chart.csv",
+        "bytes": 9777,
+        "sha256": "181ea1331b65f81c6f314f4cd668a6e90ca09e68b39f80977d066fb0ee68114e"
+      },
+      {
+        "path": "cycle_13/logs/interaction_pair_01.txt",
+        "bytes": 885,
+        "sha256": "3b5785e117350d461b78b9f10e0bf0d26e8a802987c326332ce572b632b5fe57"
+      }
+    ]
+  },
+  "support_figure": [
+    {
+      "path": "cycle_13/figures_01/support/support.pdf",
+      "bytes": 54033,
+      "sha256": "f79d8e577d3267f89fdc57c7769263a568e50bb2cba748925d01c9eaec43b57d"
+    },
+    {
+      "path": "cycle_13/figures_01/support/interactions.csv",
+      "bytes": 8037,
+      "sha256": "32b37b188c2e502fbf240e59de4332dbf4c6b10d6e3232fa25ce2a4a69603a02"
+    },
+    {
+      "path": "cycle_13/figures_01/support/support.csv",
+      "bytes": 3551,
+      "sha256": "d5515f07df9d402a26373cfc74635b75de06808ed33b9056ef727775e71a8ebb"
+    },
+    {
+      "path": "cycle_13/vector_01/receipt.json",
+      "bytes": 14689,
+      "sha256": "5b5ae7a29db4e61fc6ad909315ed07692e67ede497f21d9e200f1eb53ff185ce"
+    }
+  ]
 }
