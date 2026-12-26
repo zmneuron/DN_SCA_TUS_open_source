@@ -1,0 +1,9 @@
+mode,split,owner,sample,predicted,observed,absolute_error,partition_mae
+threshold-run-clamp/4,final_confirmatory,CLAMP-MOUSE-2,fixture-2-2,2.0,3.0,1.0,1.0
+threshold-run-clamp/4,final_confirmatory,CLAMP-MOUSE-3,fixture-3-2,2.0,3.0,1.0,1.0
+threshold-run-clamp/4,held_out,CLAMP-MOUSE-1,fixture-1-2,2.0,3.0,1.0,1.0
+threshold-run-clamp/4,held_out,CLAMP-MOUSE-0,fixture-0-2,2.0,3.0,1.0,1.0
+declared-summaries/2,held_out,BLIND-1,source-1-5,7.0,0.0,7.0,4.0
+declared-summaries/2,held_out,BLIND-0,source-0-5,5.0,4.0,1.0,4.0
+declared-summaries/2,final_confirmatory,BLIND-3,source-3-5,11.0,1.0,10.0,8.0
+declared-summaries/2,final_confirmatory,BLIND-2,source-2-5,9.0,3.0,6.0,8.0
