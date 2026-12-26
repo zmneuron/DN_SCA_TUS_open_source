@@ -161,8 +161,9 @@ def complete_scores(events, h, start_ms, stop_ms, n=2576):
     table["active_fraction"] = (table["spike_count"] > 0).astype(float)
     table["long_pause_fraction"] = pf = np.full(n, np.nan)
     table["long_pause_time_fraction"] = pt = np.full(n, np.nan)
-    limit = int(Fraction(100) // Fraction(str(h)))
-    if b - a > limit:
+    step = Fraction(str(h))
+    limit = int(Fraction(100) // step)
+    if (b - (a + 1)) * step > 100:
         t, gids = events.T
         keep = (t > a) & (t <= b)
         prev = np.full(n, -1, dtype=int)

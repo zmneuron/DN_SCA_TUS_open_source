@@ -1,0 +1,255 @@
+........................FFFFFFFFFFFFFFFFFFFFFFFF........................ [ 97%]
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+______ test_observable_gap_requires_two_observed_endpoints[1-0-0.1-cell] _______
+tests/unit/test_full_network_window_geometry.py:44: in test_observable_gap_requires_two_observed_endpoints
+    assert r["n"] == (2 if offset==2 else 0)
+E   assert 2 == 0
+_____ test_observable_gap_requires_two_observed_endpoints[1-0-0.1-rescore] _____
+tests/unit/test_full_network_window_geometry.py:53: in test_observable_gap_requires_two_observed_endpoints
+    np.testing.assert_array_equal(cells[k],expected)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   x and y nan location mismatch:
+E    x: array([ 0.,  0., nan, nan])
+E    y: array([nan, nan, nan, nan])
+___ test_observable_gap_requires_two_observed_endpoints[1-0-0.1-population] ____
+tests/unit/test_full_network_window_geometry.py:53: in test_observable_gap_requires_two_observed_endpoints
+    np.testing.assert_array_equal(cells[k],expected)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   x and y nan location mismatch:
+E    x: array([ 0.,  0., nan, nan])
+E    y: array([nan, nan, nan, nan])
+______ test_observable_gap_requires_two_observed_endpoints[1-0-0.05-cell] ______
+tests/unit/test_full_network_window_geometry.py:44: in test_observable_gap_requires_two_observed_endpoints
+    assert r["n"] == (2 if offset==2 else 0)
+E   assert 2 == 0
+____ test_observable_gap_requires_two_observed_endpoints[1-0-0.05-rescore] _____
+tests/unit/test_full_network_window_geometry.py:53: in test_observable_gap_requires_two_observed_endpoints
+    np.testing.assert_array_equal(cells[k],expected)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   x and y nan location mismatch:
+E    x: array([ 0.,  0., nan, nan])
+E    y: array([nan, nan, nan, nan])
+___ test_observable_gap_requires_two_observed_endpoints[1-0-0.05-population] ___
+tests/unit/test_full_network_window_geometry.py:53: in test_observable_gap_requires_two_observed_endpoints
+    np.testing.assert_array_equal(cells[k],expected)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   x and y nan location mismatch:
+E    x: array([ 0.,  0., nan, nan])
+E    y: array([nan, nan, nan, nan])
+_____ test_observable_gap_requires_two_observed_endpoints[1-0-0.025-cell] ______
+tests/unit/test_full_network_window_geometry.py:44: in test_observable_gap_requires_two_observed_endpoints
+    assert r["n"] == (2 if offset==2 else 0)
+E   assert 2 == 0
+____ test_observable_gap_requires_two_observed_endpoints[1-0-0.025-rescore] ____
+tests/unit/test_full_network_window_geometry.py:53: in test_observable_gap_requires_two_observed_endpoints
+    np.testing.assert_array_equal(cells[k],expected)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   x and y nan location mismatch:
+E    x: array([ 0.,  0., nan, nan])
+E    y: array([nan, nan, nan, nan])
+__ test_observable_gap_requires_two_observed_endpoints[1-0-0.025-population] ___
+tests/unit/test_full_network_window_geometry.py:53: in test_observable_gap_requires_two_observed_endpoints
+    np.testing.assert_array_equal(cells[k],expected)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   x and y nan location mismatch:
+E    x: array([ 0.,  0., nan, nan])
+E    y: array([nan, nan, nan, nan])
+______ test_observable_gap_requires_two_observed_endpoints[1-0-0.06-cell] ______
+tests/unit/test_full_network_window_geometry.py:44: in test_observable_gap_requires_two_observed_endpoints
+    assert r["n"] == (2 if offset==2 else 0)
+E   assert 2 == 0
+____ test_observable_gap_requires_two_observed_endpoints[1-0-0.06-rescore] _____
+tests/unit/test_full_network_window_geometry.py:53: in test_observable_gap_requires_two_observed_endpoints
+    np.testing.assert_array_equal(cells[k],expected)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   x and y nan location mismatch:
+E    x: array([ 0.,  0., nan, nan])
+E    y: array([nan, nan, nan, nan])
+___ test_observable_gap_requires_two_observed_endpoints[1-0-0.06-population] ___
+tests/unit/test_full_network_window_geometry.py:53: in test_observable_gap_requires_two_observed_endpoints
+    np.testing.assert_array_equal(cells[k],expected)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   x and y nan location mismatch:
+E    x: array([ 0.,  0., nan, nan])
+E    y: array([nan, nan, nan, nan])
+_____ test_observable_gap_requires_two_observed_endpoints[1-173-0.1-cell] ______
+tests/unit/test_full_network_window_geometry.py:44: in test_observable_gap_requires_two_observed_endpoints
+    assert r["n"] == (2 if offset==2 else 0)
+E   assert 2 == 0
+____ test_observable_gap_requires_two_observed_endpoints[1-173-0.1-rescore] ____
+tests/unit/test_full_network_window_geometry.py:53: in test_observable_gap_requires_two_observed_endpoints
+    np.testing.assert_array_equal(cells[k],expected)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   x and y nan location mismatch:
+E    x: array([ 0.,  0., nan, nan])
+E    y: array([nan, nan, nan, nan])
+__ test_observable_gap_requires_two_observed_endpoints[1-173-0.1-population] ___
+tests/unit/test_full_network_window_geometry.py:53: in test_observable_gap_requires_two_observed_endpoints
+    np.testing.assert_array_equal(cells[k],expected)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   x and y nan location mismatch:
+E    x: array([ 0.,  0., nan, nan])
+E    y: array([nan, nan, nan, nan])
+_____ test_observable_gap_requires_two_observed_endpoints[1-173-0.05-cell] _____
+tests/unit/test_full_network_window_geometry.py:44: in test_observable_gap_requires_two_observed_endpoints
+    assert r["n"] == (2 if offset==2 else 0)
+E   assert 2 == 0
+___ test_observable_gap_requires_two_observed_endpoints[1-173-0.05-rescore] ____
+tests/unit/test_full_network_window_geometry.py:53: in test_observable_gap_requires_two_observed_endpoints
+    np.testing.assert_array_equal(cells[k],expected)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   x and y nan location mismatch:
+E    x: array([ 0.,  0., nan, nan])
+E    y: array([nan, nan, nan, nan])
+__ test_observable_gap_requires_two_observed_endpoints[1-173-0.05-population] __
+tests/unit/test_full_network_window_geometry.py:53: in test_observable_gap_requires_two_observed_endpoints
+    np.testing.assert_array_equal(cells[k],expected)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   x and y nan location mismatch:
+E    x: array([ 0.,  0., nan, nan])
+E    y: array([nan, nan, nan, nan])
+____ test_observable_gap_requires_two_observed_endpoints[1-173-0.025-cell] _____
+tests/unit/test_full_network_window_geometry.py:44: in test_observable_gap_requires_two_observed_endpoints
+    assert r["n"] == (2 if offset==2 else 0)
+E   assert 2 == 0
+___ test_observable_gap_requires_two_observed_endpoints[1-173-0.025-rescore] ___
+tests/unit/test_full_network_window_geometry.py:53: in test_observable_gap_requires_two_observed_endpoints
+    np.testing.assert_array_equal(cells[k],expected)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   x and y nan location mismatch:
+E    x: array([ 0.,  0., nan, nan])
+E    y: array([nan, nan, nan, nan])
+_ test_observable_gap_requires_two_observed_endpoints[1-173-0.025-population] __
+tests/unit/test_full_network_window_geometry.py:53: in test_observable_gap_requires_two_observed_endpoints
+    np.testing.assert_array_equal(cells[k],expected)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   x and y nan location mismatch:
+E    x: array([ 0.,  0., nan, nan])
+E    y: array([nan, nan, nan, nan])
+_____ test_observable_gap_requires_two_observed_endpoints[1-173-0.06-cell] _____
+tests/unit/test_full_network_window_geometry.py:44: in test_observable_gap_requires_two_observed_endpoints
+    assert r["n"] == (2 if offset==2 else 0)
+E   assert 2 == 0
+___ test_observable_gap_requires_two_observed_endpoints[1-173-0.06-rescore] ____
+tests/unit/test_full_network_window_geometry.py:53: in test_observable_gap_requires_two_observed_endpoints
+    np.testing.assert_array_equal(cells[k],expected)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   x and y nan location mismatch:
+E    x: array([ 0.,  0., nan, nan])
+E    y: array([nan, nan, nan, nan])
+__ test_observable_gap_requires_two_observed_endpoints[1-173-0.06-population] __
+tests/unit/test_full_network_window_geometry.py:53: in test_observable_gap_requires_two_observed_endpoints
+    np.testing.assert_array_equal(cells[k],expected)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/contextlib.py:79: in inner
+    return func(*args, **kwds)
+E   AssertionError: 
+E   Arrays are not equal
+E   
+E   x and y nan location mismatch:
+E    x: array([ 0.,  0., nan, nan])
+E    y: array([nan, nan, nan, nan])
+_____________ test_one_tick_public_exchange_includes_ports[False] ______________
+tests/unit/test_full_network_window_geometry.py:62: in test_one_tick_public_exchange_includes_ports
+    report, raws = four_network_exchange_raw(build_default_manifest(),
+src/dn_sca_tus/full_network/mechanism.py:214: in four_network_exchange_raw
+    cells[name].update(port_endpoints(raw["port_stats"],roster(raw),dt_ms,duration_ms-start_ms))
+src/dn_sca_tus/full_network/ports.py:38: in port_endpoints
+    raise ValueError("invalid native port observation")
+E   ValueError: invalid native port observation
+______________ test_one_tick_public_exchange_includes_ports[True] ______________
+tests/unit/test_full_network_window_geometry.py:62: in test_one_tick_public_exchange_includes_ports
+    report, raws = four_network_exchange_raw(build_default_manifest(),
+src/dn_sca_tus/full_network/mechanism.py:214: in four_network_exchange_raw
+    cells[name].update(port_endpoints(raw["port_stats"],roster(raw),dt_ms,duration_ms-start_ms))
+src/dn_sca_tus/full_network/ports.py:38: in port_endpoints
+    raise ValueError("invalid native port observation")
+E   ValueError: invalid native port observation
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_window_geometry.py::test_observable_gap_requires_two_observed_endpoints[1-0-0.1-cell]
+FAILED tests/unit/test_full_network_window_geometry.py::test_observable_gap_requires_two_observed_endpoints[1-0-0.1-rescore]
+FAILED tests/unit/test_full_network_window_geometry.py::test_observable_gap_requires_two_observed_endpoints[1-0-0.1-population]
+FAILED tests/unit/test_full_network_window_geometry.py::test_observable_gap_requires_two_observed_endpoints[1-0-0.05-cell]
+FAILED tests/unit/test_full_network_window_geometry.py::test_observable_gap_requires_two_observed_endpoints[1-0-0.05-rescore]
+FAILED tests/unit/test_full_network_window_geometry.py::test_observable_gap_requires_two_observed_endpoints[1-0-0.05-population]
+FAILED tests/unit/test_full_network_window_geometry.py::test_observable_gap_requires_two_observed_endpoints[1-0-0.025-cell]
+FAILED tests/unit/test_full_network_window_geometry.py::test_observable_gap_requires_two_observed_endpoints[1-0-0.025-rescore]
+FAILED tests/unit/test_full_network_window_geometry.py::test_observable_gap_requires_two_observed_endpoints[1-0-0.025-population]
+FAILED tests/unit/test_full_network_window_geometry.py::test_observable_gap_requires_two_observed_endpoints[1-0-0.06-cell]
+FAILED tests/unit/test_full_network_window_geometry.py::test_observable_gap_requires_two_observed_endpoints[1-0-0.06-rescore]
+FAILED tests/unit/test_full_network_window_geometry.py::test_observable_gap_requires_two_observed_endpoints[1-0-0.06-population]
+FAILED tests/unit/test_full_network_window_geometry.py::test_observable_gap_requires_two_observed_endpoints[1-173-0.1-cell]
+FAILED tests/unit/test_full_network_window_geometry.py::test_observable_gap_requires_two_observed_endpoints[1-173-0.1-rescore]
+FAILED tests/unit/test_full_network_window_geometry.py::test_observable_gap_requires_two_observed_endpoints[1-173-0.1-population]
+FAILED tests/unit/test_full_network_window_geometry.py::test_observable_gap_requires_two_observed_endpoints[1-173-0.05-cell]
+FAILED tests/unit/test_full_network_window_geometry.py::test_observable_gap_requires_two_observed_endpoints[1-173-0.05-rescore]
+FAILED tests/unit/test_full_network_window_geometry.py::test_observable_gap_requires_two_observed_endpoints[1-173-0.05-population]
+FAILED tests/unit/test_full_network_window_geometry.py::test_observable_gap_requires_two_observed_endpoints[1-173-0.025-cell]
+FAILED tests/unit/test_full_network_window_geometry.py::test_observable_gap_requires_two_observed_endpoints[1-173-0.025-rescore]
+FAILED tests/unit/test_full_network_window_geometry.py::test_observable_gap_requires_two_observed_endpoints[1-173-0.025-population]
+FAILED tests/unit/test_full_network_window_geometry.py::test_observable_gap_requires_two_observed_endpoints[1-173-0.06-cell]
+FAILED tests/unit/test_full_network_window_geometry.py::test_observable_gap_requires_two_observed_endpoints[1-173-0.06-rescore]
+FAILED tests/unit/test_full_network_window_geometry.py::test_observable_gap_requires_two_observed_endpoints[1-173-0.06-population]
+FAILED tests/unit/test_full_network_window_geometry.py::test_one_tick_public_exchange_includes_ports[False]
+FAILED tests/unit/test_full_network_window_geometry.py::test_one_tick_public_exchange_includes_ports[True]
+26 failed, 48 passed in 4.28s

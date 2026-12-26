@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+from fractions import Fraction
 from hashlib import sha256
 from math import fsum, sqrt, isnan, isfinite
 import json
@@ -36,8 +37,9 @@ def find_endpoints(train, first, last, dt):
                     fsum(2*abs(r-l)/(r+l) for l,r in zip(isi,isi[1:]))/(len(isi)-1)])
     else:
         out.extend([missing,missing])
-    if isi and (last-first)*dt>100:
-        long=[gap for gap in isi if gap*dt>100]
+    h = Fraction(str(dt))
+    if isi and (last-first-1)*h>100:
+        long=[gap for gap in isi if gap*h>100]
         out.extend([len(long)/len(isi),sum(long)/sum(isi)])
     else:
         out.extend([missing,missing])

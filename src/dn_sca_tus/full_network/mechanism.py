@@ -9,12 +9,13 @@ identify which mechanism is biologically true without independent data.
 """
 
 from dataclasses import asdict, dataclass
+from fractions import Fraction
 from typing import Mapping
 
 import numpy as np
 
 from .contrast_math import BASIS
-from .runner import FullNetworkRunner, DiseaseProfile
+from .runner import FullNetworkRunner, DiseaseProfile, _declared_ticks
 from .endpoints import SPIKE_METRICS, cell_endpoints, decompose_cells, roster, summarize_cells
 from .spec import FullNetworkManifest
 from .tus import AcousticExposure
@@ -181,6 +182,11 @@ def four_network_exchange_raw(
             or not isinstance(readout_sample, str) or readout_sample not in ("common", "all")):
         raise ValueError("choose a registered readout population and common or all sample")
     declarations=exchange_origin.declare(comparison_mode,disease_input,tus_input)
+    end = _declared_ticks(duration_ms, dt_ms)
+    start = _declared_ticks(start_ms, dt_ms) if start_ms else 0
+    if start >= end:
+        raise ValueError("exchange observation window must contain at least one tick")
+    window_ms = float((end - start) * Fraction(str(dt_ms)))
     states = {
         "DD": NetworkState("DD", disease_input.pathway_overrides, disease_intrinsic,
                            disease_input.tus_route, disease_input.exposure, disease_input.tus_gain_nS_per_pa,disease_input.current_drive),
@@ -211,8 +217,8 @@ def four_network_exchange_raw(
         raws[name]=raw
         cells[name]=cell_endpoints(raw,start_ms)
         if record_inputs:
-            cells[name].update(port_endpoints(raw["port_stats"],roster(raw),dt_ms,duration_ms-start_ms))
-            cells[name].update(source_endpoints(raw["port_sources"],roster(raw),dt_ms,duration_ms-start_ms))
+            cells[name].update(port_endpoints(raw["port_stats"],roster(raw),dt_ms,window_ms))
+            cells[name].update(source_endpoints(raw["port_sources"],roster(raw),dt_ms,window_ms))
         summaries=summarize_cells(cells[name],roster(raw))
         population_readouts[name]={p:v for p,v in summaries.items() if p!="total"}
     if len({r["graph"]["topology_sha256"] for r in receipts.values()})!=1:

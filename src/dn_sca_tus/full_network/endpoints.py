@@ -73,7 +73,8 @@ def cell_endpoints(raw: Mapping, start_ms: float=0., stop_ms: float | None=None)
         raise ValueError("duplicate spike tick for a cell")
     keep=(ticks>start)&(ticks<=stop)
     t,g=ticks[keep],gids[keep]
-    span=(stop-start)*dt
+    tick_ms = Fraction(str(dt))
+    span = float((stop-start) * tick_ms)
     count=np.bincount(g,minlength=n)
     same=g[1:]==g[:-1]
     gaps=np.diff(t)[same]
@@ -91,9 +92,10 @@ def cell_endpoints(raw: Mapping, start_ms: float=0., stop_ms: float | None=None)
                         minlength=n)
     cv2=_divide(cv2_sum,intervals-1,intervals>1)
     # Compare integer ticks to an exact rational limit even when dt does not divide 100 ms.
-    limit=int(Fraction(PAUSE_THRESHOLD_MS)//Fraction(str(dt)))
+    limit=int(Fraction(PAUSE_THRESHOLD_MS)//tick_ms)
     long=gaps>limit
-    observable=(intervals>0)&((stop-start)>limit)
+    # With the left edge excluded, the earliest spike is at start + 1.
+    observable=(intervals>0)&((stop-start-1)>limit)
     return {"spike_count":count,"firing_rate_hz":count*1000./span,
             "active_fraction":(count>0).astype(float),"isi_cv":cv,"cv2":cv2,
             "long_pause_fraction":_divide(sums(long),intervals,observable),
