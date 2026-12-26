@@ -1,0 +1,19 @@
+euler_100_sham 224051 shared
+euler_100_direct 224070 shared
+euler_100_mf 225053 shared
+euler_050_sham 224067 shared
+euler_050_direct 224075 new
+euler_050_mf 225007 new
+euler_025_sham 224003 shared
+euler_025_direct 224029 new
+euler_025_mf 224933 new
+exponential_midpoint_100_sham 223281 shared
+exponential_midpoint_100_direct 223315 shared
+exponential_midpoint_100_mf 224159 shared
+exponential_midpoint_050_sham 223715 shared
+exponential_midpoint_050_direct 223751 new
+exponential_midpoint_050_mf 224624 new
+exponential_midpoint_025_sham 223875 shared
+exponential_midpoint_025_direct 223870 new
+exponential_midpoint_025_mf 224783 new
+{'verification_passed': True, 'settings': 6, 'historical_euler_sham_controls': 2, 'new_checks': 8, 'reused': 10, 'simulations_in_check': 0, 'patterns': {'direct_pattern': {'n_supported': 2, 'n_undefined': 0, 'stable': False, 'observed': [True, False, False, False, False, True]}, 'mf_fixed_pattern': {'n_supported': 6, 'n_undefined': 0, 'stable': True, 'observed': [True, True, True, True, True, True]}, 'mf_across_pattern': {'n_supported': 4, 'n_undefined': 0, 'stable': False, 'observed': [True, True, False, True, False, True]}, 'mf_both_neural': {'n_supported': 4, 'n_undefined': 0, 'stable': False, 'observed': [True, True, False, True, False, True]}, 'mf_both_fixed100': {'n_supported': 4, 'n_undefined': 0, 'stable': False, 'observed': [True, True, False, True, False, True]}}, 'both_support': {'direct': 39, 'mf': 43}, 'checked_native_calls': 2340000, 'new_native_calls': 1560000, 'largest_flow_error': 2.3181492072609905e-16, 'largest_projection_error': 1.5487330552881373e-14, 'changed_out_of_eight': {'all': 8, 'lat': 8, 'vl': 8}, 'old_grid_previously_seen': True, 'numerical_convergence': False, 'biological_prediction': False}
