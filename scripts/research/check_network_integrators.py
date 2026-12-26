@@ -84,7 +84,9 @@ def score(events, h, n):
         if k>1:
             result[3,i]=math.sqrt((k*sum(t*t for t in gaps)-total*total)/(k*(k-1)))*k/total
             result[4,i]=math.fsum(2*abs(b-a)/(a+b) for a,b in zip(gaps,gaps[1:]))/(k-1)
-    return dict(zip(METRICS,result))
+    cells = dict(zip(METRICS,result))
+    cells["spike_count"] = np.asarray([len(train) for train in trains],dtype=np.int64)
+    return cells
 
 
 def projection(events, h, weights):

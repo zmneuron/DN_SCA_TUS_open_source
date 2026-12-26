@@ -12,6 +12,7 @@ from hashlib import sha256
 import numpy as np
 
 from .contrast_math import BASIS, STATES, cell_effects
+from .readout_checks import groups_checked, validate_cells
 from .refinement import CONTRASTS
 from .spec import finite
 
@@ -20,45 +21,10 @@ THRESHOLDS = (3, 11, 31)
 METRICS = ("isi_cv", "cv2")
 
 
-def _roster(groups):
-    if not isinstance(groups, Mapping) or "total" not in groups:
-        raise ValueError("need a full GID roster")
-    roster = {}
-    for name, value in groups.items():
-        ids = np.asarray(value)
-        if (not isinstance(name, str) or not name or np.ma.isMaskedArray(value) or ids.ndim != 1
-                or not ids.size or ids.dtype.kind not in "iu" or np.any(ids[1:] <= ids[:-1])):
-            raise ValueError("each population needs ordered, unique GIDs")
-        roster[name] = ids
-    n = len(roster["total"])
-    if n > 2**31 or not np.array_equal(roster["total"], np.arange(n)):
-        raise ValueError("total GIDs must be contiguous")
-    if len(roster)>1:
-        parts = np.concatenate([v for k,v in roster.items() if k!="total"])
-        if len(parts)!=n or not np.array_equal(np.sort(parts), np.arange(n)):
-            raise ValueError("named populations must partition the full roster")
-    return roster
-
-
-def _validate_state(state, n):
-    if not isinstance(state, Mapping):
-        raise ValueError("missing cell endpoints")
-    for metric in ("spike_count", *METRICS):
-        v = state.get(metric)
-        if (not isinstance(v, np.ndarray) or np.ma.isMaskedArray(v) or v.shape != (n,)
-                or v.dtype.kind not in "fiu" or np.isinf(v).any() or np.any(v<0)):
-            raise ValueError(f"invalid {metric} vector")
-    count = state["spike_count"]
-    if count.dtype.kind not in "iu" or np.any(count > 2**31-1):
-        raise ValueError("need bounded integer neural spike counts")
-    valid = count >= 3
-    for metric in METRICS:
-        if not np.array_equal(np.isfinite(state[metric]), valid):
-            raise ValueError("interval estimates require at least two complete gaps")
-    # Positive gaps give CV2 < 2 and sample CV <= sqrt(number of gaps).
-    if (np.any(state["cv2"][valid] >= 2) or
-            np.any(state["isi_cv"][valid] > np.sqrt(count[valid].astype(float)-1))):
-        raise ValueError("interval values outside their mathematical range")
+def _validate_state(state,n):
+    if not isinstance(state, Mapping) or not {"spike_count",*METRICS}.issubset(state):
+        raise ValueError("missing cell interval endpoints")
+    validate_cells({k:state[k] for k in ("spike_count", *METRICS)},n)
 
 
 def _settings(grid, n):
@@ -119,7 +85,7 @@ def interval_support(grid, groups):
     state. No interval truncation is performed. Signs use differences before
     rounding the population means, without a significance test or dead band.
     """
-    roster = _roster(groups)
+    roster = groups_checked(groups,partition=True)
     settings = _settings(grid, len(roster["total"]))
     minimum = np.stack([np.minimum.reduce([grid[k][s]["spike_count"] for k in settings])
                         for s in STATES])

@@ -1,0 +1,643 @@
+FFFFFF....FFFF..FFFFFFFFFFFFFFFFFFFFFFFFFFFF....FFFFFFFFFFFFFFFFFFFF.F.. [ 43%]
+......FF.F..F..FFFF.FFF..FFFFFF.FFF..FFFF...............FFF..FFFF...FFFF [ 86%]
+F.FF.FFFFFFFF.FFFFFFFF                                                   [100%]
+=================================== FAILURES ===================================
+________________ test_validation_before_cast[masked-spike_ids] _________________
+tests/unit/test_full_network_readout_inputs.py:36: in test_validation_before_cast
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______________ test_validation_before_cast[masked-spike_times] ________________
+tests/unit/test_full_network_readout_inputs.py:36: in test_validation_before_cast
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________________ test_validation_before_cast[mixed-spike_ids] _________________
+tests/unit/test_full_network_readout_inputs.py:36: in test_validation_before_cast
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________ test_validation_before_cast[mixed-spike_times] ________________
+tests/unit/test_full_network_readout_inputs.py:36: in test_validation_before_cast
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________ test_validation_before_cast[np_bool-spike_ids] ________________
+tests/unit/test_full_network_readout_inputs.py:36: in test_validation_before_cast
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______________ test_validation_before_cast[np_bool-spike_times] _______________
+tests/unit/test_full_network_readout_inputs.py:36: in test_validation_before_cast
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________ test_empty_events_still_require_nonempty_integer_roster[0] __________
+tests/unit/test_full_network_readout_inputs.py:48: in test_empty_events_still_require_nonempty_integer_roster
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________ test_empty_events_still_require_nonempty_integer_roster[False] ________
+tests/unit/test_full_network_readout_inputs.py:49: in test_empty_events_still_require_nonempty_integer_roster
+    cell_endpoints(dict(raw(),n_cells=bad,spike_ids=np.array([],dtype=int),
+src/dn_sca_tus/full_network/endpoints.py:78: in cell_endpoints
+    count=np.bincount(g,minlength=n)
+E   TypeError: an integer is required
+________ test_empty_events_still_require_nonempty_integer_roster[True] _________
+tests/unit/test_full_network_readout_inputs.py:49: in test_empty_events_still_require_nonempty_integer_roster
+    cell_endpoints(dict(raw(),n_cells=bad,spike_ids=np.array([],dtype=int),
+src/dn_sca_tus/full_network/endpoints.py:78: in cell_endpoints
+    count=np.bincount(g,minlength=n)
+E   TypeError: an integer is required
+_________ test_empty_events_still_require_nonempty_integer_roster[3.0] _________
+tests/unit/test_full_network_readout_inputs.py:49: in test_empty_events_still_require_nonempty_integer_roster
+    cell_endpoints(dict(raw(),n_cells=bad,spike_ids=np.array([],dtype=int),
+src/dn_sca_tus/full_network/endpoints.py:78: in cell_endpoints
+    count=np.bincount(g,minlength=n)
+E   TypeError: 'float' object cannot be interpreted as an integer
+___________ test_entire_raster_is_checked_before_slicing[full_count] ___________
+tests/unit/test_full_network_readout_inputs.py:75: in test_entire_raster_is_checked_before_slicing
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________ test_entire_raster_is_checked_before_slicing[receipt_total] __________
+tests/unit/test_full_network_readout_inputs.py:75: in test_entire_raster_is_checked_before_slicing
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________ test_entire_raster_is_checked_before_slicing[true_as_count] __________
+tests/unit/test_full_network_readout_inputs.py:75: in test_entire_raster_is_checked_before_slicing
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________ test_entire_raster_is_checked_before_slicing[receipt_duration] ________
+tests/unit/test_full_network_readout_inputs.py:75: in test_entire_raster_is_checked_before_slicing
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_entire_raster_is_checked_before_slicing[bad_digest] ___________
+tests/unit/test_full_network_readout_inputs.py:75: in test_entire_raster_is_checked_before_slicing
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________ test_entire_raster_is_checked_before_slicing[wrong_group] ___________
+tests/unit/test_full_network_readout_inputs.py:75: in test_entire_raster_is_checked_before_slicing
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________ test_entire_raster_is_checked_before_slicing[missing_group] __________
+tests/unit/test_full_network_readout_inputs.py:75: in test_entire_raster_is_checked_before_slicing
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________ test_entire_raster_is_checked_before_slicing[fractional_group] ________
+tests/unit/test_full_network_readout_inputs.py:75: in test_entire_raster_is_checked_before_slicing
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_entire_raster_is_checked_before_slicing[unequal_n] ____________
+tests/unit/test_full_network_readout_inputs.py:75: in test_entire_raster_is_checked_before_slicing
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_entire_raster_is_checked_before_slicing[clock] ______________
+tests/unit/test_full_network_readout_inputs.py:75: in test_entire_raster_is_checked_before_slicing
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_dual_exact_representations_and_no_jitter[3-0.1] _____________
+tests/unit/test_full_network_readout_inputs.py:89: in test_dual_exact_representations_and_no_jitter
+    assert cell_endpoints(d,0,decimal)["spike_count"].tolist()==[1,1]
+src/dn_sca_tus/full_network/endpoints.py:64: in cell_endpoints
+    raise ValueError("invalid or unsorted event train")
+E   ValueError: invalid or unsorted event train
+____________ test_dual_exact_representations_and_no_jitter[3-0.05] _____________
+tests/unit/test_full_network_readout_inputs.py:89: in test_dual_exact_representations_and_no_jitter
+    assert cell_endpoints(d,0,decimal)["spike_count"].tolist()==[1,1]
+src/dn_sca_tus/full_network/endpoints.py:64: in cell_endpoints
+    raise ValueError("invalid or unsorted event train")
+E   ValueError: invalid or unsorted event train
+____________ test_dual_exact_representations_and_no_jitter[3-0.025] ____________
+tests/unit/test_full_network_readout_inputs.py:89: in test_dual_exact_representations_and_no_jitter
+    assert cell_endpoints(d,0,decimal)["spike_count"].tolist()==[1,1]
+src/dn_sca_tus/full_network/endpoints.py:64: in cell_endpoints
+    raise ValueError("invalid or unsorted event train")
+E   ValueError: invalid or unsorted event train
+____________ test_dual_exact_representations_and_no_jitter[3-0.06] _____________
+tests/unit/test_full_network_readout_inputs.py:92: in test_dual_exact_representations_and_no_jitter
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________ test_dual_exact_representations_and_no_jitter[3-1e-11] ____________
+tests/unit/test_full_network_readout_inputs.py:92: in test_dual_exact_representations_and_no_jitter
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_dual_exact_representations_and_no_jitter[3-1.0] _____________
+tests/unit/test_full_network_readout_inputs.py:92: in test_dual_exact_representations_and_no_jitter
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________ test_dual_exact_representations_and_no_jitter[29-0.1] _____________
+tests/unit/test_full_network_readout_inputs.py:89: in test_dual_exact_representations_and_no_jitter
+    assert cell_endpoints(d,0,decimal)["spike_count"].tolist()==[1,1]
+src/dn_sca_tus/full_network/endpoints.py:64: in cell_endpoints
+    raise ValueError("invalid or unsorted event train")
+E   ValueError: invalid or unsorted event train
+____________ test_dual_exact_representations_and_no_jitter[29-0.05] ____________
+tests/unit/test_full_network_readout_inputs.py:89: in test_dual_exact_representations_and_no_jitter
+    assert cell_endpoints(d,0,decimal)["spike_count"].tolist()==[1,1]
+src/dn_sca_tus/full_network/endpoints.py:64: in cell_endpoints
+    raise ValueError("invalid or unsorted event train")
+E   ValueError: invalid or unsorted event train
+___________ test_dual_exact_representations_and_no_jitter[29-0.025] ____________
+tests/unit/test_full_network_readout_inputs.py:89: in test_dual_exact_representations_and_no_jitter
+    assert cell_endpoints(d,0,decimal)["spike_count"].tolist()==[1,1]
+src/dn_sca_tus/full_network/endpoints.py:64: in cell_endpoints
+    raise ValueError("invalid or unsorted event train")
+E   ValueError: invalid or unsorted event train
+____________ test_dual_exact_representations_and_no_jitter[29-0.06] ____________
+tests/unit/test_full_network_readout_inputs.py:92: in test_dual_exact_representations_and_no_jitter
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_dual_exact_representations_and_no_jitter[29-1e-11] ____________
+tests/unit/test_full_network_readout_inputs.py:92: in test_dual_exact_representations_and_no_jitter
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________ test_dual_exact_representations_and_no_jitter[29-1.0] _____________
+tests/unit/test_full_network_readout_inputs.py:92: in test_dual_exact_representations_and_no_jitter
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________ test_dual_exact_representations_and_no_jitter[10241-0.1] ___________
+tests/unit/test_full_network_readout_inputs.py:89: in test_dual_exact_representations_and_no_jitter
+    assert cell_endpoints(d,0,decimal)["spike_count"].tolist()==[1,1]
+src/dn_sca_tus/full_network/endpoints.py:64: in cell_endpoints
+    raise ValueError("invalid or unsorted event train")
+E   ValueError: invalid or unsorted event train
+__________ test_dual_exact_representations_and_no_jitter[10241-0.05] ___________
+tests/unit/test_full_network_readout_inputs.py:89: in test_dual_exact_representations_and_no_jitter
+    assert cell_endpoints(d,0,decimal)["spike_count"].tolist()==[1,1]
+src/dn_sca_tus/full_network/endpoints.py:64: in cell_endpoints
+    raise ValueError("invalid or unsorted event train")
+E   ValueError: invalid or unsorted event train
+__________ test_dual_exact_representations_and_no_jitter[10241-0.025] __________
+tests/unit/test_full_network_readout_inputs.py:89: in test_dual_exact_representations_and_no_jitter
+    assert cell_endpoints(d,0,decimal)["spike_count"].tolist()==[1,1]
+src/dn_sca_tus/full_network/endpoints.py:64: in cell_endpoints
+    raise ValueError("invalid or unsorted event train")
+E   ValueError: invalid or unsorted event train
+__________ test_dual_exact_representations_and_no_jitter[10241-0.06] ___________
+tests/unit/test_full_network_readout_inputs.py:89: in test_dual_exact_representations_and_no_jitter
+    assert cell_endpoints(d,0,decimal)["spike_count"].tolist()==[1,1]
+src/dn_sca_tus/full_network/endpoints.py:64: in cell_endpoints
+    raise ValueError("invalid or unsorted event train")
+E   ValueError: invalid or unsorted event train
+__________ test_dual_exact_representations_and_no_jitter[10241-1e-11] __________
+tests/unit/test_full_network_readout_inputs.py:89: in test_dual_exact_representations_and_no_jitter
+    assert cell_endpoints(d,0,decimal)["spike_count"].tolist()==[1,1]
+src/dn_sca_tus/full_network/endpoints.py:64: in cell_endpoints
+    raise ValueError("invalid or unsorted event train")
+E   ValueError: invalid or unsorted event train
+___________ test_dual_exact_representations_and_no_jitter[10241-1.0] ___________
+tests/unit/test_full_network_readout_inputs.py:92: in test_dual_exact_representations_and_no_jitter
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________ test_roster_validation_is_shared[summary-mask] ________________
+tests/unit/test_full_network_readout_inputs.py:126: in test_roster_validation_is_shared
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________ test_roster_validation_is_shared[summary-bool] ________________
+tests/unit/test_full_network_readout_inputs.py:126: in test_roster_validation_is_shared
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_roster_validation_is_shared[summary-duplicate] ______________
+tests/unit/test_full_network_readout_inputs.py:126: in test_roster_validation_is_shared
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________ test_roster_validation_is_shared[summary-unsorted] ______________
+tests/unit/test_full_network_readout_inputs.py:126: in test_roster_validation_is_shared
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________ test_roster_validation_is_shared[summary-negative] ______________
+tests/unit/test_full_network_readout_inputs.py:126: in test_roster_validation_is_shared
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_roster_validation_is_shared[summary-fractional] _____________
+tests/unit/test_full_network_readout_inputs.py:127: in test_roster_validation_is_shared
+    evaluate(path,cells,groups)
+tests/unit/test_full_network_readout_inputs.py:133: in evaluate
+    if path=="summary": return summarize_cells(cells,groups)
+src/dn_sca_tus/full_network/endpoints.py:110: in summarize_cells
+    subset=values[gids]
+E   IndexError: arrays used as indices must be of integer (or boolean) type
+______________ test_roster_validation_is_shared[summary-unknown] _______________
+tests/unit/test_full_network_readout_inputs.py:126: in test_roster_validation_is_shared
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________ test_roster_validation_is_shared[summary-out] _________________
+tests/unit/test_full_network_readout_inputs.py:127: in test_roster_validation_is_shared
+    evaluate(path,cells,groups)
+tests/unit/test_full_network_readout_inputs.py:133: in evaluate
+    if path=="summary": return summarize_cells(cells,groups)
+src/dn_sca_tus/full_network/endpoints.py:110: in summarize_cells
+    subset=values[gids]
+E   IndexError: index 3 is out of bounds for axis 0 with size 3
+________________ test_roster_validation_is_shared[summary-all] _________________
+tests/unit/test_full_network_readout_inputs.py:126: in test_roster_validation_is_shared
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________ test_roster_validation_is_shared[summary-no_total] ______________
+tests/unit/test_full_network_readout_inputs.py:126: in test_roster_validation_is_shared
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______________ test_roster_validation_is_shared[decompose-mask] _______________
+tests/unit/test_full_network_readout_inputs.py:126: in test_roster_validation_is_shared
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______________ test_roster_validation_is_shared[decompose-bool] _______________
+tests/unit/test_full_network_readout_inputs.py:127: in test_roster_validation_is_shared
+    evaluate(path,cells,groups)
+tests/unit/test_full_network_readout_inputs.py:134: in evaluate
+    if path=="decompose": return decompose_cells(states,groups)
+src/dn_sca_tus/full_network/endpoints.py:137: in decompose_cells
+    matched=gids[common[gids]]
+E   TypeError: only integer scalar arrays can be converted to a scalar index
+____________ test_roster_validation_is_shared[decompose-duplicate] _____________
+tests/unit/test_full_network_readout_inputs.py:126: in test_roster_validation_is_shared
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_roster_validation_is_shared[decompose-unsorted] _____________
+tests/unit/test_full_network_readout_inputs.py:126: in test_roster_validation_is_shared
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_roster_validation_is_shared[decompose-negative] _____________
+tests/unit/test_full_network_readout_inputs.py:126: in test_roster_validation_is_shared
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________ test_roster_validation_is_shared[decompose-fractional] ____________
+tests/unit/test_full_network_readout_inputs.py:127: in test_roster_validation_is_shared
+    evaluate(path,cells,groups)
+tests/unit/test_full_network_readout_inputs.py:134: in evaluate
+    if path=="decompose": return decompose_cells(states,groups)
+src/dn_sca_tus/full_network/endpoints.py:137: in decompose_cells
+    matched=gids[common[gids]]
+E   IndexError: arrays used as indices must be of integer (or boolean) type
+_____________ test_roster_validation_is_shared[decompose-unknown] ______________
+tests/unit/test_full_network_readout_inputs.py:126: in test_roster_validation_is_shared
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______________ test_roster_validation_is_shared[decompose-out] ________________
+tests/unit/test_full_network_readout_inputs.py:127: in test_roster_validation_is_shared
+    evaluate(path,cells,groups)
+tests/unit/test_full_network_readout_inputs.py:134: in evaluate
+    if path=="decompose": return decompose_cells(states,groups)
+src/dn_sca_tus/full_network/endpoints.py:137: in decompose_cells
+    matched=gids[common[gids]]
+E   IndexError: index 3 is out of bounds for axis 0 with size 3
+_______________ test_roster_validation_is_shared[decompose-all] ________________
+tests/unit/test_full_network_readout_inputs.py:126: in test_roster_validation_is_shared
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_roster_validation_is_shared[decompose-no_total] _____________
+tests/unit/test_full_network_readout_inputs.py:127: in test_roster_validation_is_shared
+    evaluate(path,cells,groups)
+tests/unit/test_full_network_readout_inputs.py:134: in evaluate
+    if path=="decompose": return decompose_cells(states,groups)
+src/dn_sca_tus/full_network/endpoints.py:127: in decompose_cells
+    n=len(groups["total"])
+E   KeyError: 'total'
+________________ test_roster_validation_is_shared[support-bool] ________________
+tests/unit/test_full_network_readout_inputs.py:126: in test_roster_validation_is_shared
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________ test_roster_validation_is_shared[refinement-mask] _______________
+tests/unit/test_full_network_readout_inputs.py:126: in test_roster_validation_is_shared
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________ test_roster_validation_is_shared[refinement-bool] _______________
+tests/unit/test_full_network_readout_inputs.py:126: in test_roster_validation_is_shared
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________ test_roster_validation_is_shared[refinement-unsorted] _____________
+tests/unit/test_full_network_readout_inputs.py:126: in test_roster_validation_is_shared
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_roster_validation_is_shared[refinement-unknown] _____________
+tests/unit/test_full_network_readout_inputs.py:126: in test_roster_validation_is_shared
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________ test_roster_validation_is_shared[refinement-no_total] _____________
+tests/unit/test_full_network_readout_inputs.py:127: in test_roster_validation_is_shared
+    evaluate(path,cells,groups)
+tests/unit/test_full_network_readout_inputs.py:135: in evaluate
+    if path=="refinement": return matched_refinement(grid,groups)
+src/dn_sca_tus/full_network/refinement.py:77: in matched_refinement
+    solvers, intervals, metrics = _validate(groups, grid)
+src/dn_sca_tus/full_network/refinement.py:38: in _validate
+    gids = np.asarray(groups["total"])
+E   KeyError: 'total'
+________ test_population_ingestion_does_not_erase_bad_membership[bad0] _________
+tests/unit/test_full_network_readout_inputs.py:144: in test_population_ingestion_does_not_erase_bad_membership
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________ test_population_ingestion_does_not_erase_bad_membership[bad1] _________
+tests/unit/test_full_network_readout_inputs.py:144: in test_population_ingestion_does_not_erase_bad_membership
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________ test_population_ingestion_does_not_erase_bad_membership[bad2] _________
+tests/unit/test_full_network_readout_inputs.py:144: in test_population_ingestion_does_not_erase_bad_membership
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________ test_unobservable_unit_is_not_silently_lost[summary-negative] _________
+tests/unit/test_full_network_readout_inputs.py:165: in test_unobservable_unit_is_not_silently_lost
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_______ test_unobservable_unit_is_not_silently_lost[summary-fractional] ________
+tests/unit/test_full_network_readout_inputs.py:165: in test_unobservable_unit_is_not_silently_lost
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_________ test_unobservable_unit_is_not_silently_lost[summary-missing] _________
+tests/unit/test_full_network_readout_inputs.py:165: in test_unobservable_unit_is_not_silently_lost
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_______ test_unobservable_unit_is_not_silently_lost[summary-cv_missing] ________
+tests/unit/test_full_network_readout_inputs.py:165: in test_unobservable_unit_is_not_silently_lost
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+________ test_unobservable_unit_is_not_silently_lost[summary-cv2_extra] ________
+tests/unit/test_full_network_readout_inputs.py:165: in test_unobservable_unit_is_not_silently_lost
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+________ test_unobservable_unit_is_not_silently_lost[summary-cv2_limit] ________
+tests/unit/test_full_network_readout_inputs.py:165: in test_unobservable_unit_is_not_silently_lost
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+________ test_unobservable_unit_is_not_silently_lost[summary-cv_limit] _________
+tests/unit/test_full_network_readout_inputs.py:165: in test_unobservable_unit_is_not_silently_lost
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+________ test_unobservable_unit_is_not_silently_lost[summary-mismatch] _________
+tests/unit/test_full_network_readout_inputs.py:166: in test_unobservable_unit_is_not_silently_lost
+    evaluate(path,cells,IDS)
+tests/unit/test_full_network_readout_inputs.py:133: in evaluate
+    if path=="summary": return summarize_cells(cells,groups)
+src/dn_sca_tus/full_network/endpoints.py:110: in summarize_cells
+    subset=values[gids]
+E   IndexError: index 2 is out of bounds for axis 0 with size 2
+________ test_unobservable_unit_is_not_silently_lost[summary-bad_dims] _________
+tests/unit/test_full_network_readout_inputs.py:165: in test_unobservable_unit_is_not_silently_lost
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_______ test_unobservable_unit_is_not_silently_lost[decompose-negative] ________
+tests/unit/test_full_network_readout_inputs.py:165: in test_unobservable_unit_is_not_silently_lost
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+______ test_unobservable_unit_is_not_silently_lost[decompose-fractional] _______
+tests/unit/test_full_network_readout_inputs.py:165: in test_unobservable_unit_is_not_silently_lost
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+________ test_unobservable_unit_is_not_silently_lost[decompose-missing] ________
+tests/unit/test_full_network_readout_inputs.py:165: in test_unobservable_unit_is_not_silently_lost
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+______ test_unobservable_unit_is_not_silently_lost[decompose-cv_missing] _______
+tests/unit/test_full_network_readout_inputs.py:165: in test_unobservable_unit_is_not_silently_lost
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_______ test_unobservable_unit_is_not_silently_lost[decompose-cv2_extra] _______
+tests/unit/test_full_network_readout_inputs.py:165: in test_unobservable_unit_is_not_silently_lost
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_______ test_unobservable_unit_is_not_silently_lost[decompose-cv2_limit] _______
+tests/unit/test_full_network_readout_inputs.py:165: in test_unobservable_unit_is_not_silently_lost
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_______ test_unobservable_unit_is_not_silently_lost[decompose-cv_limit] ________
+tests/unit/test_full_network_readout_inputs.py:165: in test_unobservable_unit_is_not_silently_lost
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_______ test_unobservable_unit_is_not_silently_lost[refinement-negative] _______
+tests/unit/test_full_network_readout_inputs.py:165: in test_unobservable_unit_is_not_silently_lost
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+______ test_unobservable_unit_is_not_silently_lost[refinement-fractional] ______
+tests/unit/test_full_network_readout_inputs.py:165: in test_unobservable_unit_is_not_silently_lost
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_______ test_unobservable_unit_is_not_silently_lost[refinement-missing] ________
+tests/unit/test_full_network_readout_inputs.py:165: in test_unobservable_unit_is_not_silently_lost
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+______ test_unobservable_unit_is_not_silently_lost[refinement-cv_missing] ______
+tests/unit/test_full_network_readout_inputs.py:165: in test_unobservable_unit_is_not_silently_lost
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+______ test_unobservable_unit_is_not_silently_lost[refinement-cv2_extra] _______
+tests/unit/test_full_network_readout_inputs.py:165: in test_unobservable_unit_is_not_silently_lost
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+______ test_unobservable_unit_is_not_silently_lost[refinement-cv2_limit] _______
+tests/unit/test_full_network_readout_inputs.py:165: in test_unobservable_unit_is_not_silently_lost
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_______ test_unobservable_unit_is_not_silently_lost[refinement-cv_limit] _______
+tests/unit/test_full_network_readout_inputs.py:165: in test_unobservable_unit_is_not_silently_lost
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_______ test_consistency_of_count_derived_measures[summary-active_false] _______
+tests/unit/test_full_network_readout_inputs.py:183: in test_consistency_of_count_derived_measures
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_______ test_consistency_of_count_derived_measures[summary-pause_silent] _______
+tests/unit/test_full_network_readout_inputs.py:183: in test_consistency_of_count_derived_measures
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+________ test_consistency_of_count_derived_measures[summary-pause_out] _________
+tests/unit/test_full_network_readout_inputs.py:183: in test_consistency_of_count_derived_measures
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_________ test_consistency_of_count_derived_measures[summary-bad_rate] _________
+tests/unit/test_full_network_readout_inputs.py:183: in test_consistency_of_count_derived_measures
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+________ test_consistency_of_count_derived_measures[summary-empty_rate] ________
+tests/unit/test_full_network_readout_inputs.py:183: in test_consistency_of_count_derived_measures
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_______ test_consistency_of_count_derived_measures[summary-wrong_prefix] _______
+tests/unit/test_full_network_readout_inputs.py:183: in test_consistency_of_count_derived_measures
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_______ test_consistency_of_count_derived_measures[summary-double_count] _______
+tests/unit/test_full_network_readout_inputs.py:183: in test_consistency_of_count_derived_measures
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+______ test_consistency_of_count_derived_measures[decompose-active_false] ______
+tests/unit/test_full_network_readout_inputs.py:183: in test_consistency_of_count_derived_measures
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+______ test_consistency_of_count_derived_measures[decompose-pause_silent] ______
+tests/unit/test_full_network_readout_inputs.py:183: in test_consistency_of_count_derived_measures
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_______ test_consistency_of_count_derived_measures[decompose-pause_out] ________
+tests/unit/test_full_network_readout_inputs.py:183: in test_consistency_of_count_derived_measures
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+________ test_consistency_of_count_derived_measures[decompose-bad_rate] ________
+tests/unit/test_full_network_readout_inputs.py:183: in test_consistency_of_count_derived_measures
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_______ test_consistency_of_count_derived_measures[decompose-empty_rate] _______
+tests/unit/test_full_network_readout_inputs.py:183: in test_consistency_of_count_derived_measures
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+___ test_consistency_of_count_derived_measures[decompose-missing_activation] ___
+tests/unit/test_full_network_readout_inputs.py:183: in test_consistency_of_count_derived_measures
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+______ test_consistency_of_count_derived_measures[decompose-wrong_prefix] ______
+tests/unit/test_full_network_readout_inputs.py:183: in test_consistency_of_count_derived_measures
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+______ test_consistency_of_count_derived_measures[decompose-double_count] ______
+tests/unit/test_full_network_readout_inputs.py:183: in test_consistency_of_count_derived_measures
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_____ test_consistency_of_count_derived_measures[refinement-active_false] ______
+tests/unit/test_full_network_readout_inputs.py:183: in test_consistency_of_count_derived_measures
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_____ test_consistency_of_count_derived_measures[refinement-pause_silent] ______
+tests/unit/test_full_network_readout_inputs.py:183: in test_consistency_of_count_derived_measures
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_______ test_consistency_of_count_derived_measures[refinement-pause_out] _______
+tests/unit/test_full_network_readout_inputs.py:183: in test_consistency_of_count_derived_measures
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_______ test_consistency_of_count_derived_measures[refinement-bad_rate] ________
+tests/unit/test_full_network_readout_inputs.py:183: in test_consistency_of_count_derived_measures
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+______ test_consistency_of_count_derived_measures[refinement-empty_rate] _______
+tests/unit/test_full_network_readout_inputs.py:183: in test_consistency_of_count_derived_measures
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+__ test_consistency_of_count_derived_measures[refinement-missing_activation] ___
+tests/unit/test_full_network_readout_inputs.py:183: in test_consistency_of_count_derived_measures
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_____ test_consistency_of_count_derived_measures[refinement-wrong_prefix] ______
+tests/unit/test_full_network_readout_inputs.py:183: in test_consistency_of_count_derived_measures
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_____ test_consistency_of_count_derived_measures[refinement-double_count] ______
+tests/unit/test_full_network_readout_inputs.py:183: in test_consistency_of_count_derived_measures
+    with pytest.raises((ValueError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+=============================== warnings summary ===============================
+tests/unit/test_full_network_readout_inputs.py::test_validation_before_cast[masked_scalar-spike_ids]
+  /root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/endpoints.py:59: UserWarning: Warning: converting a masked element to nan.
+    gids=np.asarray(raw["spike_ids"])
+
+tests/unit/test_full_network_readout_inputs.py::test_validation_before_cast[masked_scalar-spike_times]
+  /root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/endpoints.py:58: UserWarning: Warning: converting a masked element to nan.
+    times=np.asarray(raw["spike_times"])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_readout_inputs.py::test_validation_before_cast[masked-spike_ids]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_validation_before_cast[masked-spike_times]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_validation_before_cast[mixed-spike_ids]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_validation_before_cast[mixed-spike_times]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_validation_before_cast[np_bool-spike_ids]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_validation_before_cast[np_bool-spike_times]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_empty_events_still_require_nonempty_integer_roster[0]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_empty_events_still_require_nonempty_integer_roster[False]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_empty_events_still_require_nonempty_integer_roster[True]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_empty_events_still_require_nonempty_integer_roster[3.0]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_entire_raster_is_checked_before_slicing[full_count]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_entire_raster_is_checked_before_slicing[receipt_total]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_entire_raster_is_checked_before_slicing[true_as_count]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_entire_raster_is_checked_before_slicing[receipt_duration]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_entire_raster_is_checked_before_slicing[bad_digest]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_entire_raster_is_checked_before_slicing[wrong_group]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_entire_raster_is_checked_before_slicing[missing_group]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_entire_raster_is_checked_before_slicing[fractional_group]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_entire_raster_is_checked_before_slicing[unequal_n]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_entire_raster_is_checked_before_slicing[clock]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_dual_exact_representations_and_no_jitter[3-0.1]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_dual_exact_representations_and_no_jitter[3-0.05]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_dual_exact_representations_and_no_jitter[3-0.025]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_dual_exact_representations_and_no_jitter[3-0.06]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_dual_exact_representations_and_no_jitter[3-1e-11]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_dual_exact_representations_and_no_jitter[3-1.0]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_dual_exact_representations_and_no_jitter[29-0.1]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_dual_exact_representations_and_no_jitter[29-0.05]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_dual_exact_representations_and_no_jitter[29-0.025]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_dual_exact_representations_and_no_jitter[29-0.06]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_dual_exact_representations_and_no_jitter[29-1e-11]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_dual_exact_representations_and_no_jitter[29-1.0]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_dual_exact_representations_and_no_jitter[10241-0.1]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_dual_exact_representations_and_no_jitter[10241-0.05]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_dual_exact_representations_and_no_jitter[10241-0.025]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_dual_exact_representations_and_no_jitter[10241-0.06]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_dual_exact_representations_and_no_jitter[10241-1e-11]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_dual_exact_representations_and_no_jitter[10241-1.0]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_roster_validation_is_shared[summary-mask]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_roster_validation_is_shared[summary-bool]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_roster_validation_is_shared[summary-duplicate]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_roster_validation_is_shared[summary-unsorted]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_roster_validation_is_shared[summary-negative]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_roster_validation_is_shared[summary-fractional]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_roster_validation_is_shared[summary-unknown]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_roster_validation_is_shared[summary-out]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_roster_validation_is_shared[summary-all]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_roster_validation_is_shared[summary-no_total]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_roster_validation_is_shared[decompose-mask]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_roster_validation_is_shared[decompose-bool]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_roster_validation_is_shared[decompose-duplicate]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_roster_validation_is_shared[decompose-unsorted]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_roster_validation_is_shared[decompose-negative]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_roster_validation_is_shared[decompose-fractional]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_roster_validation_is_shared[decompose-unknown]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_roster_validation_is_shared[decompose-out]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_roster_validation_is_shared[decompose-all]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_roster_validation_is_shared[decompose-no_total]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_roster_validation_is_shared[support-bool]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_roster_validation_is_shared[refinement-mask]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_roster_validation_is_shared[refinement-bool]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_roster_validation_is_shared[refinement-unsorted]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_roster_validation_is_shared[refinement-unknown]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_roster_validation_is_shared[refinement-no_total]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_population_ingestion_does_not_erase_bad_membership[bad0]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_population_ingestion_does_not_erase_bad_membership[bad1]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_population_ingestion_does_not_erase_bad_membership[bad2]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_unobservable_unit_is_not_silently_lost[summary-negative]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_unobservable_unit_is_not_silently_lost[summary-fractional]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_unobservable_unit_is_not_silently_lost[summary-missing]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_unobservable_unit_is_not_silently_lost[summary-cv_missing]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_unobservable_unit_is_not_silently_lost[summary-cv2_extra]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_unobservable_unit_is_not_silently_lost[summary-cv2_limit]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_unobservable_unit_is_not_silently_lost[summary-cv_limit]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_unobservable_unit_is_not_silently_lost[summary-mismatch]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_unobservable_unit_is_not_silently_lost[summary-bad_dims]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_unobservable_unit_is_not_silently_lost[decompose-negative]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_unobservable_unit_is_not_silently_lost[decompose-fractional]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_unobservable_unit_is_not_silently_lost[decompose-missing]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_unobservable_unit_is_not_silently_lost[decompose-cv_missing]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_unobservable_unit_is_not_silently_lost[decompose-cv2_extra]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_unobservable_unit_is_not_silently_lost[decompose-cv2_limit]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_unobservable_unit_is_not_silently_lost[decompose-cv_limit]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_unobservable_unit_is_not_silently_lost[refinement-negative]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_unobservable_unit_is_not_silently_lost[refinement-fractional]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_unobservable_unit_is_not_silently_lost[refinement-missing]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_unobservable_unit_is_not_silently_lost[refinement-cv_missing]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_unobservable_unit_is_not_silently_lost[refinement-cv2_extra]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_unobservable_unit_is_not_silently_lost[refinement-cv2_limit]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_unobservable_unit_is_not_silently_lost[refinement-cv_limit]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_consistency_of_count_derived_measures[summary-active_false]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_consistency_of_count_derived_measures[summary-pause_silent]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_consistency_of_count_derived_measures[summary-pause_out]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_consistency_of_count_derived_measures[summary-bad_rate]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_consistency_of_count_derived_measures[summary-empty_rate]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_consistency_of_count_derived_measures[summary-wrong_prefix]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_consistency_of_count_derived_measures[summary-double_count]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_consistency_of_count_derived_measures[decompose-active_false]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_consistency_of_count_derived_measures[decompose-pause_silent]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_consistency_of_count_derived_measures[decompose-pause_out]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_consistency_of_count_derived_measures[decompose-bad_rate]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_consistency_of_count_derived_measures[decompose-empty_rate]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_consistency_of_count_derived_measures[decompose-missing_activation]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_consistency_of_count_derived_measures[decompose-wrong_prefix]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_consistency_of_count_derived_measures[decompose-double_count]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_consistency_of_count_derived_measures[refinement-active_false]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_consistency_of_count_derived_measures[refinement-pause_silent]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_consistency_of_count_derived_measures[refinement-pause_out]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_consistency_of_count_derived_measures[refinement-bad_rate]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_consistency_of_count_derived_measures[refinement-empty_rate]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_consistency_of_count_derived_measures[refinement-missing_activation]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_consistency_of_count_derived_measures[refinement-wrong_prefix]
+FAILED tests/unit/test_full_network_readout_inputs.py::test_consistency_of_count_derived_measures[refinement-double_count]
+113 failed, 53 passed, 2 warnings in 3.48s

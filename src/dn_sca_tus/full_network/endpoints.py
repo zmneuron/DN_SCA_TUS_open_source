@@ -8,37 +8,13 @@ from typing import Mapping
 import numpy as np
 
 from .contrast_math import STATES, cell_effects, effects as effects, reduce_cells
-from .spec import finite
+from .readout_checks import (
+    cell_count, event_ticks, grid_tick as _grid, groups_checked, roster as roster, validate_cells,
+)
 
 SPIKE_METRICS = ("spike_count","firing_rate_hz","active_fraction","isi_cv","cv2",
                  "long_pause_fraction","long_pause_time_fraction")
 PAUSE_THRESHOLD_MS = 100
-
-
-def _grid(t,dt):
-    if not finite(t) or t < 0 or not finite(dt) or dt <= 0:
-        raise ValueError("invalid observation time")
-    step=round(t/dt)
-    if abs(step*dt-t)>1e-9:
-        raise ValueError("window boundary off the neural grid")
-    return step
-
-
-def roster(raw):
-    n=raw["n_cells"]
-    if type(n) is not int or n < 1:
-        raise ValueError("invalid native cell count")
-    groups={"total":np.arange(n,dtype=np.int64)}
-    for name,ids in raw["population_gids"].items():
-        gids=np.asarray(ids)
-        if (not name or name in groups or gids.ndim!=1 or gids.dtype.kind not in "iu" or
-                not gids.size or np.any(gids>=n) or np.any(gids<0)):
-            raise ValueError("invalid population raster")
-        groups[name]=gids.astype(np.int64,copy=False)
-    if len(groups)<2 or not np.array_equal(
-            np.sort(np.concatenate(list(groups.values())[1:])), groups["total"]):
-        raise ValueError("GID roster must partition all cells exactly once")
-    return groups
 
 
 def _divide(num,den,valid):
@@ -47,7 +23,7 @@ def _divide(num,den,valid):
 
 def cell_endpoints(raw: Mapping, start_ms: float=0., stop_ms: float | None=None):
     """Count events in (start, stop]. Only use intervals with both ends observed."""
-    n=raw["n_cells"]
+    n=cell_count(raw)
     dt=raw["receipt"]["dt_ms"]
     duration=raw["duration_ms"]
     start=_grid(start_ms,dt)
@@ -55,16 +31,7 @@ def cell_endpoints(raw: Mapping, start_ms: float=0., stop_ms: float | None=None)
     end=_grid(duration,dt)
     if not 0<=start<stop<=end:
         raise ValueError("invalid scoring window")
-    times=np.asarray(raw["spike_times"])
-    gids=np.asarray(raw["spike_ids"])
-    if (times.ndim!=1 or gids.shape!=times.shape or gids.dtype.kind not in "iu"
-            or times.dtype.kind not in "iuf" or not np.isfinite(times).all()
-            or np.any(gids<0) or np.any(gids>=n) or np.any(times<=0)
-            or np.any(times>duration+1e-9) or np.any(np.diff(times.astype(float))<0)):
-        raise ValueError("invalid or unsorted event train")
-    ticks=np.rint(times/dt).astype(np.int64)
-    if np.any(np.abs(ticks*dt-times)>1e-9) or np.any(ticks<=0) or np.any(ticks>end):
-        raise ValueError("spike off the neural time grid")
+    ticks,gids = event_ticks(raw,n,dt,end)
     # A stable cell sort keeps each ordered train and allows complete-interval differences.
     idx=np.argsort(gids,kind="stable")
     ticks=ticks[idx]
@@ -96,20 +63,22 @@ def cell_endpoints(raw: Mapping, start_ms: float=0., stop_ms: float | None=None)
     long=gaps>limit
     # With the left edge excluded, the earliest spike is at start + 1.
     observable=(intervals>0)&((stop-start-1)>limit)
-    return {"spike_count":count,"firing_rate_hz":count*1000./span,
+    with np.errstate(over="raise",divide="raise",invalid="raise"):
+        rates = count*1000./span
+    return {"spike_count":count,"firing_rate_hz":rates,
             "active_fraction":(count>0).astype(float),"isi_cv":cv,"cv2":cv2,
             "long_pause_fraction":_divide(sums(long),intervals,observable),
             "long_pause_time_fraction":_divide(sums(gaps*long),accumulated,observable)}
 
 
 def summarize_cells(cells, groups):
+    groups = groups_checked(groups)
+    validate_cells(cells,len(groups["total"]),require_active=True)
     summary={}
     for name,gids in groups.items():
         row={"n_cells":len(gids)}
         for key,values in cells.items():
             subset=values[gids]
-            if np.isinf(subset).any():
-                raise FloatingPointError(f"nonfinite {key}")
             valid=subset[np.isfinite(subset)]
             row[key]=reduce_cells(key,valid)
             row["n_"+key]=len(valid)
@@ -121,12 +90,15 @@ def summarize_cells(cells, groups):
 
 def decompose_cells(by_state,groups):
     """Run each contrast for available cells and for the same four-way finite subset."""
-    if set(by_state)!=set(STATES):
+    if not isinstance(by_state,Mapping) or set(by_state)!=set(STATES):
         raise ValueError("missing or extra exchange state")
-    metrics=tuple(by_state["DD"])
+    groups = groups_checked(groups)
     n=len(groups["total"])
     for data in by_state.values():
-        if set(data)!=set(metrics) or any(v.shape!=(n,) or np.isinf(v).any() for v in data.values()):
+        validate_cells(data,n)
+    metrics=tuple(by_state["DD"])
+    for data in by_state.values():
+        if set(data)!=set(metrics):
             raise ValueError("mismatched or nonfinite cell endpoint arrays")
     result={pop:{} for pop in groups}
     for metric in metrics:

@@ -12,6 +12,7 @@ from itertools import product
 import numpy as np
 
 from .contrast_math import BASIS, STATES, cell_effects
+from .readout_checks import groups_checked, validate_cells
 from .spec import finite
 
 CONTRASTS = ("delta_input", "delta_intrinsic", "delta_total", "interaction")
@@ -35,16 +36,9 @@ def direction_screen(values):
 
 
 def _validate(groups, grid):
-    gids = np.asarray(groups["total"])
-    n = len(gids)
-    if (not n or gids.dtype.kind not in "iu" or not np.array_equal(np.arange(n), gids)
-            or not grid):
-        raise ValueError("need a contiguous GID roster and a complete grid")
-    for ids in groups.values():
-        ids = np.asarray(ids)
-        if (ids.ndim != 1 or ids.dtype.kind not in "iu" or not ids.size
-                or np.any(ids < 0) or np.any(ids >= n) or np.unique(ids).size != ids.size):
-            raise ValueError("invalid GID selection")
+    n = len(groups["total"])
+    if not grid:
+        raise ValueError("need a complete grid")
     solvers = sorted({method for method, _ in grid})
     intervals = sorted({h for _, h in grid}, reverse=True)
     if (any(not isinstance(s, str) or not s for s in solvers)
@@ -61,10 +55,7 @@ def _validate(groups, grid):
                 metrics = tuple(data)
             if not metrics or set(data) != set(metrics):
                 raise ValueError("missing or mismatched metric")
-            for x in data.values():
-                if (not isinstance(x, np.ndarray) or np.ma.isMaskedArray(x) or x.shape != (n,)
-                        or x.dtype.kind not in "fiu" or np.any(np.isinf(x))):
-                    raise ValueError("need a complete numeric GID vector, NaN for undefined values")
+            validate_cells(data,n)
     return solvers, intervals, metrics
 
 
@@ -74,6 +65,7 @@ def matched_refinement(grid, groups):
     Return observations and sign diagnostics on an intersection fixed across
     all four states, all step sizes and, separately, both solver families.
     """
+    groups = groups_checked(groups)
     solvers, intervals, metrics = _validate(groups, grid)
     rosters = [(s,) for s in solvers]
     if len(solvers) > 1:
