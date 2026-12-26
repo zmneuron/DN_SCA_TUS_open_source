@@ -1,0 +1,97 @@
+panel,row,style,solver,step_us,arm,window,clock,scope,cells,units,value,x
+a,0,0,euler,100,direct,full,neural,all,225,spikes,14,14
+b,0,0,euler,100,direct,full,neural,projecting,64,contacts,55,55
+c,0,0,euler,100,mf,full,neural,fixed,87,ISI CV,0.0014574643834145342,1.4574643834145342
+d,0,0,euler,100,mf,full,neural,both,43,ISI CV,0.0010459371367377752,1.0459371367377752
+a,0,1,euler,100,direct,full,fixed100,all,225,spikes,14,14
+b,0,1,euler,100,direct,full,fixed100,projecting,64,contacts,55,55
+c,0,1,euler,100,mf,full,fixed100,fixed,87,ISI CV,0.0014574643834145342,1.4574643834145342
+d,0,1,euler,100,mf,full,fixed100,both,43,ISI CV,0.0010459371367377752,1.0459371367377752
+a,0,2,euler,100,direct,suffix,neural,all,225,spikes,-5,-5
+b,0,2,euler,100,direct,suffix,neural,projecting,64,contacts,23,23
+c,0,2,euler,100,mf,suffix,neural,fixed,87,ISI CV,-0.005130206207241284,-5.130206207241284
+d,0,2,euler,100,mf,suffix,neural,both,43,ISI CV,-0.0032441731725173745,-3.2441731725173746
+a,0,3,euler,100,direct,suffix,fixed100,all,225,spikes,-5,-5
+b,0,3,euler,100,direct,suffix,fixed100,projecting,64,contacts,23,23
+c,0,3,euler,100,mf,suffix,fixed100,fixed,87,ISI CV,-0.005130206207241284,-5.130206207241284
+d,0,3,euler,100,mf,suffix,fixed100,both,43,ISI CV,-0.0032441731725173745,-3.2441731725173746
+a,1,0,euler,50,direct,full,neural,all,225,spikes,20,20
+b,1,0,euler,50,direct,full,neural,projecting,64,contacts,68,68
+c,1,0,euler,50,mf,full,neural,fixed,89,ISI CV,0.00019681597774802065,0.19681597774802065
+d,1,0,euler,50,mf,full,neural,both,43,ISI CV,0.0006604684248398439,0.6604684248398438
+a,1,1,euler,50,direct,full,fixed100,all,225,spikes,21,21
+b,1,1,euler,50,direct,full,fixed100,projecting,64,contacts,68,68
+c,1,1,euler,50,mf,full,fixed100,fixed,89,ISI CV,0.00022742686200811327,0.22742686200811327
+d,1,1,euler,50,mf,full,fixed100,both,43,ISI CV,0.000777688312245436,0.777688312245436
+a,1,2,euler,50,direct,suffix,neural,all,225,spikes,5,5
+b,1,2,euler,50,direct,suffix,neural,projecting,64,contacts,-9,-9
+c,1,2,euler,50,mf,suffix,neural,fixed,89,ISI CV,-0.0058002975689457024,-5.800297568945703
+d,1,2,euler,50,mf,suffix,neural,both,43,ISI CV,-0.00332716864387866,-3.32716864387866
+a,1,3,euler,50,direct,suffix,fixed100,all,225,spikes,6,6
+b,1,3,euler,50,direct,suffix,fixed100,projecting,64,contacts,-9,-9
+c,1,3,euler,50,mf,suffix,fixed100,fixed,89,ISI CV,-0.005885683936616434,-5.8856839366164335
+d,1,3,euler,50,mf,suffix,fixed100,both,43,ISI CV,-0.0033214317729370665,-3.3214317729370664
+a,2,0,euler,25,direct,full,neural,all,225,spikes,23,23
+b,2,0,euler,25,direct,full,neural,projecting,64,contacts,85,85
+c,2,0,euler,25,mf,full,neural,fixed,84,ISI CV,0.0006263040565991701,0.6263040565991701
+d,2,0,euler,25,mf,full,neural,both,43,ISI CV,0.0009396675660506548,0.9396675660506548
+a,2,1,euler,25,direct,full,fixed100,all,225,spikes,23,23
+b,2,1,euler,25,direct,full,fixed100,projecting,64,contacts,85,85
+c,2,1,euler,25,mf,full,fixed100,fixed,84,ISI CV,0.0005676574538471532,0.5676574538471532
+d,2,1,euler,25,mf,full,fixed100,both,43,ISI CV,0.0008423607680691243,0.8423607680691243
+a,2,2,euler,25,direct,suffix,neural,all,225,spikes,10,10
+b,2,2,euler,25,direct,suffix,neural,projecting,64,contacts,4,4
+c,2,2,euler,25,mf,suffix,neural,fixed,84,ISI CV,-0.002380868463737256,-2.380868463737256
+d,2,2,euler,25,mf,suffix,neural,both,43,ISI CV,0.0023853688876422116,2.3853688876422114
+a,2,3,euler,25,direct,suffix,fixed100,all,225,spikes,10,10
+b,2,3,euler,25,direct,suffix,fixed100,projecting,64,contacts,4,4
+c,2,3,euler,25,mf,suffix,fixed100,fixed,84,ISI CV,-0.002315132785474203,-2.315132785474203
+d,2,3,euler,25,mf,suffix,fixed100,both,43,ISI CV,0.0025856477546340358,2.585647754634036
+a,3,0,exponential_midpoint,100,direct,full,neural,all,225,spikes,26,26
+b,3,0,exponential_midpoint,100,direct,full,neural,projecting,64,contacts,114,114
+c,3,0,exponential_midpoint,100,mf,full,neural,fixed,89,ISI CV,0.0024060235208963406,2.4060235208963405
+d,3,0,exponential_midpoint,100,mf,full,neural,both,43,ISI CV,0.0049155221119983475,4.915522111998348
+a,3,1,exponential_midpoint,100,direct,full,fixed100,all,225,spikes,26,26
+b,3,1,exponential_midpoint,100,direct,full,fixed100,projecting,64,contacts,114,114
+c,3,1,exponential_midpoint,100,mf,full,fixed100,fixed,89,ISI CV,0.0024060235208963406,2.4060235208963405
+d,3,1,exponential_midpoint,100,mf,full,fixed100,both,43,ISI CV,0.0049155221119983475,4.915522111998348
+a,3,2,exponential_midpoint,100,direct,suffix,neural,all,225,spikes,14,14
+b,3,2,exponential_midpoint,100,direct,suffix,neural,projecting,64,contacts,91,91
+c,3,2,exponential_midpoint,100,mf,suffix,neural,fixed,89,ISI CV,-0.012942779868941512,-12.942779868941512
+d,3,2,exponential_midpoint,100,mf,suffix,neural,both,43,ISI CV,-0.00738139191829748,-7.38139191829748
+a,3,3,exponential_midpoint,100,direct,suffix,fixed100,all,225,spikes,14,14
+b,3,3,exponential_midpoint,100,direct,suffix,fixed100,projecting,64,contacts,91,91
+c,3,3,exponential_midpoint,100,mf,suffix,fixed100,fixed,89,ISI CV,-0.012942779868941512,-12.942779868941512
+d,3,3,exponential_midpoint,100,mf,suffix,fixed100,both,43,ISI CV,-0.00738139191829748,-7.38139191829748
+a,4,0,exponential_midpoint,50,direct,full,neural,all,225,spikes,24,24
+b,4,0,exponential_midpoint,50,direct,full,neural,projecting,64,contacts,124,124
+c,4,0,exponential_midpoint,50,mf,full,neural,fixed,85,ISI CV,0.0005469135687239686,0.5469135687239687
+d,4,0,exponential_midpoint,50,mf,full,neural,both,43,ISI CV,0.005463298394909097,5.4632983949090965
+a,4,1,exponential_midpoint,50,direct,full,fixed100,all,225,spikes,24,24
+b,4,1,exponential_midpoint,50,direct,full,fixed100,projecting,64,contacts,124,124
+c,4,1,exponential_midpoint,50,mf,full,fixed100,fixed,85,ISI CV,0.0005761922540706366,0.5761922540706366
+d,4,1,exponential_midpoint,50,mf,full,fixed100,both,43,ISI CV,0.005409642885511407,5.409642885511407
+a,4,2,exponential_midpoint,50,direct,suffix,neural,all,225,spikes,3,3
+b,4,2,exponential_midpoint,50,direct,suffix,neural,projecting,64,contacts,69,69
+c,4,2,exponential_midpoint,50,mf,suffix,neural,fixed,85,ISI CV,-0.0006591073616113321,-0.6591073616113321
+d,4,2,exponential_midpoint,50,mf,suffix,neural,both,43,ISI CV,0.005738821404565909,5.738821404565909
+a,4,3,exponential_midpoint,50,direct,suffix,fixed100,all,225,spikes,3,3
+b,4,3,exponential_midpoint,50,direct,suffix,fixed100,projecting,64,contacts,69,69
+c,4,3,exponential_midpoint,50,mf,suffix,fixed100,fixed,85,ISI CV,-0.0010738522208795945,-1.0738522208795944
+d,4,3,exponential_midpoint,50,mf,suffix,fixed100,both,43,ISI CV,0.005135300023168812,5.135300023168812
+a,5,0,exponential_midpoint,25,direct,full,neural,all,225,spikes,18,18
+b,5,0,exponential_midpoint,25,direct,full,neural,projecting,64,contacts,147,147
+c,5,0,exponential_midpoint,25,mf,full,neural,fixed,91,ISI CV,0.0008799276574968305,0.8799276574968304
+d,5,0,exponential_midpoint,25,mf,full,neural,both,43,ISI CV,0.0011734006915448043,1.1734006915448043
+a,5,1,exponential_midpoint,25,direct,full,fixed100,all,225,spikes,18,18
+b,5,1,exponential_midpoint,25,direct,full,fixed100,projecting,64,contacts,147,147
+c,5,1,exponential_midpoint,25,mf,full,fixed100,fixed,91,ISI CV,0.0007355558284020522,0.7355558284020521
+d,5,1,exponential_midpoint,25,mf,full,fixed100,both,43,ISI CV,0.0010960192583207298,1.0960192583207298
+a,5,2,exponential_midpoint,25,direct,suffix,neural,all,225,spikes,-4,-4
+b,5,2,exponential_midpoint,25,direct,suffix,neural,projecting,64,contacts,86,86
+c,5,2,exponential_midpoint,25,mf,suffix,neural,fixed,91,ISI CV,-0.008651360353936703,-8.651360353936703
+d,5,2,exponential_midpoint,25,mf,suffix,neural,both,43,ISI CV,-0.001434325440098116,-1.4343254400981158
+a,5,3,exponential_midpoint,25,direct,suffix,fixed100,all,225,spikes,-4,-4
+b,5,3,exponential_midpoint,25,direct,suffix,fixed100,projecting,64,contacts,86,86
+c,5,3,exponential_midpoint,25,mf,suffix,fixed100,fixed,91,ISI CV,-0.008568859416351916,-8.568859416351916
+d,5,3,exponential_midpoint,25,mf,suffix,fixed100,both,43,ISI CV,-0.001345938978705624,-1.345938978705624

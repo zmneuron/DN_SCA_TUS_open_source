@@ -1,0 +1,25 @@
+clock,solver,step_us,support,n,original_pass,omit_one_pass_n,changed_n,changed_gids
+original,euler,100,local,87,True,87,0,
+original,euler,100,all,43,True,40,3,1619 1673 1676
+original,euler,50,local,89,True,64,25,1590 1603 1616 1617 1619 1645 1656 1658 1663 1666 1673 1676 1694 1701 1706 1721 1732 1753 1757 1759 1784 1789 1791 1795 1797
+original,euler,50,all,43,True,35,8,1603 1619 1645 1656 1666 1673 1676 1694
+original,euler,25,local,84,True,79,5,1673 1676 1732 1759 1797
+original,euler,25,all,43,False,0,0,
+original,exponential_midpoint,100,local,89,True,89,0,
+original,exponential_midpoint,100,all,43,True,43,0,
+original,exponential_midpoint,50,local,85,True,69,16,1593 1619 1623 1631 1673 1676 1693 1702 1747 1748 1759 1773 1789 1790 1797 1799
+original,exponential_midpoint,50,all,43,False,0,0,
+original,exponential_midpoint,25,local,91,True,91,0,
+original,exponential_midpoint,25,all,43,True,40,3,1638 1678 1702
+fixed,euler,100,local,87,True,87,0,
+fixed,euler,100,all,43,True,40,3,1619 1673 1676
+fixed,euler,50,local,89,True,70,19,1603 1616 1617 1619 1645 1656 1663 1666 1673 1676 1694 1732 1753 1757 1759 1784 1789 1795 1797
+fixed,euler,50,all,43,True,38,5,1619 1656 1673 1676 1694
+fixed,euler,25,local,84,True,79,5,1673 1676 1732 1759 1797
+fixed,euler,25,all,43,False,0,0,
+fixed,exponential_midpoint,100,local,89,True,89,0,
+fixed,exponential_midpoint,100,all,43,True,43,0,
+fixed,exponential_midpoint,50,local,85,True,78,7,1619 1631 1673 1747 1748 1759 1797
+fixed,exponential_midpoint,50,all,43,False,0,0,
+fixed,exponential_midpoint,25,local,91,True,90,1,1799
+fixed,exponential_midpoint,25,all,43,True,38,5,1638 1673 1678 1693 1702
