@@ -1,0 +1,548 @@
+FFFFFFFFF..FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.FFFFFFF                [100%]
+=================================== FAILURES ===================================
+______ test_native_control_preserved_once_reused_as_a_synthetic_identity _______
+tests/unit/test_full_network_exchange_identity.py:37: in test_native_control_preserved_once_reused_as_a_synthetic_identity
+    assert result.readout_scope["native_metadata_present"] is True
+E   KeyError: 'native_metadata_present'
+________ test_invalid_return_cannot_reach_the_next_state[boundary_swap] ________
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+_________ test_invalid_return_cannot_reach_the_next_state[wrong_seed] __________
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+_________ test_invalid_return_cannot_reach_the_next_state[wrong_model] _________
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+_________ test_invalid_return_cannot_reach_the_next_state[wrong_mode] __________
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+________ test_invalid_return_cannot_reach_the_next_state[wrong_status] _________
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+_____ test_invalid_return_cannot_reach_the_next_state[wrong_full_duration] _____
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+_______ test_invalid_return_cannot_reach_the_next_state[wrong_time_step] _______
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+_____ test_invalid_return_cannot_reach_the_next_state[wrong_exchange_step] _____
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+_________ test_invalid_return_cannot_reach_the_next_state[wrong_dose] __________
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+______ test_invalid_return_cannot_reach_the_next_state[wrong_clock_start] ______
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+______ test_invalid_return_cannot_reach_the_next_state[wrong_clock_stop] _______
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+______ test_invalid_return_cannot_reach_the_next_state[wrong_clock_count] ______
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+______ test_invalid_return_cannot_reach_the_next_state[wrong_clock_check] ______
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+_______ test_invalid_return_cannot_reach_the_next_state[wrong_topology] ________
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+_______ test_invalid_return_cannot_reach_the_next_state[wrong_scaffold] ________
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+_____ test_invalid_return_cannot_reach_the_next_state[wrong_address_total] _____
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+______ test_invalid_return_cannot_reach_the_next_state[wrong_core_total] _______
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+______ test_invalid_return_cannot_reach_the_next_state[wrong_path_total] _______
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+____ test_invalid_return_cannot_reach_the_next_state[wrong_structure_seed] _____
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+________ test_invalid_return_cannot_reach_the_next_state[wrong_profile] ________
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+____ test_invalid_return_cannot_reach_the_next_state[wrong_disease_status] _____
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+___________ test_invalid_return_cannot_reach_the_next_state[animals] ___________
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+___________ test_invalid_return_cannot_reach_the_next_state[biology] ___________
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+_____ test_invalid_return_cannot_reach_the_next_state[wrong_support_flag] ______
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+_______ test_invalid_return_cannot_reach_the_next_state[wrong_behavior] ________
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+_________ test_invalid_return_cannot_reach_the_next_state[fake_start] __________
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+______ test_invalid_return_cannot_reach_the_next_state[fake_split_start] _______
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+_______ test_invalid_return_cannot_reach_the_next_state[fake_split_end] ________
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+__________ test_invalid_return_cannot_reach_the_next_state[fake_end] ___________
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+_______ test_invalid_return_cannot_reach_the_next_state[fake_aggregate] ________
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+__________ test_invalid_return_cannot_reach_the_next_state[fake_area] __________
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+__________ test_invalid_return_cannot_reach_the_next_state[fake_raw] ___________
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+_________ test_invalid_return_cannot_reach_the_next_state[fake_roles] __________
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+_________ test_invalid_return_cannot_reach_the_next_state[fake_gross] __________
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+________ test_invalid_return_cannot_reach_the_next_state[fake_channels] ________
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+_________ test_invalid_return_cannot_reach_the_next_state[fake_units] __________
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+__________ test_invalid_return_cannot_reach_the_next_state[fake_mask] __________
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+________ test_invalid_return_cannot_reach_the_next_state[missing_seed] _________
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+______ test_invalid_return_cannot_reach_the_next_state[missing_model_id] _______
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+____ test_invalid_return_cannot_reach_the_next_state[missing_command_clock] ____
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+_ test_invalid_return_cannot_reach_the_next_state[missing_population_spike_counts] _
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+__ test_invalid_return_cannot_reach_the_next_state[missing_port_observation] ___
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+______ test_invalid_return_cannot_reach_the_next_state[missing_n_spikes] _______
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+___ test_invalid_return_cannot_reach_the_next_state[missing_terminal_window] ___
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+____ test_invalid_return_cannot_reach_the_next_state[missing_spike_sha256] _____
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:204: in four_network_exchange_raw
+    raw, dose[name] = _run_state(
+tests/unit/test_full_network_exchange_identity.py:120: in corrupt
+    pytest.fail("first corrupted record was passed to downstream computation")
+E   Failed: first corrupted record was passed to downstream computation
+______ test_invalid_return_cannot_reach_the_next_state[missing_numerics] _______
+tests/unit/test_full_network_exchange_identity.py:126: in test_invalid_return_cannot_reach_the_next_state
+    exchange()
+tests/unit/test_full_network_exchange_identity.py:25: in exchange
+    return engine.four_network_exchange_raw(
+src/dn_sca_tus/full_network/mechanism.py:214: in four_network_exchange_raw
+    if (receipts[name]["numerics"]["membrane_solver"] != membrane_solver or
+E   KeyError: 'numerics'
+____ test_consensus_of_four_mislabelled_arms_is_insufficient[DU-wrong_seed] ____
+tests/unit/test_full_network_exchange_identity.py:139: in test_consensus_of_four_mislabelled_arms_is_insufficient
+    with pytest.raises((ValueError,RuntimeError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>, <class 'FloatingPointError'>)
+____ test_consensus_of_four_mislabelled_arms_is_insufficient[DU-fake_area] _____
+tests/unit/test_full_network_exchange_identity.py:139: in test_consensus_of_four_mislabelled_arms_is_insufficient
+    with pytest.raises((ValueError,RuntimeError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>, <class 'FloatingPointError'>)
+_ test_consensus_of_four_mislabelled_arms_is_insufficient[DU-wrong_time_step] __
+tests/unit/test_full_network_exchange_identity.py:139: in test_consensus_of_four_mislabelled_arms_is_insufficient
+    with pytest.raises((ValueError,RuntimeError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>, <class 'FloatingPointError'>)
+__ test_consensus_of_four_mislabelled_arms_is_insufficient[all-boundary_swap] __
+tests/unit/test_full_network_exchange_identity.py:139: in test_consensus_of_four_mislabelled_arms_is_insufficient
+    with pytest.raises((ValueError,RuntimeError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>, <class 'FloatingPointError'>)
+___ test_consensus_of_four_mislabelled_arms_is_insufficient[all-wrong_seed] ____
+tests/unit/test_full_network_exchange_identity.py:139: in test_consensus_of_four_mislabelled_arms_is_insufficient
+    with pytest.raises((ValueError,RuntimeError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>, <class 'FloatingPointError'>)
+____ test_consensus_of_four_mislabelled_arms_is_insufficient[all-fake_area] ____
+tests/unit/test_full_network_exchange_identity.py:139: in test_consensus_of_four_mislabelled_arms_is_insufficient
+    with pytest.raises((ValueError,RuntimeError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>, <class 'FloatingPointError'>)
+_ test_consensus_of_four_mislabelled_arms_is_insufficient[all-wrong_time_step] _
+tests/unit/test_full_network_exchange_identity.py:139: in test_consensus_of_four_mislabelled_arms_is_insufficient
+    with pytest.raises((ValueError,RuntimeError,FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'RuntimeError'>, <class 'FloatingPointError'>)
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_exchange_identity.py::test_native_control_preserved_once_reused_as_a_synthetic_identity
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[boundary_swap]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[wrong_seed]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[wrong_model]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[wrong_mode]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[wrong_status]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[wrong_full_duration]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[wrong_time_step]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[wrong_exchange_step]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[wrong_dose]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[wrong_clock_start]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[wrong_clock_stop]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[wrong_clock_count]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[wrong_clock_check]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[wrong_topology]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[wrong_scaffold]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[wrong_address_total]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[wrong_core_total]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[wrong_path_total]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[wrong_structure_seed]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[wrong_profile]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[wrong_disease_status]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[animals]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[biology]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[wrong_support_flag]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[wrong_behavior]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[fake_start]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[fake_split_start]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[fake_split_end]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[fake_end]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[fake_aggregate]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[fake_area]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[fake_raw]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[fake_roles]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[fake_gross]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[fake_channels]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[fake_units]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[fake_mask]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[missing_seed]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[missing_model_id]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[missing_command_clock]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[missing_population_spike_counts]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[missing_port_observation]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[missing_n_spikes]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[missing_terminal_window]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[missing_spike_sha256]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_invalid_return_cannot_reach_the_next_state[missing_numerics]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_consensus_of_four_mislabelled_arms_is_insufficient[DU-wrong_seed]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_consensus_of_four_mislabelled_arms_is_insufficient[DU-fake_area]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_consensus_of_four_mislabelled_arms_is_insufficient[DU-wrong_time_step]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_consensus_of_four_mislabelled_arms_is_insufficient[all-boundary_swap]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_consensus_of_four_mislabelled_arms_is_insufficient[all-wrong_seed]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_consensus_of_four_mislabelled_arms_is_insufficient[all-fake_area]
+FAILED tests/unit/test_full_network_exchange_identity.py::test_consensus_of_four_mislabelled_arms_is_insufficient[all-wrong_time_step]
+54 failed, 3 passed in 10.31s

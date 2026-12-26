@@ -15,6 +15,9 @@ from typing import Mapping
 import numpy as np
 
 from .contrast_math import BASIS
+from .contract import validate_manifest
+from .exchange_checks import verify_state
+from .readout_checks import registered_groups
 from .runner import FullNetworkRunner, DiseaseProfile, _declared_ticks
 from .endpoints import SPIKE_METRICS, cell_endpoints, decompose_cells, roster, summarize_cells
 from .spec import FullNetworkManifest
@@ -176,7 +179,7 @@ def four_network_exchange_raw(
         raise ValueError("declare intrinsic changes only on the intrinsic exchange axis")
     if metric not in SPIKE_METRICS and not (record_inputs and metric in PORT_METRICS+SOURCE_METRICS):
         raise ValueError(f"unsupported network mechanism metric: {metric}")
-    manifest.validate()
+    validate_manifest(manifest)
     if (not isinstance(readout_population, str)
             or readout_population not in ("total", *manifest.population_counts)
             or not isinstance(readout_sample, str) or readout_sample not in ("common", "all")):
@@ -198,6 +201,8 @@ def four_network_exchange_raw(
                            tus_input.tus_route, tus_input.exposure, tus_input.tus_gain_nS_per_pa,tus_input.current_drive),
     }
     raws, cells, receipts = {}, {}, {}
+    groups = registered_groups(manifest)
+    native = {}
     population_readouts: dict[str, Mapping[str, Mapping[str, float]]] = {}
     dose: dict[str, Mapping[str, float]] = {}
     for name, state in states.items():
@@ -210,16 +215,17 @@ def four_network_exchange_raw(
             exchange_ms=exchange_ms,record_inputs=record_inputs,start_ms=start_ms,
             membrane_solver=membrane_solver,
         )
+        native[name] = verify_state(raw,dose[name],state,manifest,groups,seed=seed,dt_ms=dt_ms,
+                                    exchange_ms=exchange_ms,start_ms=start_ms,duration_ms=duration_ms,
+                                    start=start,stop=end,membrane_solver=membrane_solver,
+                                    record_inputs=record_inputs)
         receipts[name]=raw["receipt"]
-        if (receipts[name]["numerics"]["membrane_solver"] != membrane_solver or
-                receipts[name]["terminal_window_ms"] != [start_ms,duration_ms]):
-            raise ValueError("inconsistent exchange solver or observation window")
         raws[name]=raw
         cells[name]=cell_endpoints(raw,start_ms)
         if record_inputs:
-            cells[name].update(port_endpoints(raw["port_stats"],roster(raw),dt_ms,window_ms))
-            cells[name].update(source_endpoints(raw["port_sources"],roster(raw),dt_ms,window_ms))
-        summaries=summarize_cells(cells[name],roster(raw))
+            cells[name].update(port_endpoints(raw["port_stats"],groups,dt_ms,window_ms))
+            cells[name].update(source_endpoints(raw["port_sources"],groups,dt_ms,window_ms))
+        summaries=summarize_cells(cells[name],groups)
         population_readouts[name]={p:v for p,v in summaries.items() if p!="total"}
     if len({r["graph"]["topology_sha256"] for r in receipts.values()})!=1:
         raise ValueError("four states used different graphs")
@@ -228,14 +234,12 @@ def four_network_exchange_raw(
         if receipts[a]["graph"][signature]!=receipts[b]["graph"][signature]:
             raise ValueError("exchange did not isolate the declared axis")
     comparison=exchange_origin.compare(comparison_mode,states,declarations,receipts,raws)
-    groups=roster(raws["DD"])
-    for state,raw in raws.items():
-        other=roster(raw)
-        if other.keys()!=groups.keys() or any(not np.array_equal(other[k],ids) for k,ids in groups.items()):
-            raise ValueError(f"{state} GID roster differs from the reference")
+    if len(set(native.values()))!=1:
+        raise ValueError("mixed metadata levels in one exchange")
     decompositions=decompose_cells(cells,groups)
     selected=decompositions[readout_population][metric][readout_sample]
     scope=describe_readout(decompositions,readout_population,metric,readout_sample,len(groups[readout_population]))
+    scope.update(native_metadata_present=all(native.values()),registered_gid_blocks_checked=True)
     support=interval_support({(membrane_solver,dt_ms):cells},groups)
     return NetworkMechanismResult(
         metric=metric,readouts=selected["readouts"],population_readouts=population_readouts,
