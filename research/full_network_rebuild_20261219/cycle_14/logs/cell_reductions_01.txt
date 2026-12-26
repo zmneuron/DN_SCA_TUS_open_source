@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/check_network_cell_reductions.py", line 371, in <module>
+    run(fresh(parser.parse_args().output))
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/check_network_cell_reductions.py", line 340, in run
+    check_effects(cells,old,groups,meta,rows,book,drift)
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/check_network_cell_reductions.py", line 209, in check_effects
+    row = compare_row(a,b,"decomposition",sub,book,drift,ref)
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/check_network_cell_reductions.py", line 157, in compare_row
+    a = scalar(new.get("readouts",new)[key])
+KeyError: 'delta_input'

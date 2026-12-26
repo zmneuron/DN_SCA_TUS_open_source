@@ -149,13 +149,18 @@ def exact_results(states):
     return ref
 
 
+def field(row, key):
+    block = row["readouts"] if key in STATES and "readouts" in row else row
+    return scalar(block[key])
+
+
 def compare_row(new,old,source,meta,book,drift,expected=None):
     counts = book.setdefault(source,Counter())
     counts["rows"]+=1
     record = dict(source=source,**meta)
     for key in (*STATES,*CONTRASTS):
-        a = scalar(new.get("readouts",new)[key])
-        b = scalar(old.get("readouts",old)[key])
+        a = field(new,key)
+        b = field(old,key)
         if expected is not None:
             require(a==expected[key], f"rounded value {key} {source} {meta} {a} {expected[key]}")
         missing = (a is None)!=(b is None)
@@ -178,7 +183,7 @@ def compare_row(new,old,source,meta,book,drift,expected=None):
     result = {**record}
     for label,row in (("old",old),("new",new)):
         for k in (*STATES,*CONTRASTS):
-            result[label+"_"+k] = scalar(row.get("readouts",row)[k])
+            result[label+"_"+k] = field(row,k)
     return result
 
 
