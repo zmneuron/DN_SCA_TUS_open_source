@@ -40,3 +40,20 @@ done
 ```
 
 当前主机绘图子进程将 Python 环境已有的 lib 目录置于 LD_LIBRARY_PATH 最前，另在 PYTHONPATH 加入存在 PyMuPDF 的目录。未写入系统配置。
+
+## 后续补图 · 固定绝对事件时钟
+
+2026-12-26 UTC。原五图保留，仅增加 [新图 PDF](fixed_clock_figure_02/clock.pdf) · [可编辑 SVG](fixed_clock_figure_02/clock.svg) · [600 dpi PNG](fixed_clock_figure_02/clock.png) · [TIFF](fixed_clock_figure_02/clock.tiff) · [96 个坐标及原值](fixed_clock_figure_02/points.csv)。逐行看同一求解器、同一步长下相对假刺激的差。圆形和三角形按每个积分步投递，方形和菱形按 100 μs 统一投递。全窗 180 ms，尾窗 59.5 ms，接触到达和尖峰的端点约定不同。横轴零线表示相同读数。图 c、d 的纵向数字为 GID 数，横轴的变异系数差乘以 1000。所有臂为同一合成种子。
+
+- 图 a、b 的直接输入只有欧拉 100 μs 和指数中点 25 μs 满足三项方向。图 c 的 MF 输入各自按可估单元平均后，所有格的尾窗都在零线左侧。缩到图 d 的 43 个共同地址后，欧拉 25 μs 和指数中点 50 μs 在右侧。名单双方和两窗均须至少 3 峰，不能用 43 个共同地址代表全群。图中两套时钟的粗步列共享同一条记录。
+- 与 [手算及独立实现](fixed_clock_peer/REPORT_zh.md) 和 [逐行复算](fixed_clock_compare_01/receipt.json) 相符。[逐事件对照](fixed_clock_check_01/event_changes.csv)可见欧拉 25 μs 的 MF 全窗总数差为零，两边各有 4802 个独有时刻与地址组合。图中汇总点重合不能证明相同尖峰列。
+- [初稿未通过](logs/fixed_clock_vector_01.txt)。[定位](logs/fixed_clock_clip_01.txt)确认投射面板的 114、124、147 各有两点超出边界，三角形和菱形的纵向包围盒也有重合。修订只改坐标上限、点大小、间隔并增加自动边界保护。[终稿复核](fixed_clock_vector_02/receipt.json)逐点最大误差小于 0.000001 pt。两稿 points.csv 逐字节相同。8 种篡改均被拒绝。
+
+沿用上方绘图环境，复用 [新图字库](fixed_clock_fonts_01/source.json)。绘制版本 d6e47670。复算脚本从固定清单读取已经验收的结果，输出到空目录。
+
+```bash
+base=$(mktemp -d "$U"/clock_reproduce_XXXXXXXX)
+python scripts/research/plot_network_fixed_clock.py --output "$base/figure" --font-pin 7065aa1a9721a7beae615225ad30539d959cf9c3045bea33ac20d037383bd929
+python scripts/research/check_network_fixed_clock_figure.py --version 02 --figure-pin 9f02535f06b0eda8728b9790d78a0c3219127e7844270204d5d8f16fd277eabe --ink-pin 816b56011e7b33823a3c6319cd77db4002b9d227a4ce72a70612fbe70344b9a7 --output "$base/vector"
+python -u scripts/research/compare_network_fixed_clock.py --output "$base/peer"
+```
