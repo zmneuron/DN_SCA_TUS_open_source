@@ -1,0 +1,2154 @@
+{
+  "biological_validation": false,
+  "cases": [
+    {
+      "case": "integer_reference_0.1",
+      "category": "valid",
+      "expected": "per-cell and all roster reductions",
+      "observed": {
+        "cells": 6,
+        "groups_including_total": 3,
+        "max_scaled_error": 2.2160701912682185e-16,
+        "metrics": 7,
+        "windows": 8
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "integer_reference_0.05",
+      "category": "valid",
+      "expected": "per-cell and all roster reductions",
+      "observed": {
+        "cells": 6,
+        "groups_including_total": 3,
+        "max_scaled_error": 2.2160701912682185e-16,
+        "metrics": 7,
+        "windows": 8
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "integer_reference_0.025",
+      "category": "valid",
+      "expected": "per-cell and all roster reductions",
+      "observed": {
+        "cells": 6,
+        "groups_including_total": 3,
+        "max_scaled_error": 2.2160701912682185e-16,
+        "metrics": 7,
+        "windows": 8
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "integer_reference_0.06",
+      "category": "valid",
+      "expected": "per-cell and all roster reductions",
+      "observed": {
+        "cells": 6,
+        "groups_including_total": 3,
+        "max_scaled_error": 2.3752428595409066e-16,
+        "metrics": 7,
+        "windows": 8
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "pause_0.1_0_0",
+      "category": "definition",
+      "expected": {
+        "long_pause_fraction": null,
+        "long_pause_time_fraction": null
+      },
+      "observed": {
+        "long_pause_fraction": null,
+        "long_pause_time_fraction": null,
+        "max_gap_ms": 99.9,
+        "width_ticks": 1000
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "pause_0.1_0_1",
+      "category": "definition",
+      "expected": {
+        "long_pause_fraction": null,
+        "long_pause_time_fraction": null
+      },
+      "observed": {
+        "long_pause_fraction": 0.0,
+        "long_pause_time_fraction": 0.0,
+        "max_gap_ms": 100.0,
+        "width_ticks": 1001
+      },
+      "outcome": "support_disagreement"
+    },
+    {
+      "case": "pause_0.1_0_2",
+      "category": "definition",
+      "expected": {
+        "long_pause_fraction": 1.0,
+        "long_pause_time_fraction": 1.0
+      },
+      "observed": {
+        "long_pause_fraction": 1.0,
+        "long_pause_time_fraction": 1.0,
+        "max_gap_ms": 100.1,
+        "width_ticks": 1002
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "pause_0.1_20000_0",
+      "category": "definition",
+      "expected": {
+        "long_pause_fraction": null,
+        "long_pause_time_fraction": null
+      },
+      "observed": {
+        "long_pause_fraction": null,
+        "long_pause_time_fraction": null,
+        "max_gap_ms": 99.9,
+        "width_ticks": 1000
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "pause_0.1_20000_1",
+      "category": "definition",
+      "expected": {
+        "long_pause_fraction": null,
+        "long_pause_time_fraction": null
+      },
+      "observed": {
+        "long_pause_fraction": 0.0,
+        "long_pause_time_fraction": 0.0,
+        "max_gap_ms": 100.0,
+        "width_ticks": 1001
+      },
+      "outcome": "support_disagreement"
+    },
+    {
+      "case": "pause_0.1_20000_2",
+      "category": "definition",
+      "expected": {
+        "long_pause_fraction": 1.0,
+        "long_pause_time_fraction": 1.0
+      },
+      "observed": {
+        "long_pause_fraction": 1.0,
+        "long_pause_time_fraction": 1.0,
+        "max_gap_ms": 100.1,
+        "width_ticks": 1002
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "pause_0.05_0_0",
+      "category": "definition",
+      "expected": {
+        "long_pause_fraction": null,
+        "long_pause_time_fraction": null
+      },
+      "observed": {
+        "long_pause_fraction": null,
+        "long_pause_time_fraction": null,
+        "max_gap_ms": 99.95,
+        "width_ticks": 2000
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "pause_0.05_0_1",
+      "category": "definition",
+      "expected": {
+        "long_pause_fraction": null,
+        "long_pause_time_fraction": null
+      },
+      "observed": {
+        "long_pause_fraction": 0.0,
+        "long_pause_time_fraction": 0.0,
+        "max_gap_ms": 100.0,
+        "width_ticks": 2001
+      },
+      "outcome": "support_disagreement"
+    },
+    {
+      "case": "pause_0.05_0_2",
+      "category": "definition",
+      "expected": {
+        "long_pause_fraction": 1.0,
+        "long_pause_time_fraction": 1.0
+      },
+      "observed": {
+        "long_pause_fraction": 1.0,
+        "long_pause_time_fraction": 1.0,
+        "max_gap_ms": 100.05,
+        "width_ticks": 2002
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "pause_0.05_20000_0",
+      "category": "definition",
+      "expected": {
+        "long_pause_fraction": null,
+        "long_pause_time_fraction": null
+      },
+      "observed": {
+        "long_pause_fraction": null,
+        "long_pause_time_fraction": null,
+        "max_gap_ms": 99.95,
+        "width_ticks": 2000
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "pause_0.05_20000_1",
+      "category": "definition",
+      "expected": {
+        "long_pause_fraction": null,
+        "long_pause_time_fraction": null
+      },
+      "observed": {
+        "long_pause_fraction": 0.0,
+        "long_pause_time_fraction": 0.0,
+        "max_gap_ms": 100.0,
+        "width_ticks": 2001
+      },
+      "outcome": "support_disagreement"
+    },
+    {
+      "case": "pause_0.05_20000_2",
+      "category": "definition",
+      "expected": {
+        "long_pause_fraction": 1.0,
+        "long_pause_time_fraction": 1.0
+      },
+      "observed": {
+        "long_pause_fraction": 1.0,
+        "long_pause_time_fraction": 1.0,
+        "max_gap_ms": 100.05,
+        "width_ticks": 2002
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "pause_0.025_0_0",
+      "category": "definition",
+      "expected": {
+        "long_pause_fraction": null,
+        "long_pause_time_fraction": null
+      },
+      "observed": {
+        "long_pause_fraction": null,
+        "long_pause_time_fraction": null,
+        "max_gap_ms": 99.975,
+        "width_ticks": 4000
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "pause_0.025_0_1",
+      "category": "definition",
+      "expected": {
+        "long_pause_fraction": null,
+        "long_pause_time_fraction": null
+      },
+      "observed": {
+        "long_pause_fraction": 0.0,
+        "long_pause_time_fraction": 0.0,
+        "max_gap_ms": 100.0,
+        "width_ticks": 4001
+      },
+      "outcome": "support_disagreement"
+    },
+    {
+      "case": "pause_0.025_0_2",
+      "category": "definition",
+      "expected": {
+        "long_pause_fraction": 1.0,
+        "long_pause_time_fraction": 1.0
+      },
+      "observed": {
+        "long_pause_fraction": 1.0,
+        "long_pause_time_fraction": 1.0,
+        "max_gap_ms": 100.025,
+        "width_ticks": 4002
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "pause_0.025_20000_0",
+      "category": "definition",
+      "expected": {
+        "long_pause_fraction": null,
+        "long_pause_time_fraction": null
+      },
+      "observed": {
+        "long_pause_fraction": null,
+        "long_pause_time_fraction": null,
+        "max_gap_ms": 99.975,
+        "width_ticks": 4000
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "pause_0.025_20000_1",
+      "category": "definition",
+      "expected": {
+        "long_pause_fraction": null,
+        "long_pause_time_fraction": null
+      },
+      "observed": {
+        "long_pause_fraction": 0.0,
+        "long_pause_time_fraction": 0.0,
+        "max_gap_ms": 100.0,
+        "width_ticks": 4001
+      },
+      "outcome": "support_disagreement"
+    },
+    {
+      "case": "pause_0.025_20000_2",
+      "category": "definition",
+      "expected": {
+        "long_pause_fraction": 1.0,
+        "long_pause_time_fraction": 1.0
+      },
+      "observed": {
+        "long_pause_fraction": 1.0,
+        "long_pause_time_fraction": 1.0,
+        "max_gap_ms": 100.025,
+        "width_ticks": 4002
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "pause_0.06_0_0",
+      "category": "definition",
+      "expected": {
+        "long_pause_fraction": null,
+        "long_pause_time_fraction": null
+      },
+      "observed": {
+        "long_pause_fraction": null,
+        "long_pause_time_fraction": null,
+        "max_gap_ms": 99.9,
+        "width_ticks": 1666
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "pause_0.06_0_1",
+      "category": "definition",
+      "expected": {
+        "long_pause_fraction": null,
+        "long_pause_time_fraction": null
+      },
+      "observed": {
+        "long_pause_fraction": 0.0,
+        "long_pause_time_fraction": 0.0,
+        "max_gap_ms": 99.96,
+        "width_ticks": 1667
+      },
+      "outcome": "support_disagreement"
+    },
+    {
+      "case": "pause_0.06_0_2",
+      "category": "definition",
+      "expected": {
+        "long_pause_fraction": 1.0,
+        "long_pause_time_fraction": 1.0
+      },
+      "observed": {
+        "long_pause_fraction": 1.0,
+        "long_pause_time_fraction": 1.0,
+        "max_gap_ms": 100.02,
+        "width_ticks": 1668
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "pause_0.06_20000_0",
+      "category": "definition",
+      "expected": {
+        "long_pause_fraction": null,
+        "long_pause_time_fraction": null
+      },
+      "observed": {
+        "long_pause_fraction": null,
+        "long_pause_time_fraction": null,
+        "max_gap_ms": 99.9,
+        "width_ticks": 1666
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "pause_0.06_20000_1",
+      "category": "definition",
+      "expected": {
+        "long_pause_fraction": null,
+        "long_pause_time_fraction": null
+      },
+      "observed": {
+        "long_pause_fraction": 0.0,
+        "long_pause_time_fraction": 0.0,
+        "max_gap_ms": 99.96,
+        "width_ticks": 1667
+      },
+      "outcome": "support_disagreement"
+    },
+    {
+      "case": "pause_0.06_20000_2",
+      "category": "definition",
+      "expected": {
+        "long_pause_fraction": 1.0,
+        "long_pause_time_fraction": 1.0
+      },
+      "observed": {
+        "long_pause_fraction": 1.0,
+        "long_pause_time_fraction": 1.0,
+        "max_gap_ms": 100.02,
+        "width_ticks": 1668
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "pause_clock_admission",
+      "category": "valid",
+      "expected": "100.1 ms with 0.1-ms blocks only",
+      "observed": {
+        "0.1": 1001,
+        "0.5": null
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "tie_permutation_different_gids",
+      "category": "valid",
+      "expected": "same numerical scores",
+      "observed": "same scores, canonical event order checked separately by native code",
+      "outcome": "match"
+    },
+    {
+      "case": "typed_empty_raster",
+      "category": "valid",
+      "expected": "3 silent, no interval support",
+      "observed": {
+        "active_fraction": 0.0,
+        "cv2": null,
+        "firing_rate_hz": 0.0,
+        "isi_cv": null,
+        "long_pause_fraction": null,
+        "long_pause_time_fraction": null,
+        "n_active": 0,
+        "n_active_fraction": 3,
+        "n_cells": 3,
+        "n_cv2": 0,
+        "n_firing_rate_hz": 3,
+        "n_isi_cv": 0,
+        "n_long_pause_fraction": 0,
+        "n_long_pause_time_fraction": 0,
+        "n_silent": 3,
+        "n_spike_count": 3,
+        "spike_count": 0.0
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "masked_time",
+      "category": "external_event",
+      "expected": "reject",
+      "observed": {
+        "cv2": [
+          null,
+          null,
+          null
+        ],
+        "isi_cv": [
+          null,
+          null,
+          null
+        ],
+        "spike_count": [
+          2,
+          1,
+          0
+        ]
+      },
+      "outcome": "accepted_invalid"
+    },
+    {
+      "case": "masked_id",
+      "category": "external_event",
+      "expected": "reject",
+      "observed": {
+        "cv2": [
+          null,
+          null,
+          null
+        ],
+        "isi_cv": [
+          null,
+          null,
+          null
+        ],
+        "spike_count": [
+          2,
+          1,
+          0
+        ]
+      },
+      "outcome": "accepted_invalid"
+    },
+    {
+      "case": "mixed_bool_id",
+      "category": "external_event",
+      "expected": "reject",
+      "observed": {
+        "cv2": [
+          null,
+          null,
+          null
+        ],
+        "isi_cv": [
+          null,
+          null,
+          null
+        ],
+        "spike_count": [
+          2,
+          1,
+          0
+        ]
+      },
+      "outcome": "accepted_invalid"
+    },
+    {
+      "case": "mixed_bool_time",
+      "category": "external_event",
+      "expected": "reject",
+      "observed": {
+        "cv2": [
+          null,
+          null,
+          null
+        ],
+        "isi_cv": [
+          null,
+          null,
+          null
+        ],
+        "spike_count": [
+          2,
+          1,
+          0
+        ]
+      },
+      "outcome": "accepted_invalid"
+    },
+    {
+      "case": "mixed_numpy_bool",
+      "category": "external_event",
+      "expected": "reject",
+      "observed": {
+        "cv2": [
+          null,
+          null,
+          null
+        ],
+        "isi_cv": [
+          null,
+          null,
+          null
+        ],
+        "spike_count": [
+          2,
+          1,
+          0
+        ]
+      },
+      "outcome": "accepted_invalid"
+    },
+    {
+      "case": "empty_native_count",
+      "category": "external_event",
+      "expected": "reject",
+      "observed": {
+        "cv2": [],
+        "isi_cv": [],
+        "spike_count": []
+      },
+      "outcome": "accepted_invalid"
+    },
+    {
+      "case": "late_truncation_claim",
+      "category": "external_event",
+      "expected": "reject",
+      "observed": {
+        "cv2": [
+          null,
+          null,
+          null
+        ],
+        "isi_cv": [
+          null,
+          null,
+          null
+        ],
+        "spike_count": [
+          2,
+          1,
+          0
+        ]
+      },
+      "outcome": "accepted_invalid"
+    },
+    {
+      "case": "outside_duplicate",
+      "category": "external_event",
+      "expected": "reject",
+      "observed": {
+        "error": "ValueError",
+        "reason": "duplicate spike tick for a cell"
+      },
+      "outcome": "blocked"
+    },
+    {
+      "case": "outside_unsorted",
+      "category": "external_event",
+      "expected": "reject",
+      "observed": {
+        "error": "ValueError",
+        "reason": "invalid or unsorted event train"
+      },
+      "outcome": "blocked"
+    },
+    {
+      "case": "float_ids",
+      "category": "external_event",
+      "expected": "reject",
+      "observed": {
+        "error": "ValueError",
+        "reason": "invalid or unsorted event train"
+      },
+      "outcome": "blocked"
+    },
+    {
+      "case": "unsigned_wrap",
+      "category": "external_event",
+      "expected": "reject",
+      "observed": {
+        "error": "ValueError",
+        "reason": "invalid or unsorted event train"
+      },
+      "outcome": "blocked"
+    },
+    {
+      "case": "nonfinite_outside",
+      "category": "external_event",
+      "expected": "reject",
+      "observed": {
+        "error": "ValueError",
+        "reason": "invalid or unsorted event train"
+      },
+      "outcome": "blocked"
+    },
+    {
+      "case": "all_boolean",
+      "category": "external_event",
+      "expected": "reject",
+      "observed": {
+        "error": "ValueError",
+        "reason": "invalid or unsorted event train"
+      },
+      "outcome": "blocked"
+    },
+    {
+      "case": "half_tick",
+      "category": "external_event",
+      "expected": "reject",
+      "observed": {
+        "error": "ValueError",
+        "reason": "spike off the neural time grid"
+      },
+      "outcome": "blocked"
+    },
+    {
+      "case": "masked_middle_supplies_cv",
+      "category": "external_event",
+      "expected": "reject",
+      "observed": {
+        "cv2": [
+          0.6666666666666666,
+          null,
+          null
+        ],
+        "isi_cv": [
+          0.4714045207910317,
+          null,
+          null
+        ],
+        "spike_count": [
+          3,
+          0,
+          0
+        ]
+      },
+      "outcome": "accepted_invalid"
+    },
+    {
+      "case": "exact_typed_float16",
+      "category": "valid",
+      "expected": "unchanged integral-ms scores",
+      "observed": {
+        "cv2": [
+          0.6666666666666666,
+          null,
+          null
+        ],
+        "isi_cv": [
+          0.4714045207910317,
+          null,
+          null
+        ],
+        "spike_count": [
+          3,
+          0,
+          0
+        ]
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "exact_typed_float32",
+      "category": "valid",
+      "expected": "unchanged integral-ms scores",
+      "observed": {
+        "cv2": [
+          0.6666666666666666,
+          null,
+          null
+        ],
+        "isi_cv": [
+          0.4714045207910317,
+          null,
+          null
+        ],
+        "spike_count": [
+          3,
+          0,
+          0
+        ]
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "exact_typed_float64",
+      "category": "valid",
+      "expected": "unchanged integral-ms scores",
+      "observed": {
+        "cv2": [
+          0.6666666666666666,
+          null,
+          null
+        ],
+        "isi_cv": [
+          0.4714045207910317,
+          null,
+          null
+        ],
+        "spike_count": [
+          3,
+          0,
+          0
+        ]
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "near_grid_after_stop",
+      "category": "definition",
+      "expected": "document snapping or reject if exact",
+      "observed": {
+        "accepted_count": 3,
+        "last_event_ms": 40.0000000001,
+        "stop_ms": 40.0
+      },
+      "outcome": "tolerance"
+    },
+    {
+      "case": "well_outside_grid",
+      "category": "external_event",
+      "expected": "reject",
+      "observed": {
+        "error": "ValueError",
+        "reason": "spike off the neural time grid"
+      },
+      "outcome": "blocked"
+    },
+    {
+      "case": "masked_pop",
+      "category": "external_roster",
+      "expected": "reject",
+      "observed": {
+        "A": [
+          0,
+          1,
+          2
+        ],
+        "total": [
+          0,
+          1,
+          2
+        ]
+      },
+      "outcome": "accepted_invalid"
+    },
+    {
+      "case": "boolean_mixture_pop",
+      "category": "external_roster",
+      "expected": "reject",
+      "observed": {
+        "A": [
+          0,
+          1,
+          2
+        ],
+        "total": [
+          0,
+          1,
+          2
+        ]
+      },
+      "outcome": "accepted_invalid"
+    },
+    {
+      "case": "integer_pop_label",
+      "category": "external_roster",
+      "expected": "reject",
+      "observed": {
+        "17": [
+          0,
+          1,
+          2
+        ],
+        "total": [
+          0,
+          1,
+          2
+        ]
+      },
+      "outcome": "accepted_invalid"
+    },
+    {
+      "case": "overlap",
+      "category": "external_roster",
+      "expected": "reject",
+      "observed": {
+        "error": "ValueError",
+        "reason": "GID roster must partition all cells exactly once"
+      },
+      "outcome": "blocked"
+    },
+    {
+      "case": "hole",
+      "category": "external_roster",
+      "expected": "reject",
+      "observed": {
+        "error": "ValueError",
+        "reason": "GID roster must partition all cells exactly once"
+      },
+      "outcome": "blocked"
+    },
+    {
+      "case": "reserved",
+      "category": "external_roster",
+      "expected": "reject",
+      "observed": {
+        "error": "ValueError",
+        "reason": "invalid population raster"
+      },
+      "outcome": "blocked"
+    },
+    {
+      "case": "unordered_roster_summary",
+      "category": "definition",
+      "expected": "aggregate unchanged, order-sensitive hash must be documented",
+      "observed": {
+        "A": [
+          2,
+          0,
+          1
+        ],
+        "total": [
+          0,
+          1,
+          2
+        ]
+      },
+      "outcome": "order_only"
+    },
+    {
+      "case": "masked_counts",
+      "category": "direct_decompose",
+      "expected": "reject",
+      "observed": {
+        "closure_error": 0.0,
+        "delta_input": 0.0,
+        "delta_intrinsic": 0.0,
+        "delta_total": 0.0,
+        "gid_sha256": "ad5dc1478de06a4c2728ea528bd9361a4b945e92a414bf4d180cedaaeaa5f4cc",
+        "interaction": 0.0,
+        "n": 3,
+        "readouts": {
+          "DD": 1.0,
+          "DU": 1.0,
+          "UD": 1.0,
+          "UU": 1.0
+        }
+      },
+      "outcome": "accepted_invalid"
+    },
+    {
+      "case": "nan_count",
+      "category": "direct_decompose",
+      "expected": "reject",
+      "observed": {
+        "closure_error": 0.0,
+        "delta_input": 0.0,
+        "delta_intrinsic": 0.0,
+        "delta_total": 0.0,
+        "gid_sha256": "01acecb507abfe1a354aa8064f4af5d3f1acd019e37db3c11c97523b71c76e9d",
+        "interaction": 0.0,
+        "n": 2,
+        "readouts": {
+          "DD": 1.0,
+          "DU": 1.0,
+          "UD": 1.0,
+          "UU": 1.0
+        }
+      },
+      "outcome": "accepted_invalid"
+    },
+    {
+      "case": "fractional_count",
+      "category": "direct_decompose",
+      "expected": "reject",
+      "observed": {
+        "closure_error": 0.0,
+        "delta_input": 0.0,
+        "delta_intrinsic": 0.0,
+        "delta_total": 0.0,
+        "gid_sha256": "ad5dc1478de06a4c2728ea528bd9361a4b945e92a414bf4d180cedaaeaa5f4cc",
+        "interaction": 0.0,
+        "n": 3,
+        "readouts": {
+          "DD": 5.5,
+          "DU": 5.5,
+          "UD": 5.5,
+          "UU": 5.5
+        }
+      },
+      "outcome": "accepted_invalid"
+    },
+    {
+      "case": "negative_count",
+      "category": "direct_decompose",
+      "expected": "reject",
+      "observed": {
+        "closure_error": 0.0,
+        "delta_input": 0.0,
+        "delta_intrinsic": 0.0,
+        "delta_total": 0.0,
+        "gid_sha256": "ad5dc1478de06a4c2728ea528bd9361a4b945e92a414bf4d180cedaaeaa5f4cc",
+        "interaction": 0.0,
+        "n": 3,
+        "readouts": {
+          "DD": -3.0,
+          "DU": -3.0,
+          "UD": -3.0,
+          "UU": -3.0
+        }
+      },
+      "outcome": "accepted_invalid"
+    },
+    {
+      "case": "duplicate_gid",
+      "category": "direct_decompose",
+      "expected": "reject",
+      "observed": {
+        "closure_error": 0.0,
+        "delta_input": 0.0,
+        "delta_intrinsic": 0.0,
+        "delta_total": 0.0,
+        "gid_sha256": "d081adce8c7a596f944825c76f0173ab396ae73da8127f145d1cac81ec73bc1c",
+        "interaction": 0.0,
+        "n": 3,
+        "readouts": {
+          "DD": 8.0,
+          "DU": 8.0,
+          "UD": 8.0,
+          "UU": 8.0
+        }
+      },
+      "outcome": "accepted_invalid"
+    },
+    {
+      "case": "negative_gid",
+      "category": "direct_decompose",
+      "expected": "reject",
+      "observed": {
+        "closure_error": 0.0,
+        "delta_input": 0.0,
+        "delta_intrinsic": 0.0,
+        "delta_total": 0.0,
+        "gid_sha256": "462ce68c99514626ee27c62014e47522bf3c60565a626847143f7109be8260da",
+        "interaction": 0.0,
+        "n": 3,
+        "readouts": {
+          "DD": 9.0,
+          "DU": 9.0,
+          "UD": 9.0,
+          "UU": 9.0
+        }
+      },
+      "outcome": "accepted_invalid"
+    },
+    {
+      "case": "inf_count",
+      "category": "direct_decompose",
+      "expected": "reject",
+      "observed": {
+        "error": "ValueError",
+        "reason": "mismatched or nonfinite cell endpoint arrays"
+      },
+      "outcome": "blocked"
+    },
+    {
+      "case": "out_of_bounds",
+      "category": "direct_decompose",
+      "expected": "reject",
+      "observed": {
+        "error": "IndexError",
+        "reason": "index 3 is out of bounds for axis 0 with size 3"
+      },
+      "outcome": "blocked"
+    },
+    {
+      "case": "masked_cv2_decompose",
+      "category": "direct_decompose",
+      "expected": "reject",
+      "observed": {
+        "closure_error": null,
+        "delta_input": 0.0,
+        "delta_intrinsic": null,
+        "delta_total": 0.0,
+        "gid_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+        "interaction": null,
+        "n": 1,
+        "readouts": {
+          "DD": 0.4,
+          "DU": null,
+          "UD": 0.4,
+          "UU": 0.4
+        }
+      },
+      "outcome": "accepted_invalid"
+    },
+    {
+      "case": "masked_cv2_interval_support",
+      "category": "exchange_control",
+      "expected": "reject",
+      "observed": {
+        "error": "ValueError",
+        "reason": "invalid cv2 vector"
+      },
+      "outcome": "blocked"
+    },
+    {
+      "case": "nan_count_summary",
+      "category": "direct_summary",
+      "expected": "reject",
+      "observed": {
+        "total": {
+          "active_fraction": 0.3333333333333333,
+          "cv2": 0.4,
+          "firing_rate_hz": 5.0,
+          "isi_cv": 0.282842712474619,
+          "long_pause_fraction": 0.0,
+          "long_pause_time_fraction": 0.0,
+          "n_active": 1,
+          "n_active_fraction": 3,
+          "n_cells": 3,
+          "n_cv2": 1,
+          "n_firing_rate_hz": 3,
+          "n_isi_cv": 1,
+          "n_long_pause_fraction": 1,
+          "n_long_pause_time_fraction": 1,
+          "n_silent": 2,
+          "n_spike_count": 2,
+          "spike_count": 3.0
+        }
+      },
+      "outcome": "accepted_invalid"
+    },
+    {
+      "case": "duplicate_subgroup_summary",
+      "category": "direct_summary",
+      "expected": "reject",
+      "observed": {
+        "active_fraction": 1.0,
+        "cv2": 0.4,
+        "firing_rate_hz": 15.0,
+        "isi_cv": 0.282842712474619,
+        "long_pause_fraction": 0.0,
+        "long_pause_time_fraction": 0.0,
+        "n_active": 2,
+        "n_active_fraction": 2,
+        "n_cells": 2,
+        "n_cv2": 2,
+        "n_firing_rate_hz": 2,
+        "n_isi_cv": 2,
+        "n_long_pause_fraction": 2,
+        "n_long_pause_time_fraction": 2,
+        "n_silent": 0,
+        "n_spike_count": 2,
+        "spike_count": 6.0
+      },
+      "outcome": "accepted_invalid"
+    },
+    {
+      "case": "eligibility_partial",
+      "category": "valid",
+      "expected": {
+        "included_rate": 7,
+        "shared": []
+      },
+      "observed": {
+        "all_delta_input": 0.14285714285714285,
+        "all_delta_total": 0.27204374572795625,
+        "common_delta_total": null,
+        "n_all": {
+          "DD": 2,
+          "DU": 2,
+          "UD": 2,
+          "UU": 2
+        },
+        "n_matched": 0,
+        "same_all": false,
+        "same_common": false
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "eligibility_one_shared",
+      "category": "valid",
+      "expected": {
+        "included_rate": 7,
+        "shared": [
+          0
+        ]
+      },
+      "observed": {
+        "all_delta_input": 0.14285714285714285,
+        "all_delta_total": 0.27204374572795625,
+        "common_delta_total": 0.2857142857142857,
+        "n_all": {
+          "DD": 2,
+          "DU": 2,
+          "UD": 2,
+          "UU": 2
+        },
+        "n_matched": 1,
+        "same_all": false,
+        "same_common": true
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "eligibility_same_set",
+      "category": "valid",
+      "expected": {
+        "included_rate": 7,
+        "shared": [
+          0,
+          1
+        ]
+      },
+      "observed": {
+        "all_delta_input": 0.1,
+        "all_delta_total": 0.27204374572795625,
+        "common_delta_total": 0.27204374572795625,
+        "n_all": {
+          "DD": 2,
+          "DU": 2,
+          "UD": 2,
+          "UU": 2
+        },
+        "n_matched": 2,
+        "same_all": true,
+        "same_common": true
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "eligibility_empty_ud",
+      "category": "valid",
+      "expected": {
+        "included_rate": 7,
+        "shared": []
+      },
+      "observed": {
+        "all_delta_input": null,
+        "all_delta_total": 0.30761686825760054,
+        "common_delta_total": null,
+        "n_all": {
+          "DD": 2,
+          "DU": 2,
+          "UD": 0,
+          "UU": 2
+        },
+        "n_matched": 0,
+        "same_all": false,
+        "same_common": false
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "public_exchange_zero_input_11",
+      "category": "valid_arithmetic",
+      "expected": {
+        "interaction": {
+          "11": 0.0,
+          "3": 0.0,
+          "31": null
+        },
+        "threshold_reversal_in_any_setting": false
+      },
+      "observed": {
+        "closure_error": 0.0,
+        "denominators": {
+          "11": 1,
+          "3": 2,
+          "31": 0
+        },
+        "interaction_headline": -1.1102230246251565e-16,
+        "levels": {
+          "11": {
+            "DD": 0.39999999999999997,
+            "DU": 1.3333333333333333,
+            "UD": 0.39999999999999997,
+            "UU": 1.3333333333333333,
+            "delta_input": 0.0,
+            "delta_intrinsic": 0.9333333333333333,
+            "delta_total": 0.9333333333333333,
+            "interaction": 5.551115123125783e-17
+          },
+          "3": {
+            "DD": 0.34285714285714286,
+            "DU": 1.380952380952381,
+            "UD": 0.34285714285714286,
+            "UU": 1.380952380952381,
+            "delta_input": 0.0,
+            "delta_intrinsic": 1.038095238095238,
+            "delta_total": 1.038095238095238,
+            "interaction": -1.1102230246251565e-16
+          },
+          "31": {
+            "DD": null,
+            "DU": null,
+            "UD": null,
+            "UU": null,
+            "delta_input": null,
+            "delta_intrinsic": null,
+            "delta_total": null,
+            "interaction": null
+          }
+        },
+        "screen": {
+          "has_missing": true,
+          "includes_exact_zero": false,
+          "setting_reversal_at_any_threshold": false,
+          "threshold_reversal_in_any_setting": true
+        },
+        "witness": {
+          "dd3": [
+            3,
+            4
+          ],
+          "dd_high": [
+            2,
+            3
+          ],
+          "du3": [
+            1,
+            6
+          ],
+          "du_high": [
+            1,
+            5
+          ],
+          "high": 11,
+          "second_cell_trials": 1140,
+          "signed3": -1.1102230246251565e-16,
+          "signed_high": 5.551115123125783e-17,
+          "terms_at_3": [
+            0.34285714285714286,
+            1.380952380952381
+          ],
+          "terms_at_high": [
+            0.39999999999999997,
+            1.3333333333333333
+          ]
+        }
+      },
+      "outcome": "false_reversal"
+    },
+    {
+      "case": "reverse_null_11",
+      "category": "valid",
+      "expected": 0.0,
+      "observed": 0.0,
+      "outcome": "match"
+    },
+    {
+      "case": "public_exchange_zero_input_31",
+      "category": "valid_arithmetic",
+      "expected": {
+        "interaction": {
+          "11": 0.0,
+          "3": 0.0,
+          "31": 0.0
+        },
+        "threshold_reversal_in_any_setting": false
+      },
+      "observed": {
+        "closure_error": 0.0,
+        "denominators": {
+          "11": 1,
+          "3": 2,
+          "31": 1
+        },
+        "interaction_headline": -8.326672684688674e-17,
+        "levels": {
+          "11": {
+            "DD": 0.4000000000000002,
+            "DU": 1.0,
+            "UD": 0.4000000000000002,
+            "UU": 1.0,
+            "delta_input": 0.0,
+            "delta_intrinsic": 0.5999999999999999,
+            "delta_total": 0.5999999999999999,
+            "interaction": 5.551115123125783e-17
+          },
+          "3": {
+            "DD": 0.2000000000000001,
+            "DU": 1.2142857142857144,
+            "UD": 0.2000000000000001,
+            "UU": 1.2142857142857144,
+            "delta_input": 0.0,
+            "delta_intrinsic": 1.0142857142857142,
+            "delta_total": 1.0142857142857142,
+            "interaction": -8.326672684688674e-17
+          },
+          "31": {
+            "DD": 0.4000000000000002,
+            "DU": 1.0,
+            "UD": 0.4000000000000002,
+            "UU": 1.0,
+            "delta_input": 0.0,
+            "delta_intrinsic": 0.5999999999999999,
+            "delta_total": 0.5999999999999999,
+            "interaction": 5.551115123125783e-17
+          }
+        },
+        "screen": {
+          "has_missing": false,
+          "includes_exact_zero": false,
+          "setting_reversal_at_any_threshold": false,
+          "threshold_reversal_in_any_setting": true
+        },
+        "witness": {
+          "dd3": [
+            1,
+            1
+          ],
+          "dd_high": [
+            2,
+            3
+          ],
+          "du3": [
+            1,
+            6
+          ],
+          "du_high": [
+            1,
+            3
+          ],
+          "high": 31,
+          "second_cell_trials": 6,
+          "signed3": -8.326672684688674e-17,
+          "signed_high": 5.551115123125783e-17,
+          "terms_at_3": [
+            0.2000000000000001,
+            1.2142857142857144
+          ],
+          "terms_at_high": [
+            0.4000000000000002,
+            1.0
+          ]
+        }
+      },
+      "outcome": "false_reversal"
+    },
+    {
+      "case": "reverse_null_31",
+      "category": "valid",
+      "expected": 0.0,
+      "observed": 0.0,
+      "outcome": "match"
+    },
+    {
+      "case": "true_positive_large",
+      "category": "valid",
+      "expected": 3.0,
+      "observed": 3.0,
+      "outcome": "match"
+    },
+    {
+      "case": "true_positive_one_ulp",
+      "category": "valid",
+      "expected": 2.220446049250313e-16,
+      "observed": 2.220446049250313e-16,
+      "outcome": "match"
+    },
+    {
+      "case": "public_exchange_pause_support",
+      "category": "definition",
+      "expected": "geometric support zero, no matched contrast",
+      "observed": {
+        "readouts": {
+          "DD": 0.0,
+          "DU": 0.0,
+          "UD": 0.0,
+          "UU": 0.0
+        },
+        "scope": {
+          "all_cells_included": false,
+          "causal_identification": false,
+          "common_gid_sha256": "49a99a6fcad55c993a6a06e8bf86e90a5dcbb380e4c57e27bdbda63f6df2fcc3",
+          "comparable_as_same_cells": true,
+          "independent_animal_inference": false,
+          "metric": "long_pause_fraction",
+          "n_cells": 225,
+          "n_common": 1,
+          "population": "Lat_E_L",
+          "same_available_gids": true,
+          "sample": "common",
+          "schema": "four-state-readout/2",
+          "scope": "within_one_setting",
+          "selected_denominators": {
+            "DD": 1,
+            "DU": 1,
+            "UD": 1,
+            "UU": 1
+          },
+          "state_denominators": {
+            "DD": 1,
+            "DU": 1,
+            "UD": 1,
+            "UU": 1
+          }
+        }
+      },
+      "outcome": "support_disagreement"
+    },
+    {
+      "case": "exchange_all_consistent_swap",
+      "category": "injected_after_runner",
+      "expected": "reject",
+      "observed": {
+        "declared_window": [
+          0.0,
+          500.0
+        ],
+        "interaction": 0.0,
+        "reported_DU_dt_ms": 0.1,
+        "reported_DU_spikes": 34,
+        "scope": {
+          "all_cells_included": false,
+          "causal_identification": false,
+          "common_gid_sha256": "e321082f34f075535c724493daf7f2e121df32b95bc2eb7c1a54c2796f503870",
+          "comparable_as_same_cells": true,
+          "independent_animal_inference": false,
+          "metric": "cv2",
+          "n_cells": 225,
+          "n_common": 1,
+          "population": "Lat_E_L",
+          "same_available_gids": true,
+          "sample": "common",
+          "schema": "four-state-readout/2",
+          "scope": "within_one_setting",
+          "selected_denominators": {
+            "DD": 1,
+            "DU": 1,
+            "UD": 1,
+            "UU": 1
+          },
+          "state_denominators": {
+            "DD": 1,
+            "DU": 1,
+            "UD": 1,
+            "UU": 1
+          }
+        },
+        "scored_DU_spikes": 3.0,
+        "values": {
+          "DD": 0.0,
+          "DU": 1.4285714285714286,
+          "UD": 0.0,
+          "UU": 1.4285714285714286
+        }
+      },
+      "outcome": "accepted_invalid"
+    },
+    {
+      "case": "exchange_one_swap",
+      "category": "injected_after_runner",
+      "expected": "reject",
+      "observed": {
+        "error": "ValueError",
+        "reason": "DU GID roster differs from the reference"
+      },
+      "outcome": "blocked"
+    },
+    {
+      "case": "exchange_unordered_group",
+      "category": "injected_after_runner",
+      "expected": "reject",
+      "observed": {
+        "error": "ValueError",
+        "reason": "each population needs ordered, unique GIDs"
+      },
+      "outcome": "blocked"
+    },
+    {
+      "case": "exchange_masked_population",
+      "category": "injected_after_runner",
+      "expected": "reject",
+      "observed": {
+        "declared_window": [
+          0.0,
+          500.0
+        ],
+        "interaction": -8.326672684688674e-17,
+        "reported_DU_dt_ms": 0.1,
+        "reported_DU_spikes": 34,
+        "scope": {
+          "all_cells_included": false,
+          "causal_identification": false,
+          "common_gid_sha256": "bc6f25b03ab465687385b03d7b89da10efeb30e18059ef3de73611794db91c96",
+          "comparable_as_same_cells": true,
+          "independent_animal_inference": false,
+          "metric": "cv2",
+          "n_cells": 225,
+          "n_common": 2,
+          "population": "Lat_E_L",
+          "same_available_gids": true,
+          "sample": "common",
+          "schema": "four-state-readout/2",
+          "scope": "within_one_setting",
+          "selected_denominators": {
+            "DD": 2,
+            "DU": 2,
+            "UD": 2,
+            "UU": 2
+          },
+          "state_denominators": {
+            "DD": 2,
+            "DU": 2,
+            "UD": 2,
+            "UU": 2
+          }
+        },
+        "scored_DU_spikes": 34.0,
+        "values": {
+          "DD": 0.2000000000000001,
+          "DU": 1.2142857142857144,
+          "UD": 0.2000000000000001,
+          "UU": 1.2142857142857144
+        }
+      },
+      "outcome": "accepted_invalid"
+    },
+    {
+      "case": "exchange_masked_event_id",
+      "category": "injected_after_runner",
+      "expected": "reject",
+      "observed": {
+        "declared_window": [
+          0.0,
+          500.0
+        ],
+        "interaction": -8.326672684688674e-17,
+        "reported_DU_dt_ms": 0.1,
+        "reported_DU_spikes": 34,
+        "scope": {
+          "all_cells_included": false,
+          "causal_identification": false,
+          "common_gid_sha256": "bc6f25b03ab465687385b03d7b89da10efeb30e18059ef3de73611794db91c96",
+          "comparable_as_same_cells": true,
+          "independent_animal_inference": false,
+          "metric": "cv2",
+          "n_cells": 225,
+          "n_common": 2,
+          "population": "Lat_E_L",
+          "same_available_gids": true,
+          "sample": "common",
+          "schema": "four-state-readout/2",
+          "scope": "within_one_setting",
+          "selected_denominators": {
+            "DD": 2,
+            "DU": 2,
+            "UD": 2,
+            "UU": 2
+          },
+          "state_denominators": {
+            "DD": 2,
+            "DU": 2,
+            "UD": 2,
+            "UU": 2
+          }
+        },
+        "scored_DU_spikes": 34.0,
+        "values": {
+          "DD": 0.2000000000000001,
+          "DU": 1.2142857142857144,
+          "UD": 0.2000000000000001,
+          "UU": 1.2142857142857144
+        }
+      },
+      "outcome": "accepted_invalid"
+    },
+    {
+      "case": "exchange_masked_event_time",
+      "category": "injected_after_runner",
+      "expected": "reject",
+      "observed": {
+        "error": "ValueError",
+        "reason": "spike raster differs from state receipt"
+      },
+      "outcome": "blocked"
+    },
+    {
+      "case": "exchange_event_removed",
+      "category": "injected_after_runner",
+      "expected": "reject",
+      "observed": {
+        "error": "ValueError",
+        "reason": "spike raster differs from state receipt"
+      },
+      "outcome": "blocked"
+    },
+    {
+      "case": "exchange_wrong_native_count",
+      "category": "injected_after_runner",
+      "expected": "reject",
+      "observed": {
+        "error": "ValueError",
+        "reason": "spike raster differs from state receipt"
+      },
+      "outcome": "blocked"
+    },
+    {
+      "case": "exchange_wrong_optional_count",
+      "category": "injected_after_runner",
+      "expected": "reject",
+      "observed": {
+        "declared_window": [
+          0.0,
+          500.0
+        ],
+        "interaction": -8.326672684688674e-17,
+        "reported_DU_dt_ms": 0.1,
+        "reported_DU_spikes": 34,
+        "scope": {
+          "all_cells_included": false,
+          "causal_identification": false,
+          "common_gid_sha256": "bc6f25b03ab465687385b03d7b89da10efeb30e18059ef3de73611794db91c96",
+          "comparable_as_same_cells": true,
+          "independent_animal_inference": false,
+          "metric": "cv2",
+          "n_cells": 225,
+          "n_common": 2,
+          "population": "Lat_E_L",
+          "same_available_gids": true,
+          "sample": "common",
+          "schema": "four-state-readout/2",
+          "scope": "within_one_setting",
+          "selected_denominators": {
+            "DD": 2,
+            "DU": 2,
+            "UD": 2,
+            "UU": 2
+          },
+          "state_denominators": {
+            "DD": 2,
+            "DU": 2,
+            "UD": 2,
+            "UU": 2
+          }
+        },
+        "scored_DU_spikes": 34.0,
+        "values": {
+          "DD": 0.2000000000000001,
+          "DU": 1.2142857142857144,
+          "UD": 0.2000000000000001,
+          "UU": 1.2142857142857144
+        }
+      },
+      "outcome": "accepted_invalid"
+    },
+    {
+      "case": "exchange_wrong_population_count",
+      "category": "injected_after_runner",
+      "expected": "reject",
+      "observed": {
+        "declared_window": [
+          0.0,
+          500.0
+        ],
+        "interaction": -8.326672684688674e-17,
+        "reported_DU_dt_ms": 0.1,
+        "reported_DU_spikes": 35,
+        "scope": {
+          "all_cells_included": false,
+          "causal_identification": false,
+          "common_gid_sha256": "bc6f25b03ab465687385b03d7b89da10efeb30e18059ef3de73611794db91c96",
+          "comparable_as_same_cells": true,
+          "independent_animal_inference": false,
+          "metric": "cv2",
+          "n_cells": 225,
+          "n_common": 2,
+          "population": "Lat_E_L",
+          "same_available_gids": true,
+          "sample": "common",
+          "schema": "four-state-readout/2",
+          "scope": "within_one_setting",
+          "selected_denominators": {
+            "DD": 2,
+            "DU": 2,
+            "UD": 2,
+            "UU": 2
+          },
+          "state_denominators": {
+            "DD": 2,
+            "DU": 2,
+            "UD": 2,
+            "UU": 2
+          }
+        },
+        "scored_DU_spikes": 34.0,
+        "values": {
+          "DD": 0.2000000000000001,
+          "DU": 1.2142857142857144,
+          "UD": 0.2000000000000001,
+          "UU": 1.2142857142857144
+        }
+      },
+      "outcome": "accepted_invalid"
+    },
+    {
+      "case": "exchange_wrong_raw_duration",
+      "category": "injected_after_runner",
+      "expected": "reject",
+      "observed": {
+        "declared_window": [
+          0.0,
+          500.0
+        ],
+        "interaction": 0.1511111111111111,
+        "reported_DU_dt_ms": 0.1,
+        "reported_DU_spikes": 34,
+        "scope": {
+          "all_cells_included": true,
+          "causal_identification": false,
+          "common_gid_sha256": "ae6d785aad4d19ab421c0f27b0a7b64e0bec78ceb0157f6bb2efe2fad653d966",
+          "comparable_as_same_cells": true,
+          "independent_animal_inference": false,
+          "metric": "firing_rate_hz",
+          "n_cells": 225,
+          "n_common": 225,
+          "population": "Lat_E_L",
+          "same_available_gids": true,
+          "sample": "common",
+          "schema": "four-state-readout/2",
+          "scope": "within_one_setting",
+          "selected_denominators": {
+            "DD": 225,
+            "DU": 225,
+            "UD": 225,
+            "UU": 225
+          },
+          "state_denominators": {
+            "DD": 225,
+            "DU": 225,
+            "UD": 225,
+            "UU": 225
+          }
+        },
+        "scored_DU_spikes": 34.0,
+        "values": {
+          "DD": 0.3022222222222222,
+          "DU": 0.1511111111111111,
+          "UD": 0.3022222222222222,
+          "UU": 0.3022222222222222
+        }
+      },
+      "outcome": "accepted_invalid"
+    },
+    {
+      "case": "exchange_wrong_grid_rescaled_times",
+      "category": "injected_after_runner",
+      "expected": "reject",
+      "observed": {
+        "declared_window": [
+          0.0,
+          500.0
+        ],
+        "interaction": -8.326672684688674e-17,
+        "reported_DU_dt_ms": 0.05,
+        "reported_DU_spikes": 34,
+        "scope": {
+          "all_cells_included": false,
+          "causal_identification": false,
+          "common_gid_sha256": "bc6f25b03ab465687385b03d7b89da10efeb30e18059ef3de73611794db91c96",
+          "comparable_as_same_cells": true,
+          "independent_animal_inference": false,
+          "metric": "cv2",
+          "n_cells": 225,
+          "n_common": 2,
+          "population": "Lat_E_L",
+          "same_available_gids": true,
+          "sample": "common",
+          "schema": "four-state-readout/2",
+          "scope": "within_one_setting",
+          "selected_denominators": {
+            "DD": 2,
+            "DU": 2,
+            "UD": 2,
+            "UU": 2
+          },
+          "state_denominators": {
+            "DD": 2,
+            "DU": 2,
+            "UD": 2,
+            "UU": 2
+          }
+        },
+        "scored_DU_spikes": 34.0,
+        "values": {
+          "DD": 0.2000000000000001,
+          "DU": 1.2142857142857144,
+          "UD": 0.2000000000000001,
+          "UU": 1.2142857142857144
+        }
+      },
+      "outcome": "accepted_invalid"
+    },
+    {
+      "case": "exchange_wrong_declared_window",
+      "category": "injected_after_runner",
+      "expected": "reject",
+      "observed": {
+        "error": "ValueError",
+        "reason": "inconsistent exchange solver or observation window"
+      },
+      "outcome": "blocked"
+    },
+    {
+      "case": "exchange_wrong_graph",
+      "category": "injected_after_runner",
+      "expected": "reject",
+      "observed": {
+        "error": "ValueError",
+        "reason": "four states used different graphs"
+      },
+      "outcome": "blocked"
+    },
+    {
+      "case": "exchange_jitter_inside_standalone_tolerance",
+      "category": "injected_after_runner",
+      "expected": "reject",
+      "observed": {
+        "error": "ValueError",
+        "reason": "spike raster differs from state receipt"
+      },
+      "outcome": "blocked"
+    },
+    {
+      "case": "archive_primary_DD",
+      "category": "archive_original",
+      "expected": "original (2000,5000] ms and seven independent endpoints",
+      "observed": {
+        "dt_ms": 0.1,
+        "lat_events": 8303,
+        "max_archived_scaled_error": 0.0,
+        "max_scaled_error": 3.811474956594449e-16,
+        "original_event_sha256": "7cd4a7a8abeabc4092a10c972b76d796e913594675ad1157e44549d0c37feb79",
+        "seed": 202612271,
+        "summary": {
+          "active_fraction": 0.9288888888888889,
+          "cv2": 0.6680710956625321,
+          "firing_rate_hz": 9.305185185185186,
+          "isi_cv": 1.2251182269770562,
+          "long_pause_fraction": 0.21388624999725794,
+          "long_pause_time_fraction": 0.6105325948116666,
+          "n_active": 209,
+          "n_active_fraction": 225,
+          "n_cells": 225,
+          "n_cv2": 201,
+          "n_firing_rate_hz": 225,
+          "n_isi_cv": 201,
+          "n_long_pause_fraction": 203,
+          "n_long_pause_time_fraction": 203,
+          "n_silent": 16,
+          "n_spike_count": 225,
+          "spike_count": 6281.0
+        },
+        "total_events_verified": 480585
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "archive_offline_new_window_DD",
+      "category": "archive_recut",
+      "expected": "n=0 under strict observability",
+      "observed": {
+        "long_pause_fraction": 0.0,
+        "long_pause_time_fraction": 0.0,
+        "n_peak_pairs_or_more": 92,
+        "n_time_eligible": 92,
+        "spike_count": 262.0,
+        "window": [
+          2000,
+          2100.1
+        ]
+      },
+      "outcome": "support_disagreement"
+    },
+    {
+      "case": "archive_primary_DU",
+      "category": "archive_original",
+      "expected": "original (2000,5000] ms and seven independent endpoints",
+      "observed": {
+        "dt_ms": 0.1,
+        "lat_events": 11590,
+        "max_archived_scaled_error": 0.0,
+        "max_scaled_error": 3.603219113070739e-16,
+        "original_event_sha256": "a6d1236fd8f0a95e5b61ffa806c58c618ecf810186492d2404a0b8383df3a866",
+        "seed": 202612271,
+        "summary": {
+          "active_fraction": 0.96,
+          "cv2": 0.5339223253665986,
+          "firing_rate_hz": 12.79111111111111,
+          "isi_cv": 1.1833047219670279,
+          "long_pause_fraction": 0.15881839101861886,
+          "long_pause_time_fraction": 0.5147768618695417,
+          "n_active": 216,
+          "n_active_fraction": 225,
+          "n_cells": 225,
+          "n_cv2": 215,
+          "n_firing_rate_hz": 225,
+          "n_isi_cv": 215,
+          "n_long_pause_fraction": 215,
+          "n_long_pause_time_fraction": 215,
+          "n_silent": 9,
+          "n_spike_count": 225,
+          "spike_count": 8634.0
+        },
+        "total_events_verified": 487719
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "archive_offline_new_window_DU",
+      "category": "archive_recut",
+      "expected": "n=0 under strict observability",
+      "observed": {
+        "long_pause_fraction": 0.0,
+        "long_pause_time_fraction": 0.0,
+        "n_peak_pairs_or_more": 113,
+        "n_time_eligible": 113,
+        "spike_count": 355.0,
+        "window": [
+          2000,
+          2100.1
+        ]
+      },
+      "outcome": "support_disagreement"
+    },
+    {
+      "case": "archive_copied_input_full_lat",
+      "category": "archive_identity",
+      "expected": "DD cloned as UD, DU cloned as UU. Not the original four-state exchange",
+      "observed": {
+        "denominators": {
+          "11": 157,
+          "3": 201,
+          "31": 72
+        },
+        "interactions": {
+          "11": {
+            "cv2": 0.0,
+            "isi_cv": 0.0
+          },
+          "3": {
+            "cv2": 0.0,
+            "isi_cv": 0.0
+          },
+          "31": {
+            "cv2": 0.0,
+            "isi_cv": 0.0
+          }
+        }
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "posthoc_single_spike_count",
+      "category": "posthoc_identity",
+      "expected": "all interactions exactly zero",
+      "observed": {
+        "max_abs": 0.0,
+        "n": 225,
+        "nonzero": 0
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "posthoc_single_firing_rate_hz",
+      "category": "posthoc_identity",
+      "expected": "all interactions exactly zero",
+      "observed": {
+        "max_abs": 4.440892098500626e-16,
+        "n": 225,
+        "nonzero": 13
+      },
+      "outcome": "roundoff"
+    },
+    {
+      "case": "posthoc_single_active_fraction",
+      "category": "posthoc_identity",
+      "expected": "all interactions exactly zero",
+      "observed": {
+        "max_abs": 0.0,
+        "n": 225,
+        "nonzero": 0
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "posthoc_single_isi_cv",
+      "category": "posthoc_identity",
+      "expected": "all interactions exactly zero",
+      "observed": {
+        "max_abs": 1.9081958235744878e-17,
+        "n": 201,
+        "nonzero": 3
+      },
+      "outcome": "roundoff"
+    },
+    {
+      "case": "posthoc_single_cv2",
+      "category": "posthoc_identity",
+      "expected": "all interactions exactly zero",
+      "observed": {
+        "max_abs": 6.765421556309548e-17,
+        "n": 201,
+        "nonzero": 3
+      },
+      "outcome": "roundoff"
+    },
+    {
+      "case": "posthoc_single_long_pause_fraction",
+      "category": "posthoc_identity",
+      "expected": "all interactions exactly zero",
+      "observed": {
+        "max_abs": 2.7755575615628914e-17,
+        "n": 203,
+        "nonzero": 1
+      },
+      "outcome": "roundoff"
+    },
+    {
+      "case": "posthoc_single_long_pause_time_fraction",
+      "category": "posthoc_identity",
+      "expected": "all interactions exactly zero",
+      "observed": {
+        "max_abs": 2.7755575615628914e-17,
+        "n": 203,
+        "nonzero": 1
+      },
+      "outcome": "roundoff"
+    },
+    {
+      "case": "posthoc_pair_isi_cv",
+      "category": "posthoc_identity",
+      "expected": "no sign reversal on duplicated states",
+      "observed": {
+        "first_sorted_pair": null,
+        "heavy": 72,
+        "light": 44,
+        "pairs": 3168,
+        "reversal_count": 0
+      },
+      "outcome": "match"
+    },
+    {
+      "case": "posthoc_pair_cv2",
+      "category": "posthoc_identity",
+      "expected": "no sign reversal on duplicated states",
+      "observed": {
+        "first_sorted_pair": null,
+        "heavy": 72,
+        "light": 44,
+        "pairs": 3168,
+        "reversal_count": 0
+      },
+      "outcome": "match"
+    }
+  ],
+  "cases_count": 110,
+  "categories": {
+    "archive_identity": 1,
+    "archive_original": 2,
+    "archive_recut": 2,
+    "definition": 27,
+    "direct_decompose": 9,
+    "direct_summary": 2,
+    "exchange_control": 1,
+    "external_event": 16,
+    "external_roster": 6,
+    "injected_after_runner": 15,
+    "posthoc_identity": 9,
+    "valid": 18,
+    "valid_arithmetic": 2
+  },
+  "commit": "fcce7b60126afacc222ab4ada2996cc37936469f",
+  "network_runs": 0,
+  "numpy": "1.26.4",
+  "outcomes": {
+    "accepted_invalid": 27,
+    "blocked": 22,
+    "false_reversal": 2,
+    "match": 41,
+    "order_only": 1,
+    "roundoff": 5,
+    "support_disagreement": 11,
+    "tolerance": 1
+  },
+  "python": "3.10.12",
+  "real_samples": 0
+}

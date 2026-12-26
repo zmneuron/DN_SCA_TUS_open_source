@@ -1,0 +1,2 @@
+<snapshot>/src/dn_sca_tus/full_network/endpoints.py:106: UserWarning: Warning: converting a masked element to nan.
+  return float(np.sum(values)) if metric=="spike_count" else float(np.mean(values))

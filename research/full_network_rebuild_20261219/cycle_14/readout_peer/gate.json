@@ -1,0 +1,278 @@
+{
+  "checks": [
+    {
+      "actual": {
+        "by_k": [
+          -1.1102230246251565e-16,
+          5.551115123125783e-17,
+          null
+        ],
+        "headline": -1.1102230246251565e-16,
+        "reversal": true
+      },
+      "case": "copied_11",
+      "group": "arithmetic",
+      "passed": false
+    },
+    {
+      "actual": {
+        "by_k": [
+          -8.326672684688674e-17,
+          5.551115123125783e-17,
+          5.551115123125783e-17
+        ],
+        "headline": -8.326672684688674e-17,
+        "reversal": true
+      },
+      "case": "copied_31",
+      "group": "arithmetic",
+      "passed": false
+    },
+    {
+      "actual": 2.220446049250313e-16,
+      "case": "tiny",
+      "group": "arithmetic",
+      "passed": true
+    },
+    {
+      "actual": 0.5,
+      "case": "ordinary",
+      "group": "arithmetic",
+      "passed": true
+    },
+    {
+      "actual": 0.0,
+      "case": "zero",
+      "group": "arithmetic",
+      "passed": true
+    },
+    {
+      "actual": null,
+      "case": "missing",
+      "group": "arithmetic",
+      "passed": true
+    },
+    {
+      "actual": [
+        null,
+        null
+      ],
+      "case": "0.1_0",
+      "group": "strict_observability",
+      "passed": true
+    },
+    {
+      "actual": [
+        0.0,
+        0.0
+      ],
+      "case": "0.1_1",
+      "group": "strict_observability",
+      "passed": false
+    },
+    {
+      "actual": [
+        1.0,
+        1.0
+      ],
+      "case": "0.1_2",
+      "group": "strict_observability",
+      "passed": true
+    },
+    {
+      "actual": [
+        null,
+        null
+      ],
+      "case": "0.05_0",
+      "group": "strict_observability",
+      "passed": true
+    },
+    {
+      "actual": [
+        0.0,
+        0.0
+      ],
+      "case": "0.05_1",
+      "group": "strict_observability",
+      "passed": false
+    },
+    {
+      "actual": [
+        1.0,
+        1.0
+      ],
+      "case": "0.05_2",
+      "group": "strict_observability",
+      "passed": true
+    },
+    {
+      "actual": [
+        null,
+        null
+      ],
+      "case": "0.025_0",
+      "group": "strict_observability",
+      "passed": true
+    },
+    {
+      "actual": [
+        0.0,
+        0.0
+      ],
+      "case": "0.025_1",
+      "group": "strict_observability",
+      "passed": false
+    },
+    {
+      "actual": [
+        1.0,
+        1.0
+      ],
+      "case": "0.025_2",
+      "group": "strict_observability",
+      "passed": true
+    },
+    {
+      "actual": [
+        null,
+        null
+      ],
+      "case": "0.06_0",
+      "group": "strict_observability",
+      "passed": true
+    },
+    {
+      "actual": [
+        0.0,
+        0.0
+      ],
+      "case": "0.06_1",
+      "group": "strict_observability",
+      "passed": false
+    },
+    {
+      "actual": [
+        1.0,
+        1.0
+      ],
+      "case": "0.06_2",
+      "group": "strict_observability",
+      "passed": true
+    },
+    {
+      "actual": {
+        "delta": 0.0,
+        "n": 1
+      },
+      "case": "common_empty",
+      "group": "strict_observability",
+      "passed": false
+    },
+    {
+      "actual": "accepted",
+      "case": "mask_spike_times",
+      "group": "external",
+      "passed": false
+    },
+    {
+      "actual": "accepted",
+      "case": "mask_spike_ids",
+      "group": "external",
+      "passed": false
+    },
+    {
+      "actual": "accepted",
+      "case": "bool_mixed",
+      "group": "external",
+      "passed": false
+    },
+    {
+      "actual": "accepted",
+      "case": "mask_roster",
+      "group": "external",
+      "passed": false
+    },
+    {
+      "actual": "accepted",
+      "case": "decompose_nan",
+      "group": "external",
+      "passed": false
+    },
+    {
+      "actual": "accepted",
+      "case": "decompose_negative",
+      "group": "external",
+      "passed": false
+    },
+    {
+      "actual": "accepted",
+      "case": "decompose_negative_gid",
+      "group": "external",
+      "passed": false
+    },
+    {
+      "actual": "accepted",
+      "case": "decompose_dup",
+      "group": "external",
+      "passed": false
+    },
+    {
+      "actual": "accepted",
+      "case": "wrong_raw_duration",
+      "group": "after_runner",
+      "passed": false
+    },
+    {
+      "actual": "accepted",
+      "case": "wrong_grid_rescaled_times",
+      "group": "after_runner",
+      "passed": false
+    },
+    {
+      "actual": "accepted",
+      "case": "all_consistent_swap",
+      "group": "after_runner",
+      "passed": false
+    },
+    {
+      "actual": "accepted",
+      "case": "masked_event_id",
+      "group": "after_runner",
+      "passed": false
+    },
+    {
+      "actual": "accepted",
+      "case": "masked_population",
+      "group": "after_runner",
+      "passed": false
+    },
+    {
+      "actual": "accepted",
+      "case": "wrong_population_count",
+      "group": "after_runner",
+      "passed": false
+    },
+    {
+      "actual": "accepted",
+      "case": "wrong_optional_count",
+      "group": "after_runner",
+      "passed": false
+    },
+    {
+      "actual": "ValueError",
+      "case": "event_removed",
+      "group": "after_runner",
+      "passed": true
+    },
+    {
+      "actual": "ValueError",
+      "case": "one_swap",
+      "group": "after_runner",
+      "passed": true
+    }
+  ],
+  "failed": 22,
+  "passed": 14,
+  "total": 36
+}

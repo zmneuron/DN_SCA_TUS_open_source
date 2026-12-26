@@ -1,0 +1,5 @@
+2026-12-26 UTC. Initial frozen criteria SHA-256 b5a92e1f7658367b90432f8d65b189d4dc085bee107e678e2aa5710854bb208e
+2026-12-26 UTC. Post-hoc criteria SHA-256 03c742eb0459815608848920314ff4082b40f9ec7cb68591974d6ea6151260f1
+Separate fresh export of the same 47 files verified with sha256sum -c source.sha256.
+Audit exit 0. Candidate gate exit 1 expected. Both statuses and both JSONs, case table, stdout and normalized stderr reproduced byte for byte.
+No network calls, no raw sample access, no network simulation or worktree modification.
