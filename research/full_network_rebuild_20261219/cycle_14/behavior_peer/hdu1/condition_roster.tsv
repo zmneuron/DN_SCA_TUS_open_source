@@ -1,0 +1,77 @@
+series	case	H_sham	H_TUS	D_sham	D_TUS	condition	registered_ids	n_paired	paired_ids	mean_paired_change	status
+HDU	P	1	0	1	1	H_sham	H1	1	H1	0.0	PASS
+HDU	P	1	0	1	1	H_TUS		0			PASS
+HDU	P	1	0	1	1	D_sham	D1	1	D1	0.0	PASS
+HDU	P	1	0	1	1	D_TUS	U1	1	U1	0.19999999999999996	PASS
+HDU	F	1	0	1	1	H_sham	H1	1	H1	0.0	PASS
+HDU	F	1	0	1	1	H_TUS		0			PASS
+HDU	F	1	0	1	1	D_sham	D1	1	D1	0.0	PASS
+HDU	F	1	0	1	1	D_TUS	U1	1	U1	0.3333333333333333	PASS
+HDU	R	1	0	1	1	H_sham	H1	1	H1	0.0	PASS
+HDU	R	1	0	1	1	H_TUS		0			PASS
+HDU	R	1	0	1	1	D_sham	D1	1	D1	0.0	PASS
+HDU	R	1	0	1	1	D_TUS	U1	1	U1	1.0	PASS
+HDU	S	1	0	2	1	H_sham	H1	1	H1	0.0	PASS
+HDU	S	1	0	2	1	H_TUS		0			PASS
+HDU	S	1	0	2	1	D_sham	D1,D2	1	D1	0.25	PASS
+HDU	S	1	0	2	1	D_TUS	U1	1	U1	0.0	PASS
+HDU	X	1	0	1	2	H_sham	H1	1	H1	0.0	PASS
+HDU	X	1	0	1	2	H_TUS		0			PASS
+HDU	X	1	0	1	2	D_sham	D1	1	D1	0.0	PASS
+HDU	X	1	0	1	2	D_TUS	U1,U2	1	U1	-1.0	PASS
+HDU	Z	1	0	1	5	H_sham	H1	1	H1	0.0	PASS
+HDU	Z	1	0	1	5	H_TUS		0			PASS
+HDU	Z	1	0	1	5	D_sham	D1	1	D1	0.0	PASS
+HDU	Z	1	0	1	5	D_TUS	U1,U2,U3,U4,U5	1	U5	0.6666666666666666	PASS
+HDU	N	1	0	1	1	H_sham	H1	1	H1	0.0	PASS
+HDU	N	1	0	1	1	H_TUS		0			PASS
+HDU	N	1	0	1	1	D_sham	D1	1	D1	0.3333333333333333	PASS
+HDU	N	1	0	1	1	D_TUS	U1	1	U1	0.33333333333333337	PASS
+HDU	O	1	0	1	1	H_sham	H1	1	H1	0.0	FAIL_nonfinite_output
+HDU	O	1	0	1	1	H_TUS		0			FAIL_nonfinite_output
+HDU	O	1	0	1	1	D_sham	D1	1	D1	0.0	FAIL_nonfinite_output
+HDU	O	1	0	1	1	D_TUS	U1	1	U1	0.0	FAIL_nonfinite_output
+initial	F	0	1	0	0	H_sham		0			PASS
+initial	F	0	1	0	0	H_TUS	A	1	A	0.3333333333333333	PASS
+initial	F	0	1	0	0	D_sham		0			PASS
+initial	F	0	1	0	0	D_TUS		0			PASS
+initial	I_absent	0	1	0	0	H_sham					PASS_rejected
+initial	I_absent	0	1	0	0	H_TUS	A				PASS_rejected
+initial	I_absent	0	1	0	0	D_sham					PASS_rejected
+initial	I_absent	0	1	0	0	D_TUS					PASS_rejected
+initial	I_clock	0	1	0	0	H_sham					PASS_rejected
+initial	I_clock	0	1	0	0	H_TUS	A				PASS_rejected
+initial	I_clock	0	1	0	0	D_sham					PASS_rejected
+initial	I_clock	0	1	0	0	D_TUS					PASS_rejected
+initial	N	1	1	0	0	H_sham	B	1	B	0.3333333333333333	PASS
+initial	N	1	1	0	0	H_TUS	A	1	A	0.33333333333333337	PASS
+initial	N	1	1	0	0	D_sham		0			PASS
+initial	N	1	1	0	0	D_TUS		0			PASS
+initial	O	1	1	0	0	H_sham	B	1	B	0.0	FAIL_nonfinite_output
+initial	O	1	1	0	0	H_TUS	A	1	A	0.0	FAIL_nonfinite_output
+initial	O	1	1	0	0	D_sham		0			FAIL_nonfinite_output
+initial	O	1	1	0	0	D_TUS		0			FAIL_nonfinite_output
+initial	P	1	1	1	0	H_sham	B	1	B	0.0	PASS
+initial	P	1	1	1	0	H_TUS	A	1	A	0.19999999999999996	PASS
+initial	P	1	1	1	0	D_sham	C	1	C	0.0	PASS
+initial	P	1	1	1	0	D_TUS		0			PASS
+initial	R	0	1	0	0	H_sham		0			PASS
+initial	R	0	1	0	0	H_TUS	A	1	A	1.0	PASS
+initial	R	0	1	0	0	D_sham		0			PASS
+initial	R	0	1	0	0	D_TUS		0			PASS
+initial	S	2	1	1	0	H_sham	B,E	1	B	0.25	PASS
+initial	S	2	1	1	0	H_TUS	A	1	A	0.0	PASS
+initial	S	2	1	1	0	D_sham	C	1	C	0.0	PASS
+initial	S	2	1	1	0	D_TUS		0			PASS
+initial	X	0	2	0	0	H_sham		0			PASS
+initial	X	0	2	0	0	H_TUS	A,B	1	A	-1.0	PASS
+initial	X	0	2	0	0	D_sham		0			PASS
+initial	X	0	2	0	0	D_TUS		0			PASS
+initial	Z	0	5	0	0	H_sham		0			PASS
+initial	Z	0	5	0	0	H_TUS	A,B,C,D,E	1	E	0.6666666666666666	PASS
+initial	Z	0	5	0	0	D_sham		0			PASS
+initial	Z	0	5	0	0	D_TUS		0			PASS
+initial	legacy	0	0	0	0	H_sham					PASS
+initial	legacy	0	0	0	0	H_TUS					PASS
+initial	legacy	0	0	0	0	D_sham					PASS
+initial	legacy	0	0	0	0	D_TUS					PASS

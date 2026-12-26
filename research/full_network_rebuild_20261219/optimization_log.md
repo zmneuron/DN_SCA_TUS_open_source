@@ -597,3 +597,8 @@ U=research/full_network_rebuild_20261219/cycle_13。本节只处理合成登记�
 - 在 d587e3c9 收取会话 80038。python scripts/research/index_network_evidence.py --verify "$R/receipt_index.json" 已核对快照 47d385f4、HEAD 与落盘 7169 个跟踪文件，共 500480140 字节。清单 SHA256 为 a89d535b9c5252a686dc5a922261633a9c7c349db6fd6ec8d7ea6940ec780297。分支和进程已复查。第七轮两份子任务已在第八轮归并，未重新派发。历史 raw/ 目录未纳入。
 - 75c6b544 归档 [首轮独立复核](cycle_14/readout_peer/brief_zh.md)，脚本、22 个校验项目、47 份固定 Git 对象及当前工作副本一致。见 cycle_14/logs/readout_peer_01.txt。36 条候选判据原先 14 过、22 未过，未调用网络。新例及分层判据见 [审查方案](cycle_14/readout_protocol.md)。
 - 71554a99 执行 python -m pytest -p no:cacheprovider -q tests/unit/test_full_network_contrast_math.py --tb=short。旧版 31 未过、25 通过。首个工具编辑字符串转义错误，未应用。91824a2d 修订计算后，同命令 56 项通过。扩至 test_full_network_{contrast_math,endpoints,interval_support,refinement,mechanism,exchange_origin,port_observer,source_ports,rescore,support_audit}.py 共 177 项通过，47.17 秒。见 logs/contrast_{before,after,group}_01.txt。标量按给定数精确相减，群体对比直接按入选单元已表示值汇总后作差，最后各自舍入。上游测量及模拟量仍有不确定性。下一步核验离散暂停窗口和接入身份，再重读旧档及同行门槛。
+
+### 2026-12-26 02:47–02:51 UTC · 离散窗口与两个独立复核包
+
+- 6cd14ac6 冻结 [额外窗口用例](cycle_14/window_addendum.md)。python -m pytest -p no:cacheprovider -q tests/unit/test_full_network_window_geometry.py --tb=short，旧版 26 项未过，48 项通过。3 个评分入口 × 4 个步长 × 2 个起点在临界宽未按严格可观测性排空，另有两个 0.1 ms 单 tick 交换在首个 DD 端口被误拒。a4e5a071 改用最早可能的首个尖峰及整数 tick 算得的实际观察宽度，同命令 74 项通过。两组 0.3 ms 各含四个状态，假刺激和合成门分别作为两种输入，每次保留默认中性与行为缺测。见 cycle_14/logs/window_{before,after}_01.txt。
+- d587e3c9 的 [端口审查](cycle_14/port_peer/REPORT.zh.md)和[行为审查](cycle_14/behavior_peer/INDEX.md)各有独立冻结判据及原始程序，核对各 22 和 18 个 Git 对象。见 logs/associated_peer_01.txt。端口审查另见长时钟矩精度和极小塑性峰的冲突。行为审查的主要三组追加例和首例均保留，试次等权、落步合并与前后配对影响方向，极限速度差可溢出。完成当前身份复核后分项检验。

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/tmp/port_readout_14.zcfs8YbZ/audit/interfaces.py", line 161, in <module>
+    clocks()
+  File "/tmp/port_readout_14.zcfs8YbZ/audit/interfaces.py", line 47, in clocks
+    _,fn=extract('mechanism.py','four_network_exchange_raw',{'__name__':'scope'})
+  File "/tmp/port_readout_14.zcfs8YbZ/audit/interfaces.py", line 18, in extract
+    exec(compile(ast.Module(body=[node],type_ignores=[]),str(path),'exec'),context)
+  File "/tmp/port_readout_14.zcfs8YbZ/src/dn_sca_tus/full_network/mechanism.py", line 137, in <module>
+    manifest: FullNetworkManifest,
+NameError: name 'FullNetworkManifest' is not defined

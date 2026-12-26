@@ -1,0 +1,33 @@
+{"begin": 0, "block": 0.1, "case": "window", "end": 1, "grid_duration": 0.1, "start": 0.0, "stop": 0.1, "width": 0.1}
+{"case": "port_window", "detail": "10000.0", "expected_reject": false, "mode": "declared_grid", "pass_check": true, "rejected": false, "warnings": []}
+{"case": "source_window", "detail": "10000.0", "expected_reject": false, "mode": "declared_grid", "pass_check": true, "rejected": false, "warnings": []}
+{"begin": 2, "block": 0.1, "case": "window", "end": 3, "grid_duration": 0.1, "start": 0.2, "stop": 0.3, "width": 0.09999999999999998}
+{"case": "port_window", "detail": "ValueError invalid native port observation", "expected_reject": false, "mode": "declared_grid", "pass_check": false, "rejected": true, "warnings": []}
+{"case": "source_window", "detail": "ValueError invalid native port observation", "expected_reject": false, "mode": "declared_grid", "pass_check": false, "rejected": true, "warnings": []}
+{"begin": 5, "block": 0.5, "case": "window", "end": 10, "grid_duration": 0.5, "start": 0.5, "stop": 1.0, "width": 0.5}
+{"case": "port_window", "detail": "2000.0", "expected_reject": false, "mode": "declared_grid", "pass_check": true, "rejected": false, "warnings": []}
+{"case": "source_window", "detail": "2000.0", "expected_reject": false, "mode": "declared_grid", "pass_check": true, "rejected": false, "warnings": []}
+{"case": "clock_outside_span", "detail": "0.4", "expected_reject": true, "mode": "direct_port", "pass_check": false, "rejected": false, "warnings": []}
+{"case": "fractional_clock", "detail": "0.15000000000000002", "expected_reject": true, "mode": "direct_port", "pass_check": false, "rejected": false, "warnings": []}
+{"case": "unattainable_second_moment", "detail": "0.8164965809277259", "expected_reject": true, "mode": "direct_port", "pass_check": false, "rejected": false, "warnings": []}
+{"case": "impossible_peak", "detail": "1.0", "expected_reject": true, "mode": "direct_port", "pass_check": false, "rejected": false, "warnings": []}
+{"case": "fractional_count", "detail": "ValueError inconsistent port support or positive bin count", "expected_reject": true, "mode": "direct_port", "pass_check": true, "rejected": true, "warnings": []}
+{"case": "masked_positive_count", "detail": "3.0", "expected_reject": true, "mode": "direct_port", "pass_check": false, "rejected": false, "warnings": []}
+{"case": "masked_negative_area", "detail": "-1.0", "expected_reject": true, "mode": "direct_port", "pass_check": false, "rejected": false, "warnings": []}
+{"case": "negative_graph_count", "detail": "-2.0", "expected_reject": true, "mode": "direct_source", "pass_check": false, "rejected": false, "warnings": []}
+{"case": "fractional_graph_count", "detail": "3.5", "expected_reject": true, "mode": "direct_source", "pass_check": false, "rejected": false, "warnings": []}
+{"case": "masked_graph_count", "detail": "3.0", "expected_reject": true, "mode": "direct_source", "pass_check": false, "rejected": false, "warnings": []}
+{"case": "surrogate_outside_vl", "detail": "nan", "expected_reject": true, "mode": "direct_source", "pass_check": false, "rejected": false, "warnings": []}
+{"case": "injected_on_wrong_port", "detail": "3.0", "expected_reject": true, "mode": "direct_source", "pass_check": false, "rejected": false, "warnings": []}
+{"case": "unsupported_lat_contact", "detail": "nan", "expected_reject": true, "mode": "direct_source", "pass_check": false, "rejected": false, "warnings": []}
+{"case": "discard_extra_origin", "detail": "3.0", "expected_reject": true, "mode": "direct_source", "pass_check": false, "rejected": false, "warnings": []}
+{"case": "masked_cell", "detail": "(3.25, 5)", "expected_reject": true, "mode": "direct_aggregate", "pass_check": false, "rejected": false, "warnings": []}
+{"case": "overflow_mean", "detail": "(inf, 5)", "expected_reject": true, "mode": "direct_aggregate", "pass_check": false, "rejected": false, "warnings": ["overflow encountered in reduce", "overflow encountered in reduce"]}
+{"case": "infinite_cell", "detail": "FloatingPointError nonfinite ex_area_nS_ms", "expected_reject": true, "mode": "direct_aggregate", "pass_check": true, "rejected": true, "warnings": []}
+{"case": "intact", "detail": "None", "expected_reject": false, "mode": "export_boundary_fixture", "pass_check": true, "rejected": false, "warnings": []}
+{"case": "altered_stat", "detail": "RuntimeError port observer window or combined export changed", "expected_reject": true, "mode": "export_boundary_fixture", "pass_check": true, "rejected": true, "warnings": []}
+{"case": "altered_source", "detail": "RuntimeError source observation differs from the native record", "expected_reject": true, "mode": "export_boundary_fixture", "pass_check": true, "rejected": true, "warnings": []}
+{"case": "masked_source", "detail": "RuntimeError source observation differs from the native record", "expected_reject": true, "mode": "export_boundary_fixture", "pass_check": true, "rejected": true, "warnings": []}
+{"case": "stale_start", "detail": "RuntimeError port observer window or combined export changed", "expected_reject": true, "mode": "export_boundary_fixture", "pass_check": true, "rejected": true, "warnings": []}
+{"case": "same_size_different_gids", "comparable": false, "n_available": {"DD": 2, "DU": 2, "UD": 2, "UU": 2}, "n_common": 1, "n_selected": {"DD": 2, "DU": 2, "UD": 2, "UU": 2}, "same_available_gids": false, "sample": "all"}
+{"case": "same_size_different_gids", "comparable": true, "n_available": {"DD": 2, "DU": 2, "UD": 2, "UU": 2}, "n_common": 1, "n_selected": {"DD": 1, "DU": 1, "UD": 1, "UU": 1}, "same_available_gids": false, "sample": "common"}

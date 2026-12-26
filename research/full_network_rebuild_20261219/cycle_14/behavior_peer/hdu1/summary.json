@@ -1,0 +1,513 @@
+{
+  "F": {
+    "batch_connected_HDU": [
+      true,
+      true
+    ],
+    "completed_only_U_minus_D": -1.0,
+    "conditions": {
+      "D_TUS": {
+        "mean_paired_change": 0.3333333333333333,
+        "n_paired": 1,
+        "n_registered": 1,
+        "paired_ids": [
+          "U1"
+        ],
+        "registered_ids": [
+          "U1"
+        ]
+      },
+      "D_sham": {
+        "mean_paired_change": 0.0,
+        "n_paired": 1,
+        "n_registered": 1,
+        "paired_ids": [
+          "D1"
+        ],
+        "registered_ids": [
+          "D1"
+        ]
+      },
+      "H_TUS": {
+        "mean_paired_change": null,
+        "n_paired": 0,
+        "n_registered": 0,
+        "paired_ids": [],
+        "registered_ids": []
+      },
+      "H_sham": {
+        "mean_paired_change": 0.0,
+        "n_paired": 1,
+        "n_registered": 1,
+        "paired_ids": [
+          "H1"
+        ],
+        "registered_ids": [
+          "H1"
+        ]
+      }
+    },
+    "native_H_TUS_minus_H_sham": null,
+    "native_U_minus_D": 0.3333333333333333,
+    "native_balance": [
+      "missing_conditions",
+      "missing_conditions"
+    ],
+    "review_D_minus_H": 0.0,
+    "review_U_minus_H": 0.3333333333333333,
+    "review_marginal_D_minus_H": 0.0,
+    "review_marginal_U_minus_D": 0.3333333333333333,
+    "status": "PASS"
+  },
+  "N": {
+    "batch_connected_HDU": [
+      true,
+      true
+    ],
+    "conditions": {
+      "D_TUS": {
+        "mean_paired_change": 0.33333333333333337,
+        "n_paired": 1,
+        "n_registered": 1,
+        "paired_ids": [
+          "U1"
+        ],
+        "registered_ids": [
+          "U1"
+        ]
+      },
+      "D_sham": {
+        "mean_paired_change": 0.3333333333333333,
+        "n_paired": 1,
+        "n_registered": 1,
+        "paired_ids": [
+          "D1"
+        ],
+        "registered_ids": [
+          "D1"
+        ]
+      },
+      "H_TUS": {
+        "mean_paired_change": null,
+        "n_paired": 0,
+        "n_registered": 0,
+        "paired_ids": [],
+        "registered_ids": []
+      },
+      "H_sham": {
+        "mean_paired_change": 0.0,
+        "n_paired": 1,
+        "n_registered": 1,
+        "paired_ids": [
+          "H1"
+        ],
+        "registered_ids": [
+          "H1"
+        ]
+      }
+    },
+    "native_H_TUS_minus_H_sham": null,
+    "native_U_minus_D": 5.551115123125783e-17,
+    "native_balance": [
+      "missing_conditions",
+      "missing_conditions"
+    ],
+    "review_D_minus_H": 0.3333333333333333,
+    "review_U_minus_H": 0.33333333333333337,
+    "review_marginal_D_minus_H": 0.3333333333333333,
+    "review_marginal_U_minus_D": 5.551115123125783e-17,
+    "status": "PASS"
+  },
+  "O": {
+    "batch_connected_HDU": [
+      true,
+      true
+    ],
+    "conditions": {
+      "D_TUS": {
+        "mean_paired_change": 0.0,
+        "n_paired": 1,
+        "n_registered": 1,
+        "paired_ids": [
+          "U1"
+        ],
+        "registered_ids": [
+          "U1"
+        ]
+      },
+      "D_sham": {
+        "mean_paired_change": 0.0,
+        "n_paired": 1,
+        "n_registered": 1,
+        "paired_ids": [
+          "D1"
+        ],
+        "registered_ids": [
+          "D1"
+        ]
+      },
+      "H_TUS": {
+        "mean_paired_change": null,
+        "n_paired": 0,
+        "n_registered": 0,
+        "paired_ids": [],
+        "registered_ids": []
+      },
+      "H_sham": {
+        "mean_paired_change": 0.0,
+        "n_paired": 1,
+        "n_registered": 1,
+        "paired_ids": [
+          "H1"
+        ],
+        "registered_ids": [
+          "H1"
+        ]
+      }
+    },
+    "failure": "Out of range float values are not JSON compliant",
+    "native_H_TUS_minus_H_sham": null,
+    "native_U_minus_D": 0.0,
+    "native_U_minus_D_speed_repr": "inf",
+    "native_balance": [
+      "missing_conditions",
+      "missing_conditions"
+    ],
+    "review_D_minus_H": 0.0,
+    "review_U_minus_H": 0.0,
+    "review_marginal_D_minus_H": 0.0,
+    "review_marginal_U_minus_D": 0.0,
+    "speed_changes": {
+      "D_TUS": 9e+307,
+      "D_sham": -9e+307,
+      "H_TUS": null,
+      "H_sham": 0.0
+    },
+    "status": "FAIL_nonfinite_output"
+  },
+  "P": {
+    "batch_connected_HDU": [
+      true,
+      true
+    ],
+    "conditions": {
+      "D_TUS": {
+        "mean_paired_change": 0.19999999999999996,
+        "n_paired": 1,
+        "n_registered": 1,
+        "paired_ids": [
+          "U1"
+        ],
+        "registered_ids": [
+          "U1"
+        ]
+      },
+      "D_sham": {
+        "mean_paired_change": 0.0,
+        "n_paired": 1,
+        "n_registered": 1,
+        "paired_ids": [
+          "D1"
+        ],
+        "registered_ids": [
+          "D1"
+        ]
+      },
+      "H_TUS": {
+        "mean_paired_change": null,
+        "n_paired": 0,
+        "n_registered": 0,
+        "paired_ids": [],
+        "registered_ids": []
+      },
+      "H_sham": {
+        "mean_paired_change": 0.0,
+        "n_paired": 1,
+        "n_registered": 1,
+        "paired_ids": [
+          "H1"
+        ],
+        "registered_ids": [
+          "H1"
+        ]
+      }
+    },
+    "equal_trial_U_minus_D": -0.25,
+    "native_H_TUS_minus_H_sham": null,
+    "native_U_minus_D": 0.19999999999999996,
+    "native_balance": [
+      "missing_conditions",
+      "missing_conditions"
+    ],
+    "review_D_minus_H": 0.0,
+    "review_U_minus_H": 0.19999999999999996,
+    "review_marginal_D_minus_H": 0.0,
+    "review_marginal_U_minus_D": 0.19999999999999996,
+    "status": "PASS"
+  },
+  "R": {
+    "batch_connected_HDU": [
+      true,
+      true
+    ],
+    "common_U_ordinals": [],
+    "conditions": {
+      "D_TUS": {
+        "mean_paired_change": 1.0,
+        "n_paired": 1,
+        "n_registered": 1,
+        "paired_ids": [
+          "U1"
+        ],
+        "registered_ids": [
+          "U1"
+        ]
+      },
+      "D_sham": {
+        "mean_paired_change": 0.0,
+        "n_paired": 1,
+        "n_registered": 1,
+        "paired_ids": [
+          "D1"
+        ],
+        "registered_ids": [
+          "D1"
+        ]
+      },
+      "H_TUS": {
+        "mean_paired_change": null,
+        "n_paired": 0,
+        "n_registered": 0,
+        "paired_ids": [],
+        "registered_ids": []
+      },
+      "H_sham": {
+        "mean_paired_change": 0.0,
+        "n_paired": 1,
+        "n_registered": 1,
+        "paired_ids": [
+          "H1"
+        ],
+        "registered_ids": [
+          "H1"
+        ]
+      }
+    },
+    "native_H_TUS_minus_H_sham": null,
+    "native_U_minus_D": 1.0,
+    "native_balance": [
+      "missing_conditions",
+      "missing_conditions"
+    ],
+    "review_D_minus_H": 0.0,
+    "review_U_minus_H": 1.0,
+    "review_marginal_D_minus_H": 0.0,
+    "review_marginal_U_minus_D": 1.0,
+    "status": "PASS"
+  },
+  "S": {
+    "batch_connected_HDU": [
+      true,
+      false
+    ],
+    "conditions": {
+      "D_TUS": {
+        "mean_paired_change": 0.0,
+        "n_paired": 1,
+        "n_registered": 1,
+        "paired_ids": [
+          "U1"
+        ],
+        "registered_ids": [
+          "U1"
+        ]
+      },
+      "D_sham": {
+        "mean_paired_change": 0.25,
+        "n_paired": 1,
+        "n_registered": 2,
+        "paired_ids": [
+          "D1"
+        ],
+        "registered_ids": [
+          "D1",
+          "D2"
+        ]
+      },
+      "H_TUS": {
+        "mean_paired_change": null,
+        "n_paired": 0,
+        "n_registered": 0,
+        "paired_ids": [],
+        "registered_ids": []
+      },
+      "H_sham": {
+        "mean_paired_change": 0.0,
+        "n_paired": 1,
+        "n_registered": 1,
+        "paired_ids": [
+          "H1"
+        ],
+        "registered_ids": [
+          "H1"
+        ]
+      }
+    },
+    "native_H_TUS_minus_H_sham": null,
+    "native_U_minus_D": -0.25,
+    "native_balance": [
+      "missing_conditions",
+      "missing_conditions"
+    ],
+    "review_D_minus_H": 0.25,
+    "review_U_minus_H": 0.0,
+    "review_marginal_D_minus_H": -0.25,
+    "review_marginal_U_minus_D": 0.25,
+    "status": "PASS"
+  },
+  "X": {
+    "U_bound_ids": [
+      "U1",
+      "U2"
+    ],
+    "U_bounds": [
+      -0.5,
+      0.0
+    ],
+    "batch_connected_HDU": [
+      true,
+      true
+    ],
+    "conditions": {
+      "D_TUS": {
+        "mean_paired_change": -1.0,
+        "n_paired": 1,
+        "n_registered": 2,
+        "paired_ids": [
+          "U1"
+        ],
+        "registered_ids": [
+          "U1",
+          "U2"
+        ]
+      },
+      "D_sham": {
+        "mean_paired_change": 0.0,
+        "n_paired": 1,
+        "n_registered": 1,
+        "paired_ids": [
+          "D1"
+        ],
+        "registered_ids": [
+          "D1"
+        ]
+      },
+      "H_TUS": {
+        "mean_paired_change": null,
+        "n_paired": 0,
+        "n_registered": 0,
+        "paired_ids": [],
+        "registered_ids": []
+      },
+      "H_sham": {
+        "mean_paired_change": 0.0,
+        "n_paired": 1,
+        "n_registered": 1,
+        "paired_ids": [
+          "H1"
+        ],
+        "registered_ids": [
+          "H1"
+        ]
+      }
+    },
+    "native_H_TUS_minus_H_sham": null,
+    "native_U_minus_D": -1.0,
+    "native_balance": [
+      "missing_conditions",
+      "missing_conditions"
+    ],
+    "review_D_minus_H": 0.0,
+    "review_U_minus_H": -1.0,
+    "review_marginal_D_minus_H": 0.0,
+    "review_marginal_U_minus_D": -0.5,
+    "status": "PASS"
+  },
+  "Z": {
+    "U_unpaired": {
+      "U1": {
+        "post": "no_observed_trials"
+      },
+      "U2": {
+        "post": "no_started_trials"
+      },
+      "U3": {
+        "post": "no_hind_candidates"
+      },
+      "U4": {
+        "post": "all_hind_candidates_unjudgeable"
+      }
+    },
+    "batch_connected_HDU": [
+      true,
+      true
+    ],
+    "conditions": {
+      "D_TUS": {
+        "mean_paired_change": 0.6666666666666666,
+        "n_paired": 1,
+        "n_registered": 5,
+        "paired_ids": [
+          "U5"
+        ],
+        "registered_ids": [
+          "U1",
+          "U2",
+          "U3",
+          "U4",
+          "U5"
+        ]
+      },
+      "D_sham": {
+        "mean_paired_change": 0.0,
+        "n_paired": 1,
+        "n_registered": 1,
+        "paired_ids": [
+          "D1"
+        ],
+        "registered_ids": [
+          "D1"
+        ]
+      },
+      "H_TUS": {
+        "mean_paired_change": null,
+        "n_paired": 0,
+        "n_registered": 0,
+        "paired_ids": [],
+        "registered_ids": []
+      },
+      "H_sham": {
+        "mean_paired_change": 0.0,
+        "n_paired": 1,
+        "n_registered": 1,
+        "paired_ids": [
+          "H1"
+        ],
+        "registered_ids": [
+          "H1"
+        ]
+      }
+    },
+    "native_H_TUS_minus_H_sham": null,
+    "native_U_minus_D": 0.6666666666666666,
+    "native_balance": [
+      "missing_conditions",
+      "missing_conditions"
+    ],
+    "review_D_minus_H": 0.0,
+    "review_U_minus_H": 0.6666666666666666,
+    "review_marginal_D_minus_H": 0.0,
+    "review_marginal_U_minus_D": 0.6666666666666666,
+    "status": "PASS"
+  }
+}
