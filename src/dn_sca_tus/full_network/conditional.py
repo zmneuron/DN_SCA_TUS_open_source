@@ -33,6 +33,7 @@ FEATURE_HEADER = (
     "temperature_C", "recording_mode", "component", "holding_mV", "duration_ms",
     "sampling_rate_hz", "event_count", "iei_sd", "original_sha256", "preprocessing_sha256", "feature", "unit", "value",
 )
+_NUMERIC_METADATA = frozenset(("duration_ms","sampling_rate_hz","temperature_C","holding_mV"))
 PASSIVE = PASSIVE_UNITS
 SYNAPTIC = MappingProxyType({"event_rate": "Hz", "mean_abs_peak": "pA", "mean_abs_charge": "pC",
                               "rise": "ms", "decay": "ms", "iei_cv": "1"})
@@ -258,7 +259,8 @@ def _features(path, registry, sample, channel, policy, preprocessing, pin):
     identity = None
     for row in exact_rows(data, FEATURE_HEADER):
         _check_row(registry,sample,row)
-        fixed = tuple(row[k] for k in FEATURE_HEADER[:-3])
+        fixed = tuple(_declared(row[k]) if k in _NUMERIC_METADATA and row[k] else row[k]
+                      for k in FEATURE_HEADER[:-3])
         if identity is None:
             identity = fixed
         if identity != fixed:

@@ -60,10 +60,32 @@ SPIKE_HEADER = ("sample_id","animal_id","unit_id","split","condition","evidence_
                 "detector_sha256","original_sha256","qc_status","spike_count","spike_times_ms_json")
 SPIKE_UNITS = MappingProxyType({"firing_rate_hz":"Hz","isi_cv":"1","cv2":"1",
                                 "long_pause_fraction":"fraction","long_pause_time_fraction":"fraction"})
+# The final column is one flat array of JSON numbers, with no inner quote.
+# Strip only this complete terminal field for CSV parsing. JSON validation
+# still consumes the exact original text, including whitespace and decimals.
+_SPIKE_ARRAY = re.compile(rb',("?)(\[[0-9eE+.,\-\t\r\n ]*\])\1(?:\r\n|\n|\r)?\Z')
 
 
 def exact_rows(data: bytes, header):
     """Reject unreviewed columns, ragged rows and duplicated headers."""
+    # csv.field_size_limit is process-global. Do not change it around a reader.
+    if header == SPIKE_HEADER and len(data) > csv.field_size_limit():
+        match = _SPIKE_ARRAY.search(data)
+        if match is not None:
+            field = match[2]
+            if not match[1] and (b"," in field or b"\n" in field or b"\r" in field):
+                raise ValueError("spike arrays with commas or line breaks require CSV quotes")
+            # Require exactly one logical observation, even for multiline arrays.
+            row, = _csv_rows(data[:match.start()+1]+b"[]", header)
+            if row["spike_times_ms_json"] != "[]":
+                raise ValueError("invalid final spike column")
+            row["spike_times_ms_json"] = field.decode("ascii")
+            yield row
+            return
+    yield from _csv_rows(data, header)
+
+
+def _csv_rows(data, header):
     reader = csv.reader(io.StringIO(data.decode("utf-8-sig"),newline=""),strict=True)
     try:
         if tuple(next(reader,())) != header:
@@ -73,6 +95,8 @@ def exact_rows(data: bytes, header):
                 raise ValueError(f"invalid CSV row {i}")
             yield dict(zip(header,row))
     except csv.Error as exc:
+        if "field larger than field limit" in str(exc):
+            raise ValueError("oversized CSV field outside the supported spike array") from exc
         raise ValueError("invalid CSV quoting") from exc
 
 
@@ -229,6 +253,7 @@ class SpikePolicy:
             raise ValueError("spontaneous endpoint units or preparation differ from frozen policy")
         return {"schema":"detected-spike-measurement/4","settings":asdict(self),
                 "clock":CLOCK_RULE, "metadata":"exact_decimal_full_window",
+                "csv_schema":"spike-train-csv/2",
                 "interval":"(start,stop]","sd":"sample","minimum_complete_intervals_cv":2,
                 "time_unit":"ms","full_observation_required":True,
                 "timestamp_rule":"interpolated times, at most one event per (k-1,k] acquisition slot",

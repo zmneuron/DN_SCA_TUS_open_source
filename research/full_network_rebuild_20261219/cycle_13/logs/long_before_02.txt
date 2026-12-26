@@ -1,0 +1,30 @@
+FF........                                                               [100%]
+=================================== FAILURES ===================================
+____________ test_equivalent_numeric_metadata_only[equivalent-True] ____________
+tests/unit/test_full_network_long_train.py:106: in test_equivalent_numeric_metadata_only
+    assert len(issue()["rows"])==4
+tests/unit/test_full_network_long_train.py:103: in issue
+    return conditional.issue_inputs(r,**shared,plan_sha256=token,files=opts["feature_files"],
+src/dn_sca_tus/full_network/conditional.py:311: in issue_inputs
+    return _issue(registry, ledger, custody, plan_sha256, files, clamp_files, scalar=False)
+src/dn_sca_tus/full_network/conditional.py:356: in _issue
+    obs, metadata = _features(files[s],registry,sample,ch,policy,
+src/dn_sca_tus/full_network/conditional.py:265: in _features
+    raise ValueError("one feature file cannot mix acquisition conditions")
+E   ValueError: one feature file cannot mix acquisition conditions
+___________ test_equivalent_numeric_metadata_only[equivalent-False] ____________
+tests/unit/test_full_network_long_train.py:106: in test_equivalent_numeric_metadata_only
+    assert len(issue()["rows"])==4
+tests/unit/test_full_network_long_train.py:103: in issue
+    return conditional.issue_inputs(r,**shared,plan_sha256=token,files=opts["feature_files"],
+src/dn_sca_tus/full_network/conditional.py:311: in issue_inputs
+    return _issue(registry, ledger, custody, plan_sha256, files, clamp_files, scalar=False)
+src/dn_sca_tus/full_network/conditional.py:356: in _issue
+    obs, metadata = _features(files[s],registry,sample,ch,policy,
+src/dn_sca_tus/full_network/conditional.py:265: in _features
+    raise ValueError("one feature file cannot mix acquisition conditions")
+E   ValueError: one feature file cannot mix acquisition conditions
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_long_train.py::test_equivalent_numeric_metadata_only[equivalent-True]
+FAILED tests/unit/test_full_network_long_train.py::test_equivalent_numeric_metadata_only[equivalent-False]
+2 failed, 8 passed, 106 deselected in 0.82s
