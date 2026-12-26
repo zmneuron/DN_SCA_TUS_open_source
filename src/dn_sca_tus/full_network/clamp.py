@@ -17,9 +17,11 @@ from statistics import median, stdev
 
 from .cohort import _digest, _encode, _number, _sha
 from .file_access import read_pinned
-from .measurements import _check_row, acquisition_samples
+from .measurements import CLOCK_RULE, _check_row, _declared, acquisition_samples
 
 AUDIT = "inputs.clamp.json"
+SAMPLED_SCHEMA = "threshold-run-clamp/4"
+SUMMARY_SCHEMA = "declared-summaries/2"
 VISIBLE = frozenset({"event_rate", "mean_abs_peak", "mean_abs_charge", "iei_cv"})
 RAW_KEYS = frozenset((
     "schema", "sample_id", "animal_id", "unit_id", "split", "condition", "evidence_label",
@@ -65,7 +67,8 @@ def _source_files():
 
 def summary_preprocessing_bytes():
     """An explicit summary-only contract. No original recording has been recomputed."""
-    return _encode(dict(schema="declared-summaries/1",source_files=_source_files(),
+    return _encode(dict(schema=SUMMARY_SCHEMA,source_files=_source_files(),
+                        clock=CLOCK_RULE, metadata="exact_decimal",
                         mode="summary_only",acquisition_verified=False,
                         raw_detection_verified=False))
 
@@ -86,7 +89,9 @@ def preprocessing_bytes(channels, rules):
         force = _number(ch.holding_mV - rule.reversal_mV)
         if force * rule.polarity <= 0 or set(ch.features) - VISIBLE:
             raise ValueError("invalid driving force, polarity or unsupported waveform feature")
-    return _encode(dict(schema="threshold-run-clamp/3", rules=[asdict(r) for r in rules],
+    return _encode(dict(schema=SAMPLED_SCHEMA, rules=[asdict(r) for r in rules],
+        clock=CLOCK_RULE, metadata="exact_decimal",
+        gap="original_indices_between_retained_runs_including_discarded_short",
         comparison="exact_decimal_declarations_no_epsilon", sample_encoding="finite_decimal_roundtrip",
         channels=[asdict(ch) for ch in channels], baseline="preceding_median",
         segment="contiguous_at_or_above_threshold", charge="suprathreshold_left_hold_pA_ms_div_1000",
@@ -221,7 +226,7 @@ def recompute(path, pin, registry, sample, channel, rule, summary_row, summary):
             or raw["sign_convention"] != "outward_positive" or raw["current_unit"] != "pA"
             or raw["time_unit"] != "ms" or raw["offline_filter"] != "none"
             or raw["acquisition_filter_sha256"] != rule.acquisition_filter_sha256
-            or _number(raw["temperature_C"]) != float(summary_row["temperature_C"])
+            or _declared(_number(raw["temperature_C"])) != _declared(summary_row["temperature_C"])
             or _number(raw["sampling_rate_hz"]) != channel.sampling_rate_hz
             or _number(raw["duration_ms"]) != channel.duration_ms):
         raise ValueError("voltage-clamp export conflicts with summary or policy")

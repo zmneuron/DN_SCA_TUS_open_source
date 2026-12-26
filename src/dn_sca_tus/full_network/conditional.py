@@ -24,7 +24,7 @@ from .cohort import (
 from .custody import Custody, _match, _read, disclosure_policy, write_once
 from . import clamp, scalar_control
 from .file_access import ensure_paths, stage_sources, read_pinned
-from .measurements import (PASSIVE_MODALITY, PASSIVE_UNITS, SpikePolicy, _check_row,
+from .measurements import (PASSIVE_MODALITY, PASSIVE_UNITS, SpikePolicy, _check_row, _declared,
                            acquisition_samples, exact_rows, observation_ids)
 
 FEATURE_HEADER = (
@@ -242,6 +242,8 @@ def _plan(ledger, custody, registry, digest):
         plan["measurement"]["settings"]["detector_sha256"], *(plan[k] for k in ALGORITHMS),
         *(rule["acquisition_filter_sha256"] for rule in plan.get("clamp_rules", ())))
     policy = SpikePolicy(**plan["measurement"]["settings"])
+    if policy.payload(plan["endpoints"]) != plan["measurement"]:
+        raise ValueError("spike measurement rules differ from the frozen conditional plan")
     policy.validate_roster(registry)
     policy.validate_development(registry, plan["uses"])
     matches = policy.development_algorithm_matches(
@@ -267,11 +269,11 @@ def _features(path, registry, sample, channel, policy, preprocessing, pin):
                 or _digest(row["preprocessing_sha256"]) != preprocessing
                 or _digest(row["original_sha256"]) != sample.original_sha256
                 or any(row[k] != getattr(policy,k) for k in ("nucleus","laterality","cell_class"))
-                or not policy.min_temperature_C <= _number(float(row["temperature_C"])) <= policy.max_temperature_C
-                or _number(float(row["duration_ms"])) != channel.duration_ms
-                or _number(float(row["sampling_rate_hz"])) != channel.sampling_rate_hz
+                or not _declared(policy.min_temperature_C) <= _declared(row["temperature_C"]) <= _declared(policy.max_temperature_C)
+                or _declared(row["duration_ms"]) != _declared(channel.duration_ms)
+                or _declared(row["sampling_rate_hz"]) != _declared(channel.sampling_rate_hz)
                 or (passive and row["holding_mV"])
-                or (not passive and _number(float(row["holding_mV"])) != channel.holding_mV)):
+                or (not passive and _declared(row["holding_mV"]) != _declared(channel.holding_mV))):
             raise ValueError("independent input conflicts with frozen protocol")
         if passive:
             if row["event_count"] or row["iei_sd"]:
@@ -418,8 +420,8 @@ def prediction_response(packet: dict, predictions: Mapping, *, artifacts: dict[s
         raise ValueError("algorithm version differs from plan")
     schema = json.loads(preprocessing).get("schema")
     names = {k.split(".")[0] for k in packet["units"]}
-    levels = _levels(names,schema=="threshold-run-clamp/3")
-    if schema not in {"threshold-run-clamp/3","declared-summaries/1"} or packet.get("input_verification")!=levels:
+    levels = _levels(names,schema==clamp.SAMPLED_SCHEMA)
+    if schema not in {clamp.SAMPLED_SCHEMA,clamp.SUMMARY_SCHEMA} or packet.get("input_verification")!=levels:
         raise ValueError("packet verification levels differ from the preprocessing artifact")
     return {"schema":"conditional-response/2", "packet_sha256":_sha(packet),"input_verification":levels,
             "seed":packet["seed"], "artifacts":actual, "predictions":dict(predictions)}

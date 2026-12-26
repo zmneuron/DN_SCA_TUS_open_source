@@ -1,0 +1,247 @@
+.........F..F.....FF....FF.F..F..F...................FFFFFFFFFF......... [ 46%]
+...FFFFFFFF.F.F......................................................... [ 92%]
+.FFFFFFFFFF                                                              [100%]
+=================================== FAILURES ===================================
+_____ test_sample_count_has_no_context[4.000001-2000.0-ROUND_HALF_EVEN-6] ______
+tests/unit/test_full_network_acquisition_clock.py:31: in test_sample_count_has_no_context
+    with pytest.raises(ValueError, match="integer"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______ test_sample_count_has_no_context[4.000001-2000.0-ROUND_FLOOR-6] ________
+tests/unit/test_full_network_acquisition_clock.py:31: in test_sample_count_has_no_context
+    with pytest.raises(ValueError, match="integer"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_sample_count_has_no_context[4.000000000000004-1999.999999999998-ROUND_HALF_EVEN-6] _
+tests/unit/test_full_network_acquisition_clock.py:31: in test_sample_count_has_no_context
+    with pytest.raises(ValueError, match="integer"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_sample_count_has_no_context[4.000000000000004-1999.999999999998-ROUND_HALF_EVEN-28] _
+tests/unit/test_full_network_acquisition_clock.py:31: in test_sample_count_has_no_context
+    with pytest.raises(ValueError, match="integer"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_sample_count_has_no_context[4.000000000000004-1999.999999999998-ROUND_UP-6] _
+tests/unit/test_full_network_acquisition_clock.py:31: in test_sample_count_has_no_context
+    with pytest.raises(ValueError, match="integer"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_sample_count_has_no_context[4.000000000000004-1999.999999999998-ROUND_UP-28] _
+tests/unit/test_full_network_acquisition_clock.py:31: in test_sample_count_has_no_context
+    with pytest.raises(ValueError, match="integer"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____ test_sample_count_has_no_context[1000.001-1000000.0-ROUND_HALF_EVEN-6] ____
+tests/unit/test_full_network_acquisition_clock.py:29: in test_sample_count_has_no_context
+    assert acquisition_samples(ms,hz) == expected
+E   assert 1000000 == Fraction(1000001, 1)
+E    +  where 1000000 = acquisition_samples(1000.001, 1000000.0)
+______ test_sample_count_has_no_context[1000.001-1000000.0-ROUND_FLOOR-6] ______
+tests/unit/test_full_network_acquisition_clock.py:29: in test_sample_count_has_no_context
+    assert acquisition_samples(ms,hz) == expected
+E   assert 1000000 == Fraction(1000001, 1)
+E    +  where 1000000 = acquisition_samples(1000.001, 1000000.0)
+_______ test_sample_count_has_no_context[1000.001-1000000.0-ROUND_UP-6] ________
+tests/unit/test_full_network_acquisition_clock.py:29: in test_sample_count_has_no_context
+    assert acquisition_samples(ms,hz) == expected
+E   assert 1000010 == Fraction(1000001, 1)
+E    +  where 1000010 = acquisition_samples(1000.001, 1000000.0)
+_____________ test_elapsed_must_not_round_to_valid_duration[1e-15] _____________
+tests/unit/test_full_network_acquisition_clock.py:46: in test_elapsed_must_not_round_to_valid_duration
+    with pytest.raises(ValueError, match="integer"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_elapsed_must_not_round_to_valid_duration[1e-40] _____________
+tests/unit/test_full_network_acquisition_clock.py:46: in test_elapsed_must_not_round_to_valid_duration
+    with pytest.raises(ValueError, match="integer"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________ test_elapsed_must_not_round_to_valid_duration[1e-300] _____________
+tests/unit/test_full_network_acquisition_clock.py:46: in test_elapsed_must_not_round_to_valid_duration
+    with pytest.raises(ValueError, match="integer"):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________________ test_exact_lattice_survives_inexact_traps[6] _________________
+tests/unit/test_full_network_acquisition_clock.py:54: in test_exact_lattice_survives_inexact_traps
+    assert acquisition_samples(1000.001,1e6) == 1000001
+src/dn_sca_tus/full_network/measurements.py:108: in acquisition_samples
+    samples = Decimal(str(duration_ms)) * Decimal(str(sampling_rate_hz)) / 1000
+E   decimal.Inexact: [<class 'decimal.Inexact'>]
+________________ test_exact_lattice_survives_inexact_traps[28] _________________
+tests/unit/test_full_network_acquisition_clock.py:56: in test_exact_lattice_survives_inexact_traps
+    acquisition_samples(4.000000000000004,1999.999999999998)
+src/dn_sca_tus/full_network/measurements.py:108: in acquisition_samples
+    samples = Decimal(str(duration_ms)) * Decimal(str(sampling_rate_hz)) / 1000
+E   decimal.Inexact: [<class 'decimal.Inexact'>]
+________________ test_exact_lattice_survives_inexact_traps[56] _________________
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/statistics.py:274: in _convert
+    return T(value)
+E   TypeError: conversion from Fraction to Decimal is not supported
+
+During handling of the above exception, another exception occurred:
+tests/unit/test_full_network_acquisition_clock.py:59: in test_exact_lattice_survives_inexact_traps
+    out = _spike_metrics([.15, .2, 140.05, 1000.1], p)
+src/dn_sca_tus/full_network/measurements.py:239: in _spike_metrics
+    result["isi_cv"]=float(statistics.stdev(gaps)/statistics.mean(gaps))
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/statistics.py:828: in stdev
+    var = variance(data, xbar)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/statistics.py:769: in variance
+    return _convert(ss / (n - 1), T)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/statistics.py:277: in _convert
+    return T(value.numerator) / T(value.denominator)
+E   decimal.Inexact: [<class 'decimal.Inexact'>]
+______________________ test_spike_slot_and_pause_edges[6] ______________________
+tests/unit/test_full_network_acquisition_clock.py:70: in test_spike_slot_and_pause_edges
+    values = _spike_metrics([10,beyond,110,210],policy())
+src/dn_sca_tus/full_network/measurements.py:234: in _spike_metrics
+    raise ValueError("multiple events within the same sampled interval")
+E   ValueError: multiple events within the same sampled interval
+_____________________ test_spike_slot_and_pause_edges[28] ______________________
+tests/unit/test_full_network_acquisition_clock.py:70: in test_spike_slot_and_pause_edges
+    values = _spike_metrics([10,beyond,110,210],policy())
+src/dn_sca_tus/full_network/measurements.py:234: in _spike_metrics
+    raise ValueError("multiple events within the same sampled interval")
+E   ValueError: multiple events within the same sampled interval
+_____________________ test_spike_slot_and_pause_edges[56] ______________________
+tests/unit/test_full_network_acquisition_clock.py:70: in test_spike_slot_and_pause_edges
+    values = _spike_metrics([10,beyond,110,210],policy())
+src/dn_sca_tus/full_network/measurements.py:234: in _spike_metrics
+    raise ValueError("multiple events within the same sampled interval")
+E   ValueError: multiple events within the same sampled interval
+_____________________ test_spike_slot_and_pause_edges[64] ______________________
+tests/unit/test_full_network_acquisition_clock.py:70: in test_spike_slot_and_pause_edges
+    values = _spike_metrics([10,beyond,110,210],policy())
+src/dn_sca_tus/full_network/measurements.py:234: in _spike_metrics
+    raise ValueError("multiple events within the same sampled interval")
+E   ValueError: multiple events within the same sampled interval
+______________________ test_frozen_clock_and_gap_contract ______________________
+tests/unit/test_full_network_acquisition_clock.py:97: in test_frozen_clock_and_gap_contract
+    assert registered["schema"] == "threshold-run-clamp/4"
+E   AssertionError: assert 'threshold-run-clamp/3' == 'threshold-run-clamp/4'
+E     
+E     - threshold-run-clamp/4
+E     ?                     ^
+E     + threshold-run-clamp/3
+E     ?                     ^
+_ test_summary_csv_does_not_round_metadata[0-duration_ms-1000.00000000000000001] _
+tests/unit/test_full_network_acquisition_clock.py:120: in test_summary_csv_does_not_round_metadata
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_summary_csv_does_not_round_metadata[3-sampling_rate_hz-20000.0000000000001] _
+tests/unit/test_full_network_acquisition_clock.py:120: in test_summary_csv_does_not_round_metadata
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_summary_csv_does_not_round_metadata[0-holding_mV--60.0000000000000001] __
+tests/unit/test_full_network_acquisition_clock.py:120: in test_summary_csv_does_not_round_metadata
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________ test_summary_csv_does_not_round_metadata[3-holding_mV-1e-400] _________
+tests/unit/test_full_network_acquisition_clock.py:120: in test_summary_csv_does_not_round_metadata
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_summary_csv_does_not_round_metadata[4-duration_ms-999.999999999999999999] _
+tests/unit/test_full_network_acquisition_clock.py:120: in test_summary_csv_does_not_round_metadata
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_summary_csv_does_not_round_metadata[4-temperature_C-35.00000000000000001] _
+tests/unit/test_full_network_acquisition_clock.py:120: in test_summary_csv_does_not_round_metadata
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____ test_summary_csv_does_not_round_metadata[0-sampling_rate_hz-2_0000] ______
+tests/unit/test_full_network_acquisition_clock.py:120: in test_summary_csv_does_not_round_metadata
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_sampled_temperature_must_match_summary_exactly ______________
+tests/unit/test_full_network_acquisition_clock.py:133: in test_sampled_temperature_must_match_summary_exactly
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________ test_policy_change_rejected_before_acquisition_access _____________
+tests/unit/test_full_network_acquisition_clock.py:158: in test_policy_change_rejected_before_acquisition_access
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_acquisition_boundary_failure_spends_only_one_attempt[valid_duration_ms-1000.00000000001] _
+tests/unit/test_full_network_measurements.py:279: in test_acquisition_boundary_failure_spends_only_one_attempt
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_acquisition_boundary_failure_spends_only_one_attempt[valid_duration_ms-999.999999999999999999] _
+tests/unit/test_full_network_measurements.py:279: in test_acquisition_boundary_failure_spends_only_one_attempt
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__ test_acquisition_boundary_failure_spends_only_one_attempt[start_ms-1e-400] __
+tests/unit/test_full_network_measurements.py:279: in test_acquisition_boundary_failure_spends_only_one_attempt
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_acquisition_boundary_failure_spends_only_one_attempt[stop_ms-1000.00000000000001] _
+tests/unit/test_full_network_measurements.py:279: in test_acquisition_boundary_failure_spends_only_one_attempt
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_acquisition_boundary_failure_spends_only_one_attempt[sampling_rate_hz-19999.99999999999999999999] _
+tests/unit/test_full_network_measurements.py:279: in test_acquisition_boundary_failure_spends_only_one_attempt
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_acquisition_boundary_failure_spends_only_one_attempt[temperature_C-32.9999999999999999999] _
+tests/unit/test_full_network_measurements.py:279: in test_acquisition_boundary_failure_spends_only_one_attempt
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_acquisition_boundary_failure_spends_only_one_attempt[spike_times_ms_json-[1e-400,100,200]] _
+tests/unit/test_full_network_measurements.py:279: in test_acquisition_boundary_failure_spends_only_one_attempt
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_acquisition_boundary_failure_spends_only_one_attempt[spike_times_ms_json-[10.00000000000000000000000000000000000000000000000000000000000000000000000000001,10.01,200]] _
+tests/unit/test_full_network_measurements.py:279: in test_acquisition_boundary_failure_spends_only_one_attempt
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_full_ledger_preserves_subslot_and_pause_decisions[[10,110.00000000000000000000000000000000000000000000000000000000000000000000000000001,210]-0.5] _
+tests/unit/test_full_network_measurements.py:292: in test_full_ledger_preserves_subslot_and_pause_decisions
+    assert [row["observed"] for row in score["long_pause_fraction"]["animals"]]==[long,long]
+E   assert [0.0, 0.0] == [0.5, 0.5]
+E     
+E     At index 0 diff: 0.0 != 0.5
+E     Use -v to get more diff
+_ test_full_ledger_preserves_subslot_and_pause_decisions[[10,10.00000000000000000000000000000000000000000000000000000000000000000000000000001,110]-0.0] _
+tests/unit/test_full_network_measurements.py:291: in test_full_ledger_preserves_subslot_and_pause_decisions
+    score=unblind(tmp_path,r,files,freeze(tmp_path,r))["endpoints"]
+tests/unit/test_full_network_measurements.py:82: in unblind
+    return unblind_holdout(r,ledger=folder/"ledger",split="held_out",outcomes=files,
+src/dn_sca_tus/full_network/cohort.py:645: in unblind_holdout
+    for outcome in outcomes:
+src/dn_sca_tus/full_network/measurements.py:303: in _read_reserved_spikes
+    status,values=_observe_cell(registry,sample,files.files[name],policy,pins[name])
+src/dn_sca_tus/full_network/measurements.py:284: in _observe_cell
+    values = _spike_metrics(times,policy)
+src/dn_sca_tus/full_network/measurements.py:234: in _spike_metrics
+    raise ValueError("multiple events within the same sampled interval")
+E   ValueError: multiple events within the same sampled interval
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_sample_count_has_no_context[4.000001-2000.0-ROUND_HALF_EVEN-6]
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_sample_count_has_no_context[4.000001-2000.0-ROUND_FLOOR-6]
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_sample_count_has_no_context[4.000000000000004-1999.999999999998-ROUND_HALF_EVEN-6]
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_sample_count_has_no_context[4.000000000000004-1999.999999999998-ROUND_HALF_EVEN-28]
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_sample_count_has_no_context[4.000000000000004-1999.999999999998-ROUND_UP-6]
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_sample_count_has_no_context[4.000000000000004-1999.999999999998-ROUND_UP-28]
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_sample_count_has_no_context[1000.001-1000000.0-ROUND_HALF_EVEN-6]
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_sample_count_has_no_context[1000.001-1000000.0-ROUND_FLOOR-6]
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_sample_count_has_no_context[1000.001-1000000.0-ROUND_UP-6]
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_elapsed_must_not_round_to_valid_duration[1e-15]
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_elapsed_must_not_round_to_valid_duration[1e-40]
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_elapsed_must_not_round_to_valid_duration[1e-300]
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_exact_lattice_survives_inexact_traps[6]
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_exact_lattice_survives_inexact_traps[28]
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_exact_lattice_survives_inexact_traps[56]
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_spike_slot_and_pause_edges[6]
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_spike_slot_and_pause_edges[28]
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_spike_slot_and_pause_edges[56]
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_spike_slot_and_pause_edges[64]
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_frozen_clock_and_gap_contract
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_summary_csv_does_not_round_metadata[0-duration_ms-1000.00000000000000001]
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_summary_csv_does_not_round_metadata[3-sampling_rate_hz-20000.0000000000001]
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_summary_csv_does_not_round_metadata[0-holding_mV--60.0000000000000001]
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_summary_csv_does_not_round_metadata[3-holding_mV-1e-400]
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_summary_csv_does_not_round_metadata[4-duration_ms-999.999999999999999999]
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_summary_csv_does_not_round_metadata[4-temperature_C-35.00000000000000001]
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_summary_csv_does_not_round_metadata[0-sampling_rate_hz-2_0000]
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_sampled_temperature_must_match_summary_exactly
+FAILED tests/unit/test_full_network_acquisition_clock.py::test_policy_change_rejected_before_acquisition_access
+FAILED tests/unit/test_full_network_measurements.py::test_acquisition_boundary_failure_spends_only_one_attempt[valid_duration_ms-1000.00000000001]
+FAILED tests/unit/test_full_network_measurements.py::test_acquisition_boundary_failure_spends_only_one_attempt[valid_duration_ms-999.999999999999999999]
+FAILED tests/unit/test_full_network_measurements.py::test_acquisition_boundary_failure_spends_only_one_attempt[start_ms-1e-400]
+FAILED tests/unit/test_full_network_measurements.py::test_acquisition_boundary_failure_spends_only_one_attempt[stop_ms-1000.00000000000001]
+FAILED tests/unit/test_full_network_measurements.py::test_acquisition_boundary_failure_spends_only_one_attempt[sampling_rate_hz-19999.99999999999999999999]
+FAILED tests/unit/test_full_network_measurements.py::test_acquisition_boundary_failure_spends_only_one_attempt[temperature_C-32.9999999999999999999]
+FAILED tests/unit/test_full_network_measurements.py::test_acquisition_boundary_failure_spends_only_one_attempt[spike_times_ms_json-[1e-400,100,200]]
+FAILED tests/unit/test_full_network_measurements.py::test_acquisition_boundary_failure_spends_only_one_attempt[spike_times_ms_json-[10.00000000000000000000000000000000000000000000000000000000000000000000000000001,10.01,200]]
+FAILED tests/unit/test_full_network_measurements.py::test_full_ledger_preserves_subslot_and_pause_decisions[[10,110.00000000000000000000000000000000000000000000000000000000000000000000000000001,210]-0.5]
+FAILED tests/unit/test_full_network_measurements.py::test_full_ledger_preserves_subslot_and_pause_decisions[[10,10.00000000000000000000000000000000000000000000000000000000000000000000000000001,110]-0.0]
+39 failed, 116 passed in 1.88s

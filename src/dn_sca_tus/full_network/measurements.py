@@ -8,17 +8,18 @@ from __future__ import annotations
 
 import csv
 from dataclasses import asdict, dataclass
-from decimal import Decimal, ROUND_CEILING, localcontext
+from decimal import Decimal, InvalidOperation
+from fractions import Fraction
 import io
 import json
 import math
 from pathlib import Path
-import statistics
+import re
 from types import MappingProxyType
 from typing import Mapping
 
 from .cohort import (Animal, Cohort, Endpoint, HOLDOUTS, Outcome, Registry, Sample, _digest,
-                     _key, _number)
+                     _key)
 from .spec import finite
 from .file_access import ensure_paths, read_pinned
 
@@ -101,14 +102,42 @@ def load_registry(animals: str|Path, samples: str|Path, *, evidence_label: str) 
     return cohort.register(units)
 
 
-def acquisition_samples(duration_ms, sampling_rate_hz):
-    if (not finite(duration_ms) or not finite(sampling_rate_hz)
-            or duration_ms <= 0 or sampling_rate_hz <= 0):
+CLOCK_RULE = "positive_integer_samples_exact_decimal"
+_DECIMAL = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?")
+
+
+def _declared(value):
+    """Preserve the written decimal for comparisons, including interpolated times.
+
+    The float conversion checks only the finite and nonzero acquisition range.
+    It must never select a sample slot, duration or side of a threshold.
+    """
+    if isinstance(value, str) and not _DECIMAL.fullmatch(value):
+        raise ValueError("decimal acquisition field required")
+    try:
+        d = value if isinstance(value, Decimal) else Decimal(str(value))
+        if not d.is_finite() or not math.isfinite(float(d)) or (d and not float(d)):
+            raise ValueError("acquisition value outside supported numeric range")
+    except (InvalidOperation, OverflowError) as exc:
+        raise ValueError("invalid decimal acquisition value") from exc
+    return Fraction(d)
+
+
+def _samples(elapsed: Fraction, sampling_rate_hz):
+    if not finite(sampling_rate_hz) or sampling_rate_hz <= 0 or elapsed <= 0:
         raise ValueError("invalid sampling clock")
-    samples = Decimal(str(duration_ms)) * Decimal(str(sampling_rate_hz)) / 1000
-    if samples != int(samples) or samples < 1:
+    rate = _declared(sampling_rate_hz)
+    count, remainder = divmod(elapsed.numerator * rate.numerator,
+                              1000 * elapsed.denominator * rate.denominator)
+    if remainder or count < 1:
         raise ValueError("full measurement window must span a positive integer number of samples")
-    return int(samples)
+    return count
+
+
+def acquisition_samples(duration_ms, sampling_rate_hz):
+    if not finite(duration_ms):
+        raise ValueError("invalid sampling clock")
+    return _samples(_declared(duration_ms), sampling_rate_hz)
 
 
 @dataclass(frozen=True)
@@ -138,8 +167,7 @@ class SpikePolicy:
                 or not 0<=self.start_ms<self.stop_ms or self.min_temperature_C>self.max_temperature_C
                 or self.pause_threshold_ms!=100.):
             raise ValueError("invalid recording window, temperature or pause rule")
-        elapsed = Decimal(str(self.stop_ms))-Decimal(str(self.start_ms))
-        acquisition_samples(float(elapsed), self.sampling_rate_hz)
+        _samples(_declared(self.stop_ms) - _declared(self.start_ms), self.sampling_rate_hz)
 
     def endpoints(self, names=None):
         self.validate()
@@ -199,7 +227,8 @@ class SpikePolicy:
         by_name={e.name:asdict(e) for e in self.endpoints(endpoints)}
         if by_name!=endpoints:
             raise ValueError("spontaneous endpoint units or preparation differ from frozen policy")
-        return {"schema":"detected-spike-measurement/3","settings":asdict(self),
+        return {"schema":"detected-spike-measurement/4","settings":asdict(self),
+                "clock":CLOCK_RULE, "metadata":"exact_decimal_full_window",
                 "interval":"(start,stop]","sd":"sample","minimum_complete_intervals_cv":2,
                 "time_unit":"ms","full_observation_required":True,
                 "timestamp_rule":"interpolated times, at most one event per (k-1,k] acquisition slot",
@@ -218,27 +247,33 @@ class SealedSpikeFiles:
 
 
 def _spike_metrics(times, policy):
-    """Decimal differences avoid changing exact 100 ms pauses through floating subtraction."""
-    elapsed=Decimal(str(policy.stop_ms))-Decimal(str(policy.start_ms))
+    """Use exact declared times until continuous endpoint conversion."""
+    origin, stop = _declared(policy.start_ms), _declared(policy.stop_ms)
+    elapsed = stop - origin
+    samples = _samples(elapsed, policy.sampling_rate_hz)
     if not isinstance(times,list) or not all(
             t.is_finite() if isinstance(t,Decimal) else finite(t) for t in times):
         raise ValueError("finite spike times required")
-    values=[Decimal(str(t)) for t in times]
-    if (any(t<=Decimal(str(policy.start_ms)) or t>Decimal(str(policy.stop_ms)) for t in values)
+    values=[_declared(t) for t in times]
+    if (any(t<=origin or t>stop for t in values)
             or any(b<=a for a,b in zip(values,values[1:]))):
         raise ValueError("duplicate, unordered or out-of-window spike")
-    origin = Decimal(str(policy.start_ms))
-    scale = Decimal(str(policy.sampling_rate_hz)) / 1000
-    slots = [int(((t-origin)*scale).to_integral_value(rounding=ROUND_CEILING)) for t in values]
+    slots = [math.ceil((t-origin)*samples/elapsed) for t in values]
     if len(set(slots)) != len(slots):
         raise ValueError("multiple events within the same sampled interval")
     gaps=[b-a for a,b in zip(values,values[1:])]
     result={k:None for k in SPIKE_UNITS}
-    result["firing_rate_hz"]=len(times)*1000/float(elapsed)
+    result["firing_rate_hz"]=float(len(times)*1000/elapsed)
     if len(gaps)>=2:
-        result["isi_cv"]=float(statistics.stdev(gaps)/statistics.mean(gaps))
-        result["cv2"]=float(statistics.mean(2*abs(b-a)/(a+b) for a,b in zip(gaps,gaps[1:])))
-    threshold=Decimal(str(policy.pause_threshold_ms))
+        # Normalize before converting to float to avoid squaring extreme times.
+        mean = sum(gaps)/len(gaps)
+        residuals = (float((g-mean)/mean) for g in gaps)
+        result["isi_cv"] = math.hypot(*residuals)/math.sqrt(len(gaps)-1)
+        pairs = (float(2*abs(b-a)/(a+b)) for a,b in zip(gaps,gaps[1:]))
+        result["cv2"] = math.fsum(pairs)/(len(gaps)-1)
+        if (not result["isi_cv"] or not result["cv2"]) and any(g != mean for g in gaps):
+            raise ValueError("interval variability below supported numeric range")
+    threshold=_declared(policy.pause_threshold_ms)
     if elapsed>threshold and gaps:
         long=[g for g in gaps if g>threshold]
         result["long_pause_fraction"]=len(long)/len(gaps)
@@ -269,19 +304,20 @@ def _observe_cell(registry, sample, path, policy, pin):
         return status, {}
     if sample.identity_status!="confirmed":
         raise ValueError("unconfirmed cells need an explicit QC exclusion")
-    if (row["time_unit"] != "ms" or _number(float(row["sampling_rate_hz"])) != policy.sampling_rate_hz
+    start, stop = _declared(policy.start_ms), _declared(policy.stop_ms)
+    if (row["time_unit"] != "ms" or _declared(row["sampling_rate_hz"]) != _declared(policy.sampling_rate_hz)
             or _digest(row["detector_sha256"]) != _digest(policy.detector_sha256)
-            or not math.isclose(_number(float(row["valid_duration_ms"])),
-                                policy.stop_ms-policy.start_ms,abs_tol=1e-10,rel_tol=0)
+            or _declared(row["valid_duration_ms"]) != stop-start
             or any(row[k]!=getattr(policy,k) for k in ("nucleus","laterality","cell_class","recording_mode","preparation"))
-            or not policy.min_temperature_C<=_number(float(row["temperature_C"]))<=policy.max_temperature_C
-            or float(row["start_ms"])!=policy.start_ms or float(row["stop_ms"])!=policy.stop_ms):
+            or not _declared(policy.min_temperature_C) <= _declared(row["temperature_C"]) <= _declared(policy.max_temperature_C)
+            or _declared(row["start_ms"])!=start or _declared(row["stop_ms"])!=stop):
         raise ValueError("recording conditions differ from frozen measurement policy")
     # Preserve the supplied decimal strings at the strict pause boundary.
-    times = json.loads(row["spike_times_ms_json"], parse_float=Decimal, parse_int=Decimal)
-    with localcontext() as ctx:
-        ctx.prec = 64
-        values = _spike_metrics(times,policy)
+    try:
+        times = json.loads(row["spike_times_ms_json"], parse_float=Decimal, parse_int=Decimal)
+    except InvalidOperation as exc:
+        raise ValueError("invalid decimal timestamp") from exc
+    values = _spike_metrics(times,policy)
     if str(len(times))!=row["spike_count"]:
         raise ValueError("spike count conflicts with detected times")
     return "silent" if not times else "not_estimable", values
