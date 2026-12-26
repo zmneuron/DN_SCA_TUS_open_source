@@ -543,3 +543,10 @@ U=research/full_network_rebuild_20261219/cycle_13。本节只处理合成登记�
 ### 2026-12-20 08:57–08:58 UTC · 六格独立复算归并
 
 - 固定 2a09e078，核对 route_grid_peer 中 59 个 Git 来源、74 个清单文件加清单自身。独立包 SHA-256 7866d26a8b3b81a55ed865f05822e2b04b1f3cbe3d7edc550d875a824e9634b3。见 logs/route_grid_peer_01.txt。569f1218 执行 python scripts/research/compare_network_route_grid.py --output "$U/route_grid_compare_01"。相同原始事件的 18 臂、792 条分群、36 次投射、72 个可估名单、144 个差值一致，最大绝对差 3.47×10⁻¹⁸，其他 78 条独立探索配对未当作预设共同项。见 logs/route_grid_compare_01.txt。未再仿真。接下来完成逐行输入规则。
+
+### 2026-12-20 08:59 至 2026-12-26 01:59 UTC · 逐行算术核验与账号切换接续
+
+- 本轮均在 codex/full-network-rebuild-20261219。接续时复查进程、日志和 git 状态。第七轮的 solver_review_07、synaptic_review_07 已完成并归并，未重复派发。replay_scope_13 补齐报告后归档。未见尚待收取的关联进程。
+- f23defe2 按 cycle_13/scalar_protocol.md 实现仅合成制备可用的逐行对照。原 logs/scalar_unit_01.txt、scalar_group_01.txt 分别 31 项、487 项通过。58c91559 执行 python -u scripts/research/audit_network_scalar_control.py --output "$U/scalar_01"，种子 20261219 和单独变动的 20261220。十份独立合成登记按每身份中位输入除 20。f5d87adb 在复核 720 个旧文件后归并原件，未重开台账。
+- 3d398b15 执行 python -u scripts/research/check_network_scalar_control.py --output "$U/scalar_check_01"。按原始 CSV、固定源码、受托凭据和观察日志复核 40 个预测、20 个分区 MAE。6 行随本行改动，30 个未改动的非参照行逐位相同。见 logs/scalar_check_01.txt 和 scalar_check_01/comparison.csv。Python 观察范围内未见封存前读取结局，不能证明外来程序、外部副本或真实样本的独立性。
+- 独立电压钳审查对象 569f1218。clamp_clock_peer/clock_569f1218.tar.gz 内原清单 SHA-256 7a55dd2f9b88ddf5d13edc1bf2a9a3064b4ca93e1b8c400b5763a9f664000df6。逐项核对 219 份文件、清单本身、三份登记、12 个 Git 对象和归档回读。包摘要 3b71080d4b4d43409373416bbb343a908e86939ccc30fa5808e24d2f055ce860，见 logs/clamp_clock_peer_01.txt。probe.py 退出 1，原 37 例中 3 例错收。其余三项退出 0。原导出未单存退出码，预备复跑没有执行记录。本次未重做旧例。下一步先冻结增补时钟核验和短段间隔定义，再修复、用原独立判据回查新版本。

@@ -1,0 +1,136 @@
+[
+  {
+    "accepted": true,
+    "error_mV": 0.1056,
+    "expected": true,
+    "holding_mV": 0.0,
+    "issued": {
+      "event_rate": 500.0,
+      "mean_abs_charge": 0.01,
+      "mean_abs_peak": 10.0
+    },
+    "short": [
+      {
+        "start_index": 3,
+        "stop_index": 4
+      }
+    ],
+    "sign": 1,
+    "total_pA_ms": 25.5,
+    "variant": "gap_island",
+    "visible_pC": 0.02
+  },
+  {
+    "accepted": true,
+    "error_mV": 0.096,
+    "expected": true,
+    "holding_mV": 0.0,
+    "issued": {
+      "event_rate": 500.0,
+      "mean_abs_charge": 0.01,
+      "mean_abs_peak": 10.0
+    },
+    "short": [],
+    "sign": 1,
+    "total_pA_ms": 20.0,
+    "variant": "gap_eq",
+    "visible_pC": 0.02
+  },
+  {
+    "accepted": false,
+    "expected": false,
+    "reason": "unresolved adjacent threshold runs",
+    "sign": 1,
+    "variant": "gap_lt"
+  },
+  {
+    "accepted": false,
+    "expected": false,
+    "reason": "clamp quality, corrected holding potential or polarity inconsistent",
+    "sign": 1,
+    "variant": "force_eq"
+  },
+  {
+    "accepted": true,
+    "error_mV": 0.1,
+    "expected": true,
+    "holding_mV": 0.10000000000000002,
+    "issued": {
+      "event_rate": 500.0,
+      "mean_abs_charge": 0.01,
+      "mean_abs_peak": 10.0
+    },
+    "short": [],
+    "sign": 1,
+    "total_pA_ms": 20.0,
+    "variant": "force_gt",
+    "visible_pC": 0.02
+  },
+  {
+    "accepted": true,
+    "error_mV": 0.1056,
+    "expected": true,
+    "holding_mV": -70.0,
+    "issued": {
+      "event_rate": 500.0,
+      "mean_abs_charge": 0.01,
+      "mean_abs_peak": 10.0
+    },
+    "short": [
+      {
+        "start_index": 3,
+        "stop_index": 4
+      }
+    ],
+    "sign": -1,
+    "total_pA_ms": -25.5,
+    "variant": "gap_island",
+    "visible_pC": 0.02
+  },
+  {
+    "accepted": true,
+    "error_mV": 0.096,
+    "expected": true,
+    "holding_mV": -70.0,
+    "issued": {
+      "event_rate": 500.0,
+      "mean_abs_charge": 0.01,
+      "mean_abs_peak": 10.0
+    },
+    "short": [],
+    "sign": -1,
+    "total_pA_ms": -20.0,
+    "variant": "gap_eq",
+    "visible_pC": 0.02
+  },
+  {
+    "accepted": false,
+    "expected": false,
+    "reason": "unresolved adjacent threshold runs",
+    "sign": -1,
+    "variant": "gap_lt"
+  },
+  {
+    "accepted": false,
+    "expected": false,
+    "reason": "clamp quality, corrected holding potential or polarity inconsistent",
+    "sign": -1,
+    "variant": "force_eq"
+  },
+  {
+    "accepted": true,
+    "error_mV": 0.1,
+    "expected": true,
+    "holding_mV": -0.10000000000000002,
+    "issued": {
+      "event_rate": 500.0,
+      "mean_abs_charge": 0.01,
+      "mean_abs_peak": 10.0
+    },
+    "short": [],
+    "sign": -1,
+    "total_pA_ms": -20.0,
+    "variant": "force_gt",
+    "visible_pC": 0.02
+  }
+]
