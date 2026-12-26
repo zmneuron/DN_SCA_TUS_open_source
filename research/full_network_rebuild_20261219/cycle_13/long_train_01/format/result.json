@@ -1,0 +1,135 @@
+{
+  "csv_limit": 131072,
+  "duration_ms": 180000,
+  "equivalent_json": true,
+  "hz": 80,
+  "n_spikes": 14400,
+  "records": {
+    "compact": {
+      "accepted": true,
+      "files": {
+        "completion": true,
+        "failed": false,
+        "opened": true,
+        "scores": true
+      },
+      "json_chars": 120717,
+      "observed": {
+        "cv2": 0.0,
+        "firing_rate_hz": 80.0,
+        "isi_cv": 0.0,
+        "long_pause_fraction": 0.0,
+        "long_pause_time_fraction": 0.0
+      },
+      "required_estimable": true,
+      "second_attempt": {
+        "accepted": false,
+        "cause": null,
+        "error": "ledger entry already exists for an attempted disclosure",
+        "exc": "ValueError",
+        "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_long_train13_sz02a6ng/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_long_train13_sz02a6ng/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_long_train13_sz02a6ng/pinned/src/dn_sca_tus/full_network/cohort.py\", line 640, in unblind_holdout\n    reserve(ledger, split, required, custody, freeze_sha256, receipt)\n  File \"/tmp/dn_long_train13_sz02a6ng/pinned/src/dn_sca_tus/full_network/custody.py\", line 207, in reserve\n    raise ValueError(\"ledger entry already exists for an attempted disclosure\")\nValueError: ledger entry already exists for an attempted disclosure\n"
+      }
+    },
+    "limit_plus_0": {
+      "accepted": true,
+      "files": {
+        "completion": true,
+        "failed": false,
+        "opened": true,
+        "scores": true
+      },
+      "json_chars": 131072,
+      "observed": {
+        "cv2": 0.0,
+        "firing_rate_hz": 80.0,
+        "isi_cv": 0.0,
+        "long_pause_fraction": 0.0,
+        "long_pause_time_fraction": 0.0
+      },
+      "required_estimable": true,
+      "second_attempt": {
+        "accepted": false,
+        "cause": null,
+        "error": "ledger entry already exists for an attempted disclosure",
+        "exc": "ValueError",
+        "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_long_train13_sz02a6ng/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_long_train13_sz02a6ng/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_long_train13_sz02a6ng/pinned/src/dn_sca_tus/full_network/cohort.py\", line 640, in unblind_holdout\n    reserve(ledger, split, required, custody, freeze_sha256, receipt)\n  File \"/tmp/dn_long_train13_sz02a6ng/pinned/src/dn_sca_tus/full_network/custody.py\", line 207, in reserve\n    raise ValueError(\"ledger entry already exists for an attempted disclosure\")\nValueError: ledger entry already exists for an attempted disclosure\n"
+      }
+    },
+    "limit_plus_1": {
+      "accepted": true,
+      "files": {
+        "completion": true,
+        "failed": false,
+        "opened": true,
+        "scores": true
+      },
+      "json_chars": 131073,
+      "observed": {
+        "cv2": 0.0,
+        "firing_rate_hz": 80.0,
+        "isi_cv": 0.0,
+        "long_pause_fraction": 0.0,
+        "long_pause_time_fraction": 0.0
+      },
+      "required_estimable": true,
+      "second_attempt": {
+        "accepted": false,
+        "cause": null,
+        "error": "ledger entry already exists for an attempted disclosure",
+        "exc": "ValueError",
+        "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_long_train13_sz02a6ng/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_long_train13_sz02a6ng/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_long_train13_sz02a6ng/pinned/src/dn_sca_tus/full_network/cohort.py\", line 640, in unblind_holdout\n    reserve(ledger, split, required, custody, freeze_sha256, receipt)\n  File \"/tmp/dn_long_train13_sz02a6ng/pinned/src/dn_sca_tus/full_network/custody.py\", line 207, in reserve\n    raise ValueError(\"ledger entry already exists for an attempted disclosure\")\nValueError: ledger entry already exists for an attempted disclosure\n"
+      }
+    },
+    "multiline": {
+      "accepted": true,
+      "files": {
+        "completion": true,
+        "failed": false,
+        "opened": true,
+        "scores": true
+      },
+      "json_chars": 163918,
+      "observed": {
+        "cv2": 0.0,
+        "firing_rate_hz": 80.0,
+        "isi_cv": 0.0,
+        "long_pause_fraction": 0.0,
+        "long_pause_time_fraction": 0.0
+      },
+      "required_estimable": true,
+      "second_attempt": {
+        "accepted": false,
+        "cause": null,
+        "error": "ledger entry already exists for an attempted disclosure",
+        "exc": "ValueError",
+        "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_long_train13_sz02a6ng/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_long_train13_sz02a6ng/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_long_train13_sz02a6ng/pinned/src/dn_sca_tus/full_network/cohort.py\", line 640, in unblind_holdout\n    reserve(ledger, split, required, custody, freeze_sha256, receipt)\n  File \"/tmp/dn_long_train13_sz02a6ng/pinned/src/dn_sca_tus/full_network/custody.py\", line 207, in reserve\n    raise ValueError(\"ledger entry already exists for an attempted disclosure\")\nValueError: ledger entry already exists for an attempted disclosure\n"
+      }
+    },
+    "standard": {
+      "accepted": true,
+      "files": {
+        "completion": true,
+        "failed": false,
+        "opened": true,
+        "scores": true
+      },
+      "json_chars": 135116,
+      "observed": {
+        "cv2": 0.0,
+        "firing_rate_hz": 80.0,
+        "isi_cv": 0.0,
+        "long_pause_fraction": 0.0,
+        "long_pause_time_fraction": 0.0
+      },
+      "required_estimable": true,
+      "second_attempt": {
+        "accepted": false,
+        "cause": null,
+        "error": "ledger entry already exists for an attempted disclosure",
+        "exc": "ValueError",
+        "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_long_train13_sz02a6ng/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_long_train13_sz02a6ng/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_long_train13_sz02a6ng/pinned/src/dn_sca_tus/full_network/cohort.py\", line 640, in unblind_holdout\n    reserve(ledger, split, required, custody, freeze_sha256, receipt)\n  File \"/tmp/dn_long_train13_sz02a6ng/pinned/src/dn_sca_tus/full_network/custody.py\", line 207, in reserve\n    raise ValueError(\"ledger entry already exists for an attempted disclosure\")\nValueError: ledger entry already exists for an attempted disclosure\n"
+      }
+    }
+  },
+  "sampling_rate_hz": 20000
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "argv": [
+      "/root/.cache/dn-sca-tus-arm64/bin/python",
+      "-I",
+      "-S",
+      "-B",
+      "probe.py",
+      "results"
+    ],
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "/root/.cache/dn-sca-tus-arm64/bin/python",
+      "-I",
+      "-S",
+      "-B",
+      "verify.py",
+      "results"
+    ],
+    "returncode": 0
+  }
+]

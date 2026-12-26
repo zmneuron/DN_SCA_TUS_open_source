@@ -1,0 +1,119 @@
+{
+  "conditional": {
+    "mixed_numeric_format": {
+      "accepted": true,
+      "message": null
+    },
+    "raw": {
+      "accepted": true,
+      "message": null
+    },
+    "raw_mismatched_metadata": {
+      "accepted": false,
+      "message": "voltage-clamp export conflicts with summary or policy"
+    },
+    "raw_other_charge": {
+      "accepted": false,
+      "message": "unavailable or inconsistent recomputed feature"
+    },
+    "raw_shifted_clock": {
+      "accepted": false,
+      "message": "voltage-clamp export conflicts with summary or policy"
+    },
+    "raw_truncated": {
+      "accepted": false,
+      "message": "indices must cover both baseline and analysis interval exactly"
+    },
+    "raw_wrong_count": {
+      "accepted": false,
+      "message": "summary count differs from recomputed threshold runs"
+    },
+    "summary": {
+      "accepted": true,
+      "message": null
+    },
+    "summary_mismatched_clock": {
+      "accepted": false,
+      "message": "independent input conflicts with frozen protocol"
+    },
+    "summary_other_charge": {
+      "accepted": true,
+      "message": null
+    },
+    "summary_rate_conflict": {
+      "accepted": false,
+      "message": "event rate conflicts with integer count and frozen duration"
+    },
+    "summary_zero_iei": {
+      "accepted": false,
+      "message": "IEI CV incompatible with positive intervals and sample count"
+    },
+    "uniform_numeric_format": {
+      "accepted": true,
+      "message": null
+    }
+  },
+  "coverage_controls": 2,
+  "format_pairs": {
+    "compact": {
+      "accepted": true,
+      "files": {
+        "completion": true,
+        "failed": false,
+        "opened": true,
+        "scores": true
+      },
+      "length": 120717,
+      "reason": null
+    },
+    "limit_plus_0": {
+      "accepted": true,
+      "files": {
+        "completion": true,
+        "failed": false,
+        "opened": true,
+        "scores": true
+      },
+      "length": 131072,
+      "reason": null
+    },
+    "limit_plus_1": {
+      "accepted": true,
+      "files": {
+        "completion": true,
+        "failed": false,
+        "opened": true,
+        "scores": true
+      },
+      "length": 131073,
+      "reason": null
+    },
+    "multiline": {
+      "accepted": true,
+      "files": {
+        "completion": true,
+        "failed": false,
+        "opened": true,
+        "scores": true
+      },
+      "length": 163918,
+      "reason": null
+    },
+    "standard": {
+      "accepted": true,
+      "files": {
+        "completion": true,
+        "failed": false,
+        "opened": true,
+        "scores": true
+      },
+      "length": 135116,
+      "reason": null
+    }
+  },
+  "maximum_abs_error": 2.220446049250313e-16,
+  "negative_controls": 13,
+  "network_called": false,
+  "numeric_comparisons": 810,
+  "synthetic_only": true
+}

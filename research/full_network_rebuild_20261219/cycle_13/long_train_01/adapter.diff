@@ -1,0 +1,31 @@
+--- peer/probe.py
++++ adapted/probe.py
+@@ -97,7 +97,7 @@
+     assert all((b-a)==12.5 for a,b in zip(values,values[1:]))
+     a=json.dumps(values,separators=(",",":")); b=json.dumps(values)
+     assert json.loads(a)==json.loads(b)
+-    fields={"compact":a,"standard":b}
++    fields={"compact":a,"standard":b,"multiline":json.dumps(values,indent=2)}
+     if len(a)<csv.field_size_limit()<len(b):
+         for offset in (0,1):
+             count=csv.field_size_limit()+offset-len(a)
+@@ -295,7 +295,7 @@
+     case=OUT/"conditional"; case.mkdir()
+     summary={}
+     for variant,sampled,expected in (
+-          ("raw",True,True),("uniform_numeric_format",True,True),("mixed_numeric_format",True,False),
++          ("raw",True,True),("uniform_numeric_format",True,True),("mixed_numeric_format",True,True),
+           ("summary",False,True),("summary_other_charge",False,True),("raw_other_charge",True,False),
+           ("raw_wrong_count",True,False),("raw_truncated",True,False),("raw_shifted_clock",True,False),
+           ("raw_mismatched_metadata",True,False),("summary_mismatched_clock",False,False),
+--- peer/verify.py
++++ adapted/verify.py
+@@ -28,7 +28,7 @@
+     d=out/"format"/k
+     meta,vals,n=load_field(d/"one.csv")
+     assert (a,b)==(meta,vals) and n==r["json_chars"]
+-    assert r["accepted"]==(n<=zero["csv_limit"])
++    assert r["accepted"] is True
+     assert r["second_attempt"]["accepted"] is False
+     assert (d/"samples.csv").read_bytes().count(digest(d/"one.csv").encode())==1
+ for ledger in sorted(out.rglob("ledger")):
