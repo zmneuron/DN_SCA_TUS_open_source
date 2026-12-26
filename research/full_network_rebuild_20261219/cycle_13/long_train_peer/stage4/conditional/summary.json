@@ -1,0 +1,538 @@
+{
+  "mixed_numeric_format": {
+    "accepted": false,
+    "cause": null,
+    "error": "one feature file cannot mix acquisition conditions",
+    "exc": "ValueError",
+    "receipts": {
+      "inputs.clamp.json": false,
+      "inputs.failed.json": true,
+      "inputs.issued.json": false,
+      "inputs.opened.json": true
+    },
+    "retry": {
+      "accepted": false,
+      "cause": null,
+      "error": "conditional inputs already attempted or locked",
+      "exc": "ValueError",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 360, in release\n    return cd.issue_inputs(**args,plan_sha256=plan,files=files,clamp_files=originals if sampled else None)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 311, in issue_inputs\n    return _issue(registry, ledger, custody, plan_sha256, files, clamp_files, scalar=False)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 331, in _issue\n    raise ValueError(\"conditional inputs already attempted or locked\")\nValueError: conditional inputs already attempted or locked\n"
+    },
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 360, in release\n    return cd.issue_inputs(**args,plan_sha256=plan,files=files,clamp_files=originals if sampled else None)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 311, in issue_inputs\n    return _issue(registry, ledger, custody, plan_sha256, files, clamp_files, scalar=False)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 356, in _issue\n    obs, metadata = _features(files[s],registry,sample,ch,policy,\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 265, in _features\n    raise ValueError(\"one feature file cannot mix acquisition conditions\")\nValueError: one feature file cannot mix acquisition conditions\n"
+  },
+  "raw": {
+    "abs_errors": {
+      "event_rate": 0.0,
+      "iei_cv": 0.0,
+      "mean_abs_charge": 2.168404344971009e-19,
+      "mean_abs_peak": 8.881784197001252e-16
+    },
+    "accepted": true,
+    "input_verification": {
+      "EPSC": "sampled_clamp_recomputed"
+    },
+    "receipts": {
+      "inputs.clamp.json": true,
+      "inputs.failed.json": false,
+      "inputs.issued.json": true,
+      "inputs.opened.json": true
+    },
+    "retry": {
+      "accepted": false,
+      "cause": null,
+      "error": "conditional inputs already attempted or locked",
+      "exc": "ValueError",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 360, in release\n    return cd.issue_inputs(**args,plan_sha256=plan,files=files,clamp_files=originals if sampled else None)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 311, in issue_inputs\n    return _issue(registry, ledger, custody, plan_sha256, files, clamp_files, scalar=False)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 331, in _issue\n    raise ValueError(\"conditional inputs already attempted or locked\")\nValueError: conditional inputs already attempted or locked\n"
+    },
+    "scores": {
+      "comparisons": 15,
+      "max_abs_difference": 5.551115123125783e-17,
+      "per_cell_reference": {
+        "M1": {
+          "target": {
+            "cv2": [
+              0.19746969698532196,
+              "measured"
+            ],
+            "firing_rate_hz": [
+              6.0,
+              "measured"
+            ],
+            "isi_cv": [
+              0.4614109378200028,
+              "measured"
+            ],
+            "long_pause_fraction": [
+              0.4,
+              "measured"
+            ],
+            "long_pause_time_fraction": [
+              0.5238888888888888,
+              "measured"
+            ]
+          }
+        }
+      },
+      "required_estimable": true,
+      "summary": {
+        "cv2": {
+          "mae": 0.19746969698532196,
+          "n_estimable": 1,
+          "n_registered": 1
+        },
+        "firing_rate_hz": {
+          "mae": 24.0,
+          "n_estimable": 1,
+          "n_registered": 1
+        },
+        "isi_cv": {
+          "mae": 0.46141093782000275,
+          "n_estimable": 1,
+          "n_registered": 1
+        },
+        "long_pause_fraction": {
+          "mae": 0.4,
+          "n_estimable": 1,
+          "n_registered": 1
+        },
+        "long_pause_time_fraction": {
+          "mae": 0.5238888888888888,
+          "n_estimable": 1,
+          "n_registered": 1
+        }
+      }
+    },
+    "values": {
+      "EPSC.event_rate": 30.0,
+      "EPSC.iei_cv": 0.5303300858899106,
+      "EPSC.mean_abs_charge": 0.0013866666666666665,
+      "EPSC.mean_abs_peak": 6.3999999999999995
+    }
+  },
+  "raw_mismatched_metadata": {
+    "accepted": false,
+    "cause": null,
+    "error": "voltage-clamp export conflicts with summary or policy",
+    "exc": "ValueError",
+    "receipts": {
+      "inputs.clamp.json": false,
+      "inputs.failed.json": true,
+      "inputs.issued.json": false,
+      "inputs.opened.json": true
+    },
+    "retry": {
+      "accepted": false,
+      "cause": null,
+      "error": "conditional inputs already attempted or locked",
+      "exc": "ValueError",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 360, in release\n    return cd.issue_inputs(**args,plan_sha256=plan,files=files,clamp_files=originals if sampled else None)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 311, in issue_inputs\n    return _issue(registry, ledger, custody, plan_sha256, files, clamp_files, scalar=False)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 331, in _issue\n    raise ValueError(\"conditional inputs already attempted or locked\")\nValueError: conditional inputs already attempted or locked\n"
+    },
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 360, in release\n    return cd.issue_inputs(**args,plan_sha256=plan,files=files,clamp_files=originals if sampled else None)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 311, in issue_inputs\n    return _issue(registry, ledger, custody, plan_sha256, files, clamp_files, scalar=False)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 359, in _issue\n    obs, audits[s] = clamp.recompute(originals[s],plan[\"clamp_pins\"][s],registry,\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/clamp.py\", line 232, in recompute\n    raise ValueError(\"voltage-clamp export conflicts with summary or policy\")\nValueError: voltage-clamp export conflicts with summary or policy\n"
+  },
+  "raw_other_charge": {
+    "accepted": false,
+    "cause": null,
+    "error": "unavailable or inconsistent recomputed feature",
+    "exc": "ValueError",
+    "receipts": {
+      "inputs.clamp.json": false,
+      "inputs.failed.json": true,
+      "inputs.issued.json": false,
+      "inputs.opened.json": true
+    },
+    "retry": {
+      "accepted": false,
+      "cause": null,
+      "error": "conditional inputs already attempted or locked",
+      "exc": "ValueError",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 360, in release\n    return cd.issue_inputs(**args,plan_sha256=plan,files=files,clamp_files=originals if sampled else None)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 311, in issue_inputs\n    return _issue(registry, ledger, custody, plan_sha256, files, clamp_files, scalar=False)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 331, in _issue\n    raise ValueError(\"conditional inputs already attempted or locked\")\nValueError: conditional inputs already attempted or locked\n"
+    },
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 360, in release\n    return cd.issue_inputs(**args,plan_sha256=plan,files=files,clamp_files=originals if sampled else None)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 311, in issue_inputs\n    return _issue(registry, ledger, custody, plan_sha256, files, clamp_files, scalar=False)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 359, in _issue\n    obs, audits[s] = clamp.recompute(originals[s],plan[\"clamp_pins\"][s],registry,\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/clamp.py\", line 252, in recompute\n    raise ValueError(\"unavailable or inconsistent recomputed feature\")\nValueError: unavailable or inconsistent recomputed feature\n"
+  },
+  "raw_shifted_clock": {
+    "accepted": false,
+    "cause": null,
+    "error": "voltage-clamp export conflicts with summary or policy",
+    "exc": "ValueError",
+    "receipts": {
+      "inputs.clamp.json": false,
+      "inputs.failed.json": true,
+      "inputs.issued.json": false,
+      "inputs.opened.json": true
+    },
+    "retry": {
+      "accepted": false,
+      "cause": null,
+      "error": "conditional inputs already attempted or locked",
+      "exc": "ValueError",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 360, in release\n    return cd.issue_inputs(**args,plan_sha256=plan,files=files,clamp_files=originals if sampled else None)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 311, in issue_inputs\n    return _issue(registry, ledger, custody, plan_sha256, files, clamp_files, scalar=False)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 331, in _issue\n    raise ValueError(\"conditional inputs already attempted or locked\")\nValueError: conditional inputs already attempted or locked\n"
+    },
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 360, in release\n    return cd.issue_inputs(**args,plan_sha256=plan,files=files,clamp_files=originals if sampled else None)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 311, in issue_inputs\n    return _issue(registry, ledger, custody, plan_sha256, files, clamp_files, scalar=False)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 359, in _issue\n    obs, audits[s] = clamp.recompute(originals[s],plan[\"clamp_pins\"][s],registry,\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/clamp.py\", line 232, in recompute\n    raise ValueError(\"voltage-clamp export conflicts with summary or policy\")\nValueError: voltage-clamp export conflicts with summary or policy\n"
+  },
+  "raw_truncated": {
+    "accepted": false,
+    "cause": null,
+    "error": "indices must cover both baseline and analysis interval exactly",
+    "exc": "ValueError",
+    "receipts": {
+      "inputs.clamp.json": false,
+      "inputs.failed.json": true,
+      "inputs.issued.json": false,
+      "inputs.opened.json": true
+    },
+    "retry": {
+      "accepted": false,
+      "cause": null,
+      "error": "conditional inputs already attempted or locked",
+      "exc": "ValueError",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 360, in release\n    return cd.issue_inputs(**args,plan_sha256=plan,files=files,clamp_files=originals if sampled else None)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 311, in issue_inputs\n    return _issue(registry, ledger, custody, plan_sha256, files, clamp_files, scalar=False)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 331, in _issue\n    raise ValueError(\"conditional inputs already attempted or locked\")\nValueError: conditional inputs already attempted or locked\n"
+    },
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 360, in release\n    return cd.issue_inputs(**args,plan_sha256=plan,files=files,clamp_files=originals if sampled else None)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 311, in issue_inputs\n    return _issue(registry, ledger, custody, plan_sha256, files, clamp_files, scalar=False)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 359, in _issue\n    obs, audits[s] = clamp.recompute(originals[s],plan[\"clamp_pins\"][s],registry,\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/clamp.py\", line 240, in recompute\n    raise ValueError(\"indices must cover both baseline and analysis interval exactly\")\nValueError: indices must cover both baseline and analysis interval exactly\n"
+  },
+  "raw_wrong_count": {
+    "accepted": false,
+    "cause": null,
+    "error": "summary count differs from recomputed threshold runs",
+    "exc": "ValueError",
+    "receipts": {
+      "inputs.clamp.json": false,
+      "inputs.failed.json": true,
+      "inputs.issued.json": false,
+      "inputs.opened.json": true
+    },
+    "retry": {
+      "accepted": false,
+      "cause": null,
+      "error": "conditional inputs already attempted or locked",
+      "exc": "ValueError",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 360, in release\n    return cd.issue_inputs(**args,plan_sha256=plan,files=files,clamp_files=originals if sampled else None)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 311, in issue_inputs\n    return _issue(registry, ledger, custody, plan_sha256, files, clamp_files, scalar=False)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 331, in _issue\n    raise ValueError(\"conditional inputs already attempted or locked\")\nValueError: conditional inputs already attempted or locked\n"
+    },
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 360, in release\n    return cd.issue_inputs(**args,plan_sha256=plan,files=files,clamp_files=originals if sampled else None)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 311, in issue_inputs\n    return _issue(registry, ledger, custody, plan_sha256, files, clamp_files, scalar=False)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 359, in _issue\n    obs, audits[s] = clamp.recompute(originals[s],plan[\"clamp_pins\"][s],registry,\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/clamp.py\", line 244, in recompute\n    raise ValueError(\"summary count differs from recomputed threshold runs\")\nValueError: summary count differs from recomputed threshold runs\n"
+  },
+  "summary": {
+    "abs_errors": {
+      "event_rate": 0.0,
+      "iei_cv": 0.0,
+      "mean_abs_charge": 0.0,
+      "mean_abs_peak": 0.0
+    },
+    "accepted": true,
+    "input_verification": {
+      "EPSC": "summary_only"
+    },
+    "receipts": {
+      "inputs.clamp.json": false,
+      "inputs.failed.json": false,
+      "inputs.issued.json": true,
+      "inputs.opened.json": true
+    },
+    "retry": {
+      "accepted": false,
+      "cause": null,
+      "error": "conditional inputs already attempted or locked",
+      "exc": "ValueError",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 360, in release\n    return cd.issue_inputs(**args,plan_sha256=plan,files=files,clamp_files=originals if sampled else None)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 311, in issue_inputs\n    return _issue(registry, ledger, custody, plan_sha256, files, clamp_files, scalar=False)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 331, in _issue\n    raise ValueError(\"conditional inputs already attempted or locked\")\nValueError: conditional inputs already attempted or locked\n"
+    },
+    "scores": {
+      "comparisons": 15,
+      "max_abs_difference": 5.551115123125783e-17,
+      "per_cell_reference": {
+        "M1": {
+          "target": {
+            "cv2": [
+              0.19746969698532196,
+              "measured"
+            ],
+            "firing_rate_hz": [
+              6.0,
+              "measured"
+            ],
+            "isi_cv": [
+              0.4614109378200028,
+              "measured"
+            ],
+            "long_pause_fraction": [
+              0.4,
+              "measured"
+            ],
+            "long_pause_time_fraction": [
+              0.5238888888888888,
+              "measured"
+            ]
+          }
+        }
+      },
+      "required_estimable": true,
+      "summary": {
+        "cv2": {
+          "mae": 0.19746969698532196,
+          "n_estimable": 1,
+          "n_registered": 1
+        },
+        "firing_rate_hz": {
+          "mae": 24.0,
+          "n_estimable": 1,
+          "n_registered": 1
+        },
+        "isi_cv": {
+          "mae": 0.46141093782000275,
+          "n_estimable": 1,
+          "n_registered": 1
+        },
+        "long_pause_fraction": {
+          "mae": 0.4,
+          "n_estimable": 1,
+          "n_registered": 1
+        },
+        "long_pause_time_fraction": {
+          "mae": 0.5238888888888888,
+          "n_estimable": 1,
+          "n_registered": 1
+        }
+      }
+    },
+    "values": {
+      "EPSC.event_rate": 30.0,
+      "EPSC.iei_cv": 0.5303300858899106,
+      "EPSC.mean_abs_charge": 0.0013866666666666667,
+      "EPSC.mean_abs_peak": 6.4
+    }
+  },
+  "summary_mismatched_clock": {
+    "accepted": false,
+    "cause": null,
+    "error": "independent input conflicts with frozen protocol",
+    "exc": "ValueError",
+    "receipts": {
+      "inputs.clamp.json": false,
+      "inputs.failed.json": true,
+      "inputs.issued.json": false,
+      "inputs.opened.json": true
+    },
+    "retry": {
+      "accepted": false,
+      "cause": null,
+      "error": "conditional inputs already attempted or locked",
+      "exc": "ValueError",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 360, in release\n    return cd.issue_inputs(**args,plan_sha256=plan,files=files,clamp_files=originals if sampled else None)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 311, in issue_inputs\n    return _issue(registry, ledger, custody, plan_sha256, files, clamp_files, scalar=False)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 331, in _issue\n    raise ValueError(\"conditional inputs already attempted or locked\")\nValueError: conditional inputs already attempted or locked\n"
+    },
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 360, in release\n    return cd.issue_inputs(**args,plan_sha256=plan,files=files,clamp_files=originals if sampled else None)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 311, in issue_inputs\n    return _issue(registry, ledger, custody, plan_sha256, files, clamp_files, scalar=False)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 356, in _issue\n    obs, metadata = _features(files[s],registry,sample,ch,policy,\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 277, in _features\n    raise ValueError(\"independent input conflicts with frozen protocol\")\nValueError: independent input conflicts with frozen protocol\n"
+  },
+  "summary_other_charge": {
+    "abs_errors": {
+      "event_rate": 0.0,
+      "iei_cv": 0.0,
+      "mean_abs_charge": 0.0,
+      "mean_abs_peak": 0.0
+    },
+    "accepted": true,
+    "input_verification": {
+      "EPSC": "summary_only"
+    },
+    "receipts": {
+      "inputs.clamp.json": false,
+      "inputs.failed.json": false,
+      "inputs.issued.json": true,
+      "inputs.opened.json": true
+    },
+    "retry": {
+      "accepted": false,
+      "cause": null,
+      "error": "conditional inputs already attempted or locked",
+      "exc": "ValueError",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 360, in release\n    return cd.issue_inputs(**args,plan_sha256=plan,files=files,clamp_files=originals if sampled else None)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 311, in issue_inputs\n    return _issue(registry, ledger, custody, plan_sha256, files, clamp_files, scalar=False)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 331, in _issue\n    raise ValueError(\"conditional inputs already attempted or locked\")\nValueError: conditional inputs already attempted or locked\n"
+    },
+    "scores": {
+      "comparisons": 15,
+      "max_abs_difference": 5.551115123125783e-17,
+      "per_cell_reference": {
+        "M1": {
+          "target": {
+            "cv2": [
+              0.19746969698532196,
+              "measured"
+            ],
+            "firing_rate_hz": [
+              6.0,
+              "measured"
+            ],
+            "isi_cv": [
+              0.4614109378200028,
+              "measured"
+            ],
+            "long_pause_fraction": [
+              0.4,
+              "measured"
+            ],
+            "long_pause_time_fraction": [
+              0.5238888888888888,
+              "measured"
+            ]
+          }
+        }
+      },
+      "required_estimable": true,
+      "summary": {
+        "cv2": {
+          "mae": 0.19746969698532196,
+          "n_estimable": 1,
+          "n_registered": 1
+        },
+        "firing_rate_hz": {
+          "mae": 24.0,
+          "n_estimable": 1,
+          "n_registered": 1
+        },
+        "isi_cv": {
+          "mae": 0.46141093782000275,
+          "n_estimable": 1,
+          "n_registered": 1
+        },
+        "long_pause_fraction": {
+          "mae": 0.4,
+          "n_estimable": 1,
+          "n_registered": 1
+        },
+        "long_pause_time_fraction": {
+          "mae": 0.5238888888888888,
+          "n_estimable": 1,
+          "n_registered": 1
+        }
+      }
+    },
+    "values": {
+      "EPSC.event_rate": 30.0,
+      "EPSC.iei_cv": 0.5303300858899106,
+      "EPSC.mean_abs_charge": 0.21,
+      "EPSC.mean_abs_peak": 6.4
+    }
+  },
+  "summary_rate_conflict": {
+    "accepted": false,
+    "cause": null,
+    "error": "event rate conflicts with integer count and frozen duration",
+    "exc": "ValueError",
+    "receipts": {
+      "inputs.clamp.json": false,
+      "inputs.failed.json": true,
+      "inputs.issued.json": false,
+      "inputs.opened.json": true
+    },
+    "retry": {
+      "accepted": false,
+      "cause": null,
+      "error": "conditional inputs already attempted or locked",
+      "exc": "ValueError",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 360, in release\n    return cd.issue_inputs(**args,plan_sha256=plan,files=files,clamp_files=originals if sampled else None)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 311, in issue_inputs\n    return _issue(registry, ledger, custody, plan_sha256, files, clamp_files, scalar=False)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 331, in _issue\n    raise ValueError(\"conditional inputs already attempted or locked\")\nValueError: conditional inputs already attempted or locked\n"
+    },
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 360, in release\n    return cd.issue_inputs(**args,plan_sha256=plan,files=files,clamp_files=originals if sampled else None)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 311, in issue_inputs\n    return _issue(registry, ledger, custody, plan_sha256, files, clamp_files, scalar=False)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 356, in _issue\n    obs, metadata = _features(files[s],registry,sample,ch,policy,\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 295, in _features\n    raise ValueError(\"event rate conflicts with integer count and frozen duration\")\nValueError: event rate conflicts with integer count and frozen duration\n"
+  },
+  "summary_zero_iei": {
+    "accepted": false,
+    "cause": null,
+    "error": "IEI CV incompatible with positive intervals and sample count",
+    "exc": "ValueError",
+    "receipts": {
+      "inputs.clamp.json": false,
+      "inputs.failed.json": true,
+      "inputs.issued.json": false,
+      "inputs.opened.json": true
+    },
+    "retry": {
+      "accepted": false,
+      "cause": null,
+      "error": "conditional inputs already attempted or locked",
+      "exc": "ValueError",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 360, in release\n    return cd.issue_inputs(**args,plan_sha256=plan,files=files,clamp_files=originals if sampled else None)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 311, in issue_inputs\n    return _issue(registry, ledger, custody, plan_sha256, files, clamp_files, scalar=False)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 331, in _issue\n    raise ValueError(\"conditional inputs already attempted or locked\")\nValueError: conditional inputs already attempted or locked\n"
+    },
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 360, in release\n    return cd.issue_inputs(**args,plan_sha256=plan,files=files,clamp_files=originals if sampled else None)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 311, in issue_inputs\n    return _issue(registry, ledger, custody, plan_sha256, files, clamp_files, scalar=False)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 356, in _issue\n    obs, metadata = _features(files[s],registry,sample,ch,policy,\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 301, in _features\n    raise ValueError(\"IEI CV incompatible with positive intervals and sample count\")\nValueError: IEI CV incompatible with positive intervals and sample count\n"
+  },
+  "uniform_numeric_format": {
+    "abs_errors": {
+      "event_rate": 0.0,
+      "iei_cv": 0.0,
+      "mean_abs_charge": 2.168404344971009e-19,
+      "mean_abs_peak": 8.881784197001252e-16
+    },
+    "accepted": true,
+    "input_verification": {
+      "EPSC": "sampled_clamp_recomputed"
+    },
+    "receipts": {
+      "inputs.clamp.json": true,
+      "inputs.failed.json": false,
+      "inputs.issued.json": true,
+      "inputs.opened.json": true
+    },
+    "retry": {
+      "accepted": false,
+      "cause": null,
+      "error": "conditional inputs already attempted or locked",
+      "exc": "ValueError",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 360, in release\n    return cd.issue_inputs(**args,plan_sha256=plan,files=files,clamp_files=originals if sampled else None)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 311, in issue_inputs\n    return _issue(registry, ledger, custody, plan_sha256, files, clamp_files, scalar=False)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/conditional.py\", line 331, in _issue\n    raise ValueError(\"conditional inputs already attempted or locked\")\nValueError: conditional inputs already attempted or locked\n"
+    },
+    "scores": {
+      "comparisons": 15,
+      "max_abs_difference": 5.551115123125783e-17,
+      "per_cell_reference": {
+        "M1": {
+          "target": {
+            "cv2": [
+              0.19746969698532196,
+              "measured"
+            ],
+            "firing_rate_hz": [
+              6.0,
+              "measured"
+            ],
+            "isi_cv": [
+              0.4614109378200028,
+              "measured"
+            ],
+            "long_pause_fraction": [
+              0.4,
+              "measured"
+            ],
+            "long_pause_time_fraction": [
+              0.5238888888888888,
+              "measured"
+            ]
+          }
+        }
+      },
+      "required_estimable": true,
+      "summary": {
+        "cv2": {
+          "mae": 0.19746969698532196,
+          "n_estimable": 1,
+          "n_registered": 1
+        },
+        "firing_rate_hz": {
+          "mae": 24.0,
+          "n_estimable": 1,
+          "n_registered": 1
+        },
+        "isi_cv": {
+          "mae": 0.46141093782000275,
+          "n_estimable": 1,
+          "n_registered": 1
+        },
+        "long_pause_fraction": {
+          "mae": 0.4,
+          "n_estimable": 1,
+          "n_registered": 1
+        },
+        "long_pause_time_fraction": {
+          "mae": 0.5238888888888888,
+          "n_estimable": 1,
+          "n_registered": 1
+        }
+      }
+    },
+    "values": {
+      "EPSC.event_rate": 30.0,
+      "EPSC.iei_cv": 0.5303300858899106,
+      "EPSC.mean_abs_charge": 0.0013866666666666665,
+      "EPSC.mean_abs_peak": 6.3999999999999995
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "csv_limit": 131072,
+  "interpreter": "/root/.cache/dn-sca-tus-arm64/bin/python",
+  "numpy": "1.26.4",
+  "platform": "linux",
+  "source": {
+    "dn_sca_tus.full_network.backend.neural": "pinned/src/dn_sca_tus/full_network/backend/neural.py",
+    "dn_sca_tus.full_network.clamp": "pinned/src/dn_sca_tus/full_network/clamp.py",
+    "dn_sca_tus.full_network.cohort": "pinned/src/dn_sca_tus/full_network/cohort.py",
+    "dn_sca_tus.full_network.conditional": "pinned/src/dn_sca_tus/full_network/conditional.py",
+    "dn_sca_tus.full_network.custody": "pinned/src/dn_sca_tus/full_network/custody.py",
+    "dn_sca_tus.full_network.file_access": "pinned/src/dn_sca_tus/full_network/file_access.py",
+    "dn_sca_tus.full_network.measurements": "pinned/src/dn_sca_tus/full_network/measurements.py"
+  },
+  "threads": {
+    "BLIS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "version": "3.10.12 | packaged by conda-forge | (main, Jun 23 2023, 22:28:59) [GCC 12.3.0]"
+}

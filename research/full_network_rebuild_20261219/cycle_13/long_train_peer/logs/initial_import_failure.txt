@@ -1,0 +1,5 @@
+command: PYTHONPATH="$PWD/pinned/src" /root/.cache/dn-sca-tus-arm64/bin/python -B -c ...
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'dn_sca_tus.full_network'
+rc=1

@@ -1,0 +1,102 @@
+{
+  "csv_limit": 131072,
+  "duration_ms": 180000,
+  "equivalent_json": true,
+  "hz": 80,
+  "n_spikes": 14400,
+  "records": {
+    "compact": {
+      "accepted": true,
+      "files": {
+        "completion": true,
+        "failed": false,
+        "opened": true,
+        "scores": true
+      },
+      "json_chars": 120717,
+      "observed": {
+        "cv2": 0.0,
+        "firing_rate_hz": 80.0,
+        "isi_cv": 0.0,
+        "long_pause_fraction": 0.0,
+        "long_pause_time_fraction": 0.0
+      },
+      "required_estimable": true,
+      "second_attempt": {
+        "accepted": false,
+        "cause": null,
+        "error": "ledger entry already exists for an attempted disclosure",
+        "exc": "ValueError",
+        "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 640, in unblind_holdout\n    reserve(ledger, split, required, custody, freeze_sha256, receipt)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/custody.py\", line 207, in reserve\n    raise ValueError(\"ledger entry already exists for an attempted disclosure\")\nValueError: ledger entry already exists for an attempted disclosure\n"
+      }
+    },
+    "limit_plus_0": {
+      "accepted": true,
+      "files": {
+        "completion": true,
+        "failed": false,
+        "opened": true,
+        "scores": true
+      },
+      "json_chars": 131072,
+      "observed": {
+        "cv2": 0.0,
+        "firing_rate_hz": 80.0,
+        "isi_cv": 0.0,
+        "long_pause_fraction": 0.0,
+        "long_pause_time_fraction": 0.0
+      },
+      "required_estimable": true,
+      "second_attempt": {
+        "accepted": false,
+        "cause": null,
+        "error": "ledger entry already exists for an attempted disclosure",
+        "exc": "ValueError",
+        "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 640, in unblind_holdout\n    reserve(ledger, split, required, custody, freeze_sha256, receipt)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/custody.py\", line 207, in reserve\n    raise ValueError(\"ledger entry already exists for an attempted disclosure\")\nValueError: ledger entry already exists for an attempted disclosure\n"
+      }
+    },
+    "limit_plus_1": {
+      "accepted": false,
+      "cause": "field larger than field limit (131072)",
+      "error": "invalid CSV quoting",
+      "exc": "ValueError",
+      "files": {
+        "completion": false,
+        "failed": true,
+        "opened": true,
+        "scores": false
+      },
+      "json_chars": 131073,
+      "second_attempt": {
+        "accepted": false,
+        "cause": null,
+        "error": "ledger entry already exists for an attempted disclosure",
+        "exc": "ValueError",
+        "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 640, in unblind_holdout\n    reserve(ledger, split, required, custody, freeze_sha256, receipt)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/custody.py\", line 207, in reserve\n    raise ValueError(\"ledger entry already exists for an attempted disclosure\")\nValueError: ledger entry already exists for an attempted disclosure\n"
+      },
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 71, in exact_rows\n    for i, row in enumerate(reader,2):\n_csv.Error: field larger than field limit (131072)\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 645, in unblind_holdout\n    for outcome in outcomes:\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 339, in _read_reserved_spikes\n    status,values=_observe_cell(registry,sample,files.files[name],policy,pins[name])\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 295, in _observe_cell\n    row, = exact_rows(payload,SPIKE_HEADER)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 76, in exact_rows\n    raise ValueError(\"invalid CSV quoting\") from exc\nValueError: invalid CSV quoting\n"
+    },
+    "standard": {
+      "accepted": false,
+      "cause": "field larger than field limit (131072)",
+      "error": "invalid CSV quoting",
+      "exc": "ValueError",
+      "files": {
+        "completion": false,
+        "failed": true,
+        "opened": true,
+        "scores": false
+      },
+      "json_chars": 135116,
+      "second_attempt": {
+        "accepted": false,
+        "cause": null,
+        "error": "ledger entry already exists for an attempted disclosure",
+        "exc": "ValueError",
+        "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 640, in unblind_holdout\n    reserve(ledger, split, required, custody, freeze_sha256, receipt)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/custody.py\", line 207, in reserve\n    raise ValueError(\"ledger entry already exists for an attempted disclosure\")\nValueError: ledger entry already exists for an attempted disclosure\n"
+      },
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 71, in exact_rows\n    for i, row in enumerate(reader,2):\n_csv.Error: field larger than field limit (131072)\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 645, in unblind_holdout\n    for outcome in outcomes:\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 339, in _read_reserved_spikes\n    status,values=_observe_cell(registry,sample,files.files[name],policy,pins[name])\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 295, in _observe_cell\n    row, = exact_rows(payload,SPIKE_HEADER)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 76, in exact_rows\n    raise ValueError(\"invalid CSV quoting\") from exc\nValueError: invalid CSV quoting\n"
+    }
+  },
+  "sampling_rate_hz": 20000
+}

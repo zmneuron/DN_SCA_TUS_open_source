@@ -1,0 +1,339 @@
+{
+  "bool": {
+    "accepted": false,
+    "cause": null,
+    "error": "finite spike times required",
+    "exc": "ValueError",
+    "files": {
+      "completion": false,
+      "failed": true,
+      "opened": true,
+      "scores": false
+    },
+    "retry": {
+      "accepted": false,
+      "cause": null,
+      "error": "ledger entry already exists for an attempted disclosure",
+      "exc": "ValueError",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 640, in unblind_holdout\n    reserve(ledger, split, required, custody, freeze_sha256, receipt)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/custody.py\", line 207, in reserve\n    raise ValueError(\"ledger entry already exists for an attempted disclosure\")\nValueError: ledger entry already exists for an attempted disclosure\n"
+    },
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 645, in unblind_holdout\n    for outcome in outcomes:\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 339, in _read_reserved_spikes\n    status,values=_observe_cell(registry,sample,files.files[name],policy,pins[name])\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 320, in _observe_cell\n    values = _spike_metrics(times,policy)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 256, in _spike_metrics\n    raise ValueError(\"finite spike times required\")\nValueError: finite spike times required\n"
+  },
+  "counter": {
+    "accepted": false,
+    "cause": null,
+    "error": "spike count conflicts with detected times",
+    "exc": "ValueError",
+    "files": {
+      "completion": false,
+      "failed": true,
+      "opened": true,
+      "scores": false
+    },
+    "retry": {
+      "accepted": false,
+      "cause": null,
+      "error": "ledger entry already exists for an attempted disclosure",
+      "exc": "ValueError",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 640, in unblind_holdout\n    reserve(ledger, split, required, custody, freeze_sha256, receipt)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/custody.py\", line 207, in reserve\n    raise ValueError(\"ledger entry already exists for an attempted disclosure\")\nValueError: ledger entry already exists for an attempted disclosure\n"
+    },
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 645, in unblind_holdout\n    for outcome in outcomes:\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 339, in _read_reserved_spikes\n    status,values=_observe_cell(registry,sample,files.files[name],policy,pins[name])\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 322, in _observe_cell\n    raise ValueError(\"spike count conflicts with detected times\")\nValueError: spike count conflicts with detected times\n"
+  },
+  "descending": {
+    "accepted": false,
+    "cause": null,
+    "error": "duplicate, unordered or out-of-window spike",
+    "exc": "ValueError",
+    "files": {
+      "completion": false,
+      "failed": true,
+      "opened": true,
+      "scores": false
+    },
+    "retry": {
+      "accepted": false,
+      "cause": null,
+      "error": "ledger entry already exists for an attempted disclosure",
+      "exc": "ValueError",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 640, in unblind_holdout\n    reserve(ledger, split, required, custody, freeze_sha256, receipt)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/custody.py\", line 207, in reserve\n    raise ValueError(\"ledger entry already exists for an attempted disclosure\")\nValueError: ledger entry already exists for an attempted disclosure\n"
+    },
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 645, in unblind_holdout\n    for outcome in outcomes:\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 339, in _read_reserved_spikes\n    status,values=_observe_cell(registry,sample,files.files[name],policy,pins[name])\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 320, in _observe_cell\n    values = _spike_metrics(times,policy)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 260, in _spike_metrics\n    raise ValueError(\"duplicate, unordered or out-of-window spike\")\nValueError: duplicate, unordered or out-of-window spike\n"
+  },
+  "detector": {
+    "accepted": false,
+    "cause": null,
+    "error": "recording conditions differ from frozen measurement policy",
+    "exc": "ValueError",
+    "files": {
+      "completion": false,
+      "failed": true,
+      "opened": true,
+      "scores": false
+    },
+    "retry": {
+      "accepted": false,
+      "cause": null,
+      "error": "ledger entry already exists for an attempted disclosure",
+      "exc": "ValueError",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 640, in unblind_holdout\n    reserve(ledger, split, required, custody, freeze_sha256, receipt)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/custody.py\", line 207, in reserve\n    raise ValueError(\"ledger entry already exists for an attempted disclosure\")\nValueError: ledger entry already exists for an attempted disclosure\n"
+    },
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 645, in unblind_holdout\n    for outcome in outcomes:\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 339, in _read_reserved_spikes\n    status,values=_observe_cell(registry,sample,files.files[name],policy,pins[name])\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 314, in _observe_cell\n    raise ValueError(\"recording conditions differ from frozen measurement policy\")\nValueError: recording conditions differ from frozen measurement policy\n"
+  },
+  "duration": {
+    "accepted": false,
+    "cause": null,
+    "error": "recording conditions differ from frozen measurement policy",
+    "exc": "ValueError",
+    "files": {
+      "completion": false,
+      "failed": true,
+      "opened": true,
+      "scores": false
+    },
+    "retry": {
+      "accepted": false,
+      "cause": null,
+      "error": "ledger entry already exists for an attempted disclosure",
+      "exc": "ValueError",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 640, in unblind_holdout\n    reserve(ledger, split, required, custody, freeze_sha256, receipt)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/custody.py\", line 207, in reserve\n    raise ValueError(\"ledger entry already exists for an attempted disclosure\")\nValueError: ledger entry already exists for an attempted disclosure\n"
+    },
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 645, in unblind_holdout\n    for outcome in outcomes:\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 339, in _read_reserved_spikes\n    status,values=_observe_cell(registry,sample,files.files[name],policy,pins[name])\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 314, in _observe_cell\n    raise ValueError(\"recording conditions differ from frozen measurement policy\")\nValueError: recording conditions differ from frozen measurement policy\n"
+  },
+  "empty_blocks": {
+    "final": {
+      "accepted": false,
+      "cause": null,
+      "error": "held_out required endpoints must be estimable before final disclosure",
+      "exc": "ValueError",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 285, in <lambda>\n    info,future=caught(lambda:disclose(\"final_confirmatory\"))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 640, in unblind_holdout\n    reserve(ledger, split, required, custody, freeze_sha256, receipt)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/custody.py\", line 226, in reserve\n    _earlier_disclosure(ledger,custody,protocol,joint)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/custody.py\", line 140, in _earlier_disclosure\n    raise ValueError(\"held_out required endpoints must be estimable before final disclosure\")\nValueError: held_out required endpoints must be estimable before final disclosure\n"
+    },
+    "final_flags": {
+      "completion": false,
+      "failed": false,
+      "opened": false,
+      "scores": false
+    },
+    "held_progression": {
+      "n_estimable": {
+        "cv2": 0,
+        "firing_rate_hz": 1,
+        "isi_cv": 0,
+        "long_pause_fraction": 0,
+        "long_pause_time_fraction": 0
+      },
+      "policy": {
+        "accuracy_gate": false,
+        "minimum_estimable_per_required_endpoint": 1,
+        "required_endpoints": [
+          "cv2",
+          "firing_rate_hz",
+          "isi_cv",
+          "long_pause_fraction",
+          "long_pause_time_fraction"
+        ],
+        "schema": "estimability-gate/1"
+      },
+      "required_estimable": false,
+      "scientific_validation": false,
+      "scoring_completed": true,
+      "unavailable_required": [
+        "cv2",
+        "isi_cv",
+        "long_pause_fraction",
+        "long_pause_time_fraction"
+      ]
+    }
+  },
+  "mixed_cell": {
+    "accepted": false,
+    "cause": null,
+    "error": "source metadata conflicts with registered roster",
+    "exc": "ValueError",
+    "files": {
+      "completion": false,
+      "failed": true,
+      "opened": true,
+      "scores": false
+    },
+    "retry": {
+      "accepted": false,
+      "cause": null,
+      "error": "ledger entry already exists for an attempted disclosure",
+      "exc": "ValueError",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 640, in unblind_holdout\n    reserve(ledger, split, required, custody, freeze_sha256, receipt)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/custody.py\", line 207, in reserve\n    raise ValueError(\"ledger entry already exists for an attempted disclosure\")\nValueError: ledger entry already exists for an attempted disclosure\n"
+    },
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 645, in unblind_holdout\n    for outcome in outcomes:\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 339, in _read_reserved_spikes\n    status,values=_observe_cell(registry,sample,files.files[name],policy,pins[name])\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 296, in _observe_cell\n    _check_row(registry,sample,row)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 290, in _check_row\n    raise ValueError(\"source metadata conflicts with registered roster\")\nValueError: source metadata conflicts with registered roster\n"
+  },
+  "nan": {
+    "accepted": false,
+    "cause": null,
+    "error": "finite spike times required",
+    "exc": "ValueError",
+    "files": {
+      "completion": false,
+      "failed": true,
+      "opened": true,
+      "scores": false
+    },
+    "retry": {
+      "accepted": false,
+      "cause": null,
+      "error": "ledger entry already exists for an attempted disclosure",
+      "exc": "ValueError",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 640, in unblind_holdout\n    reserve(ledger, split, required, custody, freeze_sha256, receipt)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/custody.py\", line 207, in reserve\n    raise ValueError(\"ledger entry already exists for an attempted disclosure\")\nValueError: ledger entry already exists for an attempted disclosure\n"
+    },
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 645, in unblind_holdout\n    for outcome in outcomes:\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 339, in _read_reserved_spikes\n    status,values=_observe_cell(registry,sample,files.files[name],policy,pins[name])\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 320, in _observe_cell\n    values = _spike_metrics(times,policy)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 256, in _spike_metrics\n    raise ValueError(\"finite spike times required\")\nValueError: finite spike times required\n"
+  },
+  "numeric_string": {
+    "accepted": false,
+    "cause": null,
+    "error": "finite spike times required",
+    "exc": "ValueError",
+    "files": {
+      "completion": false,
+      "failed": true,
+      "opened": true,
+      "scores": false
+    },
+    "retry": {
+      "accepted": false,
+      "cause": null,
+      "error": "ledger entry already exists for an attempted disclosure",
+      "exc": "ValueError",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 640, in unblind_holdout\n    reserve(ledger, split, required, custody, freeze_sha256, receipt)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/custody.py\", line 207, in reserve\n    raise ValueError(\"ledger entry already exists for an attempted disclosure\")\nValueError: ledger entry already exists for an attempted disclosure\n"
+    },
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 645, in unblind_holdout\n    for outcome in outcomes:\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 339, in _read_reserved_spikes\n    status,values=_observe_cell(registry,sample,files.files[name],policy,pins[name])\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 320, in _observe_cell\n    values = _spike_metrics(times,policy)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 256, in _spike_metrics\n    raise ValueError(\"finite spike times required\")\nValueError: finite spike times required\n"
+  },
+  "rate": {
+    "accepted": false,
+    "cause": null,
+    "error": "recording conditions differ from frozen measurement policy",
+    "exc": "ValueError",
+    "files": {
+      "completion": false,
+      "failed": true,
+      "opened": true,
+      "scores": false
+    },
+    "retry": {
+      "accepted": false,
+      "cause": null,
+      "error": "ledger entry already exists for an attempted disclosure",
+      "exc": "ValueError",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 640, in unblind_holdout\n    reserve(ledger, split, required, custody, freeze_sha256, receipt)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/custody.py\", line 207, in reserve\n    raise ValueError(\"ledger entry already exists for an attempted disclosure\")\nValueError: ledger entry already exists for an attempted disclosure\n"
+    },
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 645, in unblind_holdout\n    for outcome in outcomes:\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 339, in _read_reserved_spikes\n    status,values=_observe_cell(registry,sample,files.files[name],policy,pins[name])\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 314, in _observe_cell\n    raise ValueError(\"recording conditions differ from frozen measurement policy\")\nValueError: recording conditions differ from frozen measurement policy\n"
+  },
+  "repeated": {
+    "accepted": false,
+    "cause": null,
+    "error": "duplicate, unordered or out-of-window spike",
+    "exc": "ValueError",
+    "files": {
+      "completion": false,
+      "failed": true,
+      "opened": true,
+      "scores": false
+    },
+    "retry": {
+      "accepted": false,
+      "cause": null,
+      "error": "ledger entry already exists for an attempted disclosure",
+      "exc": "ValueError",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 640, in unblind_holdout\n    reserve(ledger, split, required, custody, freeze_sha256, receipt)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/custody.py\", line 207, in reserve\n    raise ValueError(\"ledger entry already exists for an attempted disclosure\")\nValueError: ledger entry already exists for an attempted disclosure\n"
+    },
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 645, in unblind_holdout\n    for outcome in outcomes:\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 339, in _read_reserved_spikes\n    status,values=_observe_cell(registry,sample,files.files[name],policy,pins[name])\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 320, in _observe_cell\n    values = _spike_metrics(times,policy)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 260, in _spike_metrics\n    raise ValueError(\"duplicate, unordered or out-of-window spike\")\nValueError: duplicate, unordered or out-of-window spike\n"
+  },
+  "same_slot": {
+    "accepted": false,
+    "cause": null,
+    "error": "multiple events within the same sampled interval",
+    "exc": "ValueError",
+    "files": {
+      "completion": false,
+      "failed": true,
+      "opened": true,
+      "scores": false
+    },
+    "retry": {
+      "accepted": false,
+      "cause": null,
+      "error": "ledger entry already exists for an attempted disclosure",
+      "exc": "ValueError",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 640, in unblind_holdout\n    reserve(ledger, split, required, custody, freeze_sha256, receipt)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/custody.py\", line 207, in reserve\n    raise ValueError(\"ledger entry already exists for an attempted disclosure\")\nValueError: ledger entry already exists for an attempted disclosure\n"
+    },
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 645, in unblind_holdout\n    for outcome in outcomes:\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 339, in _read_reserved_spikes\n    status,values=_observe_cell(registry,sample,files.files[name],policy,pins[name])\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 320, in _observe_cell\n    values = _spike_metrics(times,policy)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 263, in _spike_metrics\n    raise ValueError(\"multiple events within the same sampled interval\")\nValueError: multiple events within the same sampled interval\n"
+  },
+  "silent_rate_only": {
+    "final": {
+      "accepted": true
+    },
+    "final_flags": {
+      "completion": true,
+      "failed": false,
+      "opened": true,
+      "scores": true
+    },
+    "held_progression": {
+      "n_estimable": {
+        "cv2": 0,
+        "firing_rate_hz": 1,
+        "isi_cv": 0,
+        "long_pause_fraction": 0,
+        "long_pause_time_fraction": 0
+      },
+      "policy": {
+        "accuracy_gate": false,
+        "minimum_estimable_per_required_endpoint": 1,
+        "required_endpoints": [
+          "firing_rate_hz"
+        ],
+        "schema": "estimability-gate/1"
+      },
+      "required_estimable": true,
+      "scientific_validation": false,
+      "scoring_completed": true,
+      "unavailable_required": []
+    }
+  },
+  "temperature": {
+    "accepted": false,
+    "cause": null,
+    "error": "recording conditions differ from frozen measurement policy",
+    "exc": "ValueError",
+    "files": {
+      "completion": false,
+      "failed": true,
+      "opened": true,
+      "scores": false
+    },
+    "retry": {
+      "accepted": false,
+      "cause": null,
+      "error": "ledger entry already exists for an attempted disclosure",
+      "exc": "ValueError",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 640, in unblind_holdout\n    reserve(ledger, split, required, custody, freeze_sha256, receipt)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/custody.py\", line 207, in reserve\n    raise ValueError(\"ledger entry already exists for an attempted disclosure\")\nValueError: ledger entry already exists for an attempted disclosure\n"
+    },
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 645, in unblind_holdout\n    for outcome in outcomes:\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 339, in _read_reserved_spikes\n    status,values=_observe_cell(registry,sample,files.files[name],policy,pins[name])\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 314, in _observe_cell\n    raise ValueError(\"recording conditions differ from frozen measurement policy\")\nValueError: recording conditions differ from frozen measurement policy\n"
+  },
+  "withheld_values": {
+    "accepted": false,
+    "cause": null,
+    "error": "technical failure must have a reason and no spike values",
+    "exc": "ValueError",
+    "files": {
+      "completion": false,
+      "failed": true,
+      "opened": true,
+      "scores": false
+    },
+    "retry": {
+      "accepted": false,
+      "cause": null,
+      "error": "ledger entry already exists for an attempted disclosure",
+      "exc": "ValueError",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 640, in unblind_holdout\n    reserve(ledger, split, required, custody, freeze_sha256, receipt)\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/custody.py\", line 207, in reserve\n    raise ValueError(\"ledger entry already exists for an attempted disclosure\")\nValueError: ledger entry already exists for an attempted disclosure\n"
+    },
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 87, in caught\n    value=function()\n  File \"/tmp/dn_clock_second13_h6tTCHJs/probe.py\", line 83, in disclose\n    return ch.unblind_holdout(**access,split=split,freeze_sha256=keys[split],outcomes=m.SealedSpikeFiles(obs))\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/cohort.py\", line 645, in unblind_holdout\n    for outcome in outcomes:\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 339, in _read_reserved_spikes\n    status,values=_observe_cell(registry,sample,files.files[name],policy,pins[name])\n  File \"/tmp/dn_clock_second13_h6tTCHJs/pinned/src/dn_sca_tus/full_network/measurements.py\", line 303, in _observe_cell\n    raise ValueError(\"technical failure must have a reason and no spike values\")\nValueError: technical failure must have a reason and no spike values\n"
+  }
+}

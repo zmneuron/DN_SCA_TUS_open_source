@@ -1,0 +1,239 @@
+{
+  "archived_commands": [
+    [
+      "scripts/research/audit_network_route_history.py",
+      "--delayed",
+      "--output",
+      "research/full_network_rebuild_20261219/cycle_13/route_delay_01"
+    ],
+    [
+      "scripts/research/audit_network_route_grid.py",
+      "--workers",
+      "4",
+      "--output",
+      "research/full_network_rebuild_20261219/cycle_13/route_grid_01"
+    ]
+  ],
+  "commit": "3d945b3928fa2b995f8cb4d877cf72c10fa6e84f",
+  "inputs": {
+    "research/full_network_rebuild_20261219/cycle_02/lat_v2/intact_rest_20261219_0.025_5000.json": {
+      "bytes": 3585,
+      "sha256": "c36bdc0b1521cfd4c24493f5bdf8314104915e6d3fe46264f069fe0ed63332d7"
+    },
+    "research/full_network_rebuild_20261219/cycle_02/lat_v2/intact_rest_20261219_0.025_5000.npz": {
+      "bytes": 1684212,
+      "sha256": "880338c210dc497d628ed05c625a360703be418effdb614ce7fbc22e35cd8229"
+    },
+    "research/full_network_rebuild_20261219/cycle_02/lat_v2/intact_rest_20261219_0.05_5000.json": {
+      "bytes": 3583,
+      "sha256": "e6a72aa3c515d1b6a7254366cdc13f13a0ad9121db40418be1b34364f57d2bb3"
+    },
+    "research/full_network_rebuild_20261219/cycle_02/lat_v2/intact_rest_20261219_0.05_5000.npz": {
+      "bytes": 1480262,
+      "sha256": "d1dcecefe07a2da5e5ca860a4964d93708dbd3647f4ef044afd5bab256b573b6"
+    },
+    "research/full_network_rebuild_20261219/cycle_02/lat_v2/sha256.json": {
+      "bytes": 11062,
+      "sha256": "2e1b9e5ca4f8eb997997a06b3f76a831532710b74c84eba99630756ce35943ca"
+    },
+    "research/full_network_rebuild_20261219/cycle_04/routes_01/protocol.json": {
+      "bytes": 5293,
+      "sha256": "9fc859c4908da994b23c0ad580abb6d3167547d40019cf88555141700137a632"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_delay_01/100_direct/raw.npz": {
+      "bytes": 1143116,
+      "sha256": "da0b3dfe77f209e50a792a2b1383b75511170c7451b48f8b8baa00852dfc289b"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_delay_01/100_direct/receipt.json": {
+      "bytes": 13049,
+      "sha256": "7dcaf660960a4405fcf468ad0c44d6da3af1f6fc69612859f8dbf6ad0483749d"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_delay_01/100_mf/raw.npz": {
+      "bytes": 912441,
+      "sha256": "56279c5643a6faf9e2c9d76a91a480fed3526e3f2539c39f24393ef6a8819a5f"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_delay_01/100_mf/receipt.json": {
+      "bytes": 13058,
+      "sha256": "36f43424fbcb1be25cab125b586a55848bc7b53d6e5c7b47b96bf5f4cc0a7834"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_delay_01/100_sham/raw.npz": {
+      "bytes": 721231,
+      "sha256": "2f40a0c9530638a8897555fb23c7dab0347e876d3263d4385289f15c8d4588c1"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_delay_01/100_sham/receipt.json": {
+      "bytes": 12647,
+      "sha256": "c14f45f0cfbb503e88c7087a24cadb7e37b5b419bd7fac81b67c758f63e13479"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_delay_01/configuration.json": {
+      "bytes": 7231,
+      "sha256": "479c52022686375f0b28213b0efec3fb99213e690e4a0c6321ccaf414410d0be"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_delay_01/sha256.json": {
+      "bytes": 4102,
+      "sha256": "c131f24d693408ef9cc49a75e303d8a47556857916f3ac51c05e1589ea547382"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_grid_01/design.json": {
+      "bytes": 9982,
+      "sha256": "3b3e2d15d5519703d1a161ba4aeed373c9b824ae76a18b68d2be246d3b9e3788"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_grid_01/euler_025_direct/raw.npz": {
+      "bytes": 2567020,
+      "sha256": "8e4857085e4aed42d21879d698b7c2f972387f6a2d40ccc7098b78e2e4590b0e"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_grid_01/euler_025_direct/receipt.json": {
+      "bytes": 13067,
+      "sha256": "9a7fcce12b20520430a93db2257ba77e197cfa94308042ad0cadf11f12ea2583"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_grid_01/euler_025_mf/raw.npz": {
+      "bytes": 1637477,
+      "sha256": "0853e896e1163c886844bcddc3dc140dd9aead6b5e48b0ef6f11507ed41979e9"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_grid_01/euler_025_mf/receipt.json": {
+      "bytes": 13077,
+      "sha256": "1a3a435a7f2747000141560bcae92453a3fae1c49039bb5335a2642661a71a26"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_grid_01/euler_050_direct/raw.npz": {
+      "bytes": 1635922,
+      "sha256": "362cc558be632a684d4cee1962c8ccd57f113b227ccb240a0483d16e1d7e962e"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_grid_01/euler_050_direct/receipt.json": {
+      "bytes": 13059,
+      "sha256": "6cd586587c44f5277b780e66f813ebbc53aa64c0aded0c48505ab22463eeb7c6"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_grid_01/euler_050_mf/raw.npz": {
+      "bytes": 1172272,
+      "sha256": "1e57202a0b2f53ab322a742e450b91c8d1adfb255a0a6c42424b67b45f21be3a"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_grid_01/euler_050_mf/receipt.json": {
+      "bytes": 13073,
+      "sha256": "bb95700ecbbf03c34d2f693a82939aeba73f929a7cab73840d674dea922fe145"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_grid_01/exponential_midpoint_025_direct/raw.npz": {
+      "bytes": 2567146,
+      "sha256": "e8f421eac9f9a256c017034880ea978037b22e094720eedcec4bc16eb15f12ef"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_grid_01/exponential_midpoint_025_direct/receipt.json": {
+      "bytes": 13091,
+      "sha256": "2d65b61f48b455c4e3888610eabd39b837f2b048b7a5280dc82cfec891c09c81"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_grid_01/exponential_midpoint_025_mf/raw.npz": {
+      "bytes": 1637727,
+      "sha256": "7135c12120043892a849a075609899284a976f3f330ab383c41ca71b77071d6c"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_grid_01/exponential_midpoint_025_mf/receipt.json": {
+      "bytes": 13104,
+      "sha256": "40f79c5fc0b037fd1be3da0076c2b9eb0c61aa31b45ab7b5b723d670e4e66e86"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_grid_01/exponential_midpoint_025_sham/raw.npz": {
+      "bytes": 879770,
+      "sha256": "081167620cbd31981f5e9117adb38d2570f29e4c5884ce01857f5d025b5b4825"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_grid_01/exponential_midpoint_025_sham/receipt.json": {
+      "bytes": 12686,
+      "sha256": "da4df76249fc841b8388f3d7f421933ad9bb4a07264ee3518bb4d9f57814b14a"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_grid_01/exponential_midpoint_050_direct/raw.npz": {
+      "bytes": 1634940,
+      "sha256": "8fab843d16c40cc12469fbf73ecbb2b749381ad1314d29df4eb9c646214671ec"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_grid_01/exponential_midpoint_050_direct/receipt.json": {
+      "bytes": 13086,
+      "sha256": "2be370b5f74105c60c7cf4fbbd1ce53ca394ac6ce3cdbf1a540024b8a3fd4a2f"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_grid_01/exponential_midpoint_050_mf/raw.npz": {
+      "bytes": 1171997,
+      "sha256": "dd2ec4c21024cc909a5d3d7ef7b8f6be8e66c3fe66de455a9324d9228ba0111b"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_grid_01/exponential_midpoint_050_mf/receipt.json": {
+      "bytes": 13094,
+      "sha256": "48454273cdd425c7e3eb2a7c21a91bd260124fd639b858497482f3cccc7b415c"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_grid_01/exponential_midpoint_050_sham/raw.npz": {
+      "bytes": 790651,
+      "sha256": "e8e56a3acaa54874c5f144dab5a0fd813cd404ad44e8755bb9842a83071b88be"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_grid_01/exponential_midpoint_050_sham/receipt.json": {
+      "bytes": 12680,
+      "sha256": "c777943d14909e4e07abc4ea8df8e5e20f060a47bb829790dfafb29f2e600cf3"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_grid_01/exponential_midpoint_100_direct/raw.npz": {
+      "bytes": 1141685,
+      "sha256": "78259c685b0e808cb5ff179a5d25655ecab34ebeff12cba2347089075d4f6c40"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_grid_01/exponential_midpoint_100_direct/receipt.json": {
+      "bytes": 13072,
+      "sha256": "6a98dae49dd37a522c05288039d90484f12151806b3a4103fcba98bf7186a2b2"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_grid_01/exponential_midpoint_100_mf/raw.npz": {
+      "bytes": 911361,
+      "sha256": "c31b767ed82f621acd820815018929b289ad17589be463a1e8106de1f013d070"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_grid_01/exponential_midpoint_100_mf/receipt.json": {
+      "bytes": 13086,
+      "sha256": "cbd4c798d265272fdaeeeefc0a095369cd2f5b37c762927a7c162bc5372f2e58"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_grid_01/exponential_midpoint_100_sham/raw.npz": {
+      "bytes": 719790,
+      "sha256": "097633a7a83d792c09c4d063b01754f988ff9e51ee7693d68d38355e6c60e031"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_grid_01/exponential_midpoint_100_sham/receipt.json": {
+      "bytes": 12674,
+      "sha256": "efaca56ece04f5034d8510cc854f72995c256ec87bc7a2d9a67e97813039764c"
+    },
+    "research/full_network_rebuild_20261219/cycle_13/route_grid_01/sha256.json": {
+      "bytes": 7913,
+      "sha256": "117e1b92f28ce3595d7f71c428f927a06607e3148981531cc6ab5dcb25b3a5b4"
+    },
+    "scripts/research/audit_network_route_grid.py": {
+      "bytes": 6208,
+      "sha256": "296f88cddca291e92fc8dd7f71510d4400f04a75e7e99ab386b18c575c0b31a7"
+    },
+    "scripts/research/audit_network_route_history.py": {
+      "bytes": 8184,
+      "sha256": "fdaaabc8df463fed1ed50d88fbd0f2c06d9433ba15b08a66a8302a805af9a46a"
+    },
+    "src/dn_sca_tus/full_network/backend/neural.py": {
+      "bytes": 35830,
+      "sha256": "45e1ed5f0138f8145fb1d2af41164b68c1359a2f302d4d32268049530ae21c05"
+    },
+    "src/dn_sca_tus/full_network/backend/neural_kernel.c": {
+      "bytes": 29433,
+      "sha256": "e9d2471b8edfa7ccf58c439257384501d99271ae337b4fafa47384f1c9807a19"
+    },
+    "src/dn_sca_tus/full_network/backend/neural_parameters.json": {
+      "bytes": 13512,
+      "sha256": "0f1ab174eaab45bf8a01a0ed316eaf0c4abf98424380a6ce9d38b2b5bc144883"
+    },
+    "src/dn_sca_tus/full_network/motor.py": {
+      "bytes": 7874,
+      "sha256": "3608461ae2fd3915ddc0a9738dd4eda004dcc03d4e3ecb6dac419fa4ff832530"
+    },
+    "src/dn_sca_tus/full_network/route_controls.py": {
+      "bytes": 2396,
+      "sha256": "a659aade659dd94de84d440e43da43cb861db749e7676646b9e487adbedd3312"
+    },
+    "src/dn_sca_tus/full_network/runner.py": {
+      "bytes": 16528,
+      "sha256": "76f40d00c7720124d462d38695b580eb5891767c21d5afdcfd8212d851dbf06d"
+    },
+    "src/dn_sca_tus/full_network/tus.py": {
+      "bytes": 21931,
+      "sha256": "3ffd42eacc4334a6eb0c1f86ee38315c6ffe4dd4c91414c9e240cfd84d76fb2b"
+    }
+  },
+  "numpy": "1.26.4",
+  "python": "3.10.12",
+  "repo": "/root/work/DN_SCA_TUS_full_network_rebuild",
+  "source_match_count": [
+    9,
+    10
+  ],
+  "threads": {
+    "BLIS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  }
+}

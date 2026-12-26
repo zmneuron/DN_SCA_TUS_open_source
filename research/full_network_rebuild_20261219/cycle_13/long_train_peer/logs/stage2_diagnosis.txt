@@ -1,0 +1,1 @@
+The stage2 mixed_cell negative control changed unit_id simultaneously in the synthetic registry and the raw CSV, so it remained a valid pair. Corrected the generator to keep the registry unit_id fixed independently. Also changed the same-slot control to explicitly written decimal strings. The prior attempt and snapshot are retained. The program under test has not been edited.
