@@ -1,0 +1,8 @@
+import json,sys
+packet = json.load(sys.stdin)
+assert packet["schema"] == "anonymous-conditional-inputs/3"
+for token, row in packet["rows"].items():
+    assert set(row) == {"passive.input_resistance", "EPSC.event_rate", "IPSC.event_rate",
+                        "EPSC.mean_abs_peak", "IPSC.mean_abs_peak"}
+print(json.dumps({token:{"firing_rate_hz":x["EPSC.event_rate"]+x["IPSC.event_rate"]}
+                  for token,x in packet["rows"].items()}))

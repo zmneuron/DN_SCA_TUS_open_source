@@ -1,0 +1,37 @@
+{
+  "plan_sha256": "76301371c2fb882f61579c8751ecae09665eaf164d5f5dfadb3df326eab5c3cb",
+  "split_digests": {
+    "final_confirmatory": "dd2c9222d271443c32809ab89a0e8ce5cfc59f9c0c2a832112d8a9d691ca8ecb",
+    "held_out": "1901e6025862bf3075c49541f74966b774e17d8c1e9d64f3e4989a4b9c1221e6"
+  },
+  "inputs": [
+    40.0,
+    41.0,
+    62.0,
+    63.0
+  ],
+  "observed_opens": [
+    {
+      "phase": "held_out",
+      "split": "held_out",
+      "source": "source-0-5.csv"
+    },
+    {
+      "phase": "held_out",
+      "split": "held_out",
+      "source": "source-1-5.csv"
+    },
+    {
+      "phase": "final_confirmatory",
+      "split": "final_confirmatory",
+      "source": "source-2-5.csv"
+    },
+    {
+      "phase": "final_confirmatory",
+      "split": "final_confirmatory",
+      "source": "source-3-5.csv"
+    }
+  ],
+  "arithmetic_only": true,
+  "scope": "Python-level observer of staged synthetic outcome opens, after fixture setup"
+}
