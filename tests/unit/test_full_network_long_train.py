@@ -93,7 +93,7 @@ def test_equivalent_numeric_metadata_only(tmp_path,raw,variant):
         elif variant=="duplicate":
             rows[1]["feature"]=rows[0]["feature"]
         elif variant=="count":
-            rows[1]["event_count"]+=".0"
+            rows[1]["event_count"]=str(rows[1]["event_count"])+".0"
     def edit(i,j,*args):
         if i==j==0:
             update(args[-1])

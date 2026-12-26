@@ -1,0 +1,289 @@
+....FFFFFFFFFFFFFFFFF..........FF......FF............................... [ 62%]
+.....................................F......                             [100%]
+=================================== FAILURES ===================================
+____________ test_long_tail_only_and_no_mixed_metadata[standard-\n] ____________
+src/dn_sca_tus/full_network/measurements.py:71: in exact_rows
+    for i, row in enumerate(reader,2):
+E   _csv.Error: field larger than field limit (131072)
+
+The above exception was the direct cause of the following exception:
+tests/unit/test_full_network_long_train.py:38: in test_long_tail_only_and_no_mixed_metadata
+    row,=exact_rows(data,SPIKE_HEADER)
+src/dn_sca_tus/full_network/measurements.py:76: in exact_rows
+    raise ValueError("invalid CSV quoting") from exc
+E   ValueError: invalid CSV quoting
+____________ test_long_tail_only_and_no_mixed_metadata[standard-\r] ____________
+src/dn_sca_tus/full_network/measurements.py:71: in exact_rows
+    for i, row in enumerate(reader,2):
+E   _csv.Error: field larger than field limit (131072)
+
+The above exception was the direct cause of the following exception:
+tests/unit/test_full_network_long_train.py:38: in test_long_tail_only_and_no_mixed_metadata
+    row,=exact_rows(data,SPIKE_HEADER)
+src/dn_sca_tus/full_network/measurements.py:76: in exact_rows
+    raise ValueError("invalid CSV quoting") from exc
+E   ValueError: invalid CSV quoting
+___________ test_long_tail_only_and_no_mixed_metadata[standard-\r\n] ___________
+src/dn_sca_tus/full_network/measurements.py:71: in exact_rows
+    for i, row in enumerate(reader,2):
+E   _csv.Error: field larger than field limit (131072)
+
+The above exception was the direct cause of the following exception:
+tests/unit/test_full_network_long_train.py:38: in test_long_tail_only_and_no_mixed_metadata
+    row,=exact_rows(data,SPIKE_HEADER)
+src/dn_sca_tus/full_network/measurements.py:76: in exact_rows
+    raise ValueError("invalid CSV quoting") from exc
+E   ValueError: invalid CSV quoting
+_____________ test_long_tail_only_and_no_mixed_metadata[standard-] _____________
+src/dn_sca_tus/full_network/measurements.py:71: in exact_rows
+    for i, row in enumerate(reader,2):
+E   _csv.Error: field larger than field limit (131072)
+
+The above exception was the direct cause of the following exception:
+tests/unit/test_full_network_long_train.py:38: in test_long_tail_only_and_no_mixed_metadata
+    row,=exact_rows(data,SPIKE_HEADER)
+src/dn_sca_tus/full_network/measurements.py:76: in exact_rows
+    raise ValueError("invalid CSV quoting") from exc
+E   ValueError: invalid CSV quoting
+______________ test_long_tail_only_and_no_mixed_metadata[one-\n] _______________
+src/dn_sca_tus/full_network/measurements.py:71: in exact_rows
+    for i, row in enumerate(reader,2):
+E   _csv.Error: field larger than field limit (131072)
+
+The above exception was the direct cause of the following exception:
+tests/unit/test_full_network_long_train.py:38: in test_long_tail_only_and_no_mixed_metadata
+    row,=exact_rows(data,SPIKE_HEADER)
+src/dn_sca_tus/full_network/measurements.py:76: in exact_rows
+    raise ValueError("invalid CSV quoting") from exc
+E   ValueError: invalid CSV quoting
+______________ test_long_tail_only_and_no_mixed_metadata[one-\r] _______________
+src/dn_sca_tus/full_network/measurements.py:71: in exact_rows
+    for i, row in enumerate(reader,2):
+E   _csv.Error: field larger than field limit (131072)
+
+The above exception was the direct cause of the following exception:
+tests/unit/test_full_network_long_train.py:38: in test_long_tail_only_and_no_mixed_metadata
+    row,=exact_rows(data,SPIKE_HEADER)
+src/dn_sca_tus/full_network/measurements.py:76: in exact_rows
+    raise ValueError("invalid CSV quoting") from exc
+E   ValueError: invalid CSV quoting
+_____________ test_long_tail_only_and_no_mixed_metadata[one-\r\n] ______________
+src/dn_sca_tus/full_network/measurements.py:71: in exact_rows
+    for i, row in enumerate(reader,2):
+E   _csv.Error: field larger than field limit (131072)
+
+The above exception was the direct cause of the following exception:
+tests/unit/test_full_network_long_train.py:38: in test_long_tail_only_and_no_mixed_metadata
+    row,=exact_rows(data,SPIKE_HEADER)
+src/dn_sca_tus/full_network/measurements.py:76: in exact_rows
+    raise ValueError("invalid CSV quoting") from exc
+E   ValueError: invalid CSV quoting
+_______________ test_long_tail_only_and_no_mixed_metadata[one-] ________________
+src/dn_sca_tus/full_network/measurements.py:71: in exact_rows
+    for i, row in enumerate(reader,2):
+E   _csv.Error: field larger than field limit (131072)
+
+The above exception was the direct cause of the following exception:
+tests/unit/test_full_network_long_train.py:38: in test_long_tail_only_and_no_mixed_metadata
+    row,=exact_rows(data,SPIKE_HEADER)
+src/dn_sca_tus/full_network/measurements.py:76: in exact_rows
+    raise ValueError("invalid CSV quoting") from exc
+E   ValueError: invalid CSV quoting
+______________ test_long_tail_only_and_no_mixed_metadata[long-\n] ______________
+src/dn_sca_tus/full_network/measurements.py:71: in exact_rows
+    for i, row in enumerate(reader,2):
+E   _csv.Error: field larger than field limit (131072)
+
+The above exception was the direct cause of the following exception:
+tests/unit/test_full_network_long_train.py:38: in test_long_tail_only_and_no_mixed_metadata
+    row,=exact_rows(data,SPIKE_HEADER)
+src/dn_sca_tus/full_network/measurements.py:76: in exact_rows
+    raise ValueError("invalid CSV quoting") from exc
+E   ValueError: invalid CSV quoting
+______________ test_long_tail_only_and_no_mixed_metadata[long-\r] ______________
+src/dn_sca_tus/full_network/measurements.py:71: in exact_rows
+    for i, row in enumerate(reader,2):
+E   _csv.Error: field larger than field limit (131072)
+
+The above exception was the direct cause of the following exception:
+tests/unit/test_full_network_long_train.py:38: in test_long_tail_only_and_no_mixed_metadata
+    row,=exact_rows(data,SPIKE_HEADER)
+src/dn_sca_tus/full_network/measurements.py:76: in exact_rows
+    raise ValueError("invalid CSV quoting") from exc
+E   ValueError: invalid CSV quoting
+_____________ test_long_tail_only_and_no_mixed_metadata[long-\r\n] _____________
+src/dn_sca_tus/full_network/measurements.py:71: in exact_rows
+    for i, row in enumerate(reader,2):
+E   _csv.Error: field larger than field limit (131072)
+
+The above exception was the direct cause of the following exception:
+tests/unit/test_full_network_long_train.py:38: in test_long_tail_only_and_no_mixed_metadata
+    row,=exact_rows(data,SPIKE_HEADER)
+src/dn_sca_tus/full_network/measurements.py:76: in exact_rows
+    raise ValueError("invalid CSV quoting") from exc
+E   ValueError: invalid CSV quoting
+_______________ test_long_tail_only_and_no_mixed_metadata[long-] _______________
+src/dn_sca_tus/full_network/measurements.py:71: in exact_rows
+    for i, row in enumerate(reader,2):
+E   _csv.Error: field larger than field limit (131072)
+
+The above exception was the direct cause of the following exception:
+tests/unit/test_full_network_long_train.py:38: in test_long_tail_only_and_no_mixed_metadata
+    row,=exact_rows(data,SPIKE_HEADER)
+src/dn_sca_tus/full_network/measurements.py:76: in exact_rows
+    raise ValueError("invalid CSV quoting") from exc
+E   ValueError: invalid CSV quoting
+___________ test_long_tail_only_and_no_mixed_metadata[linebreak-\n] ____________
+src/dn_sca_tus/full_network/measurements.py:71: in exact_rows
+    for i, row in enumerate(reader,2):
+E   _csv.Error: field larger than field limit (131072)
+
+The above exception was the direct cause of the following exception:
+tests/unit/test_full_network_long_train.py:38: in test_long_tail_only_and_no_mixed_metadata
+    row,=exact_rows(data,SPIKE_HEADER)
+src/dn_sca_tus/full_network/measurements.py:76: in exact_rows
+    raise ValueError("invalid CSV quoting") from exc
+E   ValueError: invalid CSV quoting
+___________ test_long_tail_only_and_no_mixed_metadata[linebreak-\r] ____________
+src/dn_sca_tus/full_network/measurements.py:71: in exact_rows
+    for i, row in enumerate(reader,2):
+E   _csv.Error: field larger than field limit (131072)
+
+The above exception was the direct cause of the following exception:
+tests/unit/test_full_network_long_train.py:38: in test_long_tail_only_and_no_mixed_metadata
+    row,=exact_rows(data,SPIKE_HEADER)
+src/dn_sca_tus/full_network/measurements.py:76: in exact_rows
+    raise ValueError("invalid CSV quoting") from exc
+E   ValueError: invalid CSV quoting
+__________ test_long_tail_only_and_no_mixed_metadata[linebreak-\r\n] ___________
+src/dn_sca_tus/full_network/measurements.py:71: in exact_rows
+    for i, row in enumerate(reader,2):
+E   _csv.Error: field larger than field limit (131072)
+
+The above exception was the direct cause of the following exception:
+tests/unit/test_full_network_long_train.py:38: in test_long_tail_only_and_no_mixed_metadata
+    row,=exact_rows(data,SPIKE_HEADER)
+src/dn_sca_tus/full_network/measurements.py:76: in exact_rows
+    raise ValueError("invalid CSV quoting") from exc
+E   ValueError: invalid CSV quoting
+____________ test_long_tail_only_and_no_mixed_metadata[linebreak-] _____________
+src/dn_sca_tus/full_network/measurements.py:71: in exact_rows
+    for i, row in enumerate(reader,2):
+E   _csv.Error: field larger than field limit (131072)
+
+The above exception was the direct cause of the following exception:
+tests/unit/test_full_network_long_train.py:38: in test_long_tail_only_and_no_mixed_metadata
+    row,=exact_rows(data,SPIKE_HEADER)
+src/dn_sca_tus/full_network/measurements.py:76: in exact_rows
+    raise ValueError("invalid CSV quoting") from exc
+E   ValueError: invalid CSV quoting
+_____________ test_parallel_parser_leaves_the_process_limit_alone ______________
+src/dn_sca_tus/full_network/measurements.py:71: in exact_rows
+    for i, row in enumerate(reader,2):
+E   _csv.Error: field larger than field limit (131072)
+
+The above exception was the direct cause of the following exception:
+tests/unit/test_full_network_long_train.py:58: in test_parallel_parser_leaves_the_process_limit_alone
+    assert set(pool.map(one_run,[LONG,SINGLE,COMPACT,STANDARD]*2))=={current}
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/concurrent/futures/_base.py:621: in result_iterator
+    yield _result_or_cancel(fs.pop())
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/concurrent/futures/_base.py:319: in _result_or_cancel
+    return fut.result(timeout)
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/concurrent/futures/_base.py:451: in result
+    return self.__get_result()
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/concurrent/futures/_base.py:403: in __get_result
+    raise self._exception
+../DN_SCA_TUS_open_source/.venv/lib/python3.10/concurrent/futures/thread.py:58: in run
+    result = self.fn(*self.args, **self.kwargs)
+tests/unit/test_full_network_long_train.py:52: in one_run
+    record,=exact_rows(encoded(field),SPIKE_HEADER)
+src/dn_sca_tus/full_network/measurements.py:76: in exact_rows
+    raise ValueError("invalid CSV quoting") from exc
+E   ValueError: invalid CSV quoting
+____________ test_equivalent_numeric_metadata_only[equivalent-True] ____________
+tests/unit/test_full_network_long_train.py:106: in test_equivalent_numeric_metadata_only
+    assert len(issue()["rows"])==4
+tests/unit/test_full_network_long_train.py:103: in issue
+    return conditional.issue_inputs(r,**shared,plan_sha256=token,files=opts["feature_files"],
+src/dn_sca_tus/full_network/conditional.py:311: in issue_inputs
+    return _issue(registry, ledger, custody, plan_sha256, files, clamp_files, scalar=False)
+src/dn_sca_tus/full_network/conditional.py:356: in _issue
+    obs, metadata = _features(files[s],registry,sample,ch,policy,
+src/dn_sca_tus/full_network/conditional.py:265: in _features
+    raise ValueError("one feature file cannot mix acquisition conditions")
+E   ValueError: one feature file cannot mix acquisition conditions
+___________ test_equivalent_numeric_metadata_only[equivalent-False] ____________
+tests/unit/test_full_network_long_train.py:106: in test_equivalent_numeric_metadata_only
+    assert len(issue()["rows"])==4
+tests/unit/test_full_network_long_train.py:103: in issue
+    return conditional.issue_inputs(r,**shared,plan_sha256=token,files=opts["feature_files"],
+src/dn_sca_tus/full_network/conditional.py:311: in issue_inputs
+    return _issue(registry, ledger, custody, plan_sha256, files, clamp_files, scalar=False)
+src/dn_sca_tus/full_network/conditional.py:356: in _issue
+    obs, metadata = _features(files[s],registry,sample,ch,policy,
+src/dn_sca_tus/full_network/conditional.py:265: in _features
+    raise ValueError("one feature file cannot mix acquisition conditions")
+E   ValueError: one feature file cannot mix acquisition conditions
+______________ test_equivalent_numeric_metadata_only[count-True] _______________
+tests/unit/test_full_network_long_train.py:100: in test_equivalent_numeric_metadata_only
+    r,opts,shared,*_=(sampled if raw else summary)(tmp_path,edit=edit)
+scripts/research/audit_network_clamp.py:105: in fixture
+    edit(i,j,raw,rows)
+tests/unit/test_full_network_long_train.py:99: in edit
+    update(args[-1])
+tests/unit/test_full_network_long_train.py:96: in update
+    rows[1]["event_count"]+=".0"
+E   TypeError: unsupported operand type(s) for +=: 'int' and 'str'
+______________ test_equivalent_numeric_metadata_only[count-False] ______________
+tests/unit/test_full_network_long_train.py:100: in test_equivalent_numeric_metadata_only
+    r,opts,shared,*_=(sampled if raw else summary)(tmp_path,edit=edit)
+scripts/research/audit_network_conditional.py:109: in fixture
+    edit(i,n,rows)
+tests/unit/test_full_network_long_train.py:99: in edit
+    update(args[-1])
+tests/unit/test_full_network_long_train.py:96: in update
+    rows[1]["event_count"]+=".0"
+E   TypeError: unsupported operand type(s) for +=: 'int' and 'str'
+___________ test_large_json_values_still_must_be_a_spike_train[long] ___________
+src/dn_sca_tus/full_network/measurements.py:71: in exact_rows
+    for i, row in enumerate(reader,2):
+E   _csv.Error: field larger than field limit (131072)
+
+The above exception was the direct cause of the following exception:
+tests/unit/test_full_network_measurements.py:304: in test_large_json_values_still_must_be_a_spike_train
+    score=unblind(tmp_path,reg,files,token)
+tests/unit/test_full_network_measurements.py:82: in unblind
+    return unblind_holdout(r,ledger=folder/"ledger",split="held_out",outcomes=files,
+src/dn_sca_tus/full_network/cohort.py:645: in unblind_holdout
+    for outcome in outcomes:
+src/dn_sca_tus/full_network/measurements.py:339: in _read_reserved_spikes
+    status,values=_observe_cell(registry,sample,files.files[name],policy,pins[name])
+src/dn_sca_tus/full_network/measurements.py:295: in _observe_cell
+    row, = exact_rows(payload,SPIKE_HEADER)
+src/dn_sca_tus/full_network/measurements.py:76: in exact_rows
+    raise ValueError("invalid CSV quoting") from exc
+E   ValueError: invalid CSV quoting
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_long_train.py::test_long_tail_only_and_no_mixed_metadata[standard-\n]
+FAILED tests/unit/test_full_network_long_train.py::test_long_tail_only_and_no_mixed_metadata[standard-\r]
+FAILED tests/unit/test_full_network_long_train.py::test_long_tail_only_and_no_mixed_metadata[standard-\r\n]
+FAILED tests/unit/test_full_network_long_train.py::test_long_tail_only_and_no_mixed_metadata[standard-]
+FAILED tests/unit/test_full_network_long_train.py::test_long_tail_only_and_no_mixed_metadata[one-\n]
+FAILED tests/unit/test_full_network_long_train.py::test_long_tail_only_and_no_mixed_metadata[one-\r]
+FAILED tests/unit/test_full_network_long_train.py::test_long_tail_only_and_no_mixed_metadata[one-\r\n]
+FAILED tests/unit/test_full_network_long_train.py::test_long_tail_only_and_no_mixed_metadata[one-]
+FAILED tests/unit/test_full_network_long_train.py::test_long_tail_only_and_no_mixed_metadata[long-\n]
+FAILED tests/unit/test_full_network_long_train.py::test_long_tail_only_and_no_mixed_metadata[long-\r]
+FAILED tests/unit/test_full_network_long_train.py::test_long_tail_only_and_no_mixed_metadata[long-\r\n]
+FAILED tests/unit/test_full_network_long_train.py::test_long_tail_only_and_no_mixed_metadata[long-]
+FAILED tests/unit/test_full_network_long_train.py::test_long_tail_only_and_no_mixed_metadata[linebreak-\n]
+FAILED tests/unit/test_full_network_long_train.py::test_long_tail_only_and_no_mixed_metadata[linebreak-\r]
+FAILED tests/unit/test_full_network_long_train.py::test_long_tail_only_and_no_mixed_metadata[linebreak-\r\n]
+FAILED tests/unit/test_full_network_long_train.py::test_long_tail_only_and_no_mixed_metadata[linebreak-]
+FAILED tests/unit/test_full_network_long_train.py::test_parallel_parser_leaves_the_process_limit_alone
+FAILED tests/unit/test_full_network_long_train.py::test_equivalent_numeric_metadata_only[equivalent-True]
+FAILED tests/unit/test_full_network_long_train.py::test_equivalent_numeric_metadata_only[equivalent-False]
+FAILED tests/unit/test_full_network_long_train.py::test_equivalent_numeric_metadata_only[count-True]
+FAILED tests/unit/test_full_network_long_train.py::test_equivalent_numeric_metadata_only[count-False]
+FAILED tests/unit/test_full_network_measurements.py::test_large_json_values_still_must_be_a_spike_train[long]
+22 failed, 94 passed in 1.88s
