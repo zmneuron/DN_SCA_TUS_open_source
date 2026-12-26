@@ -14,6 +14,7 @@ HISTORY_SHA = "85b06fac0c583de17893fb6890994951f328300a6fcbe21f7f4a4dd4e1655dd4"
 PRIOR = RESEARCH/"cycle_12/current_02"
 PRIOR_SHA = "c4e9a0eb03e25a2b820fd8ba233122b6eda3dc49614c6d9579734da7c6b3146d"
 PINS = {
+    "interaction_review_01":"eaf7aacf447ab519700d486c0322c3ce1282be96d99d8f8ea5dcd4e9358f109d",
     "entry_01": "7893823558ca63dd4664c7dcb22a6b1a2522a9be668cea835cfc74e50a92d146",
     "entry_check_01": "b9e4d154a1699058ca4ed29be5056d08b5155dfd03c505b91d9f7b0b5ba7a608",
     "entry_compare_01": "6ae61c3c87992bf93b4ea7cdef97fd7b84b347aafb9fd220ba622fedbefd33b5",
@@ -154,6 +155,23 @@ def intake():
             "dossier_control_01/receipt.json","long_train_01/receipt.json","clamp_check_01/receipt.json"))
 
 
+def contrast_audit():
+    old=read("interaction_review_01")
+    chart=old["cell_reference"]
+    diagnostic=HERE/"logs/interaction_pair_01.txt"
+    require(not old["general_sign_safety"] and not old["corrected_underlying_source"] and
+            old["sign_or_value_failures"]==old["joint_flags_changed"]==0 and chart["rows"]==60 and
+            chart["chart_sign_changes"]==chart["joint_sign_changes"]==chart["displayed_sign_changes"]==0
+            and hash_file(diagnostic)=="3b5785e117350d461b78b9f10e0bf0d26e8a802987c326332ce572b632b5fe57",
+            "four-state sign review")
+    return dict(archived_sign_differences=old["sign_or_value_failures"],
+        archived_threshold_flags_changed=old["joint_flags_changed"],cells_figure=chart,
+        general_sign_safety=False,two_cell_null_false_reversal=True,endpoint_fix_in_snapshot=False,
+        scope="Archived means and plotted points only. The sequential sum can report a false sign on an exact null.",
+        evidence=refs("interaction_review_protocol.md","interaction_review_01/receipt.json",
+                      "interaction_review_01/chart.csv","logs/interaction_pair_01.txt"))
+
+
 def assemble(out):
     old_inv,old_smoke,swap,_=check_previous()
     inv,smoke,tests,report,version,counts=check_inputs()
@@ -193,7 +211,7 @@ def assemble(out):
             "entry_compare_01/flow.csv","history/smoke_receipts.json","route_check_01/receipt.json",
             "figures_02/entry/entry.pdf","figures_02/routes/routes.pdf","vector_01/receipt.json")))
     save(out/NAMES[2],dict(swap,**common,previous_entry=ref(HISTORY/NAMES[2]),
-        current_version_reruns=0,active_route_controls=side_evidence(),
+        current_version_reruns=0,active_route_controls=side_evidence(),contrast_audit=contrast_audit(),
         support_figure=refs("figures_01/support/support.pdf","figures_01/support/interactions.csv",
                             "figures_01/support/support.csv","vector_01/receipt.json")))
     save(out/NAMES[3],dict(tests,**common,original=ref(HERE/"regression_01"/NAMES[3]),
