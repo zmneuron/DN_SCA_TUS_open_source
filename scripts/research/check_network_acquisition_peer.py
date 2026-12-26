@@ -91,7 +91,8 @@ def stage(out, data):
 
 
 def execute(out):
-    runner = "import runpy,sys;sys.path.insert(0,'.');runpy.run_path(sys.argv[0],run_name='__main__')"
+    runner = ("import runpy,sys;sys.path.insert(0,'.');sys.argv.pop(0);"
+              "runpy.run_path(sys.argv[0],run_name='__main__')")
     records=[]
     for name,params in (("probe", [runner,"probe.py","results"]),
                         ("extension", [ADAPTER]), ("morphology",[runner,"morphology.py","results"])):

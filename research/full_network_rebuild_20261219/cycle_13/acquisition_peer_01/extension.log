@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<string>", line 10, in <module>
+  File "<string>", line 10, in <listcomp>
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/research/full_network_rebuild_20261219/cycle_13/acquisition_peer_01/extension.py", line 40, in test_extra
+    raw=json.loads((original/'A.json').read_text())
+  File "/root/work/DN_SCA_TUS_open_source/.venv/lib/python3.10/pathlib.py", line 1134, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/root/work/DN_SCA_TUS_open_source/.venv/lib/python3.10/pathlib.py", line 1119, in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+FileNotFoundError: [Errno 2] No such file or directory: 'results/records/probe_1_none/A.json'

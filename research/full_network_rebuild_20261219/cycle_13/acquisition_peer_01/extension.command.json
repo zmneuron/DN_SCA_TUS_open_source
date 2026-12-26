@@ -1,0 +1,11 @@
+{
+  "name": "extension",
+  "command": [
+    "/root/.cache/dn-sca-tus-arm64/bin/python",
+    "-I",
+    "-B",
+    "-c",
+    "\nfrom itertools import product\nfrom pathlib import Path\nimport sys\nsys.path.insert(0,str(Path.cwd()))\nfrom probe import save, neural\nimport extension\ndest = Path('results')\nrows = extension.test_integer()\nextra = [extension.test_extra(dest, sign, key) for sign,key in product(\n    [1,-1],['gap_island','gap_eq','gap_lt','force_eq','force_gt'])]\nsave(dest/'grid.json',rows)\nsave(dest/'variants.json',extra)\nprint('clocks',len(rows),'variants',len(extra),'native loads',neural._library.cache_info().misses)\nassert not neural._library.cache_info().currsize\n"
+  ],
+  "returncode": 1
+}
