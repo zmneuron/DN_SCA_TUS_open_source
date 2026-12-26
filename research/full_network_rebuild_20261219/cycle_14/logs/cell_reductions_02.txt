@@ -1,0 +1,82 @@
+.                                                                        [100%]
+1 passed in 0.58s
+euler 0.1 4048 signed rows 0 exceptions
+euler 0.05 8096 signed rows 0 exceptions
+euler 0.025 12144 signed rows 4 exceptions
+exponential_midpoint 0.1 16192 signed rows 6 exceptions
+exponential_midpoint 0.05 20240 signed rows 8 exceptions
+exponential_midpoint 0.025 24288 signed rows 8 exceptions
+{
+  "archive": "896efb6946f48ed71f3a3cead32fa79c6b9b6e7d",
+  "hashes": {
+    "late_01": "8fbd80feac9b6f929c79e4b002a8b186d8958469513c482752455c9310938fe3",
+    "late_check_02": "ba398a7fd11557825c92c3c32217efd0908c0cac1a56fa68dad02b79b276aa35",
+    "interface_02": "97937251c64f0eabacaa48e0294be7ca82973473098d05371854e0518858f433"
+  },
+  "seed": 202612271,
+  "window": [
+    2000,
+    5000
+  ],
+  "recorded_trajectories": 24,
+  "simulations": 0,
+  "fields": 88,
+  "populations_including_total": 23,
+  "cell_positions": 5440512,
+  "missing": 2602190,
+  "max_scaled_error": 1.2508541161164968e-15,
+  "max_abs_error": 1.1368683772161603e-13,
+  "different": 253753,
+  "max_variance_product": 135492096327,
+  "over_53": 0,
+  "rows": {
+    "decomposition": {
+      "rows": 24288,
+      "availability_changed": 0,
+      "state_sign_or_zero_changed": 0,
+      "different": 22487,
+      "max_abs": 2.2737367544323206e-12,
+      "max_scaled": 1.503354865819177e-12,
+      "contrast_finite": 48144,
+      "contrast_exact_zero": 28984,
+      "contrast_sign_or_zero_changed": 8
+    },
+    "fixed": {
+      "rows": 966,
+      "availability_changed": 0,
+      "state_sign_or_zero_changed": 0,
+      "different": 1597,
+      "max_abs": 2.28948804359419e-14,
+      "max_scaled": 2.28948804359419e-14,
+      "contrast_finite": 3768,
+      "contrast_exact_zero": 1916,
+      "contrast_sign_or_zero_changed": 4
+    },
+    "joint": {
+      "rows": 828,
+      "availability_changed": 0,
+      "state_sign_or_zero_changed": 0,
+      "different": 2838,
+      "max_abs": 4.0245584642661925e-16,
+      "max_scaled": 4.0245584642661925e-16,
+      "contrast_finite": 2928,
+      "contrast_exact_zero": 1008,
+      "contrast_sign_or_zero_changed": 0
+    }
+  },
+  "flags": 736,
+  "flags_changed": 0,
+  "exceptions": 12,
+  "pass_represented_values": false,
+  "verified_exact_continuous_physiology": false,
+  "event_direction_certified": false,
+  "exact_aggregation_input": "post-estimation floating cell values, before population averaging"
+}
+Traceback (most recent call last):
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/check_network_cell_reductions.py", line 376, in <module>
+    run(fresh(parser.parse_args().output))
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/check_network_cell_reductions.py", line 370, in run
+    require(not drift and not changed,"affected legacy results require adjudication")
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/network_spike_support.py", line 17, in require
+    raise ValueError(message)
+ValueError: affected legacy results require adjudication
