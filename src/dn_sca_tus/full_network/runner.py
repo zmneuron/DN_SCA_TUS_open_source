@@ -172,6 +172,7 @@ class FullNetworkRunner:
         duration_ms: float = 100.0,
         exposure: AcousticExposure | None = None,
         tus_gain_nS_per_pa: float = 0.0,
+        tus_event_step_ms: float | None = None,
         input_provider: Callable[[float], tuple[np.ndarray, float, np.ndarray, np.ndarray]] | None = None,
         input_sampling: str = "neural_step",
         record_motor: bool = False,
@@ -187,6 +188,8 @@ class FullNetworkRunner:
         Changing external commands are sampled at neural left edges. Pass
         input_sampling="exchange_hold" only for sources intentionally held for
         a whole exchange block. No command samples imply no body coupling.
+        The optional synthetic event bin fixes physical input times across
+        neural grids. Its width must divide one exchange block exactly.
         """
         condition = make_condition_run(self.manifest, condition_name)
         n_blocks = _declared_ticks(duration_ms, self.exchange_ms)
@@ -208,7 +211,8 @@ class FullNetworkRunner:
         if route not in routes or (route == "sham") != condition.name.endswith("_sham"):
             raise ValueError("unknown route or sham/TUS mismatch")
         schedule = ExposureSchedule(routes[route], exposure, tus_gain_nS_per_pa, self.dt_ms,
-                                    self.ticks_per_block, n_blocks, verify_native=True)
+                                    self.ticks_per_block, n_blocks, verify_native=True,
+                                    event_step_ms=tus_event_step_ms)
         disease = condition.name.startswith("D_")
         profile = self._profile if disease else None
         overrides = dict(profile.pathway_overrides) if profile else {}

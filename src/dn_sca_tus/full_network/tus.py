@@ -157,7 +157,8 @@ class ExposureSchedule:
     """Causal right-edge delivery, separating queued and integrated peaks per targeted cell."""
 
     def __init__(self, spec: TUSSpec, exposure: AcousticExposure | None, gain: float,
-                 dt_ms: float, ticks_per_block: int, blocks: int, *, verify_native: bool = False):
+                 dt_ms: float, ticks_per_block: int, blocks: int, *, verify_native: bool = False,
+                 event_step_ms: float | None = None):
         if (not finite(dt_ms) or dt_ms<=0 or type(ticks_per_block) is not int or ticks_per_block<=0
                 or type(blocks) is not int or blocks<=0 or ticks_per_block*blocks >= 2**31
                 or type(verify_native) is not bool):
@@ -170,6 +171,15 @@ class ExposureSchedule:
         self.gain = float(gain)
         self.dt_ms = float(dt_ms)
         self.blocks, self.steps = blocks, ticks_per_block
+        self.event_stride = 1
+        self.explicit_event_step = event_step_ms is not None
+        if self.explicit_event_step:
+            if exposure is None or not finite(event_step_ms) or event_step_ms <= 0:
+                raise ValueError("a positive synthetic event step requires an exposure")
+            ratio = Fraction(str(event_step_ms))/Fraction(str(self.dt_ms))
+            if ratio.denominator != 1 or self.steps % ratio.numerator:
+                raise ValueError("event step must span whole neural steps and divide the exchange block")
+            self.event_stride = ratio.numerator
         self.total_ticks = blocks*ticks_per_block
         self.route = spec.route
         self.peak = 0.
@@ -209,7 +219,7 @@ class ExposureSchedule:
     def _configuration(self):
         return (self.dt_ms,self.blocks,self.steps,self.total_ticks,self.route,self.exposure,
                 self.gain,self.peak,self.target,self.scale,self.step,self.period,self.on,
-                self.onset,self.stop,self.verify_native)
+                self.onset,self.stop,self.verify_native,self.event_stride,self.explicit_event_step)
 
     def _cumulative(self, tick):
         return _cum_on(tick*self.step, self.period, self.on, self.onset, self.stop)
@@ -245,12 +255,12 @@ class ExposureSchedule:
                 if not declared or self.target_gids.tolist() != declared:
                     raise RuntimeError("scheduled targets differ from the verified cell table")
         count = len(self.target_gids) if self.peak else 0
-        for future in range(1,self.steps+1):
+        for future in range(self.event_stride,self.steps+1,self.event_stride):
             tick = first+future
             current = self._cumulative(tick)
             width = current-total
             total = current
-            _check_resolution((tick-1)*self.step,self.step,width,self.scale)
+            _check_resolution((tick-self.event_stride)*self.step,self.step*self.event_stride,width,self.scale)
             if width <= 0 or not self.peak:
                 continue
             weight = self.peak*(width/self.scale)/REFERENCE_MS
@@ -304,7 +314,7 @@ class ExposureSchedule:
             stop = stop or self.total_ticks*step
             previous = 0
             block_on = False
-            for tick in range(1,self.total_ticks+1):
+            for tick in range(self.event_stride,self.total_ticks+1,self.event_stride):
                 elapsed = max(0,min(tick*step,stop)-onset)
                 cycles = elapsed//period
                 now = cycles*width + min(width,elapsed-cycles*period)
@@ -350,6 +360,19 @@ class ExposureSchedule:
                 if not 0.<area<math.inf:
                     raise ValueError("unrepresentable external alpha response on this grid")
 
+    def _event_clock(self, addresses):
+        """Compare actual EX arrivals across different neural grids, including pending ones."""
+        dt = Fraction(str(self.dt_ms))
+        # Fixed EX port, target GIDs in call order, then exact times and binary64 weights.
+        identity = sha256(b"physical-ex-events/1\0"+struct.pack("<iQ",0,len(addresses)//4)+addresses)
+        for tick,weight in zip(self.arrival_ticks,self.peaks):
+            time = tick*dt
+            identity.update(f"{time.numerator}/{time.denominator}\n".encode("ascii"))
+            identity.update(struct.pack("<d",weight))
+        return dict(schema="physical-ex-events/1", mode="explicit" if self.explicit_event_step else "neural_step",
+                    step_ms=float(self.event_stride*dt), neural_steps_per_bin=self.event_stride,
+                    physical_event_sha256=identity.hexdigest())
+
     def receipt(self, backend=None):
         complete = self._verify_history()
         expected = self._cumulative(self.total_ticks)
@@ -364,6 +387,9 @@ class ExposureSchedule:
                 or backend.injection_count != self.native_calls):
             raise RuntimeError("native injection count or final clock conflicts with schedule")
         if self.verify_native:
+            if self.scheduled and self.target_gids.tolist() != [
+                    c["gid"] for c in backend.cells if c["population"] == self.target]:
+                raise RuntimeError("exposure targets changed after injection")
             self._check_alpha_resolution(backend)
         periods, openings, centroid = self._gate_geometry(expected)
         integrated_width = expected-self.pending_width
@@ -373,6 +399,7 @@ class ExposureSchedule:
         delivery_hash = sha256(struct.pack("<dq", self.dt_ms, n_targets) + addresses + self.hasher.digest()).hexdigest()
         fraction = expected/(self.step*self.total_ticks)
         return dict(timing_schema="gate-and-scheduled-drive/3", route=self.route, target_population=self.target,
+                    event_clock=self._event_clock(addresses),
                     complete_block_sequence=complete, completed_blocks=self._next_block,
                     declared_bins_verified=complete, gate_boundary_policy="reject_one_ulp_slivers",
                     consumed_alpha_resolution_checked=self.verify_native and self.scheduled>int(self.pending>0.),

@@ -1,0 +1,277 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                                [100%]
+=================================== FAILURES ===================================
+____ test_absolute_arrival_times_and_peaks_on_three_neural_grids[exp0-0.1] _____
+tests/unit/test_full_network_event_clock.py:46: in test_absolute_arrival_times_and_peaks_on_three_neural_grids
+    seen,s=isolated(dt,exchange=exchange,exp=exp)
+tests/unit/test_full_network_event_clock.py:32: in isolated
+    schedule=ExposureSchedule(SPEC,exp,gain,dt,steps,blocks,event_step_ms=bin_ms)
+E   TypeError: ExposureSchedule.__init__() got an unexpected keyword argument 'event_step_ms'
+____ test_absolute_arrival_times_and_peaks_on_three_neural_grids[exp0-0.5] _____
+tests/unit/test_full_network_event_clock.py:46: in test_absolute_arrival_times_and_peaks_on_three_neural_grids
+    seen,s=isolated(dt,exchange=exchange,exp=exp)
+tests/unit/test_full_network_event_clock.py:32: in isolated
+    schedule=ExposureSchedule(SPEC,exp,gain,dt,steps,blocks,event_step_ms=bin_ms)
+E   TypeError: ExposureSchedule.__init__() got an unexpected keyword argument 'event_step_ms'
+____ test_absolute_arrival_times_and_peaks_on_three_neural_grids[exp0-1.0] _____
+tests/unit/test_full_network_event_clock.py:46: in test_absolute_arrival_times_and_peaks_on_three_neural_grids
+    seen,s=isolated(dt,exchange=exchange,exp=exp)
+tests/unit/test_full_network_event_clock.py:32: in isolated
+    schedule=ExposureSchedule(SPEC,exp,gain,dt,steps,blocks,event_step_ms=bin_ms)
+E   TypeError: ExposureSchedule.__init__() got an unexpected keyword argument 'event_step_ms'
+____ test_absolute_arrival_times_and_peaks_on_three_neural_grids[exp0-2.0] _____
+tests/unit/test_full_network_event_clock.py:46: in test_absolute_arrival_times_and_peaks_on_three_neural_grids
+    seen,s=isolated(dt,exchange=exchange,exp=exp)
+tests/unit/test_full_network_event_clock.py:32: in isolated
+    schedule=ExposureSchedule(SPEC,exp,gain,dt,steps,blocks,event_step_ms=bin_ms)
+E   TypeError: ExposureSchedule.__init__() got an unexpected keyword argument 'event_step_ms'
+____ test_absolute_arrival_times_and_peaks_on_three_neural_grids[exp1-0.1] _____
+tests/unit/test_full_network_event_clock.py:46: in test_absolute_arrival_times_and_peaks_on_three_neural_grids
+    seen,s=isolated(dt,exchange=exchange,exp=exp)
+tests/unit/test_full_network_event_clock.py:32: in isolated
+    schedule=ExposureSchedule(SPEC,exp,gain,dt,steps,blocks,event_step_ms=bin_ms)
+E   TypeError: ExposureSchedule.__init__() got an unexpected keyword argument 'event_step_ms'
+____ test_absolute_arrival_times_and_peaks_on_three_neural_grids[exp1-0.5] _____
+tests/unit/test_full_network_event_clock.py:46: in test_absolute_arrival_times_and_peaks_on_three_neural_grids
+    seen,s=isolated(dt,exchange=exchange,exp=exp)
+tests/unit/test_full_network_event_clock.py:32: in isolated
+    schedule=ExposureSchedule(SPEC,exp,gain,dt,steps,blocks,event_step_ms=bin_ms)
+E   TypeError: ExposureSchedule.__init__() got an unexpected keyword argument 'event_step_ms'
+____ test_absolute_arrival_times_and_peaks_on_three_neural_grids[exp1-1.0] _____
+tests/unit/test_full_network_event_clock.py:46: in test_absolute_arrival_times_and_peaks_on_three_neural_grids
+    seen,s=isolated(dt,exchange=exchange,exp=exp)
+tests/unit/test_full_network_event_clock.py:32: in isolated
+    schedule=ExposureSchedule(SPEC,exp,gain,dt,steps,blocks,event_step_ms=bin_ms)
+E   TypeError: ExposureSchedule.__init__() got an unexpected keyword argument 'event_step_ms'
+____ test_absolute_arrival_times_and_peaks_on_three_neural_grids[exp1-2.0] _____
+tests/unit/test_full_network_event_clock.py:46: in test_absolute_arrival_times_and_peaks_on_three_neural_grids
+    seen,s=isolated(dt,exchange=exchange,exp=exp)
+tests/unit/test_full_network_event_clock.py:32: in isolated
+    schedule=ExposureSchedule(SPEC,exp,gain,dt,steps,blocks,event_step_ms=bin_ms)
+E   TypeError: ExposureSchedule.__init__() got an unexpected keyword argument 'event_step_ms'
+____ test_absolute_arrival_times_and_peaks_on_three_neural_grids[exp2-0.1] _____
+tests/unit/test_full_network_event_clock.py:46: in test_absolute_arrival_times_and_peaks_on_three_neural_grids
+    seen,s=isolated(dt,exchange=exchange,exp=exp)
+tests/unit/test_full_network_event_clock.py:32: in isolated
+    schedule=ExposureSchedule(SPEC,exp,gain,dt,steps,blocks,event_step_ms=bin_ms)
+E   TypeError: ExposureSchedule.__init__() got an unexpected keyword argument 'event_step_ms'
+____ test_absolute_arrival_times_and_peaks_on_three_neural_grids[exp2-0.5] _____
+tests/unit/test_full_network_event_clock.py:46: in test_absolute_arrival_times_and_peaks_on_three_neural_grids
+    seen,s=isolated(dt,exchange=exchange,exp=exp)
+tests/unit/test_full_network_event_clock.py:32: in isolated
+    schedule=ExposureSchedule(SPEC,exp,gain,dt,steps,blocks,event_step_ms=bin_ms)
+E   TypeError: ExposureSchedule.__init__() got an unexpected keyword argument 'event_step_ms'
+____ test_absolute_arrival_times_and_peaks_on_three_neural_grids[exp2-1.0] _____
+tests/unit/test_full_network_event_clock.py:46: in test_absolute_arrival_times_and_peaks_on_three_neural_grids
+    seen,s=isolated(dt,exchange=exchange,exp=exp)
+tests/unit/test_full_network_event_clock.py:32: in isolated
+    schedule=ExposureSchedule(SPEC,exp,gain,dt,steps,blocks,event_step_ms=bin_ms)
+E   TypeError: ExposureSchedule.__init__() got an unexpected keyword argument 'event_step_ms'
+____ test_absolute_arrival_times_and_peaks_on_three_neural_grids[exp2-2.0] _____
+tests/unit/test_full_network_event_clock.py:46: in test_absolute_arrival_times_and_peaks_on_three_neural_grids
+    seen,s=isolated(dt,exchange=exchange,exp=exp)
+tests/unit/test_full_network_event_clock.py:32: in isolated
+    schedule=ExposureSchedule(SPEC,exp,gain,dt,steps,blocks,event_step_ms=bin_ms)
+E   TypeError: ExposureSchedule.__init__() got an unexpected keyword argument 'event_step_ms'
+__________________ test_bad_clock_fails_before_backend[True] ___________________
+tests/unit/test_full_network_event_clock.py:66: in test_bad_clock_fails_before_backend
+    FullNetworkRunner(MANIFEST,dt_ms=.025).run("D_TUS",duration_ms=2.,exposure=EXP,
+src/dn_sca_tus/full_network/runner.py:166: in run
+    return self.run_raw(condition_name, **kwargs)[0]
+E   TypeError: FullNetworkRunner.run_raw() got an unexpected keyword argument 'tus_event_step_ms'
+___________________ test_bad_clock_fails_before_backend[.1] ____________________
+tests/unit/test_full_network_event_clock.py:66: in test_bad_clock_fails_before_backend
+    FullNetworkRunner(MANIFEST,dt_ms=.025).run("D_TUS",duration_ms=2.,exposure=EXP,
+src/dn_sca_tus/full_network/runner.py:166: in run
+    return self.run_raw(condition_name, **kwargs)[0]
+E   TypeError: FullNetworkRunner.run_raw() got an unexpected keyword argument 'tus_event_step_ms'
+____________________ test_bad_clock_fails_before_backend[0] ____________________
+tests/unit/test_full_network_event_clock.py:66: in test_bad_clock_fails_before_backend
+    FullNetworkRunner(MANIFEST,dt_ms=.025).run("D_TUS",duration_ms=2.,exposure=EXP,
+src/dn_sca_tus/full_network/runner.py:166: in run
+    return self.run_raw(condition_name, **kwargs)[0]
+E   TypeError: FullNetworkRunner.run_raw() got an unexpected keyword argument 'tus_event_step_ms'
+__________________ test_bad_clock_fails_before_backend[-0.1] ___________________
+tests/unit/test_full_network_event_clock.py:66: in test_bad_clock_fails_before_backend
+    FullNetworkRunner(MANIFEST,dt_ms=.025).run("D_TUS",duration_ms=2.,exposure=EXP,
+src/dn_sca_tus/full_network/runner.py:166: in run
+    return self.run_raw(condition_name, **kwargs)[0]
+E   TypeError: FullNetworkRunner.run_raw() got an unexpected keyword argument 'tus_event_step_ms'
+___________________ test_bad_clock_fails_before_backend[nan] ___________________
+tests/unit/test_full_network_event_clock.py:66: in test_bad_clock_fails_before_backend
+    FullNetworkRunner(MANIFEST,dt_ms=.025).run("D_TUS",duration_ms=2.,exposure=EXP,
+src/dn_sca_tus/full_network/runner.py:166: in run
+    return self.run_raw(condition_name, **kwargs)[0]
+E   TypeError: FullNetworkRunner.run_raw() got an unexpected keyword argument 'tus_event_step_ms'
+___________________ test_bad_clock_fails_before_backend[inf] ___________________
+tests/unit/test_full_network_event_clock.py:66: in test_bad_clock_fails_before_backend
+    FullNetworkRunner(MANIFEST,dt_ms=.025).run("D_TUS",duration_ms=2.,exposure=EXP,
+src/dn_sca_tus/full_network/runner.py:166: in run
+    return self.run_raw(condition_name, **kwargs)[0]
+E   TypeError: FullNetworkRunner.run_raw() got an unexpected keyword argument 'tus_event_step_ms'
+__________________ test_bad_clock_fails_before_backend[0.01] ___________________
+tests/unit/test_full_network_event_clock.py:66: in test_bad_clock_fails_before_backend
+    FullNetworkRunner(MANIFEST,dt_ms=.025).run("D_TUS",duration_ms=2.,exposure=EXP,
+src/dn_sca_tus/full_network/runner.py:166: in run
+    return self.run_raw(condition_name, **kwargs)[0]
+E   TypeError: FullNetworkRunner.run_raw() got an unexpected keyword argument 'tus_event_step_ms'
+__________________ test_bad_clock_fails_before_backend[0.07] ___________________
+tests/unit/test_full_network_event_clock.py:66: in test_bad_clock_fails_before_backend
+    FullNetworkRunner(MANIFEST,dt_ms=.025).run("D_TUS",duration_ms=2.,exposure=EXP,
+src/dn_sca_tus/full_network/runner.py:166: in run
+    return self.run_raw(condition_name, **kwargs)[0]
+E   TypeError: FullNetworkRunner.run_raw() got an unexpected keyword argument 'tus_event_step_ms'
+__________________ test_bad_clock_fails_before_backend[0.15] ___________________
+tests/unit/test_full_network_event_clock.py:66: in test_bad_clock_fails_before_backend
+    FullNetworkRunner(MANIFEST,dt_ms=.025).run("D_TUS",duration_ms=2.,exposure=EXP,
+src/dn_sca_tus/full_network/runner.py:166: in run
+    return self.run_raw(condition_name, **kwargs)[0]
+E   TypeError: FullNetworkRunner.run_raw() got an unexpected keyword argument 'tus_event_step_ms'
+___________________ test_bad_clock_fails_before_backend[0.6] ___________________
+tests/unit/test_full_network_event_clock.py:66: in test_bad_clock_fails_before_backend
+    FullNetworkRunner(MANIFEST,dt_ms=.025).run("D_TUS",duration_ms=2.,exposure=EXP,
+src/dn_sca_tus/full_network/runner.py:166: in run
+    return self.run_raw(condition_name, **kwargs)[0]
+E   TypeError: FullNetworkRunner.run_raw() got an unexpected keyword argument 'tus_event_step_ms'
+___________ test_bad_clock_fails_before_backend[0.1000000000000001] ____________
+tests/unit/test_full_network_event_clock.py:66: in test_bad_clock_fails_before_backend
+    FullNetworkRunner(MANIFEST,dt_ms=.025).run("D_TUS",duration_ms=2.,exposure=EXP,
+src/dn_sca_tus/full_network/runner.py:166: in run
+    return self.run_raw(condition_name, **kwargs)[0]
+E   TypeError: FullNetworkRunner.run_raw() got an unexpected keyword argument 'tus_event_step_ms'
+_________ test_clock_requires_an_exposure_and_zero_gain_is_not_a_pulse _________
+tests/unit/test_full_network_event_clock.py:72: in test_clock_requires_an_exposure_and_zero_gain_is_not_a_pulse
+    FullNetworkRunner(MANIFEST,dt_ms=.05).run("D_sham",duration_ms=.5,tus_event_step_ms=.1)
+src/dn_sca_tus/full_network/runner.py:166: in run
+    return self.run_raw(condition_name, **kwargs)[0]
+E   TypeError: FullNetworkRunner.run_raw() got an unexpected keyword argument 'tus_event_step_ms'
+___ test_unset_and_equal_event_steps_preserve_every_native_field[euler-0.1] ____
+tests/unit/test_full_network_event_clock.py:85: in test_unset_and_equal_event_steps_preserve_every_native_field
+    b,_=engine.run_raw("D_TUS",**args,tus_event_step_ms=dt)
+E   TypeError: FullNetworkRunner.run_raw() got an unexpected keyword argument 'tus_event_step_ms'
+___ test_unset_and_equal_event_steps_preserve_every_native_field[euler-0.05] ___
+tests/unit/test_full_network_event_clock.py:85: in test_unset_and_equal_event_steps_preserve_every_native_field
+    b,_=engine.run_raw("D_TUS",**args,tus_event_step_ms=dt)
+E   TypeError: FullNetworkRunner.run_raw() got an unexpected keyword argument 'tus_event_step_ms'
+__ test_unset_and_equal_event_steps_preserve_every_native_field[euler-0.025] ___
+tests/unit/test_full_network_event_clock.py:85: in test_unset_and_equal_event_steps_preserve_every_native_field
+    b,_=engine.run_raw("D_TUS",**args,tus_event_step_ms=dt)
+E   TypeError: FullNetworkRunner.run_raw() got an unexpected keyword argument 'tus_event_step_ms'
+_ test_unset_and_equal_event_steps_preserve_every_native_field[exponential_midpoint-0.1] _
+tests/unit/test_full_network_event_clock.py:85: in test_unset_and_equal_event_steps_preserve_every_native_field
+    b,_=engine.run_raw("D_TUS",**args,tus_event_step_ms=dt)
+E   TypeError: FullNetworkRunner.run_raw() got an unexpected keyword argument 'tus_event_step_ms'
+_ test_unset_and_equal_event_steps_preserve_every_native_field[exponential_midpoint-0.05] _
+tests/unit/test_full_network_event_clock.py:85: in test_unset_and_equal_event_steps_preserve_every_native_field
+    b,_=engine.run_raw("D_TUS",**args,tus_event_step_ms=dt)
+E   TypeError: FullNetworkRunner.run_raw() got an unexpected keyword argument 'tus_event_step_ms'
+_ test_unset_and_equal_event_steps_preserve_every_native_field[exponential_midpoint-0.025] _
+tests/unit/test_full_network_event_clock.py:85: in test_unset_and_equal_event_steps_preserve_every_native_field
+    b,_=engine.run_raw("D_TUS",**args,tus_event_step_ms=dt)
+E   TypeError: FullNetworkRunner.run_raw() got an unexpected keyword argument 'tus_event_step_ms'
+_______________ test_actual_isolated_alpha_and_boundaries[euler] _______________
+tests/unit/test_full_network_event_clock.py:102: in test_actual_isolated_alpha_and_boundaries
+    s=ExposureSchedule(SPEC,EXP,GAIN,dt,round(.1/dt),20,
+E   TypeError: ExposureSchedule.__init__() got an unexpected keyword argument 'event_step_ms'
+_______ test_actual_isolated_alpha_and_boundaries[exponential_midpoint] ________
+tests/unit/test_full_network_event_clock.py:102: in test_actual_isolated_alpha_and_boundaries
+    s=ExposureSchedule(SPEC,EXP,GAIN,dt,round(.1/dt),20,
+E   TypeError: ExposureSchedule.__init__() got an unexpected keyword argument 'event_step_ms'
+________ test_changed_native_call_rejected_on_coarse_event_clock[early] ________
+tests/unit/test_full_network_event_clock.py:132: in test_changed_native_call_rejected_on_coarse_event_clock
+    FullNetworkRunner(MANIFEST,dt_ms=.025).run("D_TUS",duration_ms=2.,exposure=EXP,
+src/dn_sca_tus/full_network/runner.py:166: in run
+    return self.run_raw(condition_name, **kwargs)[0]
+E   TypeError: FullNetworkRunner.run_raw() got an unexpected keyword argument 'tus_event_step_ms'
+________ test_changed_native_call_rejected_on_coarse_event_clock[late] _________
+tests/unit/test_full_network_event_clock.py:132: in test_changed_native_call_rejected_on_coarse_event_clock
+    FullNetworkRunner(MANIFEST,dt_ms=.025).run("D_TUS",duration_ms=2.,exposure=EXP,
+src/dn_sca_tus/full_network/runner.py:166: in run
+    return self.run_raw(condition_name, **kwargs)[0]
+E   TypeError: FullNetworkRunner.run_raw() got an unexpected keyword argument 'tus_event_step_ms'
+_______ test_changed_native_call_rejected_on_coarse_event_clock[weight] ________
+tests/unit/test_full_network_event_clock.py:132: in test_changed_native_call_rejected_on_coarse_event_clock
+    FullNetworkRunner(MANIFEST,dt_ms=.025).run("D_TUS",duration_ms=2.,exposure=EXP,
+src/dn_sca_tus/full_network/runner.py:166: in run
+    return self.run_raw(condition_name, **kwargs)[0]
+E   TypeError: FullNetworkRunner.run_raw() got an unexpected keyword argument 'tus_event_step_ms'
+________ test_changed_native_call_rejected_on_coarse_event_clock[port] _________
+tests/unit/test_full_network_event_clock.py:132: in test_changed_native_call_rejected_on_coarse_event_clock
+    FullNetworkRunner(MANIFEST,dt_ms=.025).run("D_TUS",duration_ms=2.,exposure=EXP,
+src/dn_sca_tus/full_network/runner.py:166: in run
+    return self.run_raw(condition_name, **kwargs)[0]
+E   TypeError: FullNetworkRunner.run_raw() got an unexpected keyword argument 'tus_event_step_ms'
+_______ test_changed_native_call_rejected_on_coarse_event_clock[target] ________
+tests/unit/test_full_network_event_clock.py:132: in test_changed_native_call_rejected_on_coarse_event_clock
+    FullNetworkRunner(MANIFEST,dt_ms=.025).run("D_TUS",duration_ms=2.,exposure=EXP,
+src/dn_sca_tus/full_network/runner.py:166: in run
+    return self.run_raw(condition_name, **kwargs)[0]
+E   TypeError: FullNetworkRunner.run_raw() got an unexpected keyword argument 'tus_event_step_ms'
+__________________ test_history_cannot_be_relabelled[stride] ___________________
+tests/unit/test_full_network_event_clock.py:138: in test_history_cannot_be_relabelled
+    _,s=isolated(.025)
+tests/unit/test_full_network_event_clock.py:32: in isolated
+    schedule=ExposureSchedule(SPEC,exp,gain,dt,steps,blocks,event_step_ms=bin_ms)
+E   TypeError: ExposureSchedule.__init__() got an unexpected keyword argument 'event_step_ms'
+___________________ test_history_cannot_be_relabelled[peak] ____________________
+tests/unit/test_full_network_event_clock.py:138: in test_history_cannot_be_relabelled
+    _,s=isolated(.025)
+tests/unit/test_full_network_event_clock.py:32: in isolated
+    schedule=ExposureSchedule(SPEC,exp,gain,dt,steps,blocks,event_step_ms=bin_ms)
+E   TypeError: ExposureSchedule.__init__() got an unexpected keyword argument 'event_step_ms'
+___________________ test_history_cannot_be_relabelled[tick] ____________________
+tests/unit/test_full_network_event_clock.py:138: in test_history_cannot_be_relabelled
+    _,s=isolated(.025)
+tests/unit/test_full_network_event_clock.py:32: in isolated
+    schedule=ExposureSchedule(SPEC,exp,gain,dt,steps,blocks,event_step_ms=bin_ms)
+E   TypeError: ExposureSchedule.__init__() got an unexpected keyword argument 'event_step_ms'
+___________ test_identity_is_driven_by_the_actual_spatial_event_list ___________
+tests/unit/test_full_network_event_clock.py:152: in test_identity_is_driven_by_the_actual_spatial_event_list
+    x=fingerprint()
+tests/unit/test_full_network_event_clock.py:151: in fingerprint
+    return isolated(.025,**kw)[1].receipt()["event_clock"]["physical_event_sha256"]
+tests/unit/test_full_network_event_clock.py:32: in isolated
+    schedule=ExposureSchedule(SPEC,exp,gain,dt,steps,blocks,event_step_ms=bin_ms)
+E   TypeError: ExposureSchedule.__init__() got an unexpected keyword argument 'event_step_ms'
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_event_clock.py::test_absolute_arrival_times_and_peaks_on_three_neural_grids[exp0-0.1]
+FAILED tests/unit/test_full_network_event_clock.py::test_absolute_arrival_times_and_peaks_on_three_neural_grids[exp0-0.5]
+FAILED tests/unit/test_full_network_event_clock.py::test_absolute_arrival_times_and_peaks_on_three_neural_grids[exp0-1.0]
+FAILED tests/unit/test_full_network_event_clock.py::test_absolute_arrival_times_and_peaks_on_three_neural_grids[exp0-2.0]
+FAILED tests/unit/test_full_network_event_clock.py::test_absolute_arrival_times_and_peaks_on_three_neural_grids[exp1-0.1]
+FAILED tests/unit/test_full_network_event_clock.py::test_absolute_arrival_times_and_peaks_on_three_neural_grids[exp1-0.5]
+FAILED tests/unit/test_full_network_event_clock.py::test_absolute_arrival_times_and_peaks_on_three_neural_grids[exp1-1.0]
+FAILED tests/unit/test_full_network_event_clock.py::test_absolute_arrival_times_and_peaks_on_three_neural_grids[exp1-2.0]
+FAILED tests/unit/test_full_network_event_clock.py::test_absolute_arrival_times_and_peaks_on_three_neural_grids[exp2-0.1]
+FAILED tests/unit/test_full_network_event_clock.py::test_absolute_arrival_times_and_peaks_on_three_neural_grids[exp2-0.5]
+FAILED tests/unit/test_full_network_event_clock.py::test_absolute_arrival_times_and_peaks_on_three_neural_grids[exp2-1.0]
+FAILED tests/unit/test_full_network_event_clock.py::test_absolute_arrival_times_and_peaks_on_three_neural_grids[exp2-2.0]
+FAILED tests/unit/test_full_network_event_clock.py::test_bad_clock_fails_before_backend[True]
+FAILED tests/unit/test_full_network_event_clock.py::test_bad_clock_fails_before_backend[.1]
+FAILED tests/unit/test_full_network_event_clock.py::test_bad_clock_fails_before_backend[0]
+FAILED tests/unit/test_full_network_event_clock.py::test_bad_clock_fails_before_backend[-0.1]
+FAILED tests/unit/test_full_network_event_clock.py::test_bad_clock_fails_before_backend[nan]
+FAILED tests/unit/test_full_network_event_clock.py::test_bad_clock_fails_before_backend[inf]
+FAILED tests/unit/test_full_network_event_clock.py::test_bad_clock_fails_before_backend[0.01]
+FAILED tests/unit/test_full_network_event_clock.py::test_bad_clock_fails_before_backend[0.07]
+FAILED tests/unit/test_full_network_event_clock.py::test_bad_clock_fails_before_backend[0.15]
+FAILED tests/unit/test_full_network_event_clock.py::test_bad_clock_fails_before_backend[0.6]
+FAILED tests/unit/test_full_network_event_clock.py::test_bad_clock_fails_before_backend[0.1000000000000001]
+FAILED tests/unit/test_full_network_event_clock.py::test_clock_requires_an_exposure_and_zero_gain_is_not_a_pulse
+FAILED tests/unit/test_full_network_event_clock.py::test_unset_and_equal_event_steps_preserve_every_native_field[euler-0.1]
+FAILED tests/unit/test_full_network_event_clock.py::test_unset_and_equal_event_steps_preserve_every_native_field[euler-0.05]
+FAILED tests/unit/test_full_network_event_clock.py::test_unset_and_equal_event_steps_preserve_every_native_field[euler-0.025]
+FAILED tests/unit/test_full_network_event_clock.py::test_unset_and_equal_event_steps_preserve_every_native_field[exponential_midpoint-0.1]
+FAILED tests/unit/test_full_network_event_clock.py::test_unset_and_equal_event_steps_preserve_every_native_field[exponential_midpoint-0.05]
+FAILED tests/unit/test_full_network_event_clock.py::test_unset_and_equal_event_steps_preserve_every_native_field[exponential_midpoint-0.025]
+FAILED tests/unit/test_full_network_event_clock.py::test_actual_isolated_alpha_and_boundaries[euler]
+FAILED tests/unit/test_full_network_event_clock.py::test_actual_isolated_alpha_and_boundaries[exponential_midpoint]
+FAILED tests/unit/test_full_network_event_clock.py::test_changed_native_call_rejected_on_coarse_event_clock[early]
+FAILED tests/unit/test_full_network_event_clock.py::test_changed_native_call_rejected_on_coarse_event_clock[late]
+FAILED tests/unit/test_full_network_event_clock.py::test_changed_native_call_rejected_on_coarse_event_clock[weight]
+FAILED tests/unit/test_full_network_event_clock.py::test_changed_native_call_rejected_on_coarse_event_clock[port]
+FAILED tests/unit/test_full_network_event_clock.py::test_changed_native_call_rejected_on_coarse_event_clock[target]
+FAILED tests/unit/test_full_network_event_clock.py::test_history_cannot_be_relabelled[stride]
+FAILED tests/unit/test_full_network_event_clock.py::test_history_cannot_be_relabelled[peak]
+FAILED tests/unit/test_full_network_event_clock.py::test_history_cannot_be_relabelled[tick]
+FAILED tests/unit/test_full_network_event_clock.py::test_identity_is_driven_by_the_actual_spatial_event_list
+41 failed in 5.87s
