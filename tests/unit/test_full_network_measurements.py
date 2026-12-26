@@ -290,3 +290,23 @@ def test_full_ledger_preserves_subslot_and_pause_decisions(tmp_path,times,long):
     r,files=fixture(tmp_path,mutate=edit)
     score=unblind(tmp_path,r,files,freeze(tmp_path,r))["endpoints"]
     assert [row["observed"] for row in score["long_pause_fraction"]["animals"]]==[long,long]
+
+
+@pytest.mark.parametrize("case",["long","truncated","nan","same_slot","text","nested","bad_token"])
+def test_large_json_values_still_must_be_a_spike_train(tmp_path,case):
+    text={"long":"10,20,30","truncated":"10,20,","nan":"10,NaN,30","same_slot":"10,10,30",
+          "text":'10,"20",30',"nested":"10,[20],30","bad_token":"10,2.0.0,30"}[case]
+    def edit(i,row):
+        row.update(spike_times_ms_json="["+" "*140000+text+"]")
+    reg, files=fixture(tmp_path,specs=[("one","cell",[10,20,30])],mutate=edit)
+    token=freeze(tmp_path,reg)
+    if case=="long":
+        score=unblind(tmp_path,reg,files,token)
+        assert score["endpoints"]["firing_rate_hz"]["animals"][0]["observed"]==3
+        assert score["measurement"]["csv_schema"]=="spike-train-csv/2"
+    else:
+        with pytest.raises(ValueError):
+            unblind(tmp_path,reg,files,token)
+        assert (tmp_path/"ledger"/"held_out.failed.json").exists()
+    with pytest.raises(ValueError):
+        unblind(tmp_path,reg,files,token)
