@@ -84,7 +84,7 @@ def draw(points):
              ("全窗  随积分步","全窗  固定 100 μs","尾窗  随积分步","尾窗  固定 100 μs"))):
         style.label(fig,pos,.855,style.MARKERS[j],style.COLORS[j],label)
     spec = (("a","直接输入   /   225 个单元",(-10,30),[-10,0,10,20,30],"尖峰数差"),
-            ("b","直接输入   /   外侧核至右侧 VL",(-20,100),[-20,0,20,40,60,80,100],"到达的正权接触数差"),
+            ("b","直接输入   /   外侧核至右侧 VL",(-20,160),[-20,0,40,80,120,160],"到达的正权接触数差"),
             ("c","MF 输入   /   各设置内两窗共同单元",(-14,8),[-12,-8,-4,0,4,8],"ISI CV 差 × 1000"),
             ("d","MF 输入   /   两时钟及六格共同单元",(-14,8),[-12,-8,-4,0,4,8],"ISI CV 差 × 1000"))
     for ax,(letter,title,limits,ticks,caption) in zip(axes,spec):
@@ -100,7 +100,12 @@ def draw(points):
             ax.axhline(i+.5,c="#DFE8EC",lw=.4,zorder=0)
         for p in marks:
             j = p["style"]
-            style.dot(ax,p["x"],p["row"]+(j-1.5)*.206,j,3.25)
+            y = p["row"]+(j-1.5)*.22
+            x0,y0 = ax.transAxes.inverted().transform(ax.transData.transform((p["x"],y)))
+            # Bound the 2.85 pt markers, including the miter stroke of the diamond.
+            margin = min(min(x0,1-x0)*ax.bbox.width,min(y0,1-y0)*ax.bbox.height)*72/fig.dpi
+            require(margin>2.55, f"point clipped or too close to edge on panel {letter}: {p}")
+            style.dot(ax,p["x"],y,j,2.85)
     plate.text(fig,.046,.120,"欧为欧拉，指为指数中点，行内数字为积分步长 (μs)。100 μs 的两种排程共用同一记录。",6.6,color=plate.INK)
     plate.text(fig,.046,.090,"全窗 (2000, 2180] ms，尾窗 (2120.5, 2180] ms。接触到达按左闭右开计，两个细步欧拉假刺激仅有历史尖峰。",6.55)
     plate.text(fig,.046,.060,"MF 为苔藓纤维输入。n 为双方均至少 3 峰的单元数。各格内 CV 差均由正转负，统一到 43 个单元后有两格未反向。",6.55)

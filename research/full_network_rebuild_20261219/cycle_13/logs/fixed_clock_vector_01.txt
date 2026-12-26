@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/check_network_fixed_clock_figure.py", line 221, in <module>
+    raise SystemExit(main(fresh(args.output),args.version,args.figure_pin,args.ink_pin))
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/check_network_fixed_clock_figure.py", line 198, in main
+    panels,gaps=evaluate(svg,expected)
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/check_network_fixed_clock_figure.py", line 114, in evaluate
+    panels[panel]=coords.measure(ax,(labels[panel],values[panel]),False)
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/check_network_evidence_figures.py", line 164, in measure
+    check(low<y<high and min(xs)<=x<=max(xs),"point outside chart")
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/check_network_evidence_figures.py", line 34, in check
+    raise ValueError(detail)
+ValueError: point outside chart
