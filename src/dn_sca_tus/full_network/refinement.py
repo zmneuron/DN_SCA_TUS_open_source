@@ -11,7 +11,7 @@ from itertools import product
 
 import numpy as np
 
-from .endpoints import STATES, effects, reduce_cells
+from .contrast_math import BASIS, STATES, cell_effects
 from .spec import finite
 
 CONTRASTS = ("delta_input", "delta_intrinsic", "delta_total", "interaction")
@@ -87,7 +87,7 @@ def matched_refinement(grid, groups):
             for group, pool in groups.items():
                 ids = np.asarray(pool)
                 common = ids[mask[ids]]
-                fields = dict(scope=scope,population=group,metric=metric,n_cells=len(ids),
+                fields = dict(scope=scope,population=group,metric=metric,contrast_basis=BASIS,n_cells=len(ids),
                               n_common=len(common),gid_sha256=sha256(common.astype("<i4").tobytes()).hexdigest())
                 rows = []
                 for method in methods:
@@ -96,9 +96,8 @@ def matched_refinement(grid, groups):
                         table = grid[method,h]
                         row = dict(fields,solver=method,dt_ms=h)
                         if len(common):
-                            raw = {s:reduce_cells(metric,table[s][metric][common]) for s in STATES}
-                            res = effects(raw)
-                            row.update(raw, **{k:res[k] for k in CONTRASTS})
+                            res = cell_effects(metric,{s:table[s][metric][common] for s in STATES})
+                            row.update(res["readouts"], **{k:res[k] for k in CONTRASTS})
                         else:
                             row.update(dict.fromkeys((*STATES,*CONTRASTS)))
                         for k in CONTRASTS:

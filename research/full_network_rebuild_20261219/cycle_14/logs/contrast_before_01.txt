@@ -1,0 +1,240 @@
+...................F..FF..FFFFFFFFFFFFFFFFFFFFFFFFFF.F.F                 [100%]
+=================================== FAILURES ===================================
+_________________ test_scalar_sign_and_rounded_closure[terms3] _________________
+tests/unit/test_full_network_contrast_math.py:64: in test_scalar_sign_and_rounded_closure
+    check(out, tuple(Fraction(float(x)) for x in terms))
+tests/unit/test_full_network_contrast_math.py:35: in check
+    assert type(out[k]) is float and out[k] == v, k
+E   AssertionError: interaction
+E   assert (<class 'float'> is float and 0.0 == -1.1102230246251565e-16)
+E    +  where <class 'float'> = type(0.0)
+_________________ test_scalar_sign_and_rounded_closure[terms6] _________________
+tests/unit/test_full_network_contrast_math.py:64: in test_scalar_sign_and_rounded_closure
+    check(out, tuple(Fraction(float(x)) for x in terms))
+tests/unit/test_full_network_contrast_math.py:40: in check
+    assert out["closure_error"] == float(t - x - y - i)
+E   assert -inf == 0.0
+E    +  where 0.0 = float((((Fraction(1797693134862315708145274237317043567980705675258449965989174768031572607800285387605895586327668781715404589...4075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368, 1) - Fraction(1797693134862315708145274237317043567980705675258449965989174768031572607800285387605895586327668781715404589...4075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368, 1)) - Fraction(1797693134862315708145274237317043567980705675258449965989174768031572607800285387605895586327668781715404589...4075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368, 1)) - Fraction(-179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458...4075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368, 1)))
+_________________ test_scalar_sign_and_rounded_closure[terms7] _________________
+tests/unit/test_full_network_contrast_math.py:64: in test_scalar_sign_and_rounded_closure
+    check(out, tuple(Fraction(float(x)) for x in terms))
+tests/unit/test_full_network_contrast_math.py:40: in check
+    assert out["closure_error"] == float(t - x - y - i)
+E   assert inf == 0.0
+E    +  where 0.0 = float((((Fraction(-179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458...4075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368, 1) - Fraction(-179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458...4075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368, 1)) - Fraction(-179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458...4075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368, 1)) - Fraction(1797693134862315708145274237317043567980705675258449965989174768031572607800285387605895586327668781715404589...4075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368, 1)))
+________________ test_scalar_sign_and_rounded_closure[terms10] _________________
+tests/unit/test_full_network_contrast_math.py:64: in test_scalar_sign_and_rounded_closure
+    check(out, tuple(Fraction(float(x)) for x in terms))
+tests/unit/test_full_network_contrast_math.py:35: in check
+    assert type(out[k]) is float and out[k] == v, k
+E   AssertionError: interaction
+E   assert (<class 'float'> is float and -0.125 == -0.09999999999999987)
+E    +  where <class 'float'> = type(-0.125)
+________________ test_scalar_sign_and_rounded_closure[terms11] _________________
+tests/unit/test_full_network_contrast_math.py:64: in test_scalar_sign_and_rounded_closure
+    check(out, tuple(Fraction(float(x)) for x in terms))
+tests/unit/test_full_network_contrast_math.py:35: in check
+    assert type(out[k]) is float and out[k] == v, k
+E   AssertionError: delta_input
+E   assert (<class 'numpy.float32'> is float)
+E    +  where <class 'numpy.float32'> = type(0.0)
+________________ test_scalar_sign_and_rounded_closure[terms12] _________________
+tests/unit/test_full_network_contrast_math.py:64: in test_scalar_sign_and_rounded_closure
+    check(out, tuple(Fraction(float(x)) for x in terms))
+tests/unit/test_full_network_contrast_math.py:35: in check
+    assert type(out[k]) is float and out[k] == v, k
+E   AssertionError: delta_input
+E   assert (<class 'numpy.uint32'> is float)
+E    +  where <class 'numpy.uint32'> = type(4294967294)
+________________ test_scalar_sign_and_rounded_closure[terms13] _________________
+tests/unit/test_full_network_contrast_math.py:64: in test_scalar_sign_and_rounded_closure
+    check(out, tuple(Fraction(float(x)) for x in terms))
+tests/unit/test_full_network_contrast_math.py:35: in check
+    assert type(out[k]) is float and out[k] == v, k
+E   AssertionError: delta_input
+E   assert (<class 'numpy.int8'> is float)
+E    +  where <class 'numpy.int8'> = type(127)
+______________ test_non_scalar_nonfinite_and_lossy_rejected[True] ______________
+tests/unit/test_full_network_contrast_math.py:71: in test_non_scalar_nonfinite_and_lossy_rejected
+    with pytest.raises((ValueError, FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_______________ test_non_scalar_nonfinite_and_lossy_rejected[v1] _______________
+tests/unit/test_full_network_contrast_math.py:71: in test_non_scalar_nonfinite_and_lossy_rejected
+    with pytest.raises((ValueError, FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_______________ test_non_scalar_nonfinite_and_lossy_rejected[v2] _______________
+tests/unit/test_full_network_contrast_math.py:71: in test_non_scalar_nonfinite_and_lossy_rejected
+    with pytest.raises((ValueError, FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_______________ test_non_scalar_nonfinite_and_lossy_rejected[v3] _______________
+tests/unit/test_full_network_contrast_math.py:71: in test_non_scalar_nonfinite_and_lossy_rejected
+    with pytest.raises((ValueError, FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_______________ test_non_scalar_nonfinite_and_lossy_rejected[v4] _______________
+tests/unit/test_full_network_contrast_math.py:71: in test_non_scalar_nonfinite_and_lossy_rejected
+    with pytest.raises((ValueError, FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+______________ test_non_scalar_nonfinite_and_lossy_rejected[-inf] ______________
+tests/unit/test_full_network_contrast_math.py:71: in test_non_scalar_nonfinite_and_lossy_rejected
+    with pytest.raises((ValueError, FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+______________ test_non_scalar_nonfinite_and_lossy_rejected[inf] _______________
+tests/unit/test_full_network_contrast_math.py:71: in test_non_scalar_nonfinite_and_lossy_rejected
+    with pytest.raises((ValueError, FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_______________ test_non_scalar_nonfinite_and_lossy_rejected[1] ________________
+tests/unit/test_full_network_contrast_math.py:72: in test_non_scalar_nonfinite_and_lossy_rejected
+    effects(dict(DD=1., UD=1., DU=v, UU=1.))
+src/dn_sca_tus/full_network/endpoints.py:129: in effects
+    effect=dict(delta_input=ud-dd,delta_intrinsic=du-dd,delta_total=uu-dd,
+E   TypeError: unsupported operand type(s) for -: 'str' and 'float'
+______________ test_non_scalar_nonfinite_and_lossy_rejected[None] ______________
+tests/unit/test_full_network_contrast_math.py:72: in test_non_scalar_nonfinite_and_lossy_rejected
+    effects(dict(DD=1., UD=1., DU=v, UU=1.))
+src/dn_sca_tus/full_network/endpoints.py:129: in effects
+    effect=dict(delta_input=ud-dd,delta_intrinsic=du-dd,delta_total=uu-dd,
+E   TypeError: unsupported operand type(s) for -: 'NoneType' and 'float'
+________ test_non_scalar_nonfinite_and_lossy_rejected[9007199254740993] ________
+tests/unit/test_full_network_contrast_math.py:71: in test_non_scalar_nonfinite_and_lossy_rejected
+    with pytest.raises((ValueError, FloatingPointError)):
+E   Failed: DID NOT RAISE (<class 'ValueError'>, <class 'FloatingPointError'>)
+_________________________ test_exactly_four_states[v0] _________________________
+tests/unit/test_full_network_contrast_math.py:78: in test_exactly_four_states
+    effects(v)
+src/dn_sca_tus/full_network/endpoints.py:128: in effects
+    dd,ud,du,uu=(values[k] for k in STATES)
+src/dn_sca_tus/full_network/endpoints.py:128: in <genexpr>
+    dd,ud,du,uu=(values[k] for k in STATES)
+E   KeyError: 'DU'
+_________________________ test_exactly_four_states[v1] _________________________
+tests/unit/test_full_network_contrast_math.py:77: in test_exactly_four_states
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________ test_unrepresentable_contrast_never_becomes_missing[terms0] __________
+tests/unit/test_full_network_contrast_math.py:83: in test_unrepresentable_contrast_never_becomes_missing
+    with pytest.raises(FloatingPointError):
+E   Failed: DID NOT RAISE <class 'FloatingPointError'>
+_________ test_unrepresentable_contrast_never_becomes_missing[terms1] __________
+tests/unit/test_full_network_contrast_math.py:83: in test_unrepresentable_contrast_never_becomes_missing
+    with pytest.raises(FloatingPointError):
+E   Failed: DID NOT RAISE <class 'FloatingPointError'>
+_______ test_effects_use_cell_values_before_population_rounding[terms0] ________
+tests/unit/test_full_network_contrast_math.py:102: in test_effects_use_cell_values_before_population_rounding
+    check(group[scope],expected)
+tests/unit/test_full_network_contrast_math.py:35: in check
+    assert type(out[k]) is float and out[k] == v, k
+E   AssertionError: delta_input
+E   assert (<class 'float'> is float and 0.0 == 1.1102230246251565e-16)
+E    +  where <class 'float'> = type(0.0)
+_______ test_effects_use_cell_values_before_population_rounding[terms1] ________
+tests/unit/test_full_network_contrast_math.py:102: in test_effects_use_cell_values_before_population_rounding
+    check(group[scope],expected)
+tests/unit/test_full_network_contrast_math.py:35: in check
+    assert type(out[k]) is float and out[k] == v, k
+E   AssertionError: delta_total
+E   assert (<class 'float'> is float and 0.0 == 1.1102230246251565e-16)
+E    +  where <class 'float'> = type(0.0)
+_______ test_effects_use_cell_values_before_population_rounding[terms2] ________
+tests/unit/test_full_network_contrast_math.py:102: in test_effects_use_cell_values_before_population_rounding
+    check(group[scope],expected)
+tests/unit/test_full_network_contrast_math.py:35: in check
+    assert type(out[k]) is float and out[k] == v, k
+E   AssertionError: delta_total
+E   assert (<class 'float'> is float and 0.0 == -1.1102230246251565e-16)
+E    +  where <class 'float'> = type(0.0)
+_______ test_effects_use_cell_values_before_population_rounding[terms3] ________
+tests/unit/test_full_network_contrast_math.py:102: in test_effects_use_cell_values_before_population_rounding
+    check(group[scope],expected)
+tests/unit/test_full_network_contrast_math.py:35: in check
+    assert type(out[k]) is float and out[k] == v, k
+E   AssertionError: delta_input
+E   assert (<class 'float'> is float and 0.0 == -5.551115123125783e-17)
+E    +  where <class 'float'> = type(0.0)
+_______ test_effects_use_cell_values_before_population_rounding[terms4] ________
+tests/unit/test_full_network_contrast_math.py:102: in test_effects_use_cell_values_before_population_rounding
+    check(group[scope],expected)
+tests/unit/test_full_network_contrast_math.py:35: in check
+    assert type(out[k]) is float and out[k] == v, k
+E   AssertionError: delta_intrinsic
+E   assert (<class 'float'> is float and 0.0 == -5.551115123125783e-17)
+E    +  where <class 'float'> = type(0.0)
+_______________ test_true_nonzero_lost_by_division_fails_closed ________________
+tests/unit/test_full_network_contrast_math.py:121: in test_true_nonzero_lost_by_division_fails_closed
+    with pytest.raises(FloatingPointError):
+E   Failed: DID NOT RAISE <class 'FloatingPointError'>
+_________ test_integer_counts_are_sums_and_any_other_measure_is_a_mean _________
+tests/unit/test_full_network_contrast_math.py:129: in test_integer_counts_are_sums_and_any_other_measure_is_a_mean
+    assert out["current"]["all"]["readouts"]["UD"] == BIG
+E   assert inf == 1.7976931348623157e+308
+_____________ test_roster_permutation_does_not_change_signed_sums ______________
+tests/unit/test_full_network_contrast_math.py:137: in test_roster_permutation_does_not_change_signed_sums
+    assert set(scope["readouts"].values()) == {.6}
+E   assert {0.0, 0.2, 0.4} == {0.6}
+E     
+E     Extra items in the left set:
+E     0.4
+E     0.0
+E     0.2
+E     Extra items in the right set:
+E     0.6
+E     Use -v to get more diff
+___ test_copied_event_axis_never_generates_an_interaction_or_reversal[11-1] ____
+tests/unit/test_full_network_contrast_math.py:164: in test_copied_event_axis_never_generates_an_interaction_or_reversal
+    assert screens["includes_exact_zero"] and screens["has_missing"] == (high<31)
+E   assert (False)
+___ test_copied_event_axis_never_generates_an_interaction_or_reversal[31-1] ____
+tests/unit/test_full_network_contrast_math.py:162: in test_copied_event_axis_never_generates_an_interaction_or_reversal
+    assert not screens["threshold_reversal_in_any_setting"]
+E   assert not True
+=============================== warnings summary ===============================
+tests/unit/test_full_network_contrast_math.py::test_scalar_sign_and_rounded_closure[terms12]
+tests/unit/test_full_network_contrast_math.py::test_scalar_sign_and_rounded_closure[terms13]
+  /root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/endpoints.py:129: RuntimeWarning: overflow encountered in scalar subtract
+    effect=dict(delta_input=ud-dd,delta_intrinsic=du-dd,delta_total=uu-dd,
+
+tests/unit/test_full_network_contrast_math.py::test_scalar_sign_and_rounded_closure[terms12]
+  /root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/endpoints.py:131: RuntimeWarning: overflow encountered in scalar add
+    gap=effect["delta_total"]-(effect["delta_input"]+effect["delta_intrinsic"]+effect["interaction"])
+
+tests/unit/test_full_network_contrast_math.py::test_scalar_sign_and_rounded_closure[terms13]
+  /root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/endpoints.py:130: RuntimeWarning: overflow encountered in scalar add
+    interaction=uu-ud-du+dd)
+
+tests/unit/test_full_network_contrast_math.py::test_integer_counts_are_sums_and_any_other_measure_is_a_mean
+  /root/.cache/dn-sca-tus-arm64/lib/python3.10/site-packages/numpy/core/_methods.py:118: RuntimeWarning: overflow encountered in reduce
+    ret = umr_sum(arr, axis, dtype, out, keepdims, where=where)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/unit/test_full_network_contrast_math.py::test_scalar_sign_and_rounded_closure[terms3]
+FAILED tests/unit/test_full_network_contrast_math.py::test_scalar_sign_and_rounded_closure[terms6]
+FAILED tests/unit/test_full_network_contrast_math.py::test_scalar_sign_and_rounded_closure[terms7]
+FAILED tests/unit/test_full_network_contrast_math.py::test_scalar_sign_and_rounded_closure[terms10]
+FAILED tests/unit/test_full_network_contrast_math.py::test_scalar_sign_and_rounded_closure[terms11]
+FAILED tests/unit/test_full_network_contrast_math.py::test_scalar_sign_and_rounded_closure[terms12]
+FAILED tests/unit/test_full_network_contrast_math.py::test_scalar_sign_and_rounded_closure[terms13]
+FAILED tests/unit/test_full_network_contrast_math.py::test_non_scalar_nonfinite_and_lossy_rejected[True]
+FAILED tests/unit/test_full_network_contrast_math.py::test_non_scalar_nonfinite_and_lossy_rejected[v1]
+FAILED tests/unit/test_full_network_contrast_math.py::test_non_scalar_nonfinite_and_lossy_rejected[v2]
+FAILED tests/unit/test_full_network_contrast_math.py::test_non_scalar_nonfinite_and_lossy_rejected[v3]
+FAILED tests/unit/test_full_network_contrast_math.py::test_non_scalar_nonfinite_and_lossy_rejected[v4]
+FAILED tests/unit/test_full_network_contrast_math.py::test_non_scalar_nonfinite_and_lossy_rejected[-inf]
+FAILED tests/unit/test_full_network_contrast_math.py::test_non_scalar_nonfinite_and_lossy_rejected[inf]
+FAILED tests/unit/test_full_network_contrast_math.py::test_non_scalar_nonfinite_and_lossy_rejected[1]
+FAILED tests/unit/test_full_network_contrast_math.py::test_non_scalar_nonfinite_and_lossy_rejected[None]
+FAILED tests/unit/test_full_network_contrast_math.py::test_non_scalar_nonfinite_and_lossy_rejected[9007199254740993]
+FAILED tests/unit/test_full_network_contrast_math.py::test_exactly_four_states[v0]
+FAILED tests/unit/test_full_network_contrast_math.py::test_exactly_four_states[v1]
+FAILED tests/unit/test_full_network_contrast_math.py::test_unrepresentable_contrast_never_becomes_missing[terms0]
+FAILED tests/unit/test_full_network_contrast_math.py::test_unrepresentable_contrast_never_becomes_missing[terms1]
+FAILED tests/unit/test_full_network_contrast_math.py::test_effects_use_cell_values_before_population_rounding[terms0]
+FAILED tests/unit/test_full_network_contrast_math.py::test_effects_use_cell_values_before_population_rounding[terms1]
+FAILED tests/unit/test_full_network_contrast_math.py::test_effects_use_cell_values_before_population_rounding[terms2]
+FAILED tests/unit/test_full_network_contrast_math.py::test_effects_use_cell_values_before_population_rounding[terms3]
+FAILED tests/unit/test_full_network_contrast_math.py::test_effects_use_cell_values_before_population_rounding[terms4]
+FAILED tests/unit/test_full_network_contrast_math.py::test_true_nonzero_lost_by_division_fails_closed
+FAILED tests/unit/test_full_network_contrast_math.py::test_integer_counts_are_sums_and_any_other_measure_is_a_mean
+FAILED tests/unit/test_full_network_contrast_math.py::test_roster_permutation_does_not_change_signed_sums
+FAILED tests/unit/test_full_network_contrast_math.py::test_copied_event_axis_never_generates_an_interaction_or_reversal[11-1]
+FAILED tests/unit/test_full_network_contrast_math.py::test_copied_event_axis_never_generates_an_interaction_or_reversal[31-1]
+31 failed, 25 passed, 5 warnings in 1.27s

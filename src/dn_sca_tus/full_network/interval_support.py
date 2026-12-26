@@ -11,7 +11,7 @@ from hashlib import sha256
 
 import numpy as np
 
-from .endpoints import STATES, effects
+from .contrast_math import BASIS, STATES, cell_effects
 from .refinement import CONTRASTS
 from .spec import finite
 
@@ -87,9 +87,8 @@ def _level(grid, settings, pool, available, threshold):
         row = {"solver":m, "dt_ms":float(h)}
         for key in METRICS:
             if len(chosen):
-                means = {s:float(np.mean(grid[m,h][s][key][chosen])) for s in STATES}
-                effect = effects(means)
-                row[key] = {**means, **{k:effect[k] for k in CONTRASTS}}
+                effect = cell_effects(key, {s:grid[m,h][s][key][chosen] for s in STATES})
+                row[key] = {**effect["readouts"], **{k:effect[k] for k in CONTRASTS}}
             else:
                 row[key] = dict.fromkeys((*STATES,*CONTRASTS))
         rows.append(row)
@@ -117,8 +116,8 @@ def interval_support(grid, groups):
 
     grid[(solver, dt_ms)][state] contains the cell_endpoints vectors. For each
     threshold, a GID must have the required count in every supplied setting and
-    state. No interval truncation is performed. Signs are raw floating signs,
-    without a significance test or effect threshold.
+    state. No interval truncation is performed. Signs use differences before
+    rounding the population means, without a significance test or dead band.
     """
     roster = _roster(groups)
     settings = _settings(grid, len(roster["total"]))
@@ -130,7 +129,7 @@ def interval_support(grid, groups):
         summaries = {metric:{effect:_screen(levels,metric,effect) for effect in CONTRASTS}
                      for metric in METRICS}
         populations[name] = dict(n_cells=len(ids),levels=levels,screens=summaries)
-    return dict(schema="engineering-interval-support/1",
+    return dict(schema="engineering-interval-support/2",contrast_basis=BASIS,
                 scope="within_one_setting" if len(settings)==1 else "across_settings_and_states",
                 minimum_spikes=list(THRESHOLDS), mathematical_minimum=3, settings=len(settings),
                 state_rule="available_by_state intersects settings; common then intersects all states",

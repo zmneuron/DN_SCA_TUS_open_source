@@ -13,6 +13,7 @@ from typing import Mapping
 
 import numpy as np
 
+from .contrast_math import BASIS
 from .runner import FullNetworkRunner, DiseaseProfile
 from .endpoints import SPIKE_METRICS, cell_endpoints, decompose_cells, roster, summarize_cells
 from .spec import FullNetworkManifest
@@ -118,7 +119,8 @@ def describe_readout(decompositions, population, metric, sample, n_cells):
     by_state = group["all"]["n"]
     aligned = all(n == common["n"] for n in by_state.values())
     selected = dict.fromkeys(by_state, common["n"]) if sample == "common" else dict(by_state)
-    return dict(schema="four-state-readout/2", population=population, metric=metric, sample=sample,
+    return dict(schema="four-state-readout/3", contrast_basis=BASIS,
+                population=population, metric=metric, sample=sample,
                 n_cells=n_cells, state_denominators=by_state, selected_denominators=selected,
                 n_common=common["n"], common_gid_sha256=common["gid_sha256"],
                 same_available_gids=aligned,
@@ -159,8 +161,9 @@ def four_network_exchange_raw(
     ``DD=F(S_D,M_D)``, ``UD=F(S_U,M_D)``, ``DU=F(S_D,M_U)`` and
     ``UU=F(S_U,M_U)``. Supported readouts are total or population-level
     ``spike_count``, ``firing_rate_hz``, ``isi_cv``, ``cv2`` and
-    ``long_pause_fraction``. The algebra is exact for finite readouts and does
-    not imply causal identification. The headline uses the four-way
+    ``long_pause_fraction``. Each contrast is rounded after exact reduction
+    of represented cell values. Displayed means may already have rounded
+    away a small difference. The headline uses the four-way
     intersection for the selected population within this setting. Specify
     readout_sample="all" to reproduce the legacy state-wise estimates. Both
     remain available under decompositions even when the intersection is empty.

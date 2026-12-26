@@ -7,11 +7,11 @@ from typing import Mapping
 
 import numpy as np
 
+from .contrast_math import STATES, cell_effects, effects as effects, reduce_cells
 from .spec import finite
 
 SPIKE_METRICS = ("spike_count","firing_rate_hz","active_fraction","isi_cv","cv2",
                  "long_pause_fraction","long_pause_time_fraction")
-STATES = ("DD","UD","DU","UU")
 PAUSE_THRESHOLD_MS = 100
 
 
@@ -100,12 +100,6 @@ def cell_endpoints(raw: Mapping, start_ms: float=0., stop_ms: float | None=None)
             "long_pause_time_fraction":_divide(sums(gaps*long),accumulated,observable)}
 
 
-def reduce_cells(metric, values):
-    if not len(values):
-        return float("nan")
-    return float(np.sum(values)) if metric=="spike_count" else float(np.mean(values))
-
-
 def summarize_cells(cells, groups):
     summary={}
     for name,gids in groups.items():
@@ -121,17 +115,6 @@ def summarize_cells(cells, groups):
         row["n_silent"]=len(gids)-row["n_active"]
         summary[name]=row
     return summary
-
-
-def effects(values):
-    """Contrast-specific missingness. Keep signed quantities, without causal fractions."""
-    dd,ud,du,uu=(values[k] for k in STATES)
-    effect=dict(delta_input=ud-dd,delta_intrinsic=du-dd,delta_total=uu-dd,
-                interaction=uu-ud-du+dd)
-    gap=effect["delta_total"]-(effect["delta_input"]+effect["delta_intrinsic"]+effect["interaction"])
-    if np.isfinite(gap) and abs(gap)>1e-10:
-        raise ArithmeticError("four-state algebra failed")
-    return dict(readouts=values,**effect,closure_error=gap)
 
 
 def decompose_cells(by_state,groups):
@@ -151,8 +134,12 @@ def decompose_cells(by_state,groups):
         for pop,gids in groups.items():
             matched=gids[common[gids]]
             available={s:gids[mask[gids]] for s,mask in valid.items()}
-            a=effects({s:reduce_cells(metric,v[available[s]]) for s,v in arrays.items()})
-            b=effects({s:reduce_cells(metric,v[matched]) for s,v in arrays.items()})
+            a=cell_effects(metric,{s:v[available[s]] for s,v in arrays.items()})
+            if all(len(g) == len(matched) for g in available.values()):
+                # The intersection is a subset of every available roster.
+                b=dict(a,readouts=dict(a["readouts"]))
+            else:
+                b=cell_effects(metric,{s:v[matched] for s,v in arrays.items()})
             result[pop][metric]=dict(all=dict(a,n={s:len(g) for s,g in available.items()}),
                                      common=dict(b,n=len(matched),
                                           gid_sha256=sha256(matched.astype("<i4").tobytes()).hexdigest()))
