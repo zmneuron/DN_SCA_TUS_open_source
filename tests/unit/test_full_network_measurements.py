@@ -261,3 +261,32 @@ def test_literal_precision_at_the_pause_boundary(tmp_path,text,expected):
     score=unblind(tmp_path,r,files,freeze(tmp_path,r))
     assert score["endpoints"]["long_pause_fraction"]["animals"][0]["observed"]==expected
     assert score["endpoints"]["long_pause_time_fraction"]["animals"][0]["observed"]==pytest.approx(expected)
+
+
+@pytest.mark.parametrize("field,text", [
+    ("valid_duration_ms","1000.00000000001"), ("valid_duration_ms","999.999999999999999999"),
+    ("start_ms","1e-400"), ("stop_ms","1000.00000000000001"),
+    ("sampling_rate_hz","19999.99999999999999999999"), ("temperature_C","32.9999999999999999999"),
+    ("spike_times_ms_json","[1e-400,100,200]"),
+    ("spike_times_ms_json","[10."+"0"*76+"1,10.01,200]")])
+def test_acquisition_boundary_failure_spends_only_one_attempt(tmp_path,field,text):
+    def edit(i,row):
+        if i==0:
+            row[field]=text
+    r,files=fixture(tmp_path,mutate=edit)
+    key=freeze(tmp_path,r)
+    for _ in range(2):
+        with pytest.raises(ValueError):
+            unblind(tmp_path,r,files,key)
+    assert (tmp_path/"ledger"/"held_out.failed.json").is_file()
+
+
+@pytest.mark.parametrize("times,long", [
+    ("[10,110."+"0"*76+"1,210]",.5), ("[10,10."+"0"*76+"1,110]",0.)])
+def test_full_ledger_preserves_subslot_and_pause_decisions(tmp_path,times,long):
+    def edit(i,row):
+        row.update(start_ms="-0.00",stop_ms="1.0e3",sampling_rate_hz="2e4",
+                   valid_duration_ms="1000.0000",temperature_C="3.4e1",spike_times_ms_json=times)
+    r,files=fixture(tmp_path,mutate=edit)
+    score=unblind(tmp_path,r,files,freeze(tmp_path,r))["endpoints"]
+    assert [row["observed"] for row in score["long_pause_fraction"]["animals"]]==[long,long]
