@@ -4,7 +4,9 @@
 
 [平衡木盲标与试次接入](BEAM.md)单列了五份模板、时钟、可判后足步、失败记录和开发权限。不要把含组别的保管端文件交给观察员。
 
-[疾病资料、七种测量与放电策略配对](SUBTYPE.md)提供独立来源清单、训练单元去重、同制备检查及合成复算。旧版通用 intrinsic 标签的历史档案保持原样。
+[疾病资料、七种测量与放电策略配对](SUBTYPE.md)提供独立来源清单、训练单元去重、同制备检查及合成复算。旧版通用 intrinsic 标签的历史档案保持原样。`models/full_network/subtype_intake_v2.template.json` 是带身份 sidecar 的 metadata-only 版本化模板，只有在 sidecar 与样本、动物、分区、突触分量和原始哈希逐项一致时才进入 coordinator review。它不会激活疾病参数。
+
+[projection_identity.sidecar.template.json](projection_identity.sidecar.template.json)用于记录样本级细胞身份、突触两端身份、投射目标、确认方法和原始哈希。EPSC/IPSC 组件名称不能单独推断 MF、PC、local inhibitory 或 NO projection。命名投射身份缺少目标或确认方法时，接入合同直接拒绝。该 sidecar 只提供 metadata-only 审查接口，不会激活疾病参数或模型通路。
 
 ## 文件层次
 
@@ -103,3 +105,7 @@ python scripts/research/audit_network_detection.py --output "$out/bias"
 `spike-train-csv/2` 每份自发文件仅有一条完整记录，最后一列为平坦的 JSON 数字数组。数组内有逗号、回车或换行时，必须按 CSV 规则给整个数组加双引号。允许标准 JSON 空白，无需压缩记录。读取时先核对原文件的字节与摘要，长数组不受 Python 默认 CSV 单字段字符上限影响。程序仍需足够内存容纳整段记录。其他列仍按 CSV 解析器的字段上限检查。
 
 同一条件输入文件的多行时长、采样率、温度和非空钳压按精确十进制值比对，例如 `100` 与 `1e2` 表示相同的时长。全部样本标识、通道、计数、来源及其他元数据仍须一致。已消耗的评分机会不得因更换 CSV 解析版本重新开启。
+
+## 2026-12-28 共同轴质量门补充
+
+`full_network.clamp_quality.ClampQuality` 是 EPSC/IPSC 共同时间轴进入新 runner 前的独立质量门。每个真实组件必须提供 holding potential、liquid-junction potential、series resistance、compensation fraction、temperature、correction convention 以及 `quality_label=pass`。该收据只核对元数据和派生保持电位，不静默改写 pA 波形。`review`、`reject` 或缺失任一组件质量记录时，共同轴和 runner 都必须拒绝。现有 `clamp.rule.template.json` 的事件检测规则仍保持原合同，两者不能互相替代。

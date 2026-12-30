@@ -4,7 +4,7 @@
 
 [动态后端与来源](backend_inventory.json) · [四条件短程](smoke_receipts.json) · [假刺激四态及另列的激活对照](mechanism_exchange_receipt.json) · [回归](full_network_test_receipt.json) · [六张工程图](cycle_13/figure_index.md) · [日志](optimization_log.md) · [分版本清单](receipt_index.json)。本轮固定副本位于 [current_02](cycle_13/current_02/sha256.json)。入口版本 8703d614，回归源自 fcce7b60，两个版本对应的模型源码摘要相同。四态沿用原始结果，当前版本重跑四态数为 0，未得到真实生理或行为预测。
 
-短程的 [311 个数组](cycle_13/entry_compare_01/raw.csv)含 5,712,874 个值，均与第十二轮逐位相同。18 个案例共检查 900 个通路与案例组合，分全程、观测窗两列。旧 13,260 个模拟收据字段无改动。此处 18 个数值案例不能算作动物。每格相同输入的 H 与中性 D 逐数组一致。不同合成门间总峰数相同，在三个积分步下分别有 90、174、256 个时刻与地址组合仅在一侧出现。按原公开窗口，23 条通路有正到达，50 条为登记通路数。
+短程的 [311 个数组](cycle_13/entry_compare_01/raw.csv)含 5,712,874 个值，均与第十二轮逐位相同。20 个案例共检查 900 个通路与案例组合，分全程、观测窗两列。旧 13,260 个模拟收据字段无改动。此处 20 个数值案例不能算作动物。每格相同输入的 H 与中性 D 逐数组一致。不同合成门间总峰数相同，在三个积分步下分别有 90、174、256 个时刻与地址组合仅在一侧出现。按原公开窗口，23 条通路有正到达，50 条为登记通路数。
 
 **算术警示**　[历史联合分母](cycle_13/interaction_review_01/receipt.json)的符号及分母敏感性标志经有理数复核未变，图点 60 个未发现反号。对四态中 DD=UD 且 DU=UU 的两单元合成空效应，原版 CV2 [误报阈值反号](cycle_13/logs/interaction_pair_01.txt)。原算术不能普遍保证极小交互的符号正确。此处只登记现有结果及反例，修复和复验另记。历史抑制方向检验、旧 MF 端口 30 项失败及未通过的方向条件均保留。
 
@@ -42,7 +42,7 @@
 
 ## 输入历史、突触释放与量纲
 
-[软件读回与实跑](cycle_03/nest_release/release.json)覆盖 19 条化学通路。原 IO 电连接未在当前 C 实现中保留。以零权重地址记账不能视为电耦合测试。慢 MF 使用 100 ms 电导常数、500 ms 恢复时间，x₀ 为零。该初值使首发释放为零，参数依据是历史模拟器。独立重建与原生端口观察互相核对，[首种子分窗结果](cycle_03/ports_02/long_lat.csv)中 100–500 ms 与 2–5 s 的平均慢电导分别为 0.429 和 2.218 nS。[隔离 F–I](cycle_03/fi/fi.csv)与独立离散解完全相符，连续解在计数边界上有最多一个尖峰的差异。
+[软件读回与实跑](cycle_03/nest_release/release.json)覆盖 20 条化学通路。原 IO 电连接未在当前 C 实现中保留。以零权重地址记账不能视为电耦合测试。慢 MF 使用 100 ms 电导常数、500 ms 恢复时间，x₀ 为零。该初值使首发释放为零，参数依据是历史模拟器。独立重建与原生端口观察互相核对，[首种子分窗结果](cycle_03/ports_02/long_lat.csv)中 100–500 ms 与 2–5 s 的平均慢电导分别为 0.429 和 2.218 nS。[隔离 F–I](cycle_03/fi/fi.csv)与独立离散解完全相符，连续解在计数边界上有最多一个尖峰的差异。
 
 [带共同输入史的对照](cycle_03/history/contrasts.csv)将驱动延至第 2 秒。0.1 ms、五个计算种子、刺激后 (2.5,3] 秒，配对放电率差在 −0.044 到 +0.089 Hz 之间，配对 CV 差在 −0.00422 到 +0.00672 之间，CV 有效分母为 209–225。这些属于连续网络状态，不提供离体脑片的干预后记录。两种差值均变号，不能以此提出方向性结论。
 
@@ -203,7 +203,7 @@
 
 [入口复算](cycle_10/entry_check_01/receipt.json)确认旧门控的 12 条逐事件与第二轮一致。9 对相同输入的 H/D 全部数组相同。三格 H_sham 与 D_sham 全网尖峰为 1548、1539、1540，H_TUS 与 D_TUS 为 1550、1542、1543。新门控 320 Hz、开通比例 0.37、起点 0.0875 ms 时，末门于 19.99375 ms 闭合，每靶仍有一个末步待发，未纳入末步积分。全部数值用于合成工程回归。无真实声压、发放响应或疾病预测。
 
-[同一 GID 的逐峰核对](cycle_10/timing_pairs_01/comparisons.csv)显示，两种门控在三种网格下全程每个 GID 的峰数均相等，逐事件却有 90、174、256 个双边不匹配，涉及 45、87、128 个 GID，其中 Lat_E_L 有 36、67、95 个。容差 0.1 ms 时全部能配对。按计数或该容差配对无法在本批区分两种输入。未发现变化早于图上最短时延下界。全体短程运动池均没有峰。[旧有指令的对照](cycle_10/entry_check_01/motor.csv)包含 18 条有非零运动事件的轨迹，逐块延迟与截尾核对相符，尚无肌肉、身体和动物行为闭环。
+[同一 GID 的逐峰核对](cycle_10/timing_pairs_01/comparisons.csv)显示，两种门控在三种网格下全程每个 GID 的峰数均相等，逐事件却有 90、174、256 个双边不匹配，涉及 45、87、128 个 GID，其中 Lat_E_L 有 36、67、95 个。容差 0.1 ms 时全部能配对。按计数或该容差配对无法在本批区分两种输入。未发现变化早于图上最短时延下界。全体短程运动池均没有峰。[旧有指令的对照](cycle_10/entry_check_01/motor.csv)包含 20 条有非零运动事件的轨迹，逐块延迟与截尾核对相符，尚无肌肉、身体和动物行为闭环。
 
 [本轮工程回归](cycle_10/regression_01/pytest.txt)在 c81dcc65 上通过 1,133 项。历史 12 份资产可复核，旧 PC 抑制符号判据仍失败。测试套件的成功不能抵消该失败。维护入口的[组装来源](cycle_10/current_01/receipt.json)与[索引破坏检查](cycle_10/logs/index_checks_01.txt)均已保留。
 
@@ -327,7 +327,7 @@
 
 [六格结果](cycle_13/route_grid_check_01/patterns.csv)中，直接臂相对假刺激的 180 ms Lat_E_L 计数差均为正（+14 至 +26），59.5 ms 尾窗从 −5 至 +14 不等。全窗正、尾窗负、尾窗到达正三项同时成立的仅 2/6。MF 臂两窗固定但随格变化的 84 至 91 个地址均产生 CV 差全窗正、尾窗负；所有格、两臂和两窗均可估的 43 个地址中只有 4/6 符合。两个反例分别在 Euler 0.025 ms 与指数中点 0.05 ms。方向复现不能由多数组合通过代替。两份早期 Euler 对照用历史截断，无对应原生回读，不能据同一段事件证明整个内核等价。网格同时改变门入队时刻和 2 s 预热史。
 
-[九臂投射复核](cycle_13/route_delay_peer/REPORT_zh.md)中仅 64/225 个外侧核兴奋性地址在这张固定图上投到 VL_R。直接臂相对假刺激在尾窗的投射源峰少 2 个、生成接触少 18 个、带入少 2 个、待发少 43 个，实到多 23 个。IO 甲与假刺激均为 1588 峰，GID 1669 最后一次到达从 2179.6 改为 2180.1 ms，独自解释 14 个接触移出窗口。CFA 两臂投射栅格完全相同，VL_R 自身逐事件对称差仍有 242 项，VL_R 另接收 IPN、CFA 和 TRN。36 对来自同一批九份模拟记录，不能当独立重复。
+[九臂投射复核](cycle_13/route_delay_peer/REPORT_zh.md)中仅 64/225 个外侧核兴奋性地址在这张固定图上投到 VL_R。直接臂相对假刺激在尾窗的投射源峰少 2 个、生成接触少 20 个、带入少 2 个、待发少 43 个，实到多 23 个。IO 甲与假刺激均为 1588 峰，GID 1669 最后一次到达从 2179.6 改为 2180.1 ms，独自解释 14 个接触移出窗口。CFA 两臂投射栅格完全相同，VL_R 自身逐事件对称差仍有 242 项，VL_R 另接收 IPN、CFA 和 TRN。36 对来自同一批九份模拟记录，不能当独立重复。
 
 ### 第十三轮 · 每次输出直接区分发放、到达与历史
 
@@ -366,3 +366,3381 @@
 在[第二实现](cycle_13/fixed_clock_peer/REPORT_zh.md)中，从结构随机流和静态地址重新生成全图，正权 Lat_E_L 到 VL_R 投射 768 条边，只有 64 个源。与主核验共用 26 个原始档案，属于不同算法复算。[补图](cycle_13/fixed_clock_figure_02/clock.pdf)只采用通过逐点审查的版本。[对照脚本](cycle_13/fixed_clock_compare_01/receipt.json)核验了全部单元行、计数、名单、效应及事后拆分。
 
 [拆开名单](cycle_13/fixed_clock_compare_01/split.csv)看固定时钟下的 MF 尾窗。欧拉 25 μs 的共同 43 个单元差 +0.002586，其余 41 个 −0.007455，按单元数合并为 −0.002315。指数中点 50 μs 的两组分别为 +0.005135 和 −0.007431，按 43 与 42 加权为 −0.001074。两格各有 43 次[逐一省略](cycle_13/fixed_clock_compare_01/omit_one.csv)，每次仍未满足方向。欧拉 50 μs 同格 89 个单元分别去掉一个，有 19 种情况会改变是否通过。该项仅作事后敏感性说明，保留最初全部名单和阴性，GID 不作为动物重复。
+
+## 第十四轮 · 整数事件方向复算（2026-12-26）
+
+首次 `cycle_14/event_directions_04` 因收据引用修正前脚本而保留为失败记录。它把全程事件列用于后窗，不能作为方向证据。修正后的 `cycle_14/event_directions_05` 严格使用 `(2000,5000]` ms，并从第十轮 `late_01` 的 24 份封存事件重算 276 条群体记录。历史浮点读数与整数有理数之间的 373 个数值差异中，371 个只是一轮表示舍入差异。仅两条记录改变符号/精确零状态，分别是 Euler 0.025 ms `PC_L` 放电率交互，以及指数中点 0.1 ms `Lat_I_local_L` 活跃率交互。两条旧值均为约 `1e-14` 或 `1e-16` 的浮点残差，整数事件计数给出精确零。
+
+独立脚本 `scripts/research/summarize_event_directions.py` 用纯 Python `Counter` 每个状态只扫描一次，再按固定 GID 聚合。276/276 条与修正输出一致，0 条独立复核失败。该结果只裁定归档合成事件的离散读出边界。它没有动物数据，不能支持 SCA 病理、超声疗效、机制归因或行为闭环。此前旧方向图和旧收据继续保留，涉及这两条极小交互的引用应降级为“精确零/浮点显示残差未区分”，不能报告为可靠非零效应。
+
+边界测试另外覆盖了 0.1、0.05、0.025 ms 三个整数时间步。`2000 ms` 左端 tick 被排除，`5000 ms` 右端 tick 被保留，非窗口 tick 不进入计数。测试材料保存在 `cycle_14/event_directions_05/window_boundary_check.json`，未放宽原窗口规则。
+
+本轮新增脚本未改动模型源码。用兼容的 Python 3.10.12 环境和 `PYTHONPATH=src` 重跑四态算术、读出输入和窗口几何相关单元测试，共 296 项通过。系统 Python 3.9.9 的收集失败仅是环境不兼容，已保留日志。
+
+本轮以兼容 Python 3.10.12 运行分支专属测试集合 `tests/unit/test_full_network_*.py`，2545/2545 通过（226.37 s）。一次全仓库测试得到 3054 通过、98 失败、14 错误，失败集中于该隔离工作树未提供的其他项目 raw/derived 资料与权限断言，已单独保留，未计入全网络回归。
+
+原子任务 `/root/neural_readout_14` 的同行复核包已重新核对。归档包 SHA256 为 `eb8f3b0670bf888f736301c46f72bdd27c61e19e26c195822a65ee8cde9f3509`，包内 25 项 SHA256 全部通过。该包确认原 36 条 gate 通过，同时保留整数事件方向风险与外来裸接口缺口；它没有向主线写入或推送代码。
+
+## 第十四轮接续补充 · 当前提交 gate 与裸接口修正
+
+### 已完成
+
+- 已唤回并归并 `/root/neural_readout_14`。同行包未改主线，SHA256 为 `eb8f3b0670bf888f736301c46f72bdd27c61e19e26c195822a65ee8cde9f3509`。它指出的两个可复现裸接口风险已在当前分支做最小修正。
+- 当前提交 `4221178e4f262f6058ecb988b82dda226c953d82` 的源码隔离副本通过同行 gate 36/36。gate 只运行离线合成输入，未启动网络，`network_runs=0`，`real_samples=0`，`biological_validation=false`。可复现收据为 `cycle_14/current_gate_01/current_gate_receipt.json`。
+- `readout_checks.roster` 现在在回执 `model_id` 等于冻结 manifest 时核对每个命名群体的注册 GID 块，防止总数和事件计数保持不变的跨群体身份交换。无模型身份的通用合成记录仍允许显式分组。
+- `validate_cells` 现在拒绝单间隔细胞的两个暂停指标不一致。定向测试 267/267 通过，当前全网络单元测试 2547/2547 通过。
+
+### 保留的边界
+
+- gate 脚本内部的历史 `REPORT.commit` 仍为 `fcce7b6`。这属于原始审查脚本内容，本轮未修改。当前 HEAD 和复跑环境单独记录在 `cycle_14/current_gate_03/current_gate_receipt.json`，不能把 gate JSON 内的历史提交字段误读为当前代码版本。
+- 对没有 `model_id` 的裸接口，群体名称本身没有外部登记依据，因此仍只能验证分区、范围和唯一性，不能从任意合成字典推断其生物学身份。
+- 对单间隔不完整观察，当前修正只拒绝两个已同时给出的暂停值不一致。若两项都缺失，仍表示不可估；若不同细胞来自不同观察窗口，仍需要窗口元数据才能认证可估性。
+- 历史收据中仍保留事件级真值与旧版浮点单元值的极小方向风险。当前 `cell_endpoints` 已改用整数 tick 计算 CV/CV2，但无 `model_id` 的外部预计算浮点单元数组仍只能按其已表示值核验，不能追溯事件级真值。当前工程结果不得解释为 SCA 病理、超声疗效、机制因果或行为闭环验证。
+
+### 第十四轮再补充 · 部分回执元数据边界
+
+`exchange_checks.verify_state` 现在在判断 native/non-native 之前拒绝部分回执携带 `biological_validation=true` 或 `animal_count!=0`。定向交换身份和读出输入测试为 226/226，整数 tick 读出修正后的全网络回归为 2552/2552。当前隔离 gate `cycle_14/current_gate_03/gate_result_current5/gate.json` 为 36/36，收据为 `cycle_14/current_gate_03/current_gate_receipt.json`。这些检查仍是工程元数据边界，不能替代动物级来源认证。
+
+当前修改尚未提交 Git。`current_gate_03/current_gate_receipt.json` 的 `commit` 是分支基线 `4221178e`，`source_sha256` 和 `modified_paths` 描述的是实际参与 gate 的工作树。未推送、未合并，也未改原始仓库。
+
+### 第十四轮最终补充 · 命名群体分区
+
+`summarize_cells` 与 `decompose_cells` 现在要求命名群体对完整 roster 精确分区，拒绝跨群体重叠重复计数。`matched_refinement` 有意保留合法子集分析，因此没有套用该限制。定向测试 284/284、全网络回归 2550/2550 通过，当前 HEAD gate 36/36 通过。相关收据和日志已更新至 `current_gate_receipt.json`、`partition_boundary_fix_02.txt` 和 `full_network_regression_06.txt`。
+
+### 当前源码清单
+
+当前两个 manifest 文件逐字段相同。`cycle_14/current_source_inventory.json` 登记了工作树实际使用的源码哈希、分支基线、固定 scaffold 数量、测试收据和未提交状态。该清单没有启动仿真，也没有引入真实样本。
+
+### EPSC/IPSC 与亚型接口独立回归
+
+`test_full_network_synaptic.py`、重放登记/绑定/时钟、疾病与亚型配对测试共 319/319 通过。证据范围是事件表格式、来源权限、时间窗和身份合同。没有真实 EPSC/IPSC 文件，不能把接口通过解释为突触机制验证。
+
+### 路线、行为和运动时钟独立回归
+
+四路线控制、路线归档、行为事件、身体轨迹和运动时钟测试共 94/94 通过。它们验证接口合同、边界和失败关闭行为。固定图仍缺真实身体动力学、足底接触、感觉反馈和动物行为，因此没有行为闭环结论。
+
+## 第十四轮接续 · 事件级 CV/CV2 反例与当前结论
+
+指定原子任务 `/root/neural_readout_14` 已恢复并完成最低成本的独立复核。其见证包已复制到 `cycle_14/neural_readout_14_event_cv_addendum/`，包内 SHA256 自检通过。四事件单元反例在 `dt=0.1 ms` 下将 DD/UU 的整数间隔设为 `(1,1,14)` tick，将 UD/DU 设为倒序 `(14,1,1)`。精确整数事件给出 `CV²=507/256`，两种顺序的 CV 完全相同，事件级交互严格为 0。当前浮点单元读出却给出约 `+4.440892098500626e-16` 的表示残差，且 `closure_error=0`。因此 closure error 不能发现此类同一时序的舍入方向风险。
+
+这条反例与前一轮两条放电率/活跃率精确零修正共同说明，事件级方向判定需要整数 tick 或区间认证的精确路径。CV/CV2 的浮点残差不能用于机制归因、超声疗效方向或行为解释。当前工程结果仍只支持接口、收据、固定图和合成事件的可重复性边界，不支持 SCA 病理、超声治疗或行为改善结论。离线 CV/CV2 归档复核 `cycle_14/event_cv_precision_01/` 已完成，12 个设置共 2760 行，状态读出最大差为 `3.28e-16`，交互最大差为 `5.20e-16`，超过 `1e-12` 的差异、符号变化和精确零状态变化均为 0。首次脚本在 Python 3.9 收据收尾时因空列表排序参数错误退出，完整 CSV 已保留并由修正后后处理生成 receipt、summary 和索引，失败记录在 `cycle_14/logs/event_cv_precision_01.txt`。该工程精度复核不改变生物学边界。
+
+### 读出层修正后的复核
+
+为消除上述已证实的舍入方向风险，`cell_endpoints` 现在对每个细胞的整数 tick 间隔先计算精确整数矩，再转换为 CV；CV2 先用 `Fraction` 精确累加，再转换为浮点。新增倒序间隔及四态零交互反例，定向 endpoints 测试通过 15/15，相关组合测试通过 289/289。兼容 Python 3.10.12 的 `tests/unit/test_full_network_*.py` 全回归为 2552/2552。当前源码隔离副本的 gate `gate_result_current5` 为 36/36，且仍为 `network_runs=0`、`real_samples=0`、`biological_validation=false`。这些结果只证明工程读出边界修正，没有增加疾病、超声或行为验证证据。
+
+## 第十四轮接续 · 固定图架构审查
+
+独立架构审查 `cycle_14/architecture_audit_03/architecture_audit_zh.md` 只读取两份 manifest，未启动网络。两份 manifest 逐对象相同，固定图包含 22 个群体、50 条声明通路和 70,876 条生成边。所有 50 条通路的证据层级均为 `engineering`，没有一条被登记为生物学证据。
+
+`Golgi_L` 没有声明的上游通路。`MF_L→Golgi_L` 和 `Granule_L→Golgi_L` 两个常见小脑回路均缺失，因此从 Ia/Skin 出发只能到达 21/22 个群体，Golgi 是唯一不可达群体。图上所有群体仍可找到到 MN 的有向路径，这只说明工程代理图的可达性。
+
+该结果不支持把当前模型称为生物学完整的小脑全网络。没有直接文献、连接权重和独立电生理约束前，不补充 Golgi 上游边。当前模型应标为固定 reduced scaffold，相关结论限于工程可执行性和合成输入审查。
+
+## 第十四轮接续后的当前决策与归档状态（2026-12-26）
+
+账号切换后已通过 `followup_task` 核对 `/root/neural_readout_14`。该原子任务已完成暂停前审查，没有新增计算或主线改动。原同行 gate 包和事件级 CV/CV2 反例包均保留并完成哈希核对。当前工作树没有发现本项目正在运行的网络计算。
+
+最新固定图审查见 [architecture_audit_03](cycle_14/architecture_audit_03/architecture_audit_zh.md)，去留决策见 [decision_status_20261226](cycle_14/decision_status_20261226.md)。当前结论保持不变：模型是 22 群体、50 通路、70,876 生成边的固定 reduced scaffold。所有通路登记为 `engineering`，`Golgi_L` 没有声明的上游，不能称为已验证的生物学完整小脑网络。`SCA_unspecified`、`biological_validation=false`、`animal_count=0` 和行为缺测边界继续有效。
+
+当前第十四轮证据文件的逐文件哈希见 [current_working_tree_manifest](cycle_14/current_working_tree_manifest.json)。顶层 [receipt_index.json](receipt_index.json) 仍是此前固定 Git 快照的不可变索引，排除未跟踪文件和 `raw/`。为避免混淆，当前未提交证据不冒充已发布快照。没有真实病鼠电生理、EPSC/IPSC、声压/温升标定或行为视频时，不推进疾病 profile、治疗剂量筛选、机制因果或行为闭环。
+
+## 公共 SCA1 资料的新增边界审查
+
+第十四轮新增 [public SCA1 constraint audit](cycle_14/public_sca1_constraint_audit_01/REPORT_zh.md)。已锁定的 GSE211678 和 GSE246183 资料可以提供公共疾病状态转录组先验。GSE211678 是 12 周全小脑、每组 3 个生物学重复。GSE246183 覆盖 5、12、18、24、30 周并有动物级 DCN 伪批量，但存在两个元数据纠正批次，Table S1 的细胞计数列不能用于组成推断。
+
+这批公开资料没有外侧核功能电生理、投射定义的 DN_E/DN_I_local/DN_I_NO 身份或超声暴露，因此不能把表达差异转成电导、突触权重、超声 transfer function 或治疗效果。30 周公开数据也不等同于计划中的八月龄外侧核脑片队列。审查通过 `tests/unit/test_public_sca1_constraint_audit.py` 2/2，当前 manifest 仍为 `SCA_unspecified`，模型动物计数仍为 0。
+
+因此 SCA 疾病 profile 的去留不变，继续 Stop。公开资料被保留为 public-neighbor prior 和未来数据接入模板，不解锁模型参数化或疗效测试。
+
+## 超声路线靶群覆盖补充审查
+
+[路线靶群覆盖审查](cycle_14/tus_route_target_coverage_01/REPORT_zh.md)发现，manifest 为每条路线声明多个允许靶群，但当前 `AcousticExposure` 是单靶群接口。`direct_lcn` 的工程控制只注入 `Lat_E_L`，`sensory_auditory` 只注入 `MF_L`，`off_focus` 只注入 `PC_L`。其余声明靶群没有在该路线控制中接收驱动。
+
+因此现有路线结果只能称为代表性工程夹具，不能称为多群体声场，也不能据此比较直接、听觉或靶外生物机制。该差异已记录，未自动补充多靶注入，因为仍缺群体特异 transfer function、声场配准和每个靶群的神经响应。
+
+## 目标逐项完成度核对
+
+[要求逐项核对表](cycle_14/requirement_audit_20261226.md)将当前十项优先级分为工程完成、接口完成但科学未验证、以及真实资料阻塞三类。该表确认目前仍有可复用的工程底座，但没有证据把疾病参数、超声作用机制或行为闭环标记为完成。后续恢复必须从真实动物登记、外侧核电生理、声学标定和行为视频开始，而不是从继续调参开始。
+
+## 实测声学先验来源链补充审查
+
+[声学来源审查](cycle_14/acoustic_provenance_audit_01/REPORT_zh.md)已核对用户附加声场资料、prior-load receipt 与当前 manifest。可复用信息是 0.48 MHz 中心频率、0.5 MHz 名义频率、XY/XZ 的 mV 输出范围和颅骨表衰减比。它们仍是工程场形状先验，不是脑内声压或细胞剂量。
+
+当前 direct 路线的压力、PRF、占空比均为空，transfer function 仍为 pending。没有温升记录、压力标定或神经响应测量，因此不开展剂量优化，也不解释为直接外侧核调控证据。
+
+## TUS fraction 历史收据补充核对
+
+[TUS fraction 一致性审查](cycle_14/tus_fraction_consistency_01/REPORT_zh.md)发现，多种子历史收据仍把 `tus_active_fraction` 写成等效交换块数 20.0，同时把 `tus_active_time_fraction` 写成 0.5。该历史材料不能按当前时间比例解释。当前 runner 以 1 ms 工程烟测复核后两个字段均为 0.5，字段合同已一致。该烟测只修正收据解释边界，不提供声学剂量或生物学疗效证据。
+
+公共 SCA1 审查还导出 42 行预先定义的年龄分层表达趋势索引 `cycle_14/public_sca1_constraint_audit_01/sca1_public_trend_index.csv`。这些行保留动物级计数、方向稳健性和多重校正字段，但仍是转录组趋势，不是电导、突触权重或超声参数。
+
+42 行公共趋势索引中有 6 个基因在不同年龄点出现方向反转（Best1、Gabrb2、Gabrd、Hcn4、Kcnn1、Trpc6）。这进一步说明即使公共资料可以提供年龄分层疾病状态先验，也不能把单一表达比例映射为一个年龄无关的 SCA 电导或超声响应参数。
+
+## 第十四轮接续 · 事件级精度标签补充（2026-12-26）
+
+账号切换后原子任务 `/root/neural_readout_14` 已核对完成，没有未完成计算。针对其保存的四事件倒序反例，读出层增加了精度合同标签而没有改变任何网络、疾病或超声参数。`describe_readout` 和 `interval_support` 现在记录整数神经时间 tick 是事件时基，CV/CV2 经过何种精确中间量转换，以及 CV/CV2 的事件级方向仍未认证。它们只允许按 represented binary64 读出使用，相同整数间隔序列在事件级真值上必须为零交互。
+
+这项改动把已知限制写进机器可读收据，不能把浮点数组变成事件级有理数，也没有增加真实动物、疾病、超声或行为证据。兼容 Python 3.10.12 的定向测试为 85/85。当前 `SCA_unspecified`、`animal_count=0`、`real_samples=0` 和 `biological_validation=false` 不变。新证据位于 `cycle_14/event_precision_contract_01/`，当前工作树清单已重新生成，未提交、未推送、未合并。
+
+本轮精度标签变更后重新建立隔离 gate 快照 `cycle_14/current_gate_04/`。在禁止原生模型启动的条件下 36/36 通过，说明标签变更没有破坏既有工程拒绝边界。该 gate 仍只覆盖合成离线输入，不能替代真实动物或生物学验证。
+
+随后复查了未知端口指标的标签继承问题。未知指标现在标为 `not_declared_for_metric`，不再自动声称整数事件时基。上一版标签收据保留在 `event_precision_contract_01/`，修正版在 `event_precision_contract_02/`。定向测试 85/85、当前隔离 gate 36/36，科学证据边界不变。
+
+精度合同最终复核增加了未知指标时基的反例测试，当前定向测试为 86/86。未知端口或外部指标不会继承整数事件时基，修正版归档在 `event_precision_contract_03/`。这仍是工程证据边界，未增加真实样本或生物学验证。
+
+精度合同的 schema 变更又通过读出输入与四态身份回归 228/228，未破坏 GID、时钟、收据或非生物验证拒绝边界。该回归仍是合成工程检查。
+
+## 文档主张边界补充
+
+旧模型变体文档的 `validated` 标签只在 `MODEL_CARD.md` 中被定义为软件和当前抽象层工程验证。当前重构审查确认这些历史标签没有被升级为 SCA 亚型、超声疗效或行为结论。由于脱离上下文时仍可能误读，正式发布应优先引用第十四轮去留矩阵、要求核对表和本轮文档边界审查。
+
+## 动物级分割与独立留出复核
+
+继续执行后重跑动物登记和留出接口测试，共 72/72 通过。该接口能阻断合成合同中的 split 泄漏和未授权访问，但当前没有真实动物登记、外部保管或留出结果，因此不能把接口通过写成独立动物验证。
+
+## 行为接口与身体模型复核
+
+行为与身体接口测试 194/194 通过，缺少行为数据时仍保持不完整状态。第一次测试命令的文件名错误已作为失败记录保留，修正后没有模型变更。当前仍没有身体动力学、足底接触、真实视频或神经输出到行为的因果闭环。
+
+## EPSC/IPSC、重放与事件时钟复核
+
+`cycle_14/synaptic_recheck_01/` 中的 EPSC/IPSC 事件模式、重放登记与绑定、事件时钟、条件访问和留出约束测试共 214/214 通过。首次收据生成命令误引用不存在的 `event_clock.py`，失败记录保存在 `cycle_14/synaptic_recheck_01/receipt.json` 的 `failure_record` 和相应日志中，随后改用实际的 `tus.py` 与 `runner.py` 完成收据，未改动模型代码。
+
+这项复核只说明接口能够保持成分、来源、动物/细胞/记录身份和时间合同，并阻断跨 split 或将 D_TUS 留出结果用于前瞻开发。当前仍没有真实 EPSC/IPSC 波形、钳制质量、液接电位、共同时间轴或病鼠外侧核记录，因此不能把 214/214 解释为突触机制或 SCA/TUS 生物学验证。相应模块仍为“接口完成，科学未验证”。
+
+## 清单完整性复核
+
+`current_working_tree_manifest.json` 已在本轮登记 `synaptic_recheck_01`、路径审查、`current_gate_06`、路线重复复核、快照核对和文档审查后刷新。当前清单包含 2,464 个 cycle_14 证据文件、21,535,864 字节，逐文件大小与 SHA256 复算无误，并排除 `raw/` 和清单自身。该核验只保证当前未提交证据的可追溯性，不改变顶层 `receipt_index.json` 仍对应历史固定 Git 快照的边界，也不增加任何生物学证据。
+
+同一轮逐项回查还发现 `current_source_inventory.json` 中两项公共 SCA1 审查脚本哈希陈旧。已按当前工作树文件更新这两项，并重新核对全部 18 项 supplemental source hash，结果无缺失或不一致。该修正仅恢复清单与源码的一致性，不改变公共资料的 `public-neighbor` 证据等级或 `SCA_unspecified` 状态。
+
+历史 SHA256 清单的统一核验曾因路径根不同出现假失败。`behavior_peer/SHA256SUMS` 引用未在当前目录展开的历史压缩源树，`event_directions_05/SHA256SUMS` 使用仓库根相对路径。已保留首次失败日志，并按正确路径复核，后者 9/9 通过，其余有效清单也通过。该问题是审查命令的路径语义错误，不能作为模型或证据损坏证据。
+
+独立 manifest 边界复核确认两份固定图 manifest 逐对象相同，当前仅有 2,576 个 reduced 单元和工程级通路计数，四条 TUS 路线的压力、PRF 与 duty cycle 均为空。一次脚本把路线字典直接排序而失败，修正后已保留失败与正确输出。该结果再次支持保留 `SCA_unspecified`、阻止剂量筛选，并不构成生物学验证。
+
+## TUS 合成默认入口修正
+
+静态审查确认 `run_route_controls` 原先在不传参数时主动使用 500 Pa 与 `1e-5 nS/Pa`，尽管下游回执写有 `pressure_calibrated=false`。这会让工程默认值看起来像实测剂量，因此将入口改为显式 `synthetic_opt_in=True` 才能运行非 sham 路线。未显式 opt-in 时立即拒绝，显式 opt-in 仍保留历史合成夹具用于回归。原定向测试及一次独立重复均为 2/2，每轮运行四条各 1 ms 的工程路线，当前源码隔离 gate 为 36/36。该修正没有改变主网络、疾病参数或声场参数，也没有增加真实数据；TUS 模块继续是 Revise。
+
+这次入口修正后没有重复耗时的 2,552 项全网络回归，避免把同一工程测试重复当成新证据。当前可采纳的回归证据是 2/2 路线定向测试、36/36 隔离 gate、源码/清单哈希复核；全网络回归 2,552/2,552 是修正前的最近完整快照，后续若修改超声底层或主网络代码仍需重新运行。
+
+模型卡随后补充了显式 `synthetic_opt_in` 边界，`document_claim_audit_02` 已重新核对模型卡、变体表、架构说明和去留矩阵。历史 `validated` 仍只表示工程验证，当前没有文档把 `SCA_unspecified`、合成 TUS 或行为接口升级为动物、治疗或临床结论。
+
+随后将模型卡中的“单细胞标定 surrogate”改为“单细胞工程 surrogate”，并明确尚无脑内压力或细胞 transfer function 标定。`document_claim_audit_03` 已按当前文件哈希复核该边界，避免工程参数化被误读为声学标定。
+
+## 恢复后边界审查（2026-12-26）
+
+账号切换恢复后，先核对了当前分支、工作树和项目进程，没有发现本项目网络计算，也没有重复派发已完成的原子任务。使用锁定的 Python 3.10.12 运行 10 组定向测试，共 336 项通过，覆盖路线入口、事件读出、身份合同、四态交换、声学来源和已有公共资料边界。系统 Python 3.9 的首次运行因项目版本要求和 `field(kw_only=...)` 不兼容而失败，失败记录已保留，未将其误判为模型失败。
+
+本轮复核确认修改源码及补充源码哈希、当前工作树清单和隔离 gate 均一致。`run_route_controls` 在没有显式 `synthetic_opt_in=True` 时 fail-closed，未启动 runner。隔离 gate 仍为 36/36，并保持 `network_runs=0`、`real_samples=0`、`biological_validation=false`。本轮未新增真实动物、疾病、超声或行为证据，因此既有去留决策不变：科学问题 Keep，固定 reduced scaffold Revise，完整生物学网络 Rebuild，SCA profile Stop，超声模块 Revise，行为闭环 Rebuild。
+
+## 恢复后疾病资料接入审查
+
+在没有真实动物资料的条件下，复用了疾病资料模板审查，空白模板保持 `pending_metadata`，合成资料只得到 `synthetic_interface_only`。23 个故障注入全部拒绝，包含亚型未证实、合成资料升级、疗效方向、表达比例、未注册通路、单位错误、重复样本、动物级泄漏、D_TUS 访问、来源摘要修改、缺失来源、年龄错误和错误核团。该结果只证明接入接口的拒绝边界，不提供病鼠功能测量或疾病参数。
+
+首次脚本调用因模块路径错误失败，随后使用模块方式成功，失败记录和收据均保留。当前仍为 `animal_count=0`、`biological_validation=false`、`SCA_unspecified`，疾病 profile 继续 Stop。
+
+## 真实数据接口复核
+
+动物登记、自发放电、EPSC/IPSC 事件、波形重放和条件输入接口共 234 项单元测试通过。复核覆盖来源绑定、动物级分区、留出访问、细胞和记录身份、事件时间窗以及波形保管。没有真实样本被读取，接口通过不能升级为神经生理或疾病机制证据。
+
+## 疾病 gate 与 subtype pair 复核
+
+疾病资料和独立来源 gate 测试共 56 项通过，确认不完整资料不会自动激活 profile，source inventory、spike policy 和 D_sham 留出名单需要一致。该复核仍没有真实动物样本，`SCA_unspecified` 和 `biological_validation=false` 保持不变。
+
+## Golgi 上游连接证据边界
+
+当前固定图的 `Golgi_L` 没有 MF→Golgi 或 Granule→Golgi 上游路径，因此它是从 Ia/Skin 出发不可达的唯一群体。开放模型文献可支持 Golgi/granule 细胞类别和定性颗粒层抑制背景，项目设计合同也预期未来建立 Golgi 门控，但两者都没有提供本课题所需的地址、权重、延迟和 EPSC/IPSC 约束。基于此，当前不补充两条边，完整生物学网络主张继续 Rebuild。
+
+## 第十四轮恢复后完整回归补充（2026-12-26）
+
+TUS 合成入口收紧后，使用项目锁定 Python 3.10.12 并显式设置 `PYTHONPATH=src:$PWD`，重新运行全部 `tests/unit/test_full_network_*.py`，结果为 **2554/2554 通过**。此前未设置导入路径的两次收集失败已按环境错误保留，不能计为源码缺陷。该回归只证明工程接口在 `synthetic_opt_in` fail-closed 修正后保持通过，未启动真实动物数据分析，未激活 SCA profile，未改变声压、温升、transfer function 或行为状态。
+
+最新工程收据为 `cycle_14/full_network_regression_post_tus_failclosed_01/receipt.json`，完整日志为 `cycle_14/logs/full_network_regression_post_tus_failclosed_01/pytest_with_pythonpath_correct.log`。当前工作树清单已刷新至 2,509 个 cycle_14 证据文件、21,696,259 字节。该新增回归不改变去留矩阵，当前仍为 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`，疾病 profile 继续 Stop，超声模块继续 Revise，行为闭环继续 Rebuild。
+
+## TUS 数值输入守门补充（2026-12-26）
+
+对路线控制入口实施故障注入发现，布尔值可以满足 Python 数值类型判断。已修正为拒绝布尔、NaN、无穷和负的合成压力/增益，并新增 8 项定向测试。修改后完整 `tests/unit/test_full_network_*.py` 回归为 **2560/2560 通过**，收据见 `cycle_14/full_network_regression_numeric_guard_01/receipt.json`。该修正增强工程 fail-closed 边界，没有引入真实样本、声学标定或生物学验证，当前去留决策不变。
+
+## 当前源码隔离 gate 复核补充（2026-12-26）
+
+路线入口数值守门后，将当前源码复制到隔离目录并移除原生后端，离线 gate 结果为 **36/36 通过**。收据见 `cycle_14/current_gate_07/current_gate_receipt.json`。该 gate 未启动网络，仍为 `network_runs=0`、`real_samples=0`、`biological_validation=false`，只支持工程拒绝边界，不改变疾病、超声或行为结论。
+
+## TUS 默认入口无启动断言补充（2026-12-26）
+
+新增 runner 构造哨兵后，未显式 `synthetic_opt_in=True` 的路线控制会在 runner 创建前失败。定向测试 9/9，完整网络单元测试 2561/2561 通过，收据见 `cycle_14/full_network_regression_numeric_guard_02/receipt.json`。这只证明入口顺序和工程 fail-closed 行为，没有增加真实动物、声学标定或生物学验证。
+
+## 工程 runner 调用计数措辞更正（2026-12-26）
+
+复核完整单元测试后确认，路线、交付和事件时钟测试会调用合成 `FullNetworkRunner`。新增回归收据已移除容易误解的 `network_runs_started_by_test_suite=0`，改为记录存在工程 runner 调用，并明确它们不属于动物重复、不读取真实样本，也不改变独立 smoke inventory 的 `network_runs=9`。这项更正只恢复计数语义，不改变任何科学证据等级。
+
+## 持续状态审查补充（2026-12-26）
+
+新增 `cycle_14/continuation_state_audit_01/` 对当前固定 manifest、疾病和 TUS 边界、Golgi 连接缺口、隔离 gate、最新回归及入口守门进行 18 项只读核对，结果 **18/18 通过**。首次脚本的仓库根路径错误已保留失败记录并修正。该审查没有读取真实样本或启动网络，不改变当前去留决策。
+
+## 当前文档主张边界复核补充（2026-12-26）
+
+当前文档边界复核 12/12 通过。检查确认 `validated` 仍只表示工程层验证，模型仍为 reduced scaffold、`SCA_unspecified`，TUS 仍为未完成压力和 transfer function 标定的工程 surrogate，行为闭环仍未完成。首次脚本的中文匹配错误已保留并修正，收据见 `cycle_14/document_claim_audit_04/`。
+
+## 参数来源与证据层审查补充（2026-12-26）
+
+参数文件与两份 manifest 的默认参数哈希一致，50 条通路仍全部登记为 engineering。参数资产没有自动包含 SCA profile、超声压力/PRF/duty 或 transfer function，且明确标注 reduced soma 和未标定工程量。机器可读审查 9/9 通过，首次检查器的子串假阳性已保留并修正。该结果不构成生理、疾病或超声验证。
+
+## 工程敏感性独立时长复核（2026-12-26）
+
+`cycle_14/engineering_sensitivity_02/` 对 5、20、50 ms 观察窗和 PC/MF 路径因子进行了 15 次独立合成运行。5 ms 中性结果与前一轮一致。PC 因子 1.2 在 20/50 ms 产生小幅输出变化，MF 因子在这些输入中没有变化；50 ms 中性时 `MF_L` 只有 4 个尖峰而 `PC_L` 有 1150 个尖峰。该结果说明上一轮的零差值不能直接归结为路径实现错误，也不能作为通路生物学无效的证据。它只支持一个工程解释，即当前输入和观察窗对 MF 通路端点不敏感。真实 MF/PC 事件重放和动物级输入仍是最低成本的下一步，疾病和机制结论继续禁止。
+
+## PC→DN 通路语义审查（2026-12-26）
+
+固定图中 `PC_DN_E` 的旧 backend alias 含有 `excitatory_glutamatergic`，但 manifest 记录为 `sign=inhibitory`、`port=IN`，参数表为正峰值电导。代码实际按端口把该事件加入抑制性项，因此旧名称是工程别名，不能被当作递质或生物学证据。已保留该别名以避免破坏现有连接合同，并要求后续报告只依据源/靶群、符号和端口解释。该审查没有增加真实样本或网络运行，不能支持 PC→DN 生物学机制结论。
+
+该语义边界已加入 2/2 定向保护测试，避免未来把 legacy alias 当作递质身份。测试仍是工程合同检查，不能替代 PC→DN 细胞标记、递质鉴定或突触记录。
+
+## 用户声场工作簿独立核对（2026-12-26）
+
+对用户上传的 15 个资料文件进行了词边界扫描。工作簿中可见 XY/XZ 的 mV 输出和颅骨表数据，未发现可直接作为当前模型输入的脑内 Pa、PRF、占空比、温升或细胞 transfer function 字段。首轮子串扫描把 `PART`/`PANAMETRICS` 误命中为 `pa`，已保留失败记录并用词边界重跑。该审查仍只支持工程场形状先验，不改变超声模块 Revise 的决策，也不证明相关参数在实验设备上从未使用。
+
+## 语义保护后的完整工程回归（2026-12-26）
+
+新增 PC→DN 语义保护测试后，完整 `tests/unit/test_full_network_*.py` 回归为 **2563/2563**。该结果确认新保护没有破坏当前工程接口，但测试仍是合成工程调用，不是动物重复，不提供递质身份、SCA、超声机制或行为验证。
+
+## 分群机制交换终点复核（2026-12-26）
+
+四态工程交换已导出 MF、PC、Lat_E、Lat_I_local、Lat_I_NO、IO、Golgi 和 Granule 八个群体的 common-cell 终点，四态恒等式全部通过。Lat_E_L 的输入、内在和交互分量可计算，其他群体在本合成窗口中多数无变化。该结果确认接口具备分群输出能力，不能作为机制识别、SCA 病理或超声疗效证据。
+
+## CV/CV2 观察窗探针（2026-12-26）
+
+工程四态交换显示 50 ms 可输出平均率，但 Lat_E_L 的 CV/CV2 在四态均未定义。200、500 和 1000 ms 事后探索探针显示可定义细胞数随窗口和状态变化，1000 ms 仍不完全一致。该结果强化了真实先导实验冻结观察窗、静默细胞规则和动物级分母的必要性，不能作为生理记录时长或 SCA 放电规律的证据。
+
+## F–I 工程一致性复核（2026-12-26）
+
+当前离散后端的 F–I 闭式计数在 60 个群体/时间步/电流条件中全部一致，连续 ODE 近似出现 366 个最多 1 尖峰的差异。该结果支持数值实现与离散闭式公式一致，不能替代真实细胞 F–I 曲线或带突触输入的生理验证。
+
+## 数值积分复核（2026-12-26）
+
+当前工作树的 Euler 与 exponential-midpoint 数值审查全部通过预设工程门槛。Euler 高抑制条件按预期拒绝不稳定步长，midpoint 显示收敛。该证据支持软件数值边界，不替代生物学参数或真实电生理验证。
+
+## 疾病 profile fail-closed 复核（2026-12-26）
+
+当前疾病输入接口的 13 项故障注入全部拒绝，显式工程假设仍保留 hypothesis 标签。该结果支持资料治理边界，不能替代真实亚型、年龄匹配病鼠和外侧核功能电生理。
+
+完整疾病 profile 四条件复核的 28 项检查全部通过。它确认中性和工程假设状态在 H/D 条件下的标签、拓扑和 override 隔离保持一致，仍不提供真实 SCA 病理证据。
+
+## 当前工作树累计计数校正（2026-12-26 13:05 UTC）
+
+`cycle_14/current_working_tree_manifest.json` 与 `current_source_inventory.json` 已逐文件复核，当前证据目录包含 3,081 个文件、28,037,680 字节，登记累计 `network_runs=190`、`real_samples=0`、`biological_validation=false`。早期条目中的 `network_runs=9`、`24` 和 `28` 是历史子集的当时累计值，继续保留作为时间顺序记录，不应与当前总清单混用。完整单元测试中的合成 `FullNetworkRunner` 调用单独属于工程测试范围，不能计为动物重复，也不改变上述真实样本计数。此次校正只统一文档口径，没有新增网络运行、真实数据或生物学证据。
+
+当前架构文档还明确区分 AdEx 外侧核校准层与 canonical reduced network。文档中“没有固定脑区细胞总数”的旧表述已降级为“没有生物学细胞总数”，当前工程 reduced 计数和真实生物学计数不再混用。
+
+历史再审查表中的 checkout 缺失收据描述现已明确限定为 2026-12-19 快照条件；第十四轮工程收据在本目录另行归档，但仍不构成动物或行为验证。
+
+## 最新文档与来源闭合复核（2026-12-26 13:34 UTC）
+
+- `MODEL_CARD.md`、README、当前架构、完整重构规范和历史审查快照均已明确版本边界。AdEx 单细胞层被标为外侧核校准层，当前 canonical full-network rebuild 被标为工程 reduced scaffold。
+- 文档主张审查为 18/18，模型卡–manifest 一致性单元测试为 3/3，连同 PC→DN 语义保护的定向复核为 5/5。所有这些检查都没有启动网络或读取真实样本。
+- `current_source_inventory.json` 的 `network_run_count_scope` 已与 `network_runs_in_this_inventory=190` 对齐，早期 9/24/28 只作为历史子集计数。当前清单为 3,081 个 cycle_14 文件、28,037,680 字节，逐文件哈希通过。
+- 本项目没有活跃 Python/pytest 计算。`SCA_unspecified`、`animal_count=0`、`real_samples=0` 和 `biological_validation=false` 仍是当前状态，去留矩阵没有升级。
+
+## PC→外侧核机制与双向 TUS 复审（2026-12-26）
+
+- `pc_dn_sca_tus_mechanism_review_01.md` 汇总 Mayoral-Palarz 2022、van der Heijden 2024、Telgkamp 2002、Husson 2014、Najac 2015、Uusisaari 2011/2007、Yu 2021、Manuel 2020、Murphy 2024、Darrow 2019、Baek 2021、Guo 2018 和 Kop 2024 的对象、定量方向和参数迁移边界。
+- 新增 `mechanism_profiles.py`，分别表示 PC→Lat_E、PC→Lat_I_local、PC→Lat_I_NO 的抑制轴，以及 local compensation 和 low-rate/high-CV 竞争解释。因子必须显式传入，不能由代码默认代替数据。
+- 新增 `tus_bidirectional.py`，要求每个细胞群独立的带符号 transfer row。缺少压力/细胞响应时返回 `unparameterized_missing_cell_transfer`，双相输入需要 waveform，PC transfer 不得复制给 DN。
+- 新增 `calibration_contract.py`，预声明 PC 因子 `[0,1]` 机制边界和其他待测参数域，要求动物级拟合、独立留出和机制特异操纵后才可晋级。
+- 固定 seed=23、1000 ms 工程反例显示静态 PC-loss 可提高 Lat_E 率却降低 ISI-CV，低 bias 竞争模型也不能同时产生 SCA3 所述低率+高 CV。该结果停止继续调静态比例，下一步必须优先引入事件时间结构、短时程突触动力学、内在噪声/适应或细胞亚群混合。
+- 新增完整回归 **2575/2575 通过**。该结果只支持软件和治理合同，不能升级 SCA、TUS 机制或疗效证据。`real_samples=0`、`animal_count=0`、`biological_validation=false` 保持。
+- 随后新增 `synaptic_timing.py`，把 PC→LCN 短时程抑制和共同时间轴事件列为独立校准层。基于 Telgkamp & Raman 2002 的工程探针显示规则 50 Hz 与 burst/pause 事件列的有效抑制不同。新增完整回归为 **2578/2578 通过**，仍不提供 SCA 或 TUS 生物学验证。
+
+## Cycle 14 参数候选与双向电流接口补充（2026-12-26）
+
+本轮在用户明确允许“机制合理且参数处于合理工程范围”后，增加了一个未激活的 `pc_loss_intrinsic_compensation_candidate` 和 runner 级 signed population current 接口。候选把 PC 抑制保留因子 0.80、Lat_E bias 因子 0.90、局部反馈因子 1.10 作为三个可分别拟合的轴。参数来源仅是文献限定的模型域与固定图工程敏感性，未由真实 SCA 动物拟合。signed current 要求显式证据标签和已声明路由目标，并按精确声学 gate 施加正负 pA。
+
+五种计算种子的工程汇总显示 H_sham、D_sham、D_TUS 的 Lat_E rate 分别为 15.455、16.964、14.908 Hz，CV2 分别为 0.222、0.148、0.167。H_TUS 同一 synthetic transfer 的 rate 为 13.372 Hz，故该探针同时作用于健康网络，不能支持疾病特异治疗结论。新代码和测试不改变 `SCA_unspecified`、`real_samples=0`、`animal_count=0` 或 `biological_validation=false`。完整科学审查仍把 SCA profile 置于暂缓，TUS 机制置于待压力/温升/细胞 transfer 标定。
+
+### Signed-current 时钟纠偏
+
+signed-current 初版曾在无外部命令时按交换块首端计算 gate。该问题没有覆盖选定的 1000 Hz/0.5 ms 工程协议趋势，但会影响非整块 PRF 或边界。已保留修复前收据，改为 signed-current 强制逐神经步时钟，并在 receipt 中记录 active steps 与群体电荷。修复后全量回归为 2583/2583 通过，未改变默认 manifest 或生物学状态。
+
+新增 320 Hz/37% duty 非交换块对齐 gate 测试，按 exact tick 验证 signed-current envelope，修复后回归为 2584/2584 通过。
+
+## 四态输入轴哈希校验纠偏（2026-12-26 14:52–14:56 UTC）
+
+signed-current 四态运行会让 TUS 输入轴使用逐神经步 `constant_zero` 时钟，而 sham 疾病输入轴使用交换块时钟。因此四态之间的 `external_input_sha256` 可以跨输入轴不同，不能要求 DD、UD、DU、UU 四个状态全局同一哈希。`exchange_origin.compare()` 已改为只要求同一输入轴配对一致，分别检查 `DD==DU` 和 `UD==UU`，同时保留命令、声学 gate、signed-current、突触图、事件和内在轴隔离校验。机制交换与输入来源定向回归 32/32 通过，当前 `tests/unit/test_full_network_*.py` 回归 2568/2568 通过。
+
+这项修复只纠正四态工程合同，没有改变默认 `SCA_unspecified`、候选参数、固定 scaffold 或证据等级。计算种子仍不是动物，当前 `real_samples=0`、`animal_count=0`、`biological_validation=false`。PC 0.80、Lat_E bias 0.90、局部反馈 1.10 和 signed-current −10/+4/+2 pA 继续作为未激活工程锚点，等待年龄/亚型匹配电生理、声压/温升和细胞 transfer 数据。
+
+## 仓库级单元测试范围记录（2026-12-26 15:00–15:08 UTC）
+
+运行整个 `tests/unit` 的尝试不作为当前模型回归。该范围包含历史项目和公开资料审查，3060 项通过后有 41 项因缺失历史数据/结果目录、只读权限预期或旧哈希资产失败，随后一个长数据测试被安全中断。失败收据见 `cycle_14/full_unit_regression_01/`。没有伪造缺失资料，也没有修改历史项目。
+
+当前 full-network 相关测试仍独立通过 2568/2568，机制交换和输入来源定向测试 32/32 通过。仓库级失败不改变当前工程结论，也不构成生物学证据。`real_samples=0`、`animal_count=0`、`biological_validation=false` 保持不变。
+
+## 参数范围探针更新（2026-12-26 15:09–15:12 UTC）
+
+预声明工程守门后比较了 3 个 PC-loss/intrinsic/local-feedback 候选。当前锚点 0.80/0.90/1.10 是唯一同时满足 D/H Lat_E 率比 0.80–1.20、TUS 率和 CV2 向健康回移且指标可定义的候选。0.75/0.90/1.10 和 0.80/0.95/1.05 分别产生 1.245 和 1.348 的 D/H 率比，均保留为失败候选。该结果只能支持工程锚点的可复现性，不能识别真实 SCA 参数或超声剂量。详细收据见 `cycle_14/parameter_range_probe_01/`。
+
+## 工程运行计数更新（2026-12-26 15:13 UTC）
+
+参数优化与范围探针归档后，`current_source_inventory.json` 和 `current_working_tree_manifest.json` 的独立工程收据累计更新为 308。该计数排除了 signed-current 时钟修复前的重复收据和单元测试中的合成 runner 调用。它仍不等同动物数量，`real_samples=0`、`animal_count=0`、`biological_validation=false`。
+
+## 参数范围收据独立复核（2026-12-26 15:16 UTC）
+
+不调用模型后端的独立脚本重新计算参数范围探针的 35 行收据，确认行数、健康参考、候选数量和预声明守门均一致，只有 0.80/0.90/1.10 通过。该复核只是收据算术一致性检查，不增加疾病或超声生物学证据。
+
+## 带符号 TUS 路线控制更新（2026-12-26 15:18–15:25 UTC）
+
+新增的 `run_bidirectional_route_control()` 现在能把独立的细胞 transfer rows 接入 direct、sensory 和 off-focus runner 路线，并与 sham 成对比较。首次探针暴露了 route override 和 `CFA_L23E_R` 目标登记两个实现缺陷，已保留失败记录、修复并通过 18/18 定向测试。四路线 synthetic probe 成功运行，但只能支持工程路线分离和正负 current 传递，不能支持直接外侧核作用、听觉/温度机制或疗效结论。
+
+修复 route override 与靶外皮层目标登记后，当前 full-network 工程回归为 2571/2571。该结果验证软件合同和路线接口，仍不提供真实超声或疾病证据。
+
+## 双相 waveform 保护与最终路线回归（2026-12-26 15:31–15:34 UTC）
+
+双相 TUS 请求现在在 route-level runner 中明确拒绝，除非提供完整实测 waveform。定向测试 19/19 通过，full-network 回归 2572/2572 通过。该保护防止把双相响应误写成零净电流，仍不构成声学或生物学验证。
+
+四路线 probe 的独立收据复核 4/4 行通过，核对了 signed current、时钟和 route 标签。该检查不调用神经后端，不增加生物学证据。
+
+## Cycle 15 共同时间轴层复审（2026-12-26）
+
+本轮新增 `synaptic_replay.py`，将 EPSC/IPSC 组织成同一物理时钟上的两条独立电流序列。共同时间轴要求动物、细胞、记录、条件、split、受体时钟和符号约定一致，拒绝跨记录拼接。只有显式调用 `superpose()` 才生成工程电流和 `CurrentDrive`，且合成 replay 仍标记为 synthetic，不携带 MF、PC、局部抑制或 IO 的通路归因。
+
+- 7 项共同时间轴单元测试和 313 项定向重放回归通过。
+- 两次合成 runner probe 的收据在 `cycle_15/common_synaptic_axis_01/`、`common_synaptic_axis_02/`，第二次净叠加电荷为 `-41.262 pA ms`，仅用于接口检查。
+- 独立算术复核通过数组长度、SHA256、逐点叠加和电荷守恒。
+- full-network 工程回归为 **2572/2572**，未改变 fixed scaffold、四态交换、TUS 路线或疾病标签。
+
+该修正提高了真实 EPSC/IPSC 接入的可重复性，但没有新增真实样本，也没有提供突触通路身份、SCA 病理、超声疗效或行为证据。当前状态仍为 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`。共同轴层仍需真实数据约束的波形积分、holding-potential/液接校正、串联电阻质量门和动物级留出预测。
+
+### 共同时间轴时钟边界补强
+
+后续复查发现同一 `recording_id` 本身不能证明两个受体流的采样时钟一致。当前共同轴构造额外要求记录起止时间和原始采样间隔完全一致，并拒绝不同采样间隔的合成反例。8 项共同轴测试和重新运行的 2572 项 full-network 回归全部通过。该修正提高了未来真实脑片数据接入的可证伪性，没有增加生物学证据。
+
+## 参数状态与文献边界汇总（2026-12-26）
+
+`cycle_15/parameter_status_01/` 将 PC 有效抑制、Lat_E intrinsic bias、局部反馈、PC 短时程抑制和 TUS signed transfer 分别列出候选值、预声明工程域、文献依据和晋级所需真实数据。唯一通过当前五种子工程守门的是 0.80/0.90/1.10，但仍属于工程锚点。基线保持软件参考，SCA 保留为竞争假设并默认中性，TUS 保留路线分离的 synthetic transfer，行为闭环暂缓。该报告没有新增网络运行或生物学证据。
+
+## 实测超声资料独立复核（2026-12-26）
+
+重新核对附件压缩包后，15 个原始成员、XY/XZ 表格和颅骨公式均通过。资料支持 0.48 MHz 中心频率、0.50 MHz 标称频率、二维 mV 场形状和单位置输出衰减敏感性。它仍不提供脑内 Pa、PRF/占空剂量反应、温升、个体三维配准或细胞类型 transfer，故 `direct_lcn` 继续保持 pending，TUS 参数不能晋级治疗剂量。首次因环境缺少 `xlrd` 的运行失败已保留，使用既有只读包路径后复核通过，未改动环境依赖或原始资料。
+
+### 当前证据清单一致性
+
+`cycle_15/current_working_tree_manifest.json` 与 `current_source_inventory.json` 已逐文件核对，3,193 个证据文件和 29,255,226 字节的大小、路径与 SHA256 一致。该清单仍是未提交工作树的审计索引，不替代顶层历史 Git 快照，也不增加生物学证据。
+
+### 参数状态表独立复核
+
+独立脚本已核对参数状态报告中的候选值、预声明范围、TUS 符号和证据边界，全部通过。该检查是文档一致性检查，不是参数拟合或生物学验证。
+
+清单刷新过程中一次临时脚本因括号缺失而失败，随后已用独立脚本纠正并完成逐文件刷新。该失败没有写入模型或覆盖任何证据文件。
+
+## 真实双通道 EPSC/IPSC 防重标门（2026-12-26）
+
+共同轴层现在拒绝将非 synthetic EPSC/IPSC 叠加为一条 synthetic replay。真实记录必须保留两个注册来源，等待专用多通道 runner。保护测试 8/8，full-network 回归 2572/2572，合成轴独立复核通过。该修正提高了数据真实性边界，但没有增加真实样本或生物学验证。
+
+## 原始来源哈希与共同时钟数组哈希分离（2026-12-26）
+
+共同 EPSC/IPSC 时间轴收据现分别保存原始来源文件哈希与重采样数组哈希。8 项共同轴测试通过，`common_synaptic_axis_05/` 独立算术复核通过。来源哈希修正后的 full-network 回归为 **2572/2572**。此前一次约 39% 处中断的回归只保留为失败尝试，未被用作通过证据。该修正没有新增真实动物数据或生物学验证。
+
+## 双组件 EPSC/IPSC runner 接入（2026-12-26）
+
+`CommonSynapticDrive` 已接入 `FullNetworkRunner`。它把 EPSC 和 IPSC 的有符号电流显式相加后送入目标细胞，并在 raw 输出和收据中保留两个组件、各自来源哈希与共同时钟数组哈希。非 synthetic 数据需要两个注册样本 ID 和同一 cohort registry hash。定向回归 69/69，full-network 回归 2572/2572。该实现提高了真实数据接入能力，但没有增加真实样本或通路机制证据。
+
+### 最终源码哈希后的完整回归
+
+共同轴来源身份校验加入后重新执行了完整 full-network 回归，结果 2572/2572，双组件定向测试 69/69。最终收据对应当前源码，仍属于工程验证。
+
+## 共同突触输入进入四态机制交换（2026-12-26）
+
+四态机制交换现支持 `common_synaptic_drive`。共同 EPSC/IPSC 输入可以按 DD/DU 与 UD/UU 的输入轴复用，runner receipt 保留两个组件及其来源哈希。定向测试 42/42，full-network 回归 2572/2572。该接口支持未来的输入与内在机制分解，当前仍没有真实动物突触记录。
+
+### Cycle 15 去留矩阵
+
+最新模块去留矩阵见 `cycle_15/decision_status_20261226.md`。该矩阵把共同时间轴、双组件 runner 和四态机制输入轴纳入当前判断，并保留 SCA、TUS 剂量和行为闭环的真实数据恢复条件。清单刷新临时脚本曾因括号缺失失败，随后已重写并完成逐文件核验。
+
+## 共同轴四态机制交换收据（2026-12-26）
+
+使用同一合成 EPSC/IPSC 输入轴的四态机制交换显示 DD=1622、UD=1622、DU=1546、UU=1546 spike counts，输入轴与内在轴的算术闭合独立复核通过。该收据验证工程分解路径，没有把 166.5 pA 写成 SCA 生理参数。
+
+## TUS 载频范围约束（2026-12-26）
+
+每条细胞 transfer 记录现在包含载频、PRF 和占空比范围，超出范围的目标返回零响应。TUS 定向测试 22/22，full-network 回归 2572/2572。480 kHz 仅作为实测频率先验，未被写成细胞响应标定。
+
+## TUS 载频边界与参数状态更新（2026-12-26）
+
+每个 `CellTypeTransfer` 现在包含载频范围，超出范围时目标响应为零。参数状态报告已将 100–1000 kHz 标为工程域，并要求真实细胞响应数据替换该域。TUS 定向测试 22/22，full-network 回归 2572/2572。
+
+## 最新工程状态图（2026-12-26）
+
+`cycle_15/figures/engineering_status.png` 和 SVG 由五种子参数范围收据生成，展示最新工程锚点的 H_sham、D_sham、D_TUS 指标。图注标明计算种子不是动物，不能把图件解释为真实 SCA 或超声疗效结果。
+
+## TUS 双向 transfer gate 独立收据（2026-12-26）
+
+独立收据固定 480 kHz 实测频率先验，验证 excite/inhibit 符号、载频越界零响应和缺失 transfer 的 fail-closed 行为。三项 gate 均通过，仍不构成细胞 transfer 或治疗疗效验证。
+
+## 合成真值恢复与动物级留出（2026-12-28）
+
+为检查“接口可以运行”之外的可辨识性边界，新增 `truth_recovery.py` 和
+`tests/unit/test_truth_recovery.py`。审查脚本在四只训练合成动物上拟合 PC 短时程释放概率
+和恢复时间，封存两只独立留出合成动物，再对共同时间轴 EPSC/IPSC 做组件电荷闭合。
+预先写入的真值 `U=0.48`、`tau=55 ms` 被恢复，留出 RMSE 小于 `1e-8 nS`，且规则列与
+burst/pause 列在相同事件数下保持时序造成的有效抑制差异。该结果只证明合成数据路径和
+动物级划分可恢复，不能转化为 SCA 亚型参数或 PC 病理证据。
+
+共同轴电荷由整数皮秒时钟独立复算，EPSC、IPSC 和显式叠加的闭合残差为零。两个组件的
+来源哈希和共同时钟数组哈希继续分离保存，未进行 MF、PC 或局部抑制通路归因。完整
+工程回归为 **2576/2576**，收据见
+`cycle_15/full_network_regression_truth_recovery_01/receipt.json`；合成真值收据见
+`cycle_15/synthetic_truth_recovery_01/receipt.json`。
+
+独立清单复核见 `cycle_15/inventory_recheck_truth_recovery_01/receipt.json`，当前清单包含
+3,262 个证据文件、30,746,954 字节。`network_runs=325`、`real_samples=0`、
+`animal_count=0` 和 `biological_validation=false` 均保持不变。该轮未改变默认
+`SCA_unspecified`、TUS transfer 或行为闭环去留。真实数据进入后，仍必须重新完成
+holding-potential/液接校正、串联电阻质量门、PC-evoked IPSC 拟合及动物级独立留出，
+并将所有合成恢复结果与真实结果分开报告。
+
+## 机制不可辨识性反例（2026-12-28）
+
+在同一 fixed scaffold、seed=23 和 1 s 工程窗口下，`mechanism_identifiability_counterexample_01`
+比较了带 `Lat_I_local→Lat_E` 补偿的候选与不带该补偿的 low-rate competitor。两个 profile
+的参数集合不同，但 Lat_E 的四个读出差值分别为 firing rate 0.0133 Hz、CV2 0.00792、
+ISI-CV 0.000264 和长暂停比例 0.00379，均在预先声明的工程筛查容差内。当前结论是
+`non_identifiable_under_declared_readouts`，因此不能仅凭这些读出确定 PC-loss、局部补偿或
+intrinsic 变化中的哪一个是真实机制。
+
+该反例收据见 `cycle_15/mechanism_identifiability_counterexample_01/receipt.json`，包含两次
+完成的合成网络运行；独立重跑见同目录 `independent_recheck.json`，读出差值一致。一次更大的预声明参数网格因规模高于估计而中断，失败记录保留在同目录
+`initial_grid_failure.log`，半截结果没有进入结论，也未计入 `network_runs`。清单更新为
+`network_runs=327`，`real_samples=0`、`animal_count=0`、`biological_validation=false`。
+
+这项结果改变了机制审查的优先级，但没有改变去留矩阵：PC→外侧核机制仍为 Revise，SCA profile
+仍 Stop pending subtype-matched data。最小区分实验是路径隔离的 PC-evoked IPSC 峰值和电荷、
+Lat_I_local→Lat_E 诱发 IPSC、同细胞 PC/MF 事件时间轴，以及动物级独立留出 spike trains。
+
+## 电压钳质量门补强（2026-12-28）
+
+`clamp_quality.py` 现在把 holding potential、液接电位、串联电阻、补偿比例、温度和修正约定
+作为非合成 EPSC/IPSC 共同轴的必需质量记录。`build_common_synaptic_time_axis()` 在构造阶段要求
+两个组件各有 `quality_label=pass` 的记录。进一步的故障注入发现，直接构造已注册的非合成
+`CommonSynapticTimeAxis` 可能绕过构造函数，因此 `CommonSynapticTimeAxis.validate()` 也会拒绝
+结构完整但标记为 `review` 或 `reject` 的质量收据。合成输入仍可省略这些字段，且不会因此升级
+证据等级。
+
+定向质量和共同轴回归为 **18/18**。这项修正只加强真实数据进入 runner 前的 fail-closed 边界，
+没有导入真实记录、校正 pA 波形或增加生物学验证。当前仍为 `SCA_unspecified`、
+`real_samples=0`、`animal_count=0`、`biological_validation=false`。真实数据接入后仍需独立
+核对原始导出、holding potential 与液接修正、串联电阻稳定性、细胞身份和动物级留出。
+
+### 注册数据故障注入收据
+
+独立脚本 `scripts/research/audit_clamp_quality_gate.py` 对非合成共同轴的四种已登记身份夹具进行
+故障注入。两个组件均为 `pass` 时接受，缺失 EPSC、`review` EPSC 和 `reject` IPSC 均拒绝，
+四个预期判据全部通过。收据见 `cycle_15/clamp_quality_gate_fault_injection_01/receipt.json`。
+脚本只验证元数据准入，不启动神经后端，也不把夹具视为真实动物样本。
+
+## TUS pending transfer fail-closed 修复（2026-12-28）
+
+独立代码审查发现 `CellTypeTransfer` 的 `pending` 行只要带有数值就可能被评估为非零响应，
+并由路线 runner 继续执行。现在 `evaluate_bidirectional_tus()` 对 pending 行返回
+`unparameterized_pending_cell_transfer` 和全零电流，`run_bidirectional_route_control()` 在
+创建 runner 前拒绝该状态。新增回归覆盖 pending transfer，TUS 双向与路线测试为 **23/23**。
+
+该修正没有标定任何细胞 transfer，也没有启动新的网络运行或增加真实样本。只有显式
+synthetic、cell_response 或 animal 标签可以进入带符号评估，synthetic 仍需 opt-in。
+TUS 机制和疗效的去留决策不变，仍为 Revise/Stop pending calibration。
+
+### TUS transfer 来源一致性补强
+
+进一步的来源审查发现，非 synthetic transfer 行可以缺少来源哈希，且 `animal` 行可能被整体降级为
+`cell_response`，混合 synthetic 与非 synthetic 行还可能被标成 synthetic。现在非 synthetic 行必须
+带 64 位 `source_sha256`，同一请求中的 transfer 行必须使用同一 `evidence_label`，收据保留
+`animal` 或 `cell_response` 原标签。新增测试覆盖无来源、标签保留和混合标签拒绝。
+
+包含 `test_tus_bidirectional.py` 的最终 full-network 回归为 **2595/2595**，收据见
+`cycle_15/full_network_regression_tus_provenance_02/receipt.json`。这些是来源准入工程测试，
+没有新增真实细胞响应、声压标定或超声疗效证据。
+
+## 2026-12-28 最新去留矩阵
+
+`cycle_15/decision_status_20261228.md` 冻结本轮状态。canonical reduced scaffold 继续作为工程基线
+保留，PC→外侧核机制 Revise，SCA profile Stop pending subtype-matched data，TUS 路线 Revise、
+剂量/疗效 Stop pending calibration，行为闭环 Rebuild。pending transfer、来源哈希和 ClampQuality
+修复没有把任何工程结果升级成生物学证据。
+
+## 当前清单最终闭合（2026-12-28）
+
+最新 `cycle_15/current_working_tree_manifest.json` 包含 3,287 个证据文件、30,802,868 字节，
+逐文件 SHA256、路径和大小独立复核无误。manifest、cycle_14 inventory 顶层及其清单镜像均明确
+登记 `network_runs=327`、`real_samples=0`、`animal_count=0`、`biological_validation=false`。
+清单是工程审计索引，不替代真实动物来源或生物学验证。
+
+## Canonical manifest 状态字段补齐
+
+canonical `src/dn_sca_tus/full_network/manifest_v2.json` 现在显式登记 `real_samples=0` 和
+`animal_count=0`，与 cycle 清单、inventory 和模型卡状态一致。包含 canonical manifest、TUS
+来源门、ClampQuality 和模型卡一致性测试的最终回归为 **2598/2598**，收据见
+`cycle_15/full_network_regression_manifest_state_01/receipt.json`。这只是状态字段和工程边界
+的一致性修复，不增加真实数据或生物学证据。
+
+## TUS 数值字段 fail-closed
+
+`BidirectionalTUSRequest` 和 `CellTypeTransfer` 现在拒绝布尔值冒充压力、频率、占空比、持续时间或
+transfer 数值。该修复避免 Python 类型规则把 `True/False` 当作 1/0 进入双向调控。包含这项
+数值守门、canonical manifest 状态、TUS 来源治理和 ClampQuality 的最终回归为 **2603/2603**，
+收据见 `cycle_15/full_network_regression_tus_numeric_01/receipt.json`。没有新增声学或细胞响应证据。
+
+## 当前源码 TUS transfer gate 复核
+
+保留修复前的 `cycle_15/tus_transfer_gate_01/` 后，使用当前源码生成了
+`cycle_15/tus_transfer_gate_02/`。该收据重新确认 excite/inhibit 符号相反、载频越界返回零响应、
+缺失 transfer fail-closed，三项均通过。新收据包含当前源码和 canonical manifest 哈希，仍只属于
+synthetic transfer arithmetic，不提供声学或细胞校准。
+
+## M0/M1/M2 竞争模型工程层（2026-12-28）
+
+为处理旧审查中“尚未完成简单经验基线、冻结参数基线和 AdEx 独立留出比较”的缺口，新增
+`final_model/model_hierarchy.py`。M0 是外部参考指标向量的零条件效应模型，M1 是导电型 LIF，
+M2 是现有导电型 AdEx。M1 和 M2 在相同事件时序、导纳、时间步、随机种子和观察窗口下运行。
+没有独立观测靶值时比较函数保持 `selected_model=None`，不会把工程输出升级为模型选择。
+
+`cycle_16/model_hierarchy_audit_03/receipt.json` 的四个合成条件重复运行和六项工程 gate 全部通过，
+`tests/unit/test_final_model.py` 定向回归为 22/22，新增故障注入拒绝布尔值、字符串、NaN 和 Infinity 靶值。该审查的 `evidence_label=engineering`，
+`real_samples=0`、`animal_count=0`、`biological_validation=false`。因此它只完成了竞争接口、
+零效应基线和确定性重放的工程验证，尚未完成正常外侧核生理验证、SCA 参数估计或 TUS 机制验证。
+
+系统 Python 3.9.9 的首次整仓收集失败是环境误用，已找到项目缓存的 Python 3.10.12 和锁定依赖。
+使用正确环境的目标子集当前源码回归为 2651/2651 通过。整仓回归为 3142 passed、98 failed、14 errors，
+失败主要来自当前工作树缺失的历史 WHS/SCA 原始资产，未把这些失败混入模型层通过证据。
+
+## cycle_16 原始文献与回归更新（2026-12-28）
+
+独立原始文献报告见 `cycle_16/sca_pc_dn_literature_review.md` 和
+`cycle_16/tus_bidirectional_literature_review.md`。SCA3、SCA1、SCA2 和 SCA6 文献支持不同亚型中
+Purkinje 放电、通道和深部核放电表型存在异常，但没有找到 SCA3 PC→齿状/外侧核 GABA 突触电流、
+连接概率或外侧核兴奋/抑制亚型的直接定量研究。TUS 文献支持作用方向和时间结构依赖，部分研究显示
+平均放电率不变而 spike timing 改变，同时听觉、温升和偏焦暴露仍可能解释结果。故当前模型只能把
+“PC→外侧核抑制减少”作为竞争假设，不能作为已证实的 SCA 机制；双向 transfer 只能在获得细胞响应
+和声学标定后进入正式网络。
+
+目标子集最新收据见 `cycle_16/targeted_regression_receipt_v2.json`，该收据以及两份文献报告均标记
+`real_samples=0`、`animal_count=0`、`biological_validation=false`。本轮没有新增真实样本，
+也没有把文献中的人/鼠 TUS 参数写入治疗剂量。
+
+完整的参数映射、候选疾病机制、TUS 双向方程和恢复条件汇总见
+`cycle_16/model_optimization_status_20261228.md`。该文件明确区分 M0/M1/M2 健康校准层、
+`SCA_unspecified` 竞争假设和四条 TUS 路线，并保留 PC-loss、局部补偿与 intrinsic 机制的不可辨识边界。
+
+当前源码的 TUS transfer gate 复核见 `cycle_16/tus_transfer_gate_03/receipt.json`。excite/inhibit
+符号相反、载频越界零响应和缺失 transfer fail-closed 均通过，但这仍是合成算术和来源门测试，
+不代表脑内声压、温升、细胞响应或疗效验证。
+
+参数合同的独立审计见 `cycle_16/calibration_contract_audit_01/receipt.json`。PC 抑制因子健康/完整丢失端点、
+越界拒绝、TUS gain 不虚构上限、动物级拟合单位和五类竞争机制均通过。该合同只规定可审计的参数范围
+和进入真实数据后的拟合要求，不提供任何 SCA 亚型或 TUS 治疗参数。
+
+进一步的候选生成故障注入发现局部补偿候选在构造阶段需要提前拒绝越界因子。现在
+`pc_loss_with_local_compensation()` 直接限制 `[0,2]`，负值、超上界和布尔值均 fail-closed，
+相关定向回归为 12/12。该修复只收紧参数合同，没有把候选提升为生物学模型。
+
+## cycle_16 共同时间轴与路线复核更新（2026-12-28 11:08–11:16 UTC）
+
+本轮在当前源码下完成了共同 EPSC/IPSC 时间轴、四态机制交换、机制可辨识性反例和 TUS 路线边界复核。共同时间轴收据 `cycle_16/common_synaptic_axis_audit_01/` 及其独立复核均通过，确认两条电流在同一 0.1 ms 物理时钟上保持分离，只在显式 `superpose()` 后进入工程电流叠加。四态交换收据 `cycle_16/common_axis_mechanism_exchange_01/` 的独立复核确认 DD/UD/DU/UU 输入轴和内在轴闭合。该结果没有给 EPSC 或 IPSC 赋予 MF、PC 或局部抑制身份。
+
+`cycle_16/mechanism_identifiability_counterexample_01/receipt.json` 再次给出不可辨识反例。两个不同的 PC-loss/局部补偿参数集合在预声明的 Lat_E 放电率、CV2、ISI-CV 和长暂停容差内几乎相同，因此当前模型不能仅凭这些输出归因 PC 抑制损失。需要 PC-evoked IPSC、局部抑制 IPSC 和共同 PC/MF 事件时间轴。
+
+当前源码 TUS 复核见 `cycle_16/tus_route_target_coverage_01/`、`tus_fraction_consistency_01/` 和 `tus_transfer_gate_04/`。路线仍是代表性工程控制，不是多靶点声场。历史一份 route receipt 保留了 `tus_active_fraction` 的旧块数/时间比例错配，当前 runner 已通过 1 ms smoke 检查。双向 excite/inhibit 符号、载频越界零响应、缺 transfer 和 pending transfer 的 fail-closed 规则通过，但没有新增脑内声压、温升或细胞 transfer 数据。
+
+在项目 Python 3.10.12 下，当前目标测试清单为 **2654 passed, 0 failed, 0 errors**，收据见 `cycle_16/targeted_regression_receipt_v3.json`。系统 Python 3.9 的一次尝试因 `dataclasses.field(kw_only=...)` 不兼容而失败，该失败已保留为环境记录，不能算作模型回归失败。
+
+本轮不改变去留矩阵：固定 reduced scaffold 和工程校准层保留，PC→外侧核机制继续 Revise，SCA profile 继续 Stop pending subtype-matched data，TUS transfer/剂量继续 Revise/Stop pending calibration，行为闭环继续 Rebuild。
+
+新增 `cycle_16/bidirectional_route_control_audit_02/receipt.json` 对 direct-LCN 的 `excite` 与 `inhibit` 进行了同 scaffold、同 seed、同声学时间窗的双向工程探针。Lat_E、Lat_I_local 和 Lat_I_NO 三个目标的 signed current 逐项相反，active gate 与 sham block 检查通过。该探针使用 synthetic transfer，并且疾病条件仍为 `SCA_unspecified` 未参数化状态，因此不能解释为超声直接作用、SCA 矫正或治疗效果。首次审计因过严匹配未参数化疾病的工程标签而失败，修正后通过，失败已保留在优化日志中。
+
+`verify_bidirectional_route_control.py` 已对该收据进行独立读取复核，方向、目标、时钟、sham 和证据边界检查全部通过。独立复核仍只属于工程算术证据。
+
+最新 `architecture_audit_02` 重新确认固定图计数和 manifest 一致性，Golgi 可达性缺口仍存在，未被路线修复掩盖。
+
+`model_hierarchy_timestep_audit_01` 在 0.1、0.05 和 0.025 ms 下通过 M0/M1/M2 数值敏感性阈值。该结果只支持工程数值稳定性，不能替代真实外侧核记录或模型选择。
+
+随后发现并修复了一个路线隔离漏洞。`evaluate_bidirectional_tus()` 现在在入口层强制执行 `direct_lcn`、`sensory_auditory` 和 `off_focus` 的目标白名单，跨路线目标无法进入 transfer 计算。跨路线故障注入和 TUS/route/runner 定向测试通过，完整 cycle_16 目标回归更新为 **2656/2656**，收据见 `cycle_16/targeted_regression_receipt_v4.json`。这项修复只收紧接口语义，不增加生物学证据。
+
+## cycle_17 工程读出与留出接口复核（2026-12-28）
+
+在暂停恢复后先核对现有 cycle_16 收据和工作树，没有重复 cycle_16 的完整回归。当前源码的外侧核相关定向测试为 **195/195** 通过，涵盖动物级分区、holdout 访问、spontaneous measurement、共同 EPSC/IPSC 重放、ClampQuality、合成时序恢复、TUS transfer 和机制 profile。
+
+新生成的 `cycle_17/engineering_readouts_01/` 在同一固定图上运行一个标记为 `engineering_hypothesis` 的 PC-loss + intrinsic/local compensation 候选，分别施加 synthetic direct-LCN `inhibit` 与 `excite`。四态 DD/UD/DU/UU 的输入/内在分解、群体 firing rate、CV2、ISI-CV 和长暂停指标均有收据与 PNG/SVG 图。该结果不等于真实 SCA、声压标定、细胞直接作用或疗效。它只证明当前软件能够在不改变固定 scaffold 的情况下保留双向 signed-current 和群体读出。
+
+`audit_network_cohort.py` 的 holdout 反例、`audit_clamp_quality_gate.py` 的 both-pass/review/reject 故障注入和 `audit_synthetic_truth_recovery.py` 的训练/留出恢复全部通过。cycle_17 manifest 登记 36 个证据文件、32 个专用网络状态、`real_samples=0`、`animal_count=0` 和 `biological_validation=false`。这三类收据不能替代真实动物来源、独立声学标定或细胞响应数据。
+
+本轮去留不变。固定 reduced scaffold 和工程校准层 Keep，PC→外侧核机制 Revise，SCA profile Stop pending subtype-matched data，TUS transfer/剂量 Revise/Stop pending acoustic and cell-response calibration，行为闭环 Rebuild。最可能推翻当前机制判断的证据仍是年龄/亚型匹配的 PC-evoked IPSC 与局部抑制 IPSC，加上共同 PC/MF 时间轴和 direct-versus-auditory/off-focus active-sham。
+
+### 共同突触轴访问门修复
+
+审查发现共同 EPSC/IPSC 轴可被直接构造为未登记 condition 或 `D_TUS`，潜在绕过底层 replay 的开发访问限制。现已在 `CommonSynapticTimeAxis.validate()` 增加 condition、split、evidence label 和 D_TUS fail-closed 校验，并以四项故障注入测试验证。修复后外侧核相关定向回归为 **199/199**。该修复只改进来源与留出访问治理，未增加生物学证据。
+
+### cycle_16 目标集兼容性
+
+共同轴访问门修复后，以原 `cycle_16/targeted_test_files.txt` 为准的完整目标回归为 **2,660/2,660**。历史 2,656 项收据保留，当前 4 项新增故障注入使总数增加。该结果确认工程兼容性，不能替代真实 SCA/TUS 验证。
+
+### 当前源码机制反例复算
+
+当前源码复算仍显示两个不同 PC-loss/local-compensation 参数集合在预声明 Lat_E 读出容差内几乎等价，状态为 `non_identifiable_under_declared_readouts`。因此 PC→外侧核抑制减少继续只能作为竞争假设，不能由当前放电指标单独确认。
+
+### 参数证据准入矩阵
+
+`cycle_17/model_parameter_evidence_matrix.md` 已把每个关键参数对应到原始 DOI、可允许的表述、最低直接测量和当前状态。矩阵支持保留固定结构与竞争路线，但不允许在缺少亚型匹配的 PC-evoked IPSC、局部 IPSC、MF-EPSC、细胞身份或 TUS 声学/细胞 transfer 时升级为正式拟合参数。
+
+### cycle_17 去留矩阵
+
+当前 Keep/Revise/Stop 决策集中在 `cycle_17/decision_status_20261228.md`。它保留工程 scaffold、校准层和数据接口，暂停无亚型数据的 SCA profile、无声学/细胞 transfer 的 TUS 剂量，并将行为闭环标为 Rebuild。合成读出没有升级任何科学证据等级。
+
+### 机制文献表述复核
+
+已将机制候选注释中对 van der Heijden 2024 的“更规则”概括改为 rate/regularity 可分别变化的中性表述，并明确 regularity-oriented profile 只是可证伪工程竞争者。这一纠偏避免把邻近疾病 signature 写成当前 SCA 亚型的方向证据。
+
+## 公开邻近方向多 seed 筛选（2026-12-28）
+
+为避免用单个 seed 和单个参数点追逐公开 SCA3 深部核研究的低率/不规则方向，新增了预先冻结的
+PC 抑制因子 × Lat_E 内在 bias 因子网格。该筛选在同一固定图、`dt=0.1 ms`、`exchange=0.5 ms`、
+1 s 窗口下运行 20 个网格点和 3 个 seed，共 60 个 `D_sham` 状态，并保留 1 个 `H_sham` 参考。
+收据为 `cycle_17/public_neighbor_direction_screening_01/receipt.json`，所有状态均为
+`real_samples=0`、`animal_count=0`、`biological_validation=false`。
+
+seed=23 的健康 Lat_E 参考为 11.93 Hz、CV2=0.291、ISI-CV=1.189。网格显示，降低内在 bias
+本身就可以把 firing rate 降低到健康参考以下，部分点接近静默。`pc_factor=1.00,bias=0.90`
+在三个 seed 上均值为 7.98 Hz、CV2=0.313、ISI-CV=0.779，说明不引入 PC 抑制损失也能产生低率和
+部分规律性变化。`pc_factor=0.60,bias=0.30` 三个 seed 均无足够尖峰，CV2、ISI-CV 和长暂停指标
+按预先规则保持 undefined，不能被填成 0。
+
+这项结果不选择疾病参数，也不把公开深部核读出称为 Lat_E 证据。它把当前结论进一步收紧为：
+在现有放电率、CV2、ISI-CV 和长暂停读出下，PC→外侧核抑制改变与内在驱动改变仍然不可辨识。
+真正能改变去留判断的最低成本验证是年龄/亚型匹配的 PC-evoked IPSC、局部 IPSC、F-I 曲线和共同
+PC/MF 事件时间轴。继续扩大无真实数据约束的参数网格不会提高机制可信度。
+
+该网格收据随后由 `scripts/research/verify_public_neighbor_screening.py` 独立复核。聚合统计重算、
+网格去重、固定图和证据边界全部通过，并以 `seed=29, pc=1.00,bias=0.90` 重新运行哨兵点，四个
+Lat_E 读出逐项一致。该复核仍属于工程可重复性证据，不构成生物学验证。
+
+## 竞争机制的多群体方向复核（2026-12-28）
+
+为直接检查 PC 抑制减少后兴奋性与抑制性核细胞的工程方向，运行了五类条件：健康、PC-loss-only、
+intrinsic-only、局部补偿和 PC-loss+intrinsic。三个 seed 的结果同时读取 Lat_E、Lat_I_local、
+Lat_I_NO 和 IO。PC-loss-only 使三类外侧核群体的平均 firing rate 分别增加 9.10、3.69 和 5.55 Hz，
+IO 变化接近零。intrinsic-only 在相同 scaffold 上使三类群体分别减少 7.08、2.19 和 3.93 Hz，
+而 IO 略有增加。联合候选的增幅缩小到 1.50、1.68 和 2.13 Hz，显示内在改变可抵消 PC-loss
+的放电方向。
+
+这些是 `cycle_17/competing_mechanisms_01/receipt.json` 中的 synthetic 多 seed 读出，不能解释为
+SCA 病理方向。它们说明只观察 Lat_E 的平均放电或规律性不足以证明 PC→核抑制损失。必须把
+PC-evoked IPSC、局部抑制 IPSC、F-I 曲线和细胞身份解析的 Lat_E/Lat_I 记录作为机制判别数据。
+`verify_competing_mechanisms.py` 对 15 个状态的聚合重算和 `PC_loss_only, seed=29` 哨兵重跑均通过，
+但没有因此打开任何生物学验证门。
+
+## TUS 双向竞争矩阵（2026-12-28）
+
+为检查双向接口是否只在单一候选上成立，进一步对 PC-loss-only、intrinsic-only 和联合候选运行了
+direct-LCN synthetic `sham`、`inhibit`、`excite` 配对矩阵。三个 seed 共 27 个状态，active 状态的
+TUS 时间比例为 0.5，sham 为 0。相对同 seed 的 D_sham，Lat_E firing rate 在三个 profile 中的
+inhibit 方向约为 −1.6 至 −2.0 Hz，excite 方向约为 +1.8 至 +2.1 Hz。Lat_I_local、Lat_I_NO 和 IO
+的变化依赖 profile，未形成可直接外推的统一恢复模式。
+
+收据和图见 `cycle_17/tus_competitor_matrix_01/`，独立复核见同目录 `verification.json`。这一结果只
+支持软件层面的 signed transfer 和配对时序闭合。由于 transfer 行是 synthetic，矩阵不能估计脑内
+声压、温升或细胞响应，也不能判断哪一种 TUS 方向改善 SCA。
+
+### 多目标声场覆盖再审
+
+使用当前源码重新运行的 `cycle_17/tus_route_target_coverage_recheck_01/` 显示，
+`AcousticExposure` 仍只接受一个代表性目标。direct-LCN 的 Lat_I_local 和 Lat_I_NO、
+sensory-auditory 的 IO、以及 off-focus 的 IO 和 CFA_L23E_R 都没有多目标声场覆盖。逐目标
+signed-current 行可以进行工程注入，但不能替代声场空间映射。TUS 模块因此继续标记为
+Revise，恢复条件是逐目标声场、声学标定和神经响应数据。
+
+### 开源 PC→DN 因果方向桥接
+
+当前分支从只读的原仓库核对了 v17 source-silencing 的四个源文件及其 SHA-256。该历史缩减模型
+包含 10 个配对 seed，source silencing 相对 baseline 的 DN_E 中位细胞 firing rate 增加
+24.51 Hz，bootstrap 95% CI 为 24.40–24.63 Hz，burst fraction 增加约 0.440。收据中的
+`gross_inhibitory_rate_causality_supported=true` 和 `burst_destabilization_detected=true` 通过，
+而 millisecond PC-pause/rebound timing 明确为未识别。
+
+这项结果只被登记为 `normal_model_causal_sign_prior_only`。它支持当前 `PC_L→Lat_E_L` 抑制边
+保留总体率和 burst 读出，却不能提供当前 22-population 网络的参数值、SCA 病理证据、外侧核
+年龄匹配数据或 TUS transfer。桥接收据见 `cycle_17/open_data_pc_dn_bridge_01/`。
+
+### 抑制性细胞身份边界桥接
+
+GSE160471 正常小鼠小脑核矩阵的源文件和预设细胞表已从原仓库逐项核对。资料支持 i1、i2.1、
+i2.2、i2.3 和 i3 作为正常身份候选，也显示这些类别跨 Int、Lat、Med 核分布。资料没有逐细胞
+投射验证，不能把 i1 直接称为已确认的 DN_I_NO，也不能把 i2/i3 合并成唯一 Lat_I_local，
+更不能从转录组推导放电、电导、SCA 或 TUS 响应。当前模型保留 Lat_I_local 与 Lat_I_NO 的
+分离，只把它们标记为待验证身份假设。桥接状态为 `normal_identity_boundary_only`，收据见
+`cycle_17/open_data_dn_inhibitory_identity_bridge_01/`。
+
+### 开源共同输入特异性桥接
+
+进一步核对原仓库 v16 corrected common-input control。修正后的 4250 ms 分析中，原始事件锁定
+关联、原始与时间移位的差值、原始与度匹配拓扑的差值，其 95% CI 均跨越零。当前模型清单和
+共同时间轴 split 合同也通过一致性检查。该结果登记为 `normal_common_input_specificity_not_demonstrated`，
+要求当前 PC/MF 时序分析保留时间移位、事件置乱和度匹配拓扑对照。它不能用于拟合 PC→Lat_E
+延迟、权重、SCA 状态或 TUS transfer。桥接收据见 `cycle_17/open_data_pc_dn_common_input_bridge_01/`。
+
+### 正常 PC–DCN 短潜伏期证据桥接
+
+新增 `cycle_17/open_data_normal_pc_dcn_bridge_01/` 对 v12 正常 PC–DCN 资料进行只读核查。源文件
+哈希、24 个配对、20 个短潜伏期负向配对、0–5 ms 连接窗口、麻醉大鼠状态和无超声条件均通过。
+当前 manifest 中的 `PC_L→Lat_E_L` 边为抑制性，2 ms 延迟位于该窗口内。该结果支持保留正常线路
+方向和短潜伏期的结构先验，不支持把大鼠数据映射为八月龄小鼠外侧核参数，也不支持 SCA、TUS 或
+疗效推断。桥接及后续失败记录、Golgi 探针和回归日志纳入后，清单已刷新至 92 个证据文件和
+140 个工程运行，真实样本数及生物验证状态未改变。
+
+该桥接脚本使用直接 JSON manifest 读取，以兼容当前系统 Python 3.9。项目正式包仍声明 Python
+3.10，先前 `dataclasses.field(kw_only=...)` 的环境失败记录保留，不计入模型回归失败。
+
+新增桥接后已在 Python 3.10.12 环境中按 cycle-16 原始 94 个测试文件完整复跑，结果为
+**2660 passed, 0 failed, 0 errors**。该回归仅证明工程兼容性，未启动新的 network run，也未改变
+`real_samples=0`、`animal_count=0` 或 `biological_validation=false`。
+
+对缺失 source root 的故障注入使该桥接脚本以 exit=1 返回并产生 `not_admitted` 收据，失败记录保留
+在 `cycle_17/open_data_normal_pc_dcn_bridge_fail_closed_01/`。这确认源文件缺失时不会把正常时间窗
+先验写入准入状态。
+
+### Golgi 结构缺口的最小动态探针
+
+`cycle_17/golgi_activity_probe_01/` 在当前固定图上以 seed=23、200 ms、0.1 ms 时间步分别运行
+H_sham 和中性的 D_sham。两种条件的 `Golgi_L` 均为 0 个尖峰，且 manifest 显示该群体入度为 0，
+只有 Golgi→Granule 输出边。该结果确认当前 Golgi→Granule 边没有有效动态源。它不能被解释为
+成年小鼠 Golgi 细胞静默，不能用自发驱动补齐。MF→Golgi、Granule→Golgi 的规则、权重、时延和
+独立数据仍是重构前提，因此 Golgi 模块在去留矩阵中标记为 `Revise, blocked`。
+
+同一探针增加了合成直流诊断。向所有 Golgi 单元施加 0、50、120、200 pA 时分别得到 0、0、507、
+917 个尖峰。该结果只说明 registered Golgi 单元可以在足够外部驱动下放电，不能把这些电流视为
+生物输入，也不能替代缺失的 MF/Granule 上游连接。
+
+因此 M0/M1/M2 健康校准层仅保留为 DN-focused calibration。若要把它称为小脑皮层整合基线，
+必须先完成有证据约束的 MF/Granule→Golgi 环路重构。
+
+同日一次 29 项定向回归因遗漏 `PYTHONPATH=src` 在收集阶段失败，输出保留在
+`cycle_17/logs/targeted_regression_missing_pythonpath.txt`。补上项目路径后相同测试为
+29 passed。该失败属于命令环境错误，不是源码回归失败。
+
+参数证据矩阵现将 MF/Granule→Golgi 上游驱动登记为 `blocked_missing_connection_parameters`。
+已有文献只能支持颗粒层 Golgi 门控这一连接类别的定性存在，未提供本 reduced scaffold 可直接使用
+的连接概率、权重、时延或疾病条件数据，因此没有自动补边。
+
+新增 `cycle_17/tus_bidirectional_minimum_plan.md`，将当前 TUS 接口的 signed transfer、biphasic
+限制、direct/sensory/off-focus/thermal 对照、细胞 transfer 最低数据和独立留出门写成执行方案。
+该方案继续把 TUS 标记为 `Revise, synthetic only`，不把文献剂量、合成 gain 或工程方向写成疗效。
+
+运行环境 doctor 首次发现 `HDF5_USE_FILE_LOCKING` 未设置，原始失败输出已保留。设置为 `FALSE`
+后依赖、NEST、BSB、NESTML、模块和 86/86 资产检查全部通过。该修正属于复现环境配置，不改变
+任何模型或科学证据等级。
+
+## 三窗口独立审查与 Golgi 候选复核（2026-12-28）
+
+主窗口按 `docs/multi_window_prompts/` 的只读提示词规范协调三个隔离窗口。窗口一、窗口二和窗口三的产物、规范交接和 SHA-256 已由 `multi_window/coordination_audit_01/receipt.json` 独立核对，三个窗口均通过文件和边界审计。当前 manifest SHA-256 为 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`，未因窗口审查而改变。
+
+### 窗口一：健康基线与小脑架构
+
+窗口一重申当前网络只能作为 DN-focused engineering calibration。`Golgi_L` 入度为 0，只有 `Golgi_L→Granule_L` 输出。H_sham 与中性 D_sham 的 0 个 Golgi 尖峰是当前图和合成输入下的工程读出，不能写成小鼠 Golgi 生理静默。外加 0、50、120、200 pA 产生 0、0、507、917 个尖峰，只是注册单元的合成驱动诊断。M0/M1/M2 仍不选择。
+
+### 窗口二：SCA 机制与齿状核电生理
+
+SCA3 的原始文献支持 PC 和 DCN 放电异常，未提供本项目目标外侧核的疾病 PC-evoked IPSC、连接概率、释放概率或兴奋/抑制细胞亚型定量。PC-loss-only、intrinsic-only、局部补偿和联合候选只能作为工程竞争假设。局部补偿与无补偿在 rate、CV2、ISI-CV 和长暂停的预声明容差内不可辨识，因此不能从当前静态放电读出确定 PC 抑制减少是主要病理机制。
+
+### 窗口三：TUS 双向调控和声学可辨识性
+
+四条路线和双向 signed transfer 的软件门、缺失 transfer fail-closed、目标白名单、越界、biphasic waveform gate 及独立复算通过。Python 3.9 的 `kw_only` 导入失败记录被保留，Python 3.10.12 复算通过。当前 direct-LCN 的单一 field target 与多个 signed-current rows 已明确分开。多个 signed rows 不能被解释为多目标声场，synthetic gain 不能写成脑内声压或治疗剂量。历史 fraction 收据的 3 个 mismatch 被保留为 stale artifact，当前 smoke 合同一致。
+
+### Golgi 上游隔离候选
+
+主窗口在 `cycle_17/golgi_upstream_candidate_01/` 复制 canonical 包并加入三条文献启发的候选路径。Geminiani et al. 2019（DOI 10.3389/fncom.2019.00035，Table 3）给出 Glom→GoC 2.0 nS/4.0 ms、aa→GoC 20 nS/2.0 ms 和 pf→GoC 0.4 nS/5.0 ms。Casali et al. 2016（DOI 10.3389/fncel.2016.00176，Table 1）汇总了 Glomeruli→GoC 的 50:1 收敛和 1:3.6 发散先验。候选副本使用每个 Golgi 50、18、74 的 indegree 作为工程缩放敏感性点，seed=23 和 seed=29 独立复算均产生动态 Golgi 尖峰。由于这些计数不是同物种、同年龄、同小叶的直接测量，候选保持 `isolated_engineering_candidate`，不进入 canonical manifest，也不改变 SCA 或 TUS 状态。
+
+### 当前去留更新
+
+- 固定 reduced scaffold：**Keep as engineering base**。
+- DN-focused M0/M1/M2 校准阶梯：**Keep, selected_model=None**。
+- cortex-integrated Golgi 环路：**Revise, candidate-only / blocked for formal promotion**。
+- `SCA_unspecified`：**Stop pending subtype-matched PC/MF/local IPSC and animal-level data**。
+- PC→外侧核抑制减少：**Revise, hypothesis only**。
+- direct-LCN TUS transfer：**Revise, synthetic only**。
+- TUS 剂量/疗效：**Stop pending pressure, temperature, field and cell-transfer calibration**。
+- 行为闭环：**Rebuild**。
+
+本轮没有新增真实样本、动物或生物学验证。所有工程读出、公开邻近资料和候选路径均保留其证据边界。
+
+### 最终工程回归
+
+三窗口材料和 Golgi 隔离候选封存后，项目 Python 3.10.12 按 cycle-16 原始 94 个测试文件完成 **2660 passed, 0 failed, 0 errors** 的目标回归，收据为 `cycle_17/final_targeted_regression_01/receipt.json`。这只证明代码合同、数据治理和隔离审查兼容，不升级健康生理、SCA、TUS 或行为证据。最终 cycle-17 inventory 为 516 个证据文件、4,399,342 bytes，canonical engineering network runs 保持 140。
+
+### canonical D_sham 最终冒烟
+
+只读 100 ms `D_sham` 冒烟最终通过 manifest/backend 架构和状态检查：2,576 cells、50 pathways、70,876 dynamic edges，`disease_status=unparameterized_neutral`，Golgi_L=0，`animal_count=0`，`biological_validation=false`。第一次汇总命令错误读取不存在的 `RunReceipt.real_samples` 属性，失败日志已保留，未用于结论。修正后的输出确认 canonical manifest SHA-256 未改变。
+
+### Golgi 候选独立复算补封
+
+在报告重建导致独立复算文件暂时缺失后，已重新运行 seed=29 验证。候选图哈希与 seed=23 主运行一致，H/D 计数一致且 Golgi_L=1,610。该复算只验证隔离候选的工程可重复性，不提升 Golgi 生理、SCA 或 TUS 证据。
+
+### Golgi 连接密度敏感性
+
+为检验候选连接数是否会改变判断，隔离测试了 MF/aa/pf→Golgi indegree 的低、中、高三组 25/9/37、50/18/74、75/27/111。三组均能产生 Golgi 活动，但 Golgi 尖峰和 Granule 输出随密度变化，说明连接数不可由工程单点决定。该结果支持继续保持 `Revise, candidate-only`，并要求真实诱发 EPSC、连接概率和动物级留出后再晋级。所有变体仍为 synthetic engineering，未改 canonical manifest。
+
+## 账号切换后的继续复核（2026-12-28 15:17–15:19 UTC）
+
+主窗口重新读取三窗口规范、规范交接、工作树和进程状态。三个窗口的协调审计仍为 `passed=true`，当前 canonical manifest SHA-256 仍为 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`，未发现活动网络仿真进程。
+
+`cycle_17/continuation_audit_01/continuation_receipt.json` 记录了本轮复核。第一次目标测试因遗漏 `PYTHONPATH` 在 Python 3.9 收集阶段失败，随后按项目约定使用 Python 3.10.12 和 `PYTHONPATH=.:src` 重跑，共 90 项通过。该测试覆盖共同 EPSC/IPSC 时间轴、TUS 双向接口、目标覆盖和交换身份。失败输出和修正输出均保留，没有修改核心代码。
+
+本轮没有新增真实样本、动物或生物学验证，也没有打开 SCA 机制、TUS 剂量/疗效或行为闭环的科学准入门。当前 Keep、Revise、Rebuild、Stop 决定保持不变。
+
+本轮结束后刷新 cycle-17 证据清单，登记为 1,772 个证据文件、14,605,431 bytes，canonical engineering network runs 仍为 140。清单增长来自历史和本轮审计材料登记，不是动物数据或科学验证增长。
+
+## 合成真值恢复与机制不可辨识复核（2026-12-28 15:20–15:21 UTC）
+
+合成真值恢复审计通过训练/留出身份分离、参数恢复、留出误差和电荷闭合工程门。该结果只说明接口能在已知合成真值下工作，不能替代真实动物数据。
+
+机制可辨识性审计在预声明的 firing rate、CV2、ISI-CV 和长暂停读出下返回 `non_identifiable_under_declared_readouts`。四个读出对竞争参数集合的差异分别为 0.01333 Hz、0.00792、0.000264 和 0.00379，支持继续保留 PC-loss、内在变化和局部补偿竞争解释，不允许确定性归因。
+
+最终协调复核曾短暂发现窗口一哈希清单与主窗口刷新后的三个可变 cycle-17 文件不一致。该差异属于协调清单陈旧，不是窗口内容或源码漂移。主窗口按既有 `coordinator_update` 规则更新相应哈希后，窗口一、二、三再次全部通过审计。窗口输出、交接、manifest、runner、疾病 profile 和 TUS 核心均未因该修正改变。
+
+架构合同只读复核再次得到 22 个群体、50 条路径和 70,876 条动态边。`Golgi_L` 仍为唯一具有网络输出但没有网络输入的内部群体，因此 cortex-integrated Golgi 基线仍保持 `Revise, blocked`。这只是图合同复核，不是解剖或生理验证。
+
+## 定向文献补充与 IO 竞争机制（2026-12-28）
+
+本轮通过 NCBI PubMed E-utilities 和 PMC 可访问全文补查 SCA3、SCA1、PolyQ 亚型和小鼠外侧核 LIFU。新增报告为 [`cycle_18/literature_supplement_01/REPORT_zh.md`](cycle_18/literature_supplement_01/REPORT_zh.md)。没有发现同亚型、同年龄、外侧核的 PC-evoked IPSC 或逐细胞 TUS transfer。
+
+新增 SCA1 下橄榄核直接内在兴奋性证据被登记为竞争机制，新增 `io_intrinsic_excitability_candidate` 只改变 IO bias，保持为 engineering hypothesis。它没有改变 PC→LCN 权重、TUS transfer 或 canonical manifest。定向回归 57 项通过，独立 seed=23 网络探针只验证工程接口。
+
+该修改没有提升 SCA 或 TUS 证据等级。PC-loss、内在兴奋性、IO 变化、输入时序和细胞组成继续保持竞争解释。
+
+新增六候选机制方向探针见 [`cycle_18/mechanism_competitor_matrix_01/REPORT_zh.md`](cycle_18/mechanism_competitor_matrix_01/REPORT_zh.md)。在同一 scaffold 和三个 seed 下，IO intrinsic 候选主要改变 IO 读出，PC-loss 候选主要改变 Lat_E 与核内抑制群体。该结果只说明工程轴可以分开探测，不能把任一方向写成 SCA 机制。
+
+TUS 多目标 signed-transfer 接口审计显示三条路线的所有声明目标均可获得独立工程电流账本，31 项相关测试通过。该结果只修正软件接口覆盖判断，不能升级为多目标声场、直接细胞作用或疗效证据。`AcousticExposure` 仍是代表性声学调度，逐目标压力、温升和 transfer 仍待校准。
+
+## cycle-18 IO 竞争机制与回归封存（2026-12-28 16:00 UTC）
+
+定向原始文献补充支持把 SCA1 下橄榄核内在兴奋性作为相邻直接证据竞争机制。该证据不能映射为 SCA3、八月龄小鼠或外侧核参数，因此只增加隔离的 `io_intrinsic_excitability_candidate`。该 profile 以 300 pA 为基线并使用 1.10 倍工程因子得到 330 pA，未修改 canonical manifest、PC→外侧核边、MF 输入、TUS 核心或疾病准入。`PATCH_REVIEW.md`、13 项单元测试和独立复算均已封存。该修正没有提升任何生物学证据等级。
+
+六候选机制矩阵同时比较 neutral、PC-loss-only、局部补偿、PC-loss+Lat_E intrinsic、low-rate competitor 和 IO intrinsic competitor。三 seed、100 ms 的工程结果显示 IO 轴主要改变 IO 读出，Lat_E 读出不能据此选择真实疾病机制。PC-loss、内在兴奋性、局部补偿和 IO 变化继续保持竞争假设。当前静态放电读出下机制状态仍为 `non_identifiable_under_declared_readouts`。
+
+TUS 多目标 signed-transfer 审计对 direct-LCN、sensory-auditory 和 off-focus 的逐目标电流与电荷账本均通过。该结果只证明接口账本和符号控制，不能证明多目标声场覆盖、脑内压力、温升、细胞 transfer 或疗效。TUS 继续为 `Revise, synthetic only`，剂量和疗效继续 `Stop pending calibration`。
+
+cycle-18 完整回归在 Python 3.10.12 和 `PYTHONPATH=.:src` 下通过 94 个目标测试文件，共 **2664 passed, 0 failed, 0 errors**。由于原包装脚本在测试完成后未写出 JSON，`cycle_18/full_targeted_regression_after_io/receipt.json` 根据未截断的 `pytest.log` 重建，并明确记录未重复执行。该收据和日志的 SHA-256 已保存。
+
+刷新后的 cycle-17 清单为 1,797 个文件和 14,673,087 bytes，canonical engineering network runs 仍为 140。协调审计在刷新窗口一 coordinator-owned 清单哈希后恢复为 `passed=true`。三个窗口交接、manifest SHA-256 和全局边界最终复核通过。全局状态仍为 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`。
+
+### 全局边界字段审计（2026-12-28 16:02 UTC）
+
+对 cycle-18 的 17 个 JSON 收据进行只读审计，未发现 `disease_profile`、真实样本数、动物数或生物学验证字段的升级，也未发现 IO 竞争 profile 被自动激活。canonical manifest 和所有含边界字段的收据均保持 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`。该审计仅检查元数据和收据边界，不构成生物学验证。
+
+### 架构与机制反例的独立复核（2026-12-28 16:04 UTC）
+
+当前源码的架构只读复核确认 22 个群体、50 条通路和 70,876 条生成边，两份 manifest 逐对象一致。`Golgi_L`、`Ia` 和 `Skin` 无声明入边，`Golgi_L` 仍不能从当前外部编码器到达。该结果是软件架构事实，不能写成成年小鼠 Golgi 生理。
+
+机制反例在当前源码下再次得到 `non_identifiable_under_declared_readouts`。PC-loss 与局部补偿的 Lat_E 四指标差异均在预声明工程容差内，必须继续要求 PC-evoked IPSC、局部抑制 IPSC、共同 PC/MF 时间轴和动物级留出数据。该复核没有改变 PC-loss 的 `Revise, hypothesis only` 状态。
+
+### 目标要求逐项审计（2026-12-28 16:07 UTC）
+
+`cycle_18/requirement_audit_01/REQUIREMENT_STATUS_zh.md` 对用户目标的十项要求逐项登记。当前工程框架、数据接口、合成留出、TUS 路线控制和收据治理已有证据。真实动物生理、SCA 亚型参数、声学与细胞 transfer 标定、行为因果闭环仍未完成。该审计保留原始研究范围，没有把工程完成重新定义成科学问题已解决。
+
+## 三窗口延续审查结果（2026-12-28 16:14 UTC）
+
+### 健康基线与 Golgi 架构
+
+窗口一的原始文献匹配审查没有找到同时满足小鼠、约八月龄、Golgi 细胞来源鉴定和记录温度的 MF→Golgi 或 Granule→Golgi 参数。Tabuchi 2019 提供最接近的成年小鼠直接 MF→GoC 证据，但年龄为 2–5 月龄、记录温度为 30°C。Hull 2013、Cesana 2021 和 Pali 2025 的物种或年龄与当前计划不匹配。Golgi 继续 `Revise, blocked_missing_connection_parameters`，canonical parameter admission 保持 false。
+
+### SCA 机制与分群电生理
+
+窗口二的六候选、四群体、三 seed 读出通过独立聚合复算。PC-loss-only 与 PC-loss+local compensation 在 Lat_E 平均率上几乎相同，联合 intrinsic compensation 和 low-rate competitor 可产生不同方向，IO intrinsic 主要影响 IO。该结果加强了竞争机制和不可辨识性判断，PC-loss 不能由当前静态输出确定性归因。
+
+### TUS 实测资料与可辨识性
+
+窗口三保存了用户 ZIP 的 16 个原始文件哈希和解析结果。资料可以约束探头频率和相对场形状。由于缺少压力校准、物理网格步长、三维坐标配准、温升和细胞响应，direct-LCN transfer、剂量和疗效门继续关闭。相对 mV 网格不转换为 Pa，也不写入 `CellTypeTransfer`。
+
+三份延续交接均未修改 canonical manifest、runner、疾病 profile 或 TUS 核心。主协调审计重新通过，历史 fraction mismatch 继续保留。
+
+### 延续交接元数据修复（2026-12-28 16:15 UTC）
+
+延续交接审计初次发现窗口三 SHA-256 清单缺少显式全局状态字段。交接正文和已有 TUS 收据仍然含有完整边界。主窗口仅补入窗口三 SHA-256 清单的 `status_fields`，没有修改原始数据、模型代码、manifest 或 TUS 计算。修复后的三个延续交接均通过 handoff、哈希 schema、边界和去留字段审计。
+
+### 用户声场资料独立复算（2026-12-28 16:21 UTC）
+
+既有声场审查程序第一次运行因环境缺少 `xlrd` 失败，失败命令已保存。使用不依赖 `xlrd` 的隔离 fallback 后，用户 ZIP 的 15 个成员哈希全部匹配，xy 15×17 和 xz 54×17 网格范围分别为 5.30–75.19 mV 和 5.30–65.38 mV。颅骨输出比为 0.6196–0.9031，单位仍未解析。0 增益时序在三个时间步和两个 onset 下通过零注入检查。
+
+独立复算仍明确没有 Pa 压力、温升、个体靶点覆盖或细胞 transfer 证据。TUS 继续 `Revise, synthetic only`，剂量和疗效门保持关闭。
+
+### M0/M1/M2 当前源码复核（2026-12-28 16:22 UTC）
+
+M0/M1/M2 竞争模型和时间步敏感性审计在当前源码下通过。M0 保持零条件效应参考，M1 和 M2 在相同事件轴、seed 和时间步下可复算，0.1、0.05 和 0.025 ms 的数值门通过。由于没有真实观测靶值，`selected_model=None` 保持不变。该结果不构成健康外侧核生理验证，也不选择 SCA 或 TUS 机制。
+
+### 六候选分群结果图（2026-12-28 16:23 UTC）
+
+新增工程热图 `cycle_18/figures_grouped_mechanisms_01/`，展示六个候选在四个群体上的三 seed 平均放电率。图和 receipt 都标注 synthetic engineering，不能作为 SCA 病理或 TUS 疗效图。可编辑 SVG 与 PNG 均已保存。
+
+### 目标矩阵补充（2026-12-28 16:24 UTC）
+
+目标要求审计已纳入三窗口延续交接、用户声场独立复算和 M0/M1/M2 当前源码复核。工程门继续通过，真实数据依赖项仍未完成。
+
+## 2026-12-28 16:29 UTC · 主窗口继续审查封存
+
+本轮只读核对了原始仓库的三窗口说明文件、独立工作树的三个规范交接、窗口哈希清单、manifest 和运行进程。新收据见 `multi_window/coordination_audit_02/receipt.json`，结果为 `passed=true`，三个窗口均通过。当前 manifest SHA-256 为 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`。
+
+没有重复已完成的网络仿真，没有创建或重派子任务，没有发现本工作树中的前台科研计算，也没有修改原始仓库、manifest、runner、疾病 profile、TUS 核心或原始数据。历史 3 个 TUS fraction mismatch 继续作为 stale artifact 保留，当前 smoke contract 一致。
+
+该复核不产生新的真实样本、动物数据、压力/温升标定或行为观测。因此所有科学边界和去留决定保持不变：工程 scaffold 可保留，Golgi 上游和行为闭环需重建，SCA profile 与 TUS 剂量/疗效继续阻断，PC-loss 只能作为待检验假设。全局状态仍为 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`。
+
+## 2026-12-28 16:31 UTC · 边界与清单只读扫描
+
+递归检查 `multi_window/` 和 `cycle_18/` 的 68 个 JSON 收据，没有发现 `real_samples`、`animal_count` 或 `biological_validation` 越界。当前 manifest 仍为 22 个群体、2,576 个 reduced 单元、50 条路径、70,876 条动态边、46,540 条注册核心边，四条件均为 `engineering_only`。该扫描没有运行仿真，也没有提升任何证据等级。
+
+## 2026-12-28 16:34–16:36 UTC · 行为与动物级留出工程复核
+
+当前工作树的行为模块不只是匿名汇总接口，还包含平衡木计划冻结、保管端交接、盲标字段隔离、时间同步冲突检查、缺失和失败规则、后足步级分母以及动物级留出访问门。7 个定向测试文件在 Python 3.10.12 下通过 309 项，收据见 `cycle_19/behavior_holdout_audit_01/receipt.json`，独立校验见 `verification.json`。
+
+首次收据包装存在环境 provenance 错误，系统 Python 3.9.9 被误写为测试版本。原始错误收据和失败说明均保留，随后用同一 Python 3.10.12 解释器重跑并修正。该事件没有改变测试结论，但说明环境版本必须由执行测试的解释器直接写入。
+
+行为模块仍没有真实视频、动物级行为结果或神经到身体动力学闭环。因此本轮只将行为模块的工程状态从“仅接口存在”修正为“工程协议通过，真实数据和因果闭环未完成”，不改变行为闭环 `Rebuild` 和 TUS/SCA 的科学边界。
+
+## 2026-12-28 16:38 UTC · canonical 环境 doctor
+
+项目 Python 3.10.12 环境的 `dn_sca_tus doctor` 13 项检查全部通过，包含 NEST 3.9.0、BSB 7.3.1、NESTML 8.2.0、NEST module、86/86 资产、路径隔离和 HDF5 设置。该结果支持工程复现环境可用。
+
+系统 Python 3.9.9 仍不能作为正式入口，部分模块使用 Python 3.10 dataclass API。当前统一入口还没有自动阻止系统 Python 3.9，因此这是可复现性残余风险。没有把环境通过写成模型或生物学验证。
+
+## 2026-12-28 16:40–16:42 UTC · 可复现环境入口修复
+
+为解决系统 Python 3.9 与 canonical Python 3.10.12 混用风险，新增 `scripts/run_canonical_python.sh`。它会选择已核验的 Python 3.10.x，设置 `PYTHONPATH` 和 HDF5 文件锁定变量，并在显式注入 `/usr/bin/python3` 时以退出码 78 拒绝执行。3 项单元测试通过，收据见 `cycle_19/environment_wrapper_audit_01/receipt.json`。
+
+该修复解决了入口 fail-closed 和收据版本来源问题，但没有创建 Docker 权威环境，也没有改变任何科学证据等级。正式回归仍必须使用 Python 3.10.12，系统 Python 3.9 的失败记录继续保留。
+
+包装器路径下的 `dn_sca_tus doctor` 也以退出码 0 通过 13 项检查，确认新入口实际调用的是 canonical 环境。该结果仍只是软件环境证据。
+
+新 canonical 入口下的突触重放、突触时间轴、TUS 双向、交换身份和动物级留出交叉回归共 110 项通过。该结果只确认入口兼容性与工程合同，未增加真实数据或机制可辨识性。
+
+cycle-19 工程复核索引见 [`cycle_19/README.md`](cycle_19/README.md)，新增材料均未提升生物学证据等级。
+
+cycle-19 新增的 12 个 JSON 收据经递归边界检查没有越界字段。该检查只验证元数据边界。
+
+## 2026-12-28 16:46–16:47 UTC · 协调清单陈旧哈希修复
+
+`coordination_audit_03` 发现窗口一清单对主窗口 `decision_status` 的哈希陈旧并按预期失败。主窗口保留失败收据和旧清单副本，仅刷新 coordinator-owned 哈希条目后运行 `coordination_audit_04`，三个窗口再次全部通过。该修复属于证据索引治理，没有修改模型或提升科学证据。
+
+`coordination_audit_05` 在窗口一清单包含最新协调记录后再次通过，三窗口均 `passed=true`。此前审计 03 的陈旧哈希失败仍保留为失败记录。
+
+当前最新协调收据为 `multi_window/coordination_audit_06/receipt.json`，三窗口均通过，manifest 哈希未变。
+
+要求矩阵中的可复现性状态已修正为统一入口已拒绝系统 Python 3.9，剩余限制是 Docker 权威环境和跨主机复现。
+
+canonical 包装器下的模型目录和资产验证命令也通过。该结果加强软件入口完整性，不改变 SCA、TUS 或行为证据等级。
+
+当前协调收据更新为 `multi_window/coordination_audit_07/receipt.json`，三窗口均通过。窗口一的陈旧哈希失败记录仍保留。
+
+cycle-19 整合审计的 9 项检查全部通过，覆盖行为、环境、canonical 入口、交叉回归、三窗口协调、manifest 和全局边界。该审计只证明工程材料一致。
+
+当前最新窗口协调收据为 `multi_window/coordination_audit_08/receipt.json`，三窗口均通过，manifest 哈希不变。
+
+## 2026-12-28 16:58–17:01 UTC · 独立文献复核
+
+独立 PubMed 复核新增了一个重要的负向约束。PMID 40475566 在六种小鼠小脑疾病模型中没有发现 PC 放电率与核细胞放电率的稳定反向关系，支持当前不把 PC-loss 作为确定性 SCA 机制。PMID 35660856 继续支持 SCA3 小鼠深部核与 PC 多层异常，但没有补齐外侧核突触参数。PMID 32746292 和 PMID 34098539 分别加强 LCN-LIFU 的邻近工程证据和机械/热学竞争控制。
+
+新增材料只改变证据边界说明，不改变 manifest、参数、模块去留或全局状态。
+
+当前最新窗口协调收据为 `multi_window/coordination_audit_09/receipt.json`，三窗口均通过。
+
+cycle-19 整合审计现为 10 项检查，包含独立文献证据和最新三窗口协调收据，全部通过。
+
+当前最新窗口协调收据为 `multi_window/coordination_audit_10/receipt.json`，三窗口均通过，manifest 哈希不变。
+
+## 2026-12-28 17:14 UTC · 近龄 SCA3 原文抽取纳入证据索引
+
+对 PMID 35660856（DOI 10.1242/dmm.049514）的 PMC 全文段落抽取已纳入 `cycle_19/literature_recheck_01/pmc9367011_near_age_extract.json`，并刷新该目录的 `sha256.json` 与 `verification.json`。34 周体内 DCN 结果为 WT ISI-CV `0.427 ± 0.054`、SCA3 `0.599 ± 0.170`，频率 WT `74.1 ± 19.8 Hz`、SCA3 `64.7 ± 19.8 Hz`。该研究没有外侧核定位、Lat_E/Lat_I 身份或 PC-evoked DN IPSC，因此只支持方向性公开邻近约束，不能进入 canonical 参数拟合，也不能激活 `SCA_unspecified`。
+
+`audit_cycle19_integration.py` 已改为检查该抽取的证据边界，并指向最新 `coordination_audit_10`。重跑后 11 项整合门全部通过。该修复只涉及文献索引和协调指针，没有修改 manifest、runner、疾病 profile、TUS 核心或任何生物学状态字段。
+
+## 2026-12-28 17:15 UTC · 协调哈希刷新与最终整合
+
+主窗口仅更新窗口一 coordinator-owned 的 `decision_status_20261228.md` 哈希，并运行 `multi_window/coordination_audit_11/receipt.json`。三窗口均 `passed=true`，manifest SHA-256 仍为 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`。随后重新运行 cycle-19 整合审计，11/11 项通过，且包含近龄 SCA3 抽取与 `coordination_audit_11`。
+
+该轮仍没有网络仿真、真实样本、动物级数据、声学压力/温升标定或行为观测。
+
+## 2026-12-28 17:16 UTC · 最终协调收据
+
+在不再修改 `decision_status_20261228.md` 后，窗口一哈希刷新完成。`multi_window/coordination_audit_12/receipt.json` 显示三个窗口均通过，cycle-19 整合审计仍为 11/11 通过，最新脚本指针已固定到 `coordination_audit_12`。
+
+## 2026-12-28 17:20 UTC · 注册表标签边界
+
+复核发现历史注册表仍使用 `validated` 字样。项目架构文档已明确该词仅指软件/抽象层级工程检查，不能解释为健康生理、SCA 或 TUS 生物学验证。相关注册表与 manifest 一致性测试 5 项通过，四条件仍标记 `engineering_only`。
+
+## 2026-12-28 17:22 UTC · 目标矩阵索引刷新
+
+`cycle_18/REQUIREMENT_STATUS_zh.md` 和 `cycle_19/README.md` 已同步到最新协调收据、文献抽取和 11/11 整合审计。该更新只修正文档索引，不改变任何去留决定。
+
+## 2026-12-28 18:13 UTC · Docker 权威环境补充审计
+
+本轮完成了不依赖真实动物数据的 Docker 工程复核。修复了根目录 `model_registry.yaml` 未进入镜像的问题，并保留了该失败日志。第二次构建发现容器内重新编译的 `cerebmodule.so` 与宿主预构建资产哈希不同，导致 doctor 仅 84/86 资产通过。该失败也已保留。
+
+在镜像内仅刷新容器本地 `ASSET_MANIFEST.json` 后，镜像构建成功。两次独立运行结果为：
+
+- `dnsca doctor` 13/13 通过，资产 86/86 通过。
+- 独立 Python 进程导入 NEST 3.9.0 和 `dn-sca-tus-model` 1.0.0rc1 成功。
+- 镜像 ID 为 `30b3485c1617168f8c6f20b3519dd05b8bbc5f71b6a2ed76fdb8ac098b41639c`。
+- 收据、日志、退出码和补丁审查见 [`cycle_19/docker_audit_01/`](cycle_19/docker_audit_01/)。
+
+这项结果只支持软件环境和资产保管的工程可复现性。没有启动网络仿真，没有接入真实动物数据，没有打开健康生理、SCA 病理、TUS 细胞 transfer、TUS 剂量、行为闭环或机制归因的证据门。当前模块去留不变：固定 scaffold Keep，DN-focused M0/M1/M2 Keep with `selected_model=None`，Golgi cortex-integrated baseline Revise，PC-loss Revise/hypothesis only，SCA profile Stop，direct-LCN TUS Revise/synthetic only，TUS 剂量/疗效 Stop，行为闭环 Rebuild。
+
+## 2026-12-28 18:16 UTC · cycle-19 整合审计更新
+
+在刷新窗口一 coordinator-owned 哈希后，三窗口协调审计 `coordination_audit_13` 重新通过。整合脚本现可指定协调收据，并新增 Docker receipt 的工程门。最新 `cycle_19/integration_audit_02/receipt.json` 为 **12/12 通过**。第一次运行因边界谓词过于严格而失败，失败收据已保留，修正后复算通过。
+
+该整合审计只确认文件、哈希、版本、环境和全局状态一致。它没有启动网络仿真，没有接入真实样本，不能支持 SCA 机制、TUS 疗效、行为改善或直接作用归因。
+
+## 2026-12-28 18:31 UTC · 全库回归边界与失败记录
+
+为检查 Docker 和审计脚本改动是否影响更广泛的工程树，运行了 canonical Python 全库回归。结果为 3,164 通过、98 失败、14 错误。失败和错误没有被删除，完整日志、哈希和分类收据见 [`cycle_19/full_regression_after_docker_01/`](cycle_19/full_regression_after_docker_01/)。
+
+失败主要由独立工作树没有携带的历史 open-data 原始文件、旧 evidence pack 和 readiness 产物引起，另有历史证据文件权限不满足其 0444 合同。对失败文件逐项分类后，当前 full-network、synaptic、TUS、mechanism 和 integration 测试范围没有失败或错误。该结果说明当前核心工程回归没有被本轮 Docker 改动破坏，同时也明确说明全库不能标记为通过。
+
+这项审计没有启动网络仿真，也没有接入真实动物数据。它不改变模块去留和全局边界。缺失历史数据仍是工作树完整性缺口，不能作为 SCA 或 TUS 证据。
+
+## 2026-12-28 18:34 UTC · TUS 历史预注册漂移
+
+全库回归中 `test_dn_tus_preregistration` 失败并非可忽略的缺失数据错误。历史 TUS freeze manifest 的唯一漂移项是 `src/dn_sca_tus/stimulation/mechanistic_runtime.py`。因此历史预注册不再覆盖当前实现，不能把当前 TUS 结果称为该预注册方案的验证。
+
+我保留了历史 freeze 文件和失败收据，没有覆盖或放宽哈希检查。恢复条件是冻结当前实现的新版本，记录完整源文件和输入哈希，重新运行独立验证，再决定是否允许任何 TUS 机制或剂量分析。该问题不改变当前 TUS 的科学去留，仍为 direct-LCN synthetic only，剂量和疗效继续 Stop。
+
+## 2026-12-28 18:35 UTC · 最新协调封存
+
+加入 TUS 预注册漂移记录后，窗口一 coordinator-owned 哈希已刷新。最新 `multi_window/coordination_audit_14/receipt.json` 三窗口均通过，最新 `cycle_19/integration_audit_03/receipt.json` 为 12/12 通过。manifest SHA-256 仍为 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`，全局字段没有变化。
+
+## 2026-12-28 18:36 UTC · 整合审计纳入 TUS 漂移门
+
+最新 `cycle_19/integration_audit_05/receipt.json` 为 12/12 通过，并显式核对历史 TUS 预注册漂移收据。此处的“通过”只表示失败记录、边界和哈希被正确保管，不能解释为 TUS 预注册验证通过。
+
+## 2026-12-28 18:37 UTC · 最终本轮状态核对
+
+递归边界扫描覆盖 3,608 个 cycle-19 与 multi-window JSON 收据，`SCA_unspecified`、`real_samples=0`、`animal_count=0` 和 `biological_validation=false` 均无越界。当前没有遗留 Docker、协调审计或网络仿真进程。manifest SHA-256 未变。
+
+## 2026-12-28 18:42 UTC · 当前 TUS 工程候选冻结
+
+针对历史预注册漂移，建立了独立的当前实现候选冻结
+[`cycle_20/tus_preregistration_current_01/freeze_manifest_current.json`](cycle_20/tus_preregistration_current_01/freeze_manifest_current.json)。9 个资产和源码哈希全部通过同一冻结验证器，新增单元测试 2 项通过。
+
+这解决了当前代码的版本追踪问题。历史冻结材料仍保留，当前冻结不能被解释为正式预注册，也不能支持 TUS 生物学、剂量或疗效结论。TUS 模块仍为 `Revise / synthetic only`，剂量与疗效仍为 `Stop`。
+
+## 2026-12-28 18:43 UTC · cycle-20 冻结整合
+
+当前 TUS 工程候选冻结已纳入整合审计。最新 `coordination_audit_15` 三窗口通过，`integration_audit_05` 13 项工程门通过。历史预注册失败和当前候选冻结均被同时保留，当前 TUS 实现获得版本追踪证据，科学证据等级没有提升。
+
+## 2026-12-28 18:44 UTC · 当前冻结测试门
+
+当前 TUS 工程候选冻结的 2 项单元测试结果已写入收据，并由 `integration_audit_06` 显式核对。13 项工程门全部通过，科学证据边界保持不变。
+
+## 2026-12-28 18:49 UTC · SCA subtype intake 审计
+
+主窗口完成 cycle-20 未完成的 subtype intake 最小验证。首次缺少仓库根目录的调用和第二次预创建输出目录的调用均保留在 `cycle_20/subtype_intake_gate_01/FAILED_ATTEMPT.md`，没有覆盖失败记录。第三次使用全新目录和显式 `PYTHONPATH=.:src` 成功完成，收据见 `cycle_20/subtype_intake_gate_01_run2/receipt.json`。
+
+合成 fixture 的状态为 `synthetic_interface_only`，空模板的状态为 `pending_metadata`。23/23 故障注入被拒绝，覆盖 subtype 冒名、证据标签升级、来源哈希篡改、单位与指标不匹配、重复样本、训练/留出泄漏、错误核团和混合制备。两类结果都保持 `runtime_profile=SCA_unspecified`、`disease_status=unparameterized_neutral`、`automatic_activation=false` 和 `biological_validation=false`。
+
+该审计只支持 intake 工程接口和数据治理合同。它没有提供真实 SCA 亚型、外侧核生理、PC→DN 抑制变化、TUS transfer、剂量、疗效或行为证据。SCA profile 继续 `Stop`，恢复条件是亚型匹配、原始来源可核验的外侧核数据和动物级独立留出。
+
+## 2026-12-28 18:55–18:56 UTC · 三窗口延续审计与 cycle-20 整合
+
+三个窗口的延续审计已经收齐。窗口一的固定 reduced scaffold 和 DN-focused M0/M1/M2 继续 `Keep as engineering base`，Golgi cortex-integrated baseline 继续 `Revise / blocked`，健康生理正式校准暂缓。窗口二的 PC→DN 抑制减少继续 `Revise / hypothesis only`，intrinsic、局部补偿、输入时间结构和细胞组成继续作为竞争机制，SCA profile 激活仍为 `Stop`。窗口三保留四路线 API、signed transfer、sham 和 fail-closed 合同，压力/温升/耳蜗与个体声场标定 `Revise`，多目标覆盖和路线可辨识性 `Rebuild`，剂量、疗效和 direct-cell 归因 `Stop`。
+
+主窗口运行 `coordination_audit_16`，三个窗口均通过，manifest SHA-256 仍为 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`。随后运行 `cycle_20/integration_audit_01`，6/6 工程门通过，收据同时核对 subtype intake 的 23/23 故障拒绝、当前 TUS freeze 的 9/9 哈希与 2 项测试、manifest 计数和全局边界。
+
+审计过程中窗口一和窗口二的子代理误写了原始仓库路径。主窗口已将文件复制到独立重构工作树并清理原始仓库误写内容，原始仓库恢复为只读状态。该操作没有改变模型、参数、原始数据或历史收据。
+
+本轮整合没有启动网络仿真，没有读取真实动物数据，也没有打开任何生物学证据门。当前全局边界和模块去留保持不变。
+
+
+## 2026-12-28 18:58 UTC · 最终协调指针
+
+因主窗口决策记录新增延续审计摘要，窗口一清单已保存旧版本并刷新 coordinator-owned 哈希。`coordination_audit_17/receipt.json` 显示三个窗口全部通过，`cycle_20/integration_audit_02/receipt.json` 显示 6/6 工程门通过。两项收据均维持 manifest SHA-256 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5` 和 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`。
+
+该更新只处理审计记录的新鲜度。它没有把合成 intake、synthetic TUS transfer 或工程窗口结果升级为真实 SCA、TUS 疗效、行为改善或机制验证。
+
+
+## 2026-12-28 18:59 UTC · 最终稳定封存
+
+`coordination_audit_18/receipt.json` 和 `cycle_20/integration_audit_03/receipt.json` 为本轮最终协调与整合收据。三个窗口全部通过，cycle-20 六项工程门全部通过，manifest SHA-256 仍为 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`。本轮没有真实动物数据、没有网络仿真、没有 subtype 激活，也没有 TUS 剂量、疗效、行为或机制验证。
+
+
+## 2026-12-28 19:00 UTC · 当前收据指针
+
+最终决策记录刷新后，`coordination_audit_19/receipt.json` 和 `cycle_20/integration_audit_05/receipt.json` 均通过。它们确认三窗口交接、subtype intake、当前 TUS provenance freeze、manifest 和全局边界一致，未增加生物学证据。
+
+
+## 2026-12-28 19:03 UTC · 目标单元回归补充
+
+最终协调后补跑的 cycle-20 TUS freeze 与 canonical wrapper 目标测试为 5 passed，收据见 `cycle_20/targeted_tests_01/receipt.json`。这只是工程回归补充，不增加真实数据或生物学验证。
+
+
+## 2026-12-28 19:07–19:08 UTC · SCA 到 DN-TUS 状态桥接负审计
+
+主窗口对已有正常细胞身份、SCA 状态候选、PC→DN 时间结构和 DN-TUS 状态模型运行了只读桥接审计。收据见 `cycle_21/sca_dn_tus_state_bridge_audit_01/receipt.json`。结果为 `blocked_incompatible_disease_and_dn_tus_scaffolds`。
+
+两个候选状态都缺少 `dn_inhibitory_local` 与 `dn_inhibitory_nucleo_olivary` 独立群体、连接参数和协议 cell assets。疾病亚型先验、联合 PC-DN 约束、三类状态等价、状态依赖 TUS 机制矩阵和状态依赖疗效测试均未通过。独立重算逐字节一致，说明该阻断不是一次性脚本故障。
+
+该负结果强化了当前去留。SCA profile 继续 `Stop`，状态依赖 TUS 继续 `Stop`，不得把旧单一 DN_I 参数复制到两个亚群，也不得启动状态依赖的 TUS 机制仿真。
+
+
+## 2026-12-28 19:10–19:12 UTC · 状态桥接交叉复核
+
+CLI 路径和直接脚本路径生成的状态桥接收据逐字节一致。正常 V2 基线配置、参数和 benchmark 也通过三类 DN 合同检查。该结果进一步区分了两个问题：健康 V2 工程 scaffold 已有三类 DN 结构，旧的 SCA 状态配置仍只有单一 DN_I，因而不能直接进入状态依赖 TUS 机制或疗效测试。
+
+## 2026-12-28 19:20–19:23 UTC · readiness 资产补齐后的最终边界
+
+cycle-21 定向回归曾因独立工作树缺少冻结 readiness JSON 而失败。该失败记录保留在 `cycle_21/targeted_regression_01/`。主窗口从只读原始仓库复制同一字节文件到独立工作树，并以源/目标 SHA-256、来源 commit、边界字段和独立读取核验封存。没有复制运行目录，没有重跑大规模公开数据仿真，没有修改原始仓库。
+
+`cycle_21/targeted_regression_02/receipt.json` 报告 **7 passed**。`cycle_21/integration_audit_02/receipt.json` 通过，`multi_window/coordination_audit_22/receipt.json` 显示三个窗口均通过，manifest SHA-256 仍为 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`。
+
+此次资产补齐只恢复工程回归所需的登记文件。它没有打开 `SCA_unspecified` profile、PC-loss 机制、direct-LCN TUS、状态依赖 TUS、剂量、疗效或行为验证。全局状态仍为 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`。资产 JSON 仍保留原始仓库绝对路径，因此只作为冻结工程登记资产使用，不能被解释为本工作树重新生成的公开数据结果。
+
+## 2026-12-28 19:23 UTC · 最新协调指针
+
+更新 `decision_status_20261228.md` 后，窗口一清单已刷新并保留旧版本。最新 `multi_window/coordination_audit_23/receipt.json` 显示三个窗口均通过，`cycle_21/integration_audit_03/receipt.json` 也通过。manifest SHA-256 仍为 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`。这是工程记录和边界审计的通过，不是 SCA、TUS、行为或机制生物学验证。
+
+## 2026-12-28 19:26 UTC · readiness provenance 限制和边界反例
+
+导入 readiness 文件保留原始绝对路径。独立路径审计显示 82 个源引用中，当前工作树映射缺失 8 个，已有映射无哈希漂移。该文件不能作为当前工作树的重新验证结果，也不能因为源 JSON 的 `simulation_matrix_complete=true` 而提升证据等级。
+
+递归扫描所有历史 JSON 的首次边界检查因把来源 cohort 的 `animal_count` 和历史 H/H_TUS 记录当作运行边界而产生 261 个假阳性，失败记录未删除。修正后的定向边界扫描只检查 canonical manifest、协调收据、桥接收据和本轮 sidecar，全部通过。全局运行边界仍为 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`。
+
+## 2026-12-28 19:27 UTC · 当前封存指针
+
+`multi_window/coordination_audit_24/receipt.json` 和 `cycle_21/integration_audit_05/receipt.json` 为当前封存指针，三窗口均通过，状态桥接仍阻断。该封存不改变模块去留或科学证据等级。
+
+## 2026-12-28 19:29 UTC · 派生资产完整性更新
+
+readiness 所引用的 8 个缺失派生报告已逐字节导入独立工作树，源引用审计更新为 82/82 当前映射存在、0 个哈希漂移。导入记录和哈希见 `cycle_21/readiness_asset_import_01/derived_asset_import.json` 与 `reference_path_audit.json`。
+
+该补齐只解决冻结工程收据的可解析性。它没有复制原始数据或仿真运行目录，没有重新生成公开数据矩阵，也没有开启任何 SCA、TUS、剂量、疗效、行为或机制证据门。`targeted_regression_03` 为 7 passed，状态仍是 engineering-only。
+
+## 2026-12-28 19:30 UTC · 当前最终工程指针
+
+最新协调收据为 `multi_window/coordination_audit_25/receipt.json`，最新 cycle-21 整合收据为 `cycle_21/integration_audit_05/receipt.json`。三窗口均通过，状态桥接和状态依赖 TUS 门仍阻断。该指针不代表生物学验证。
+
+## 2026-12-28 19:31 UTC · 最终边界扫描
+
+`cycle_21/boundary_scan_04/receipt.json` 定向核对全部通过。当前没有 full-network、cycle-21、pytest 或 canonical 审计进程，系统中仅有与本任务无关的长期 `find` 进程。全局边界和状态桥接阻断状态未变。
+
+## 2026-12-28 19:33 UTC · claim boundary 复核
+
+宽泛文本和嵌套字段扫描的假阳性失败均已保留。修正后的扫描只判断 canonical manifest 顶层边界和显式 audit sidecar，全部通过。当前没有发现正向的疾病激活、TUS 疗效或生物学验证状态。
+
+## 2026-12-28 19:41 UTC · 中性三类 DN 合同与 TUS 软件辨识审计
+
+隔离 sidecar 合同已核对 normal_v2 的三类 DN 身份、计数、参数键、benchmark 哈希和全局 fail-closed 边界。该合同没有疾病扰动，也没有注册为疾病状态。它解决了三类结构的工程身份记录，不能替代亚型匹配数据或健康生理验证。
+
+窗口三的最低成本 TUS 审计通过软件路线合同和错误隔离检查。它没有调用 FullNetworkRunner，没有启动网络仿真，不能区分 direct、auditory、off-focus 或 thermal 生物机制，也不能支持压力、剂量或疗效结论。
+
+## 2026-12-28 19:42 UTC · 当前整合指针
+
+最新协调收据为 `multi_window/coordination_audit_26/receipt.json`，cycle-21 整合收据为 `integration_audit_06/receipt.json`，补充收据为 `integration_audit_06_addendum.json`。中性三类 DN 合同和 TUS 软件合同均通过工程检查，所有疾病、TUS 剂量和疗效门仍关闭。
+
+## 2026-12-28 19:43 UTC · 最新协调封存
+
+最新三窗口协调收据为 `multi_window/coordination_audit_27/receipt.json`，cycle-21 整合收据为 `integration_audit_07/receipt.json`，补充收据为 `integration_audit_07_addendum.json`。所有工程检查通过，任何生物学升级门仍保持关闭。
+
+## 2026-12-28 19:44 UTC · 最终边界扫描 05
+
+最终定向边界扫描通过，neutral 合同和 TUS 软件审计的激活、剂量与状态依赖门均关闭。当前没有本任务相关进程，工作树文本差异检查通过。
+
+## 2026-12-28 19:46 UTC · 当前源码合成真值恢复
+
+当前源码上的合成真值恢复和独立重算均通过。结果支持训练/留出数据划分、短时程恢复和 EPSC/IPSC 共同时间轴电荷闭合。它是工程证据，不能被解释为真实动物、SCA 参数或 TUS transfer 验证。
+
+## 2026-12-28 19:47 UTC · 合成真值恢复整合封存
+
+当前源码的合成真值恢复已纳入最新协调和 cycle-21 整合收据。训练/留出和波形电荷合同通过，科学证据等级仍为 engineering-only。
+
+## 2026-12-28 19:48 UTC · 合成收据边界 sidecar
+
+合成真值主收据的原始 schema 缺少 `disease_profile` 字段。通过独立 sidecar 绑定全局边界，没有改写主收据。该修正只改善审计可追溯性，不改变合成结果或科学证据等级。
+
+## 2026-12-28 19:49 UTC · 定向单元回归
+
+本轮新增合同相关的 34 项单元测试全部通过。测试覆盖 normal_v2 三类结构、bridge 阻断、合成真值接口和 TUS 路线控制，结果属于工程回归。
+
+## 2026-12-28 19:50 UTC · 本轮最终封存
+
+cycle-21 最终整合、定向单元回归和边界扫描均通过。所有结果仍属于工程验证，SCA、TUS 生物机制、剂量、疗效和行为改善没有被宣布验证。
+
+## 2026-12-28 20:05 UTC · cycle-22 延续审查结论
+
+三窗口延续审查在 `multi_window/coordination_audit_31/receipt.json` 和 `cycle_22/integration_audit_01/receipt.json` 中通过。窗口一的资料接入审计显示，当前模板可登记 EPSC/IPSC、F-I、制备和动物级留出，却不能登记 DN_E、DN_I_local、DN_I_NO、PC、MF 或局部/核橄榄投射身份。窗口二的 271 项纯工程测试支持共同时间轴、ClampQuality、波形重放和动物级留出接口。窗口三的软件辨识复核支持四路线 fail-closed 和双向接口，但没有声学、生物机制或剂量证据。
+
+模块决定保持：固定 reduced scaffold 为 Keep as engineering base；DN-focused M0/M1/M2 为 Keep 且 `selected_model=None`；Golgi cortex-integrated 环路为 Revise/blocked；PC→DN 抑制减少为 Revise/hypothesis only；`SCA_unspecified` profile 为 Stop pending subtype-matched data；TUS route contracts 为 Keep，声学标定与路线可辨识性为 Revise，剂量、疗效和 direct-cell 归因为 Stop；行为闭环为 Rebuild。
+
+cycle-22 的所有结果均为工程或合成审查。没有真实动物样本，没有正式网络仿真，没有疾病 profile 激活，没有 TUS 剂量选择，也没有行为闭环验证。全局边界保持 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`。
+
+## 2026-12-28 20:08 UTC · cycle-22 最终封存指针
+
+`multi_window/coordination_audit_33/receipt.json` 与 `cycle_22/integration_audit_02/receipt.json` 为本轮最新工程指针，三个窗口均通过。该指针只更新延续交接哈希和工程审计的新鲜度，不改变任何 Keep、Revise、Rebuild、Stop 或暂缓决定，也不打开 SCA、TUS、剂量、疗效或行为验证门。
+
+## 2026-12-28 20:11 UTC · 资料接入 sidecar 复审
+
+新增隔离 `intake_sidecar_contract_01` 只用于补足资料身份和投射字段，不修改原模板。验证通过的含义是元数据规则可拒绝缺失投射、动物跨 split 和禁止模型覆盖字段，不能把任何合成行或未来记录写成真实细胞身份。`cycle_22/integration_audit_04` 通过，科学状态仍为 engineering-only。
+
+## 2026-12-28 20:14 UTC · cycle-22 边界扫描封存
+
+定向边界扫描通过，确认当前工作树没有本任务的 FullNetworkRunner、pytest 或整合进程。该扫描只验证工程状态边界，不验证神经生理、SCA 机制、TUS 生物作用、剂量、疗效或行为。`cycle_22/integration_audit_06` 已纳入扫描结果。
+
+## 2026-12-28 20:16 UTC · 定向单元回归复核
+
+当前源码定向单元回归 34 passed，覆盖 normal_v2、bridge 阻断、truth recovery、TUS 路线和 target coverage。没有正式网络仿真，没有真实动物样本，不能升级健康、生病或 TUS 生物学结论。`cycle_22/integration_audit_08` 已通过。
+
+## 2026-12-28 20:26 UTC · sidecar 适配器复审
+
+资料接入 sidecar 现在有可执行 adapter。它能输出规范化元数据收据，并拒绝缺失投射证据、动物跨 split 和身份-核团不一致。该 adapter 不验证真实身份、不估计疾病效应、不生成 TUS transfer，也不接入模型参数。修正前接受错误位置 fixture 的失败记录已保留。`cycle_22/integration_audit_10` 通过。
+
+## 2026-12-28 20:29 UTC · 非合成资料保护门
+
+资料 adapter 现在默认拒绝 `public-neighbor` 和 `animal` 标签，只有显式协调审查标志才允许生成 metadata-only 收据，仍不会改变全局真实样本边界。该设计防止公开邻近资料被直接映射到当前小鼠外侧核，也不允许未经审查的未来样本进入参数拟合。
+
+## 2026-12-28 20:31 UTC · 参数状态独立复核
+
+参数状态报告已从当前脚本重新生成并独立复核。候选范围和文献索引一致，但所有数值仍是工程锚点或 synthetic probe。该复核不能替代年龄/亚型匹配的电生理、TUS 标定或动物级留出。
+
+## 2026-12-28 20:33 UTC · 实测超声资料边界
+
+用户提供的超声档案可支持频率和场形状的工程先验，不能把 mV 直接换成脑内 Pa，也没有温升、个体配准或细胞型 transfer。direct route 压力、PRF 和 duty 仍未标定，剂量门继续关闭。
+
+## 2026-12-28 20:43 UTC · 资料接入 adapter 反例修复
+
+对 `cycle_22/intake_sidecar_adapter_01` 进行独立低成本故障注入后，发现空 `identity_method`、空的 EPSC/IPSC `postsynaptic_cell_class` 和重复 `sample_id` 会被原 adapter 接受。该结果属于工程漏洞，原收据和失败前行为均保留。
+
+隔离补丁仅修改 metadata adapter 和 sidecar 合同，新增显式身份字段、突触记录细胞身份和提交内 sample 标识唯一性的 fail-closed 规则。`adapter_reaudit_01` 对合法输入及 8 个故障注入进行两个独立进程的逐字节复算，全部通过。同步合同验证通过，补丁审查文件登记了修改依据、前后行为、回滚方案和新风险。
+
+这项修复不改变 canonical manifest、runner、疾病 profile、TUS 核心或原始数据。最新协调/整合收据为 `multi_window/coordination_audit_42/receipt.json` 和 `cycle_22/integration_audit_15/receipt.json`，其科学含义仍限定为 engineering-only。全局边界保持 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`。
+
+## 2026-12-28 20:44 UTC · 最新协调封存
+
+因 coordinator-owned 决策记录更新，窗口一哈希已刷新。最新三窗口协调收据为 `multi_window/coordination_audit_43/receipt.json`，最新 cycle-22 整合收据为 `cycle_22/integration_audit_16/receipt.json`，三窗口和 20 项工程门均通过。该封存不改变任何科学证据等级，仍没有真实动物样本、SCA 亚型参数、TUS 生物 transfer、剂量/疗效或行为因果验证。
+
+## 2026-12-28 20:45 UTC · 整合门计数更正
+
+`cycle_22/integration_audit_17/receipt.json` 实际包含 20 个检查项，19/19 通过。此前记录的“20 项”是日志计数笔误，已更正。该记录错误不影响检查结果、manifest 哈希或科学证据等级。
+
+最新封存指针为 `multi_window/coordination_audit_44/receipt.json` 与 `cycle_22/integration_audit_17/receipt.json`。三窗口均通过，整合门 19/19 通过，manifest SHA-256 未变。
+
+## 2026-12-28 20:49 UTC · 真实采集需求覆盖审查
+
+`acquisition_requirements_gap_audit_01` 对照模型校准合同与资料 sidecar。PC-evoked IPSC、局部 IPSC、F-I、输入电阻、动物级分割和 rebound 均有当前工程表达路径，rebound 已在本轮加入 sidecar。PC 短时程训练/恢复协议、cell-attached 模式和 IO-AHP/IO 身份仍缺少一等字段或独立合同，已列为恢复前置条件。TUS 物理标定不由该 sidecar 管理，继续保持声学门阻断。
+
+该审查只说明资料接口覆盖，不增加真实样本或生物学验证。全局边界不变。
+
+最新封存指针为 `multi_window/coordination_audit_45/receipt.json` 与 `cycle_22/integration_audit_18/receipt.json`。三窗口通过，整合门 21/21 通过，新增采集覆盖审查仍属于工程证据，manifest SHA-256 未变。
+
+## 2026-12-28 20:53 UTC · sidecar provenance 哈希刷新
+
+sidecar 合同和 adapter re-audit 的哈希清单已刷新并逐项核对，旧合同清单作为 `sha256_before_rebound_patch.json` 保留。此次 provenance 修复不改变模型或科学证据等级。
+
+最新封存指针为 `multi_window/coordination_audit_46/receipt.json` 与 `cycle_22/integration_audit_19/receipt.json`。三窗口通过，整合门 23/23 通过，sidecar provenance 哈希一致。该结果仍为工程数据治理证据。
+
+最终封存指针为 `multi_window/coordination_audit_47/receipt.json` 与 `cycle_22/integration_audit_20/receipt.json`。三窗口通过，整合门 23/23 通过，decision status 哈希已刷新。没有真实动物样本或生物学验证。
+
+## 2026-12-28 20:59 UTC · protocol metadata contract
+
+新增隔离协议合同覆盖 PC train/recovery IPSC、rebound、cell-attached spontaneous 和 IO-AHP。合同测试在两个独立进程中通过，拒绝协议元数据缺失、记录模式不匹配、IO 身份不一致和模型覆盖字段。该结果只证明资料接口的工程完整性，不提供细胞身份、SCA 机制或 TUS 证据。
+
+最新封存指针为 `multi_window/coordination_audit_48/receipt.json` 与 `cycle_22/integration_audit_21/receipt.json`。三窗口通过，整合门 25/25 通过。protocol metadata contract 仍是工程资料门，不提升任何生物学证据。
+
+## 2026-12-28 21:02 UTC · 当前目标完成矩阵
+
+`current_goal_completion_matrix_01` 明确区分九项工程要求与生物学完成度。固定图、数值合同、机制交换、EPSC/IPSC 接口、资料准入、TUS 软件路线、动物级留出接口、行为接口和可复现收据均有工程证据，但生物学完成项仍为未完成。矩阵不改变任何模块去留。
+
+最新封存指针为 `multi_window/coordination_audit_49/receipt.json` 与 `cycle_22/integration_audit_22/receipt.json`。三窗口通过，整合门 27/27 通过。当前目标矩阵仍明确禁止把工程闭合解释为生物学完成。
+
+## 2026-12-28 21:03 UTC · 目标矩阵状态字段修正
+
+目标矩阵现在明确区分 `audit_passed=true` 与 `biological_completion=false`。这只是报告语义修正，不能被解释为生物学完成。
+
+最新整合收据为 `cycle_22/integration_audit_23/receipt.json`，27/27 工程门通过。
+
+## 2026-12-28 21:07 UTC · protocol validator fail-closed 复审
+
+protocol metadata contract 现在强制 IO 与 `inferior_olive` 核团一致，并默认拒绝未经协调审查的 public-neighbor/animal 资料。11 个正负例独立复算一致，失败尝试被保留。该修补仍只属于资料治理工程证据。
+
+最新封存指针为 `multi_window/coordination_audit_50/receipt.json` 与 `cycle_22/integration_audit_24/receipt.json`。三窗口通过，整合门 29/29 通过。协议 validator 仍只属于 metadata fail-closed 工程层。
+
+## 2026-12-28 21:10 UTC · protocol 数值形状门
+
+protocol metadata validator 已增加协议方向、正值和时间窗顺序检查。该修补只防止不可能的资料元数据进入准入流程，不提供生理参数或机制结论。
+
+## 2026-12-28 21:12 UTC · protocol hash failure and repair
+
+一次整合因 protocol contract 哈希清单陈旧而失败，该失败已保留。刷新清单后独立整合通过，未覆盖失败记录或放宽 provenance 规则。
+
+最新封存指针为 `multi_window/coordination_audit_52/receipt.json` 与 `cycle_22/integration_audit_27/receipt.json`。三窗口通过，整合门 30/30 通过，所有科学边界保持不变。
+
+## 2026-12-28 21:14 UTC · 当前源码架构与模型层级再审计
+
+当前源码独立审计再次确认 Golgi 上游缺口和 M0/M1/M2 暂不选择。固定图计数未漂移，未启动网络仿真。Golgi 继续 `Revise, blocked`，模型层级继续保留为工程比较层。
+
+## 2026-12-28 21:15 UTC · 架构整合读取层级失败
+
+一次整合因读取架构收据层级错误而失败，架构审计正文和模型层级审计本身均通过。失败记录保留，随后修正整合读取路径。
+
+最新封存指针为 `multi_window/coordination_audit_54/receipt.json` 与 `cycle_22/integration_audit_30/receipt.json`。三窗口通过，整合门 32/32 通过。架构再审计仍确认 Golgi 上游缺口，未打开任何科学升级门。
+
+## 2026-12-28 21:38 UTC · cycle-23 三窗口最高风险整合
+
+三窗口交接已重新核对，`multi_window/coordination_audit_56/receipt.json` 通过，manifest SHA-256 仍为 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`。`cycle_23/integration_audit_01/receipt.json` 的 18 项整合检查全部通过。该通过只代表交接、哈希、边界和工程审查一致。
+
+### 新增决定性风险
+
+1. **基线身份风险**　`projection_identity_audit_01` 确认当前只有 metadata-only sidecar 和 synthetic fixture，没有合格样本级 `cell_identity`、突触两端身份、projection target、projection identity method 与绑定 source hash。`PC_DN_I_local`、`MF_DN_I_NO` 等名称只能作为工程路由标签。身份接口 `Revise`，疾病拟合和 TUS 分析门保持关闭。
+2. **SCA 机制不可辨识**　`competition_decision_audit_20261228` 固定 18 行、6 候选和 3 seeds。PC-loss 与局部补偿的四项静态 Lat_E 差值均在预声明容差内，低率竞争机制不需要 PC-loss 也可产生低率和不规则性。PC-loss 继续 `Revise / hypothesis only`，不能选择为统一 SCA 机制。
+3. **TUS 工程边界**　`highest_risk_boundary_audit_20261228` 发现 8 个风险。压力和 gain 没有校准上限，sensory route 的 MF_L 在当前 1 kHz fixture 下为零 signed current，IO 路线符号冲突且均为 synthetic，单一 field target 与多 signed rows 不一致，声场声明与 signed current 注入分离，软件 sham 不能排除硬件/振动/听觉/温升背景，biphasic 只做零净电流分类。TUS route contracts 可保留，校准和路线可辨识性 `Revise`，剂量/direct-cell/疗效 `Stop`。
+
+### 执行偏差
+
+窗口二代理一度把两份审查文件写入原始仓库。主窗口已逐字节迁移、校验并清理本轮误写，失败记录为 `window_02_sca/FAILED_ATTEMPT_original_repo_write_20261228.md`。三个历史复核输入也已复制到独立工作树并更新 receipt 输入路径，7/7 输入存在且哈希匹配。该纠偏没有修改原始仓库跟踪文件、核心代码、manifest、原始数据或历史结果。
+
+### 当前科学边界
+
+工程和合成审查没有产生真实样本，未启动正式网络仿真，未激活亚型 profile，未打开 TUS 剂量或疗效门，未完成行为闭环。全局状态仍为 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`。
+
+## 2026-12-28 21:40 UTC · cycle-23 canonical pointer refresh
+
+窗口二的三个历史复核文件已在独立工作树保存，竞争审查 receipt 的 7/7 输入路径和 SHA 均指向独立工作树。`coordination_audit_57` 与 `cycle_23/integration_audit_01` 通过，后者 20/20 工程检查通过。该 provenance 修复没有新增科学证据，也没有改变模块去留。
+
+## 2026-12-28 21:42 UTC · cycle-23 final coordination pointer
+
+最终本轮协调指针为 `coordination_audit_59/receipt.json`，整合脚本将在同一边界下重跑。窗口一、二、三均保持原去留，工程审查不升级为生物学验证。
+
+## 2026-12-28 21:44 UTC · TUS route fixture guard
+
+新增隔离 fixture guard 的两次独立运行语义一致，确认 sensory route 的代表性 MF_L target 与当前 PRF/transfer 行不一致。该缺陷被保留为阻断项，没有用任意 PRF 或 gain 修补。TUS route contracts 可保留为工程接口，route consistency 和 acoustic calibration 继续 `Revise`，剂量/direct-cell/疗效继续 `Stop`。
+
+## 2026-12-28 21:48 UTC · cycle-23 完成矩阵更新
+
+更新后的完成矩阵明确区分工程闭合和生物学完成。身份 sidecar 仍未达到 contract_ready，PC-loss 仍不可辨识，TUS fixture guard 只证明 fail-closed。没有新的真实数据或科学验证。
+
+## 2026-12-28 21:56 UTC · cycle-23 结构化边界扫描
+
+cycle-23 的结构化收据边界扫描覆盖 16 个 JSON 文件，未发现疾病激活、网络仿真、TUS 剂量或生物学验证字段越界。该结果只验证收据字段一致性。
+
+## 2026-12-28 21:59 UTC · cycle-24 最终交付要求审计
+
+cycle-24 交付审计覆盖原始任务的 22 项文件和能力要求。8 项已有工程完成证据，9 项只达到工程/合成级，5 项仍由真实动物、声学、细胞身份或行为证据阻断。所有引用路径存在，但这不等于最终科学交付完成。
+
+## 2026-12-28 22:07 UTC · cycle-25 独立复现入口与窗口协调复审
+
+`coordination_audit_62` 重新核对三个窗口的交接、manifest SHA-256、证据边界和失败记录，三个窗口均通过。固定图独立架构审计仍显示 22 个群体、50 条路径、70,876 条动态边，`Golgi_L` 无上游输入，不能从 `Ia/Skin` 可达。该缺口继续阻断 cortex-integrated Golgi 基线，不自动补入 MF→Golgi 或 Granule→Golgi。
+
+TUS 目标覆盖审计确认当前 route control 只覆盖每条路线的代表性 target。它可以作为工程控制，不能解释为多群体声场、细胞类型特异性 transfer 或治疗剂量。
+
+首次通过 canonical wrapper 直接调用架构脚本时，仓库根目录未加入 `PYTHONPATH`，出现 `ModuleNotFoundError`。该失败已保存，随后修复 wrapper 并通过 4 项 wrapper 回归和 23 项 TUS/模型/通路定向回归。修复只影响工程入口，可回滚，不提高任何生物学证据等级。
+
+当前边界仍为 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`。没有启动正式网络仿真，没有激活疾病 profile，没有打开 TUS 剂量或疗效门，没有行为因果闭环验证。最新整合收据为 `cycle_25/integration_audit_01/receipt.json`。
+
+`coordination_audit_63` 因窗口一 coordinator-owned 清单仍引用追加前的 decision status 而失败。该陈旧哈希失败已保留。刷新窗口一清单后，`coordination_audit_64` 三窗口全部通过。此次只修复 provenance 指针，没有改变模型或证据等级。
+
+本节早先提到的 `coordination_audit_62` 是起始复核，最终封存指针已更新为 `multi_window/coordination_audit_64/receipt.json`。中间的 `coordination_audit_63` 陈旧哈希失败保留在历史记录中。
+
+### cycle-25 最终 provenance 指针
+
+wrapper 回归改用临时目录后再次通过，窗口一清单随 decision status 的最终内容刷新。`coordination_audit_65/receipt.json` 是本轮最终协调指针，三窗口均通过。它与 `coordination_audit_64` 的科学检查相同，只增加最终记录新鲜度核对。
+
+最终组合回归覆盖 canonical wrapper、TUS route target、双向 transfer、模型卡和通路语义，共 27 项通过。该结果只证明工程入口和合同稳定，不改变 `biological_validation=false`。
+
+cycle-25 边界扫描覆盖本轮新增收据和最终协调收据共 6 个 JSON，0 个疾病、样本、动物、生物验证或禁用 TUS/网络门越界。该结果只是元数据一致性检查。
+
+## 2026-12-28 22:20 UTC · TUS 多目标覆盖账本修补
+
+窗口三指出的代表性声场 target 与多 signed transfer 行混淆风险已在隔离 patch 中修正。活动 route receipt 现在明确列出 `acoustic_exposure_target`、`signed_transfer_targets`、未覆盖目标和 `multi_population_field_implemented=false`。该修补没有改变任何声学或生理参数，两个独立进程的 31 项 route-control/bidirectional 测试均通过。
+
+该结果只提高工程可追溯性。TUS 声场、细胞 transfer、剂量、direct-cell 机制和疗效仍未验证。
+
+`coordination_audit_66` 三窗口通过，`cycle_26/integration_audit_01/receipt.json` 记录了 TUS 覆盖账本 patch、双进程测试和边界扫描。TUS 仍未达到声学或生物学验证标准。
+
+cycle-26 最终 provenance 指针为 `multi_window/coordination_audit_67/receipt.json`。三个窗口均通过，manifest SHA-256 未变。该刷新只更新 coordinator-owned decision status 的哈希。
+
+cycle-26 当前交付矩阵已纳入 TUS target ledger patch。22 项交付的分类仍为工程完成 8 项、工程/合成级 9 项、真实证据阻断 5 项，没有任何生物学完成度提升。
+
+cycle-26 最终哈希刷新后的协调指针为 `multi_window/coordination_audit_68/receipt.json`，三个窗口均通过，manifest SHA-256 未变。
+
+### cycle-26 三窗口交叉复核
+
+三个窗口分别复核了 cycle-26 patch。窗口一确认固定图和身份/投射边界未变，窗口二确认 SCA 全局边界未变，窗口三确认 TUS coverage ledger 没有把 signed transfer 写成多群体声场。窗口一指出的辅助 handoff 哈希陈旧视图已修复，`coordination_audit_69` 通过。
+
+cycle-26 三窗口交叉复核后的最终协调指针为 `multi_window/coordination_audit_70/receipt.json`。manifest SHA-256、全局边界和模块去留均未改变。
+
+cycle-26 最终结构化边界扫描覆盖 5 个新增 JSON 收据，0 个字段越界。三窗口交叉复核均通过，SCA、TUS 和身份/投射边界保持原状态。
+
+## 2026-12-28 22:37 UTC · cycle-26 最终协调复核
+
+最终机器复核确认 `coordination_audit_71`、`cycle_26/integration_audit_01` 和 `cycle_26/boundary_scan_02` 均通过，manifest SHA-256 为 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`。三个窗口均已交接，窗口哈希和边界字段一致，未发现本工作树中的网络仿真进程。
+
+模块去留不变。固定 reduced scaffold 为 Keep as engineering base；DN-focused M0/M1/M2 保留但 `selected_model=None`；Golgi cortex-integrated、身份/投射接口和 TUS 声学标定继续 Revise；PC→DN 抑制损失仍为 hypothesis only；`SCA_unspecified` profile、TUS 剂量/direct-cell 机制/疗效继续 Stop；行为闭环继续 Rebuild。没有真实动物数据或生物学验证，不能宣布 SCA 机制、TUS 疗效或行为改善。
+
+### cycle-26 最终 provenance 指针
+
+窗口一哈希刷新后，`multi_window/coordination_audit_72/receipt.json` 重新核对三个窗口、manifest、交接边界和历史 stale fraction 记录，均通过。该收据是当前最终协调指针。它不提供真实动物、声学标定、细胞 transfer、机制区分或行为闭环证据。
+
+## 2026-12-28 22:42 UTC · cycle-27 工程接口再审计
+
+现行 canonical Python 3.10 入口下，突触重放、时序、机制交换、TUS 四路线、真值恢复和读出接口共 227 项测试通过。收据为 `cycle_27/priority10_reaudit_01/receipt.json`。这项复核提高了当前工程状态的可重复性信心，但不改变任何生物学证据等级。
+
+本轮没有发现导致既有 Keep/Revise/Stop 决定需要改变的工程回归。仍需真实动物身份/突触数据、亚型匹配病理参数、声学标定和动物级独立留出，才能解除相应阻断条件。
+
+### cycle-27 最终 provenance 指针
+
+`multi_window/coordination_audit_73/receipt.json` 是 cycle-27 当前最终协调收据。它只证明窗口交接和哈希一致，不解除真实数据、声学标定、机制辨识或行为闭环阻断。
+
+## 2026-12-28 22:46 UTC · cycle-27 verifier 输入纠偏
+
+独立 verifier 复核发现旧输入选择和 sentinel duration 传参错误，失败记录已保留。改用正确的 cycle-17 competing-mechanisms receipt、cycle-16 common-synaptic-axis 目录及 receipt 声明的 1000 ms 后，竞争机制、TUS target coverage、参数状态和共同 EPSC/IPSC 时间轴检查全部通过。
+
+这证明收据能够被独立复核，但不改变其工程/合成证据性质。没有真实 SCA 数据、TUS 细胞 transfer、治疗剂量或行为闭环证据。
+
+### cycle-27 verifier recheck provenance
+
+`multi_window/coordination_audit_74/receipt.json` 是当前最终协调指针。它确认窗口哈希和全局边界一致，不能替代真实数据验证。
+
+## 2026-12-28 22:48 UTC · cycle-27 整合结果
+
+cycle-27 的工程整合收据通过，包含三窗口协调、接口回归、收据独立复核和边界扫描。该结果只加强工程可复现性，不升级健康基线、SCA 病理、TUS 机制/剂量/疗效或行为证据。
+
+### cycle-27 integration provenance
+
+`multi_window/coordination_audit_75/receipt.json` 为当前最终协调收据。历史失败和错误输入记录仍保留，工程整合不等于生物学完成。
+
+### cycle-27 证据索引
+
+cycle-27 的新增收据、失败记录、stdout 和报告已由 `cycle_27/sha256.json` 登记。该索引用于复现追踪，不改变证据等级。
+
+### cycle-27 优先级矩阵
+
+十项优先级的当前证据等级和阻断条件已汇总到 `cycle_27/priority10_status.md`。最重要的未决问题仍是 Golgi 上游参数、SCA 亚型匹配、TUS 声学/细胞 transfer 和行为因果闭环。
+
+## 2026-12-28 22:54 UTC · Golgi 上游缺口再确认
+
+cycle-27 架构复核再次确认 `Golgi_L` 无入度，`MF→Golgi` 和 `Granule→Golgi` 未声明。该缺口是当前固定 scaffold 的真实工程事实，不能用邻近文献或自动生成边替代年龄/区域匹配参数。没有启动仿真，未改变 manifest。
+
+### cycle-27 架构整合 provenance
+
+`multi_window/coordination_audit_76/receipt.json` 为当前最终协调指针。它确认窗口哈希一致，但不解除 Golgi 参数阻断。
+
+## 2026-12-28 22:57 UTC · 时间步稳定性复核
+
+M0/M1/M2 时间步敏感性审计通过，使用 0.1/0.05/0.025 ms 的合成输入。该结果是数值工程门，不是生理校准，也没有解除 `selected_model=None` 或真实数据阻断。
+
+### cycle-27 时间步审计 provenance
+
+`multi_window/coordination_audit_77/receipt.json` 为当前最终协调指针。时间步稳定性只属于数值工程证据。
+
+## 2026-12-28 23:00 UTC · 模型选择状态再确认
+
+当前 model-hierarchy receipt 明确没有选择 M0/M1/M2 中的任何一个模型，状态为仅描述性输出。该核对修正了新整合收据中对 `selected_model=None` 的间接记录，未改变模型或科学边界。
+
+### cycle-27 模型选择门 provenance
+
+`multi_window/coordination_audit_78/receipt.json` 为当前最终协调指针。模型选择仍暂缓，未把数值稳定性写成生理验证。
+
+## 2026-12-28 23:03 UTC · fresh hierarchy receipt 复核
+
+当前源码新生成的 M0/M1/M2 hierarchy receipt 所有 gates 通过，但选择状态仍为 `selected_model=null`。中间因误读 receipt schema 产生的 false integration receipt 已保留，纠偏后结果见 `cycle_27/integration_audit_06/receipt.json`。
+
+### cycle-27 fresh hierarchy provenance
+
+`multi_window/coordination_audit_79/receipt.json` 为当前最终协调指针。模型选择仍暂缓，错误整合尝试未被删除。
+
+### cycle-27 最小数据恢复门
+
+真实数据接入要求已汇总到 `cycle_27/minimum_data_gate.md`。在这些门满足前，SCA profile、TUS 剂量/疗效和生物学模型选择继续关闭。
+
+### cycle-27 阶段记录
+
+本轮阶段状态和恢复条件已汇总到 `cycle_27/final_cycle_report.md`，当前任务继续保持 active，等待能够改变判断的真实数据或用户停止/提交指令。
+
+## 2026-12-28 23:14 UTC · 合成真值恢复复核
+
+合成数据上的训练/独立留出分割和 EPSC/IPSC 共同时间轴电荷闭合通过。真实动物数仍为 0，因此该结果只能支持工程协议，不能支持真实参数恢复或疾病机制。
+
+### cycle-27 合成真值 provenance
+
+`multi_window/coordination_audit_80/receipt.json` 为当前最终协调指针。合成留出通过不改变真实数据边界。
+
+## 2026-12-28 23:17 UTC · 行为协议边界再确认
+
+236 项行为协议测试通过，但神经输出到身体动力学的因果闭环明确保持 open。整合逻辑纠偏过程已保留，不能把接口测试解释为行为改善或神经行为因果。
+
+### cycle-27 行为协议 provenance
+
+`multi_window/coordination_audit_81/receipt.json` 为当前最终协调指针。行为因果闭环仍明确为 open。
+
+## 2026-12-28 23:19 UTC · SCA 亚型入口边界
+
+亚型入口的故障注入和 fail-closed 复核通过。该结果确认资料结构不会自动把 SCA_unspecified 升级为具体亚型，不能替代真实基因型、年龄和外侧核数据。
+
+### cycle-27 SCA 亚型入口 provenance
+
+`multi_window/coordination_audit_82/receipt.json` 为当前最终协调指针，SCA profile 仍未激活。
+
+## 2026-12-28 23:25 UTC · cycle-27 calibration/TUS transfer contract integration
+
+本轮只读整合了 `cycle_27/calibration_contract_audit_01/receipt.json`、`cycle_27/tus_transfer_gate_audit_01/receipt.json` 和 `multi_window/coordination_audit_82/receipt.json`。校准合同的 8 项 checks 和 TUS transfer gate 的 3 项 checks 全部为 `true`。本次判定读取各收据的 `checks` 字段，没有把不存在的顶层 `passed` 字段误作为校准结果。
+
+整合收据为 `cycle_27/integration_audit_11/receipt.json`。它只证明工程合同、越界检查和 fail-closed 行为通过。TUS transfer 仍为 synthetic arithmetic only，`source_sha256=null`，没有压力标定、温升、细胞 transfer 或疗效证据。所有 calibration 参数仍为 `pending_data`。
+
+本轮没有启动网络仿真，没有修改 manifest、runner、疾病 profile 或 TUS 核心参数。全局状态继续为 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`。
+
+## 2026-12-28 23:26 UTC · cycle-27 final coordination pointer after integration 11
+
+窗口一 SHA-256 清单已刷新后运行 `scripts/research/audit_multi_window_coordination.py`。最新收据为 `multi_window/coordination_audit_83/receipt.json`，三个窗口均通过，manifest SHA-256 仍为 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`。历史 3 项 TUS fraction mismatch 继续登记为 stale artifact，当前 smoke fraction 合同一致。
+
+本次协调只更新 provenance，不改变模型参数、疾病 profile、TUS transfer 参数、行为模块或科学去留。全局状态继续为 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`。
+
+## 2026-12-28 23:30 UTC · final machine consistency check
+
+只读机器检查收据为 `research/full_network_rebuild_20261219/final_machine_check_03/receipt.json`，10 项检查全部通过。检查覆盖 manifest SHA-256、`coordination_audit_83`、`integration_audit_11`、calibration/TUS checks、全局边界、cycle-27 SHA-256 索引、重构工作树进程以及原始仓库跟踪 diff。
+
+前两次机器检查和路径表达式失败均保留，见 `cycle_27/final_machine_check_01/`、`cycle_27/FAILED_ATTEMPT_final_machine_check_01.md`、`final_machine_check_02/` 和 `final_machine_check_03/FAILED_ATTEMPT_path_expression_01.md`。本次检查没有运行网络仿真，没有修改共享核心，不能解除 SCA、TUS 或行为验证阻断。
+
+## 2026-12-28 23:40 UTC · TUS acoustic calibration provenance gate
+
+发现并修复一个准入漏洞。原先 `cell_response` 或 `animal` transfer 只要求细胞响应哈希，未强制请求同时具备压力、场、温升和协议 provenance。新增 `AcousticCalibration`，对路线、压力/频率/PRF/duty 范围、目标群体、压力/场/温升/协议哈希和温度证据方法进行验证。
+
+缺少声学标定时返回 `unparameterized_missing_acoustic_calibration` 并将 signed current 置零。请求超出标定范围时拒绝。合成 transfer 仍必须显式 `synthetic_opt_in=True`。
+
+证据和验证见 `cycle_28/tus_acoustic_calibration_gate_01/` 与 `cycle_28/integration_audit_01/`。33 项定向测试、4 项门审计和独立复算全部通过。该 patch 没有修改 manifest、神经元参数、突触参数、疾病 profile 或真实数据。
+
+证据等级仍为工程级。全局状态继续为 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`。
+
+## 2026-12-28 23:41 UTC · cycle-28 TUS provenance final coordination
+
+窗口一 coordinator-owned SHA-256 已刷新。`multi_window/coordination_audit_85/receipt.json` 重新核对三个窗口、manifest 和历史 TUS fraction 记录，全部通过。`cycle_28/integration_audit_01/receipt.json` 已改为引用该最新协调指针并保持通过。
+
+本次只确认版本和 provenance。声学标定凭证门的工程修复保持有效，真实压力、温升、细胞 transfer、SCA 病理和疗效证据仍缺失。
+
+## 2026-12-28 23:42 UTC · final machine check after TUS provenance patch
+
+`research/full_network_rebuild_20261219/final_machine_check_04/receipt.json` 的 11 项只读检查全部通过。当前状态确认 manifest SHA-256、`coordination_audit_85`、cycle-28 integration、声学标定门、独立复算、33 项定向测试、cycle-28 SHA-256 索引、全局边界、目标工作树进程和原始仓库跟踪 diff 一致。
+
+本次没有运行网络仿真。声学标定门只增强工程 fail-closed 约束，仍没有真实声学、SCA 或疗效证据。
+
+## 2026-12-28 23:46 UTC · full-network regression and final machine check
+
+TUS provenance patch 后运行 `tests/unit/test_full_network*.py`、`tests/unit/test_tus*.py` 和 `tests/unit/test_calibration_contract.py`，结果为 `2597 passed`。结果记录在 `cycle_28/tus_acoustic_calibration_gate_01/pytest.full_network.stdout.txt`。
+
+最终只读机器收据为 `research/full_network_rebuild_20261219/final_machine_check_05/receipt.json`，12 项检查全部通过。该回归和机器检查都没有启动正式网络仿真。
+
+声学标定门仍只属于工程 fail-closed 证据。全局状态继续为 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`。
+
+## 2026-12-28 23:48 UTC · TUS provenance documentation sync
+
+`docs/current_model_architecture.md` 和 `MODEL_CARD.md` 已补充 cycle-28 `AcousticCalibration` 准入说明。文档同步没有改变代码参数、manifest、疾病 profile 或证据等级。
+
+## 2026-12-28 23:56 UTC · Golgi upstream connection evidence gate
+
+当前 canonical manifest 继续保持 `Golgi_L` 入度为 0。新增 `GolgiConnectionEvidence` 和 `golgi_connection_gate`，要求 MF→Golgi 与 Granule→Golgi 的来源、年龄、区域、身份、连接概率、权重、延迟、失败率、来源哈希和动物级留出标志。空输入、公开邻近资料和未验证记录均保持 `blocked_missing_connection_parameters`。
+
+只有验证标志齐全的工程 fixture 能到达 coordinator review gate，`automatic_activation=false`，不会修改 manifest。7 项单元测试、6 项审计检查和独立复算均通过。该 patch 没有加入任何连接边或生物学参数。
+
+证据和回滚方案见 `cycle_28/golgi_connection_gate_01/PATCH_REVIEW_zh.md`。
+
+
+## 2026-12-28 23:57 UTC · cycle-28 Golgi gate final coordination pointer
+
+窗口一哈希刷新后，`multi_window/coordination_audit_86/receipt.json` 重新核对三个窗口和 manifest，全部通过。`cycle_28/integration_audit_02/receipt.json` 已引用该指针并保持通过。Golgi intake contract 仍不改变 canonical 图。
+
+
+## 2026-12-28 23:58 UTC · final machine check after Golgi intake contract
+
+`research/full_network_rebuild_20261219/final_machine_check_06/receipt.json` 的 12 项只读检查全部通过。当前状态确认 TUS provenance patch、Golgi intake contract、`coordination_audit_86`、两个 cycle-28 integration、2597 项回归、cycle-28 索引、manifest 和全局边界一致。没有运行网络仿真。
+
+Golgi 合同继续只管理未来证据准入，未加入任何 MF→Golgi 或 Granule→Golgi 边。
+
+
+## 2026-12-29 00:02 UTC · full regression after Golgi contract
+
+加入 Golgi contract 后重新运行 `tests/unit/test_full_network*.py`、`tests/unit/test_tus*.py`、`tests/unit/test_calibration_contract.py` 和 `tests/unit/test_golgi_contract.py`，结果为 `2604 passed`。结果记录在 `cycle_28/tus_acoustic_calibration_gate_01/pytest.full_network_golgi.stdout.txt`。
+
+最终只读收据为 `research/full_network_rebuild_20261219/final_machine_check_07/receipt.json`，所有检查通过。该回归没有启动正式网络仿真，Golgi 边仍未加入 canonical manifest。
+
+
+## 2026-12-29 00:03 UTC · Golgi contract documentation sync
+
+`docs/current_model_architecture.md` 已补充 Golgi evidence intake gate 说明。文档同步不改变 manifest、连接边、参数或证据等级。
+
+
+## 2026-12-29 00:04 UTC · final machine check after documentation sync
+
+`research/full_network_rebuild_20261219/final_machine_check_08/receipt.json` 的 11 项检查全部通过。当前文档、代码、cycle-28 索引、2604 项回归、协调收据、manifest 和全局边界一致。
+
+
+## 2026-12-29 00:06 UTC · minimum data gate refresh
+
+`cycle_27/minimum_data_gate.md` 已加入 cycle-28 的 Golgi 上游输入和 TUS 非合成 transfer 凭证要求。该更新只细化恢复条件，不把计划数据写成已获得数据。
+
+
+## 2026-12-29 00:07 UTC · final machine check after minimum-data-gate refresh
+
+`research/full_network_rebuild_20261219/final_machine_check_09/receipt.json` 的 11 项检查全部通过。最小数据恢复门已同步 Golgi 上游连接和 TUS 非合成 transfer 的新准入条件。
+
+
+## 2026-12-29 00:10 UTC · DOI metadata recheck and final machine check
+
+四个引用 DOI 均由 Crossref 解析成功。结果只属于 metadata-only provenance，未提取方法、参数或生物学结果。`final_machine_check_10/receipt.json` 的 10 项检查全部通过。
+
+## 2026-12-29 00:20 UTC · cycle-28 Golgi promotion field correction
+
+本轮修正 Golgi intake contract 的语义漏洞。`coordinator_review_ready` 只表示记录满足主窗口审查所需的结构化条件。它不等同于允许修改 canonical manifest。`canonical_promotion_allowed` 在空输入、邻近公开资料、未验证记录和验证 fixture 四种情形中均保持 `false`，`automatic_activation` 也保持 `false`。
+
+验证结果：Golgi 审计 checks 全部通过，独立复算全部通过，43 项定向测试和 2604 项 full-network/TUS/Golgi 回归通过。cycle-28 索引逐项哈希匹配，三窗口协调审计 `coordination_audit_87` 通过，manifest SHA-256 仍为 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`。
+
+该修正只改善证据准入的 fail-closed 语义，没有增加 Golgi 输入边或任何生物学参数。`Golgi_L` canonical 入度仍为 0。没有真实动物数据、SCA 亚型匹配参数、脑内声压/温升、细胞 transfer 或行为因果证据，因此既有 Keep/Revise/Stop/Rebuild 决定不变。
+
+## 2026-12-29 00:22 UTC · final machine check 11
+
+只读机器检查 `final_machine_check_11/receipt.json` 的 13 项检查全部通过。它确认本轮字段修正、Golgi gate、三窗口协调、定向与完整软件回归、cycle-28 哈希索引和全局边界一致。该收据不改变任何科学证据等级，仍没有真实 SCA、TUS 或行为验证。
+
+## 2026-12-29 00:24 UTC · patch review and evidence index refresh
+
+新增 `cycle_28/golgi_connection_gate_02/PATCH_REVIEW_zh.md`，记录字段修正的理由、依据、前后语义、测试、独立复算、回滚方案、新风险和证据等级。cycle-28 索引已更新为 43 个文件并逐项核对通过。历史 gate_01 收据原样保留，不能作为当前 canonical promotion 状态使用。
+
+## 2026-12-29 00:25 UTC · canonical Golgi indegree recheck
+
+独立 manifest 读取确认 `Golgi_L` 没有任何 canonical 入边。该结果支持继续保持 cortex-integrated Golgi `Revise/blocked`，不支持把现有 Golgi 输出写成健康生理事实。
+
+## 2026-12-29 00:41 UTC · projection identity sidecar integration
+
+窗口一交接指出的样本级身份缺口已通过 metadata-only sidecar 合同处理。新增 `ProjectionIdentityRecord`、`projection_identity_gate` 和 `projection_identity.sidecar.template.json`，要求细胞身份、突触两端身份、投射目标与确认方法、来源哈希、制备和动物级留出同时登记。EPSC/IPSC 名称不能单独推断 MF、PC、local inhibitory 或 NO projection。
+
+15 项定向测试、独立 API 复算和 2612 项 full-network/TUS/Golgi/identity 回归通过。`coordination_audit_88` 因 coordinator-owned decision status 哈希陈旧而失败，失败收据保留。刷新窗口一清单后，`coordination_audit_89` 三窗口全部通过。最终只读收据为 `final_machine_check_12/receipt.json`，cycle-28 和 cycle-29 索引逐项匹配。
+
+该 sidecar 只改善真实数据接入的身份合同，没有把 fixture 当成真实样本，没有修改 manifest、runner、疾病 profile、TUS 核心或任何参数。全局边界仍为 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`。
+
+## 2026-12-29 00:47 UTC · strict named-projection identity gate
+
+sidecar 再审发现，`PC`、`MF` 和 `DN_I_NO` 等命名投射身份若缺少 `projection_target` 或 `projection_identity_method`，仍可能留下含糊记录。现在这些字段在记录构造阶段强制要求，缺失即拒绝。16 项定向测试和 2613 项 full-network/TUS/Golgi/identity 回归通过，独立复算保持通过。
+
+最新整合收据为 `cycle_29/integration_audit_03/receipt.json`，最终只读检查为 `final_machine_check_13/receipt.json`。cycle-28 和 cycle-29 索引分别为 43 和 20 个文件且逐项哈希匹配。该修正仍只属于 metadata-only 数据接入合同，不修改模型参数或提升科学证据等级。
+
+## 2026-12-29 00:48 UTC · final coordination pointer 90
+
+最后协调收据为 `multi_window/coordination_audit_90/receipt.json`，三个窗口均通过。`final_machine_check_14/receipt.json` 的 10 项只读检查全部通过，cycle-28/29 索引逐项匹配，manifest 哈希未变。`coordination_audit_88` 的陈旧哈希失败记录继续保留，不作为当前状态。
+
+## 2026-12-29 01:06 UTC · all-unit regression failure retained
+
+完整 `tests/unit` 回归已执行，结果为 `3152 passed, 40 failed, 14 errors`。失败主要来自当前工作树缺少历史外部资源、归档结果包、冻结文件权限和无关历史哈希。完整日志保存于 `cycle_29/integration_audit_04/pytest_all_unit.stdout.txt`，分类记录保存于 `FAILED_ATTEMPT_all_unit_regression.md`。
+
+本轮相关子集仍为绿色：身份 sidecar 定向测试 16 passed，full-network/TUS/Golgi/identity 子集 2613 passed。全体回归的失败不归因于本次 sidecar，也不构成 SCA、TUS 或行为生物学证据。最新整合收据为 `cycle_29/integration_audit_05/receipt.json`，其中明确 `all_unit_regression_green=false`，但失败记录完整保留。
+
+## 2026-12-29 01:07 UTC · final pointer after retained all-unit failure
+
+最新协调收据为 `multi_window/coordination_audit_91/receipt.json`，三窗口均通过。`final_machine_check_16/receipt.json` 通过，明确保留全体 unit 回归的 `3152 passed, 40 failed, 14 errors`，并将其与相关的 16 项 sidecar 定向测试和 2613 项 full-network/TUS/Golgi/identity 回归分开报告。
+
+## 2026-12-29 01:16 UTC · canonical wrapper clean-environment reproduction
+
+使用 `scripts/run_canonical_python.sh`，清空环境变量，仅保留最小 PATH 和 Python 3.10.12，独立运行架构、Golgi intake 和 projection identity 审计。架构收据确认 `output_schema=network-architecture-audit/1`、`simulations_executed=0`，Golgi 与身份合同 checks 全部通过。
+
+首次收据汇总曾错误读取架构收据字段，已保留 `cycle_30/reproduction_smoke_01/FAILED_ATTEMPT_receipt_field_check.md`。第二次独立运行的 `reproduction_smoke_02/receipt.json` 已纠正并通过，整合收据为 `cycle_30/integration_audit_01/receipt.json`，最终机器检查为 `final_machine_check_17/receipt.json`。
+
+该阶段只证明 canonical 入口、版本、manifest 和 fail-closed metadata 合同可复现，没有运行正式网络仿真，也没有提升 SCA、TUS 或行为证据等级。
+
+## 2026-12-29 01:17 UTC · final cycle-30 coordination pointer
+
+最新协调收据为 `multi_window/coordination_audit_92/receipt.json`，三窗口均通过。`final_machine_check_18/receipt.json` 通过，cycle-28、cycle-29、cycle-30 索引逐项匹配，manifest 哈希未变。clean-environment wrapper smoke 没有启动网络仿真，科学验证边界保持关闭。
+
+## 2026-12-29 01:24 UTC · 三窗口延续独立复核
+
+主窗口按三职责重新启动独立只读窗口，并要求其只写各自窗口目录或交接目录，不修改 manifest、runner、疾病 profile 或 TUS 核心。窗口一复核 22 群、2,576 reduced units、50 pathways、70,876 dynamic edges、46,540 core edges，确认 `Golgi_L` canonical 入度仍为 0，仅保留 `Golgi_L→Granule_L` 的既有下游边，16 项 Golgi/identity 定向测试通过。窗口二复核竞争机制矩阵，仍报告 `non_identifiable_under_declared_readouts`，PC→DN 抑制减少保持 `Revise / hypothesis_only`，具体 `SCA_unspecified` profile 保持 Stop。窗口三继续检查 direct、sensory、off-focus、thermal 和 sham 的双向 transfer 及声学可辨识性，等待其交接收据。
+
+cycle-30 的 clean-environment wrapper、整合和最终机器检查均通过工程与 provenance 门，manifest SHA-256 保持 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`。该复核没有运行正式网络仿真，没有增加真实样本，也没有提升 SCA、TUS 疗效、治疗剂量或行为证据等级。全局边界继续为 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`。
+
+## 2026-12-29 01:27 UTC · continuation coordination audit 96
+
+主窗口完成三窗口最新交接的独立整合审计，收据为 `multi_window/coordination_audit_96/receipt.json`，所有检查通过。检查覆盖 manifest SHA-256、三个窗口的输入摘要和边界、窗口一 16 项定向测试、窗口二机制复核、窗口三四路线 500 ms 合成重放、剂量门关闭和失败记录保留。
+
+窗口三的 500 ms 重放是当前唯一新增运行，属于最小工程验证。它显示 sensory fixture 在 PRF=1000 Hz 时 MF_L 超出该 transfer 行的 900 Hz 上限，因此 signed current 为零。该结果只证明范围门生效，不能解释为感觉通路无效或超声没有作用。IO 路线极性差异、代表性单目标覆盖、压力/增益上限、物理 active-sham、耳蜗、温升和个体声场仍未解决。
+
+`coordination_audit_94` 的陈旧哈希失败记录保留。刷新后 `coordination_audit_95` 和 `coordination_audit_96` 均通过。没有核心代码合并，manifest 未改变。全局状态仍为 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`。
+
+## 2026-12-29 01:28 UTC · 文档同步后定向回归
+
+文档更新后重新运行 `tests/unit/test_projection_identity.py tests/unit/test_golgi_contract.py`，16/16 通过，`git diff --check` 通过。已封存的 2613 项相关回归未重复运行，历史完整 unit 回归失败仍按原记录保留。manifest 哈希未变，原始仓库没有被修改。
+
+## 2026-12-29 01:30 UTC · coordination report sealed
+
+本轮模块去留、证据边界、失败记录和恢复条件已汇总至 `multi_window/coordination_audit_96/REPORT_zh.md`，并纳入 audit-96 SHA-256 索引。该报告不改变任何核心文件或科学验证状态。
+
+## 2026-12-29 01:34 UTC · 非合成多目标声场守卫
+
+主窗口修复了一个可改变 TUS 解释边界的工程风险。原 route runner 在多目标请求中只将第一个目标调度为 acoustic exposure，其余目标仍可使用 signed transfer。现在 `cell_response` 和 `animal` evidence 的多目标请求在 runner 创建前 fail-closed，要求逐目标声场图。synthetic 多目标夹具继续保留并明确标记为 `representative_target_only`。
+
+证据和 patch 审查见 `cycle_31/tus_multitarget_guard_01/PATCH_REVIEW_zh.md`。route-control 测试 16/16 通过，独立复算确认守卫行为。该修改提升 provenance 防错强度，未打开 direct-LCN 作用、TUS 剂量或疗效门。
+
+## 2026-12-29 01:36 UTC · TUS multi-target patch coordination audit
+
+`multi_window/coordination_audit_98/receipt.json` 已通过。它核对了非合成多目标守卫的 patch 审查、独立复算、36 项更正回归、失败记录、源码和全局边界。`coordination_audit_97` 作为基础协调收据保留。manifest SHA-256 未变，TUS 证据仍为 synthetic-only，剂量和疗效门仍关闭。
+
+## 2026-12-29 01:38 UTC · final machine check 20
+
+最新机器收据为 `final_machine_check_20/receipt.json`，9/9 检查通过。该收据确认 TUS 多目标 fail-closed patch、协调审计 98、独立复算、36 项更正回归、工作树格式检查和原始仓库 tracked diff 状态一致。它不打开任何 SCA、TUS 剂量、疗效或行为验证门。
+
+## 2026-12-29 01:42 UTC · runner 层 TUS 守卫闭合
+
+TUS 多目标守卫已从 route-control 层延伸到 `FullNetworkRunner.run_raw()`，防止机制交换或底层调用绕过逐目标声场要求。45 项 route/runner/bidirectional/freeze 回归通过，独立 runner 复算确认非合成多目标请求被阻断。该修正仍属于工程 provenance，未产生 TUS 生物学或疗效证据。
+
+## 2026-12-29 01:44 UTC · coordination audit 100 and final machine check 21
+
+最新协调收据为 `multi_window/coordination_audit_100/receipt.json`，最终机器收据为 `final_machine_check_21/receipt.json`。两者均通过 route-control 和 runner 两层守卫、45 项回归、独立绕过复算、失败记录、manifest 和原始仓库状态检查。该结果只证明工程 fail-closed 一致性。
+
+## 2026-12-29 01:47 UTC · population field-map intake contract
+
+新增逐目标声场 map 的 metadata-only intake gate。它为 direct、sensory 和 off-focus 路线登记每个目标的场定位、时序、覆盖、源摘要和个体配准，但没有把任何 map 接入 runner。48 项定向回归和独立复算通过，参数准入、runner 集成和自动激活仍为 false。
+
+## 2026-12-29 01:49 UTC · coordination audit 101 and final machine check 22
+
+最新协调和机器收据分别为 `multi_window/coordination_audit_101/receipt.json` 与 `final_machine_check_22/receipt.json`。逐目标声场 map 只作为 metadata-only intake，48 项回归和独立复算通过，runner integration 仍为 false。全局科学边界没有变化。
+
+## 2026-12-29 01:50 UTC · field-map documentation sync
+
+模型卡和架构说明已同步逐目标声场 map 的 metadata-only 规则。该更新没有改变源码参数、manifest 或科学证据等级。
+
+## 2026-12-29 02:10 UTC · cycle-32 final audit after runner provenance closure
+
+### 新发现与修复
+
+静态入口审查发现低层 `FullNetworkRunner.run_raw()` 可以接受单目标 `cell_response` 或
+`animal` signed current 而没有显式 `AcousticCalibration`。这与上层 transfer evaluator 的
+fail-closed 语义不一致，属于 TUS provenance 旁路风险。
+
+已在隔离分支修复并记录于
+`research/full_network_rebuild_20261219/cycle_32/PATCH_REVIEW_runner_acoustic_provenance_zh.md`。
+现在低层非合成请求必须携带同路线的 `AcousticCalibration`，并复核压力、载频、PRF、占空比、
+目标集合、四类证据哈希、温升方法和证据标签。凭证会写入 `RunReceipt.tus_acoustic_provenance`。
+无凭证、伪造哈希或越界请求均拒绝。四状态机制交换同步传递该记录，避免交换过程中丢失声学来源。
+
+### 验收
+
+- 定向测试：`114 passed`。
+- full-network/TUS/Golgi/identity/population-field-map 子集：`2623 passed`。
+- 独立复算：`cycle_32/runner_provenance_recompute.json`。
+- `git diff --check`：通过。
+- canonical manifest SHA-256：`0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`。
+- 未启动正式大规模网络仿真，独立复算仅运行 1 ms 工程 runner smoke。
+
+### 去留判断
+
+本 patch 只提升工程 provenance 的 fail-closed 强度，不改变模块去留：固定 reduced scaffold
+Keep，DN-focused M0/M1/M2 Keep 且 `selected_model=null`，Golgi cortex-integrated
+Revise/blocked，PC→Lat_E 抑制损失 Revise/hypothesis-only，`SCA_unspecified` profile
+Stop，direct-LCN TUS Revise/synthetic-only，TUS 剂量/疗效 Stop，sensory/off-focus/thermal/sham
+Keep as competitor controls，行为闭环 Rebuild。
+
+全局状态继续为 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、
+`biological_validation=false`。本轮没有真实 SCA 参数、脑内声压、温升、细胞 transfer 或行为
+因果证据，因此不能宣布 SCA 机制、TUS 直接作用、治疗剂量、疗效或行为改善已验证。
+
+## 2026-12-29 02:13 UTC · final machine check 23
+
+`research/full_network_rebuild_20261219/final_machine_check_23/receipt.json` 的 8 项工程检查全部通过，
+包括 cycle-32 integration receipt、runner provenance 独立复算、2623 项受影响回归、文档同步、
+manifest SHA-256、`git diff --check`、原始仓库 tracked diff 和全局边界。该检查没有运行新的网络仿真，
+不提升任何生物学证据等级。
+
+## 2026-12-29 02:15 UTC · final machine check 24
+
+`research/full_network_rebuild_20261219/final_machine_check_24/receipt.json` 的 8 项检查全部通过，
+并重新核对 cycle-32 哈希索引、独立复算、2623 项回归和全局边界。该收据只属于工程 provenance
+一致性，不代表任何真实 SCA、TUS 或行为验证。
+
+## 2026-12-29 02:23 UTC · cycle-32 target-consistency closure
+
+低层 runner 现在同时核对声场 `target_population`、校准 target 和 signed-current target，防止同一
+调用把声场投到一个群体却将非合成电流施加到另一个群体。定向测试 `115 passed`，受影响子集
+`2624 passed`，独立复算已覆盖错配拒绝和上层 route-control 凭证传递。
+
+`final_machine_check_25` 因文档同步后 SHA 索引陈旧而失败，失败记录未删除。刷新索引后
+`final_machine_check_26` 的 8 项检查通过。该修复不改变 manifest 或任何科学去留，仍没有真实声学、
+SCA 或行为数据。
+
+## 2026-12-29 02:31 UTC · static TUS entry audit and final machine check 27
+
+AST 静态审计覆盖 `src`、`scripts` 和 `tests` 的 TUS evidence-label 调用。生产源码没有字面量
+`animal`/`cell_response` 无凭证入口，历史 cycle-17 动态调用的 transfer fixture 为 synthetic，
+低层 runner 在未来标签变化时会 fail-closed。该审计不验证真实声学资料，只是源码入口检查。
+
+`final_machine_check_27/receipt.json` 的 9 项工程检查通过。全局边界和模块去留不变。
+
+## 2026-12-29 03:01 UTC · cycle-33 EPSC/IPSC 重放身份门
+
+主窗口独立追踪发现，旧 `CurrentDrive` 和 `CommonSynapticDrive` 路径允许注册的 `public-neighbor` 电流进入网络。最小复现曾输出 `declaration evidence public-neighbor` 和 `native_drive_verified=True`。该旁路与公开邻近资料不得直接映射到当前小鼠外侧核的边界冲突。
+
+本轮在隔离分支持续修复。公开邻近波形仍可读取和审查，但在 delivery declaration 阶段 fail-closed。`animal` 单路和 EPSC/IPSC 共同轴现在要求与 sample、animal、unit、split、component、source digest 一致的 `ProjectionIdentityRecord`。`Lat_E_L`、`Lat_I_local_L` 和 `Lat_I_NO_L` 分别要求 `DN_E`、`DN_I_local` 和 `DN_I_NO` 的后突触身份。其他网络群体不能接受动物电流直接重放。EPSC/IPSC 标签仍不推断 MF、PC、局部抑制或 NO 投射。
+
+验收收据为 `research/full_network_rebuild_20261219/cycle_33/integration_receipt.json`，独立审计为 `cycle_33/replay_identity_gate_04/receipt.json`。定向测试 310 项通过，受影响 full-network/TUS/Golgi/identity 子集 2612 项通过，`git diff --check` 通过，原始仓库 tracked diff 为空，manifest SHA-256 仍为 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`。
+
+本轮仅属于工程 provenance 和动物级身份合同修复。合成 runner smoke 为 0.5 ms，未启动正式网络仿真，没有新增真实样本，也没有改变任何生物学证据等级。全局状态保持 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`。
+
+失败尝试保留于 `cycle_33/replay_identity_gate_01/`、`cycle_33/replay_identity_gate_02/` 和 `cycle_33/replay_identity_gate_03/`。模块去留不变，reduced scaffold Keep，DN-focused M0/M1/M2 Keep 且 `selected_model=null`，Golgi cortex-integrated Revise/blocked，PC→Lat_E 抑制损失 Revise/hypothesis-only，SCA profile Stop，direct-LCN TUS Revise/synthetic-only，TUS 剂量/疗效 Stop，行为闭环 Rebuild。
+
+## 2026-12-29 03:04 UTC · 三窗口协调审计 104
+
+`multi_window/coordination_audit_102` 曾因窗口一的 coordinator-owned decision-status 哈希陈旧而失败，该失败保留。主窗口只刷新了窗口一 `sha256.json` 中这一项的哈希，并保留刷新前副本。随后 `coordination_audit_104/receipt.json` 显示三个窗口均通过，manifest SHA-256 未变，历史 fraction mismatch 仍按 stale artifact 处理。该协调修复不涉及窗口科学材料或任何模型参数。
+
+## 2026-12-29 03:05 UTC · final machine check 28
+
+`research/full_network_rebuild_20261219/final_machine_check_28/receipt.json` 的 9 项工程检查全部通过。检查覆盖 cycle-33 身份门、独立复算、2612 项受影响回归、三窗口 coordination audit 104、manifest、原始仓库 tracked diff、文档和全局边界。该检查不代表任何真实 SCA、TUS 或行为验证。
+
+## 2026-12-29 03:16 UTC · 共同时间轴创建摘要门
+
+继续反例审查发现，已构造的共同 EPSC/IPSC 轴可以被 `replace()` 重新标成 `engineering`。主窗口为 `CommonSynapticTimeAxis` 增加创建摘要和显式 `seal()`。构造后任意证据标签、样本身份、质量记录、sidecar 或时钟元数据改写都会 fail-closed。公开邻近和动物身份门仍按 cycle-33 规则执行。
+
+最新定向回归为 319 passed，受影响 full-network/TUS/Golgi/identity 子集为 2613 passed。独立审计 `cycle_33/replay_identity_gate_06/receipt.json` 的 7/7 checks 通过。该修复仍属于工程 provenance，不增加真实样本或生物学证据。
+
+## 2026-12-29 03:18 UTC · final machine check 29
+
+共同轴创建摘要门整合后，`final_machine_check_29/receipt.json` 的 9 项工程检查通过。最新收据核对 cycle-33 独立审计 06、2613 项受影响回归、三窗口 coordination audit 104、manifest、原始仓库状态和全局边界。该检查仍不代表任何真实 SCA、TUS 或行为验证。
+
+## 2026-12-29 03:22 UTC · 交换来源保留审计和 final machine check 30
+
+独立审计 07 进一步核对四态交换保留共同轴的 `creation_sha256`、EPSC 数组哈希和 IPSC 数组哈希，8/8 checks 通过。第一次 final machine check 30 因把 pytest 输出误指向只做 provenance 审计的目录而失败，失败记录保留，改用最新完整回归输出后 final machine check 30 的 9 项检查通过。
+
+## 2026-12-29 03:27 UTC · cycle-34 四态共同轴来源核对
+
+主窗口进行了一项不修改生产代码的独立复算。固定 scaffold 上的四态机制交换逐状态保留相同的共同轴 `creation_sha256`，并保留独立 EPSC/IPSC 来源与数组哈希。`pathway_assignment` 仍为空，EPSC/IPSC 没有被自动命名为 MF、PC 或局部抑制通路。组件电流叠加与 native waveform 一致，四态合成读出与既有收据一致。收据、独立重算和失败记录位于 `cycle_34/common_axis_identity_recheck_01/`。
+
+本轮没有增加真实样本或动物证据，未改变任何模块去留。`SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false` 继续锁定。PC-loss 仍为 `Revise / hypothesis only`，SCA profile 仍为 `Stop`，direct-LCN TUS 仍为 `Revise / synthetic only`，TUS 剂量/疗效仍为 `Stop`，行为闭环仍为 `Rebuild`。
+
+## 2026-12-29 03:29 UTC · 三窗口协调审计 106
+
+`coordination_audit_105` 发现的唯一问题是窗口一对本决策记录的陈旧 coordinator-owned 哈希。该失败未被覆盖。主窗口保存旧清单副本，刷新单一哈希后运行 `coordination_audit_106`，窗口一、二、三均通过。manifest 未改变，历史 fraction mismatch 未被删除或重解释。该记录治理修复不提升任何生物学证据等级。
+
+## 2026-12-29 03:30 UTC · coordination audit 107 sealed
+
+记录更新后的最终只读协调审计 107 对三个窗口均返回通过。它只确认版本和证据边界一致，不改变 Keep/Revise/Stop/Rebuild 决定。
+
+## 2026-12-29 03:31 UTC · final machine check 31
+
+`final_machine_check_31/receipt.json` 的 9 项工程检查通过。它确认 cycle-34 provenance 复核、coordination audit 108、75 项定向回归、manifest 和原始仓库只读边界一致。该收据不代表真实突触、SCA、TUS 或行为验证。
+
+## 2026-12-29 03:41 UTC · 时序竞争机制的最小反例
+
+核心全网络回归 2580/2580 通过，未发现当前核心软件合同回归。预声明时序筛查在相同 60 个事件下比较规则、burst/pause 和不规则输入。10/20 个合成比较同时呈现较低平均有效突触峰值和较高有效峰值 CV。该反例说明静态 PC→外侧核抑制损失不能单独承担低率与不规则性的机制归因，事件时间结构和短时程动力学必须作为独立竞争轴保留。
+
+该结果只属于合成机制可辨识性审查。没有真实 EPSC/IPSC、病鼠数据或 TUS 数据，未改变 PC-loss `Revise/hypothesis only`、SCA profile `Stop` 或 TUS `synthetic only` 的去留。
+
+## 2026-12-29 03:44 UTC · 三窗口提示词可复现快照
+
+重构工作树已补齐三窗口提示词及协调说明的只读快照。复制过程不修改原始仓库和模型代码，五个提示词文件与原始 `SHA256SUMS` 全部匹配。该修复只改善审查流程可复现性，不改变任何科学证据等级或模块去留。
+
+## 2026-12-29 03:49 UTC · TUS 冻结测试边界修复
+
+TUS 专项回归发现一个测试路径错误，而非新的声学模型结果。当前工程冻结与历史冻结被明确分离。当前冻结通过只代表源文件 provenance 一致，历史冻结继续报告漂移并保留失败状态。修复后相关 TUS/声学/行为/投射子集 320 项通过。
+
+本修复不打开 TUS 声学标定、细胞 transfer、剂量、疗效或行为验证门。
+
+## 2026-12-29 03:51 UTC · final machine check 36
+
+`final_machine_check_35` 的字段名错误已保留，修正后的 `final_machine_check_36` 确认 TUS 当前冻结测试、历史 drift 保留、cycle-35、coordination audit 112 和全局边界一致。该工程检查不打开声学、SCA 或行为验证门。
+
+## 2026-12-29 04:25 UTC · cycle-36 完整回归边界审计
+
+完整 `tests/unit` 回归在 canonical Python 3.10.12 下得到 `3170 passed, 39 failed, 14 errors`。失败分类收据位于 [`cycle_36/full_unit_regression_01/classification_receipt.json`](cycle_36/full_unit_regression_01/classification_receipt.json)，原始日志位于 [`cycle_36/full_unit_regression_01/pytest.stdout.txt`](cycle_36/full_unit_regression_01/pytest.stdout.txt)。
+
+失败按证据来源分为 39 项缺失外部/开放数据资源、10 项缺失历史派生输出、3 项只读权限合同失败和 1 项冻结来源哈希漂移。它们集中在 WHS、SCA1、ataxia、DANDI 及历史 PC-DN 审计资产，未构成当前 reduced scaffold、四态共同输入轴、TUS provenance 或核心全网络回归的新失败。缺失资源没有被替换，失败没有被改写为通过。
+
+`model_registry.yaml` 冻结哈希漂移被单独标记为 provenance 风险，尚未决定恢复旧资产还是生成新的冻结收据。0444 权限合同也保持未修复。当前核心软件回归仍以 cycle-35 的 82 个测试文件、2580 项通过为准。
+
+本轮没有启动正式网络仿真或真实数据分析，未改变任何模块去留。当前总边界继续锁定为 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`。
+
+## 2026-12-29 04:27 UTC · 三窗口协调复核
+
+`coordination_audit_114` 的陈旧哈希失败已保留。刷新窗口一 coordinator-owned 索引后，`coordination_audit_115/receipt.json` 对窗口一、二、三全部返回 `passed=true`。manifest SHA-256 仍为 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`。
+
+该协调修复只更新记录新鲜度，没有修改窗口正文、manifest、runner、疾病 profile、TUS 核心或原始数据。历史 fraction mismatch 仍显式保留，完整单元回归的 53 项非绿色结果仍按 cycle-36 分类收据登记。
+
+## 2026-12-29 04:28 UTC · 协调索引最终状态
+
+`coordination_audit_116` 的陈旧哈希失败已保留，`coordination_audit_117` 在单一 coordinator-owned 哈希刷新后对三个窗口全部通过。此后不再修改窗口一清单引用的 decision status。该记录操作不改变 manifest、源码、模型参数或证据等级。
+
+## 2026-12-29 04:29 UTC · final machine check 38
+
+`final_machine_check_38/receipt.json` 已封存。它核对 cycle-36 完整回归分类、cycle-35 核心回归、coordination audit 117、manifest、原始仓库 tracked diff、工作树格式检查和全局边界，全部工程检查通过。完整单元回归中的缺失资源、历史输出、权限合同和冻结哈希漂移仍保持未解决并可追溯。
+
+这只是工程版本与 provenance 指针，不代表健康生理、SCA 病理机制、TUS 细胞 transfer、治疗剂量/疗效或行为改善验证。
+
+## 2026-12-29 04:34 UTC · cycle-37 逐项完成审计
+
+`cycle_37/goal_completion_matrix_02/receipt.json` 逐项核对 10 项优先级和 22 项最终交付物，证据路径全部存在，`independent_verification.json` 通过。该结果只确认当前工程材料可追溯，不能把接口存在解释为真实数据完成。
+
+矩阵明确保留以下阻断条件：Golgi 上游连接参数、亚型匹配的 SCA 外侧核数据、PC/MF/局部抑制共同时间轴、脑内声学和温升标定、逐细胞 transfer、动物级留出以及神经到身体行为闭环。
+
+## 2026-12-29 04:37 UTC · final machine check 39
+
+cycle-37 目标完成矩阵的 10 项优先级和 22 项交付物均有可追踪文件，独立验证通过。`coordination_audit_119` 和 `final_machine_check_39` 通过。该结果仍属于工程完整性和 provenance 审计，生物学完成度保持 `false`。
+
+## 2026-12-29 04:39 UTC · 科学边界静态审计
+
+cycle-38 静态审计 12/12 通过。canonical active conditions 未激活具体 SCA 亚型，reduced counts 仍为工程缩减数量，Golgi 上游仍缺失，direct-LCN TUS 压力和细胞 transfer 仍待标定，非合成入口继续 fail-closed，行为接口没有升级为注册身体模型。
+
+该结果只排除了当前源码边界漂移，不能替代真实电生理、声学标定或动物行为证据。
+
+## 2026-12-29 04:40 UTC · final machine check 40
+
+cycle-38 静态边界审计、cycle-37 目标矩阵和 coordination audit 121 已整合到 final machine check 40。所有工程一致性检查通过，生物学完成度仍为 `false`，真实数据和声学标定阻断条件未改变。
+
+## 2026-12-29 04:56 UTC · 参数与量纲审计
+
+cycle-39 参数审计通过。膜参数采用 manifest 声明的 ms、mV、pA、nS 约定，通路延迟与 dt 对齐，兴奋/抑制端口符号一致，TUS 非合成压力和 transfer 仍需要独立校准。
+
+## 2026-12-29 04:57 UTC · final machine check 41
+
+参数量纲、科学边界、目标完成矩阵和三窗口 coordination audit 123 已整合到 final machine check 41。工程检查全部通过，生物学完成度、SCA profile、TUS 物理标定和行为闭环状态不变。
+
+## 2026-12-29 05:02 UTC · 三窗口协调审计 124
+
+主窗口重新核对窗口一健康基线、窗口二 SCA 机制和窗口三 TUS 交接。`multi_window/coordination_audit_124/receipt.json` 显示三窗口均通过，manifest SHA-256 未变，`SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false` 保持锁定。当前仍没有来源匹配的真实外侧核突触/内在电生理、脑内声学压力/温升/细胞 transfer 或动物级独立留出，因此不得升级 SCA 机制、TUS 剂量/疗效或行为闭环结论。
+
+模块去留保持：reduced scaffold Keep；DN-focused M0/M1/M2 Keep 且 `selected_model=null`；cortex-integrated Golgi Revise/blocked；PC→Lat_E 抑制损失 Revise/hypothesis-only；`SCA_unspecified` profile Stop；direct-LCN TUS Revise/synthetic-only；TUS 剂量/疗效 Stop；sensory/off-focus/thermal/sham Keep as competitor controls；EPSC/IPSC replay Keep as data interface；行为闭环 Rebuild。
+
+## 2026-12-29 05:06 UTC · final machine check 44
+
+在保留 42、43 失败收据的前提下，独立进程扫描脚本生成 `final_machine_check_44/receipt.json`，全部工程检查通过。它不表示完整 tests/unit 绿色，也不表示真实 SCA、TUS 或行为验证，只确认当前工程指针、失败分类、版本边界和运行状态一致。
+
+## 2026-12-29 05:07 UTC · final machine check 45
+
+`final_machine_check_45/receipt.json` 通过最终工程一致性核对。它确认没有当前 DN Python/pytest 进程，未启动正式网络仿真，完整回归的非绿色项仍按原分类保留。该结果不构成真实生物学验证。
+
+## 2026-12-29 05:08 UTC · 样本身份 intake 缺口审计
+
+`cycle_40/intake_gap_audit_01/receipt.json` 确认 metadata-only projection sidecar 已具备命名细胞和投射身份所需字段，但旧 subtype intake 合同尚未把它们纳入统一声明。该缺口保持 Revise/blocked，避免用 EPSC/IPSC 标签或公开邻近资料推断 MF、PC、local inhibitory 或 NO projection。真实数据到达后需先完成 schema 迁移、样本级来源绑定、动物级留出和独立复算，再审查疾病参数准入。
+
+## 2026-12-29 07:48 UTC · intake v2 补丁复审
+
+cycle-41 新增的 metadata-only intake v2 已完成补丁审查、定向回归和独立复算。它解决了样本级身份 sidecar 无法进入旧 intake 声明的问题，但不解决亚型匹配、突触生理、TUS 声学标定或行为闭环。`identity_ready` 只表示资料可以交给主窗口复核，不能用于疾病参数拟合或自动激活。
+
+## 2026-12-29 07:49 UTC · final machine check 46
+
+intake v2 补丁经 final machine check 46 封存。该检查确认版本、回归和 provenance 一致，但没有打开 SCA 亚型、疾病机制、TUS 声学剂量、疗效或行为验证门。
+
+## 2026-12-29 07:51 UTC · final machine check 47
+
+cycle-41 的模块决定已写入 decision status，并完成窗口一哈希刷新。coordination audit 127 和 final machine check 47 均通过。v2 仍为 metadata-only，科学主张和 SCA/TUS/行为验证边界保持关闭。
+
+## 2026-12-29 07:52 UTC · 目标矩阵增量
+
+cycle-41 目标矩阵增量确认身份 intake 的工程接口已完善，真实资料准入仍关闭。其余 Golgi、SCA、TUS 和行为阻断条件没有变化。
+
+## 2026-12-29 07:53 UTC · final machine check 48
+
+目标矩阵增量和 intake v2 接口经 machine check 48 封存。工程接口改进已验证，SCA、TUS 和行为科学主张仍关闭。
+
+## 2026-12-29 07:59 UTC · v2 sidecar fail-closed guard
+
+v2 intake 现在会在缺少 registry 时仍先检查非空 sidecar 结构和证据标签，结构错误会立即拒绝。该修正提高资料合同的 fail-closed 强度，未激活任何生物学模型。
+
+## 2026-12-29 08:00 UTC · final machine check 49
+
+49 确认 pending sidecar fail-closed guard、版本和协调索引一致。该工程修复没有增加真实样本或生物学证据。
+
+## 2026-12-29 08:06 UTC · cycle-42 continuation boundary audit
+
+`cycle_42/continuation_boundary_audit_01/receipt.json` 对 intake v2 的 metadata-only 边界、四个 active condition、Golgi 入度、TUS pressure pending、非合成校准守卫、三窗口交接、manifest SHA-256 和当前 DN 进程进行只读复核，修正后的审计全部通过，独立复算 receipt 哈希一致。第一次审计的 shell 进程识别和字段读取错误已保留，不涉及模型代码或数据。
+
+`multi_window/coordination_audit_129/receipt.json` 在 coordinator-owned decision status 更新后重新核对三个窗口，全部通过。该结果只说明版本、来源和边界一致，不代表任何真实健康生理、SCA 病理、TUS 细胞作用、剂量/疗效或行为改善验证。模块去留保持不变。
+
+## 2026-12-29 08:07 UTC · final machine check 50
+
+`final_machine_check_50/receipt.json` 通过。当前 manifest SHA-256 为 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`，coordination audit 129、cycle-42 独立复算、格式检查和原始仓库 tracked diff 均通过，当前没有 DN Python/pytest/正式网络仿真进程。全局边界仍为 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`。
+
+该机器检查只支持工程一致性和 provenance。它不解除 Golgi 上游、SCA 亚型与外侧核电生理、PC/MF 共同时间轴、TUS 压力/温升/逐细胞 transfer、感觉 active-sham、动物级留出或行为闭环阻断。
+
+## 2026-12-29 08:08 UTC · intake-to-TUS provenance guard
+
+`cycle_42/intake_tus_cross_module_probe_01/receipt.json` 通过独立复算。它确认身份 sidecar 的 `animal` 标签不会自动生成 TUS signed current，也不能绕过 AcousticCalibration。缺少校准时 route-control 和底层 transfer 评价均 fail-closed，intake v2 模板不包含 TUS transfer 或声学标定字段。
+
+该结果只是 provenance 守卫的工程证据。它不改变 direct-LCN TUS `Revise/synthetic-only`、TUS 剂量/疗效 `Stop` 或全局生物学边界。默认 Python 的版本错误已保留，canonical Python 3.10.12 复算通过。
+
+## 2026-12-29 08:10 UTC · final machine check 51
+
+`final_machine_check_51/receipt.json` 通过，整合了 intake-to-TUS provenance probe 和 `coordination_audit_130`。它确认三个窗口、manifest、两个 cycle-42 独立复算、原始仓库 tracked diff 和当前进程状态一致。该工程收据不打开任何 SCA、TUS 或行为验证门。
+
+## 2026-12-29 08:13 UTC · cycle-43 当前完成矩阵复核
+
+`cycle_43/goal_completion_matrix_current_01/receipt.json` 重新核对十项优先级和二十二项交付物，所有证据路径存在，`independent_verification.json` 通过。该矩阵把工程接口完成和真实科学完成分开，仍将 `biological_completion` 与 `scientific_claims_allowed` 保持为 false。
+
+本轮没有新增真实样本、动物、声学压力或细胞响应。首次矩阵路径错误已保留在 `FAILED_ATTEMPT_missing_failure_path.md`。
+
+## 2026-12-29 08:14 UTC · final machine check 52
+
+`final_machine_check_52/receipt.json` 通过。它确认 cycle-43 目标矩阵证据路径和独立验证、三个窗口 coordination audit 131、manifest、原始仓库 tracked diff、格式和进程状态一致。该检查没有把工程材料存在性提升为真实 SCA、TUS 或行为验证。
+
+## 2026-12-29 08:15 UTC · 行为接口 fail-closed 复核
+
+`cycle_43/behavior_boundary_probe_01/receipt.json` 通过独立复算。当前没有行为资料时，网络收据保留不完整状态和零有效步数，禁止把缺测填成零效应或生成轨迹。外部行为事件需要独立注释接口。
+
+该结果支持行为数据治理，不提供神经到身体动力学的因果闭环，也不改变行为模块 `Rebuild` 决定。
+
+## 2026-12-29 08:15 UTC · final machine check 53
+
+`final_machine_check_53/receipt.json` 通过。行为接口的缺测状态、目标完成矩阵的独立验证、三个窗口协调、manifest、格式和进程检查均一致。该结果不代表行为改善或神经到身体因果闭环已经验证。
+
+## 2026-12-29 08:18 UTC · DOI 元数据审计边界
+
+`cycle_44/doi_metadata_audit_01/final_status.json` 记录了 17 个报告 DOI 的元数据审计结果。10 个可由 Crossref 解析，7 个受网络限制未验证。该结果不替代原文方法、图表、样本条件和参数适用范围核查。未验证 DOI 不支持新的科学主张，当前 SCA、TUS 和行为去留不变。
+
+## 2026-12-29 08:19 UTC · final machine check 54
+
+`final_machine_check_54/receipt.json` 通过。文献 DOI 元数据审计的网络限制、目标矩阵、行为接口和三窗口协调均被纳入工程核对。该检查不把 DOI 解析结果当作实验验证，也没有改变 SCA、TUS 或行为模块去留。
+
+## 2026-12-29 08:21 UTC · 四条件 canonical smoke 复算
+
+`cycle_45/four_condition_smoke_01/independent_recompute.json` 通过。H_sham、D_sham、H_TUS、D_TUS 的两次 5 ms 运行哈希一致，TUS block 只在 TUS 条件出现，行为读出没有被生成。D_sham 与 H_sham 相同是中性 `SCA_unspecified` 的预期工程行为，不提供疾病阴性结论或 TUS 疗效证据。
+
+## 2026-12-29 08:22 UTC · final machine check 55
+
+`final_machine_check_55/receipt.json` 通过。四条件 smoke 的重复哈希、manifest、协调记录、原始仓库 tracked diff、格式和进程状态一致。D_sham 与 H_sham 相同仅反映中性 `SCA_unspecified`，不能作为真实疾病阴性结果。
+
+## 2026-12-29 08:23 UTC · 双向 TUS synthetic route probe
+
+`cycle_45/bidirectional_route_smoke_01/receipt.json` 通过。单目标 direct-LCN excite/inhibit 的 signed current 方向相反，sham 和 TUS block 账本存在，重复哈希一致。该结果属于 synthetic route control，不提升 TUS 细胞 transfer、声学剂量或疗效证据。
+
+## 2026-12-29 08:24 UTC · final machine check 56
+
+`final_machine_check_56/receipt.json` 通过。四条件运行和双向 synthetic route 的独立复算、manifest、协调记录、原始仓库 tracked diff、格式和进程状态一致。TUS 仍为 synthetic-only，疾病和行为科学边界保持关闭。
+
+## 2026-12-29 08:26 UTC · 四路线 synthetic matrix 复核
+
+`cycle_45/four_route_matrix_smoke_01/receipt.json` 通过。direct-LCN、sensory-auditory 和 off-focus 的目标白名单、sham 对照、single-target 覆盖和 synthetic 证据标签一致。两次 probe 断言错误已作为失败记录保留，修正后独立复算通过。
+
+## 2026-12-29 08:27 UTC · final machine check 57
+
+`final_machine_check_57/receipt.json` 通过。当前四路线和双向 TUS 结果均为 synthetic engineering，不能支持声学路径归因、direct-cell 机制、SCA 纠正或疗效主张。
+
+## 2026-12-29 08:28 UTC · cycle-45 目标完成增量
+
+最新 smoke 结果已经进入 `goal_completion_delta_02`。该增量只扩展工程证据索引，不改变 cycle-43 的科学完成状态和任何模块去留。
+
+## 2026-12-29 08:29 UTC · final machine check 58
+
+`final_machine_check_58/receipt.json` 通过。cycle-45 目标增量只扩展工程证据，不改变真实科学完成状态。全局边界和模块去留不变。
+
+## 2026-12-29 08:29 UTC · TUS 文献表结构复核
+
+`cycle_44/tus_literature_table_contract_01/receipt.json` 通过。11 条 TUS 文献行均有证据标签和限制说明，当前报告没有因表格结构缺失而隐藏证据边界。
+
+## 2026-12-29 08:30 UTC · final machine check 59
+
+`final_machine_check_59/receipt.json` 通过。TUS 文献表的 11 条 DOI 行均有证据标签和限制说明，审计范围明确为文档结构，不替代原文核查。
+
+## 2026-12-29 08:38 UTC · cycle-46 三窗口协调延续与文档缺口
+
+三个并行窗口完成只读延续审计，均未启动网络仿真，也未修改 manifest、runner、疾病 profile、TUS 核心或原始仓库。窗口一确认 `Golgi_L` 入度仍为 0，窗口三确认 direct/sensory/off-focus/sham 路线和 fail-closed 合同通过。窗口二发现并明确记录一个会影响机制审查可追溯性的文档缺口：六个 grouped candidates 中，`neutral`、`low_rate_competitor` 和 `io_intrinsic_competitor` 没有在 compact competition matrix 中各自成行，且矩阵没有逐候选的最强竞争解释、可区分观测和否定条件列。该模块保持 **Revise**，不激活任何 SCA profile。
+
+主窗口新增 `cycle_46/candidate_claim_contract_audit_01/corrected_receipt.json` 和 `cycle_46/baseline_evidence_contract_audit_01/corrected_receipt.json`。修正版确认六候选 grouped receipt、20 条 seed 行、四个工程读出字段和健康/Golgi 文献表字段合同均可追溯。首次脚本的错误判负记录已保留，未覆盖历史结果。
+
+模块去留继续为：reduced scaffold Keep；DN-focused M0/M1/M2 Keep 且 `selected_model=null`；cortex-integrated Golgi Revise/blocked；PC→Lat_E 抑制损失 Revise/hypothesis-only；`SCA_unspecified` profile Stop；direct-LCN TUS Revise/synthetic-only；TUS 剂量/疗效 Stop；sensory/off-focus/thermal/sham Keep as competitor controls；EPSC/IPSC replay Keep as data interface；行为闭环 Rebuild。
+
+本轮没有新增真实样本、动物、脑内声压、温升、逐细胞 TUS transfer 或行为数据。`SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false` 保持锁定。
+
+## 2026-12-29 08:40 UTC · coordination audit 140 封存
+
+`coordination_audit_139` 的陈旧哈希失败已保留。刷新单一 coordinator-owned decision-status 哈希后，`coordination_audit_140/receipt.json` 与 `independent_recheck.json` 显示窗口一、窗口二、窗口三全部通过，manifest SHA-256 仍为 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`。该审计纳入了三个 `current_coordination_audit_20261229`、cycle-46 两项修正版文档合同审计和 hash refresh receipt。
+
+这只说明版本、文件哈希、证据标签和边界状态一致。它不表示健康生理、SCA 病理机制、TUS 细胞 transfer、剂量/疗效或行为闭环已验证。全局状态继续为 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`。
+
+## 2026-12-29 08:43 UTC · cycle-46 最终工程指针
+
+`coordination_audit_141` 独立复核通过，三个窗口均通过，cycle-46 修正版审计和失败记录均可追溯。该收据仅确认工程 provenance 和审查边界，不解除任何真实数据阻断。
+
+## 2026-12-29 08:46 UTC · final machine check 61
+
+`final_machine_check_61/receipt.json` 通过 manifest、coordination audit 142、cycle-46 审计、tracked diff、进程和格式检查。`final_machine_check_60` 的错误判负保留，修正版明确区分原始仓库 tracked diff 与既有未跟踪文件，也排除当前审计 shell。该机器检查仍只是工程 provenance，不是生物学验证。
+
+## 2026-12-29 08:47 UTC · coordination audit 143
+
+`coordination_audit_143` 对三个窗口、cycle-46 审计、final machine check 61 和 manifest 通过。该记录不改变任何 Keep/Revise/Stop/Rebuild 决定，也不解除真实数据阻断。
+
+## 2026-12-29 08:49 UTC · 竞争机制矩阵隔离修订候选
+
+六候选结构化矩阵候选版已在隔离目录通过字段合同和独立复算。它只改善可证伪性文档，不选择 PC-loss、局部补偿、内在兴奋性、低率或 IO 机制。原始矩阵和历史结果保留，正式采用仍需主窗口审查，SCA profile 不激活。
+
+## 2026-12-29 09:13 UTC · cycle-46 竞争矩阵复审边界
+
+窗口二完成候选矩阵的哈希一致性和逐行同行复审，状态为 `PASS_WITH_DESIGN_FIELD_QUALIFIER`。这只确认文档字段、来源追踪和边界标注完整。候选中的预测与否定条件仍属于拟议设计字段，不能当作已有仿真或动物观察。
+
+竞争机制模块继续 **Revise / hypothesis-only**，`SCA_unspecified` profile 继续 **Stop pending subtype data**。没有修改 canonical manifest、runner、疾病 profile 或 TUS 核心，没有启动正式网络仿真。Golgi 上游、真实外侧核电生理、PC/MF 共同时间轴、TUS 压力/温升/逐细胞 transfer、动物级留出和行为闭环仍是阻断条件。
+
+## 2026-12-29 09:15 UTC · coordination audit 146 与 final machine check 62
+
+审计 146 和机器检查 62 均通过。候选矩阵的最新文本、候选收据和窗口二 peer-review 收据哈希一致，三窗口状态和 manifest SHA-256 未变。修正后的进程扫描没有发现正式网络仿真。
+
+这两项收据只支持工程 provenance 和文档合同，不解除真实 SCA 亚型、外侧核同制备电生理、Golgi 上游、TUS 声学标定/细胞 transfer、动物留出或行为闭环阻断。
+
+## 2026-12-29 09:18 UTC · provenance hash refresh and audit 147
+
+窗口一 coordinator-owned 哈希已刷新，三个窗口的 sha256 文件均通过逐项复核。`coordination_audit_147` 与 `final_machine_check_63` 通过，候选矩阵 peer review 仍为 `PASS_WITH_DESIGN_FIELD_QUALIFIER`。工程记录不改变任何科学去留。
+
+## 2026-12-29 09:19 UTC · final provenance audit 148 / machine check 64
+
+最终 provenance 复核通过。三个窗口和候选矩阵收据一致，`SCA_unspecified`、零真实样本、零动物和 `biological_validation=false` 保持锁定。没有启动正式网络仿真或改变任何科学去留。
+
+## 2026-12-29 09:22 UTC · cycle-47 机制可辨识性审计
+
+对已封存的 synthetic grouped receipt 进行的独立端点距离审计发现，`pc_loss_only` 与 `pc_loss_local_compensation` 是当前四项静态读出下最近的候选对。该结果支持保留不可辨识性反例，不能据此选择 PC-loss 或局部补偿。竞争机制模块继续 **Revise / hypothesis-only**。
+
+本审计是事后工程分析，不是生物学验证，也没有改变全局边界。
+
+## 2026-12-29 11:42 UTC · cycle-48 TUS 路线 seed 敏感性
+
+五个 seed 的路线对比显示，direct、sensory 和 off-focus 的合成 spike 差异不能稳定支持路径机制归因。sensory 路线存在一个 +20 的 seed，提示单 seed 结果不可靠。活动时间比例和代表性靶点覆盖检查通过，但全部仍是工程 plumbing。
+
+TUS 模块继续 **Revise / synthetic-only**，剂量/疗效继续 **Stop**。
+
+## 2026-12-29 11:45 UTC · cycle-49 单元回归
+
+选定的 14 个 full-network/TUS 单元测试文件在 canonical Python 3.10.12 下全部通过，共 378 项。测试通过只说明代码合同覆盖范围内没有回归，不解除真实数据和生物学验证阻断。
+
+## 2026-12-29 11:49 UTC · cycle-50 全量相关回归
+
+全量相关回归 2678 项通过。工程代码合同、数值守卫、provenance 门和路线控制在测试覆盖范围内保持通过。真实生物学验证仍未完成。
+
+## 2026-12-29 11:53 UTC · cycle-51 当前完成度复核
+
+当前目标矩阵确认十项优先级和二十二项交付物均有对应工程材料，但没有任何真实数据门被解除。矩阵明确区分工程完成、接口完成、科学阻断和缺失证据。
+
+## 2026-12-29 12:39 UTC · cycle-52 公开资料整合后的最终边界
+
+cycle-52 的公开原始文献与数据审查已由主窗口复核。当前没有发现物种、年龄、核团、细胞身份和制备条件均匹配的可下载八月龄小鼠外侧核电生理数据，因而 `real_samples=0`、`animal_count=0` 和 `biological_validation=false` 保持不变。Uusisaari 的 P20–28 外侧核数据、Mayoral-Palarz 的 34 周 SCA3 DCN 记录、Pichler/Zhang & Linden/McKay 的相邻突触和内在生理研究，以及 TUS 皮层/LCN/热机械研究均已按直接证据、邻近先验和禁止外推范围登记，未被提升为当前正式参数或疗效证据。
+
+本轮未解除任何科学阻断。竞争机制仍不可唯一辨识，PC→Lat_E 抑制减少仍为 hypothesis-only；TUS direct/sensory/off-focus/sham 仍是工程竞争路线，压力、温升、个体声场、耳蜗 active-sham 和逐细胞 transfer 缺失，剂量与疗效继续 Stop；Golgi 上游连接参数缺失；行为闭环继续 Rebuild。cycle-52 的报告、收据、检索失败记录和参数准入矩阵位于 `research/full_network_rebuild_20261219/cycle_52/open_literature_and_data_audit_01/`。
+
+## 2026-12-29 12:41 UTC · 三窗口交接与独立 machine check
+
+三个窗口的 cycle-52 交接均已读取并核对。窗口一保持 Golgi 上游 `Revise / blocked`，窗口二保持竞争机制 `Revise / hypothesis-only` 与 `SCA_unspecified profile Stop`，窗口三保持四路线合同 `Keep as engineering competitors`、direct-LCN `Revise / synthetic-only`、声学标定 `Revise`、目标层可辨识性 `Rebuild` 和 TUS 剂量/疗效 `Stop`。窗口三的一次环境路径失败被保留为失败记录，修正后复算通过。
+
+`cycle_52/main_integration_machine_check_01/receipt.json` 独立检查通过。它确认 manifest、cycle-52 证据收据、三窗口收据、全局边界、四份主审查记录、原始仓库 tracked diff 和活动进程状态一致。该检查不代表模型已经通过健康生理验证、SCA 机制验证、TUS 细胞作用验证、治疗剂量验证或行为闭环验证。
+
+## 2026-12-29 12:42 UTC · 交接封存后的 machine check 刷新
+
+在三窗口交接文件和主审查记录写入完成后，machine check 收据已重新生成并保持 `PASS`。manifest SHA-256、三窗口收据数、边界锁定、原始仓库 tracked diff 和正式仿真进程检查均通过。此刷新仍属于工程 provenance，不解除任何生物学验证阻断。
+
+## 2026-12-29 12:44 UTC · cycle-53 参数准入复核
+
+cycle-53 独立复跑确认公开邻近数据筛选、TUS 合成竞争矩阵和参数状态报告的收据及边界合同一致。初版汇总收据的状态逻辑错误和系统 Python 环境失败均已保留，canonical Python 修正版 `receipt_corrected.json` 通过。该轮只证明工程准入和安全边界，没有把任何公开邻近或合成结果提升为 SCA、TUS 或行为证据。
+
+## 2026-12-29 12:45 UTC · cycle-53 主窗口整合 machine check
+
+cycle-53 主窗口整合检查已通过。它同时确认 cycle-52/53 证据目录、三窗口交接、manifest、全局边界、主审查记录和原始仓库 tracked diff 一致。初次自进程扫描误把审计 shell 的 `tee` 识别为 domain process，失败记录已保留，修正版通过。该工程检查不解除任何健康、SCA、TUS 或行为验证阻断。
+
+## 2026-12-29 12:51 UTC · 核心源码边界复核
+
+静态扫描确认 canonical manifest、疾病解析器和 TUS transfer 接口没有把具体 SCA 亚型或 TUS 声学剂量写入正式条件。SCA3-like、SCA1 和 PC-loss 构造器仍是显式工程假说路径，默认疾病状态仍为 `SCA_unspecified`。初版扫描因遗漏一个源码文件而误报，修正版和失败记录均已保存，未发现科学边界越界。
+
+## 2026-12-29 12:53 UTC · cycle-54 故障注入审查
+
+23 个 subtype intake 故障变体全部被拒绝，参数合同和动物级拟合治理全部通过。该轮进一步确认具体 SCA 亚型、动物证据标签和越界参数不会自动进入正式 profile。全局边界和所有模块去留不变。
+
+## 2026-12-29 12:55 UTC · 默认疾病条件中性等价性
+
+cycle-55 的 3-seed 复核显示，未提供显式 hypothesis 时 H/D 条件在 sham 和 synthetic direct-LCN TUS 下完全等价。该结果支持 `SCA_unspecified` 的 fail-closed 中性设计，不能被解释为疾病阴性结果或疗效结果。
+
+## 2026-12-29 12:58 UTC · PC 内在起搏机制审查
+
+当前模型可以表示 PC→外侧核抑制有效权重变化，却不能表示 PC 自身 intrinsic pacemaking irregularity。该缺口直接影响把 SCA3 文献中的 PC 异常映射到模型的合理性，因此新增决定：PC 内在起搏/时间结构 **Rebuild / blocked pending PC spike data**。最低补测包括同动物 PC spike train、ISI-CV/CV2、长暂停、F-I、膜参数和同窗口 PC-evoked Lat_E IPSC。未修改核心代码。
+
+## 2026-12-29 13:01 UTC · PC intrinsic timing 隔离候选结果
+
+隔离 OU-current 候选显示当前 PC_L 的规则起搏可以在工程上扩展为不规则起搏，但不同噪声幅度/时间常数组合可产生相近的 rate、ISI-CV 和 CV2。该结果支持“需要 PC 同动物多终点数据才能分离 intrinsic 与 synaptic 机制”，没有授权将候选参数并入主模型。
+
+## 2026-12-29 13:02 UTC · cycle-57 收据整合
+
+主窗口 machine check 已纳入 cycle-57 隔离候选及其失败记录，修正版通过。PC intrinsic timing 仍未进入 canonical model，未提升任何疾病或 TUS 证据等级。
+
+## 2026-12-29 13:05 UTC · DN intrinsic rebound 架构阻断
+
+当前 canonical reduced model 的 DN 细胞没有内在反跳、AHP 或 Ca²⁺状态。旧 NEST/AdEx rebound 接口属于分离模型路径，不能作为当前网络的验证证据。因此 PC 抑制暂停后的 rebound 只能作为尚未实现的机制假说，DN intrinsic rebound/AHP/Ca 模块决定为 **Rebuild / blocked**。
+
+## 2026-12-29 13:07 UTC · 突触受体动力学边界
+
+当前模型具有通用突触权重、释放和时间常数机制，也具有 EPSC/IPSC replay 数据接口。受体特异性 AMPA/NMDA/GABA/Gly 动力学和实测共同时间轴尚未进入 canonical endogenous path，因此 PC、MF 和局部抑制输入的机制拆分仍受限。该模块决定为 **Revise / blocked pending same-window measured EPSC/IPSC integration**。
+
+## 2026-12-29 13:09 UTC · cycle-60 当前模块去留矩阵
+
+主窗口在 `cycle_60/current_module_decision_matrix_01/` 生成当前模块去留矩阵，并保存 `REPORT_zh.md`、`receipt.json`、`SHA256SUMS` 和构建脚本。矩阵逐项给出 Keep、Revise、Rebuild、Stop 或带恢复条件的暂缓状态，所有行均有证据路径，且 `global_boundary_locked=true`、`scientific_completion=false`、`claim_boundary` 明确禁止生物学完成性表述。
+
+当前决定为：reduced scaffold **Keep**；DN M0/M1/M2 **Keep, selected_model=null**；Golgi 上游 **Revise / blocked**；PC→Lat_E 抑制减少 **Revise / hypothesis-only**；PC intrinsic timing **Rebuild / blocked**；DN intrinsic rebound/AHP/Ca **Rebuild / blocked**；canonical EPSC/IPSC 受体动力学与共同时间轴 **Revise / blocked**；`SCA_unspecified` profile **Stop pending subtype-matched data**；TUS 路线合同 **Keep as engineering competitors**；TUS acoustic calibration/direct transfer **Revise / synthetic-only**；TUS route identifiability **Rebuild**；TUS dose/efficacy **Stop**；behavior closed loop **Rebuild**。
+
+该矩阵只整理既有审查证据和恢复条件，没有修改 manifest、runner、疾病 profile、TUS 核心或原始数据，没有启动正式网络仿真，也没有把公开邻近数据、合成 transfer 或工程 smoke 提升为真实生物学证据。全局边界继续为 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`。
+
+## 2026-12-29 13:14 UTC · cycle-61 主窗口整合 machine check
+
+主窗口将 cycle-60 当前模块去留矩阵及四份更新后的主记录纳入 `cycle_61/main_integration_machine_check_03/receipt.json`。修正一次脚本预期哈希书写错误后，manifest SHA-256、cycle-52 至 cycle-60 收据、三个窗口 cycle-52 交接、四份主记录中的全局边界、核心文件时间顺序、原始仓库 tracked diff 和正式 domain 进程检查全部通过，状态为 `PASS`。
+
+初次检查失败记录保存在同目录 `FAILED_ATTEMPT_initial_hash_and_process_scan.md`。失败期间发现的隔离 pytest 进程未被终止，随后安全结束。该 machine check 仍只证明工程 provenance 和边界一致性，不提升健康生理、SCA、TUS 或行为的生物学证据等级。全局边界继续为 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`。
+
+## 2026-12-29 13:22 UTC · cycle-53 三窗口交接与协调审计 155
+
+三个并行窗口完成 cycle-53 隔离审查，主窗口已读取各自交接、receipt、输入哈希、失败记录和测试结果，并生成 `multi_window/coordination_audit_155/receipt.json`，状态为 `PASS`。三窗口交接中的 manifest SHA-256 已统一核对为 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`，全局边界保持 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`。
+
+窗口一完成架构、Golgi gate、DN M0/M1/M2 层级和共同 EPSC/IPSC 时间轴复核。架构仍为 22 个群体、50 条声明通路、70,876 条生成边；`Golgi_L` 入度仍为 0，未自动补入 MF→Golgi 或 Granule→Golgi。共同时间轴可绑定目标 `Lat_E_L` 单元并保持 EPSC/IPSC 分离，但 `pathway_assignment=null`，不能从受体标签推断 PC、MF 或局部抑制来源。M0/M1/M2 继续是工程候选，`selected_model=null`。窗口一首次系统 Python 3.9 失败已保留，canonical Python 3.10 重跑通过。
+
+窗口二对六候选竞争机制做结构化补齐和独立重算，六候选×3 seed 共 18 行，固定 2,576 单元。`pc_loss_only` 与 `pc_loss_local_compensation` 仍不能由 firing rate、CV2、ISI-CV 和长暂停单独区分，`low_rate_competitor` 在不改变 PC 轴时也能产生低率方向。机制/回放相关测试 249 项通过，动物级 cohort/holdout/conditional 测试 206 项通过。竞争矩阵继续 **Revise**，PC→Lat_E 抑制减少继续 **Revise / hypothesis-only**，`SCA_unspecified` 继续 **Stop pending subtype-matched data**。
+
+窗口三完成 isolated route、independent recompute、acoustic calibration gate 和路线可辨识性复核。sham、direct、sensory、off-focus 路线的工程门通过，当前 synthetic seed 下三对非 sham 路线的六群体读出不完全相同，但这不等于生物学 direct、sensory、off-focus 或热机制可辨识。声学压力、温升、个体声场、active auditory sham、逐细胞 transfer 和动物级留出仍缺失。路线合同 **Keep**，synthetic transfer fixture 仅 **Keep for tests**，声学标定/direct transfer **Revise / blocked**，route identifiability **Rebuild**，TUS dose/efficacy **Stop**。
+
+协调审计初次字段假设失败、窗口一 pytest 路径假设失败、窗口二/三交接哈希错写和 schema 检查错写均已保留在 `coordination_audit_155/FAILED_ATTEMPT_*.md` 及对应窗口失败记录中。修正版审计确认没有共享核心修改、没有活动正式 domain 进程、原始仓库 tracked diff 为空。该轮只强化工程 provenance 和不可辨识性负结果，不升级健康生理、SCA 机制、TUS 剂量/疗效或行为闭环证据。
+
+## 2026-12-29 13:24 UTC · cycle-63 行为闭环最小审查
+
+主窗口在 `cycle_63/behavior_closed_loop_gap_audit_01/` 对 `behavior.py`、`body.py`、`motor.py` 和 `runner.py` 做了独立代码路径审查，并运行行为、motor clock、beam 和 beam agreement 聚焦单元测试，全部通过。代码检查确认 `behavior_events` 只是外部注释输入，runner 对其 fail-closed 并保持默认 `BehaviorMetrics` 的 `incomplete=true`、`valid_steps=0`；`body.py` 只汇总已注册的相机轨迹，`motor.py` 只输出电机单元 spike blocks，没有由神经输出生成身体动力学、落脚接触或运动学轨迹。
+
+因此行为闭环继续 **Rebuild / engineering_interface_only**。恢复条件是预注册平衡木终点和试次身份、神经输出到身体动力学的显式映射、独立动物级神经-行为留出，以及肌力、疲劳、学习和疾病严重程度混杂控制。首次静态检查误把 runner 必须直接导入 `summarize_behavior` 当作条件，失败记录保存在同目录，修正后 receipt status=`PASS`。该审查不含动物行为数据，不升级行为改善或因果闭环证据。
+
+## 2026-12-29 13:27 UTC · cycle-65 突触导入准备度与受体边界审查
+
+主窗口在 `cycle_65/synaptic_import_readiness_audit_01/` 独立核对 `synaptic.py`、`synaptic_replay.py`、`replay.py` 和 canonical manifest，并运行 `test_synaptic_timing.py`、`test_synaptic_replay.py`、`test_clamp_quality.py`、`test_projection_identity.py` 聚焦回归。审查确认事件导入只接受通用 `EPSC/IPSC` 标签，保留共同时间轴、样本身份、clamp quality 和动物级分割守卫，不从受体标签推断 PC、MF、攀缘纤维或局部抑制来源。`CommonSynapticDrive` 的 `pathway_assignment` 保持显式 null，公开邻近数据仍 metadata-only，canonical pathway 未声明 AMPA/NMDA/GABA/Gly 的独立默认动力学。
+
+模块决定继续为 **Revise / blocked**，证据等级为 engineering data-interface only。恢复条件是同窗口 EPSC/IPSC 波形与受体成分、已验证 PC/MF/局部投射身份、共享采集时钟、动物级留出以及受体特异的独立拟合与预测。首次输出变量错误和两次静态匹配器错误均保留在同目录失败记录，修正后 receipt status=`PASS`。本轮没有真实突触数据、没有修改核心代码，不升级任何 SCA 或 TUS 机制结论。
+
+## 2026-12-29 13:29 UTC · cycle-67 模块去留矩阵刷新
+
+主窗口根据 cycle-53 三窗口交接、cycle-60 原矩阵、cycle-63 行为闭环审查和 cycle-65 突触导入审查，生成 `cycle_67/current_module_decision_matrix_02/`。13 个核心模块均有 Keep、Revise、Rebuild 或 Stop 决定、证据路径和恢复条件，矩阵 `status=PASS`，但 `scientific_completion=false`，不允许生物学完成性表述。
+
+新增证据只改变证据索引和工程边界说明，没有解除任何阻断。健康 scaffold Keep；DN M0/M1/M2 Keep 且 `selected_model=null`；Golgi Revise/blocked；PC→Lat_E 抑制减少 Revise/hypothesis-only；PC intrinsic timing 和 DN rebound/AHP/Ca Rebuild/blocked；canonical EPSC/IPSC receptor dynamics Revise/blocked；`SCA_unspecified` Stop pending subtype-matched data；TUS route contracts Keep as engineering competitors；direct transfer/声学标定 Revise/synthetic-only；route identifiability Rebuild；TUS dose/efficacy Stop；behavior closed loop Rebuild。
+
+初次矩阵因历史证据路径误写失败，失败记录已保留并修正为 cycle-27 的 DN 层级收据。全局边界继续为 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`。
+
+## 2026-12-29 13:30 UTC · cycle-68 主窗口最终工程封存检查
+
+`cycle_68/main_integration_machine_check_07/receipt.json` status=`PASS`。检查覆盖 cycle-67 模块矩阵、cycle-66 突触审查整合、cycle-63 行为审查、cycle-53 三窗口交接与 coordination audit 155、manifest SHA-256、四份主记录、核心文件时间顺序、原始仓库 tracked diff 和活动进程。所有工程检查通过，`scientific_claims_allowed=false`，全局边界继续锁定。
+
+本次封存不表示科学问题已解决。PC→DN 抑制减少仍是 hypothesis-only，具体 SCA profile、受体特异突触动力学、PC intrinsic timing、DN rebound/AHP/Ca、TUS 声学剂量/直接 transfer、路线生物学可辨识性和行为闭环均保留相应阻断条件。所有失败命令、哈希错写、字段假设错误和负结果继续保留。
+
+## 2026-12-29 13:32 UTC · cycle-69 参数准入与中性边界复核
+
+主窗口在 `cycle_69/parameter_gate_recheck_01/` 独立复核参数状态报告、校准合同和 canonical manifest。参数状态报告独立重算通过，所有参数行仍标记为 `engineering_anchor_only`、`calibration_interface_only` 或 `synthetic_probe_only`；TUS signed current 行明确为 synthetic probe，未转为治疗剂量。`test_calibration_contract.py` 通过，manifest 仍为 `SCA_unspecified`、零真实样本、零动物和 `biological_validation=false`。
+
+本轮没有拟合新参数、没有激活疾病 profile、没有改变 TUS route 或启动正式网络仿真。模块决定不变，参数只有在年龄/亚型匹配的 PC/DN 数据、声学标定和动物级留出可用后才可升级。
+
+## 2026-12-29 13:32 UTC · cycle-70 参数门与主窗口封存检查
+
+`cycle_70/main_integration_machine_check_08/receipt.json` status=`PASS`。本轮纳入 cycle-69 参数门复核、cycle-67 最新矩阵、cycle-63 行为审查、cycle-65 突触审查、cycle-53 三窗口交接和 coordination audit 155。manifest SHA-256、全局边界、核心文件未被后续修改、原始仓库 tracked diff 和活动进程检查全部通过。
+
+参数状态仍是工程锚点、校准接口或 synthetic probe，未激活具体 SCA 亚型，也未把 signed TUS current 转为脑内剂量。该封存只证明 provenance 和 fail-closed 工程条件，不表示健康生理、SCA 机制、TUS 疗效或行为闭环完成。
+
+## 2026-12-29 13:53 UTC · cycle-71 当前工作树全量相关回归
+
+在 canonical Python 环境中，从当前工作树重新收集 133 个 full-network、DN-TUS、TUS、calibration、mechanism、synaptic replay 和 projection identity 相关测试文件。共 2,838 项通过，0 项失败，0 项跳过，耗时 209.69 秒。完整测试清单、stdout、退出码和哈希保存在 `cycle_71/current_tree_full_regression_01/`。
+
+该回归只验证实现合同、数值守卫、来源准入、路线控制和数据分割接口。`scientific_upgrade=false`、`simulation_started=false`，不会提升健康生理、SCA 病理、TUS 细胞 transfer、声学剂量、疗效或行为证据。
+
+## 2026-12-29 13:54 UTC · cycle-72 主窗口回归封存
+
+`cycle_72/main_integration_machine_check_09/receipt.json` status=`PASS`。当前工作树全量相关回归的 2,838 项结果、cycle-67 模块矩阵、cycle-53 三窗口交接、coordination audit 155、manifest、四份主记录、核心文件时间顺序、原始仓库 tracked diff 和进程状态均通过核对。
+
+回归结果仍属于工程验证。健康生理、SCA 机制、TUS 细胞 transfer、声学剂量、疗效和行为闭环的科学证据等级没有提高。
+
+## 2026-12-29 14:03 UTC · cycle-73 与三窗口协调审计 157
+
+`multi_window/coordination_audit_157/receipt.json` status=`PASS`。三份 cycle-53 窗口交接的 manifest、输入/输出收据、证据标签、失败记录和全局边界均通过独立核对。manifest SHA-256 仍为 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`。`cycle_73/model_hierarchy_timestep_recheck_02/receipt.json` 证明 M0/M1/M2 在三种时间步下满足工程数值门，证据标签为 engineering，`real_samples=0`，`biological_validation=false`。
+
+本轮没有核心代码、manifest、疾病 profile、TUS 核心或原始数据修改，也没有启动正式网络仿真。初次协调审计字段假设错误和 schema 元数据修正均已保留失败记录。模块去留不变：reduced scaffold Keep；DN M0/M1/M2 Keep 且 `selected_model=null`；Golgi 上游 Revise/blocked；PC→Lat_E 抑制减少 Revise/hypothesis-only；`SCA_unspecified` Stop pending subtype-matched data；TUS 路线合同 Keep as engineering competitors；direct transfer/acoustic calibration Revise/synthetic-only；route identifiability Rebuild；TUS dose/efficacy Stop；behavior closed loop Rebuild。该审计不提升任何健康生理、SCA 病理、TUS 细胞作用、剂量/疗效或行为闭环证据。
+
+## 2026-12-29 14:05 UTC · cycle-74 主窗口封存
+
+`cycle_74/main_integration_machine_check_10/receipt.json` status=`PASS`。四份主记录均保留全局边界并指向 coordination audit 157，cycle-73 数值审查仍为 engineering-only。manifest 未变，核心文件未在三窗口交接后被修改，原始仓库 tracked diff 为空，未发现活动正式 domain 进程。该封存不改变科学证据等级，也不表示健康基线、SCA 机制、TUS 剂量/疗效或行为闭环已验证。
+
+## 2026-12-29 14:10 UTC · cycle-75 DN intrinsic rebound/AHP 隔离候选
+
+主窗口在 `cycle_75/dn_intrinsic_rebound_candidate_01/` 完成一个不接入 canonical manifest 的 DN intrinsic 候选。候选方程显式包含 AHP 状态和超极化激活 rebound 状态，使用当前 Lat_E 被动参数作为工程锚点，所有新增状态参数均为 candidate-only。LIF、AHP-only 和 AHP+rebound 的重复性、有限性、时间步和故障注入门通过，独立文件哈希与全局边界复核通过。
+
+参数网格发现不同 rebound conductance/time-constant 组合在 baseline、inhibition、recovery 和 rebound peak 四项读出上完全相同。该结果进一步证明静态放电读出不足以辨识 DN rebound 机制。文献只提供方向性机制依据，没有数值参数准入。候选保持 `isolated_not_in_canonical_manifest`，DN intrinsic rebound/AHP/Ca 继续 **Rebuild / blocked pending same-age DN physiology and integration validation**。没有修改核心代码、manifest、疾病 profile、TUS 模块或原始数据，未提升 SCA/TUS/行为证据等级。
+
+## 2026-12-29 14:11 UTC · cycle-76 候选整合检查
+
+`cycle_76/main_integration_machine_check_11/receipt.json` status=`PASS`。cycle-75 候选的所有工程收据、图件、输入哈希和边界均可追溯，canonical manifest SHA-256 未变。候选参数不可辨识性负结果被保留，未升级为 DN 生理、SCA 机制或 TUS 作用证据。
+
+## 2026-12-29 14:13 UTC · cycle-77 目标完成矩阵
+
+主窗口刷新 `cycle_77/current_goal_completion_matrix_03/`。矩阵独立核对 cycle-73、cycle-75 和 cycle-76 的收据、manifest 哈希与全局边界，status=`PASS`。工程交付路径均存在，科学完成度仍为 false。该矩阵没有把隔离候选、合成结果或工程回归写成健康生理、SCA、TUS 或行为验证。
+
+## 2026-12-29 14:15 UTC · cycle-78 四状态机制交换探针
+
+隔离 DN rebound 候选四状态交换已通过独立复算。DD、UD、DU、UU 的公式闭合误差为 0，交互项在 inhibition rate、recovery rate 和 rebound latency 上可见。该结果证明候选接口可以执行机制拆分，并显示读出特异的非线性，不能支持真实 PC-loss、SCA 或 TUS 机制归因。候选仍未进入 canonical manifest，未增加真实样本或动物证据。
+
+## 2026-12-29 14:15 UTC · cycle-79 四状态候选封存
+
+cycle-78 四状态机制交换已完成主窗口封存。DD/UD/DU/UU 的交换公式和独立复算通过，候选仍未接入 canonical manifest。该结果不支持真实 PC-loss、SCA 或 TUS 机制归因。
+
+## 2026-12-29 14:16 UTC · cycle-80 目标矩阵
+
+目标完成矩阵已纳入 cycle-78 和 cycle-79。独立核对确认 manifest 和全局边界一致，候选四状态闭合只属于工程证据，科学完成度仍为 false。
+
+## 2026-12-29 14:21 UTC · cycle-81 数值敏感性和 cycle-82 主窗口审查
+
+cycle-81 的全网络数值复核确认固定图、同时间步内 H/D 等价性、TUS PRF/占空比账本和有限值检查通过。H_sham 的尖峰总数随时间步为 1548、1539、1540，H_TUS 为 1550、1542、1543，D_sham 和 D_TUS 与相应 H 条件完全一致。跨步长尖峰相对范围约为 0.52%–0.58%，delivered alpha area 相对范围约为 0.25%–0.53%。由于原运行未在查看结果前冻结全网络尖峰收敛标准，独立复核将状态保持为 `diagnostic_requires_predeclared_full_network_convergence_gate`。这不是全网络数值稳定性通过，也不是模型选择或生物学验证。
+
+cycle-82 冻结了未来运行的工程收敛门，文件为 `cycle_82/full_network_convergence_gate_v1/gate.json`。门要求三种时间步的固定图计数一致、同时间步 H/D 完全一致、尖峰相对范围不超过 1%、delivered alpha area 相对范围不超过 1%、包络账本精确一致且所有值有限。该门明确标为未来适用且不追溯适用于 cycle-81，因为 cycle-81 结果已被查看。未来若未满足该门，只能报告数值敏感性，不能进行定量生理解释。
+
+`cycle_82/main_integration_machine_check_13/receipt.json` 状态为 PASS。它核对了三窗口交接、manifest SHA-256 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`、cycle-81 收据、未来收敛门、边界字段、原始仓库 tracked diff 和活动领域进程。第一次进程扫描的误报失败已保留，修正版独立复核通过。没有修改 canonical 模型和输入，也没有启动正式网络仿真。
+
+本轮不改变科学去留。固定 reduced scaffold 仍为 Keep as engineering base。DN M0/M1/M2 仍为 Keep 且 `selected_model=null`。Golgi 上游仍为 Revise/blocked。PC→Lat_E 抑制减少仍为 Revise/hypothesis-only。`SCA_unspecified` profile 仍为 Stop pending subtype-matched data。四路线 TUS 合同仍为 Keep as engineering competitors。direct-LCN transfer 仍为 Revise/synthetic-only。TUS 剂量和疗效仍为 Stop。行为闭环仍为 Rebuild。全局状态仍为 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false` 和 `scientific_completion=false`。
+
+`cycle_82/main_integration_machine_check_13/independent_recheck.json` 随后由独立脚本复核通过。该复核只检查收据 schema、边界、未来收敛门的非追溯属性、失败记录留存和收据哈希，不把 cycle-81 诊断升级为数值稳定性或生物学验证。
+
+虽然 cycle-81 的观测范围数值上低于本次冻结的 1% 工程容差，但该容差是在结果查看后才冻结，不能把 cycle-81 追认作收敛通过。
+
+cycle-81 目前存在历史复现材料缺口。当前工作树有一个参数静态匹配的候选脚本 `scripts/research/audit_full_network_numerics.py`，但 cycle-81 目录没有保留脚本副本、完整命令行或当时的源码与环境哈希。静态匹配不能证明该脚本生成了历史输出。因此目前可以独立复核图结构、H/D 同步等价性和包络账本，不能宣称已独立重建尖峰总数。该限制登记于 `cycle_82/cycle81_reproducibility_gap.json` 和 `cycle_82/cycle81_script_provenance_static_audit.json`，没有启动替代仿真，也没有用当前代码重写历史结果。
+
+随后将 cycle-81 复现缺口纳入 cycle-82 machine check。一次临时补丁脚本括号错误已记录在 `cycle_82/main_integration_machine_check_13/FAILED_ATTEMPT_patch_reproduction_gap_check.md`，修正后 `run_check.py` 和独立 recheck 均通过。该修正只增强 provenance 检查，不产生新的网络结果。
+
+补充静态 provenance 审查发现当前工作树已有候选脚本 `scripts/research/audit_full_network_numerics.py`，其时间步、条件、时长、seed、exchange interval 和 TUS 包络常数与 cycle-81 收据一致，脚本哈希已登记在 `cycle_82/cycle81_script_provenance_static_audit.json`。这只能说明参数静态匹配，不能证明脚本生成了历史输出。cycle-81 的独立重建仍标记为未执行。
+
+为后续可重复运行，已封存 `cycle_82/future_convergence_runner/`。该入口在 dry-run 下用 Python 3.10.12、manifest SHA-256 和冻结审计脚本哈希做门控，dry-run 通过且没有启动仿真。只有显式 `--execute` 才会产生新的工程审计，历史 cycle-81 不使用该入口追溯重建。
+
+## 2026-12-29 14:31 UTC · cycle-83 solver provenance 审查
+
+主窗口独立读取旧的 `cycle_14/integrator_reaudit_01_result/receipt.json`。旧收据自身的 Euler 与 exponential-midpoint 工程门为通过，Python 为 3.10.12，动物数为 0，生物学验证为 false。但其 `source_sha256` 中的 manifest 和 runner 哈希与当前工作树不一致。当前 manifest 为 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`，旧收据中的 manifest 哈希为 `3e257866...`，runner 哈希也不一致。
+
+因此旧 solver 结果只能保留为历史工程证据，不能直接作为当前 full-network 版本的 solver 验证。没有重跑 solver，也没有把历史结果升级为当前数值稳定性证据。审查和主窗口整合收据位于 `cycle_83/solver_provenance_audit_01/` 和 `cycle_83/main_integration_machine_check_14/`，两者均通过来源分类检查。
+
+新增去留状态为当前 solver 验证 **Revise / blocked by source lineage mismatch**。恢复条件是冻结当前 manifest、runner、backend、integrator script 和环境哈希后，按未来收敛入口重新执行，并保留独立求解器复算。该状态不改变其他模块，也不改变 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false` 和 `scientific_completion=false`。
+
+cycle-83 进一步封存 `future_solver_validation_runner/`，该入口在 Python 3.10.12 下 dry-run 通过当前 manifest、runner、neural backend 和 integrator script 哈希门，未执行 solver。cycle-83 主窗口整合和独立复核均通过。一次扩展脚本的文本匹配失败已保留在 `cycle_83/main_integration_machine_check_14/FAILED_ATTEMPT_future_solver_wrapper_patch.md`。
+
+cycle-84 来源哈希库存审查发现 336 个含相关来源哈希的收据。cycle-02 至 cycle-30 多数来自历史版本，不能直接用于当前模型验证。cycle-33、cycle-34、cycle-54 和 cycle-73 的相关收据与当前来源匹配，但哈希匹配只证明 provenance，不提升生物学证据。cycle-14 solver 收据的 manifest 和 runner 哈希不匹配，已由 cycle-83 降级为历史工程证据。该审查没有运行模型或改写历史收据。
+
+cycle-85 已生成当前模块证据矩阵 `cycle_85/current_evidence_matrix_05/matrix.json`。矩阵将当前 solver 验证标为 Revise/blocked by source lineage mismatch，将 cycle-81 全网络结果标为 diagnostic-only，将 SCA profile 和 TUS dose/efficacy 保持 Stop，并保留行为闭环 Rebuild。独立复核通过，未修改 canonical 模型或启动仿真。
+
+cycle-86 初版递归边界扫描因把嵌套公开数据和故障注入 fixture 当作全局状态而产生 65 个假阳性，失败输出已保留。修正版只把 canonical manifest 和顶层运行边界作为越界判据，同时保留 65 条上下文命中供审查。修正版无顶层越界，独立复核通过。该结果仍只属于元数据审计。
+
+cycle-87 跨 cycle-82 至 cycle-86 的 provenance 汇总检查通过。它确认 manifest、三窗口交接、数值门、solver 来源分类、来源库存、当前模块证据矩阵和修正版边界扫描均可追溯，当前无正式领域进程，原始仓库 tracked diff 为空。该收据不提升任何生物学证据，所有模块去留保持不变。
+
+## 2026-12-29 14:53 UTC · cycle-88 当前源码工程复算
+
+cycle-88 在当前 canonical manifest（SHA-256 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`）上重新执行 solver pressure、四状态 exchange 和 full-network 收敛审查。pressure 与 exchange 的当前源码哈希门通过。Euler 高步长预期触发单调性保护，exponential-midpoint 隔离误差显示约二阶步长收敛。exchange 的 11 个 synthetic PC-weight/Lat-bias 候选运行均代数闭合，且不同 seed/步长下机制分解读出跨度很大，不能作为 PC→DN 抑制减少的生物学证据或确定性归因。
+
+full-network 新运行的 H/D sham 尖峰为 1539–1548，H/D synthetic TUS 尖峰为 1542–1550，delivered alpha area 与 PRF/占空比账本通过预先冻结的 1% 工程门。该结果支持当前版本的数值工程收敛和 provenance，不能追溯升级 cycle-81，也不能证明健康生理、SCA 机制、TUS 直接 transfer、治疗剂量、疗效或行为闭环。
+
+cycle-88 独立整合收据通过。三窗口交接仍无共享核心修改，所有模块决定不变：scaffold Keep，DN M0/M1/M2 Keep 且未选择模型，Golgi/受体特异突触/PC intrinsic/DN rebound/TUS direct transfer/route identifiability/behavior 仍按既有 Revise 或 Rebuild 条件阻断，SCA profile 与 TUS dose/efficacy 仍 Stop。全局边界保持 `SCA_unspecified`、零真实样本、零动物和 `biological_validation=false`。
+
+## 2026-12-29 14:59 UTC · cycle-89 机制与 TUS 路线反例
+
+cycle-89 的当前源码机制反例在同一 seed 和固定窗口下构造了两个不同参数集。局部抑制补偿与无局部补偿的 Lat_E firing rate、CV2、ISI-CV 和 long-pause fraction 差异均在预声明工程容差内，证明当前静态读出不足以唯一归因 PC→Lat_E 抑制减少。该结果强化 PC-loss 结论的 hypothesis-only 状态，不能激活 SCA profile。
+
+共同 EPSC/IPSC 时间轴交换验证接口可运行，但事件标签不能提供 PC、MF、攀缘纤维或局部抑制的来源身份。TUS 双向 transfer 与声学标定门验证了符号、频率范围、缺失凭证和超范围拒绝。目标覆盖门显示三条路线均只使用代表性目标，存在未覆盖的声明群体，不能作多目标声场或路线生物学可辨识性结论。
+
+cycle-89 整合收据通过。模块决定继续为 scaffold Keep、机制 Revise/hypothesis-only、TUS route contracts Keep as engineering competitors、multi-target/direct transfer Revise、TUS dose/efficacy Stop、行为闭环 Rebuild。全局边界没有变化。
+
+## 2026-12-29 15:01 UTC · cycle-90 公开资料和 Golgi gate
+
+cycle-90 独立复核了公开邻近 EPSC/IPSC replay、SCA1 transcriptomic constraint 和 Golgi connection intake。公开邻近输入在网络 delivery 前被阻断，动物输入需要可核验的身份 sidecar。公开 SCA1 资料只支持年龄分层表达先验，42 条趋势中有 6 个基因方向反转，数据年龄范围和身份分辨率不足以激活具体疾病 profile 或推导电导/突触权重。Golgi 空输入和公开邻近证据保持 blocked，完整 fixture 只进入 review gate，不自动写入连接图。
+
+cycle-90 整合收据通过，所有全局边界保持不变。SCA profile、Golgi 上游和受体特异突触机制仍等待真实、年龄匹配、身份解析和动物级留出数据。
+
+## 2026-12-29 15:03 UTC · cycle-91 跨轮封存
+
+cycle-91 独立核对 cycle-88 至 cycle-90 的整合收据、manifest、哈希清单、主记录和进程状态，全部通过。三轮结果在来源和全局边界上保持一致，未发现 SCA profile、TUS transfer、公开邻近数据或 Golgi 连接的越界升级。该审计只确认工程 provenance，科学完成性仍为 false。
+
+## 2026-12-29 15:03 UTC · cycle-92 聚焦回归
+
+公开数据准入、Golgi connection、TUS 双向 transfer、目标覆盖、声学 provenance 和 calibration contract 的 34 项聚焦单元测试全部通过。测试覆盖软件边界和来源合同，不能替代真实年龄匹配电生理、声学标定或动物级独立验证。
+
+## 2026-12-29 15:05 UTC · cycle-93 当前模块矩阵
+
+根据 cycle-88 至 cycle-92 的当前证据刷新 15 模块矩阵。工程数值模块可保留为当前版本基线，机制、公开数据、Golgi、TUS 多目标和行为模块仍按各自证据等级限制。矩阵独立复核通过，未开放任何 SCA、TUS 疗效或行为结论。
+
+## 2026-12-29 15:06 UTC · cycle-94 TUS 矩阵复核
+
+当前源码重新执行历史 TUS 竞争矩阵 sentinel，所有工程复核项通过。该结果支持保留路线比较作为工程测试，不能改变 TUS direct transfer、剂量、疗效和路线生物学可辨识性的阻断状态。
+
+## 2026-12-29 15:07 UTC · cycle-95 当前工程状态
+
+cycle-88 至 cycle-94 的当前证据链、矩阵、测试和哈希全部通过最终一致性审计。manifest 未变，未发现正式领域进程。工程状态已封存，科学完成性、SCA 机制、TUS 疗效和行为闭环仍保持未验证。
+
+## 2026-12-29 15:12 UTC · cycle-96 参数状态
+
+参数状态报告已按当前源码刷新并独立复核。候选参数仍分别标为工程锚点、校准接口或 synthetic probe，未有任何参数获得真实 SCA 或 TUS 生物学拟合资格。
+
+## 2026-12-29 15:14 UTC · cycle-97 DOI 核查
+
+22 个核心 DOI 的 Crossref 元数据全部可解析。该结果加强引用 provenance，未提高任何生物学证据等级。模型参数仍须由原文方法、图表和同条件数据约束。
+
+## 2026-12-29 15:19 UTC · cycle-98 架构复核
+
+当前固定图架构独立复核通过，Golgi 入度缺失的历史限制仍然存在。该软件事实不提供解剖缺失的反证，也不支持自动补边。Golgi 模块继续等待直接连接参数和独立数据。
+
+## 2026-12-29 15:21 UTC · cycle-99 当前工程封存
+
+cycle-88 至 cycle-98 的最终跨轮审计通过。当前工程基线、参数状态、文献 DOI、TUS 接口、Golgi 限制和模块矩阵互相一致。科学完成性、疾病机制、TUS 疗效和行为闭环继续保持未验证。
+
+## 2026-12-29 15:22 UTC · cycle-100 最小恢复协议
+
+已将当前所有科学阻断条件整理为真实数据最小恢复协议。该文件明确每个模型参数需要的原始测量、独立留出和否定条件，便于数据获得后直接接入。协议不改变当前证据等级。
+
+## 2026-12-29 15:28 UTC · cycle-101 三窗口协调审计
+
+主窗口读取三个 cycle-53 只读复核报告并执行 `cycle_101/main_coordination_audit_01/run_audit.py`。审计通过 manifest SHA-256、三窗口交接哈希、边界字段、窗口收据的无共享核心写入声明和无正式领域进程检查。窗口一曾报告一个 61 位文案哈希错误，主窗口仅修正文案并重算 sidecar。该历史收据仍保留 `PASS_WITH_HANDOFF_TYPO`，没有被覆盖。
+
+当前三窗口没有提交共享核心 patch，也没有新仿真。固定 reduced scaffold 继续 Keep as engineering base。Golgi cortex-integrated baseline 继续 Revise/blocked。PC→Lat_E 抑制减少继续 Revise/hypothesis-only。SCA profile 继续 Stop。TUS direct transfer 继续 Revise/synthetic-only，TUS dose/efficacy 继续 Stop，行为闭环继续 Rebuild。
+
+该协调审计不提供真实动物、真实声学、疾病机制、治疗疗效或行为改善证据。全局状态仍为 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false` 和 `scientific_completion=false`。
+
+## 2026-12-29 15:34 UTC · cycle-101 补充 TUS 文档和 thermal 契约
+
+用户新增的 TUS 任务书与原始证据报告已按角色区分并以原文保存。任务书是实施规范，原始报告是证据台账和限制说明，两者都不能把目标接口或文献代理参数写成当前事实。
+
+主窗口新增一个隔离的 thermal route fail-closed contract。它没有加入 canonical manifest 或网络 runner。缺少温度 trace、校准哈希、细胞特异热响应面或 backend adapter 时，查询返回明确阻断原因且没有神经电流或电导输出。4 项 thermal route 测试、81 项现有聚焦 TUS 回归和独立复算通过。
+
+该补充只提高软件边界完整性。thermal 路线、direct cellular effect、SCA mechanism、TUS dose/efficacy 和行为闭环仍未验证。全局状态保持 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false` 和 `scientific_completion=false`。
+
+迁移图已同步记录 thermal contract 的隔离状态，并继续标记 canonical backend 尚未接收三个连续 TUS 电导状态。reference conductance 方程和机制 runtime 通过工程测试，不等于 canonical full-network 已完成连续电导集成。
+
+窗口三独立审查 thermal contract 后发现的两项输入边界风险已修复。空标识符和字符串温升值现在 fail closed。纠偏没有改变 thermal 的 blocked 状态，也没有改变任何科学证据等级。
+
+thermal 纠偏后合并聚焦回归为 85 passed。该结果只确认软件合同、单位边界、状态独立性和 fail-closed 行为，不能升级任何生物学或治疗结论。
+
+新增 backend capability source audit 确认 canonical C ABI 只提供 signed-current 外部波形和图突触电导事件，没有连续 TUS 外部电导 receptor。该结果解释了为什么 reference conductance equations 尚未进入 full-network Vm。backend capability 测试 3 passed，独立 source scan 通过，科学证据等级不变。
+
+## 2026-12-29 15:53 UTC · cycle-101 reference conductance integrator
+
+主窗口完成隔离 reference conductance-LIF integrator 的首轮测试、纠偏和独立闭式解复算。`src/dn_sca_tus/mechanisms/reference_integrator.py` 提供 exact exponential 与 Euler 对照，覆盖 `g_fast`、`g_K`、`g_GABA_tonic`、反转电位、外部电流和独立导纳 trace。该模块没有接入 canonical runner，也没有改变 manifest、疾病 profile 或 TUS 核心。
+
+初始测试的两个失败被保留。一个断言错误地要求在导纳加权稳态电位为 `-64.6875 mV` 时从 `-60 mV` 去极化，另一个把 `dt^2` 量级的 exact/Euler 误差阈值设得过严。按方程修正测试后，reference integrator 单元测试为 `5 passed`，独立闭式解复算为 `PASS`，`py_compile` 为 `PASS`。合并 TUS/机制回归为 `101 passed`。
+
+这一步只增加工程数学参考和可复算的后端阻断证据。它不证明连续 TUS 电导已经进入 canonical full-network，不提供真实小鼠 LCN 生理、SCA 机制、超声剂量或疗效证据。全局边界保持 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false` 和 `scientific_completion=false`。收据位于 `research/full_network_rebuild_20261219/cycle_101/reference_integrator_01/receipt.json`。
+
+## 2026-12-29 15:54 UTC · cycle-101 post-change coordination recheck
+
+对 reference integrator 之后的当前工作树再次运行主窗口协调审计。manifest SHA-256 仍为 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`，三窗口交接哈希、边界字段、只读收据和无正式领域进程检查全部通过。该复核只确认 provenance 和工程边界，未改变任何模块去留或科学证据等级。
+
+## 2026-12-29 16:08 UTC · cycle-101 全量单元回归边界
+
+主窗口运行完整 `tests/unit` 作为回归探查，结果为 `3188 passed, 41 failed, 14 errors`，耗时 794.54 秒。失败和错误主要来自历史开放数据、SCA1 转录组、组织学和审计 fixture 的原始文件缺失，以及个别历史只读权限契约，不是 reference integrator 定向回归的新失败。新增 reference integrator 与 TUS/机制聚焦回归仍为 `5 passed` 和 `101 passed`。
+
+全量结果已记录于 `cycle_101/full_unit_regression_02/receipt.json`，缺失数据未被下载、伪造或改写为验证失败。该结果不能提升生物学证据，不能改变 SCA/TUS/行为模块去留。全局边界继续保持不变。
+
+## 2026-12-29 16:11 UTC · cycle-102 TUS engineering source freeze
+
+cycle-98 指出的当前 TUS 源码冻结漂移已按可追溯方式处理。旧的 `cycle_20/tus_preregistration_current_01/freeze_manifest_current.json` 保持原样，继续由测试明确报告 `mechanistic.py` 漂移。主窗口新增 `cycle_102/tus_engineering_freeze_01/freeze_manifest_current_20261229.json`，声明 12 个工程资产，包括现有机制 runtime、reference conductance integrator、thermal fail-closed contract 和 backend capability audit。
+
+新冻结的 canonical 单元测试为 `6 passed`，独立 SHA-256 复核为 `PASS`，`py_compile` 为 `PASS`。这只是当前源码 provenance 的工程冻结，不是生物学预注册，不打开 SCA 机制、声学标定、剂量、疗效或行为结论。全局状态仍为 `SCA_unspecified`、零真实样本、零动物、`biological_validation=false` 和 `scientific_completion=false`。收据位于 `research/full_network_rebuild_20261219/cycle_102/tus_engineering_freeze_01/receipt.json`。
+
+cycle-102 新冻结合并到 TUS/机制聚焦回归后，测试总数为 `107 passed`。该聚焦门覆盖旧 freeze drift 可见性、新 freeze 资产哈希、机制方程、四路线合同、thermal blocked、backend capability 和 reference integrator。结果仍只代表工程可复现性。
+
+## 2026-12-29 16:12 UTC · cycle-102 后主窗口协调复核
+
+新 TUS 工程源冻结及 107 项聚焦回归后，再次运行主窗口协调审计。manifest SHA-256、三窗口交接、全局边界、只读收据和无正式领域进程检查全部通过。cycle-102 没有修改 manifest、runner、疾病 profile 或原始数据，三窗口决定保持不变。
+
+## 2026-12-29 16:20 UTC · cycle-102 窗口三独立复核完成
+
+窗口三对新冻结补充的原始测试 stdout、退出码、12 项资产哈希清单和 SHA256SUMS 完成只读复核，结论由 `PASS_WITH_LIMITATION` 升级为 `PASS`。`focused_pytest.stdout.log` 明确包含 `107 passed in 10.27s`，退出码为 0，资产哈希与 freeze manifest 逐项一致。窗口三未修改共享核心、未启动仿真，边界保持不变。
+
+## 2026-12-29 16:21 UTC · cycle-102 最终协调封存
+
+窗口三补充复核后，主窗口再次运行协调审计，全部检查通过。manifest SHA-256 仍为 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`，交接哈希、全局边界和只读收据一致，未发现正式领域进程。cycle-102 只形成工程源冻结和测试 provenance，不改变 SCA、TUS 机制或行为的科学证据等级。
+
+统一 `py_compile` 对本轮新增 reference integrator、thermal route、backend capability 和冻结测试文件均通过，未发现残留正式仿真进程。
+
+## 2026-12-29 16:25 UTC · cycle-103 竞争机制矩阵补全
+
+主窗口将窗口二已有六候选 metadata 和 18 行合成读出规范化为 `cycle_103/competition_matrix_completion_01/normalized_competition_matrix.json`。该 artifact 补齐了 compact 文档中遗漏的 `neutral`、`low_rate_competitor` 和 `io_intrinsic_competitor`，并为每个候选绑定最强竞争解释、可区分观测、否定条件、参数状态和四群体工程均值。
+
+规范化 verifier 和单元测试通过，窗口二独立复核通过。一次固定短语断言失败已保留为 `FAILED_ATTEMPT_no_new_simulation_assertion.md`，修正后 2 passed、来源哈希和 SHA256SUMS 均通过。没有启动仿真，没有修改 manifest、runner、疾病 profile 或 TUS 核心。竞争机制仍在声明的静态读出下不可辨识，六个候选均未晋级为 SCA 机制。
+
+## 2026-12-29 16:28 UTC · cycle-104 接口联合回归
+
+主窗口运行 EPSC/IPSC replay、common-clock、动物级 holdout、行为接口、机制交换和 cycle-103 矩阵的联合工程回归，结果为 `122 passed`。窗口一独立只读复核确认 stdout、退出码和 SHA256SUMS 一致，状态为 `PASS`。本轮没有加载真实数据、没有启动新仿真，也没有改变 `SCA_unspecified` 或生物学边界。
+
+该结果只证明数据接口、动物级分割合同、行为汇总接口和机制交换的工程可运行性，不能证明真实突触、疾病机制、TUS 疗效或行为因果闭环。
+
+## 2026-12-29 16:31 UTC · cycle-105 十项优先级完成度矩阵
+
+主窗口建立当前目标逐项审计矩阵，覆盖固定图、时序/数值、机制交换、EPSC/IPSC、亚型资料、TUS 路线、动物级留出、行为接口、provenance 和科学去留十项。每项都绑定代码/收据证据哈希、状态、阻断条件和下一恢复门。
+
+窗口二独立复核确认十项 ID 唯一、证据路径和哈希完整、P3 不可辨识、P5/P6/P7 阻断状态正确，verifier 与单元测试均通过。矩阵只是完成度审计，不解除真实数据、SCA 机制、TUS 声学或行为闭环阻断。
+
+## 2026-12-29 16:31 UTC · cycle-103/104/105 证据封存核对
+
+主窗口对 cycle-103 竞争矩阵、cycle-104 接口联合回归和 cycle-105 十项目标矩阵逐目录运行 SHA256SUMS 检查，全部通过。随后重跑主协调审计，全部检查通过，manifest SHA-256 仍为 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`，未发现正式领域进程。
+
+## 2026-12-29 16:37 UTC · cycle-106 双向 TUS 路线复审
+
+主窗口在当前源码重跑 synthetic direct-LCN excite/inhibit probe。首次因预创建输出目录违反脚本契约而失败，失败记录保留。使用全新目录重跑后，固定 scaffold、三类 DN 独立 transfer、逐目标相反 signed current、active/sham 时间门和 synthetic boundary 均通过。
+
+窗口三指出的 SHA256SUMS 自指向和独立重跑缺口已修正。新的 checksum_file_list 排除自身并覆盖其余文件，独立 route rerun 在全新目录完成，逐项确认 checks、signed currents、2576 cells、70876 dynamic edges 和 active fraction=0.5 一致。窗口三复核结论为 `PASS`。该结果仍只属于 synthetic engineering route control，不能支持压力、逐细胞机制、剂量或疗效结论。
+
+## 2026-12-29 16:37 UTC · cycle-106 后协调核对
+
+双向 TUS route probe 复核完成后，主窗口协调审计再次通过。manifest、三窗口交接哈希、边界和只读收据一致，未修改共享核心。
+
+## 2026-12-29 16:42 UTC · cycle-107 当前 solver 复审
+
+主窗口使用当前 manifest、runner、backend 和冻结 solver wrapper 执行 pressure assay。source-hash gate、Euler monotonicity guard、exponential-midpoint 四步长收敛和独立 recheck 全部通过。窗口一只读复核确认 61 项源哈希、47 个 pressure 产物哈希和 25 项 solver tests 全部匹配，状态为 `PASS`。
+
+该结果纠正了旧矩阵中“solver source lineage mismatch”的工程阻断，因此当前 numerical solver 可标为 **Keep as engineering baseline**。Euler 在 0.1/0.05 ms 高电导 UD 网格的预期保护性拒绝仍保留，不是失败。该结果不代表正常小脑生理、SCA 机制、TUS 疗效或行为验证，全球边界不变。
+
+cycle-107 后主窗口协调审计通过，manifest 未变，窗口交接和全局边界一致。
+
+## 2026-12-29 17:01 UTC · 当前源码与三窗口复核补充
+
+### 新增决定性证据
+
+- **模型层级 provenance**。M0/M1/M2 时间步审计现在显式绑定 `src/dn_sca_tus/final_model/model_hierarchy.py`。0.1、0.05 和 0.025 ms 的工程稳定性检查通过。该结果只支持数值基线，不能选择生物学模型。
+- **TUS 当前风险**。旧风险审计中的 `route_controls.py` 哈希已过时。对当前源码重跑后仍有 8 项风险。压力、transfer gain、个体声场、温升、耳蜗路径和双相细胞响应均没有足够标定。TUS 去留不变，保持路线合同 Keep、direct transfer Revise/synthetic-only、thermal Revise/blocked、剂量与疗效 Stop。
+- **分群机制读出**。当前工作树可输出四态 DD/UD/DU/UU 的 Lat_E、Lat_I_local、Lat_I_NO 和 IO 终点，且保留估计分母。合成 D/U 输入轴哈希不同，但一个目标细胞的事件不能改变群体平均 `delta_input`。这暴露了当前机制交换的群体输入设计不足，不构成突触贡献为零的证据。
+
+### 当前最重要的未解决风险
+
+1. PC→齿状核抑制减少与局部抑制补偿、内在兴奋性变化仍可由当前静态和群体读出互相替代。
+2. common-axis 目前只把合成突触波形送到一个目标细胞。群体平均读出可能把真实输入效应稀释到零。必须用实测、身份明确、共同时钟的多细胞输入或动态钳实验重新约束。
+3. TUS signed current 仍是 synthetic probe。当前 backend 没有连续 TUS conductance receptor，不能把 reference conductance 方程写成正式 full-network TUS 生理。
+4. 八月龄、亚型匹配的鼠外侧核电生理、PC-evoked IPSC、MF-EPSC、Lat_I_local/Lat_I_NO 身份和 TUS 声学标定仍缺失。
+
+### 去留更新
+
+- reduced scaffold：**Keep**，仅作为工程固定图。
+- M0/M1/M2：**Keep as engineering comparisons**，`selected_model=null`。
+- grouped mechanism exchange：**Revise**，已补齐分群读出接口，但群体输入可辨识性不足。
+- PC-loss：**Revise / hypothesis-only**。
+- SCA subtype profile：**Stop**，等待亚型和年龄匹配数据。
+- TUS route controls：**Keep as engineering competitors**。
+- direct-LCN transfer：**Revise / synthetic-only**。
+- thermal route：**Revise / blocked**。
+- TUS route identifiability：**Rebuild**。
+- TUS dose/efficacy：**Stop**。
+- behavior closed loop：**Rebuild**。
+
+全局边界没有升级。当前审计和仿真没有真实动物样本，也没有开放疾病机制、TUS 疗效或行为改善结论。
+
+### Grouped exchange provenance refinement
+
+`grouped_mechanism_exchange_current_04` now stores both synthetic common-axis declarations and their waveform hashes. The independent recheck confirms the D/U axes are distinct at the input level while the chosen single-cell delivery produces no population-level `delta_input`. This is retained as a design limitation and does not support a zero-synaptic-effect conclusion.
+
+The final grouped exchange receipt `cycle_109/grouped_mechanism_exchange_current_05` records the non-identical D/U replay metadata and all four population-specific endpoint families. Its zero aggregate input contrast remains a limitation of the single-cell delivery fixture.
+
+cycle-109 聚焦工程回归共 `192 passed`。错误测试路径的首次尝试没有运行任何测试，已保留失败记录，随后使用仓库实际文件名重跑通过。
+
+The cycle-109 integration receipt binds the current coordination audit, provenance fixes, grouped readout audit, TUS risk recheck and 192-test regression. All checks pass while scientific completion remains false.
+
+TUS mechanism runtime regression passed 69 tests. The mechanism assets remain hypothesis-only or blocked, and no continuous conductance backend or calibrated LCN transfer was activated.
+
+原始仓库只读核对显示 tracked diff 为空，但存在既有 untracked 目录。主窗口未触碰这些目录，因此不能声称原始仓库完全 clean。所有当前收据均继续以隔离工作树和明确源码哈希为准。
+
+## 2026-12-29 17:29 UTC · cycle-110 adapter boundary
+
+当前机制 runtime → canonical backend 的适配边界已完成一次独立审计。`cycle_110/mechanistic_backend_adapter_audit_01/receipt.json` 显示三类目标细胞的 hypothesis-only conductance waveform 可以生成并通过有限性、单调时间轴和非负电导检查，但当前 C ABI 不提供连续 TUS conductance receptor。adapter 因此 fail closed，状态为 `blocked_backend_capability`，packet 数为 0，不进行 signed-current 替代，也不产生 canonical network output。
+
+`independent_recheck.json` 独立核对 receipt、adapter/backend source hash、blocked status、空 packet、无膜电流传输和无 legacy fallback，全部通过。`mechanistic_adapter_targeted_regression_01/receipt.json` 记录 backend capability、adapter、机制 runtime、TUS route、thermal、reference integrator 和 full-network runner 共 115 项测试通过。该证据仅属于工程接口和数值合同，不能升级到真实 LCN 细胞响应、SCA 病理机制、TUS 剂量或疗效。
+
+三窗口协调审计 `multi_window/coordination_audit_161/receipt.json` 再次通过，三个窗口的版本、哈希、边界和历史 fraction mismatch 记录一致。全局状态继续为 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`、`scientific_completion=false`。adapter 保持 **Revise / blocked by backend capability**，direct-LCN transfer 仍为 **Revise / synthetic-only**，TUS dose/efficacy 仍为 **Stop**。
+
+`cycle_110/integration_audit_02/receipt.json` 已将 adapter、独立复核、115 项聚焦回归和三窗口协调审计整合，全部工程门通过。第一次因预创建输出目录导致的失败保留在 `integration_audit_01/`，没有覆盖历史结果。整合审计仍明确不开放连续 TUS 电导、生物学、疾病、剂量、疗效或行为结论。
+
+adapter patch 的修改理由、回滚方案和新增风险已在 `cycle_110/mechanistic_backend_adapter_audit_01/PATCH_RATIONALE.md` 登记。它明确该模块的 `ready_conductance_transport` 仅表示后端接口能力，不代表生物学验证。
+
+## 2026-12-29 17:40 UTC · cycle-111 adapter gate tightening
+
+三个窗口独立复核发现并修复了 ready 分支的三个工程缺口：未知 cell type、时间步不一致和泛化 receptor 端口。当前 adapter 现在要求三个 canonical DN cell type、统一 `runtime_plan.dt_ms`，以及明确的 `G_FAST`、`G_K_US`、`G_GABA_TONIC` 语义。当前 backend 仍在 capability gate 处被阻断，因此没有产生 conductance transport。
+
+修正后的 adapter tests 为 6 passed，聚焦回归为 125 passed，cycle-111 独立复核和整合审计均通过。ready 路径测试中的 backend 是 synthetic capability report，仍不足以证明真实后端集成。direct transfer、SCA 机制、TUS 剂量/疗效和行为闭环的证据等级均未改变。
+
+`cycle_111/integration_audit_03/receipt.json` 额外验证本轮 patch rationale 存在并包含修改理由、回滚和证据等级，整合门全部通过。
+
+`cycle_111/requirement_completion_audit.md` 已按 Phase 0–7 逐项核对当前交付。它确认软件工程门已运行并留有收据，但真实 SCA、LCN 细胞特异 TUS、声学剂量、疗效和行为闭环仍未达到验证条件。
+
+## 2026-12-29 17:52 UTC · cycle-112 capability scan guard
+
+backend capability source audit 已增加 C 注释剥离和标识符级扫描，防止注释字段误报连续 TUS conductance。新反例测试和 126 项聚焦回归通过，cycle-112 独立复核与整合审计通过。该修复只收紧工程 capability gate，不改变 SCA、TUS 剂量、疗效或行为证据等级。
+
+## 2026-12-29 17:55 UTC · cycle-113 当前四条件 smoke
+
+当前版本实际运行了三种时间步下的 `H_sham`、`D_sham`、`H_TUS` 和 `D_TUS`。H/D 在 `SCA_unspecified` 中性 profile 下逐事件一致，TUS 仅使用明确标记的 synthetic engineering gain。固定图和时序合同通过独立复核，行为仍为缺测状态。该结果没有打开 SCA、TUS 生理、剂量、疗效或行为结论。
+
+## 2026-12-29 18:10 UTC · cycle-114 TUS transport-path isolation
+
+主窗口新增一项低成本边界审查，实际运行并独立复核了旧 EX conductance
+工程路径、显式 signed-current 兼容路径、机制 conductance-only adapter 和
+thermal contract。审计通过，收据位于
+`cycle_114/tus_path_isolation_01/`。旧 EX 路径明确记录为
+`synthetic_excitatory_conductance`，不带 signed-current 行；signed-current
+路径明确使用 `synthetic` 标签且 generic conductance gain 为零。当前
+conductance adapter 仍返回 `blocked_backend_capability`、空 packet、无
+signed-current fallback，thermal route 仍 `blocked` 且不产生 pA/nS。
+
+新增路径隔离单元测试后，当前 TUS、机制、交换、thermal、runner、replay
+和 readout 聚焦回归为 `266 passed`。独立源哈希和 manifest 哈希重算通过。
+该证据只修复工程路径混用风险，不改变任何生物学证据等级。全局边界仍为
+`SCA_unspecified`、`real_samples=0`、`animal_count=0`、
+`biological_validation=false`、`scientific_completion=false`。没有新的
+SCA 机制、TUS 剂量/疗效或行为结论。
+
+`multi_window/coordination_audit_164/receipt.json` independently confirmed all
+three window handoffs, the manifest hash and the historical three fraction
+mismatches as stale artifacts. `cycle_114/integration_audit_01/receipt.json`
+then integrated that coordination result, the path audit, the post-regression
+source recheck and the saved `266 passed` stdout. Two non-scientific command
+failures were retained in the cycle-114 output directory and did not start a
+simulation or alter source files.
+
+## 2026-12-29 18:22 UTC · cycle-115 adapter provenance and path recheck
+
+上一轮新增 `effective_reversals_by_cell_type` 约束后，适配器测试中唯一失败是测试正则没有匹配实际错误文本。该问题发生在测试断言层，未改变适配器运行逻辑。测试已改为匹配 `effective_reversals_by_cell_type` 或 `reversal potentials`，当前 `tests/unit/test_mechanistic_backend_adapter.py` 为 `7 passed`。
+
+主窗口随后重新执行：
+
+```bash
+./scripts/run_canonical_python.sh -m pytest -q \
+  tests/unit/test_full_network_runner.py \
+  tests/unit/test_full_network_mechanism.py \
+  tests/unit/test_mechanistic_backend_adapter.py \
+  tests/unit/test_full_network_route_controls.py \
+  tests/unit/test_full_network_thermal_route.py \
+  tests/unit/test_full_network_exchange_origin.py \
+  tests/unit/test_full_network_readout_inputs.py \
+  tests/unit/test_tus_bidirectional.py \
+  tests/unit/test_reference_conductance_integrator.py \
+  tests/unit/test_tus_route_target_coverage_audit.py
+```
+
+结果为 `267 passed in 22.42s`。当前适配器源码哈希为 `1fa9c60d13dde8c625bdb6806770afeacb260761e4d07f13fa0fa669c1722086`，测试文件哈希为 `6ee5aa6b9abb3a19bc99677632125f20b6bc270e031d9a56b3498dec0933ae1d`。新路径隔离收据位于 `cycle_115/tus_path_isolation_01/`，独立复核确认当前源码哈希、manifest 哈希、blocked 状态、空 packet、无 signed-current fallback 和 thermal 空驱动均通过。`coordination_audit_165/receipt.json` 和 `cycle_115/integration_audit_01/receipt.json` 均通过，manifest SHA-256 仍为 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`。
+
+本轮仅补齐当前适配器测试和 provenance，未改变模型参数、manifest、runner、疾病 profile 或 canonical TUS route。连续 TUS conductance backend 仍为 `blocked_backend_capability`，packet 数为 0，thermal route 仍 blocked。所有结果仍是工程证据，不能支持 LCN 生理、SCA 机制、声学剂量、TUS 疗效或行为改善结论。
+
+首次整合脚本因从 independent recheck 顶层读取不存在的 `manifest_hash_current` 字段而失败，记录在 `cycle_115/FAILED_ATTEMPT_integration_manifest_check.md`。该失败发生在收据写入前，没有覆盖数据或源代码。修正为读取 `recheck.checks.manifest_hash_current` 后，在全新目录整合通过。
+
+模块去留不变：reduced scaffold Keep as engineering base，mechanism exchange Revise，PC-loss Revise/hypothesis-only，SCA subtype profile Stop，TUS route controls Keep as engineering competitors，direct-LCN transfer Revise/synthetic-only，continuous conductance adapter Revise/blocked，thermal Revise/blocked，TUS dose/efficacy Stop，behavior closed loop Rebuild。全局边界继续为 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`、`scientific_completion=false`。
+
+## 2026-12-29 18:24 UTC · cycle-115 regression-source binding
+
+窗口二提出的 provenance 风险已进一步处理。新建 `cycle_115/regression_01/source_hashes.json`，显式绑定当前 `mechanistic_backend_adapter.py`、`test_mechanistic_backend_adapter.py` 和 pytest stdout 哈希。整合脚本增加 `regression_sources_current` 检查，并在全新目录 `cycle_115/integration_audit_02/` 重跑通过。该收据共 9 个工程检查通过，明确记录 `267 passed`、当前 adapter/test 哈希和 manifest 哈希。
+
+这项补充只提升测试产物的可追溯性，没有改变 adapter、backend capability、manifest、runner、疾病 profile 或 TUS route。连续 TUS conductance 仍 blocked，thermal 仍 blocked，SCA、TUS 剂量/疗效和行为证据门仍关闭。
+
+## 2026-12-29 18:30 UTC · cycle-115 command provenance closure
+
+为补齐窗口一指出的退出码限制，主窗口新增 `cycle_115/regression_01/command_receipt.json`，记录 canonical entry、Python 3.10.12、完整 pytest 命令、exit code 0、stdout 哈希和 267 passed。整合脚本增加 `regression_command_receipt` 门，在全新 `cycle_115/integration_audit_03/` 通过。该收据共 10 项工程检查通过，仍不构成生物学验证。
+
+## 2026-12-29 18:32 UTC · cycle-115 broader TUS domain regression
+
+为避免把 267 项窄聚焦回归视为全部 TUS 领域验证，主窗口另行运行机制 runtime、mechanistic stimulation/validation、机制可辨识性、promotion、legacy runtime、声学和 thermal 测试，共 `90 passed in 2.65s`。14 个源码和测试文件哈希、canonical command、Python 3.10.12、exit code 0 及 stdout 哈希保存在 `cycle_115/domain_regression_01/`，独立 recheck 的 5 项检查全部通过。
+
+该结果只说明当前 TUS 工程接口、hypothesis-only 状态、promotion gate、声学输入合同和 thermal fail-closed 测试保持一致。它没有打开连续 TUS conductance backend，也没有提供小鼠 LCN 细胞响应、SCA 机制、声学剂量、疗效或行为证据。
+
+## 2026-12-29 18:34 UTC · cycle-116 TUS gate integration
+
+主窗口运行了三项低成本、无需真实动物数据的 TUS 工程审查：双向 transfer gate、声学标定 provenance gate 和 route target coverage。transfer excite/inhibit 相反性、越界载频归零和缺 transfer fail-closed 均通过。声学审查确认 synthetic transfer 需要显式 opt-in，缺声学凭证时返回零响应，超出标定范围被拒绝。target coverage 明确当前路线只是代表性 target engineering control，不能被解释为多群体声场覆盖。
+
+三项审查的独立 source/receipt recheck 通过，`cycle_116/integration_audit_01/receipt.json` 的 8 项整合门通过。该轮没有网络仿真，没有引入真实声压、温升或细胞响应参数。连续 conductance、SCA 机制、声学剂量、疗效和行为结论继续关闭。
+
+## 2026-12-29 18:44 UTC · cycle-117 EPSC/IPSC and data-pipeline recheck
+
+主窗口运行了 EPSC/IPSC 导入、common-clock replay、动物级 split/holdout、registered source、projection identity、行为输入、body/beam 记录和 subtype identity intake 测试，共 `505 passed in 6.92s`。新收据绑定 28 个源码/测试文件、canonical command、Python 3.10.12、exit code 0 和 stdout 哈希，独立 recheck 通过，`cycle_117/integration_audit_01/receipt.json` 通过 6 项工程门。
+
+该轮验证了未来真实数据接入时的身份、分割、时钟、记录制备和证据标签合同。它仍不能识别 EPSC 的 MF/CF 来源或 IPSC 的 PC/局部来源，不能证明 PC→DN 抑制减少，也不能证明行为闭环。全局边界和科学去留不变。
+
+## 2026-12-29 18:45 UTC · cycle-117 parameter-status provenance
+
+重新生成并独立核对当前参数状态报告。5 个参数行、候选范围、literature labels、工程状态和全局边界均通过。PC 抑制因子、内在偏置、局部反馈、短时程抑制和 TUS signed-current 都继续标记为工程锚点、校准接口或 synthetic probe，没有任何一项被写成已识别的 SCA 或治疗参数。收据位于 `cycle_117/parameter_status_01/`。
+
+## 2026-12-29 18:45 UTC · parameter sign semantics correction
+
+参数状态报告中的 TUS 行已将 `predeclared_domain` 从含混的“nonnegative gain magnitude”改为明确的“signed pA rows; magnitude >=0, sign explicit per cell type; synthetic-only”。验证器新增对应断言，`parameter_status_02` 通过。数值没有改变，仍是 synthetic probe，不是声压、电导或治疗剂量。
+
+参数状态、TUS calibration、data availability 和 readiness 相关单元测试共 `8 passed in 0.56s`。这只验证参数权限和阻断逻辑，未提升任何生物学证据。
+
+## 2026-12-29 18:46 UTC · parameter recheck receipt schema correction
+
+参数状态独立复核收据补充显式 `passed=true` 字段，避免依赖 `all(checks)` 的隐式判读。`parameter_status_03` 重新生成并通过，数值和证据等级没有改变。
+
+## 2026-12-29 18:47 UTC · cycle-117 fixed architecture recheck
+
+当前 manifest-only architecture audit 显示 22 个 population、50 条 pathway、70,876 条生成边。Ia/Skin 到 MN 的可达性保持，Golgi_L 仍没有上游 pathway，`input_reachability_missing=["Golgi_L"]`。独立 recheck 核对两个 manifest 哈希、固定计数和 no-network-run 边界均通过。
+
+Golgi 上游没有因为工程审查自动补边，继续 Revise/blocked。该结果是软件架构事实，不是解剖连接或因果行为证据。
+
+## 2026-12-29 18:49 UTC · cycle-117 grouped mechanism exchange recheck
+
+当前源码重新运行四态 DD/UD/DU/UU 分群审计，覆盖 Lat_E、Lat_I_local、Lat_I_NO 和 IO 的 firing rate、ISI-CV、CV2、长暂停比例及每项分母。四类指标、四个状态和四个群体均有输出，未定义 CV 保留为显式 undefined。
+
+D/U 合成共同时间轴的 replay metadata 和波形哈希确实不同，但四态结果的群体 `delta_input=0`，因为当前 `CommonSynapticDrive` 仍只把输入送到一个 Lat_E 目标细胞。独立复核把它登记为单目标传递设计限制，禁止解释为突触输入贡献为零。该结果进一步支持 grouped mechanism exchange = Revise，PC-loss = hypothesis-only。
+
+## 2026-12-29 18:53 UTC · cycle-118 multi-target replay guard
+
+当前 `CommonSynapticDrive` 新增显式 `target_local_ids` 字段。默认仍是一个目标细胞。任何多目标 tuple 现在都返回 `multi-target common replay requires a native multi-channel waveform backend`，不会把单细胞波形静默广播到群体。该修改不改变单目标运行路径，只收紧机制不可辨识风险。
+
+由于生产 replay contract 改变，主窗口重新运行 focused regression `285 passed`、data-pipeline regression `506 passed`、TUS path isolation、grouped DD/UD/DU/UU exchange 和独立复核。`cycle_118/integration_audit_02/receipt.json` 的 9 项工程门通过。单目标群体 ΔS=0 限制仍存在并被明确保留。
+
+首次整合脚本误要求历史 grouped receipt 顶层存在 `passed` 字段，失败收据前未写入，记录于 `FAILED_ATTEMPT_integration_grouped_passed_field.md`。修正为核对所有 grouped checks 后在新目录通过。
+
+## 2026-12-29 18:55 UTC · cycle-118 three-window coordination
+
+`multi_window/coordination_audit_166/receipt.json` 核对三个窗口、manifest 哈希、边界和历史 fraction mismatch，全部通过。该协调审计不替代窗口对 cycle-118 patch 的只读复核，后者已发起且等待回执。
+
+窗口二已完成 cycle-118 只读复核并判定 PASS（工程层）。其 receipt 核对当前 `synaptic_replay.py` 哈希、focused/data-pipeline regression、grouped exchange 的单目标限制和全局边界，结论与主窗口一致。
+
+## 2026-12-29 18:58 UTC · cycle-118 three-window final review
+
+窗口一、窗口二和窗口三均完成 cycle-118 只读复核，均未修改共享核心。三窗口分别确认当前 `synaptic_replay.py` 哈希与 focused/data-pipeline source inventory 一致，285/506 回归、TUS path isolation、grouped exchange independent recheck 和 `integration_audit_02` 通过。`coordination_audit_167` 三窗口全部通过。
+
+窗口三给出 `PASS_WITH_LIMITATION`，窗口一和窗口二给出工程层 PASS。共同限制是多目标 replay 仍需 native multi-channel waveform backend，单目标输入下群体 `delta_input=0` 不能用于突触机制归因。全局边界不变。
+
+窗口三新增交接 `multi_window/handoff/window_03_cycle118_readonly_to_main.md` 后，主窗口刷新并运行 `coordination_audit_168`，三个窗口仍全部通过。协调收据和交接哈希保持一致。
+
+## 2026-12-29 19:07 UTC · cycle-119 multi-channel plan boundary
+
+为推进 cycle-118 之后的最高优先级工作，主窗口加入 `MultiChannelSynapticPlan`。它为未来 native multi-channel waveform ABI 提供逐细胞 EPSC/IPSC common-clock packet、身份和哈希合同。当前对象只生成工程数组和 receipt，不提交现有 C backend。能力审查仍为 `continuous_external_conductance=false`，且没有 native multi-channel waveform 标志，故 delivery status 固定为 `blocked_native_backend`。
+
+cycle-119 focused TUS/runner regression 为 288 passed，data-pipeline regression 为 509 passed，独立 recheck 全部通过。该接口没有加入真实数据、声压、温升、SCA profile 或治疗参数。grouped exchange 仍不能用单目标 replay 估计突触群体贡献，PC→Lat_E 抑制减少仍为 hypothesis-only。全局状态继续 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`、`scientific_completion=false`。
+
+`cycle_119/integration_audit_01/receipt.json` independently integrates the multi-channel plan recheck, 288-test focused regression, 509-test data-pipeline regression, `coordination_audit_169`, current manifest hash and blocked backend capability. All integration checks pass at the engineering level only.
+
+cycle-119 also reran the broader TUS mechanism/thermal domain regression with `90 passed`. This is an engineering regression continuation only. It does not open the continuous conductance backend, thermal route, cell-specific transfer, SCA mechanism, acoustic dose, efficacy or behavior claims.
+
+`cycle_119/integration_audit_02/receipt.json` 在加入 90 项 TUS domain regression 后通过 8 项工程整合门。该收据仍明确 current backend blocked 和全局科学边界。
+
+cycle-119 的三类 DN 机制资产独立性审计通过。三个 `parameter_family_id` 和 `asset_id` 互不相同，机制字段完整，但全部仍为 `hypothesis_only`/`blocked_hypothesis_only`，因此没有获得 LCN 细胞响应或治疗参数授权。`integration_audit_03` 在加入该检查后通过 9 项工程门。
+
+在多通道计划增加重复 `cell_id` 拒绝后，cycle-119 focused/data-pipeline 回归分别为 288/509 passed。`integration_audit_04` 使用最新 source receipts 通过，科学边界未改变。
+
+## 2026-12-29 · cycle-120 新附件审查与原生连续电导传输
+
+两份新附件被区分为实施任务书和科学证据边界。三窗口分别完成只读交叉审查。窗口一确认 Phase 0–2 的工程合同和载频相位分辨率缺口，窗口二确认 PC-loss 三条路径不可共用一个病理因子且四态群组仍受单目标突触重放限制，窗口三确认四条 canonical route 加独立 blocked thermal route、单位分层和 sensory 覆盖缺口。三窗口均未提升任何生物学证据等级。
+
+主窗口新增原生 `neural_advance_conductance` ABI，逐 GID 接收三种连续电导和反转电位，并在状态改变前验证 packet。双 GID 独立传输、零电导等价和非法 packet guard 通过。旧 signed-current 路径保持兼容，adapter 永不 fallback。`backend_capability` 的连续电导工程能力现在为 true，但这不等于声学标定或 LCN 细胞机制已识别。
+
+新增 phase-locking carrier resolution guard。只有明确提供 `dt_ms`、`carrier_hz` 且每载频周期至少有四个求解器采样时才允许显式 resolved 查询，否则返回 `pulse_phase_unresolved` 错误。该门只防止错误读出，不产生真实 TUS 锁相证据。
+
+cycle-120 最新聚焦回归 `151 passed`，独立复核 `regression_02/independent_recheck_04.json`，整合收据 `integration_audit_05/receipt.json`。历史窗口的旧 source hash 保留为历史状态，当前源哈希已在新收据绑定。模块去留为：固定 scaffold Keep；连续 TUS transport Keep（工程）；三类 TUS response Revise/hypothesis-only；SCA profile Stop；PC-loss Revise/hypothesis-only；native multi-cell EPSC/IPSC replay Revise/blocked；thermal Revise/blocked；TUS dose/efficacy Stop；behavior Rebuild。
+
+cycle-120 随后加入 exponential-midpoint 单步 reference equation 对照，最新聚焦回归为 151 passed。旧 150 passed 收据保留为历史尝试，最终工程整合以 `cycle_120/integration_audit_05/receipt.json` 为准。
+
+cycle-120 宽回归首轮暴露 current freeze 的 backend capability 哈希漂移，失败记录保留。旧 freeze 被复制到 `cycle_120/freeze_update_01/freeze_manifest_before_cycle120.json`，刷新后的当前工程 freeze 通过 6 项冻结测试。随后 full-network/TUS 宽回归为 2754 passed，最终整合收据为 `cycle_120/integration_audit_06/receipt.json`。
+
+编译质量补充：标准 C 共享库编译成功，`-Wall -Wextra` 仅报告既有 `emit()` misleading-indentation 警告。`-Werror` 失败记录已保留，未把该格式警告误写成模型数值失败。Python canonical wrapper、151 项聚焦回归和 2754 项宽回归均通过。
+
+最终 cycle-120 整合收据更新为 `integration_audit_07/receipt.json`，包含标准 C wall compile 通过、`-Werror` 失败记录存在且仅为既有格式警告，以及 151/2754 回归和三窗口审查门。
+
+cycle-120 最后修复了 `emit()` 中的旧格式警告，未改变控制流或数值。C `-Wall -Wextra -Werror`、151 项聚焦测试和 2754 项宽回归均通过，最终整合为 `cycle_120/integration_audit_08/receipt.json`。先前失败记录仍保留。
+
+## 2026-12-29 20:10 UTC · cycle-121 sensory route IO_L coverage guard
+
+审查发现 `sensory_auditory` manifest 声明 `MF_L` 与 `IO_L`，但 `AcousticExposure` 当前每次只调度一个 target。主窗口在 `route_controls.py` 增加了 declared/representative/uncovered target ledger，并要求多目标 synthetic route control 在创建 runner 前显式传入 `allow_representative_only_synthetic=True`。缺少该 opt-in 时 fail-closed；非 synthetic 多目标请求仍需要 population-wise field map，未改变这条更严格的门。
+
+`cycle_121/sensory_io_coverage_01/independent_recheck.json`、route audit 和 verifier 全部通过，聚焦测试为 19 passed。首次未加 opt-in 的测试失败被保留在 `FAILED_ATTEMPT_multi_target_default.md`。该修复只提高工程 provenance 与防误读能力，未加入声压、温升、细胞 transfer 或 IO 生理参数。`IO_L` 仍是 uncovered 的 declared target，sensory route 仍 hypothesis-only，不能解释为听觉通路已被生物学验证。
+
+## 2026-12-29 20:22 UTC · cycle-121 adapter→runner call-chain integration
+
+窗口一的复核发现，cycle-120 的 `continuous_external_conductance=true` 只证明 C ABI 和 `NeuralCircuit.advance_conductance` 存在，尚未证明 `FullNetworkRunner` 生产路径调用该入口。主窗口因此新增 `NetworkConductancePacket`、`expand_binding_to_network_packet` 和 `conductance_binding` runner 参数。三个 canonical DN cell-type waveform 必须精确匹配 runner 的 dt 与 duration，展开到注册 `Lat_E_L`、`Lat_I_local_L`、`Lat_I_NO_L` GID 后逐 neural step 进入原生 ABI。与 signed-current 或 generic TUS gain 混用、缺失 ready binding、sham route 和不完整时间轴均 fail-closed。
+
+`cycle_121/conductance_runner_integration_01/independent_recheck.json` 通过，3 项集成测试和直接 runner receipt 均显示 `native_backend_call_chain=FullNetworkRunner.run_raw -> NeuralCircuit.advance_conductance`、374 个目标 GID、2 次调用和完整时间覆盖。首次 GID 数断言错误保留于 `FAILED_ATTEMPT_gid_count.md`。该修复只证明工程传输链路，未提供声压、温升、细胞响应、SCA 或疗效证据。连续电导模块 Keep as engineering transport，calibrated prediction 仍 blocked。
+
+## 2026-12-29 20:30 UTC · cycle-121 broad regression and integration audit
+
+按 cycle-120 同一 full-network/TUS broad 命令并加入本轮 adapter→runner 测试后，当前 Python 3.10 canonical 回归为 `2759 passed`。独立复核见 `cycle_121/broad_regression_01/independent_recheck.json`，整合收据为 `cycle_121/integration_audit_09/receipt.json`，manifest SHA-256 仍为 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1f804e9f5`。
+
+该轮确认 IO_L coverage guard、native conductance adapter→runner call-chain、历史失败记录和全局边界均一致。整合收据的 evidence level 仍是 `engineering_only`，`scientific_claims_unlocked=false`。没有新增真实样本、动物数据、声压、温升、SCA 亚型或治疗参数，因此任何疾病机制、TUS 方向、剂量/疗效和行为结论继续关闭。
+
+## 2026-12-29 20:34 UTC · cycle-121 PC→LCN independent factor interface
+
+窗口二只读提案指出 `pc_inhibitory_release_loss(factor=...)` 默认把同一个 factor 复制到 PC→Lat_E、PC→Lat_I_local 和 PC→Lat_I_NO 三条路径。主窗口新增 `pc_inhibitory_release_loss_by_target(lat_e_factor, lat_i_local_factor, lat_i_no_factor)` 和独立局部补偿 helper。旧 wrapper 保留并标记为 `shared_factor_compatibility_fixture_no_SCA_fit`，新 helper 标记为 `independent_hypothesis_factors_no_SCA_fit`。manifest 峰值、图哈希、runner 和四态交换算法均未改变。
+
+示例 `(0.80,0.60,0.90)` 仅用于工程测试，对应 `(0.64,0.012,0.135) nS`，不进入 production profile。`cycle_121/pc_factorization_01/independent_recheck.json` 通过，相关测试 50 passed。失败的 mappingproxy 序列化和浮点精确比较尝试分别保留在同目录。独立 factor 只扩大可声明的竞争假设空间，不证明 PC-loss 是任何 SCA 亚型的病理机制，也不解决机制不可辨识。
+
+## 2026-12-29 20:42 UTC · cycle-121 final integration after PC factorization
+
+PC factorization 修改后按包含 `test_mechanism_profiles.py` 的 broad 命令重跑，结果 `2777 passed in 145.36s`。独立复核见 `cycle_121/broad_regression_02/independent_recheck.json`，最终整合收据为 `cycle_121/integration_audit_10/receipt.json`，10 项工程检查通过，manifest SHA-256 未变。
+
+本轮最终工程去留为：固定 scaffold Keep；continuous conductance transport Keep as engineering；adapter→runner call-chain Keep as engineering；sensory route Keep with representative MF_L limitation，IO_L Revise/blocked；PC→LCN factorization Revise/hypothesis-only；SCA subtype profile Stop；TUS dose/efficacy Stop；behavior closed loop Rebuild。所有科学升级门仍关闭，`scientific_claims_unlocked=false`。
+
+## 2026-12-29 20:52 UTC · cycle-121 final current-source closure
+
+修正 GID receipt 哈希后重新运行当前源码 broad regression，结果仍为 `2777 passed in 144.92s`。最终独立复核为 `cycle_121/broad_regression_03/independent_recheck.json`，最终整合为 `cycle_121/integration_audit_11/receipt.json`。该收据确认 route coverage、adapter→runner call-chain、PC factorization、broad regression、失败记录保留和 manifest hash 六项工程门全部通过。
+
+本轮没有科学证据升级。当前系统仍不能回答 PC-loss 是否为指定 SCA 亚型的真实病理机制，也不能预测 TUS 对三类 LCN 细胞的方向、剂量或疗效。`IO_L` target-specific exposure、真实三类 cell transfer、绝对声压/温升、动物级 PC factor 校准、native multi-cell EPSC/IPSC 和行为闭环均未完成。
+
+
+## 2026-12-29 20:55 UTC · cycle-122 当前协调指针
+
+最新协调收据为 [`multi_window/coordination_audit_170/receipt.json`](multi_window/coordination_audit_170/receipt.json)，三个窗口的交接、哈希和边界核对均通过。当前工程收口收据为 [`cycle_121/integration_audit_11/receipt.json`](cycle_121/integration_audit_11/receipt.json)，其中 `2777 passed` 仅表示工程回归。
+
+没有新的动物数据、声压、温升、细胞 transfer、SCA 亚型资料或行为数据。`SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false` 和 `scientific_completion=false` 未改变。
+
+模块决定仍为固定 scaffold Keep、连续电导传输 Keep as engineering、三类细胞响应和 PC 因子 Revise/hypothesis-only、sensory `IO_L` Revise/blocked、SCA subtype Stop、native multi-cell replay Revise/blocked、thermal Revise/blocked、TUS dose/efficacy Stop、behavior Rebuild。
+
+
+## 2026-12-29 20:59 UTC · cycle-122 focused recheck
+
+文档状态更新后，当前 TUS/manifest/backend 相关测试两次独立运行均为 `59 passed`。该结果覆盖模型卡与 manifest 一致性、backend capability、机制 adapter、adapter→runner 调用链、原生连续电导、TUS 双向接口和 route controls。它只确认工程合同没有被文档纠偏破坏。
+
+当前证据等级仍为 `engineering_only`，没有新的动物样本、声压、温升、细胞 transfer、SCA 亚型或行为数据。
+
+
+## 2026-12-29 21:04 UTC · cycle-123 十项目标完成审计
+
+新增 [`cycle_123/goal_completion_audit_01/GOAL_COMPLETION_AUDIT_zh.md`](cycle_123/goal_completion_audit_01/GOAL_COMPLETION_AUDIT_zh.md) 对当前目标的十项优先级逐项绑定证据。结论为工程框架可继续接入真实数据，但 `completion_claim_allowed=false`。
+
+这不是新的生物学结果。它明确保留了单目标突触重放、SCA 亚型资料、绝对声学标定、三类细胞 transfer、IO_L 覆盖、动物级留出和行为闭环的缺口。
+
+## 2026-12-29 21:29 UTC · cycle-124 原生多通道突触递送复核
+
+`MultiChannelSynapticPlan` 的后端缺口已在工程层补齐。新增独立 `neural_advance_multi` ABI、逐 GID Python wrapper 和 runner `multi_synaptic_plan` 调用链。每个 GID 保留独立 EPSC/IPSC inward-positive waveform，native 入口在状态改变前校验排序 GID、有限性和共同步长，返回逐通道 charge 与 refractory raster。独立审计 `cycle_124/native_multichannel_abi_01/receipt.json` 通过，两通道独立数组、零 packet 事件等价和非法 GID fail-before-state-change 均复核，C `-Wall -Wextra -Werror` 通过。
+
+该修改属于 `engineering_only`，不代表共同时间轴真实 EPSC/IPSC 已获得，也没有将电流来源指定为 MF、PC、IO 或局部抑制。真实多细胞数据、身份 sidecar、夹钳质量、动物级 split/holdout 和独立留出仍是生物学使用门槛。`SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`、`scientific_completion=false` 保持不变。native multi-channel transport 为 Keep as engineering capability，群体机制归因继续 Revise。
+
+cycle-124 独立复核补充了 direct C ABI 互斥门。`neural_advance_conductance` 现在在已有 synaptic channel 状态时拒绝调用，`neural_advance_multi` 也拒绝已有 TUS conductance 状态。该 fail-closed 修复已纳入 `native_multichannel_abi_01/receipt.json`，不改变工程-only 证据等级。
+
+窗口三的只读复核又发现两个 runner 级问题。主窗口已修正 `expand_multichannel_synaptic_plan` 的 duration/dt 计算，改为 picosecond clock，避免 0.1 ms 网格的浮点取模误拒绝；并禁止 multi-channel replay 与 active TUS exposure 共存，即使 generic gain 为零。当前冻结源码为 `neural_kernel.c` SHA-256 `e4de94a95be82d24073b2ad461487dd53c85556a2624cdd46eaa0a25b15e71dd`，主窗口已针对该版本重建 cycle-124 receipt 和独立复核，状态 `passed=true`。窗口一、二早先生成的 stale receipts 保留为历史，不作为当前版本证据。
+
+窗口二复核后又补上 multi-channel animal packet 的 postsynaptic identity gate。`expand_multichannel_synaptic_plan` 现在将 EPSC/IPSC sidecar 的 expected postsynaptic label 与 `Lat_E_L`、`Lat_I_local_L`、`Lat_I_NO_L` 目标群体逐一核对。主窗口重新生成 cycle-124 receipt，新增 identity check 通过。该 gate 只防止错误投递，不把 sidecar 变成真实病理或突触来源证据。
+
+cycle-124 随后在 canonical Python 3.10.12 下完成聚焦回归：native multi-channel、backend capability、synaptic replay 和 runner 共 `44 passed in 8.54s`；包含 TUS/backend/route 的组合回归共 `85 passed in 10.36s`。这些回归确认当前冻结源码的工程接口和 fail-closed 门，不能打开 SCA、TUS 生物机制或疗效证据。
+
+完整 `tests/unit` 回归在 canonical Python 3.10.12 下得到 `3229 passed, 43 failed, 14 errors in 759.24s`。失败/错误集中在历史 SCA1、WHS 公开数据资产、旧 freeze hash 和 fail-closed 数据审计，未出现在 cycle-124 的 44 项 native multi-channel 核心回归或 85 项 TUS/backend/route 聚焦回归中。该失败记录被保留，不能宣称完整 unit suite 全部通过，也不能将缺失历史资料误写为当前模型失败或生物学反证。
+
+cycle-124 又完成了真实 `FullNetworkRunner.run_raw` 生产调用链 smoke。两个不同的 synthetic common-clock EPSC/IPSC packet 进入两个注册 `Lat_E_L` GID，2.5 ms H_sham run 返回 `verified_native_engineering_transport`，逐通道 charge 和 refractory raster 通过复核。2.0 ms 等长窗口的首次尝试被 right-edge trailing-step gate 正确拒绝，失败记录保留。该 smoke 证明 runner 调用链可执行，不提升真实突触、SCA、TUS 或行为证据。
+
+为避免只凭手工 smoke 判断，新增了 native multi-channel 的 runner 单元测试。它在 canonical Python 3.10.12 中实际执行两个不同 GID 的 `FullNetworkRunner`，并核对 verified delivery receipt、逐通道数组形状和 charge 输出。更新后的 focused suites 为 native multi-channel `45 passed in 8.59s`，TUS/backend/route `86 passed in 10.60s`。完整 unit 的历史资料失败仍保持原记录。
+
+## 2026-12-29 22:15 UTC · cycle-125 审查更新
+
+cycle-125 将 `MultiChannelSynapticPlan` 实际接入 DD/UD/DU/UU。native multi ABI 现在把端口 stats 指针传入核心积分，并在 interval check 中核对，因而 `record_inputs=True` 的四状态运行可以完成常规 source audit。40 项 focused regression 和独立重复均通过，C `-Werror` 通过。
+
+这一变化只提升工程可追溯性。它没有提供真实 EPSC/IPSC、细胞身份、突触来源、SCA 亚型或声学标定。`delta_input` 仍是 synthetic engineering input packet 的数值差异，不是 MF/PC/IO/local/NO 贡献估计。固定 scaffold、native multi-channel transport 和四状态 plumbing 继续 **Keep（工程）**。grouped biological interpretation 继续 **Revise**，SCA profile、TUS dose/efficacy 继续 **Stop/blocked**，behavior closed loop 继续 **Rebuild**。
+
+跨模块 focused regression 同时覆盖连续电导、adapter→runner、突触重放和 TUS 路由，共 105 passed，独立重复一致。该工程复核没有打开 calibrated prediction、SCA subtype、TUS dose/efficacy 或 behavior gate。
+
+当前源码完整 unit 回归为 `3232 passed, 43 failed, 14 errors`，失败/错误集中在历史 SCA1/WHS 公开资产、旧 freeze hash、只读权限和 fail-closed 审计。full-network/TUS/backend/mechanism focused suites 仍为 40/105 passed，不能用宽回归失败掩盖，也不能把 focused 通过写成全库通过。
+
+cycle-125 后的 `coordination_audit_171` 重新核对三个窗口和 manifest，均通过。窗口交接、历史 fraction mismatch 和全局边界保持可追溯，未打开任何科学验证门。
+
+cycle-125 进一步把 native multi-channel packet 的 EPSC/IPSC 读出显式写入四状态结果。该字段只提供逐 GID 工程电荷和 refractory accounting，保留 source attribution blocked。它没有把输入命名为 MF、PC、IO、local 或 NO，也没有提升 SCA/TUS 机制证据。
+
+补充 runner/endpoint/identity/readout 回归 257 passed，支持当前四状态工程字段的兼容性，仍不支持生物学归因。
+
+cycle-124 ABI audit 在 cycle-125 当前源码上复核通过，历史 cycle-124 收据保持原冻结 hash，当前版本证据以 cycle-125 收据和独立 focused stdout 为准。
+
+在 `synaptic_readouts` 扩展后重新执行当前源码完整 unit 回归，仍为 `3232 passed, 43 failed, 14 errors`。这确认本轮扩展没有新增宽回归失败，但全库仍不能标记为通过，历史公开资料缺口继续影响 43 项失败和 14 项错误。
+
+cycle-125 独立审计脚本已封存并重复运行，验证 multi-channel 四状态输入轴和逐通道读出。其 receipt 明确 `engineering_only=true`，没有 SCA、TUS 或路径来源结论。
+
+最终 focused regression 在补充 no-packet readout 负向断言后仍为 105 passed，独立重复一致。当前多通道字段在有 packet 和无 packet 两种状态下都保持 fail-closed 边界。
+
+## 2026-12-29 23:04 UTC · cycle-125 当前版本独立收口
+
+主窗口对 cycle-125 当前源码完成只读收口。`cycle_125/multichannel_exchange_01/SHA256SUMS` 全部文件校验通过，独立 `audit_cycle125_multichannel_exchange.py` 通过，相关 native multi-channel、机制交换、runner、readout、TUS route 和 bidirectional 聚焦测试共 `302 passed`，`git diff --check` 通过。该复核确认的是工程接口、输入轴身份、逐通道 charge/refractory accounting 和 fail-closed provenance。
+
+当前工程指针已统一为 `cycle_125/multichannel_exchange_01/receipt.json` 与 `multi_window/coordination_audit_171/receipt.json`。cycle-124 只作为历史工程记录保留。收据仍明确 `engineering_only=true`、`mechanism_claim=none`、`source_attribution=none_without_pathway_identity`。没有新增真实动物数据、声学绝对标定、温升、三类 LCN transfer、SCA 亚型或行为数据，因此 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`、`scientific_completion=false` 不变。任何 SCA 病理归因、TUS 细胞方向、治疗剂量/疗效和行为闭环结论仍未开放。
+
+## 2026-12-29 23:05 UTC · 三窗口协调审计更新
+
+在文档指针纠偏后，`multi_window/coordination_audit_172/receipt.json` 重新核对三窗口，全部通过。manifest SHA-256 为 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`。历史 3 项 fraction mismatch 仍明确标记为 stale artifact，不能用于当前路线或 TUS 机制结论。协调审计不改变 `engineering_only` 证据等级。
+
+## 2026-12-29 23:09 UTC · cycle-126 TUS 路线审计纠偏
+
+旧 TUS 审计暴露两项陈旧断言，均已保留失败记录并修正审计脚本：双向路线审计现在显式传入 representative-only synthetic opt-in，同时验证未传 opt-in 时的 fail-closed；路径隔离审计从旧的 `blocked_backend_capability` 断言改为核对当前 `ready_conductance_transport` 的工程边界、非膜电流 transport 和无 signed-current fallback。没有修改核心 TUS 代码。
+
+`cycle_126/tus_route_reaudit_02/receipt.json` 中 target coverage、transfer gate、双向路线和 path isolation 均通过，42 项相关单元测试通过，目录哈希全部通过。包含历史 cycle-102 freeze 测试的组合命令仍有 1 项陈旧 freeze 失败，该失败未被删除或改写。当前 adapter ready 仍只代表工程递送，thermal route、细胞特异 transfer、声学剂量和生物学结论继续 blocked。
+
+## 2026-12-29 23:10 UTC · coordination_audit_173
+
+cycle-126 收据和审计脚本更新后，三窗口协调审计重新通过。三个窗口均保持原交接边界，manifest SHA-256 未变。该结果不提升任何科学证据等级。
+
+## 2026-12-29 23:11 UTC · 三窗口独立复核归并
+
+窗口一确认 reduced scaffold 仅作工程基线，Golgi_L 无上游入度；窗口二确认 SCA 和突触来源边界没有越界，完整 unit 回归仍有历史资料与 freeze 失败；窗口三确认 cycle-125 当前收据和 cycle-124 历史 hash 已正确区分。三窗口均未提供新的真实动物、声学或细胞响应证据，Keep/Revise/Stop/Rebuild 决策不变。
+
+## 2026-12-29 23:11 UTC · coordination_audit_174
+
+归并三窗口最新只读复核后，协调审计 `coordination_audit_174/receipt.json` 通过。该收据继续只支持工程 provenance 和边界一致性，不支持 SCA、TUS 或行为科学结论。
+
+## 2026-12-29 23:12 UTC · 当前文档指针最终刷新
+
+当前 TUS 文档的收口指针已刷新为 `cycle_125/multichannel_exchange_01/receipt.json` 与 `multi_window/coordination_audit_174/receipt.json`。cycle-121、cycle-124、coordination_audit_171 等仍作为历史快照保留，不覆盖 cycle-125/126 的当前工程状态。
+
+## 2026-12-29 23:17 UTC · cycle-127 五路线工程目录
+
+新增统一五路线目录，显式列出 sham、direct-LCN、sensory-auditory、off-focus 和 thermal。manifest 仍只注册前四条，thermal 通过独立 blocked contract 管理，不进入 runner。47 项相关测试和独立 catalog audit 通过。该变更改善路线边界，未创建温度神经驱动，也未改变任何生物学证据等级。
+
+## 2026-12-29 23:23 UTC · cycle-127 独立复核
+
+文档更新后，`tus_route_catalog_02/receipt.json` 和 `multi_window/coordination_audit_175/receipt.json` 均通过。路线目录相关聚焦测试为 `47 passed`，`git diff --check` 通过。该复核只确认五路线枚举、manifest 覆盖、thermal fail-closed、窗口交接哈希和全局边界。没有新增 SCA 亚型、LCN 细胞 transfer、绝对声压、温升、行为数据或 TUS 疗效证据，Keep/Revise/Stop/Rebuild 决策不变。
+
+文档落盘后再次运行 `coordination_audit_176/receipt.json`，三个窗口仍通过，manifest 哈希未变，`git diff --check` 通过。
+
+模型卡、README 与 REPRODUCIBILITY 已补充五路线目录入口和 thermal fail-closed 复现命令。`test_model_card_manifest_consistency.py` 加路线相关测试共 `50 passed`。这些是文档和工程回归结果，不是 SCA、声学或 TUS 生物学验证。
+
+同步后 `coordination_audit_177/receipt.json` 通过，三个窗口和 manifest 哈希仍一致。
+
+矩阵和审计文档已将当前路线收据指向 `tus_route_catalog_02`，并保留 `tus_route_catalog_01` 为历史收据。该更正不改变任何模块决定。
+
+复现说明和 TUS 审计已区分历史 `blocked_backend_capability` 与当前 `ready_conductance_transport`。当前能力仍只代表工程 transport，不打开细胞 transfer、声学剂量或生物学验证。
+
+当前源码的 target coverage 复核仍只允许 representative engineering controls，path isolation 11/11 通过。该结果排除了路线串线和隐式多目标覆盖，不能支持完整声场、细胞作用或疗效结论。
+
+最终协调审计 `coordination_audit_179/receipt.json` 通过，三个窗口、manifest 哈希和当前 smoke contract 一致。
+
+README 与 MODEL_CARD 已区分历史 cycle-16 目标回归和当前完整 unit 回归，避免把 2,660 项历史通过写成当前全库通过。该纠偏不改变工程或科学去留。
+
+`coordination_audit_180/receipt.json` 作为本轮文档纠偏后的协调指针通过，三个窗口均保持原边界。
+
+cycle-128 当前源码工程读出已封存。固定图、双向符号和 synthetic boundary 通过，但机制反例显示两个不同参数集合在预声明四项 Lat_E 读出下不可辨识。该结果是继续实验设计的决定性阴性证据，不是疾病机制或 TUS 疗效证据。
+
+cycle-128 多 seed 竞争矩阵进一步显示候选机制具有不同工程方向，但仍不能从计算 seed 推断动物效应。SCA 机制继续 Revise/hypothesis-only，参数优化不晋级为拟合。
+
+`coordination_audit_182/receipt.json` 通过，cycle-128 归档没有改变三窗口边界。
+
+DN-TUS 选择性审计现已 fail-closed 处理缺失历史结果包，状态为 `blocked_missing_historical_results`。协议资产解析和细胞通道选择性表可用，paired network effect 仍未执行，不能作阴性生物学解释。
+
+`coordination_audit_183/receipt.json` 通过，选择性审计修复没有改变三窗口边界。
+
+## cycle-129 当前 adapter provenance 复核
+
+实际机制协议的 runtime→adapter 收据已修复为 `status=ready_conductance_transport`、`source_status=blocked_hypothesis_only`、`source_evidence_level=hypothesis_only`。此前 `source_status=unknown` 的失败尝试保留在 `cycle_129/adapter_provenance_current_01/FAILED_ATTEMPT_source_status_unknown.md`。该修改只补足协议状态传递，没有引入真实压力、温升、细胞响应、SCA 亚型或动物数据。
+
+本轮相关测试为 `73 passed`，实际协议收据和哈希位于 `cycle_129/adapter_provenance_current_01/`。工程 transport 继续 Keep，hypothesis-only source 继续 blocked，SCA/TUS 生物学结论和剂量/疗效结论均未开放。
+
+最新三窗口协调收据为 `multi_window/coordination_audit_185/receipt.json`，三个窗口均通过，历史 3 项 TUS fraction mismatch 仍标记为 stale artifact。该收据只证明 provenance 和边界一致性。
+
+adapter 审计脚本已与当前 ready conductance transport backend 对齐。两次独立脚本审计均通过，协议来源状态仍 fail-closed 为 `blocked_hypothesis_only / hypothesis_only`。这只是工程审计脚本纠偏，不是生物学或治疗验证。
+
+在 adapter 审计脚本收口后再次运行的最新协调收据为 `multi_window/coordination_audit_186/receipt.json`，三个窗口均通过，历史 fraction mismatch 仍仅作 stale artifact 记录。
+
+cycle-129 组合工程回归最终为 `368 passed`，覆盖多通道递送、四态交换、TUS 路线和选择性审计。该收据不改变 `SCA_unspecified`、`real_samples=0`、`animal_count=0` 或 `biological_validation=false`。
+
+## cycle-130 目标完成审计
+
+当前目标仍未达到科学完成条件。工程网络、conductance transport、native multi-channel replay 和四态输入交换已有收据，组合回归为 368 passed。由于 `real_samples=0`、`animal_count=0`、无亚型匹配病鼠资料、无绝对声学和温升标定，当前不能宣布 SCA 机制、TUS 疗效、治疗剂量或行为闭环成立。
+
+cycle-130 增加了 native conductance 与独立参考积分器的三通道多步复核，6 项通过。组合工程回归更新为 369 passed。该数值一致性证据仍不替代真实 LCN 电生理、SCA 病鼠数据或声学/温升标定。
+
+cycle-130 当前组合回归为 370 passed，额外覆盖 Euler conductance solver 与独立参考积分器。仍不能替代真实 LCN 生理、SCA 亚型资料或 TUS 声学/温升/细胞校准。
+
+3 个独立计算 seed 的 exponential/Euler native-reference 复算全部通过，最大绝对误差为 2.84e-14 mV。该结果仍是数学/工程证据，不是生物学验证。
+
+最新三窗口协调收据已更新为 `multi_window/coordination_audit_187/receipt.json`，三个窗口均通过，历史 fraction mismatch 仍保持 stale artifact 标记。
+
+cycle-130 TUS 路径隔离审计和独立 source-hash recheck 均通过。该审计确认旧 signed-current、synthetic conductance、ready conductance adapter 和 thermal blocked contract 没有串线，不能解释为真实 TUS 作用或疗效。
+
+最新协调收据为 `multi_window/coordination_audit_188/receipt.json`，三个窗口均通过，历史 3 项 fraction mismatch 继续保留为 stale artifact。
+
+cycle-130 当前工程状态汇总已生成，列出各模块去留和证据边界。科学完成仍为 false，所有真实数据缺口和失败记录均保留。
+
+cycle-130 生成 22 项交付物索引，逐项区分工程完成、部分完成、阻断和仅工程输出。当前科学完成声明仍不允许。
+
+边界扫描允许健康对照使用 `healthy` 标签，同时继续禁止 D/U 条件激活具体 SCA 亚型。修正后的 cycle-130 扫描通过，原误报记录未删除。
+
+## cycle-131 当前一致性收口（2026-12-30 00:43 UTC）
+
+三窗口对 cycle-130 当前状态做了只读复核。窗口一、二、三的 cycle-131 交接均存在，manifest 哈希一致，窗口级收据分别为 `PASS_WITH_LIMITATION`、`passed=true` 和 `PASS_WITH_LIMITATION`。主协调收据 `multi_window/coordination_audit_189_cycle131_corrected/receipt.json` 通过，且 `scientific_claims_unlocked=false`。
+
+附件任务书已放在独立工作树根目录，任务书明确其目录、接口和测试名是目标设计，要求不虚构现有实现。原始证据报告明确真实动物数据为零且不是疗效评价。本轮没有新增真实数据、SCA 亚型、绝对声压、温升、细胞 transfer 或行为数据。
+
+保留的审计器失败记录不属于模型失败：初次一致性收据的布尔类型判定错误、任务书关键词匹配错误和主协调对窗口收据 schema 的错误假设均已记录，并由 cycle-131 修正版复核通过。当前去留不变：固定 scaffold Keep（工程基线）；Golgi Revise/blocked；PC→LCN Revise/hypothesis-only；SCA subtype Stop；direct/sensory/off-focus/sham Keep（工程路线）；thermal Revise/blocked；TUS 剂量/疗效 Stop；行为闭环 Rebuild。
+
+## cycle-132 任务书逐项审计（2026-12-30 00:53 UTC）
+
+附件任务书的 Phase 0–7 已按当前实际路径完成机器可核对审计，最终收据为 `cycle_132/taskbook_requirement_audit_03/receipt.json`，`passed=true`。该 `passed` 只表示证据路径存在且阶段状态已明确，不能表示所有科学阶段完成。
+
+当前实际状态为：Phase 0 工程完成，Phase 1–2 工程完成但校准/声学阻断，Phase 3 hypothesis-only blocked，Phase 4 数据阻断，Phase 5 工程交换完成但生物归因阻断，Phase 6 接口级完成，Phase 7 工程完成但科学未完成。所有阻断条件和恢复条件已写入 `docs/TUS_EXECUTION_COMPLETION_AUDIT_20261230.md`。
+
+cycle-132 还对实际声学源码路径做了最小导入复核，收据见 `cycle_132/acoustic_module_import_check_01/receipt.json`。该结果确认 `dn_sca_tus.acoustics` 与 `acoustics3d` 工程入口存在并可在 canonical Python 3.10.12 下导入，仍不代表声学标定或生物学验证。
+
+cycle-132 还完成 22 项最终交付物路径审计，收据见 `cycle_132/deliverable_completeness_audit_01/receipt.json`。所有索引路径均存在，但 10 项仍为 partial，1 项 blocked，1 项为 engineering_only。路径完整性没有打开任何生物学验证门。
+
+cycle-133 对连续电导 adapter、native 多通道递送、五路线目录和 thermal fail-closed 做了聚焦回归，共 `26 passed`。该结果只复核工程合同，未打开任何生物学、声学剂量或疗效结论。
+
+cycle-134 最终状态锁定已通过，收据见 `cycle_134/final_state_lock_02/receipt.json`。当前工程指针、哈希、窗口交接和测试状态一致，原始仓库仍只读。该锁定不表示科学完成，所有真实数据门仍保持关闭。
+
+cycle-135 对 PC-loss 竞争模型、三类 LCN 独立因子、TUS 双向 transfer 和四状态机制接口完成 43 项聚焦测试，全部通过。该结果只证明代码合同和 fail-closed 行为，PC-loss 仍是 hypothesis-only，TUS transfer 仍缺真实细胞和声学标定。
+
+cycle-136 合成机制轴探针实际生成了三个独立 PC-loss 假设和三类 LCN 的正/负 TUS transfer，收据通过。输出全部标记为 synthetic engineering，不能用于选择 SCA 机制或宣称 TUS 疗效。
+
+## cycle-137 TUS 任务书再验收（2026-12-30 01:06 UTC）
+
+在 canonical Python 3.10.12 下运行 TUS 重构关键路径的独立聚焦回归，共 **101 passed**。收据、独立契约审计和源码哈希位于 `research/full_network_rebuild_20261219/cycle_137/tus_taskbook_reacceptance_01/`。
+
+| 模块 | 当前决定 | 依据 |
+|---|---|---|
+| conductance-LIF ABI | Keep | 逐 GID 连续电导递送和 native/reference 回归通过 |
+| CellTypeTransfer 兼容层 | Keep with boundary | legacy signed-current 可回归，禁止与新 conductance binding 混用 |
+| 三类 LCN response interface | Revise / hypothesis-only | 独立 packet 和状态存在，真实细胞响应面缺失 |
+| direct/sensory/off-focus/sham routes | Keep as engineering routes | 路线目标和 coverage ledger 通过，sensory/off-focus 仍 representative-only |
+| thermal route | Stop / blocked | 无温升轨迹、热标定和细胞热响应面，未进 manifest |
+| SCA PC-loss axis | Revise / hypothesis-only | 三个独立因子可运行，未获得亚型和动物级 PC-evoked IPSC |
+| calibrated prediction | 暂缓 | 声学标定、transfer surface 和独立留出均缺失 |
+
+101 项测试是工程合同证据，不能支持 SCA 病理机制、TUS 细胞方向、治疗剂量、疗效或行为改善结论。全局状态仍为 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false` 和 `scientific_completion=false`。
+
+当前最高优先级是取得亚型/年龄匹配资料、同制备 PC-evoked IPSC/local IPSC/MF-EPSC/F-I/自发放电、绝对声压/个体 3-D 场/温升/active auditory sham，并在模型结构和评价规则冻结后按动物级独立留出拟合 response surface。
+
+## cycle-137 当前冻结哈希纠偏（2026-12-30 01:25 UTC）
+
+完整单元回归原始结果为 `3334 passed, 44 failed, 14 errors`。直接涉及当前 TUS 冻结的失败来自 stale source/evidence hashes。复核后只刷新当前 cycle-102 freeze manifest 和 cycle-105 current requirement matrix 的哈希与时间戳，历史冻结保持原样并继续用于 drift 检查。
+
+修复后 TUS focused suite 加当前冻结/矩阵检查为 **105 passed**，收据为 `cycle_137/tus_taskbook_reacceptance_02/receipt.json`。这只修复 provenance 一致性，没有改变任何模型动力学、输入、参数、连接或科学边界。完整回归剩余失败/错误主要由缺失历史开放数据、旧只读权限快照和未随当前工作树提供的资料造成，原始日志保留在 `cycle_137/full_unit_regression_01/`。
+
+## cycle-138 状态所有权复核（2026-12-30 01:36 UTC）
+
+本轮处理了一个工程级但影响可复现性的缺口。新增 `MechanismStateBank`，通过 `(run_id, neuron_id, mechanism_id)` 唯一键管理可变机制状态，并对重复注册、空键、缺失状态、逐状态步进、重置和深复制检查点提供 fail-closed 行为。`CellConductanceWaveform` 的 NumPy 数组现在在构造时复制并设为只读，避免波形在 adapter 绑定或收据生成后被原位改写。
+
+| 模块 | 决定 | 当前边界 |
+|---|---|---|
+| 机制状态登记器 | Keep as engineering contract | 已有单元测试和独立复算，尚未证明生物学参数 |
+| waveform 值对象 | Keep | 数学形状、时间和不可变性检查通过 |
+| 动态逐 GID 机制产生器 | 暂缓 | 当前 runtime 仍按细胞类型预计算值波形，尚未接入 state bank |
+| SCA PC-loss 机制 | Revise / hypothesis-only | 没有亚型、年龄匹配和病鼠 LCN 数据 |
+| TUS transfer 与剂量 | 暂缓 / blocked | 没有绝对声压、温升、细胞 response surface 和独立留出 |
+
+cycle-138 聚焦回归为 `94 passed`，独立子集为 `29 passed`，当前 13 项工程冻结资产全部匹配。该证据只支持工程状态，不打开任何 SCA、TUS 或行为科学结论。
+
+cycle-138 文档落盘后，`multi_window/coordination_audit_190/receipt.json` 通过，窗口一、二、三均为 true，manifest SHA-256 未变。协调审计只确认交接、哈希和边界一致，不改变各窗口 Keep/Revise/blocked 决定。
+
+cycle-138 还在 runtime receipt 中显式登记当前状态范围为 `precomputed_cell_type_waveform`，逐神经元登记器为 `not_connected`。该声明是防止过度解释的边界修复，不是逐细胞生物学验证。
+
+状态范围声明更新后，`multi_window/coordination_audit_191/receipt.json` 再次通过。该审计仍只确认多窗口交接一致性。
+
+cycle-138 静态状态审查确认当前 transport 对逐 GID 是复制值矩阵，native backend 维护逐 GID 膜状态，但隐藏的机制 producer state 尚未逐 GID 化。该项被列为后续工程风险，不能通过状态登记器 API 的存在推断已完成动态细胞级机制。
+
+cycle-138 最终一致性收据确认：当前分支为 `codex/full-network-rebuild-20261219`，manifest SHA-256 为 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`，13 项当前冻结资产匹配，三个窗口通过，`scientific_claims_unlocked=false`。模块决定仍为状态登记器 Keep、动态逐 GID producer 暂缓、PC-loss Revise/hypothesis-only、TUS calibrated transfer 暂缓/blocked、thermal Stop/blocked、行为闭环 Rebuild。
+
+cycle-138 任务书生命周期接口已补齐。`MechanismStateBank` 现在同时提供 `initialize/advance/reset/snapshot/restore`，并保留 `create/step` 兼容入口。95 项聚焦回归和 30 项独立子集通过，仍属于工程合同。动态逐 GID producer 尚未接入，不得解释为细胞级机制验证。
+
+生命周期接口更新后，`multi_window/coordination_audit_193/receipt.json` 通过。该协调检查未改变 SCA、TUS 或行为证据等级。
+
+三类 LCN 目标和三种机制的 9 个状态实例已加入独立性契约测试，确认一个状态推进不会改变其他目标或机制。该结果支持状态登记器的工程 Keep，不支持三类细胞的生物学响应差异已被验证。
+
+三类 LCN 状态独立性更新后的 `multi_window/coordination_audit_194/receipt.json` 通过，未改变任何窗口科学边界。
+
+cycle-139 任务书生命周期再审计通过，收据位于 `cycle_139/taskbook_lifecycle_reaudit_01/receipt.json`。它只证明当前实施接口和测试覆盖已同步，不提升三类 LCN transfer、SCA 病理或 TUS 生物学证据等级。
+
+cycle-139 文档更新后的协调审计 `coordination_audit_195/receipt.json` 通过，cycle-138 最终一致性收据已同步。所有科学边界仍保持关闭。
+
+cycle-139 full-network smoke 在状态接口更新后通过。固定图和后端规模未漂移，四条件行为接口仍明确缺测。该结果只支持工程回归，不支持 SCA 或 TUS 生物学效果。
+
+full-network smoke 后的 `coordination_audit_196/receipt.json` 通过，窗口交接和 manifest 哈希未变。
+
+`CURRENT_ENGINEERING_STATUS_zh.md` 已补充 cycle-138/139 的状态登记、任务书再审计和 full-network smoke 指针，旧 cycle-130 结论仍保留。
+
+cycle-139 动物级留出与 EPSC/IPSC replay 接口聚焦复核为 544 passed。它证明 split、holdout、provenance 和 common-clock contracts 没有被近期状态修复破坏，不能证明存在真实独立动物留出或已完成机制校准。
+
+animal-level interface recheck 后的 `coordination_audit_198/receipt.json` 通过，三窗口和 manifest 哈希未变。
+
+cycle-139 机制交换与 EPSC/IPSC replay 聚焦回归为 381 passed。它支持工程接口 Keep，不能把 DD/UD/DU/UU 的合成差异写成真实机制贡献或因果归因。
+
+机制交换复核后的 `coordination_audit_199/receipt.json` 通过，三窗口和 manifest 哈希保持一致。
+
+cycle-139 TUS 路线和声学准入聚焦复核为 87 passed。它确认 route isolation 和 fail-closed calibration gate，不能支持实际声压、温升、细胞转移或疗效结论。
+
+TUS 路线/声学复核后的 `coordination_audit_200/receipt.json` 通过，三窗口和 manifest 哈希未变。
+
+cycle-139 架构/Golgi 聚焦复核为 330 passed。固定图和连接合同保持稳定，Golgi 上游缺失参数仍被阻断，未自动补入 Granule/MF→Golgi 连接。
+
+架构/Golgi 复核后的 `coordination_audit_201/receipt.json` 通过，三窗口和 manifest 哈希未变。
+
+## cycle-140 最终一致性复核（2026-12-30 02:17 UTC）
+
+cycle-140 修复了一个当前测试指针问题。`test_dn_tus_preregistration.py` 现在指向 cycle-138 生成且独立复核通过的 `freeze_manifest_current_20261230.json`。历史 cycle-102 冻结没有被覆盖，仍用于历史 drift 审计。
+
+TUS 核心聚焦回归在修复后为 334 passed、0 failed、13 warnings，独立 preregistration 复核为 2 passed。全量回归的 3347 passed、42 failed、14 errors、13 warnings 仍完整保留。失败分类显示缺失的历史开放数据、旧 provenance 和权限快照是主要原因。全量回归不是 TUS 生物学准入门。
+
+三窗口协调审计 `research/full_network_rebuild_20261219/multi_window/coordination_audit_202/receipt.json` 通过。当前 manifest SHA-256 为 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`。
+
+当前模块决定保持不变
+
+- 固定 reduced scaffold 作为工程基线，Keep
+- conductance-LIF 和 legacy CellTypeTransfer，Keep with explicit boundary
+- 三类 LCN response models，Revise、hypothesis_only、blocked
+- PC-loss SCA 轴，Revise、hypothesis_only
+- direct、sensory、off-focus、sham 工程路线，Keep as engineering routes
+- thermal route，Stop、blocked
+- calibrated TUS prediction，暂缓、blocked
+- behavior loop，Rebuild、data blocked
+
+全局边界保持 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false` 和 `scientific_completion=false`。没有任何工程测试将科学主张解锁。
+
+## cycle-141 逐 GID 状态路径审计（2026-12-30 02:33 UTC）
+
+cycle-141 将状态登记器接入可选的逐 GID conductance packet。每个 GID 对三个机制拥有独立状态，重复键、缺少 run id、非法 tau 和不匹配机制集合均 fail-closed。默认 canonical 路径不传 state bank，因此保持原有 cell-type waveform 行为。
+
+TUS 聚焦回归为 338 passed、0 failed、13 warnings，独立复核为 22 passed。当前冻结文件为 `research/full_network_rebuild_20261219/cycle_141/per_gid_state_path_01/freeze_manifest_current_20261230_cycle141.json`，共 15 项资产，验证通过。cycle-138 当前冻结和更早冻结保持历史记录，不被覆盖。
+
+模块决定更新如下
+
+- 机制状态登记器，Keep as engineering contract
+- 可选逐 GID stateful transport，Keep as engineering-only optional path
+- 默认 cell-type waveform producer，Keep with explicit boundary
+- 动态由声学场驱动的逐 GID mechanism producer，暂缓
+- SCA PC-loss 轴，Revise、hypothesis-only
+- TUS calibrated transfer，暂缓、blocked
+- thermal route，Stop、blocked
+- 行为闭环，Rebuild、data blocked
+
+全局科学边界没有变化。
+
+### cycle-141 全量回归结果
+
+逐 GID 状态路径加入后的全量回归为 3352 passed、41 failed、14 errors、13 warnings。53 项失败或错误来自历史开放数据和资料包不可用，2 项来自旧 provenance 漂移，未发现当前 TUS 核心失败。该结果只支持工程兼容性和失败可追溯性，不打开生物学验证。
+
+## cycle-141 最终一致性核对（2026-12-30 02:55 UTC）
+
+cycle-141 的独立复核数量已按 `per_gid_state_path_01/receipt.json` 更正为 22 passed。最终只读核对通过 `py_compile`、`git diff --check`、33 项状态/adapter/runner 聚焦测试、15/15 freeze asset hashes 和 14/14 receipt pins。`SHA256SUMS` 的自引用条目按设计排除，其余 5/5 条目通过。完整记录见 `cycle_141/per_gid_state_path_01/final_verification_01/receipt.json`。
+
+新增 response-surface 接入门文档 `docs/DN_LCN_RESPONSE_SURFACE_CALIBRATION_GATE_20261230.md`。它只规定未来真实数据如何进入三类 LCN response surface，不填入任何代理参数。三个模板仍为空，`blocked_missing_dn_cell_data` 保持有效。
+
+模块决定不变：固定 scaffold Keep（工程基线），conductance-LIF Keep with boundary，三类 LCN response model Revise/hypothesis-only/blocked，PC→LCN SCA 轴 Revise/hypothesis-only，四条 canonical TUS routes Keep as engineering routes，thermal Stop/blocked，calibrated TUS 暂缓/blocked，行为闭环 Rebuild/data blocked。全局 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`、`scientific_completion=false` 不变。
+
+补充模板门测试后，扩展聚焦套件为 67 passed，其中真实仓库三类 response-surface 模板门为 6 passed。三类 CSV 仍为零数据、`template_only` 和 `blocked_missing_dn_cell_data`，没有引入合成参数。
+
+新增目标要求覆盖审计 `docs/GOAL_REQUIREMENT_COVERAGE_AUDIT_20261230.md`。该文件把每项优先级映射到当前代码和收据，并明确剩余阻断条件。它没有改变任何模块决定或全局科学边界。
+
+严格 DN-TUS readiness gate 的当前实测状态为 `blocked`，`formal_candidate_ready=false`。三类 Tier-A response surface 均为 0 点，且声学、双向机制、感觉混杂、偏焦和独立验证门均未通过。该结果直接支持继续保持 calibrated TUS 暂缓，不支持把 hypothesis-only 资产升级为正式模型。
+
+严格 readiness gate 还记录了一个保留的工程反例：合成 paired smoke 的 sensory-only 平均效应为 6.72 Hz，高于 direct-only 的 4.70 Hz，比例约 1.43。该结果不是动物效应，但足以阻止 direct-LCN 机制优先归因，正式候选仍保持 blocked。
+
+readiness gate 的来源绝对路径已在当前工作树内重绑。原始 gate 文件先行保留，三份源报告复制后逐字节复核一致，严格 readiness recheck 仍为 blocked。该修复消除了对原始仓库路径的运行时依赖，但不改变任何科学结论。
+
+gate provenance rebind 后扩展最终套件为 75 passed。严格 readiness 仍为 blocked，formal candidate 未注册，三类 Tier-A response surface 仍为零点。
+
+
+## cycle-142 参数层运行入口对照审计（2026-12-30T03:24:31.733798+00:00）
+
+本轮只读审计核对 `models/mainline/normal_v2.yaml`、`models/mainline/normal_v2_parameters.json` 与 `src/dn_sca_tus/full_network/backend/neural_parameters.json` 的运行入口、schema、哈希和源码引用边界。审计结果为 **13/13 passed**，新增单元测试为 **1 passed**。
+
+- full-network manifest SHA-256 保持 `0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5`。
+- backend 参数哈希与 manifest `default_parameters_sha256` 一致。
+- legacy 参数资产与 full-network backend 参数资产为不同文件、不同 schema、不同入口。
+- benchmark/scaffold 入口引用 legacy 参数文件，full-network backend 入口读取 backend 参数文件。
+- 没有发现 full-network 代码反向导入 legacy 参数文件，也没有发现 benchmark 代码导入 backend 参数文件。
+- 没有修改任何参数、manifest、runner、疾病 profile 或 TUS 核心模块。
+
+收据位于 `research/full_network_rebuild_20261219/cycle_142/parameter_layer_provenance_01/`。本轮只证明 provenance 和运行入口隔离，不支持健康生理、SCA 机制、TUS 剂量、疗效或行为结论。
+
+模块决定保持不变。固定 reduced scaffold 和 full-network backend 参数层 **Keep as engineering contract**，legacy normal-v2 参数层 **Keep as separate legacy contract**，参数合并 **Stop**，真实生理校准 **暂缓**。全局边界仍为 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`、`scientific_completion=false`。
+
+
+### cycle-142 post-audit recheck (2026-12-30T03:29:53.642505+00:00)
+
+- 参数层审计单元测试：`1 passed`。
+- 相关 manifest、route、mechanism profile 和 runner focused suite：`43 passed`。
+- 严格 DN-TUS readiness recheck 返回 `rc=1`，状态 `blocked`，`formal_candidate_ready=false`。三类 Tier-A response surface 均为 0 个合格点。
+- readiness 阻断项继续包括声学靶向、三类 DN 直接响应、增强/抑制机制、感觉混杂、off-focus 和独立验证。
+- 该失败是预期的 fail-closed 结果，不能改写为测试故障或生物学阴性结果。
+
+收据已更新至 `research/full_network_rebuild_20261219/cycle_142/parameter_layer_provenance_01/receipt.json`，并包含输入哈希、focused suite 和 readiness recheck 的输出哈希。
+
+
+### cycle-142 runtime parameter-entry probe (2026-12-30T03:32:14.782295+00:00)
+
+只加载两个运行入口而不运行网络仿真。legacy `PhysiologyAssets.normal_v2()` 成功读取 `models/mainline/normal_v2.yaml` 和 `models/mainline/normal_v2_parameters.json`。full-network `NeuralCircuit` 成功实例化 22 个 population、2,576 个单元和 50 条 pathway，backend 参数哈希再次与 manifest pin 一致。
+
+探针中的两次 API 假设错误已保留在 `cycle_142/parameter_layer_provenance_01/FAILED_ATTEMPT_runtime_path_assertion.md`，修正后运行通过。失败来自探针路径和非公开属性假设，没有修改模型或参数，也没有生成生物学结果。
+
+
+## 附件指令与用户请求的边界
+
+本轮将用户在消息中提出的请求作为授权范围。根目录的 `TUS模块重构_Codex执行提示词.md` 仅作为实施规范和验收条件，`SCA_LCN_TUS_原始证据审计与模型重构报告.md` 仅作为证据审计材料。两份附件中的目录、函数、参数和测试名均未被当作既有代码事实，只有在当前工作树中实际核对到的内容才进入实现或收据。附件中的科学判断也没有替代独立复核，尤其没有解除 `SCA_unspecified`、`real_samples=0` 或 readiness blocked 边界。
+
+## cycle-143 独立代码审查结论（2026-12-30 UTC）
+
+本轮对已完成 TUS 重构执行了独立代码、数学和路由验证，未修改生产代码。原生 conductance-LIF 单步合成解析真值通过，三类电导均为 `0.0 mV` 绝对误差，聚焦工程回归为 `71 passed`。独立机制 trace 显示默认 `dt_ms=1.0` 的显式 Euler 在 `tau=8 ms` 阶跃 fixture 上最大误差 `0.0242705254`，默认机制 producer 的作用域仍是 cell-type waveform，逐 GID state bank 仅在显式参数下连接。generic synthetic gain 仍需额外显式 opt-in 约束。
+
+当前工程结论为 **PARTIAL_ENGINEERING**。严格 readiness 仍为 `blocked`，`formal_candidate_ready=false`。声学靶向、三类 LCN 真实响应、增强/抑制机制、感觉混杂、off-focus 和独立验证未通过。全局边界保持 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`、`scientific_completion=false`。完整审查报告位于 `research/full_network_rebuild_20261219/cycle_143/independent_code_review_01/independent_code_review_report_zh.md`。
+
+## cycle-143 三窗口交接 provenance 补充
+
+主窗口只读比对了 cycle-131 三个窗口交接文件。三者的科学边界一致，没有窗口声明解锁 SCA、TUS 或行为结论。窗口一包含当前 manifest SHA-256，窗口二和窗口三只声明与 manifest/coordination receipt 一致，交接文本未包含具体哈希。因此该项标为 provenance `PARTIAL`，而不是三窗口 strict all-pass。历史交接文件未被改写。后续交接必须在文件内写出 exact manifest SHA-256 和输入哈希。
+
+## cycle-143 readiness 当前重核
+
+当前 canonical readiness CLI 重核返回预期 `rc=1`，严格状态仍为 `blocked`，`formal_candidate_ready=false`。重核 gates 和 blockers 与初始快照完全一致。快照的 `as_of_date=2026-07-17` 是历史业务日期，不能作为本轮实验日期。该日期字段和当前文件生成时间已经分开记录，未用当前生成时间替代业务日期。
+
+## cycle-143 时钟边界补充
+
+当前 manifest 和 `FullNetworkRunner` 默认 `dt=0.1 ms`，standalone mechanism runtime 默认 `dt=1.0 ms`。独立探针因此把 Euler 风险限定为 mechanism producer 默认入口和潜在时钟脱节风险，而不是声称 full-network runner 默认 1 ms。正式验收需增加 runner/producer dt identity assertion。
+
+## cycle-143 路线边界探针
+
+当前 manifest/TUS declaration-only boundary 的独立探针 7/7 通过。thermal 仍未注册，direct/sensory/off-focus 目标集合一致，非 sham transfer 仍输出零电流/零电导。这不能升级为 calibrated transfer 或生物学验证。
+
+## cycle-143 事件时序独立复核
+
+独立周期积分覆盖 24 个 PRF/duty/刺激窗口案例，全部与 `pulse_overlap_fraction` 一致。该结果仅支持工程时序合同，不改变声学校准和生物学验证 blocked 边界。
+
+## cycle-143 generic gain gate 实测补充
+
+实际 1 ms synthetic probe 证实未标定的非零 generic gain 可以运行，但 receipt 保持 synthetic、`pressure_calibrated=false` 和 `biological_validation=false`。该路径应增加显式 synthetic opt-in，当前不得用于正式剂量或疗效推断。
+
+## cycle-143 signed-current gate 补充
+
+独立 API probe 证实 pending 非零 signed current 被拒绝，synthetic 路径可运行但不解锁生物学，cell_response 无校准时被拒绝。该门控边界保持有效。
+
+## cycle-143 声场先验单位复核
+
+当前实测声场 receipt 的 SHA-256 与源码 pin 一致，单位仍是 `mV output`，没有 mV→Pa 转换。该资产继续只能作为工程先验，不能写成绝对声学剂量。
+
+## cycle-143 native solver 交叉核对
+
+Euler 与 exponential_midpoint native C 单步公式均通过独立解析 oracle，fast/K/GABA 六项误差均为 `0.0 mV`。该工程结果与 mechanism runtime 的显式 Euler 风险分开记录。
+
+## cycle-143 per-GID state bank 补充
+
+可选 per-GID state bank 的独立隔离、重复注册、scoped reset 和 restore 检查通过。该路径仍是 engineering-only optional transport，默认机制 producer 没有因此升级为逐神经元生物模型。
+
+## cycle-143 adapter state path 补充
+
+最小 binding/packet probe 证实可选 per-GID state bank 已贯通 adapter，12 个 GID-机制状态正确注册。该工程路径不等于默认 producer 已逐神经元化，也不提供生物学校准。
+
+## cycle-143 runner state path 补充
+
+runner 实际接线 probe 证实 state bank 必须与显式 conductance binding 一起传入，显式路径可完成 native delivery 并写入 connected receipt。默认路径不会隐式启用逐 GID state bank。
+
+## cycle-143 复现材料
+
+独立审查目录新增 `REPRODUCE.md`，所有命令、预期 fail-closed 状态和 synthetic-only 边界均已集中记录。
+
+## cycle-143 focused suite final rerun
+
+审查材料更新后 focused suite 仍为 71 passed，工程回归没有漂移。该结果不改变 `PARTIAL_ENGINEERING` 和生物学验证 blocked 边界。
+
+## cycle-143 最终审查索引
+
+独立审查目录新增 `FINAL_REVIEW_INDEX.md`，集中指向报告、验收矩阵、收据、重现说明和关键 probe。
+
+## cycle-143 行为边界补充
+
+无行为数据时 runner 明确保持 incomplete/not_collected，未生成有效步数或行为效应，行为闭环继续 Rebuild/data blocked。
+
+## cycle-143 数据解锁清单
+
+新增 `docs/CYCLE143_DATA_UNLOCK_CHECKLIST.md`，明确恢复正式校准所需的最小证据顺序和每个 gate 的通过/否定条件。当前 readiness 和科学边界不变。
+
+## cycle-144 独立代码审查补充（2026-12-30 UTC）
+
+新增只读审查目录 `cycle_144/independent_code_review_02/`。独立探针发现 `mechanistic_runtime._first_order_trace` 在允许的 `dt=20 ms, tau=1 ms` synthetic 反例下产生 `[20, 0, 6860]`，状态越出 `[0,1]`，该公共 API 的数值稳定性列为 P1 FAIL。AST 调查未发现 `build_mechanistic_runtime_plan` 在定义文件之外的生产调用者，当前只能证明显式 binding transport 可选接入，不能证明默认网络入口自动执行机制 runtime。低层 `FullNetworkRunner.run` 仍允许无 `synthetic_opt_in` 的非零 generic gain，列为 P1 PARTIAL。adapter 对 producer/runner 时钟不一致的拒绝测试通过。工程结论继续为 `PARTIAL_ENGINEERING`，生物学验证继续 `BLOCKED`，`SCA_unspecified`、`real_samples=0`、`animal_count=0`、`formal_candidate_ready=false` 不变。
+
+证据：`research/full_network_rebuild_20261219/cycle_144/independent_code_review_02/independent_code_review_report_zh.md`、`independent_boundary_probes.json`、`acceptance_matrix.csv`、`receipt.json`。
+
+## cycle-144 事实更正（2026-12-30 UTC）
+
+追加扫描后确认 `legacy_runtime/run_batch_tus.py:1184-1201` 是 `build_mechanistic_runtime_plan` 的显式调用者。此前“没有生产调用者”的表述过宽，已在 cycle-144 报告和探针中更正。准确边界是：旧 NEST 批处理入口存在机制计划接线，canonical `FullNetworkRunner` 入口没有自动从协议构造机制计划，只接受外部 `conductance_binding`。该更正不改变 Euler 稳定性、generic gain 权限、声学标定和生物学 blocked 结论。
+
+## cycle-144 旧 NEST 默认时钟补充
+
+`legacy_runtime/run_batch_tus.py:309` 的默认 `mechanistic_dt_ms=1.0 ms` 与当前直接通道资产 `onset_tau_ms=8.0 ms` 相比，独立 Euler/指数真值计算在 8 个阶跃的最大误差为 `0.0242705254`。因此 P1 数值风险覆盖旧批处理默认配置，不仅存在于极端输入。
+
+## cycle-144 旧 NEST receptor 合同复核
+
+独立静态 probe 对 `eglif_cond_alpha_multisyn_ca_dn_tus.nestml` 的三个连续 nS 输入、`g(E-V)` 方程、膜电位方程接入、runner receptor 1/2/3 以及 port 0 排除执行 9 项检查，全部通过。该结果支持旧 NEST 的工程电导接线，不改变声学和生物学验证 blocked 状态。
+
+## cycle-144 EPSC/IPSC replay contract
+
+在 canonical wrapper 下运行 `test_synaptic_replay.py`、`test_synaptic_timing.py` 和 `test_full_network_synaptic.py`，26 项全部通过。结果支持共同时间轴、方向、身份、钳制质量、D_TUS 保护和显式 synthetic superposition 合同。该结果不把 EPSC 映射为 MF 或 IPSC 映射为 PC，也不提供真实动物数据。
+
+## cycle-144 animal-level holdout access gates
+
+公开邻近数据、投射身份、亚型身份和钳制质量边界测试共 27 项通过。该结果支持 public-neighbor metadata-only、animal identity sidecar、clamp quality 和 holdout provenance 的工程门控，`real_samples=0` 保持不变。
+
+## cycle-144 exchange identity continuation
+
+DD/UD/DU/UU exchange identity、contrast math 和动物级 holdout access 相关测试 133 项全部通过。结果只支持数据身份和工程对照合同，不能将 synthetic exchange 解释为机制贡献。
+
+## cycle-145 生产修复验收（2026-12-30 UTC）
+
+本轮在用户明确授权后修改生产代码，范围限定为 cycle-144 已确认的 P1 缺陷。`_first_order_trace` 已从显式 Euler 改为一阶指数精确更新，三个机制状态类也改用稳定的一阶更新。独立粗步长反例不再越出状态域或产生交替发散。`FullNetworkRunner` 现在要求非零 generic `tus_gain_nS_per_pa` 显式传入 `synthetic_opt_in=True`，默认路径 fail-closed。显式 opt-in 仍只表示工程合成夹具，不是压力标定、细胞 transfer 或治疗剂量。
+
+聚焦单元套件为 **2748 passed, 13 warnings**，冻结和窗口几何套件为 **80 passed**，`compileall` 和 `git diff --check` 均通过。旧 readiness regression 的单项哈希失败保留为历史证据漂移，未修改历史 readiness 文件。cycle-145 修复收据和 before/after 哈希位于 `research/full_network_rebuild_20261219/cycle-145/production_fix/production_repair_receipt.json`。
+
+工程验收结论仍为 **PARTIAL_ENGINEERING**。fixed scaffold 与 conductance-LIF 工程基线 Keep，mechanistic runtime 数值稳定性 Revise 后通过工程验收，generic synthetic gain gate Revise 后通过工程验收。真实 SCA 亚型、病鼠外侧核数据、三类 LCN TUS response surface、绝对声压和温升、direct/sensory/off-focus 可辨识性、动物级独立留出和行为闭环仍为暂缓或 blocked。没有任何真实疾病机制或 TUS 疗效被本轮验证。
+
+### canonical 机制计划接线的保留问题
+
+cycle-145 复核确认旧 NEST 批处理入口存在显式 `build_mechanistic_runtime_plan` 调用，canonical `FullNetworkRunner` 仍要求调用方提供 `conductance_binding`。本轮没有将 hypothesis-only 协议自动接入 canonical runner。该决定避免把未标定机制默认写入全网路径，但也意味着 canonical 自动机制编排仍为 **Revise/暂缓**，需要单独的时钟身份、协议来源和证据权限设计。
+
+## cycle-146 生产修复复审：canonical mechanism orchestrator（2026-12-30 UTC）
+
+### 修改与证据
+
+cycle-145 的独立审查指出，旧 NEST 入口存在显式机制计划调用，但 canonical `FullNetworkRunner` 只接受外部 `conductance_binding`。在用户授权生产修复后，本轮新增显式 protocol-to-binding orchestrator。
+
+`mechanistic_protocol_source` 只有在 `mechanism_opt_in=True` 时可用。orchestrator 会核对 protocol 与 exposure 的压力单位、载频、PRF、占空比和 route，按 runner dt 生成计划，严格处理 closed-grid terminal sample，并要求 canonical conductance capability ready。sensory rate 目前没有 canonical transport，因此任何非零 sensory trace 都会拒绝执行。
+
+### 独立验证
+
+- `independent_orchestration_probe.py`：4/4 passed。
+- `tests/unit/test_mechanistic_orchestrator.py`、runner integration、preregistration：12 passed。
+- 原有 TUS/full-network suite：2748 passed，13 warnings。
+- 新 cycle-146 freeze verification：passed，19/19 assets。
+- `compileall`、`git diff --check`：passed。
+
+### 验收判定
+
+工程状态仍为 **PARTIAL_ENGINEERING**。canonical protocol orchestration 的工程合同通过，但它只是显式 hypothesis-only transport。没有新增真实动物样本、声压标定、温升、细胞特异 response surface 或独立留出，因此生物学验证仍 **BLOCKED**。
+
+保留的关键限制：
+
+1. protocol 中的 kPa→Pa 只属于声明单位换算，不能证明声压已在脑内标定。
+2. `mechanism_opt_in` 是工程权限，不是生物学证据。
+3. direct-only 机制可以进入 conductance backend，sensory route 仍 fail-closed，off-focus 和 thermal 不自动开放。
+4. 仍不得将 synthetic/hypothesis-only 输出写成 SCA 病理机制、TUS 治疗剂量、疗效或行为改善。
+
+### 模块决定
+
+| 模块 | 决定 |
+|---|---|
+| 固定 reduced scaffold | Keep |
+| conductance-LIF | Keep with engineering boundary |
+| mechanism runtime numerical update | Keep after cycle-145 repair |
+| canonical protocol orchestrator | Keep as explicit engineering contract |
+| 三类 LCN response surfaces | Revise / blocked |
+| PC→LCN SCA mechanism | 暂缓 / hypothesis-only |
+| direct/sensory/off-focus | Keep as engineering routes, sensory transport blocked |
+| thermal | Stop / blocked |
+| behavior loop | Rebuild / data blocked |
+
+全局边界保持 `SCA_unspecified`、`real_samples=0`、`animal_count=0`、`biological_validation=false`、`formal_candidate_ready=false`。
+
+### 实际 canonical runner 链路复核
+
+在 `dt_ms=0.1` 的合法时钟下，协议路径实际完成 42,500 个 neural ticks 的 conductance transport，374 个目标 GID 全部递送，native call chain 和完整时间覆盖均被 receipt 验证。该运行的 `n_spikes=453659` 仅是合成/hypothesis-only 工程输出，不能解释为真实放电率、SCA 异常或超声改善。
+
+三次非法时钟尝试按 fail-closed 处理并封存。没有通过放宽 dt、修改 pathway delay 或删除失败运行来获得结果。
+
+追加测试确认 canonical runner 对非零 sensory-rate trace 保持 fail-closed。当前 direct-only conductance 接线不冒充 sensory route，感觉通路仍需独立 adapter 和真实混杂辨识数据后再实现。
+
+新增 `docs/CANONICAL_MECHANISTIC_ORCHESTRATOR_20261230.md` 作为调用边界和复现入口。该文档明确协议单位换算只用于一致性检查，未提供原位声压标定。
+
+## 附件要求符合性审计指针
+
+附件规范与当前工作树的逐层对照已写入 `research/full_network_rebuild_20261219/cycle-146/attachment_compliance_audit_01/ATTACHMENT_COMPLIANCE_AUDIT.md`。该审计没有把任务书内的目标接口当作既成事实，最终判定保持 `PARTIAL_ENGINEERING` 和 `BIOLOGICAL_VALIDATION_BLOCKED`。
+
+## cycle-147 复审与修复结论（2026-12-30 UTC）
+
+cycle-147 对当前 TUS 模块进行了独立代码、数学和参数证据复核，并修复了四项工程缺陷。逐 GID 状态更新已改为指数精确形式，局部抑制招募不再直接去极化 Lat_E，手工 conductance binding 不能绕过显式 mechanism opt-in，非法 envelope target 会 fail-closed。独立数学 oracle 和 81 项 targeted regression 通过，扩展 TUS/full-network 聚焦套件为 2784 passed、1 deselected、13 warnings。
+
+新增交付物位于 `research/full_network_rebuild_20261219/cycle-147/independent_audit_01/`，包括 `TUS_INDEPENDENT_CODE_REVIEW.md`、`TUS_MATH_AND_UNITS_AUDIT.md`、`TUS_EVIDENCE_CROSSWALK.csv`、`TUS_ACCEPTANCE_MATRIX.csv`、`TUS_REMEDIATION_PLAN.md`、`TUS_REVIEW_MANIFEST.json`、独立 oracle、生产修复收据和 cycle-147 source freeze。
+
+本轮没有获得真实动物数据，也没有完成绝对原位压力、温升、三类外侧核 response surface、sensory transport、active auditory-sham、hash-to-source registry、严格空 spike 指标语义或动物级独立留出。工程状态仍为 `PARTIAL_ENGINEERING`，生物学状态仍为 `BIOLOGICAL_VALIDATION_BLOCKED`。不得把任何 synthetic 或 hypothesis-only 输出写成 SCA 病理、TUS 疗效、治疗剂量或行为改善。
+
+### cycle-147 续接验证：指标空值与来源哈希（2026-12-30 UTC）
+
+追加审查发现的两个可修复工程问题已经处理。严格指标模式避免把空 spike、零 baseline recovery、无 rebound 和无早期放电的派生量编码为有效零值。来源注册表对 20 个登记文件执行实际路径解析和 SHA-256 重算，篡改文件测试按预期失败。新增测试 14 项通过，完整 TUS/full-network focused suite 为 2792 passed、1 deselected、13 warnings。
+
+这两项修复只改善数据语义和 provenance 完整性，不提供 SCA 亚型、病鼠 LCN 生理、原位声压、温升、细胞特异响应面或独立动物预测。非合成 transfer 仍需在调用侧显式传入并验证 registry，历史兼容记录仍标为未验证来源。工程判定保持 `PARTIAL_ENGINEERING`，生物学判定保持 `BIOLOGICAL_VALIDATION_BLOCKED`。
+
+来源绑定的工程入口已扩展为 `CellTypeTransfer.validate_against_registry()` 和 `evaluate_bidirectional_tus(..., source_registry=...)`。这使得未来 `cell_response` 或 `animal` transfer 可以在正式接入前执行真实文件哈希与用途权限检查。历史兼容调用仍不会自动升级为已验证证据。
+
+最终 registry gate 接线后的 focused 回归再次为 2792 passed、1 deselected、13 warnings，TUS/route/registry/metrics 子套件为 49 passed。工程链路没有因来源绑定扩展而回归。该结果仍属于工程验证，未改变生物学阻断状态。
+
+最后的指标边界硬化拒绝非有限事件时间，并修复 recovery 半开窗口的右边界。最终 focused 回归为 2792 passed、1 deselected、13 warnings。该变化只修复测量语义和数值边界，工程判定仍为 `PARTIAL_ENGINEERING`，生物学验证仍为 `BIOLOGICAL_VALIDATION_BLOCKED`。
+
+最终 metrics contract 重跑在有限性检查加入后仍为 2792 passed、1 deselected、13 warnings。该结果只支持工程指标入口和边界测试通过，不改变任何 SCA 或 TUS 生物学结论。
+
+### 续接模块决定
+
+| 模块 | 决定 | 边界 |
+|---|---|---|
+| strict metrics and half-open recovery window | Keep | 仅工程指标语义，正式分析须使用 strict=True |
+| source hash registry | Keep with explicit gate | 绑定文件身份，不提高生物证据等级 |
+| CellTypeTransfer registry ingestion | Revise → engineering pass | 只有显式传入 registry 才执行来源重算，历史兼容调用不升级 |
+| canonical sensory rate transport | 暂缓 / blocked | 无独立 sensory transfer 和 auditory-sham 证据 |
+| acoustic calibration and thermal route | 暂缓 / blocked | 无原位压力、温升和个体三维配准 |

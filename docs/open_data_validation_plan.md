@@ -42,3 +42,25 @@
 - 所有公开数据的年龄、核团、动物单位和适用限制可追溯。
 
 疾病差异、超声治疗、回移和机制仍必须等待真实四组动物数据、个体声学标定和机制操纵。
+
+## 当前桥接审计结果（2026-12-28）
+
+已从只读原仓库核对三类开源证据，并登记到 cycle-17
+
+- v17 source-silencing 支持历史正常缩减模型中 PC→DN_E 对总体放电率和短间隔 burst 的因果方向。毫秒级 PC-pause/rebound timing 未识别，状态为 `normal_model_causal_sign_prior_only`。
+- v16 corrected common-input control 显示 PC–DN 事件锁定关联与时间移位、度匹配拓扑差值的置信区间均跨零，状态为 `normal_common_input_specificity_not_demonstrated`。
+- GSE160471 正常抑制性细胞矩阵支持 i1、i2.1、i2.2、i2.3、i3 身份候选，但没有逐细胞投射或功能验证。当前只用于保持 Lat_I_local 与 Lat_I_NO 分离，状态为 `normal_identity_boundary_only`。
+
+这些桥接结果均完成源文件 SHA-256 核对，且均不进入 SCA 或 TUS 参数拟合。对应收据位于
+`research/full_network_rebuild_20261219/cycle_17/open_data_pc_dn_bridge_01/`、
+`open_data_pc_dn_common_input_bridge_01/` 和 `open_data_dn_inhibitory_identity_bridge_01/`。
+
+### 正常 PC–DCN 短潜伏期桥接（2026-12-28）
+
+新增 `open_data_normal_pc_dcn_bridge_01/`，核对 v12 正常麻醉大鼠 PC–DCN 资料的 24 个配对，
+其中 18 个短潜伏期配对为负向，来源定义的连接窗口为 0–5 ms。原始研究 DOI 为
+[10.7554/eLife.40101](https://doi.org/10.7554/eLife.40101)，数据 DOI 为
+[10.5061/dryad.61pt552](https://doi.org/10.5061/dryad.61pt552)。当前 manifest 的
+`PC_L→Lat_E_L` 边为抑制性，2 ms 延迟落在该窗口内。该资料只作为正常线路方向和时间尺度先验，
+不能提供八月龄小鼠外侧核参数，也不能支持 SCA 或 TUS 参数拟合。该桥接明确保留物种、麻醉、
+核团和疾病外推限制。

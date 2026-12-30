@@ -2,6 +2,8 @@
 
 本页适用于第十三轮起的新材料。[空白资料表](../subtype_intake.template.json)不包含年龄、亚型、病程、参数或结局。资料审查不会激活神经网络。先确认物种、品系、核团定位、侧别、递质身份和确认方法，未知项仍为 null。留出身份仍需登记，包括失败或无可用记录的动物。单个编号并不表示有合格的细胞或可估计的值。
 
+需要把细胞和投射身份绑定到每条突触记录时，使用版本化的 [v2 intake 模板](../subtype_intake_v2.template.json)。v2 只新增 `projection_identity_sidecars`，并要求每个 sidecar 与 `sample_id`、`animal_id`、`unit_id`、EPSC/IPSC 分量、分区和 `source_sha256` 一致。`projection_identity_gate` 通过只表示 metadata-only 资料可以交给主窗口复核，仍不允许参数准入或自动激活。v1 保持原样，不能把旧 `cell_class` 字段重解释为 DN_E、DN_I_local、DN_I_NO、PC 或 MF。
+
 ## 名册与测量项目
 
 使用 [animals.csv](animals.csv) 和 [samples.csv](samples.csv)。每只动物及同窝身份只能归一个预设分区；同一动物中同一细胞跨采集协议使用同一 unit_id。重名核验采用 Unicode NFKC、去两端空格、casefold。不同动物可以使用同一本地单元号。一个原件不可拆作多个独立采集单元。三项被动读数可在同一份样本上登记为三个 measurement。技术重复事先汇总，原始扫迹另存。
