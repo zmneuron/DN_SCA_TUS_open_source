@@ -14,6 +14,38 @@ import numpy as np
 STATES = ("DD", "UD", "DU", "UU")
 BASIS = "exact_reduction_of_represented_cells"
 
+# Cell endpoints are published as binary64 arrays because that is the stable
+# interchange type used by the existing API.  The event layer underneath them
+# is integer-tick based, but CV and CV2 require a square root or a rational
+# conversion before becoming binary64.  Keep this contract explicit so a
+# downstream reader cannot mistake a represented-value direction for an
+# event-level exact direction.
+EVENT_TIME_BASIS = "integer_neural_ticks"
+METRIC_PRECISION = {
+    "spike_count": "exact_integer_event_count",
+    "firing_rate_hz": "integer_count_exact_window_then_binary64",
+    "active_fraction": "exact_binary_activity_indicator",
+    "isi_cv": "exact_integer_cv_square_then_binary64_sqrt",
+    "cv2": "exact_integer_fraction_then_binary64",
+    "long_pause_fraction": "exact_integer_tick_counts_then_binary64",
+    "long_pause_time_fraction": "exact_integer_tick_weight_then_binary64",
+}
+
+
+def precision_contract(metric: str) -> dict[str, object]:
+    """Describe what is exact and what is represented for one readout metric."""
+    if metric not in METRIC_PRECISION:
+        return dict(metric=metric, event_time_basis="not_declared_for_metric",
+                    cell_value_precision="binary64_external_input",
+                    event_level_direction_certified=False,
+                    direction_rule="represented_binary64_only")
+    exact_direction = metric in {"spike_count", "active_fraction"}
+    return dict(metric=metric, event_time_basis=EVENT_TIME_BASIS,
+                cell_value_precision=METRIC_PRECISION[metric],
+                event_level_direction_certified=exact_direction,
+                direction_rule=("exact_integer_event_arithmetic"
+                                if exact_direction else "represented_binary64_only"))
+
 
 def _rounded(q: Fraction | None) -> float:
     if q is None:

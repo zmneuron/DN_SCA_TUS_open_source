@@ -86,6 +86,11 @@ def _finite_nonnegative(value: object, label: str, *, positive: bool = False) ->
     return result
 
 
+def _exact_first_order_step(current: float, target: float, dt_ms: float, tau_ms: float) -> float:
+    """Advance a held-target first-order state without explicit-Euler overshoot."""
+    return float(target) + (float(current) - float(target)) * math.exp(-float(dt_ms) / float(tau_ms))
+
+
 @dataclass(frozen=True)
 class EvidenceHull:
     bounds: Mapping[str, tuple[float, float]]
@@ -108,7 +113,14 @@ class EvidenceHull:
         return cls(bounds=bounds)
 
     def contains(self, point: StimulationPoint) -> bool:
-        values = dict(zip(STIMULATION_COLUMNS, point.as_vector(), strict=True))
+        vector = point.as_vector()
+        if len(vector) != len(STIMULATION_COLUMNS):
+            raise MechanisticStimulationError(
+                "stimulation point vector length does not match the declared columns"
+            )
+        # Keep the explicit length contract while remaining compatible with the
+        # project's Python 3.9 runtime, where zip(strict=...) is unavailable.
+        values = dict(zip(STIMULATION_COLUMNS, vector))
         return all(self.bounds[name][0] <= values[name] <= self.bounds[name][1] for name in STIMULATION_COLUMNS)
 
     def require_contains(self, point: StimulationPoint) -> None:
@@ -262,9 +274,21 @@ class MicrozoneGlialState:
                 delayed = history[0]
                 history.append(envelope)
             state = self.states[microzone_id]
-            accumulation = self.drive_scale * delayed * (1.0 - state) / self.accumulation_tau_ms
-            recovery = state / self.recovery_tau_ms
-            state = min(1.0, max(0.0, state + self.dt_ms * (accumulation - recovery)))
+            # With a held delayed envelope, the state equation is linear:
+            # ds/dt = a - (a+b)s, where a is the accumulation rate and b is
+            # the recovery rate.  Integrate that exact solution so coarse
+            # engineering steps cannot alternate between 0 and 1.
+            accumulation_rate = self.drive_scale * delayed / self.accumulation_tau_ms
+            recovery_rate = 1.0 / self.recovery_tau_ms
+            total_rate = accumulation_rate + recovery_rate
+            equilibrium = accumulation_rate / total_rate
+            state = _exact_first_order_step(
+                state,
+                equilibrium,
+                self.dt_ms,
+                1.0 / total_rate,
+            )
+            state = min(1.0, max(0.0, state))
             self.states[microzone_id] = state
         return dict(self.states)
 
@@ -315,9 +339,11 @@ class UltrasoundSensoryDrive:
             self._history.append(envelope)
         target = self.drive_scale * delayed / (1.0 + self.adaptation)
         tau = self.rise_tau_ms if target > self.state else self.recovery_tau_ms
-        self.state += self.dt_ms * (target - self.state) / tau
+        self.state = _exact_first_order_step(self.state, target, self.dt_ms, tau)
         self.state = max(0.0, self.state)
-        self.adaptation += self.dt_ms * (delayed - self.adaptation) / self.adaptation_tau_ms
+        self.adaptation = _exact_first_order_step(
+            self.adaptation, delayed, self.dt_ms, self.adaptation_tau_ms
+        )
         self.adaptation = max(0.0, self.adaptation)
         return self.state
 
@@ -351,14 +377,18 @@ class BiphasicAHPState:
         if not math.isfinite(direct_envelope) or not 0.0 <= direct_envelope <= 1.0:
             raise MechanisticStimulationError("Direct envelope must be finite and in [0, 1]")
         fast_tau = self.fast_rise_tau_ms if direct_envelope > self.fast_state else self.fast_decay_tau_ms
-        self.fast_state += self.dt_ms * (direct_envelope - self.fast_state) / fast_tau
+        self.fast_state = _exact_first_order_step(
+            self.fast_state, direct_envelope, self.dt_ms, fast_tau
+        )
         ahp_target = self.fast_state
         ahp_tau = (
             self.ahp_accumulation_tau_ms
             if ahp_target > self.ahp_state
             else self.ahp_recovery_tau_ms
         )
-        self.ahp_state += self.dt_ms * (ahp_target - self.ahp_state) / ahp_tau
+        self.ahp_state = _exact_first_order_step(
+            self.ahp_state, ahp_target, self.dt_ms, ahp_tau
+        )
         self.fast_state = max(0.0, self.fast_state)
         self.ahp_state = max(0.0, self.ahp_state)
         return self.fast_state, self.ahp_state

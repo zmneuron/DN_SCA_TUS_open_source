@@ -26,6 +26,7 @@ from . import current_math
 from .origin import RegisteredSource, bind
 from .cohort import Registry, _key
 from .synaptic import RECEPTORS, SynapticEventTable, _DEVELOPMENT, _authorize_replay, _identifier
+from .projection_identity import ProjectionIdentityRecord, validate_replay_identity
 
 
 WAVEFORM_COLUMNS = (
@@ -482,6 +483,7 @@ class CurrentDrive:
     onset_ms: float = 0.
     registry: object | None = None
     sample_id: str | None = None
+    identity_sidecar: ProjectionIdentityRecord | None = None
 
     def declaration(self):
         """Identical checks on both exchange arms and the later scheduled command."""
@@ -489,6 +491,15 @@ class CurrentDrive:
         if not isinstance(self.replay,CurrentReplay):
             raise ValueError("one current recording required")
         r=self.replay
+        # Public-neighbor records are retained for metadata review and
+        # direction screening.  They are not measurements from the current
+        # mouse lateral nucleus and must never be delivered as a cell-specific
+        # current command.  Keep the recording loader available so the source
+        # can still be audited without silently mapping it into the network.
+        if r.evidence_label == "public-neighbor":
+            raise ValueError(
+                "public-neighbor current replay is metadata-only and cannot be delivered to the network"
+            )
         record=r.receipt()
         _identifier(self.population,"population")
         if self.population in {"Ia","Skin"}:
@@ -514,8 +525,29 @@ class CurrentDrive:
                 raise ValueError("registered original binding changed")
             registry_sha=self.registry.sha256
             sample_id=sample.sample_id
+            if r.evidence_label == "animal":
+                expected_by_population = {
+                    "Lat_E_L": "DN_E", "Lat_I_local_L": "DN_I_local",
+                    "Lat_I_NO_L": "DN_I_NO",
+                }
+                if self.population not in expected_by_population:
+                    raise ValueError(
+                        "animal replay delivery is restricted to identified lateral-nucleus cells"
+                    )
+                expected = expected_by_population[self.population]
+                identity = validate_replay_identity(
+                    self.identity_sidecar, sample_id=sample_id, animal_id=r.animal_id,
+                    unit_id=r.cell_id, component=r.receptor, source_sha256=r.source_sha256,
+                    split=r.split, expected_postsynaptic=expected,
+                )
+            elif self.identity_sidecar is not None:
+                raise ValueError("identity sidecar is only accepted for animal replay")
+        elif self.identity_sidecar is not None:
+            raise ValueError("identity sidecar requires a registered animal replay")
         return dict(population=self.population,local_id=local,onset_ms=float(self.onset_ms),
-                    registry_sha256=registry_sha,sample_id=sample_id,recording=record)
+                    registry_sha256=registry_sha,sample_id=sample_id,
+                    identity_sidecar=identity if r.evidence_label == "animal" else None,
+                    recording=record)
 
     def plan(self,backend,condition,duration_ms):
         from .backend.neural import _integer

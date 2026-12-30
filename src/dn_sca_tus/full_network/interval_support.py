@@ -11,7 +11,7 @@ from hashlib import sha256
 
 import numpy as np
 
-from .contrast_math import BASIS, STATES, cell_effects
+from .contrast_math import BASIS, STATES, METRIC_PRECISION, cell_effects
 from .readout_checks import groups_checked, validate_cells
 from .refinement import CONTRASTS
 from .spec import finite
@@ -95,11 +95,15 @@ def interval_support(grid, groups):
         summaries = {metric:{effect:_screen(levels,metric,effect) for effect in CONTRASTS}
                      for metric in METRICS}
         populations[name] = dict(n_cells=len(ids),levels=levels,screens=summaries)
-    return dict(schema="engineering-interval-support/2",contrast_basis=BASIS,
+    return dict(schema="engineering-interval-support/3",contrast_basis=BASIS,
                 scope="within_one_setting" if len(settings)==1 else "across_settings_and_states",
                 minimum_spikes=list(THRESHOLDS), mathematical_minimum=3, settings=len(settings),
                 state_rule="available_by_state intersects settings; common then intersects all states",
                 selection="depends_on_output_spike_counts", intervals="all_complete_within_window",
                 sign_screen="raw_signed_differences_only", metadata_verified=False,
                 independent_animal_inference=False, numerical_convergence_established=False,
-                biological_validation=False, populations=populations)
+                biological_validation=False, event_time_basis="integer_neural_ticks",
+                metric_precision={metric: METRIC_PRECISION[metric] for metric in METRICS},
+                event_level_direction_certified={metric: False for metric in METRICS},
+                direction_rule="represented_binary64_only; identical integer gap sequences require zero",
+                populations=populations)

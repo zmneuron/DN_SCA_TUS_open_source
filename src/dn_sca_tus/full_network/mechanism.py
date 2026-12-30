@@ -8,13 +8,13 @@ parameter sets are swapped under identical numerical settings.  It cannot
 identify which mechanism is biologically true without independent data.
 """
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from fractions import Fraction
 from typing import Mapping
 
 import numpy as np
 
-from .contrast_math import BASIS
+from .contrast_math import BASIS, precision_contract
 from .contract import validate_manifest
 from .exchange_checks import verify_state
 from .readout_checks import registered_groups
@@ -22,7 +22,9 @@ from .runner import FullNetworkRunner, DiseaseProfile, _declared_ticks
 from .endpoints import SPIKE_METRICS, cell_endpoints, decompose_cells, roster, summarize_cells
 from .spec import FullNetworkManifest
 from .tus import AcousticExposure
+from .tus_bidirectional import AcousticCalibration
 from .replay import CurrentDrive
+from .synaptic_replay import CommonSynapticDrive, MultiChannelSynapticPlan
 from . import exchange_origin
 from .ports import PORT_METRICS, port_endpoints
 from .source_ports import SOURCE_METRICS, source_endpoints
@@ -40,6 +42,15 @@ class NetworkState:
     exposure: AcousticExposure | None = None
     tus_gain_nS_per_pa: float = 0.0
     current_drive: CurrentDrive | None = None
+    # Generic pressure-to-conductance fixtures remain synthetic until an
+    # acoustic calibration exists. Keep this after current_drive to preserve
+    # the pre-existing positional constructor contract.
+    synthetic_opt_in: bool = False
+    tus_signed_current_pa: Mapping[str, float] = field(default_factory=dict)
+    tus_current_evidence_label: str = "pending"
+    common_synaptic_drive: CommonSynapticDrive | None = None
+    tus_acoustic_calibration: AcousticCalibration | None = None
+    multi_synaptic_plan: MultiChannelSynapticPlan | None = None
 
 
 @dataclass(frozen=True)
@@ -49,6 +60,7 @@ class NetworkMechanismResult:
     metric: str
     readouts: Mapping[str, float]
     population_readouts: Mapping[str, Mapping[str, Mapping[str, float]]]
+    synaptic_readouts: Mapping[str, Mapping[str, object]]
     terminal_dose: Mapping[str, Mapping[str, float]]
     delta_input: float
     delta_intrinsic: float
@@ -108,12 +120,82 @@ def _run_state(
     condition = "D_sham" if state.tus_route=="sham" else "D_TUS"
     receipt, raw = runner.run_raw(condition,duration_ms=duration_ms,tus_route_override=state.tus_route,
                                   exposure=state.exposure,tus_gain_nS_per_pa=state.tus_gain_nS_per_pa,
-                                  current_drive=state.current_drive,record_inputs=record_inputs,observation_start_ms=start_ms)
+                                  synthetic_opt_in=state.synthetic_opt_in,
+                                  tus_signed_current_pa=state.tus_signed_current_pa,
+                                  tus_current_evidence_label=state.tus_current_evidence_label,
+                                  tus_acoustic_calibration=state.tus_acoustic_calibration,
+                                  current_drive=state.current_drive,
+                                  common_synaptic_drive=state.common_synaptic_drive,
+                                  multi_synaptic_plan=state.multi_synaptic_plan,
+                                  record_inputs=record_inputs,observation_start_ms=start_ms)
     return raw,dict(receipt.terminal_window)
 
 
 def _summarize_state(raw, start_ms=0., stop_ms=None):
     return summarize_cells(cell_endpoints(raw,start_ms,stop_ms),roster(raw))
+
+
+def _summarize_multichannel_synaptic(raw: Mapping[str, object], *, start: int,
+                                     stop: int, dt_ms: float) -> dict[str, object]:
+    """Summarize delivered EPSC/IPSC packets without assigning pathway labels."""
+    receipt = raw.get("receipt")
+    if not isinstance(receipt, Mapping):
+        raise ValueError("multi-channel readout requires a run receipt")
+    delivery = receipt.get("multichannel_synaptic_delivery")
+    if delivery is None:
+        return {
+            "present": False,
+            "readout_scope": "no_native_multichannel_packet",
+            "biological_validation": False,
+            "animal_count": 0,
+        }
+    epsc = np.asarray(raw.get("native_multichannel_epsc_inward_pA"), dtype="<f8")
+    ipsc = np.asarray(raw.get("native_multichannel_ipsc_inward_pA"), dtype="<f8")
+    refractory = np.asarray(raw.get("native_multichannel_refractory"), dtype=np.uint8)
+    if epsc.ndim != 2 or ipsc.shape != epsc.shape or refractory.shape != epsc.shape:
+        raise ValueError("native multi-channel readout arrays have incompatible shapes")
+    if not (0 <= start < stop <= epsc.shape[1]):
+        raise ValueError("multi-channel readout window is outside the native packet")
+    declaration = delivery.get("declaration")
+    if not isinstance(declaration, Mapping):
+        raise ValueError("native multi-channel receipt lacks its declaration")
+    gids = tuple(int(value) for value in declaration.get("resolved_gids", ()))
+    local_ids = tuple(int(value) for value in declaration.get("resolved_local_ids", ()))
+    if len(gids) != epsc.shape[0] or len(local_ids) != epsc.shape[0]:
+        raise ValueError("native multi-channel receipt target count differs from arrays")
+    rows = []
+    for index, (gid, local_id) in enumerate(zip(gids, local_ids)):
+        e = epsc[index, start:stop]
+        i = ipsc[index, start:stop]
+        total = e + i
+        excluded = refractory[index, start:stop].astype(bool)
+        rows.append({
+            "gid": gid,
+            "local_id": local_id,
+            "epsc_charge_pA_ms": float(np.sum(e) * dt_ms),
+            "ipsc_charge_pA_ms": float(np.sum(i) * dt_ms),
+            "total_charge_pA_ms": float(np.sum(total) * dt_ms),
+            "epsc_absolute_charge_pA_ms": float(np.sum(np.abs(e)) * dt_ms),
+            "ipsc_absolute_charge_pA_ms": float(np.sum(np.abs(i)) * dt_ms),
+            "total_absolute_charge_pA_ms": float(np.sum(np.abs(total)) * dt_ms),
+            "refractory_excluded_ticks": int(np.count_nonzero(excluded)),
+            "window_ticks": int(stop - start),
+        })
+    return {
+        "present": True,
+        "schema": "mechanism-multichannel-synaptic-readout/1",
+        "population": declaration.get("population"),
+        "target_local_ids": list(declaration.get("target_local_ids", ())),
+        "resolved_gids": list(gids),
+        "evidence_label": declaration.get("evidence_label"),
+        "readout_scope": "native_packet_engineering_summary",
+        "analysis_window_ticks": [int(start), int(stop)],
+        "dt_ms": float(dt_ms),
+        "channels": rows,
+        "biological_validation": False,
+        "animal_count": 0,
+        "source_attribution": "none_without_pathway_identity",
+    }
 
 
 def describe_readout(decompositions, population, metric, sample, n_cells):
@@ -123,7 +205,9 @@ def describe_readout(decompositions, population, metric, sample, n_cells):
     by_state = group["all"]["n"]
     aligned = all(n == common["n"] for n in by_state.values())
     selected = dict.fromkeys(by_state, common["n"]) if sample == "common" else dict(by_state)
-    return dict(schema="four-state-readout/3", contrast_basis=BASIS,
+    precision = precision_contract(metric)
+    precision.pop("metric", None)
+    return dict(schema="four-state-readout/4", contrast_basis=BASIS,
                 population=population, metric=metric, sample=sample,
                 n_cells=n_cells, state_denominators=by_state, selected_denominators=selected,
                 n_common=common["n"], common_gid_sha256=common["gid_sha256"],
@@ -131,7 +215,8 @@ def describe_readout(decompositions, population, metric, sample, n_cells):
                 comparable_as_same_cells=common["n"]>0 and (sample=="common" or aligned),
                 all_cells_included=common["n"]==n_cells,
                 scope="within_one_setting", independent_animal_inference=False,
-                causal_identification=False)
+                causal_identification=False,
+                **precision)
 
 
 def four_network_exchange(manifest: FullNetworkManifest, **kwargs) -> NetworkMechanismResult:
@@ -191,19 +276,60 @@ def four_network_exchange_raw(
         raise ValueError("exchange observation window must contain at least one tick")
     window_ms = float((end - start) * Fraction(str(dt_ms)))
     states = {
-        "DD": NetworkState("DD", disease_input.pathway_overrides, disease_intrinsic,
-                           disease_input.tus_route, disease_input.exposure, disease_input.tus_gain_nS_per_pa,disease_input.current_drive),
-        "UD": NetworkState("UD", tus_input.pathway_overrides, disease_intrinsic,
-                           tus_input.tus_route, tus_input.exposure, tus_input.tus_gain_nS_per_pa,tus_input.current_drive),
-        "DU": NetworkState("DU", disease_input.pathway_overrides, tus_intrinsic,
-                           disease_input.tus_route, disease_input.exposure, disease_input.tus_gain_nS_per_pa,disease_input.current_drive),
-        "UU": NetworkState("UU", tus_input.pathway_overrides, tus_intrinsic,
-                           tus_input.tus_route, tus_input.exposure, tus_input.tus_gain_nS_per_pa,tus_input.current_drive),
+        "DD": NetworkState(
+            "DD", disease_input.pathway_overrides, disease_intrinsic,
+            tus_route=disease_input.tus_route, exposure=disease_input.exposure,
+            tus_gain_nS_per_pa=disease_input.tus_gain_nS_per_pa,
+            synthetic_opt_in=disease_input.synthetic_opt_in,
+            current_drive=disease_input.current_drive,
+            tus_signed_current_pa=disease_input.tus_signed_current_pa,
+            tus_current_evidence_label=disease_input.tus_current_evidence_label,
+            common_synaptic_drive=disease_input.common_synaptic_drive,
+            tus_acoustic_calibration=disease_input.tus_acoustic_calibration,
+            multi_synaptic_plan=disease_input.multi_synaptic_plan,
+        ),
+        "UD": NetworkState(
+            "UD", tus_input.pathway_overrides, disease_intrinsic,
+            tus_route=tus_input.tus_route, exposure=tus_input.exposure,
+            tus_gain_nS_per_pa=tus_input.tus_gain_nS_per_pa,
+            synthetic_opt_in=tus_input.synthetic_opt_in,
+            current_drive=tus_input.current_drive,
+            tus_signed_current_pa=tus_input.tus_signed_current_pa,
+            tus_current_evidence_label=tus_input.tus_current_evidence_label,
+            common_synaptic_drive=tus_input.common_synaptic_drive,
+            tus_acoustic_calibration=tus_input.tus_acoustic_calibration,
+            multi_synaptic_plan=tus_input.multi_synaptic_plan,
+        ),
+        "DU": NetworkState(
+            "DU", disease_input.pathway_overrides, tus_intrinsic,
+            tus_route=disease_input.tus_route, exposure=disease_input.exposure,
+            tus_gain_nS_per_pa=disease_input.tus_gain_nS_per_pa,
+            synthetic_opt_in=disease_input.synthetic_opt_in,
+            current_drive=disease_input.current_drive,
+            tus_signed_current_pa=disease_input.tus_signed_current_pa,
+            tus_current_evidence_label=disease_input.tus_current_evidence_label,
+            common_synaptic_drive=disease_input.common_synaptic_drive,
+            tus_acoustic_calibration=disease_input.tus_acoustic_calibration,
+            multi_synaptic_plan=disease_input.multi_synaptic_plan,
+        ),
+        "UU": NetworkState(
+            "UU", tus_input.pathway_overrides, tus_intrinsic,
+            tus_route=tus_input.tus_route, exposure=tus_input.exposure,
+            tus_gain_nS_per_pa=tus_input.tus_gain_nS_per_pa,
+            synthetic_opt_in=tus_input.synthetic_opt_in,
+            current_drive=tus_input.current_drive,
+            tus_signed_current_pa=tus_input.tus_signed_current_pa,
+            tus_current_evidence_label=tus_input.tus_current_evidence_label,
+            common_synaptic_drive=tus_input.common_synaptic_drive,
+            tus_acoustic_calibration=tus_input.tus_acoustic_calibration,
+            multi_synaptic_plan=tus_input.multi_synaptic_plan,
+        ),
     }
     raws, cells, receipts = {}, {}, {}
     groups = registered_groups(manifest)
     native = {}
     population_readouts: dict[str, Mapping[str, Mapping[str, float]]] = {}
+    synaptic_readouts: dict[str, Mapping[str, object]] = {}
     dose: dict[str, Mapping[str, float]] = {}
     for name, state in states.items():
         raw, dose[name] = _run_state(
@@ -221,6 +347,9 @@ def four_network_exchange_raw(
                                     record_inputs=record_inputs)
         receipts[name]=raw["receipt"]
         raws[name]=raw
+        synaptic_readouts[name] = _summarize_multichannel_synaptic(
+            raw, start=start, stop=end, dt_ms=dt_ms
+        )
         cells[name]=cell_endpoints(raw,start_ms)
         if record_inputs:
             cells[name].update(port_endpoints(raw["port_stats"],groups,dt_ms,window_ms))
@@ -243,7 +372,8 @@ def four_network_exchange_raw(
     support=interval_support({(membrane_solver,dt_ms):cells},groups)
     return NetworkMechanismResult(
         metric=metric,readouts=selected["readouts"],population_readouts=population_readouts,
-        terminal_dose=dose,delta_input=selected["delta_input"],delta_intrinsic=selected["delta_intrinsic"],
+        synaptic_readouts=synaptic_readouts,terminal_dose=dose,
+        delta_input=selected["delta_input"],delta_intrinsic=selected["delta_intrinsic"],
         delta_total=selected["delta_total"],interaction=selected["interaction"],
         decompositions=decompositions,state_receipts=receipts,analysis_window_ms=(start_ms,duration_ms),
         input_comparison=comparison,readout_scope=scope,interval_support=support,

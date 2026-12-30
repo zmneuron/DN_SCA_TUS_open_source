@@ -16,6 +16,7 @@ from types import MappingProxyType
 from .backend.neural import INTRINSIC_FIELD_INDEX, POPULATIONS
 from .cohort import Registry, HOLDOUTS, _digest, _key
 from .measurements import MEASUREMENTS
+from .projection_identity import ProjectionIdentityRecord, projection_identity_gate
 from .spec import FullNetworkManifest, finite
 
 UNSPECIFIED = "SCA_unspecified"
@@ -94,6 +95,7 @@ _META = frozenset({"species", "subtype", "model_line", "genotype", "genetic_back
                    "genotype_method", "preparation", "nucleus", "laterality", "cell_class",
                    "identity_method", "source_locator", "source_sha256", "registry_sha256"})
 _LISTS = ("training_subjects", "input_measurements", "holdout_animal_ids")
+_V2_LIST = "projection_identity_sidecars"
 _OPTIONS = {
     "species": {"Mus musculus"},
     "preparation": {"in_vivo", "terminal_slice", "ex_vivo", "synthetic"},
@@ -114,6 +116,8 @@ class IntakeReview:
     status: str
     training_units: int
     measurement_rows: int
+    identity_sidecars: int = 0
+    identity_ready: bool = False
 
     def receipt(self):
         return dict(asdict(self), runtime_profile=UNSPECIFIED,
@@ -187,6 +191,67 @@ def _training_inputs(rows, registry, subjects, preparation, missing):
     return len(samples), len(units)
 
 
+def _projection_identity_inputs(sidecars, measurements, registry, evidence_label, missing):
+    """Validate sample-level identity metadata without admitting parameters.
+
+    Version 2 intake declarations carry explicit identity sidecars. The
+    sidecars are checked against the custodian registry and declared
+    measurement rows. They never infer a pathway from EPSC/IPSC and never
+    activate a disease profile.
+    """
+    if not isinstance(sidecars, list):
+        raise ValueError("projection_identity_sidecars must be a list")
+    if not sidecars:
+        missing.add(_V2_LIST)
+        return 0, False
+    records = []
+    by_sample = {}
+    for payload in sidecars:
+        if not isinstance(payload, dict):
+            raise ValueError("projection identity sidecar must be an object")
+        try:
+            record = ProjectionIdentityRecord(**payload)
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"invalid projection identity sidecar: {exc}") from exc
+        if record.sample_id in by_sample:
+            raise ValueError("duplicate projection identity sidecar sample")
+        if record.evidence_label != evidence_label:
+            raise ValueError("projection identity evidence conflicts with intake")
+        records.append(record)
+        by_sample[record.sample_id] = record
+
+    if type(registry) is not Registry:
+        missing.add("projection_identity_registry")
+        return len(records), False
+
+    for record in records:
+        sample = registry.resolve(record.sample_id)
+        owner = registry.cohort.resolve(sample.animal_id)
+        expected_unit = sample.unit_id or sample.sample_id
+        if record.animal_id != sample.animal_id:
+            raise ValueError("projection identity animal conflicts with registry")
+        if _key(record.unit_id) != _key(expected_unit):
+            raise ValueError("projection identity unit conflicts with registry")
+        if record.source_sha256 != sample.source_sha256:
+            raise ValueError("projection identity source digest conflicts with registry")
+        if record.split != owner.split:
+            raise ValueError("projection identity split conflicts with registry")
+        if record.synaptic_component != sample.component:
+            raise ValueError("projection identity component conflicts with registry")
+
+    declared_samples = set()
+    for row in measurements:
+        sample = registry.resolve(row["sample_id"])
+        declared_samples.add(sample.sample_id)
+    if set(by_sample) != declared_samples:
+        raise ValueError("projection identity sidecars must cover exactly the declared input samples")
+
+    gate = projection_identity_gate(records)
+    if not gate["coordinator_review_ready"]:
+        missing.add("projection_identity_verification")
+    return len(records), bool(gate["coordinator_review_ready"])
+
+
 def load_subtype_intake(path: str | Path, *, registry: Registry | None = None) -> IntakeReview:
     """Read only a pre-screened dossier path. No verification of external files or holdout policy."""
     return _read_declaration(Path(path).read_bytes(), registry)[1]
@@ -197,9 +262,17 @@ def _read_declaration(encoded, registry, *, draft=False):
     if type(encoded) is not bytes:
         raise ValueError("metadata bytes required")
     row = json.loads(encoded.decode("utf-8"), object_pairs_hook=_unique_keys)
-    _exact(row, _META.union(_LISTS, {"schema", "evidence_label"}))
-    if row["schema"] != "lcn-subtype-intake/1" or not all(isinstance(row[k], list) for k in _LISTS):
+    schema = row.get("schema")
+    is_v2 = schema == "lcn-subtype-intake/2"
+    fields = _META.union(_LISTS, {"schema", "evidence_label"})
+    if is_v2:
+        fields = fields | {_V2_LIST}
+    _exact(row, fields)
+    if schema not in {"lcn-subtype-intake/1", "lcn-subtype-intake/2"} or not all(
+            isinstance(row[k], list) for k in _LISTS):
         raise ValueError("wrong intake schema")
+    if is_v2 and not isinstance(row[_V2_LIST], list):
+        raise ValueError("projection identity sidecars must be a list")
     label = row["evidence_label"]
     if label not in ("pending", "synthetic", "public-neighbor", "animal"):
         raise ValueError("unsupported evidence label")
@@ -233,6 +306,11 @@ def _read_declaration(encoded, registry, *, draft=False):
     subjects = _subjects(row["training_subjects"], registry, missing)
     samples, units = _training_inputs(row["input_measurements"], registry, subjects,
                                       row["preparation"], missing)
+    identity_sidecars = 0
+    identity_ready = False
+    if is_v2:
+        identity_sidecars, identity_ready = _projection_identity_inputs(
+            row[_V2_LIST], row["input_measurements"], registry, label, missing)
     held = set()
     for name in row["holdout_animal_ids"]:
         animal = registry.cohort.resolve(name)
@@ -245,5 +323,6 @@ def _read_declaration(encoded, registry, *, draft=False):
     review = IntakeReview(dossier_sha256=sha256(encoded).hexdigest(), evidence_label=label,
                         missing=tuple(sorted(missing)), training_subjects=len(subjects),
                         training_samples=samples, holdout_ids=len(held), status=status,
-                        training_units=units, measurement_rows=len(row["input_measurements"]))
+                        training_units=units, measurement_rows=len(row["input_measurements"]),
+                        identity_sidecars=identity_sidecars, identity_ready=identity_ready)
     return row, review, held

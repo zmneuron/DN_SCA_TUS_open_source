@@ -26,6 +26,12 @@ from .validation import (
     run_synthetic_validation,
 )
 from .public import PublicRecordMetadata, require_mouse_level_metadata
+from .model_hierarchy import (
+    LIFParameters,
+    ModelComparison,
+    compare_model_hierarchy,
+    simulate_lif,
+)
 
 __all__ = [
     "AdExParameters",
@@ -51,4 +57,8 @@ __all__ = [
     "run_synthetic_validation",
     "PublicRecordMetadata",
     "require_mouse_level_metadata",
+    "LIFParameters",
+    "ModelComparison",
+    "compare_model_hierarchy",
+    "simulate_lif",
 ]

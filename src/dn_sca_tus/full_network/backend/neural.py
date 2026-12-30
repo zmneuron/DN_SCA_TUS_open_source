@@ -51,6 +51,18 @@ def _library():
     lib.neural_new.argtypes = [integer,integer,integer,real,real,real]+[ptr]*9
     lib.neural_new.restype = ptr
     lib.neural_advance.argtypes = [ptr,integer,integer,real,ptr,integer,ptr,ptr,ptr]
+    lib.neural_advance_conductance.argtypes = [ptr,integer,integer,real,ptr,integer,ptr,ptr,ptr,ptr,ptr,ptr,ptr,ptr,ptr,ptr]
+    lib.neural_advance_conductance.restype = integer
+    lib.neural_advance_multi.argtypes = [ptr,integer,integer,real,ptr,integer,ptr,ptr,ptr,ptr,ptr,ptr]
+    lib.neural_advance_multi.restype = integer
+    lib.neural_check_multi_interval.argtypes = [ptr,integer,integer,integer,real,ptr,ptr,integer,integer,ptr,ptr,ptr,ptr,ptr,ptr,integer]
+    lib.neural_check_multi_interval.restype = integer
+    lib.neural_clear_multi.argtypes = [ptr]
+    lib.neural_clear_multi.restype = None
+    lib.neural_check_conductance_interval.argtypes = [ptr,integer,integer,integer,real,ptr,ptr,integer,integer,ptr,ptr,ptr,ptr,ptr,ptr,ptr,ptr,ptr,integer]
+    lib.neural_check_conductance_interval.restype = integer
+    lib.neural_clear_conductance.argtypes = [ptr]
+    lib.neural_clear_conductance.restype = None
     lib.neural_check_initial.argtypes = [ptr,integer,integer,integer]+[ptr]*7
     lib.neural_check_loss.argtypes = [ptr,integer,real,ptr,ptr]
     lib.neural_check_loss.restype = integer
@@ -478,6 +490,182 @@ class NeuralCircuit:
             raise RuntimeError("native interval, mode or command differs from requested update")
         self._tick+=steps
         return self._motor.astype(np.int32)
+
+    @staticmethod
+    def _conductance_matrix(values, channels, steps, name):
+        _check_observed(values)
+        array = np.asarray(values)
+        if (array.shape != (channels, steps) or array.dtype.kind not in "fiu"
+                or not np.all(np.isfinite(array)) or np.any(array < 0)):
+            raise ValueError(f"{name} must be a finite non-negative (channel, step) array")
+        out = np.ascontiguousarray(array, dtype=np.float64)
+        if not np.isfinite(out).all() or np.any(out < 0):
+            raise ValueError(f"{name} is not representable as float64")
+        return out
+
+    def advance_conductance(self, phase_rad, engagement, spindle, load, shear=None, *,
+                            target_gids, g_fast_ns, g_k_us_ns, g_gaba_tonic_ns,
+                            e_fast_mv, e_k_us_mv, e_gaba_tonic_mv,
+                            dc_pA=None, neural_steps=None):
+        """Advance an explicit per-GID conductance packet.
+
+        Each target receives its own ``(g_fast, g_K, g_GABA)`` waveform in nS
+        on the common network clock.  The native entry validates all IDs,
+        reversals and samples before changing state.  This is an engineering
+        transport API only.  It does not grant calibrated TUS or biological
+        mechanism status to the supplied packet.
+        """
+        steps = self._nstep if neural_steps is None else _integer(
+            neural_steps, "neural steps", 1, self._nstep + 1
+        )
+        self._input[:4] = _command(phase_rad, (4,))
+        self._input[4:20] = _command(spindle, (4, 4), lower=0.).reshape(16)
+        self._input[20:24] = _command(load, (4,), lower=0.)
+        self._input[24:28] = 0 if shear is None else _command(shear, (4,), lower=-1.)
+        if not np.isfinite(self._input).all() or not _finite(engagement) or not 0 <= engagement <= 1:
+            raise ValueError("Invalid neural inputs")
+        if not self._ctx:
+            raise RuntimeError("Closed circuit")
+        if self._tick + steps + self._nslots >= 2**31:
+            raise OverflowError("tick exceeds native event clock range")
+
+        gids = np.asarray(target_gids)
+        if gids.ndim != 1 or gids.size == 0 or gids.dtype.kind not in "iu":
+            raise ValueError("target_gids must be a non-empty integer vector")
+        gids = np.ascontiguousarray(gids, dtype=np.int32)
+        if np.any(gids < 0) or np.any(gids >= len(self.cells)) or np.any(np.diff(gids) <= 0):
+            raise ValueError("target_gids must be sorted, unique and in range")
+        if np.any(gids >= self.starts[POPULATIONS.index("Ia")]):
+            raise ValueError("phase encoders cannot receive continuous conductance")
+        channels = int(gids.size)
+        fast = self._conductance_matrix(g_fast_ns, channels, steps, "g_fast_ns")
+        potassium = self._conductance_matrix(g_k_us_ns, channels, steps, "g_k_us_ns")
+        gaba = self._conductance_matrix(g_gaba_tonic_ns, channels, steps, "g_gaba_tonic_ns")
+        reversals = []
+        for values, name in ((e_fast_mv, "e_fast_mv"), (e_k_us_mv, "e_k_us_mv"),
+                             (e_gaba_tonic_mv, "e_gaba_tonic_mv")):
+            array = np.asarray(values)
+            if array.shape != (channels,) or array.dtype.kind not in "fiu" or not np.all(np.isfinite(array)):
+                raise ValueError(f"{name} must be a finite vector with one value per target")
+            reversals.append(np.ascontiguousarray(array, dtype=np.float64))
+        dc_ptr = None
+        if dc_pA is not None:
+            dc = self._current_array(dc_pA, len(self.cells))
+            if np.any(dc[self.starts[POPULATIONS.index("Ia")]:] != 0):
+                raise ValueError("phase encoders have no current input")
+            dc_ptr = dc.ctypes.data
+        stats_ptr = None if self._observation is None else self._observation.ctypes.data
+        refractory = np.zeros((channels, steps), dtype=np.uint8, order="C")
+        mode = MODES[self.mode]
+        charge_ptr = self._wave_charge.ctypes.data
+        ok = self._lib.neural_advance_conductance(
+            self._ctx, steps, mode, float(engagement), dc_ptr, channels,
+            gids.ctypes.data, fast.ctypes.data, potassium.ctypes.data, gaba.ctypes.data,
+            reversals[0].ctypes.data, reversals[1].ctypes.data, reversals[2].ctypes.data,
+            stats_ptr, charge_ptr, refractory.ctypes.data,
+        )
+        if ok != 1:
+            diagnostics = self.numerical_status() if ok == -2 else None
+            self.close()
+            if ok == -2:
+                raise MonotonicityError(diagnostics)
+            if ok < 0:
+                raise FloatingPointError("non-finite neural state in conductance transport")
+            raise ValueError("native conductance packet was rejected before completion")
+        if not self._lib.neural_check_conductance_interval(
+                self._ctx, self._tick, self._tick + steps, mode, float(engagement),
+                self._input.ctypes.data, dc_ptr, steps, channels, gids.ctypes.data,
+                fast.ctypes.data, potassium.ctypes.data, gaba.ctypes.data,
+                reversals[0].ctypes.data, reversals[1].ctypes.data, reversals[2].ctypes.data,
+                stats_ptr, charge_ptr, self._solver_index):
+            self.close()
+            raise RuntimeError("native conductance interval differs from requested packet")
+        self._tick += steps
+        self._lib.neural_clear_conductance(self._ctx)
+        return self._motor.astype(np.int32), refractory.copy()
+
+    def advance_multi_synaptic(self, phase_rad, engagement, spindle, load, shear=None, *,
+                               target_gids, epsc_inward_pA, ipsc_inward_pA,
+                               dc_pA=None, neural_steps=None):
+        """Advance independent per-GID EPSC/IPSC current waveforms.
+
+        EPSC and IPSC arrays use inward-positive pA and a common C-contiguous
+        ``(channel, step)`` clock.  The ABI is deliberately separate from the
+        legacy one-channel signed-current and continuous TUS-conductance paths.
+        This method reports four charge values per channel and a refractory
+        raster.  It provides engineering delivery only and makes no pathway
+        assignment such as MF, PC or local inhibition.
+        """
+        steps = self._nstep if neural_steps is None else _integer(
+            neural_steps, "neural steps", 1, self._nstep + 1
+        )
+        self._input[:4] = _command(phase_rad, (4,))
+        self._input[4:20] = _command(spindle, (4, 4), lower=0.).reshape(16)
+        self._input[20:24] = _command(load, (4,), lower=0.)
+        self._input[24:28] = 0 if shear is None else _command(shear, (4,), lower=-1.)
+        if not np.isfinite(self._input).all() or not _finite(engagement) or not 0 <= engagement <= 1:
+            raise ValueError("Invalid neural inputs")
+        if not self._ctx:
+            raise RuntimeError("Closed circuit")
+        if self._tick + steps + self._nslots >= 2**31:
+            raise OverflowError("tick exceeds native event clock range")
+        gids = np.asarray(target_gids)
+        if gids.ndim != 1 or gids.size == 0 or gids.dtype.kind not in "iu":
+            raise ValueError("target_gids must be a non-empty integer vector")
+        gids = np.ascontiguousarray(gids, dtype=np.int32)
+        if np.any(gids < 0) or np.any(gids >= len(self.cells)) or np.any(np.diff(gids) <= 0):
+            raise ValueError("target_gids must be sorted, unique and in range")
+        if np.any(gids >= self.starts[POPULATIONS.index("Ia")]):
+            raise ValueError("phase encoders cannot receive synaptic current")
+        channels = int(gids.size)
+        epsc = ipsc = None
+        # Current arrays may legitimately be signed, unlike conductances.
+        for name, values in (("epsc_inward_pA", epsc_inward_pA),
+                             ("ipsc_inward_pA", ipsc_inward_pA)):
+            _check_observed(values)
+            raw = np.asarray(values)
+            if raw.shape != (channels, steps) or raw.dtype.kind not in "fiu" or not np.all(np.isfinite(raw)):
+                raise ValueError(f"{name} must be a finite (channel, step) array")
+            converted = np.ascontiguousarray(raw, dtype=np.float64)
+            if not np.isfinite(converted).all():
+                raise ValueError(f"{name} is not representable as float64")
+            if name == "epsc_inward_pA":
+                epsc = converted
+            else:
+                ipsc = converted
+        dc_ptr = None
+        if dc_pA is not None:
+            dc = self._current_array(dc_pA, len(self.cells))
+            if np.any(dc[self.starts[POPULATIONS.index("Ia")]:] != 0):
+                raise ValueError("phase encoders have no current input")
+            dc_ptr = dc.ctypes.data
+        stats_ptr = None if self._observation is None else self._observation.ctypes.data
+        charge = np.zeros((channels, 4), dtype=np.float64)
+        refractory = np.zeros((channels, steps), dtype=np.uint8, order="C")
+        mode = MODES[self.mode]
+        ok = self._lib.neural_advance_multi(
+            self._ctx, steps, mode, float(engagement), dc_ptr, channels,
+            gids.ctypes.data, epsc.ctypes.data, ipsc.ctypes.data,
+            stats_ptr, charge.ctypes.data, refractory.ctypes.data,
+        )
+        if ok != 1:
+            diagnostics = self.numerical_status() if ok == -2 else None
+            self.close()
+            if ok == -2:
+                raise MonotonicityError(diagnostics)
+            if ok < 0:
+                raise FloatingPointError("non-finite neural state in multi-channel replay")
+            raise ValueError("native multi-channel packet was rejected before completion")
+        if not self._lib.neural_check_multi_interval(
+                self._ctx, self._tick, self._tick + steps, mode, float(engagement),
+                self._input.ctypes.data, dc_ptr, steps, channels, gids.ctypes.data,
+                epsc.ctypes.data, ipsc.ctypes.data, charge.ctypes.data,
+                refractory.ctypes.data, stats_ptr, self._solver_index):
+            self.close()
+            raise RuntimeError("native multi-channel interval differs from requested packet")
+        self._tick += steps
+        self._lib.neural_clear_multi(self._ctx)
+        return self._motor.astype(np.int32), refractory.copy(), charge.copy()
 
     def observe_waveform(self, gid, ticks):
         """Register one complete replay and keep both native destinations alive."""

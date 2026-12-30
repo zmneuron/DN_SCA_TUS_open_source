@@ -1,6 +1,7 @@
 """Cell-first spike endpoints on a registered GID roster. No animal inference."""
 from __future__ import annotations
 
+import math
 from fractions import Fraction
 from hashlib import sha256
 from typing import Mapping
@@ -50,14 +51,27 @@ def cell_endpoints(raw: Mapping, start_ms: float=0., stop_ms: float | None=None)
         return np.bincount(owner,weights=values,minlength=n).astype(float)
     intervals=np.maximum(count-1,0)
     accumulated=sums(gaps)
-    mean=_divide(accumulated,intervals,intervals>0)
-    variance=_divide(sums((gaps-mean[owner])**2),intervals-1,intervals>1)
-    cv=np.sqrt(variance)/mean
-    adjacent=owner[1:]==owner[:-1]
-    cv2_sum=np.bincount(owner[1:][adjacent],
-                        weights=(2.*np.abs(np.diff(gaps))/(gaps[1:]+gaps[:-1]))[adjacent],
-                        minlength=n)
-    cv2=_divide(cv2_sum,intervals-1,intervals>1)
+    # CV and CV2 are readouts of integer event intervals.  Reduce each cell
+    # from integer ticks before converting once to float.  The former
+    # bincount/float path could make a reversed but identical gap sequence
+    # differ by a few ulps, creating a spurious interaction at exact zero.
+    cv=np.full(n,np.nan,dtype=float)
+    cv2=np.full(n,np.nan,dtype=float)
+    trains=[[] for _ in range(n)]
+    for tick,gid in zip(t.tolist(),g.tolist()):
+        trains[int(gid)].append(int(tick))
+    for gid in np.flatnonzero(intervals>1).tolist():
+        gaps_i=[b-a for a,b in zip(trains[gid],trains[gid][1:])]
+        k=len(gaps_i)
+        span_i=sum(gaps_i)
+        cv_num=k*(k*sum(x*x for x in gaps_i)-span_i*span_i)
+        cv_den=(k-1)*span_i*span_i
+        if cv_num < 0 or cv_den <= 0:
+            raise FloatingPointError("invalid integer ISI moments")
+        cv[gid]=math.sqrt(cv_num/cv_den)
+        exact_cv2=sum((Fraction(2*abs(a-b),a+b)
+                       for a,b in zip(gaps_i,gaps_i[1:])),Fraction(0,1))/(k-1)
+        cv2[gid]=float(exact_cv2)
     # Compare integer ticks to an exact rational limit even when dt does not divide 100 ms.
     limit=int(Fraction(PAUSE_THRESHOLD_MS)//tick_ms)
     long=gaps>limit
@@ -72,7 +86,7 @@ def cell_endpoints(raw: Mapping, start_ms: float=0., stop_ms: float | None=None)
 
 
 def summarize_cells(cells, groups):
-    groups = groups_checked(groups)
+    groups = groups_checked(groups, partition=True)
     validate_cells(cells,len(groups["total"]),require_active=True)
     summary={}
     for name,gids in groups.items():
@@ -92,7 +106,7 @@ def decompose_cells(by_state,groups):
     """Run each contrast for available cells and for the same four-way finite subset."""
     if not isinstance(by_state,Mapping) or set(by_state)!=set(STATES):
         raise ValueError("missing or extra exchange state")
-    groups = groups_checked(groups)
+    groups = groups_checked(groups, partition=True)
     n=len(groups["total"])
     for data in by_state.values():
         validate_cells(data,n)

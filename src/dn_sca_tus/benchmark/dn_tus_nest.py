@@ -68,6 +68,9 @@ def build_dn_tus_nest_simulator(
             spike_times,
             windows_ms=protocol.windows_ms,
             prf_hz=float(protocol.stimulation.prf_hz),
+            # Formal benchmark output must preserve undefined metrics.  The
+            # legacy non-strict mode remains available for archived fixtures.
+            strict=True,
         )
 
     return simulate

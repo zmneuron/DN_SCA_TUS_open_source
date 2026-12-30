@@ -61,12 +61,32 @@ typedef struct {
     Tail *tails, lat_tail;
     double lat_full_area;
     double *rate_low,*frozen_low,*loss,slow_rise,low_out,low_window_out;
+    /* Optional per-GID continuous conductance transport.  This is an
+     * isolated ABI used only by the explicit mechanistic entry point.  The
+     * legacy neural_advance() path never populates these fields. */
+    int tus_channels, tus_steps;
+    int *tus_index;
+    const int *tus_gids;
+    const double *tus_fast, *tus_k, *tus_gaba;
+    const double *tus_e_fast, *tus_e_k, *tus_e_gaba;
+    uint8_t *tus_refractory;
+    /* Optional per-GID paired EPSC/IPSC current transport.  This ABI is
+     * separate from both the legacy single waveform and TUS conductance
+     * paths.  Currents are inward-positive pA on a common clock. */
+    int syn_channels, syn_steps;
+    int *syn_index;
+    const int *syn_gids;
+    const double *syn_epsc, *syn_ipsc;
+    double *syn_charge;
+    uint8_t *syn_refractory;
 } Net;
 
 void neural_free(Net *c) {
     if(!c) return;
     free(c->origins); free(c->source_alpha); free(c->source_contacts); free(c->tails);
     free(c->rate_low); free(c->frozen_low); free(c->loss);
+    free(c->tus_index);
+    free(c->syn_index);
     free(c->state); free(c->dec); free(c->half); free(c->io_threshold);free(c->io_rng);free(c->queue); free(c->rate); free(c->frozen);
     free(c->refr); free(c->last); free(c->res); free(c->use); free(c->events); free(c);
 }
@@ -115,13 +135,17 @@ Net *neural_new(int n,int np,int nslots,double dt,double rate_tau,double initial
     c->ip=ip; c->fp=fp; c->path=path; c->offset=offset; c->edges=edges;
     c->counts=counts; c->input=input; c->motor_counts=motor; c->unit_counts=units;
     c->state=calloc((size_t)n*7,sizeof(double)); c->dec=malloc((size_t)n*6*sizeof(double));
+    c->tus_index=malloc((size_t)n*sizeof(int));
+    c->syn_index=malloc((size_t)n*sizeof(int));
     c->tails=calloc((size_t)n*3,sizeof(Tail));
     c->queue=calloc((size_t)n*nslots*4,sizeof(double)); c->rate=calloc(n,sizeof(double));
     c->frozen=calloc(n,sizeof(double)); c->refr=calloc(n,sizeof(int));
     c->last=malloc((size_t)n*np*sizeof(int)); c->res=calloc((size_t)n*np,sizeof(double));
     c->use=calloc((size_t)n*np,sizeof(double)); c->cap=4096; c->events=malloc(c->cap*sizeof(Event));
-    if(!c->state||!c->tails||!c->dec||!c->queue||!c->rate||!c->frozen||!c->refr||!c->last||!c->res||!c->use||!c->events){neural_free(c);return NULL;}
+    if(!c->state||!c->tails||!c->dec||!c->queue||!c->rate||!c->frozen||!c->refr||!c->last||!c->res||!c->use||!c->events||!c->tus_index||!c->syn_index){neural_free(c);return NULL;}
     for(int j=0;j<n*np;j++) c->last[j]=-1;
+    for(int i=0;i<n;i++) c->tus_index[i]=-1;
+    for(int i=0;i<n;i++) c->syn_index[i]=-1;
     for(int i=0;i<n;i++){
         const double *p=&fp[i*NFP]; c->state[7*i]=p[10];
         for(int k=0;k<3;k++){
@@ -167,7 +191,9 @@ int neural_set_io_escape(Net *c,uint64_t seed,double lambda_ms,double slope_mV) 
 static int emit(Net *c,int tick,int gid) {
     if(c->count==c->cap){
         size_t cap=2*c->cap;Event *p=realloc(c->events,cap*sizeof(*p));
-        if(!p)return 0;c->events=p;c->cap=cap;
+        if(!p)return 0;
+        c->events=p;
+        c->cap=cap;
     }
     c->events[c->count++]=(Event){tick,gid};
     const int *d=&c->ip[gid*NIP]; c->counts[d[0]]++;
@@ -532,6 +558,41 @@ int neural_advance(Net *c,int nsteps,int mode,double engagement,
                 observe(s0+NSTAT,start,a[IN],v[4],dt,tails+1);
                 if(kind==LAT)observe(s0+2*NSTAT,start,a[SLOW],v[6],dt,tails+2);
             }
+            int tus_channel = c->tus_index ? c->tus_index[i] : -1;
+            double tus_fast = 0., tus_k = 0., tus_gaba = 0., tus_current = 0., tus_total = 0.;
+            if(tus_channel >= 0){
+                size_t tus_offset=(size_t)tus_channel*(size_t)c->tus_steps+(size_t)s;
+                tus_fast=c->tus_fast[tus_offset];
+                tus_k=c->tus_k[tus_offset];
+                tus_gaba=c->tus_gaba[tus_offset];
+                tus_total=tus_fast+tus_k+tus_gaba;
+                tus_current=tus_fast*c->tus_e_fast[tus_channel]
+                           +tus_k*c->tus_e_k[tus_channel]
+                           +tus_gaba*c->tus_e_gaba[tus_channel];
+                if(c->tus_refractory)
+                    c->tus_refractory[tus_offset]=(uint8_t)(c->refr[i] ? 1 : 0);
+            }
+            int syn_channel = c->syn_index ? c->syn_index[i] : -1;
+            double syn_current = 0.;
+            int syn_excluded = c->refr[i] ? 1 : 0;
+            if(syn_channel >= 0){
+                size_t syn_offset=(size_t)syn_channel*(size_t)c->syn_steps+(size_t)s;
+                double epsc=c->syn_epsc[syn_offset], ipsc=c->syn_ipsc[syn_offset];
+                syn_current=epsc+ipsc;
+                if(c->syn_refractory)
+                    c->syn_refractory[syn_offset]=(uint8_t)syn_excluded;
+                /* Four values per channel: applied signed, refractory-excluded
+                 * signed, applied absolute and refractory-excluded absolute. */
+                if(c->syn_charge){
+                    size_t charge_offset=(size_t)syn_channel*4u;
+                    c->syn_charge[charge_offset]+=syn_current*dt;
+                    c->syn_charge[charge_offset+2]+=fabs(syn_current)*dt;
+                    if(!syn_excluded){
+                        c->syn_charge[charge_offset+1]+=syn_current*dt;
+                        c->syn_charge[charge_offset+3]+=fabs(syn_current)*dt;
+                    }
+                }
+            }
             if(i==wave_gid && wave && wave_charge){
                 int excluded=c->refr[i] ? 1 : 0;
                 if(c->received){
@@ -545,9 +606,10 @@ int neural_advance(Net *c,int nsteps,int mode,double engagement,
             double current=p[6];
             if(dc)current+=dc[i];
             if(i==wave_gid && wave)current+=wave[s];
+            if(syn_channel>=0)current+=syn_current;
             if(kind==MN||kind==SPIN||kind==MF)current+=p[11]*rhythm[4*limb+muscle];
             double old=v[0];
-            double total=p[1]+(c->solver==1?midpoint_ex:ge)+(c->solver==1?midpoint_in:v[4]);
+            double total=p[1]+(c->solver==1?midpoint_ex:ge)+(c->solver==1?midpoint_in:v[4])+tus_total;
             double q=dt*total/p[0];
             if(!(q>0.) || !isfinite(q))return -1;
             c->updates+=1.;
@@ -557,9 +619,10 @@ int neural_advance(Net *c,int nsteps,int mode,double engagement,
                 if(c->solver==0)return -2;
             }
             if(c->solver==0){
-                v[0]+=dt/p[0]*(p[1]*(p[2]-old)+current-ge*old+v[4]*(-80.-old));
+                v[0]+=dt/p[0]*(p[1]*(p[2]-old)+current-ge*old+v[4]*(-80.-old)
+                                +tus_current-tus_total*old);
             }else{
-                double equilibrium=(p[1]*p[2]+current-80.*midpoint_in)/total;
+                double equilibrium=(p[1]*p[2]+current-80.*midpoint_in+tus_current)/total;
                 v[0]=old+(-expm1(-q))*(equilibrium-old);
             }
             if(!isfinite(v[0]))return -1;
@@ -595,6 +658,131 @@ int neural_advance(Net *c,int nsteps,int mode,double engagement,
     }
     return 1;
 }
+
+/* Explicit per-GID continuous-conductance ABI.  This entry point is kept
+ * separate from neural_advance so the legacy signed-current contract remains
+ * byte-for-byte addressable by its existing caller.  All validation happens
+ * before neural_advance changes the clock or membrane state. */
+int neural_advance_conductance(Net *c,int nsteps,int mode,double engagement,
+                               const double *dc,int n_channels,const int *gids,
+                               const double *g_fast,const double *g_k,
+                               const double *g_gaba,const double *e_fast,
+                               const double *e_k,const double *e_gaba,
+                               double *stats,double *wave_charge,
+                               uint8_t *channel_refractory){
+    if(!c || c->tus_channels || c->syn_channels || nsteps<1 || n_channels<1 || mode<0 || mode>2 ||
+       !gids || !g_fast || !g_k || !g_gaba || !e_fast || !e_k || !e_gaba ||
+       !channel_refractory || !isfinite(engagement) || engagement<0. || engagement>1.)return 0;
+    if(nsteps>INT32_MAX || n_channels>c->n || c->tick > INT32_MAX-nsteps-c->nslots)return 0;
+    for(int ch=0;ch<n_channels;ch++){
+        int gid=gids[ch];
+        if(gid<0 || gid>=c->n || (ch && gid<=gids[ch-1]) || c->ip[gid*NIP]>=IA)return 0;
+        if(!isfinite(e_fast[ch]) || !isfinite(e_k[ch]) || !isfinite(e_gaba[ch]))return 0;
+        for(int s=0;s<nsteps;s++){
+            size_t k=(size_t)ch*(size_t)nsteps+(size_t)s;
+            if(!isfinite(g_fast[k]) || !isfinite(g_k[k]) || !isfinite(g_gaba[k]) ||
+               g_fast[k]<0. || g_k[k]<0. || g_gaba[k]<0.)return 0;
+        }
+    }
+    if(dc){
+        for(int i=0;i<c->n;i++)if(!isfinite(dc[i]))return 0;
+    }
+    memset(c->tus_index,0xff,(size_t)c->n*sizeof(int));
+    for(int ch=0;ch<n_channels;ch++)c->tus_index[gids[ch]]=ch;
+    c->tus_channels=n_channels; c->tus_steps=nsteps;
+    c->tus_gids=gids; c->tus_fast=g_fast; c->tus_k=g_k; c->tus_gaba=g_gaba;
+    c->tus_e_fast=e_fast; c->tus_e_k=e_k; c->tus_e_gaba=e_gaba;
+    c->tus_refractory=channel_refractory;
+    int ok=neural_advance(c,nsteps,mode,engagement,dc,-1,NULL,stats,wave_charge);
+    return ok;
+}
+
+/* Independent native multi-channel EPSC/IPSC current ABI.  The two arrays are
+ * inward-positive pA and remain separate until the membrane update adds them.
+ * All packet validation occurs before the clock or membrane state changes. */
+int neural_advance_multi(Net *c,int nsteps,int mode,double engagement,
+                         const double *dc,int n_channels,const int *gids,
+                         const double *epsc_inward_pA,const double *ipsc_inward_pA,
+                         double *stats,double *channel_charge,
+                         uint8_t *channel_refractory){
+    if(!c || c->tus_channels || c->syn_channels || nsteps<1 || n_channels<1 ||
+       mode<0 || mode>2 || !gids || !epsc_inward_pA || !ipsc_inward_pA ||
+       !channel_charge || !channel_refractory || !isfinite(engagement) ||
+       engagement<0. || engagement>1.)return 0;
+    if(nsteps>INT32_MAX || n_channels>c->n || c->tick > INT32_MAX-nsteps-c->nslots)return 0;
+    for(int ch=0;ch<n_channels;ch++){
+        int gid=gids[ch];
+        if(gid<0 || gid>=c->n || (ch && gid<=gids[ch-1]) || c->ip[gid*NIP]>=IA)return 0;
+        for(int s=0;s<nsteps;s++){
+            size_t k=(size_t)ch*(size_t)nsteps+(size_t)s;
+            if(!isfinite(epsc_inward_pA[k]) || !isfinite(ipsc_inward_pA[k]))return 0;
+        }
+    }
+    if(dc){
+        for(int i=0;i<c->n;i++)if(!isfinite(dc[i]))return 0;
+    }
+    for(int ch=0;ch<n_channels;ch++){
+        if(!isfinite(channel_charge[4*ch]) || !isfinite(channel_charge[4*ch+1]) ||
+           !isfinite(channel_charge[4*ch+2]) || !isfinite(channel_charge[4*ch+3]))return 0;
+    }
+    memset(channel_charge,0,(size_t)n_channels*4u*sizeof(double));
+    memset(c->syn_index,0xff,(size_t)c->n*sizeof(int));
+    for(int ch=0;ch<n_channels;ch++)c->syn_index[gids[ch]]=ch;
+    c->syn_channels=n_channels; c->syn_steps=nsteps;
+    c->syn_gids=gids; c->syn_epsc=epsc_inward_pA; c->syn_ipsc=ipsc_inward_pA;
+    c->syn_charge=channel_charge; c->syn_refractory=channel_refractory;
+    return neural_advance(c,nsteps,mode,engagement,dc,-1,NULL,stats,NULL);
+}
+
+int neural_check_multi_interval(const Net *c,int start,int stop,int mode,
+                                double engagement,const double *input,
+                                const double *dc,int nsteps,int n_channels,
+                                const int *gids,const double *epsc_inward_pA,
+                                const double *ipsc_inward_pA,const double *channel_charge,
+                                const uint8_t *channel_refractory,const double *stats,
+                                int solver){
+    return c && c->syn_channels==n_channels && c->syn_steps==nsteps &&
+           c->interval_start==start && c->tick==stop && c->mode==mode &&
+           c->solver==solver && c->engagement==engagement && c->input==input &&
+           c->dc==dc && c->syn_gids==gids && c->syn_epsc==epsc_inward_pA &&
+           c->syn_ipsc==ipsc_inward_pA && c->syn_charge==channel_charge &&
+           c->syn_refractory==channel_refractory && c->stats==stats;
+}
+
+void neural_clear_multi(Net *c){
+    if(!c)return;
+    if(c->syn_index)memset(c->syn_index,0xff,(size_t)c->n*sizeof(int));
+    c->syn_channels=0; c->syn_steps=0; c->syn_gids=NULL;
+    c->syn_epsc=NULL; c->syn_ipsc=NULL; c->syn_charge=NULL;
+    c->syn_refractory=NULL;
+}
+
+int neural_check_conductance_interval(const Net *c,int start,int stop,int mode,
+                                      double engagement,const double *input,
+                                      const double *dc,int nsteps,int n_channels,
+                                      const int *gids,const double *g_fast,
+                                      const double *g_k,const double *g_gaba,
+                                      const double *e_fast,const double *e_k,
+                                      const double *e_gaba,const double *stats,
+                                      const double *wave_charge,int solver){
+    return c && c->tus_channels==n_channels && c->tus_steps==nsteps &&
+           c->interval_start==start && c->tick==stop && c->mode==mode &&
+           c->solver==solver && c->engagement==engagement && c->input==input &&
+           c->dc==dc && c->tus_gids==gids && c->tus_fast==g_fast &&
+           c->tus_k==g_k && c->tus_gaba==g_gaba && c->tus_e_fast==e_fast &&
+           c->tus_e_k==e_k && c->tus_e_gaba==e_gaba && c->stats==stats &&
+           c->charge==wave_charge;
+}
+
+void neural_clear_conductance(Net *c){
+    if(!c)return;
+    if(c->tus_index)memset(c->tus_index,0xff,(size_t)c->n*sizeof(int));
+    c->tus_channels=0; c->tus_steps=0; c->tus_gids=NULL;
+    c->tus_fast=NULL; c->tus_k=NULL; c->tus_gaba=NULL;
+    c->tus_e_fast=NULL; c->tus_e_k=NULL; c->tus_e_gaba=NULL;
+    c->tus_refractory=NULL;
+}
+
 size_t neural_nevents(Net *c){return c->count;}
 void neural_events(Net *c,int *tick,int *gid){
     for(size_t k=0;k<c->count;k++){tick[k]=c->events[k].tick;gid[k]=c->events[k].gid;}

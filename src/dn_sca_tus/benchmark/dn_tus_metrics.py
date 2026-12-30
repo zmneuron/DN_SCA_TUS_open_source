@@ -13,13 +13,37 @@ def phase_locking_value(
     start_ms: float,
     stop_ms: float,
     prf_hz: float,
+    dt_ms: float | None = None,
+    carrier_hz: float | None = None,
+    require_resolved: bool = False,
+    strict: bool = False,
 ) -> float:
-    if prf_hz <= 0:
-        return 0.0
+    """Return PRF phase locking, with an optional carrier-resolution gate.
+
+    The legacy call remains a pure event-time metric.  When a carrier and
+    integration step are supplied, ``require_resolved=True`` refuses to
+    report a phase value unless at least four solver samples represent one
+    carrier cycle.  A coarse LIF grid must therefore be labelled
+    ``pulse_phase_unresolved`` rather than silently treated as carrier-locked.
+    """
+    if (dt_ms is None) != (carrier_hz is None):
+        raise ValueError("dt_ms and carrier_hz must be supplied together")
+    if dt_ms is not None and carrier_hz is not None:
+        if not np.isfinite(dt_ms) or not np.isfinite(carrier_hz) or dt_ms <= 0 or carrier_hz <= 0:
+            raise ValueError("dt_ms and carrier_hz must be finite and positive")
+        samples_per_cycle = 1000.0 / (float(dt_ms) * float(carrier_hz))
+        if require_resolved and samples_per_cycle < 4.0:
+            raise ValueError("pulse_phase_unresolved: solver step does not resolve the carrier")
+    if not np.isfinite(prf_hz):
+        raise ValueError("prf_hz must be finite")
     times = np.asarray(tuple(times_ms), dtype=float)
+    if times.ndim != 1 or not np.isfinite(times).all():
+        raise ValueError("Spike times must be finite and one-dimensional")
+    if prf_hz <= 0:
+        return float("nan") if strict else 0.0
     times = times[(times >= start_ms) & (times < stop_ms)]
     if not times.size:
-        return 0.0
+        return float("nan") if strict else 0.0
     phases = 2.0 * np.pi * prf_hz * (times - start_ms) / 1000.0
     return float(np.abs(np.mean(np.exp(1j * phases))))
 
@@ -33,13 +57,29 @@ def recovery_time_ms(
     baseline_band_fraction: float = 0.2,
     bin_ms: float = 50.0,
     consecutive_bins: int = 2,
+    strict: bool = False,
 ) -> float:
-    if post_stop_ms <= post_start_ms or bin_ms <= 0 or consecutive_bins < 1:
+    if (not np.isfinite([post_start_ms, post_stop_ms, baseline_band_fraction, bin_ms]).all()
+            or post_stop_ms <= post_start_ms or bin_ms <= 0 or consecutive_bins < 1
+            or baseline_band_fraction < 0):
         raise ValueError("Invalid recovery window or bin configuration")
+    if not np.isfinite(baseline_rate_hz) or baseline_rate_hz < 0:
+        raise ValueError("baseline_rate_hz must be finite and non-negative")
+    if strict and baseline_rate_hz == 0:
+        return float("nan")
     times = np.asarray(tuple(times_ms), dtype=float)
-    edges = np.arange(post_start_ms, post_stop_ms + bin_ms, bin_ms)
-    if edges[-1] < post_stop_ms:
-        edges = np.append(edges, post_stop_ms)
+    if times.ndim != 1 or not np.isfinite(times).all():
+        raise ValueError("Spike times must be finite and one-dimensional")
+    # ``numpy.histogram`` includes the right edge of its final bin.  Apply the
+    # half-open observation-window contract before binning so a spike exactly
+    # at ``post_stop_ms`` cannot enter the recovery estimate.
+    times = times[(times >= post_start_ms) & (times < post_stop_ms)]
+    # Construct bins whose final edge is exactly ``post_stop_ms``.  Using
+    # ``post_stop_ms + bin_ms`` directly can create an oversized last bin and
+    # silently count spikes that lie outside the declared recovery window.
+    n_bins = int(np.ceil((post_stop_ms - post_start_ms) / bin_ms))
+    edges = post_start_ms + np.arange(n_bins + 1, dtype=float) * bin_ms
+    edges[-1] = post_stop_ms
     counts, _ = np.histogram(times, bins=edges)
     widths_s = np.diff(edges) / 1000.0
     rates = counts / widths_s
@@ -57,6 +97,7 @@ def windowed_response_metrics(
     windows_ms: Mapping[str, tuple[float, float]],
     prf_hz: float = 0.0,
     recovery_bin_ms: float = 50.0,
+    strict: bool = False,
 ) -> dict[str, float]:
     if set(windows_ms) != {"pre", "during", "post"}:
         raise ValueError("windows_ms must define exactly pre, during and post")
@@ -72,10 +113,19 @@ def windowed_response_metrics(
     midpoint = during_start + (during_stop - during_start) / 2.0
     early_rate = spike_train_metrics(times, start_ms=during_start, stop_ms=midpoint)["rate_hz"]
     late_rate = spike_train_metrics(times, start_ms=midpoint, stop_ms=during_stop)["rate_hz"]
-    adaptation = float((early_rate - late_rate) / early_rate) if early_rate > 0 else 0.0
-    pause_fraction = float(max(pre["rate_hz"] - during["rate_hz"], 0.0) / pre["rate_hz"]) if pre["rate_hz"] > 0 else 0.0
+    adaptation = (
+        float((early_rate - late_rate) / early_rate)
+        if early_rate > 0 else (float("nan") if strict else 0.0)
+    )
+    pause_fraction = (
+        float(max(pre["rate_hz"] - during["rate_hz"], 0.0) / pre["rate_hz"])
+        if pre["rate_hz"] > 0 else (float("nan") if strict else 0.0)
+    )
     post_times = times[(times >= post_start) & (times < post_stop)]
-    rebound_latency = float(post_times[0] - post_start) if post_times.size else float("inf")
+    rebound_latency = (
+        float(post_times[0] - post_start)
+        if post_times.size else (float("nan") if strict else float("inf"))
+    )
     rebound_window_stop = min(post_stop, post_start + 100.0)
     rebound_peak = spike_train_metrics(times, start_ms=post_start, stop_ms=rebound_window_stop)["rate_hz"]
     recovery = recovery_time_ms(
@@ -84,6 +134,7 @@ def windowed_response_metrics(
         post_stop_ms=post_stop,
         baseline_rate_hz=pre["rate_hz"],
         bin_ms=recovery_bin_ms,
+        strict=strict,
     )
     return {
         "pre_rate_hz": pre["rate_hz"],
@@ -92,7 +143,8 @@ def windowed_response_metrics(
         "during_rate_change_hz": during["rate_hz"] - pre["rate_hz"],
         "post_rate_change_hz": post["rate_hz"] - pre["rate_hz"],
         "locking_value": phase_locking_value(
-            times, start_ms=during_start, stop_ms=during_stop, prf_hz=prf_hz
+            times, start_ms=during_start, stop_ms=during_stop, prf_hz=prf_hz,
+            strict=strict,
         ),
         "isi_cv": during["isi_cv"],
         "burst_fraction": during["burst_fraction"],

@@ -74,10 +74,21 @@ def _native(r, manifest, state, dose, start, stop, dt, exchange):
     _require(r["graph"],verified=True,structure_seed=manifest.seed,registered_pairs=core,
              engineered_pairs=total-core,manifest_scaffold_sha256=manifest.scaffold_sha256,
              topology_sha256=read_contract()["default_graph_sha256"])
+    # Signed population currents require a per-neural-step clock even when
+    # the external motor command is the constant-zero source.  Ordinary runs
+    # retain the exchange-held zero-command contract.
+    # Explicit per-neural-step packets bypass the exchange-held zero-command
+    # clock.  Multi-channel EPSC/IPSC and continuous conductance transport use
+    # the same clock contract as signed population current, even when their
+    # numerical values happen to be zero.
+    packet_clock = bool(r["tus_signed_current_pa"]
+                        or r.get("multichannel_synaptic_delivery") is not None
+                        or r.get("mechanistic_conductance_delivery") is not None)
+    expected_held_steps = 1 if packet_clock else round(exchange / dt)
     _require(r["command_clock"],native_run_verified=True,native_intervals_verified=True,
              native_port_bindings_verified=True,native_start_window_tick=start,
              native_end_tick=stop,native_events_verified=r["n_spikes"],dt_ms=float(dt),
-             ticks=stop,held_steps=round(exchange/dt),sampling="constant_zero",
+             ticks=stop,held_steps=expected_held_steps,sampling="constant_zero",
              provider_calls=0,generated_feedback=False)
 
 
@@ -97,6 +108,14 @@ def verify_state(raw,dose,state,manifest,groups,*,seed,dt_ms,exchange_ms,start_m
     _require(r.get("numerics"),dt_ms=float(dt_ms),membrane_solver=membrane_solver)
     if not {"n_spikes","spike_sha256","population_spike_counts"}.issubset(r):
         raise ValueError("missing full-raster declaration")
+    # Even a partial external packet may not assert animal or biological
+    # validation evidence.  Do this before deciding whether the packet is a
+    # native receipt, so omitted native fields cannot bypass the boundary.
+    if "biological_validation" in r and (type(r["biological_validation"]) is not bool
+                                         or r["biological_validation"] is not False):
+        raise ValueError("biological validation cannot be asserted by an engineering packet")
+    if "animal_count" in r and (type(r["animal_count"]) is not int or r["animal_count"] != 0):
+        raise ValueError("animal count must remain zero for an engineering packet")
     observed = roster(raw)
     if set(observed)!=set(groups) or any(not np.array_equal(observed[k],v) for k,v in groups.items()):
         raise ValueError(f"{state.name} GID blocks differ from the registered scaffold")

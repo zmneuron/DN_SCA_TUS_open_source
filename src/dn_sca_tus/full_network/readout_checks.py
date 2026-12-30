@@ -76,7 +76,25 @@ def roster(raw):
         raise ValueError("need separate population GIDs")
     if sum(_vector(v,ids=True).size for v in supplied.values()) != n:
         raise ValueError("population sizes differ from cell count")
-    return groups_checked({"total":np.arange(n),**supplied},partition=True)
+    groups = groups_checked({"total":np.arange(n),**supplied},partition=True)
+    # A packet that identifies the frozen model must use its registered
+    # population blocks.  Without this check a same-size cross-population GID
+    # swap can preserve every aggregate count while changing the named
+    # readout.  Generic synthetic records without a model_id remain supported.
+    receipt = raw.get("receipt")
+    if isinstance(receipt, Mapping):
+        model_id = receipt.get("model_id")
+        if isinstance(model_id, str):
+            from .spec import build_default_manifest
+            manifest = build_default_manifest()
+        else:
+            manifest = None
+        if manifest is not None and model_id == manifest.model_id:
+            expected = registered_groups(manifest)
+            if set(groups) != set(expected) or any(
+                    not np.array_equal(groups[name], expected[name]) for name in expected):
+                raise ValueError("population GIDs differ from the registered model blocks")
+    return groups
 
 
 def _declared_count(table, key, value):
@@ -197,3 +215,8 @@ def validate_cells(cells, n, *, require_active=False):
         a,b = (cells[k] for k in PAUSES)
         if not np.array_equal(np.isfinite(a),np.isfinite(b)) or not np.array_equal(a>0,b>0):
             raise ValueError("inconsistent pause indicators")
+        # With exactly two spikes there is one complete interval.  Its pause
+        # fraction and time fraction are therefore the same binary value.
+        two = (count == 2) & np.isfinite(a)
+        if np.any(two & (a != b)):
+            raise ValueError("single-gap pause fractions disagree")

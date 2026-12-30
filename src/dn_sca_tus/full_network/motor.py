@@ -11,13 +11,15 @@ from .backend.neural import LIMBS, MUSCLES, _check_observed, _finite, _ticks
 class CommandClock:
     """Hash the actual sampled command at each neural step, including zero-order holds."""
 
-    def __init__(self, provider, sampling, block_steps, dt_ms):
+    def __init__(self, provider, sampling, block_steps, dt_ms, *, force_neural_step=False):
         if sampling not in ("neural_step","exchange_hold") or (provider is not None and not callable(provider)):
             raise ValueError("provide a sampled command source with a known input clock")
+        if not isinstance(force_neural_step, bool):
+            raise ValueError("force_neural_step must be a boolean")
         self.provider = provider
         self.dt = dt_ms
         self.kind = sampling if provider is not None else "constant_zero"
-        self.span = 1 if self.kind=="neural_step" else block_steps
+        self.span = 1 if self.kind=="neural_step" or force_neural_step else block_steps
         self.calls = self.ticks = 0
         self.total = 0.
         self._expanded, self._sampled = sha256(), sha256()

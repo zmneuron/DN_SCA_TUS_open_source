@@ -44,6 +44,39 @@ class CellConductanceWaveform:
     g_k_us_ns: np.ndarray
     g_gaba_tonic_ns: np.ndarray
 
+    def __post_init__(self) -> None:
+        """Freeze waveform buffers at the runtime boundary.
+
+        ``frozen=True`` protects dataclass attributes, but NumPy arrays remain
+        mutable unless their buffers are copied and marked read-only.  A
+        waveform is a value object shared by transport and receipt code, so an
+        in-place mutation after construction would otherwise invalidate the
+        run provenance.  The checks here are engineering invariants and do not
+        confer biological calibration.
+        """
+        arrays: dict[str, np.ndarray] = {}
+        for name in ("times_ms", "g_fast_ns", "g_k_us_ns", "g_gaba_tonic_ns"):
+            source = np.asarray(getattr(self, name), dtype="<f8")
+            if source.ndim != 1 or source.size == 0:
+                raise MechanisticStimulationError(
+                    f"{name} must be a non-empty one-dimensional vector"
+                )
+            values = np.array(source, dtype="<f8", copy=True, order="C")
+            if not np.isfinite(values).all():
+                raise MechanisticStimulationError(f"{name} must contain only finite values")
+            values.flags.writeable = False
+            arrays[name] = values
+        lengths = {values.size for values in arrays.values()}
+        if len(lengths) != 1:
+            raise MechanisticStimulationError("waveform vectors must have equal lengths")
+        if np.any(np.diff(arrays["times_ms"]) <= 0.0):
+            raise MechanisticStimulationError("times_ms must be strictly increasing")
+        for name in ("g_fast_ns", "g_k_us_ns", "g_gaba_tonic_ns"):
+            if np.any(arrays[name] < 0.0):
+                raise MechanisticStimulationError(f"{name} must be non-negative")
+        for name, values in arrays.items():
+            object.__setattr__(self, name, values)
+
 
 @dataclass(frozen=True)
 class MechanisticRuntimePlan:
@@ -90,12 +123,35 @@ def _first_order_trace(
     onset_tau_ms: float,
     decay_tau_ms: float,
 ) -> np.ndarray:
+    if (
+        not np.isfinite(dt_ms)
+        or dt_ms <= 0.0
+        or not np.isfinite(onset_tau_ms)
+        or onset_tau_ms <= 0.0
+        or not np.isfinite(decay_tau_ms)
+        or decay_tau_ms <= 0.0
+    ):
+        raise MechanisticStimulationError(
+            "first-order trace requires finite positive dt and time constants"
+        )
     state = 0.0
     output = np.zeros_like(envelope, dtype=float)
     for index, target in enumerate(envelope):
+        target = float(target)
+        if not np.isfinite(target):
+            raise MechanisticStimulationError("first-order trace target must be finite")
+        if target < 0.0 or target > 1.0:
+            raise MechanisticStimulationError(
+                "first-order trace target must lie in the declared envelope domain [0,1]"
+            )
         tau = onset_tau_ms if target > state else decay_tau_ms
-        state += dt_ms * (float(target) - state) / tau
-        output[index] = max(0.0, state)
+        # Exact solution of dx/dt = (target - x) / tau over one held sample.
+        # Explicit Euler overshoots whenever dt > tau and can create an
+        # alternating, unbounded conductance trace at coarse engineering
+        # steps.  The target is an envelope, so retain its declared bounded
+        # domain after the exact update.
+        state = target + (state - target) * math.exp(-float(dt_ms) / tau)
+        output[index] = min(1.0, max(0.0, state))
     return output
 
 
@@ -262,8 +318,6 @@ def build_mechanistic_runtime_plan(
             evidence_mode=evidence_mode,
         )
         conductance = calibration.parameters["conductance_ns"]
-        for values in reversals.values():
-            values["E_fast"] = float(calibration.parameters["reversal_potential_mV"])
         dose_scale = _bounded_dose_scale(
             pressure=next(iter(pressures.values())),
             duty_cycle=protocol.stimulation.duty_cycle,
@@ -274,8 +328,14 @@ def build_mechanistic_runtime_plan(
             recruited = local_inhibitory_recruitment(
                 value * dose_scale, conductance_ns=conductance
             )
-            for cell_type in CELL_TYPES:
-                fast[cell_type][index] = recruited[cell_type]
+            # Local recruitment is a network-mediated suppression candidate.
+            # The direct TUS conductance drives Lat_I_local only.  Lat_E and
+            # Lat_I_NO receive no direct fast excitatory conductance here, so
+            # any suppression of Lat_E must travel through the registered
+            # Lat_I_local -> Lat_E inhibitory pathway.  This avoids silently
+            # turning a local-inhibition hypothesis into direct Lat_E
+            # depolarization.
+            fast["dn_inhibitory_local"][index] = recruited["dn_inhibitory_local"]
 
     if direct_enabled and protocol.suppression_mechanism == "slow_tonic_gaba":
         reference = protocol.mechanism_components["slow_tonic_gaba"]
@@ -397,6 +457,10 @@ def build_mechanistic_runtime_plan(
         sensory_rate_hz_by_route=sensory_by_route,
         metadata={
             "executor": "conductance_control_transport",
+            # Preserve the protocol admission state all the way to the
+            # conductance adapter.  A ready transport ABI must not erase the
+            # fact that this protocol remains blocked_hypothesis_only.
+            "status": protocol.status,
             "transport_is_membrane_current": False,
             "i_stim_port_used": False,
             "conductance_ports": dict(CONDUCTANCE_PORTS),
@@ -414,5 +478,11 @@ def build_mechanistic_runtime_plan(
             "protocol_schema_version": protocol.schema_version,
             "sensory_routes": list(route.sensory_routes),
             "normal_baseline_hash": protocol.normal_baseline_hash,
+            # The current plan is a deterministic cell-type waveform value
+            # object.  It is deliberately explicit that a future dynamic
+            # per-GID producer must attach MechanismStateBank rather than
+            # silently treating this precomputed plan as per-neuron state.
+            "mechanism_state_scope": "precomputed_cell_type_waveform",
+            "per_neuron_state_registry": "not_connected",
         },
     )
