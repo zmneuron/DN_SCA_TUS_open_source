@@ -74,7 +74,8 @@ def main(output, only_probe):
             runner=FullNetworkRunner(m,disease_profiles=settings,seed=20261219)
             for condition in ("H_sham","H_TUS","D_sham","D_TUS"):
                 kwargs={} if condition.endswith("sham") else dict(
-                    exposure=AcousticExposure("direct_lcn",500.,480.,1000.,.5,"Lat_E_L"),tus_gain_nS_per_pa=1e-5)
+                    exposure=AcousticExposure("direct_lcn",500.,480.,1000.,.5,"Lat_E_L"),
+                    tus_gain_nS_per_pa=1e-5,synthetic_opt_in=True)
                 r,raw=runner.run_raw(condition,duration_ms=20.,**kwargs)
                 key=f"{tag}_{condition}"
                 events[key]=np.column_stack((np.rint(raw["spike_times"]/.1),raw["spike_ids"])).astype("<i4")

@@ -41,7 +41,7 @@ def settings(name):
     route,pop,p,gain,freq=CASES[name]
     if route=="sham":
         return "D_sham", {}
-    return "D_TUS",dict(tus_route_override=route,tus_gain_nS_per_pa=gain,
+    return "D_TUS",dict(tus_route_override=route,tus_gain_nS_per_pa=gain,synthetic_opt_in=True,
                         exposure=AcousticExposure(route,p,freq,1000.,.5,pop,2000.,2500.))
 
 

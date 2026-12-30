@@ -31,7 +31,7 @@ def simulate(folder):
             tag=name(mode,step)
             record,raw=FullNetworkRunner(manifest,dt_ms=float(step),mode=mode,seed=SEED).run_raw(
                 "D_TUS",duration_ms=1.5,record_inputs=True,observation_start_ms=1.,
-                exposure=exposure,tus_gain_nS_per_pa=1e-5)
+                exposure=exposure,tus_gain_nS_per_pa=1e-5,synthetic_opt_in=True)
             save(folder/(tag+".json"),raw["receipt"])
             vl,lat=(raw["population_gids"][p] for p in ("VL_R","Lat_E_L"))
             npz(folder/(tag+".npz"),vl=vl,lat=lat,times=raw["spike_times"],gids=raw["spike_ids"],

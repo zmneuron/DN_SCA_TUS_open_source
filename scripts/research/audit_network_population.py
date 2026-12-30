@@ -40,7 +40,8 @@ def exchange_fixture(key):
     if key not in ("null","composite","pc","mf"):
         raise ValueError(key)
     pair=({PC:1.1},{PC:.9}) if key in ("composite","pc") else ({MF:1.5},{MF:1.}) if key=="mf" else ({},{})
-    drive=dict(tus_route=EXPOSURE.route,exposure=EXPOSURE,tus_gain_nS_per_pa=GAIN) if key=="composite" else {}
+    drive=(dict(tus_route=EXPOSURE.route,exposure=EXPOSURE,tus_gain_nS_per_pa=GAIN,
+                synthetic_opt_in=True) if key=="composite" else {})
     return dict(disease_input=NetworkState("D",pair[0],{}),tus_input=NetworkState("U",pair[1],{},**drive),
                 disease_intrinsic={"Lat_E_L":{"bias_pA":185.}} if key!="null" else {},
                 tus_intrinsic={"Lat_E_L":{"bias_pA":190.}} if key!="null" else {})
@@ -50,7 +51,8 @@ def primary(m,seed,dt,duration):
     runner=FullNetworkRunner(m,seed=seed,dt_ms=dt)
     states={}
     for name in ("H_sham","H_TUS","D_sham","D_TUS"):
-        kwargs=dict(exposure=EXPOSURE,tus_gain_nS_per_pa=GAIN) if name.endswith("TUS") else {}
+        kwargs=(dict(exposure=EXPOSURE,tus_gain_nS_per_pa=GAIN,synthetic_opt_in=True)
+                if name.endswith("TUS") else {})
         _,states[name]=runner.run_raw(name,duration_ms=duration,**kwargs)
     return states
 

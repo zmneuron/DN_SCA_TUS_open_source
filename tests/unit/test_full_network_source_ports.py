@@ -88,7 +88,7 @@ def test_no_late_registration_or_duplicate_observer():
 
 def test_four_state_retains_both_aggregate_and_distinct_observation_endpoints():
     out,raws=four_network_exchange_raw(build_default_manifest(),duration_ms=2.,
-        disease_input=NetworkState("d",{},{}),tus_input=NetworkState("u",{},{},"direct_lcn",EXP,1e-100),
+        disease_input=NetworkState("d",{},{}),tus_input=NetworkState("u",{}, {},"direct_lcn",EXP,1e-100,synthetic_opt_in=True),
         disease_intrinsic={},tus_intrinsic={},metric="injected_ex_positive_bins",start_ms=.5)
     assert out.readouts["DD"]==0.
     assert out.population_readouts["UD"]["Lat_E_L"]["injected_ex_positive_bins"]==1.
@@ -128,5 +128,6 @@ def test_inconsistent_source_exports_are_rejected(fault,monkeypatch,tmp_path):
     with pytest.raises((RuntimeError,ArithmeticError,ValueError)):
         FullNetworkRunner(build_default_manifest()).run("D_TUS",duration_ms=2.,output=outfile,
             record_inputs=True,observation_start_ms=1. if fault=="history" else .5,
-            exposure=EXP,tus_gain_nS_per_pa=1e-100 if fault=="tiny" else 1.e-5)
+            exposure=EXP,tus_gain_nS_per_pa=1e-100 if fault=="tiny" else 1.e-5,
+            synthetic_opt_in=True)
     assert not outfile.exists()

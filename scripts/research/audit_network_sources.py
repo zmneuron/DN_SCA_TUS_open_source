@@ -20,7 +20,8 @@ def gates(folder):
         for label,gain in (("zero",0.),("tiny",1.e-100),("standard",1.e-5)):
             key=f"{SEED}-{round(h*10000)}-{label}"
             receipt,raw=runner.run_raw("D_TUS",duration_ms=100.,record_inputs=True,
-                                      observation_start_ms=20.,exposure=spec,tus_gain_nS_per_pa=gain)
+                                      observation_start_ms=20.,exposure=spec,
+                                      tus_gain_nS_per_pa=gain,synthetic_opt_in=True)
             ticks=np.rint(raw["spike_times"]/h).astype("<i4")
             npz(folder/(key+".npz"),tick=ticks,gid=raw["spike_ids"],stats=raw["port_stats"],
                 **raw["port_sources"])

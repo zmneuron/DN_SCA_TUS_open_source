@@ -27,7 +27,8 @@ def run(out):
         row = dict(start_ms=start,reference_decimal=str(reference),float_reference=float(reference))
         try:
             r,x = runner.run_raw("D_TUS",exposure=pulse,duration_ms=start+10,record_inputs=True,
-                            tus_gain_nS_per_pa=1.,observation_start_ms=start,input_sampling="exchange_hold")
+                            tus_gain_nS_per_pa=1.,synthetic_opt_in=True,
+                            observation_start_ms=start,input_sampling="exchange_hold")
             events = np.column_stack([np.rint(x["spike_times"]/.1),x["spike_ids"]]).astype("<i4")
             save(out/(tag+".json"),x["receipt"])
             npz(out/(tag+".npz"),events=events,stats=x["port_stats"],**x["port_sources"])

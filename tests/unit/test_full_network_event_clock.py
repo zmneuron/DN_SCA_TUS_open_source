@@ -64,7 +64,7 @@ def test_bad_clock_fails_before_backend(bin_ms,monkeypatch):
     monkeypatch.setattr(FullNetworkRunner,"_backend",forbidden)
     with pytest.raises(ValueError,match="event"):
         FullNetworkRunner(MANIFEST,dt_ms=.025).run("D_TUS",duration_ms=2.,exposure=EXP,
-            tus_gain_nS_per_pa=GAIN,tus_event_step_ms=bin_ms)
+            tus_gain_nS_per_pa=GAIN,synthetic_opt_in=True,tus_event_step_ms=bin_ms)
 
 
 def test_clock_requires_an_exposure_and_zero_gain_is_not_a_pulse():
@@ -79,7 +79,7 @@ def test_clock_requires_an_exposure_and_zero_gain_is_not_a_pulse():
 @pytest.mark.parametrize("solver",["euler","exponential_midpoint"])
 def test_unset_and_equal_event_steps_preserve_every_native_field(dt,solver):
     engine=FullNetworkRunner(MANIFEST,dt_ms=dt,mode="MP",membrane_solver=solver)
-    args=dict(duration_ms=2.,exposure=EXP,tus_gain_nS_per_pa=GAIN,record_inputs=True,
+    args=dict(duration_ms=2.,exposure=EXP,tus_gain_nS_per_pa=GAIN,synthetic_opt_in=True,record_inputs=True,
               observation_start_ms=.5)
     a,_=engine.run_raw("D_TUS",**args)
     b,_=engine.run_raw("D_TUS",**args,tus_event_step_ms=dt)
@@ -130,7 +130,7 @@ def test_changed_native_call_rejected_on_coarse_event_clock(monkeypatch,fault):
     monkeypatch.setattr(NeuralCircuit,"inject",changed)
     with pytest.raises((ValueError,RuntimeError)):
         FullNetworkRunner(MANIFEST,dt_ms=.025).run("D_TUS",duration_ms=2.,exposure=EXP,
-            tus_gain_nS_per_pa=GAIN,tus_event_step_ms=.1)
+            tus_gain_nS_per_pa=GAIN,synthetic_opt_in=True,tus_event_step_ms=.1)
 
 
 @pytest.mark.parametrize("fault",["stride","peak","tick"])

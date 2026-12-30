@@ -46,7 +46,8 @@ def run(folder):
         correct=expected(3000.,dt,PULSE,GAIN)
         for condition in ("H_sham","H_TUS","D_sham","D_TUS"):
             active=condition.endswith("TUS")
-            opts=dict(exposure=PULSE,tus_gain_nS_per_pa=GAIN) if active else {}
+            opts=(dict(exposure=PULSE,tus_gain_nS_per_pa=GAIN,synthetic_opt_in=True)
+                  if active else {})
             r,raw=runner.run_raw(condition,duration_ms=3000.,**opts)
             groups=roster(raw)
             ev=tick_events(raw,dt)
@@ -74,7 +75,8 @@ def run(folder):
         if seed==SEED and dt==.1:
             for ex in (.1,1.,2.):
                 check=FullNetworkRunner(manifest,seed=seed,dt_ms=dt,exchange_ms=ex)
-                r,raw=check.run_raw("D_TUS",duration_ms=3000.,exposure=PULSE,tus_gain_nS_per_pa=GAIN)
+                r,raw=check.run_raw("D_TUS",duration_ms=3000.,exposure=PULSE,
+                                    tus_gain_nS_per_pa=GAIN,synthetic_opt_in=True)
                 audit[f"exchange_{ex}"]=bool(np.array_equal(tick_events(raw,dt),arrays["D_TUS"]) and
                     r.terminal_dose==receipts["D_TUS"]["terminal_dose"] and
                     r.exposure_delivery["tick_peak_sha256"]==receipts["D_TUS"]["exposure_delivery"]["tick_peak_sha256"])

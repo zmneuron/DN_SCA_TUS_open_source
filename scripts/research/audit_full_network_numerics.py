@@ -22,7 +22,7 @@ def main() -> int:
         for condition in ("H_sham", "D_sham", "H_TUS", "D_TUS"):
             kwargs = {"duration_ms": 20.0}
             if condition.endswith("TUS"):
-                kwargs.update(exposure=exposure, tus_gain_nS_per_pa=1e-5)
+                kwargs.update(exposure=exposure, tus_gain_nS_per_pa=1e-5, synthetic_opt_in=True)
             receipt = runner.run(condition, **kwargs)
             convergence.append(
                 {
@@ -47,6 +47,7 @@ def main() -> int:
             duration_ms=20.0,
             exposure=exposure,
             tus_gain_nS_per_pa=1e-5,
+            synthetic_opt_in=True,
         )
         envelope.append(
             {

@@ -22,7 +22,8 @@ def test_arbitrary_overlaps_are_conservative_and_not_sent_early():
     assert all(item["passed"] for item in trials)
     assert all(item["observed_gid0"]==trials[0]["observed_gid0"] for item in trials)
     receipt=FullNetworkRunner(build_default_manifest()).run("H_TUS",duration_ms=2.,exposure=pulse(),
-                                                          tus_gain_nS_per_pa=1.e-5)
+                                                          tus_gain_nS_per_pa=1.e-5,
+                                                          synthetic_opt_in=True)
     info=receipt.exposure_delivery
     assert info["first_arrival_tick"]==4
     assert info["last_arrival_tick"]==15

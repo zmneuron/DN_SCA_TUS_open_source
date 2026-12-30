@@ -39,6 +39,23 @@ def test_native_control_preserved_once_reused_as_a_synthetic_identity(original,m
     json.dumps(result.to_dict(),allow_nan=False)
 
 
+def test_partial_engineering_packet_cannot_assert_biological_evidence(original,monkeypatch):
+    def corrupt(*args, **kwargs):
+        row, dose = copy.deepcopy(original)
+        receipt = row["receipt"]
+        for key in ("model_id", "backend_status", "command_clock", "mode",
+                    "port_observation", "terminal_projection", "behavior", "motor_output"):
+            receipt.pop(key, None)
+        row.pop("port_stats", None)
+        row.pop("port_sources", None)
+        receipt["biological_validation"] = True
+        return row, dose
+
+    monkeypatch.setattr(engine, "_run_state", corrupt)
+    with pytest.raises(ValueError, match="biological validation"):
+        exchange(record_inputs=False)
+
+
 def alter(fault, data, dose):
     r = data["receipt"]
     ports = r["port_observation"]

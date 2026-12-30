@@ -65,7 +65,8 @@ def clean(table):
 
 
 def entry(out, runner, name, h, condition, exposure):
-    args = {"exposure":exposure,"tus_gain_nS_per_pa":GAIN} if condition.endswith("_TUS") else {}
+    args=({"exposure":exposure,"tus_gain_nS_per_pa":GAIN,"synthetic_opt_in":True}
+          if condition.endswith("_TUS") else {})
     receipt, raw = runner.run_raw(condition, duration_ms=20., observation_start_ms=10., record_inputs=True,
                                   record_motor=True, **args)
     events = np.column_stack((np.rint(raw["spike_times"]/h), raw["spike_ids"])).astype("<i4")

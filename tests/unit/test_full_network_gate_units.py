@@ -7,7 +7,8 @@ from dn_sca_tus.full_network import AcousticExposure, FullNetworkRunner, build_d
 def test_gate_fraction_and_effective_blocks_have_distinct_units(exchange, gain):
     runner=FullNetworkRunner(build_default_manifest(),exchange_ms=exchange)
     exposure=AcousticExposure("direct_lcn",500.,480.,1000.,.5,"Lat_E_L",2.,6.)
-    r,raw=runner.run_raw("D_TUS",duration_ms=8.,exposure=exposure,tus_gain_nS_per_pa=gain)
+    r,raw=runner.run_raw("D_TUS",duration_ms=8.,exposure=exposure,tus_gain_nS_per_pa=gain,
+                         synthetic_opt_in=True)
     assert r.tus_active_fraction==r.tus_active_time_fraction==.25
     assert raw["active_tus_fraction"]==.25
     assert r.tus_effective_blocks==2./exchange

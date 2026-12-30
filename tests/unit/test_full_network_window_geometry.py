@@ -57,8 +57,11 @@ def test_observable_gap_requires_two_observed_endpoints(implementation,h,a,offse
 @pytest.mark.parametrize("active", [False,True])
 def test_one_tick_public_exchange_includes_ports(active):
     state = NetworkState("base",{}, {})
-    arm = NetworkState("probe",{}, {}, "direct_lcn",
-        AcousticExposure("direct_lcn",500.,480.,1000.,1.,"Lat_E_L"),1e-5) if active else state
+    arm = NetworkState(
+        "probe",{}, {}, "direct_lcn",
+        AcousticExposure("direct_lcn",500.,480.,1000.,1.,"Lat_E_L"),
+        1e-5, synthetic_opt_in=True,
+    ) if active else state
     report, raws = four_network_exchange_raw(build_default_manifest(),
         seed=20261219,dt_ms=.1,exchange_ms=.1,start_ms=.2,duration_ms=.3,
         disease_input=state, tus_input=arm,disease_intrinsic={},tus_intrinsic={},

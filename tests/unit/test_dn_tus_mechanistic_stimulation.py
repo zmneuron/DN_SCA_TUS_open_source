@@ -81,6 +81,18 @@ def test_microzone_glial_state_requires_exact_zone_mapping():
         state.step({"zone_1": 1.0})
 
 
+def test_microzone_glial_state_is_bounded_for_coarse_steps():
+    state = MicrozoneGlialState(
+        microzone_ids=("zone_0",),
+        delay_ms=0.0,
+        accumulation_tau_ms=1.0,
+        recovery_tau_ms=1.0,
+        dt_ms=20.0,
+    )
+    values = [state.step({"zone_0": 1.0})["zone_0"] for _ in range(3)]
+    assert values == pytest.approx([0.5, 0.5, 0.5])
+
+
 def test_sensory_drive_is_disabled_in_direct_only_and_all_off():
     drive = UltrasoundSensoryDrive(
         latency_ms=0.0,
@@ -114,6 +126,20 @@ def test_sensory_drive_has_latency_and_adaptation():
     for _ in range(30):
         recovered = drive.step(0.0, mode="sensory_only")
     assert recovered < late
+
+
+def test_sensory_drive_is_bounded_for_coarse_steps():
+    drive = UltrasoundSensoryDrive(
+        latency_ms=0.0,
+        rise_tau_ms=1.0,
+        recovery_tau_ms=1.0,
+        adaptation_tau_ms=1.0,
+        dt_ms=20.0,
+    )
+    active = drive.step(1.0, mode="sensory_only")
+    recovered = drive.step(0.0, mode="sensory_only")
+    assert active == pytest.approx(1.0)
+    assert recovered == pytest.approx(0.0, abs=1e-8)
 
 
 def test_local_inhibitory_recruitment_requires_local_dominance():
@@ -175,6 +201,23 @@ def test_biphasic_ahp_has_fast_during_and_slow_post_component():
     assert post["potassium_ahp_ns"]["dn_excitatory_glutamatergic"] > post[
         "fast_mechano_excitation_ns"
     ]["dn_excitatory_glutamatergic"]
+
+
+def test_biphasic_ahp_is_bounded_for_coarse_steps():
+    state = BiphasicAHPState(
+        fast_rise_tau_ms=1.0,
+        fast_decay_tau_ms=1.0,
+        ahp_accumulation_tau_ms=1.0,
+        ahp_recovery_tau_ms=1.0,
+        dt_ms=20.0,
+    )
+    unit = {cell_type: 1.0 for cell_type in CELL_TYPES}
+    active = biphasic_AHP(state, 1.0, fast_conductance_ns=unit, ahp_conductance_ns=unit)
+    post = biphasic_AHP(state, 0.0, fast_conductance_ns=unit, ahp_conductance_ns=unit)
+    assert active["fast_mechano_excitation_ns"]["dn_excitatory_glutamatergic"] == pytest.approx(1.0)
+    assert active["potassium_ahp_ns"]["dn_excitatory_glutamatergic"] == pytest.approx(1.0)
+    assert post["fast_mechano_excitation_ns"]["dn_excitatory_glutamatergic"] == pytest.approx(0.0, abs=1e-8)
+    assert post["potassium_ahp_ns"]["dn_excitatory_glutamatergic"] == pytest.approx(0.0, abs=1e-8)
 
 
 @pytest.mark.parametrize(

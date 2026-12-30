@@ -52,7 +52,8 @@ def run(folder,m,dt,exchange,kind):
                                   receptor="EPSC",holding_mV=-60.)
         drive=CurrentDrive(replay_current(x,dt_ms=dt,duration_ms=20.),"Lat_E_L",0,onset_ms=1.)
     r,raw=runner.run_raw("D_TUS",duration_ms=DURATION,record_motor=True,record_inputs=True,
-                 exposure=exp,tus_gain_nS_per_pa=1e-5,input_provider=command,current_drive=drive,
+                 exposure=exp,tus_gain_nS_per_pa=1e-5,synthetic_opt_in=True,
+                 input_provider=command,current_drive=drive,
                  **({"input_sampling":"exchange_hold"} if legacy else {}))
     ev=np.column_stack((np.rint(raw["spike_times"]/dt),raw["spike_ids"])).astype("<i4")
     identifier=f"{kind}_{round(dt*1000)}us_{round(exchange*1000)}us"

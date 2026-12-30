@@ -43,7 +43,7 @@ def fixture(tmp_path, kind, *, label="animal", split="train", condition="D_sham"
 @pytest.mark.parametrize("fault",["array_and_hash","cell_id","recording_id","receptor","holding_mV","origin",
                                    "changed_file","missing_file","synthetic_forgery"])
 def test_drive_requires_rebinning_original(tmp_path,fault):
-    path,registry=fixture(tmp_path,"synaptic_current")
+    path,registry=fixture(tmp_path,"synaptic_current",label="engineering")
     original=load_current_waveform(path,registry=registry,sample_id="s")
     r=replay_current(original,dt_ms=.1,duration_ms=.1)
     command=CurrentDrive(r,"Lat_E_L",0,registry=registry,sample_id="s")

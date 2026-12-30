@@ -21,7 +21,8 @@ def arm(drive=None):
 
 def active(drive=None):
     exposure=AcousticExposure("direct_lcn",1.,480.,1000.,.5,"Lat_E_L")
-    return replace(arm(drive),tus_route="direct_lcn",exposure=exposure,tus_gain_nS_per_pa=.01)
+    return replace(arm(drive),tus_route="direct_lcn",exposure=exposure,tus_gain_nS_per_pa=.01,
+                   synthetic_opt_in=True)
 
 
 def compare(d,u,mode=None,**kwargs):

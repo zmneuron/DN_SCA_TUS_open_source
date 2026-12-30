@@ -37,6 +37,8 @@ def test_support_tracks_disjoint_masks_counts_and_sensitivity():
     json.dumps(result,allow_nan=False)
     assert result["scope"]=="across_settings_and_states"
     assert not result["metadata_verified"] and not result["biological_validation"]
+    assert result["event_time_basis"] == "integer_neural_ticks"
+    assert result["event_level_direction_certified"] == {"isi_cv": False, "cv2": False}
     a = result["populations"]["A"]
     assert [a["levels"][str(t)]["n_common"] for t in (3,11,31)] == [2,1,1]
     assert a["levels"]["3"]["available_by_state"]==dict(DD=3,UD=3,DU=2,UU=3)
@@ -127,6 +129,9 @@ def test_receipt_exposes_selected_population_and_missingness(sample):
     meta=out["readout_scope"]
     assert meta["population"]=="Lat_E_L" and meta["n_cells"]==225
     assert meta["sample"]==(sample or "common") and meta["n_common"]==0
+    assert meta["event_time_basis"] == "integer_neural_ticks"
+    assert not meta["event_level_direction_certified"]
+    assert meta["direction_rule"] == "represented_binary64_only"
     assert all(v is None for v in out["readouts"].values()) and out["interaction"] is None
     assert out["interval_support"]["scope"]=="within_one_setting"
     assert not meta["comparable_as_same_cells"]

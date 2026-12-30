@@ -49,6 +49,7 @@ def main() -> int:
             kwargs.update(
                 exposure=exposure,
                 tus_gain_nS_per_pa=args.engineering_gain_ns_per_pa,
+                synthetic_opt_in=True,
             )
         receipt = runner.run(condition, **kwargs)
         receipts.append(

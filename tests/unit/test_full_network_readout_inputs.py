@@ -11,6 +11,8 @@ from dn_sca_tus.full_network.endpoints import (
 )
 from dn_sca_tus.full_network.interval_support import interval_support
 from dn_sca_tus.full_network.refinement import matched_refinement
+from dn_sca_tus.full_network.readout_checks import registered_groups
+from dn_sca_tus.full_network.spec import build_default_manifest
 
 IDS = {"total":np.arange(3), "first":np.array([0,1]), "other":np.array([2])}
 
@@ -143,6 +145,38 @@ def test_population_ingestion_does_not_erase_bad_membership(bad):
     d["population_gids"]["first"] = bad
     with pytest.raises(ValueError):
         roster(d)
+
+
+def test_known_model_rejects_cross_population_gid_swap():
+    manifest = build_default_manifest()
+    expected = registered_groups(manifest)
+    names = [p.name for p in manifest.populations]
+    supplied = {name: expected[name].copy() for name in names}
+    supplied[names[0]], supplied[names[1]] = supplied[names[1]], supplied[names[0]]
+    packet = dict(n_cells=manifest.total_cells, duration_ms=1., spike_times=np.array([]),
+                  spike_ids=np.array([], dtype=np.int32), population_gids=supplied,
+                  receipt={"dt_ms": .1, "model_id": manifest.model_id})
+    with pytest.raises(ValueError, match="registered model blocks"):
+        roster(packet)
+
+
+def test_single_gap_pause_fraction_and_time_fraction_must_match():
+    values = {s: {"spike_count": np.array([2]),
+                  "long_pause_fraction": np.array([1.]),
+                  "long_pause_time_fraction": np.array([1.])}
+              for s in STATES}
+    values["UU"]["long_pause_time_fraction"] = np.array([.5])
+    with pytest.raises(ValueError, match="single-gap pause fractions"):
+        decompose_cells(values, {"total": np.arange(1)})
+
+
+@pytest.mark.parametrize("path", ["summary", "decompose"])
+def test_named_populations_must_partition_the_complete_roster(path):
+    groups = {"total": np.arange(3), "first": np.array([0, 1]),
+              "other": np.array([1, 2])}
+    cells = cell_endpoints(raw())
+    with pytest.raises(ValueError, match="partition"):
+        evaluate(path, cells, groups)
 
 
 @pytest.mark.parametrize("fault", ["masked","negative","fractional","missing","boolean",

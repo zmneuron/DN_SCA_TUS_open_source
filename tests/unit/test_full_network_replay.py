@@ -200,9 +200,8 @@ def test_real_raw_drive_requires_registered_digest_and_matching_preparation(tmp_
     command=CurrentDrive(replay_current(waveform,dt_ms=.1,duration_ms=.1),"Lat_E_L",0,
                          registry=cohort.register((sample,)),sample_id="s")
     runner=FullNetworkRunner(build_default_manifest())
-    r=runner.run("D_sham",current_drive=command,duration_ms=.5)
-    assert not r.biological_validation and r.disease_status=="unparameterized_neutral"
-    assert r.waveform_drive["registry_sha256"]==command.registry.sha256
+    with pytest.raises(ValueError,match="sidecar"):
+        runner.run("D_sham",current_drive=command,duration_ms=.5)
     for alt in (replace(sample,source_sha256="e"*64),replace(sample,preparation="in_vivo"),
                 replace(sample,identity_status="uncertain")):
         with pytest.raises(ValueError):

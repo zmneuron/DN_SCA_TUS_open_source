@@ -46,6 +46,29 @@ def test_pooled_intervals_and_cell_means_differ():
     assert group["n_isi_cv"]==2
 
 
+def test_reversed_integer_gap_sequence_has_identical_cv_and_cv2():
+    # (1,1,14) and its reverse are the same integer-event timing multiset.
+    forward = _summarize_state(raw([1.0, 1.1, 1.2, 2.6]))["demo"]
+    reverse = _summarize_state(raw([1.0, 2.4, 2.5, 2.6]))["demo"]
+    assert forward["isi_cv"] == reverse["isi_cv"]
+    assert forward["cv2"] == reverse["cv2"]
+    assert forward["isi_cv"] == pytest.approx(1.4072912811497127)
+
+
+def test_reversed_integer_gap_sequence_has_zero_four_state_interaction():
+    from dn_sca_tus.full_network.endpoints import cell_endpoints, decompose_cells
+    forward = cell_endpoints(raw([1.0, 1.1, 1.2, 2.6]))
+    reverse = cell_endpoints(raw([1.0, 2.4, 2.5, 2.6]))
+    states = {"DD": forward, "UD": reverse, "DU": reverse, "UU": forward}
+    result = decompose_cells(
+        {state: {metric: values[metric] for metric in ("isi_cv", "cv2")}
+         for state, values in states.items()},
+        {"total": np.arange(2)},
+    )
+    for metric in ("isi_cv", "cv2"):
+        assert result["total"][metric]["all"]["interaction"] == 0.
+
+
 @pytest.mark.parametrize("times,gids", [([0.],[0]), ([1.,1.],[0,0]), ([201.],[0]),
                                          ([1.02],[0]),([1.],[2]), ([np.nan],[1])])
 def test_invalid_neural_events_are_never_silently_dropped(times,gids):

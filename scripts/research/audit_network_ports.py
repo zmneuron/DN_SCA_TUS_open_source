@@ -134,7 +134,8 @@ def run(output):
         if key=="primary":
             raws={}
             for name in ("H_sham","D_sham","H_TUS","D_TUS"):
-                opts=dict(exposure=EXPOSURE,tus_gain_nS_per_pa=GAIN) if name.endswith("TUS") else {}
+                opts=(dict(exposure=EXPOSURE,tus_gain_nS_per_pa=GAIN,synthetic_opt_in=True)
+                      if name.endswith("TUS") else {})
                 _,raws[name]=runner.run_raw(name,duration_ms=500.,record_inputs=True,**opts)
         else:
             result,raws=four_network_exchange_raw(manifest,**exchange_fixture(key),seed=SEED,dt_ms=DT,

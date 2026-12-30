@@ -5,7 +5,10 @@ import pytest
 
 from dn_sca_tus.mechanisms.schema import MechanismOutOfHullError
 from dn_sca_tus.stimulation.mechanistic import MechanisticStimulationError
-from dn_sca_tus.stimulation.mechanistic_runtime import build_mechanistic_runtime_plan
+from dn_sca_tus.stimulation.mechanistic_runtime import (
+    _first_order_trace,
+    build_mechanistic_runtime_plan,
+)
 
 
 PROTOCOL_DIR = Path("assets/protocols/dn_tus/mechanistic")
@@ -14,10 +17,19 @@ PROTOCOL_V3_DIR = Path("assets/protocols/dn_tus/mechanistic_v3")
 
 def test_enhancement_uses_fast_conductance_without_current_port():
     plan = build_mechanistic_runtime_plan(PROTOCOL_DIR / "enhancement_direct_gain.json", mode="direct_only")
+    assert plan.metadata["status"] == "blocked_hypothesis_only"
+    assert plan.metadata["evidence_level"] == "hypothesis_only"
     assert plan.metadata["i_stim_port_used"] is False
+    assert plan.metadata["mechanism_state_scope"] == "precomputed_cell_type_waveform"
+    assert plan.metadata["per_neuron_state_registry"] == "not_connected"
     assert max(plan.waveforms["dn_excitatory_glutamatergic"].g_fast_ns) > 0.0
     assert np.all(plan.waveforms["dn_excitatory_glutamatergic"].g_k_us_ns == 0.0)
     assert np.all(plan.sensory_rate_hz == 0.0)
+    for waveform in plan.waveforms.values():
+        assert waveform.times_ms.flags.writeable is False
+        assert waveform.g_fast_ns.flags.writeable is False
+        assert waveform.g_k_us_ns.flags.writeable is False
+        assert waveform.g_gaba_tonic_ns.flags.writeable is False
 
 
 def test_sensory_only_disables_all_direct_conductances():
@@ -42,6 +54,8 @@ def test_competing_suppression_mechanisms_generate_distinct_channels():
     assert max(local.waveforms["dn_inhibitory_local"].g_fast_ns) > max(
         local.waveforms["dn_excitatory_glutamatergic"].g_fast_ns
     )
+    assert np.all(local.waveforms["dn_excitatory_glutamatergic"].g_fast_ns == 0.0)
+    assert np.all(local.waveforms["dn_inhibitory_nucleo_olivary"].g_fast_ns == 0.0)
     assert max(tonic.waveforms["dn_excitatory_glutamatergic"].g_gaba_tonic_ns) > 0.0
     assert max(biphasic.waveforms["dn_excitatory_glutamatergic"].g_k_us_ns) > 0.0
 
@@ -57,6 +71,29 @@ def test_direct_pressure_outside_cell_evidence_hull_is_rejected():
             PROTOCOL_DIR / "enhancement_direct_gain.json",
             mode="direct_only",
             pressure_kpa_by_cell_type=pressures,
+        )
+
+
+def test_first_order_trace_matches_exponential_solution_for_large_step():
+    trace = _first_order_trace(
+        np.array([1.0, 1.0, 1.0]),
+        dt_ms=20.0,
+        onset_tau_ms=1.0,
+        decay_tau_ms=1.0,
+    )
+    expected = np.array([1.0, 1.0, 1.0])
+    assert np.allclose(trace, expected)
+    assert np.all((trace >= 0.0) & (trace <= 1.0))
+
+
+@pytest.mark.parametrize("invalid_target", [-1.0, 1.000001])
+def test_first_order_trace_rejects_out_of_domain_envelope(invalid_target):
+    with pytest.raises(MechanisticStimulationError, match="envelope domain"):
+        _first_order_trace(
+            np.asarray([invalid_target], dtype=float),
+            dt_ms=0.1,
+            onset_tau_ms=8.0,
+            decay_tau_ms=60.0,
         )
 
 

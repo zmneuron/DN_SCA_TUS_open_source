@@ -14,7 +14,7 @@ BASE=AcousticExposure("direct_lcn",500.,480.,1000.,.5,"Lat_E_L")
 
 def run(exp=BASE, duration=2., gain=1e-5, **kw):
     return FullNetworkRunner(build_default_manifest()).run("D_TUS",duration_ms=duration,
-        exposure=exp,tus_gain_nS_per_pa=gain,**kw).exposure_delivery
+        exposure=exp,tus_gain_nS_per_pa=gain,synthetic_opt_in=True,**kw).exposure_delivery
 
 
 @pytest.mark.parametrize("freq,duty,onset,stop",[

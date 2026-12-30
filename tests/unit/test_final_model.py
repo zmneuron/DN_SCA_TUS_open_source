@@ -19,6 +19,9 @@ from dn_sca_tus.final_model import (
     run_synthetic_validation,
     PublicRecordMetadata,
     require_mouse_level_metadata,
+    LIFParameters,
+    compare_model_hierarchy,
+    simulate_lif,
 )
 
 
@@ -160,6 +163,60 @@ def test_event_at_duration_and_nonfinite_reversal_are_rejected():
 def test_non_integer_duration_grid_is_rejected():
     with pytest.raises(ValueError, match="integer multiple"):
         simulate_adex(AdExParameters(), config=SimulationConfig(duration_ms=1.0, dt_ms=0.3))
+
+
+def test_lif_uses_same_event_contract_and_is_deterministic():
+    events = ConductanceInput(excitatory_times_ms=(5.0, 15.0), excitatory_peak_ns=1.5)
+    config = SimulationConfig(duration_ms=40.0, dt_ms=0.1, holding_current_pa=320.0, seed=11)
+    first = simulate_lif(LIFParameters(), events, config)
+    second = simulate_lif(LIFParameters(), events, config)
+    assert np.array_equal(first.spike_times_ms, second.spike_times_ms)
+    assert np.isclose(first.excitatory_conductance_ns[50], 1.5)
+
+
+def test_model_hierarchy_does_not_select_without_observed_targets():
+    inputs = {
+        "H-sham": ConductanceInput(excitatory_times_ms=(5.0, 25.0), excitatory_peak_ns=0.8),
+        "D-sham": ConductanceInput(excitatory_times_ms=(5.0, 20.0), excitatory_peak_ns=1.0),
+    }
+    comparison = compare_model_hierarchy(
+        inputs,
+        config=SimulationConfig(duration_ms=100.0, dt_ms=0.1, holding_current_pa=320.0, seed=2),
+        null_reference_metrics={"rate_hz": 10.0},
+    )
+    assert set(comparison.metrics) == {"M0_null", "M1_LIF", "M2_AdEx"}
+    assert comparison.selected_model is None
+    assert comparison.selection_status == "descriptive_only_without_observed_targets"
+    assert comparison.evidence_label == "engineering"
+
+
+def test_model_hierarchy_scores_only_supplied_targets():
+    inputs = {"H-sham": ConductanceInput()}
+    comparison = compare_model_hierarchy(
+        inputs,
+        config=SimulationConfig(duration_ms=100.0, dt_ms=0.1, holding_current_pa=320.0, seed=2),
+        null_reference_metrics={"rate_hz": 0.0},
+        observed_targets={"H-sham": {"rate_hz": 0.0}},
+    )
+    assert comparison.selection_status == "engineering_screen_only"
+    assert set(comparison.scores) == {"M0_null", "M1_LIF", "M2_AdEx"}
+    assert comparison.selected_model == "M0_null"
+
+
+@pytest.mark.parametrize("bad", [True, "1", float("nan"), float("inf")])
+def test_model_hierarchy_rejects_non_numeric_or_nonfinite_targets(bad):
+    inputs = {"H-sham": ConductanceInput()}
+    with pytest.raises(ValueError):
+        compare_model_hierarchy(
+            inputs,
+            null_reference_metrics={"rate_hz": 0.0},
+            observed_targets={"H-sham": {"rate_hz": bad}},
+        )
+
+
+def test_model_hierarchy_rejects_boolean_null_reference():
+    with pytest.raises(ValueError, match="null reference metrics"):
+        compare_model_hierarchy({"H-sham": ConductanceInput()}, null_reference_metrics={"rate_hz": True})
 
 
 def test_default_records_are_not_animal_confirmatory():

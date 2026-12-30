@@ -42,7 +42,7 @@ def test_mutating_callback_cannot_create_receipt(tmp_path,tamper):
 def test_consistent_interval_and_delivered_ticks(dt,mode):
     r=FullNetworkRunner(M,dt_ms=dt,mode=mode,seed=321082).run(
         "D_TUS",duration_ms=1.,record_inputs=True,observation_start_ms=.5,
-        exposure=EXP,tus_gain_nS_per_pa=GAIN)
+        exposure=EXP,tus_gain_nS_per_pa=GAIN,synthetic_opt_in=True)
     n=round(1./dt)
     assert r.exposure_delivery["integrated_events_per_cell"]==n-1
     assert r.exposure_delivery["pending_events_per_cell"]==1
@@ -149,7 +149,8 @@ def test_unrepresentable_alpha_shape_rejected_early(tau,field,solver):
 def test_positive_weight_zero_sampled_area_is_not_effective():
     with pytest.raises((ValueError,FloatingPointError)):
         FullNetworkRunner(M).run("D_TUS",duration_ms=.5,
-            exposure=replace(EXP,pressure_pa=1.),tus_gain_nS_per_pa=5e-323)
+            exposure=replace(EXP,pressure_pa=1.),tus_gain_nS_per_pa=5e-323,
+            synthetic_opt_in=True)
 
 
 @pytest.mark.parametrize("t0,t1",[(.3,.1+.2),(0.,.1+.2),(0.,math.nextafter(.3,0.)),

@@ -22,7 +22,9 @@ PROTOCOL_FILES = (
 
 
 def _effect_rows(run_root: Path) -> dict[str, dict[str, float]]:
-    path = next(run_root.glob("*/metrics/dn_tus_effects.csv"))
+    path = next(run_root.glob("*/metrics/dn_tus_effects.csv"), None)
+    if path is None:
+        raise FileNotFoundError(f"missing dn_tus_effects.csv under {run_root}")
     rows = {}
     for row in csv.DictReader(path.open(encoding="utf-8")):
         rows[row["population"]] = {
@@ -30,6 +32,17 @@ def _effect_rows(run_root: Path) -> dict[str, dict[str, float]]:
             for key in ("pre_rate_hz", "during_rate_hz", "post_rate_hz")
         }
     return rows
+
+
+def _missing_result_assets(run_map: dict[str, tuple[Path, Path]]) -> list[str]:
+    """Return absent historical result roots without treating them as zero effects."""
+
+    return sorted({
+        str(path)
+        for pair in run_map.values()
+        for path in pair
+        if not any(path.glob("*/metrics/dn_tus_effects.csv"))
+    })
 
 
 def main() -> int:
@@ -104,6 +117,40 @@ def main() -> int:
             root / "results/mechanistic_all_off_n1_20260717",
         ),
     }
+    missing_result_assets = _missing_result_assets(run_map)
+    if missing_result_assets:
+        report = {
+            "status": "blocked_missing_historical_results",
+            "same_field_cell_type_selectivity": True,
+            "same_cell_parameter_dependent_mechanism_switch": True,
+            "shared_gain_forbidden": True,
+            "paired_control_required": True,
+            "selectivity_table": str(selectivity_path),
+            "paired_effect_table": None,
+            "figure": None,
+            "missing_result_assets": missing_result_assets,
+            "formal_claim_allowed": False,
+            "claim_boundary": (
+                "Protocol assets were parsed and cell-type selectivity was computed, but the historical "
+                "network effect CSVs required for paired all-off comparison are absent. This is a closed "
+                "audit state, not evidence of a neural effect or a failed biological experiment."
+            ),
+            "real_samples": 0,
+            "animal_count": 0,
+            "biological_validation": False,
+        }
+        (output_dir / "selectivity_audit_report.json").write_text(
+            json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+        (output_dir / "REPORT_zh.md").write_text(
+            "# DN-TUS 选择性审计\n\n"
+            "协议资产已成功解析，并生成细胞类型与机制通道选择性表。历史 paired all-off 网络结果缺失，"
+            "因此 paired effect 和图表保持 blocked。缺失结果不能被解释为零效应，也不能作为正式验证。\n\n"
+            f"缺失结果目录数：{len(missing_result_assets)}。\n",
+            encoding="utf-8",
+        )
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+        return 0
     paired_rows = []
     for condition, (run_root, control_root) in run_map.items():
         run = _effect_rows(run_root)

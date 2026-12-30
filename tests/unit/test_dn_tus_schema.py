@@ -124,6 +124,22 @@ def test_three_surfaces_are_independent_and_hypothesis_blocks_formal_adapter(tmp
         validate_independent_surfaces(duplicate)
 
 
+def test_repository_lcn_surface_templates_are_empty_and_fail_closed():
+    root = package_root() / "assets/calibration/dn_tus"
+    surfaces = []
+    for cell_type in CELL_TYPES:
+        surface = load_dn_response_surface(
+            cell_type,
+            root / f"{cell_type}_response_surface.csv",
+            root / f"{cell_type}_response_surface_manifest.json",
+        )
+        surfaces.append(surface)
+        assert surface.status == "blocked_missing_dn_cell_data"
+        assert surface.evidence_level == "template_only"
+        assert surface.rows == ()
+    assert set(validate_independent_surfaces(surfaces)) == set(CELL_TYPES)
+
+
 def test_protocol_templates_are_blocked_and_arbitrary_current_is_rejected(tmp_path: Path):
     template = package_root() / "assets/protocols/dn_tus/enhancement_protocol.json"
     protocol = load_dn_stimulation_protocol(template, verify_assets=False)

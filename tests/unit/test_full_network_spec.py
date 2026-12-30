@@ -104,6 +104,7 @@ def test_runner_tus_gain_is_route_specific():
         duration_ms=1.0,
         exposure=AcousticExposure("direct_lcn", 100_000.0, 480.0, 1_000.0, 0.5, "Lat_E_L"),
         tus_gain_nS_per_pa=1e-5,
+        synthetic_opt_in=True,
     )
     assert receipt.tus_route == "direct_lcn"
     assert receipt.tus_gain_nS_per_pa == 1e-5
@@ -127,6 +128,7 @@ def test_runner_can_execute_sensory_route_control_on_same_condition_scaffold():
         tus_route_override="sensory_auditory",
         exposure=AcousticExposure("sensory_auditory", 100.0, 480.0, 1000.0, 0.5, "MF_L"),
         tus_gain_nS_per_pa=1e-5,
+        synthetic_opt_in=True,
     )
     assert receipt.tus_route == "sensory_auditory"
     assert receipt.dynamic_backend_cells == 2576
@@ -141,6 +143,7 @@ def test_runner_can_execute_off_focus_route_control_on_same_condition_scaffold()
         tus_route_override="off_focus",
         exposure=AcousticExposure("off_focus", 100.0, 480.0, 1000.0, 0.5, "PC_L"),
         tus_gain_nS_per_pa=1e-5,
+        synthetic_opt_in=True,
     )
     assert receipt.tus_route == "off_focus"
     assert receipt.dynamic_backend_pathways == 50

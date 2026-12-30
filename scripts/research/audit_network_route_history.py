@@ -101,7 +101,7 @@ def run_arm(folder,model,name,h,prefix=0.):
         _,_,pressure,gain,carrier=earlier
         rate,duty={"A":(12.5,.75),"B":(20.,.8)}[recipe]
         options.update(exposure=AcousticExposure(route,pressure,carrier,rate,duty,target,20.+prefix,160.+prefix),
-                       tus_gain_nS_per_pa=gain*mult)
+                       tus_gain_nS_per_pa=gain*mult,synthetic_opt_in=True)
     storage=bytearray()
     verify=NeuralCircuit.check_injection
     def post_check(net,serial,gid,tick,receptor,peak):

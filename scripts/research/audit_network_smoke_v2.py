@@ -53,7 +53,8 @@ def audit(folder):
         runner=FullNetworkRunner(m,seed=SEED,dt_ms=dt,exchange_ms=.5)
         events={}
         for condition in ("H_sham","D_sham","H_TUS","D_TUS"):
-            args=dict(exposure=exposure,tus_gain_nS_per_pa=1e-5) if condition.endswith("TUS") else {}
+            args=(dict(exposure=exposure,tus_gain_nS_per_pa=1e-5,synthetic_opt_in=True)
+                  if condition.endswith("TUS") else {})
             r,raw=runner.run_raw(condition,duration_ms=20.,**args)
             events[condition]=np.column_stack((np.rint(raw["spike_times"]/dt),raw["spike_ids"])).astype("<i4")
             valid.extend([r.behavior["incomplete"],r.behavior["valid_steps"]==0,

@@ -62,7 +62,10 @@ def trial(exchange, exp, gain, duration=10., dt=.1):
         return times, gids
 
     with patch.object(NeuralCircuit,"inject",record), patch.object(NeuralCircuit,"spikes",capture):
-        receipt = runner.run("H_TUS", exposure=exp, duration_ms=duration, tus_gain_nS_per_pa=gain)
+        receipt = runner.run(
+            "H_TUS", exposure=exp, duration_ms=duration,
+            tus_gain_nS_per_pa=gain, synthetic_opt_in=True,
+        )
     actual = observed.get(0, [])
     expected_calls = expected(duration, dt, exp, gain)
     cells = manifest.population_counts[target]

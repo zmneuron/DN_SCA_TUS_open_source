@@ -52,7 +52,8 @@ def test_real_calls_are_independent_of_exchange_granularity():
 def test_one_step_horizon_separates_pending_peak_and_response():
     exp=AcousticExposure("direct_lcn",500.,480.,1000.,1.,"Lat_E_L")
     runner=FullNetworkRunner(build_default_manifest(),exchange_ms=.1)
-    delivery=runner.run("D_TUS",duration_ms=.1,exposure=exp,tus_gain_nS_per_pa=1e-5)
+    delivery=runner.run("D_TUS",duration_ms=.1,exposure=exp,tus_gain_nS_per_pa=1e-5,
+                        synthetic_opt_in=True)
     assert delivery.exposure_delivery["pending_events_per_cell"]==1
     assert delivery.exposure_delivery["integrated_peak_sum_nS_per_cell"]==0.
     assert delivery.spike_sha256==runner.run("D_sham",duration_ms=.1).spike_sha256
@@ -62,8 +63,9 @@ def test_exchange_and_condition_execute_identical_native_calls():
     exp=AcousticExposure("direct_lcn",500.,480.,1370.,.3,"Lat_E_L")
     m=build_default_manifest()
     cfg=dict(seed=20261219,dt_ms=.1,exchange_ms=.5)
-    receipt=FullNetworkRunner(m,**cfg).run("D_TUS",duration_ms=20.,exposure=exp,tus_gain_nS_per_pa=1e-5)
-    state=NetworkState("UD",{},{},exp.route,exp,1e-5)
+    receipt=FullNetworkRunner(m,**cfg).run("D_TUS",duration_ms=20.,exposure=exp,
+                                          tus_gain_nS_per_pa=1e-5,synthetic_opt_in=True)
+    state=NetworkState("UD",{},{},exp.route,exp,1e-5,synthetic_opt_in=True)
     raw,_=_run_state(m,state,duration_ms=20.,**cfg)
     for key in ("graph","spike_sha256","exposure_delivery","population_spike_counts","terminal_dose"):
         assert raw["receipt"][key]==getattr(receipt,key)

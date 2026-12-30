@@ -8,6 +8,7 @@ import numpy as np
 import pytest
 
 from dn_sca_tus.full_network.endpoints import STATES, cell_endpoints, decompose_cells, effects
+from dn_sca_tus.full_network.contrast_math import precision_contract
 from dn_sca_tus.full_network.interval_support import interval_support
 from dn_sca_tus.full_network.refinement import CONTRASTS, matched_refinement
 
@@ -108,6 +109,9 @@ def test_effects_use_cell_values_before_population_rounding(terms):
             assert {k:row[k] for k in CONTRASTS} == oracle(expected)
     support = interval_support(grid,GROUPS)
     assert support["contrast_basis"] == "exact_reduction_of_represented_cells"
+    assert support["event_time_basis"] == "integer_neural_ticks"
+    assert support["event_level_direction_certified"] == {"isi_cv": False, "cv2": False}
+    assert "identical integer gap sequences require zero" in support["direction_rule"]
     for lvl in support["populations"]["total"]["levels"].values():
         for row in lvl["settings"]:
             assert {k:row["cv2"][k] for k in CONTRASTS} == oracle(expected)
@@ -120,6 +124,13 @@ def test_true_nonzero_lost_by_division_fails_closed():
     x = {s:{"probe":np.array([TINY if s=="UU" else 0.,0.])} for s in STATES}
     with pytest.raises(FloatingPointError):
         decompose_cells(x,GROUPS)
+
+
+def test_unknown_metric_does_not_inherit_event_clock_claim():
+    contract = precision_contract("port_charge")
+    assert contract["event_time_basis"] == "not_declared_for_metric"
+    assert contract["cell_value_precision"] == "binary64_external_input"
+    assert not contract["event_level_direction_certified"]
 
 
 def test_integer_counts_are_sums_and_any_other_measure_is_a_mean():
