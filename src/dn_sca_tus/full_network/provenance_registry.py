@@ -119,4 +119,3 @@ def require_registered_source(
     """Resolve and verify a source hash before using it as evidence."""
     resolved = registry if isinstance(registry, SourceHashRegistry) else SourceHashRegistry.from_json(registry)
     return resolved.require(source_sha256, use=use)
-

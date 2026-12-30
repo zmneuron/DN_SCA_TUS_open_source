@@ -33,4 +33,3 @@ def test_tus_gain_has_no_fabricated_upper_bound_but_requires_finite_value():
     assert validate_parameter_set({"tus_signed_gain_pA_per_pa": 1e6})["tus_signed_gain_pA_per_pa"] == 1e6
     with pytest.raises(ValueError):
         validate_parameter_set({"tus_signed_gain_pA_per_pa": float("inf")})
-

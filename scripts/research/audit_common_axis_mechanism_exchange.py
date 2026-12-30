@@ -74,4 +74,3 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
     raise SystemExit(run(parser.parse_args().output))
-

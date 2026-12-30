@@ -21,4 +21,3 @@ def test_burst_pause_train_has_lower_mean_release_than_regular_train():
 def test_event_times_must_be_strictly_increasing():
     with pytest.raises(ValueError):
         release_fractions([0.0, 20.0, 20.0], ShortTermDepression(0.5, 50.0))
-

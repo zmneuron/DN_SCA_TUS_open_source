@@ -48,4 +48,3 @@ def test_registry_rejects_changed_file(tmp_path: Path):
     source.write_text("tampered evidence\n", encoding="utf-8")
     with pytest.raises(ValueError, match="hash mismatch"):
         SourceHashRegistry.from_json(registry_path)
-

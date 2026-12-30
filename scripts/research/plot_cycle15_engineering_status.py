@@ -77,4 +77,3 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
     plot(parser.parse_args().output)
-

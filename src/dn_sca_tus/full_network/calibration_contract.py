@@ -101,4 +101,3 @@ def contract_receipt() -> dict[str, object]:
         "parameters": [asdict(row) for row in pc_lcn_parameter_contract()],
         "fitting_gate": fitting_gate(),
     }
-

@@ -118,4 +118,3 @@ def test_io_intrinsic_competitor_is_explicit_and_non_subtype():
 def test_io_intrinsic_competitor_rejects_invalid_factor(value):
     with pytest.raises(ValueError):
         io_intrinsic_excitability_candidate(build_default_manifest(), io_bias_factor=value)
-

@@ -861,4 +861,3 @@ def build_common_synaptic_time_axis(
 def common_axis_receipt(axis: CommonSynapticTimeAxis) -> dict[str, object]:
     """Return a JSON-safe receipt and avoid serializing the current arrays."""
     return axis.receipt()
-

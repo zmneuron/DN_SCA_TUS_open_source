@@ -351,4 +351,3 @@ def network_correction_targets() -> dict[str, dict[str, str]]:
             "readout": "Lat_I_NO rate, IO rate and IO→Lat_E collateral drive",
         },
     }
-

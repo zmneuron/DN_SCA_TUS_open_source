@@ -286,4 +286,3 @@ def test_multichannel_plan_rejects_duplicate_or_mismatched_channels():
 def test_multichannel_plan_never_accepts_phase_encoder_population():
     with pytest.raises(ValueError, match="phase encoders"):
         MultiChannelSynapticPlan("Ia", ((0, _channel_axis("c0")),)).declaration()
-

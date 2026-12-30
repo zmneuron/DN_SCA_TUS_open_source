@@ -235,4 +235,3 @@ def compare_model_hierarchy(
         "No model in this hierarchy is an SCA parameter estimate or a TUS dose-response model.",
     )
     return ModelComparison(metrics, scores, selected_model, "engineering", selection_status, notes)
-

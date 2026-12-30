@@ -87,4 +87,3 @@ def timing_receipt(event_times_ms: Iterable[float], baseline_peak_nS: float, par
         "evidence_label": "engineering_until_age_subtype_matched_IPSC_fit",
         "biological_validation": False,
     }
-

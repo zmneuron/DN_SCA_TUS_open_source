@@ -424,4 +424,3 @@ def io_intrinsic_excitability_candidate(
             ),
         ),
     )
-

@@ -218,4 +218,3 @@ def test_non_synthetic_transfer_registry_rejects_digest_without_file_binding(tmp
     row = CellTypeTransfer("Lat_E_L", .01, 1, 100., 1000., .1, .8, "animal", "a" * 64)
     with pytest.raises(ValueError, match="not registered"):
         evaluate_bidirectional_tus(req, {"Lat_E_L": row}, source_registry=_registry(tmp_path, "b" * 64))
-
