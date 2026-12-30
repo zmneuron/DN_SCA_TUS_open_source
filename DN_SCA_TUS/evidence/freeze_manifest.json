@@ -1,0 +1,29 @@
+{
+  "biological_validation": false,
+  "blocked_changes": [
+    "fit TUS to Healthy_sham",
+    "alter intrinsic parameters to force SCA normalization",
+    "claim biological validation"
+  ],
+  "config_sha256": {
+    "experiments.yaml": "1728b1533612fc33161ca0147e25665721e2a2df7ce03b56b669e6ecf8cfb510",
+    "healthy.yaml": "fb4c506b9942e3299f5768325f9c92b3675ce13818869688c89e85542ac4bd13",
+    "sca.yaml": "a7cce72cb7ddae1650002b43ef4e2e8c39f304a790b7bcf21858a1956ccf7a46",
+    "tus.yaml": "b7de863c31b8b70e5c0b7defb1a72e2558abb13211d400b5c451c10d8d94a4f3"
+  },
+  "freeze_id": "healthy_reference_v0.1",
+  "freeze_scope": [
+    "population counts",
+    "cell assumptions",
+    "synapse assumptions",
+    "matched input generator",
+    "reference dt and duration defaults"
+  ],
+  "mutable_after_freeze": [
+    "explicitly versioned alpha hypothesis",
+    "explicitly versioned TUS D-grade placeholder scan"
+  ],
+  "project": "DN_SCA_TUS",
+  "source_commit": "b5446df874602f2432cd76c58dc769eaa8ca86c1",
+  "status": "frozen_for_P2_P4_engineering"
+}

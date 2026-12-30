@@ -1,0 +1,17 @@
+project: DN_SCA_TUS
+version: 0.1.0
+source_repo: /root/work/DN_SCA_TUS_open_source
+source_commit: b5446df874602f2432cd76c58dc769eaa8ca86c1
+real_samples: 0
+animal_count: 0
+biological_validation: false
+data_status: no_target_DN_TUS_recordings
+allowed_claims:
+  - engineering_reference_model
+  - hypothesis_only_SCA_PC_disinhibition
+  - hypothesis_only_mechanosensitive_gate
+blocked_claims:
+  - validated_DN_TUS_parameters
+  - clinical_SCA_stage
+  - therapeutic_or_behavioral_efficacy
+  - animal_level_prediction

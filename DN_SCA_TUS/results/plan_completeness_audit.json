@@ -1,0 +1,33 @@
+{
+  "all_structural_checks_pass": true,
+  "boundary": {
+    "animal_count": 0,
+    "biological_validation": false,
+    "real_samples": 0
+  },
+  "checks": {
+    "acceptance_protocol": true,
+    "alpha_only_sca_config": true,
+    "cell_identity_table": true,
+    "data_boundary_manifest": true,
+    "evidence_parameter_table": true,
+    "four_condition_protocol": true,
+    "governing_plan_copied": true,
+    "healthy_freeze_manifest": true,
+    "limitations_documented": true,
+    "literature_register": true,
+    "mechanistic_tus_interface": true,
+    "migration_manifest": true,
+    "no_unrequested_brain_regions": true,
+    "parameter_schema_fields": true,
+    "projection_table": true,
+    "six_population_scaffold": true
+  },
+  "decision": "complete_structural_and_engineering_scope_biology_blocked",
+  "plan_sha256": "86351d4fb0ba450d736ea78e3f16f3296e665b2f7805f63c3271965e9bf2550c",
+  "uncompleted_biological_items": [
+    "P1 target-cell calibration",
+    "P5 independent DN-TUS coupling",
+    "P6 held-out animal validation"
+  ]
+}

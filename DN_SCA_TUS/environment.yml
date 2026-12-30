@@ -1,0 +1,9 @@
+name: dn-sca-tus-isolated
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - numpy
+  - pyyaml
+  - pytest
+# BSB/NEST are intentionally optional in P0-P4. The reference backend is pure Python.
