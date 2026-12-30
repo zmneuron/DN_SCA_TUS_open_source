@@ -1,0 +1,7 @@
+projection_id,source,target,polarity,mechanism,enabled,source_doi_or_accession,evidence_grade,proxy,status
+pc_dn,PC,DN_E+DN_I_local+DN_I_NO,inhibitory,PC-to-DN GABA conductance,true,10.1523/JNEUROSCI.22-19-08447.2002,B,false,healthy scaffold reference
+mf_dn,MF,DN_E,excitatory,external mossy-fiber drive,true,model-specified,D,true,proxy input
+local_dn_i,DN_I_local,DN_E,inhibitory,local operational inhibition,true,missing,D,true,unresolved subtype/probability
+dn_e_io,DN_E,IO,excitatory,DN collateral to IO,false,missing,MISSING,false,blocked until evidence
+dn_i_no_io,DN_I_NO,IO,inhibitory,DN-to-IO feedback,false,missing,MISSING,false,blocked until evidence
+io_pc,IO,PC,excitatory,climbing-fiber input,false,missing,MISSING,false,blocked until evidence

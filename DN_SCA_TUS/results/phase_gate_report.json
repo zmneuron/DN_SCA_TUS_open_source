@@ -1,0 +1,74 @@
+{
+  "animal_count": 0,
+  "biological_validation": false,
+  "checks": {
+    "P0_isolation": {
+      "detail": "independent DN_SCA_TUS tree and migration manifest present",
+      "status": "pass"
+    },
+    "P1_single_cell": {
+      "detail": "direct target DN passive/F-I/rebound records are absent",
+      "status": "blocked"
+    },
+    "P2_population_scaffold": {
+      "detail": {
+        "counts": {
+          "DN_E": 225,
+          "DN_I_NO": 112,
+          "DN_I_local": 37,
+          "IO": 112,
+          "MF": 100,
+          "PC": 360
+        },
+        "total": 946
+      },
+      "status": "pass"
+    },
+    "P3_alpha_only": {
+      "detail": "alpha=1 is an exact healthy identity under matched replay",
+      "status": "pass"
+    },
+    "P4_tus_reference": {
+      "detail": {
+        "max_dt_0p1_vs_0p025_voltage_diff_mv": 0.023098313101350243,
+        "sham_zero_current": true,
+        "tus_current_pa": {
+          "DN_E": -0.22138085075433836,
+          "DN_I_NO": -0.23531745816980337,
+          "DN_I_local": -0.21649675816830535,
+          "IO": 0.0,
+          "MF": 0.0,
+          "PC": 0.0
+        }
+      },
+      "status": "pass"
+    },
+    "P5_coupled_biology": {
+      "detail": "no independent DN-TUS dose/holding-potential data",
+      "status": "blocked"
+    },
+    "P6_independent_validation": {
+      "detail": "real_samples=0 and animal_count=0",
+      "status": "blocked"
+    }
+  },
+  "evidence_audit": {
+    "animal_count": 0,
+    "biological_validation": false,
+    "missing_files": [],
+    "missing_parameter_rows": 2,
+    "parameter_rows": 24,
+    "project": "/root/work/DN_SCA_TUS_open_source/DN_SCA_TUS",
+    "real_samples": 0,
+    "required_files_present": true,
+    "status": "pass_engineering_blocked_biology"
+  },
+  "phase": "P0-P4_engineering",
+  "project": "DN_SCA_TUS",
+  "real_samples": 0,
+  "stop_conditions": [
+    "do_not_fit_TUS_to_Healthy_sham",
+    "do_not_convert_RNA_to_conductance",
+    "do_not_claim_therapeutic_efficacy"
+  ]
+}

@@ -1,0 +1,15 @@
+project: DN_SCA_TUS
+status: engineering_phase_P0_P4
+biological_validation: false
+gates:
+  P0_isolation: {status: pass, criterion: clean project tree and migration manifest}
+  P1_single_cell: {status: blocked, criterion: direct target-cell passive/F-I/rebound records, reason: missing DN target recordings}
+  P2_healthy_network: {status: engineering_pass, criterion: six-population scaffold, polarity, fixed-input replay, dt checks}
+  P3_sca: {status: engineering_pass_hypothesis_only, criterion: alpha-only PC-to-DN scaling and alpha=1 identity}
+  P4_tus: {status: engineering_pass_hypothesis_only, criterion: units, gate dynamics, current polarity, sham/recovery, reason: DN-TUS calibration missing}
+  P5_coupled: {status: blocked, criterion: independent DN-TUS dose/holding-potential data, reason: biological_calibration_blocked}
+  P6_independent_validation: {status: blocked, criterion: held-out target recordings and animal-level grouping, reason: real_samples=0}
+stop_conditions:
+  - do_not_fit_TUS_to_healthy_sham
+  - do_not_convert_transcriptomic_expression_to_conductance
+  - do_not_claim_clinical_stage_or_therapeutic_efficacy

@@ -1,0 +1,20 @@
+model_id: dn_sca_tus_tus_hypothesis_v0_1
+condition: tus
+status: hypothesis_only
+biological_calibration_blocked: true
+acoustic:
+  pressure_amplitude_pa: 100000.0
+  pressure_reference_pa: 100000.0
+  carrier_frequency_hz: 5000000.0
+  prf_hz: 1000.0
+  pulse_width_ms: 0.5
+  train_duration_ms: 60.0
+  start_ms: 20.0
+  end_ms: 80.0
+  density_kg_m3: 1000.0
+  sound_speed_m_s: 1500.0
+channels:
+  # D-grade engineering placeholders. They are not DN measurements.
+  MS-cat: {gbar_nS: 0.05, e_rev_mv: 0.0, k_q: 0.30, hill_n: 1.0, tau_on_ms: 0.23, tau_off_ms: 0.28}
+  MS-K: {gbar_nS: 0.05, e_rev_mv: -90.0, k_q: 0.30, hill_n: 1.0, tau_on_ms: 0.23, tau_off_ms: 0.28}
+  expression_policy: shared_gate_shape_scanned_conductance

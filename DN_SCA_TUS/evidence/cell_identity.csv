@@ -1,0 +1,7 @@
+population,count,identity,role,source_doi_or_accession,evidence_grade,transfer_policy,status
+PC,360,Purkinje cell,PC inhibitory input to DN,Kebschull-2020, B,recorded/replayed input only,engineering scaffold
+DN_E,225,excitatory dentate projection neuron,major glutamatergic output,Kebschull-2020, B,do not infer channel conductance from RNA,engineering scaffold
+DN_I_local,37,local inhibitory operational class,local inhibition,missing, D,identity and GABA/Gly mixture require data,engineering hypothesis
+DN_I_NO,112,nucleus-olive inhibitory projection class,DN to IO inhibition,Najac-Raman-2015, B,projection-specific physiology required,engineering scaffold
+IO,112,inferior olive neuron,climbing-fiber source and feedback target,Steuber-2011, C,closed-loop IO inputs require validation,engineering scaffold
+MF,100,mossy-fiber external input,external excitatory drive,model-specified, D,proxy input explicitly labeled,engineering scaffold
