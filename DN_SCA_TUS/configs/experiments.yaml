@@ -1,12 +1,16 @@
-model_id: dn_sca_tus_experiments_v0_1
+model_id: dn_sca_tus_experiments_v0_2
 healthy_config: healthy.yaml
 sca_config: sca.yaml
 tus_config: tus.yaml
 seed: 20261230
 dt_ms: 0.1
-duration_ms: 100.0
+duration_ms: 500.0
+windows_ms:
+  burn_in: [0.0, 100.0]
+  baseline: [100.0, 200.0]
+  stimulus: [200.0, 260.0]
+  recovery: [260.0, 500.0]
 conditions: [Healthy_sham, Healthy_TUS, SCA_sham, SCA_TUS]
-# Formal analyses must use matched inputs and must not fit TUS to Healthy_sham.
 matched_input_replay: true
-fit_target: null
 synthetic_opt_in: true
+record_traces: true

@@ -1,0 +1,580 @@
+{
+  "schema": "cycle17-competing-mechanisms-verification/1",
+  "generated_at_utc": "2026-12-28T14:21:04.747942+00:00",
+  "receipt": "/root/work/DN_SCA_TUS_open_source/research/full_network_rebuild_20261219/multi_window/window_02_sca/runs/competing_mechanisms/receipt.json",
+  "checks": {
+    "schema": true,
+    "row_count": true,
+    "condition_seed_unique": true,
+    "fixed_graph": true,
+    "boundary": true,
+    "aggregate_recomputation": true,
+    "sentinel_fixed_graph": true,
+    "sentinel_boundary": true,
+    "sentinel_exact_readout": true
+  },
+  "recomputed": {
+    "H_sham": {
+      "Lat_E_L": {
+        "firing_rate_hz": {
+          "n": 3,
+          "mean": 15.063703703703704,
+          "sd": 2.902825641994182,
+          "match": true
+        },
+        "cv2": {
+          "n": 3,
+          "mean": 0.2300183899413367,
+          "sd": 0.05949259607889947,
+          "match": true
+        },
+        "isi_cv": {
+          "n": 3,
+          "mean": 1.209747784758304,
+          "sd": 0.018684611238720915,
+          "match": true
+        },
+        "long_pause_fraction": {
+          "n": 3,
+          "mean": 0.08425380752901125,
+          "sd": 0.04374744699769812,
+          "match": true
+        }
+      },
+      "Lat_I_local_L": {
+        "firing_rate_hz": {
+          "n": 3,
+          "mean": 8.972972972972974,
+          "sd": 1.0766802317320048,
+          "match": true
+        },
+        "cv2": {
+          "n": 3,
+          "mean": 0.5701052300222486,
+          "sd": 0.06494484445130351,
+          "match": true
+        },
+        "isi_cv": {
+          "n": 3,
+          "mean": 0.915034249846388,
+          "sd": 0.21981946366544813,
+          "match": true
+        },
+        "long_pause_fraction": {
+          "n": 3,
+          "mean": 0.45252333120531185,
+          "sd": 0.09480675846398318,
+          "match": true
+        }
+      },
+      "Lat_I_NO_L": {
+        "firing_rate_hz": {
+          "n": 3,
+          "mean": 32.24702380952381,
+          "sd": 1.4996367899263752,
+          "match": true
+        },
+        "cv2": {
+          "n": 3,
+          "mean": 0.10062742710823817,
+          "sd": 0.007504919089693129,
+          "match": true
+        },
+        "isi_cv": {
+          "n": 3,
+          "mean": 0.2704036891726385,
+          "sd": 0.03743284285417981,
+          "match": true
+        },
+        "long_pause_fraction": {
+          "n": 3,
+          "mean": 0.0,
+          "sd": 0.0,
+          "match": true
+        }
+      },
+      "IO_L": {
+        "firing_rate_hz": {
+          "n": 3,
+          "mean": 1.0565476190476188,
+          "sd": 0.08052231701469453,
+          "match": true
+        },
+        "cv2": {
+          "n": 3,
+          "mean": 1.059094262836605,
+          "sd": 0.09757058686489992,
+          "match": true
+        },
+        "isi_cv": {
+          "n": 3,
+          "mean": 0.7753785167877832,
+          "sd": 0.11179324469893862,
+          "match": true
+        },
+        "long_pause_fraction": {
+          "n": 3,
+          "mean": 0.782965367965368,
+          "sd": 0.047392373941739216,
+          "match": true
+        }
+      }
+    },
+    "PC_loss_only": {
+      "Lat_E_L": {
+        "firing_rate_hz": {
+          "n": 3,
+          "mean": 24.164444444444445,
+          "sd": 2.2516671464209796,
+          "match": true
+        },
+        "cv2": {
+          "n": 3,
+          "mean": 0.12266922457881746,
+          "sd": 0.02318503546381322,
+          "match": true
+        },
+        "isi_cv": {
+          "n": 3,
+          "mean": 1.173394592306068,
+          "sd": 0.041405582853373195,
+          "match": true
+        },
+        "long_pause_fraction": {
+          "n": 3,
+          "mean": 0.034819759677527574,
+          "sd": 0.011116821764862457,
+          "match": true
+        }
+      },
+      "Lat_I_local_L": {
+        "firing_rate_hz": {
+          "n": 3,
+          "mean": 12.666666666666666,
+          "sd": 0.5697085316671121,
+          "match": true
+        },
+        "cv2": {
+          "n": 3,
+          "mean": 0.5280962528269822,
+          "sd": 0.0504461051031905,
+          "match": true
+        },
+        "isi_cv": {
+          "n": 3,
+          "mean": 0.8170851375914654,
+          "sd": 0.05546980715108606,
+          "match": true
+        },
+        "long_pause_fraction": {
+          "n": 3,
+          "mean": 0.3601708795531973,
+          "sd": 0.07961504888527988,
+          "match": true
+        }
+      },
+      "Lat_I_NO_L": {
+        "firing_rate_hz": {
+          "n": 3,
+          "mean": 37.797619047619044,
+          "sd": 0.8639209925059793,
+          "match": true
+        },
+        "cv2": {
+          "n": 3,
+          "mean": 0.09224944208314771,
+          "sd": 0.005802036367576483,
+          "match": true
+        },
+        "isi_cv": {
+          "n": 3,
+          "mean": 0.2800464832426765,
+          "sd": 0.0263889765677773,
+          "match": true
+        },
+        "long_pause_fraction": {
+          "n": 3,
+          "mean": 0.0,
+          "sd": 0.0,
+          "match": true
+        }
+      },
+      "IO_L": {
+        "firing_rate_hz": {
+          "n": 3,
+          "mean": 0.9910714285714285,
+          "sd": 0.08517314298365584,
+          "match": true
+        },
+        "cv2": {
+          "n": 3,
+          "mean": 1.06279037904284,
+          "sd": 0.1166240392206196,
+          "match": true
+        },
+        "isi_cv": {
+          "n": 3,
+          "mean": 0.7854328378703787,
+          "sd": 0.11251836849114251,
+          "match": true
+        },
+        "long_pause_fraction": {
+          "n": 3,
+          "mean": 0.7737980472129525,
+          "sd": 0.03253678684957552,
+          "match": true
+        }
+      }
+    },
+    "intrinsic_only": {
+      "Lat_E_L": {
+        "firing_rate_hz": {
+          "n": 3,
+          "mean": 7.982222222222222,
+          "sd": 2.516780227999533,
+          "match": true
+        },
+        "cv2": {
+          "n": 3,
+          "mean": 0.3128444654955637,
+          "sd": 0.07391238501287761,
+          "match": true
+        },
+        "isi_cv": {
+          "n": 3,
+          "mean": 0.7792927676192184,
+          "sd": 0.053670789540614855,
+          "match": true
+        },
+        "long_pause_fraction": {
+          "n": 3,
+          "mean": 0.12742688927491627,
+          "sd": 0.0564781883297922,
+          "match": true
+        }
+      },
+      "Lat_I_local_L": {
+        "firing_rate_hz": {
+          "n": 3,
+          "mean": 6.783783783783783,
+          "sd": 1.5450384786979947,
+          "match": true
+        },
+        "cv2": {
+          "n": 3,
+          "mean": 0.6149622547776019,
+          "sd": 0.1401806696582838,
+          "match": true
+        },
+        "isi_cv": {
+          "n": 3,
+          "mean": 0.8641763397569174,
+          "sd": 0.15170192580268155,
+          "match": true
+        },
+        "long_pause_fraction": {
+          "n": 3,
+          "mean": 0.5859554013125442,
+          "sd": 0.059072874517813116,
+          "match": true
+        }
+      },
+      "Lat_I_NO_L": {
+        "firing_rate_hz": {
+          "n": 3,
+          "mean": 28.3125,
+          "sd": 1.6339285714285705,
+          "match": true
+        },
+        "cv2": {
+          "n": 3,
+          "mean": 0.10388779961432415,
+          "sd": 0.012518343239517426,
+          "match": true
+        },
+        "isi_cv": {
+          "n": 3,
+          "mean": 0.2159198919995847,
+          "sd": 0.04798474807777126,
+          "match": true
+        },
+        "long_pause_fraction": {
+          "n": 3,
+          "mean": 0.0,
+          "sd": 0.0,
+          "match": true
+        }
+      },
+      "IO_L": {
+        "firing_rate_hz": {
+          "n": 3,
+          "mean": 1.1309523809523807,
+          "sd": 0.08671906121627054,
+          "match": true
+        },
+        "cv2": {
+          "n": 3,
+          "mean": 0.9951496783467545,
+          "sd": 0.12144926484828591,
+          "match": true
+        },
+        "isi_cv": {
+          "n": 3,
+          "mean": 0.7247685922081022,
+          "sd": 0.11451213194450388,
+          "match": true
+        },
+        "long_pause_fraction": {
+          "n": 3,
+          "mean": 0.7727472227472229,
+          "sd": 0.031219016914703784,
+          "match": true
+        }
+      }
+    },
+    "local_compensation": {
+      "Lat_E_L": {
+        "firing_rate_hz": {
+          "n": 3,
+          "mean": 24.130370370370372,
+          "sd": 2.25623014907538,
+          "match": true
+        },
+        "cv2": {
+          "n": 3,
+          "mean": 0.12201260635545937,
+          "sd": 0.02246518495211481,
+          "match": true
+        },
+        "isi_cv": {
+          "n": 3,
+          "mean": 1.1706032004708204,
+          "sd": 0.043557401630651804,
+          "match": true
+        },
+        "long_pause_fraction": {
+          "n": 3,
+          "mean": 0.03226328656626149,
+          "sd": 0.0105259782911806,
+          "match": true
+        }
+      },
+      "Lat_I_local_L": {
+        "firing_rate_hz": {
+          "n": 3,
+          "mean": 12.648648648648647,
+          "sd": 0.61808630410969,
+          "match": true
+        },
+        "cv2": {
+          "n": 3,
+          "mean": 0.49652265874034196,
+          "sd": 0.0236945290567225,
+          "match": true
+        },
+        "isi_cv": {
+          "n": 3,
+          "mean": 0.7862213509072594,
+          "sd": 0.05960944076628512,
+          "match": true
+        },
+        "long_pause_fraction": {
+          "n": 3,
+          "mean": 0.36275829459785197,
+          "sd": 0.0755422254175677,
+          "match": true
+        }
+      },
+      "Lat_I_NO_L": {
+        "firing_rate_hz": {
+          "n": 3,
+          "mean": 37.77380952380952,
+          "sd": 0.8707226600245748,
+          "match": true
+        },
+        "cv2": {
+          "n": 3,
+          "mean": 0.09187420916243476,
+          "sd": 0.005272270516230144,
+          "match": true
+        },
+        "isi_cv": {
+          "n": 3,
+          "mean": 0.28008791843867237,
+          "sd": 0.02633314610600328,
+          "match": true
+        },
+        "long_pause_fraction": {
+          "n": 3,
+          "mean": 0.0,
+          "sd": 0.0,
+          "match": true
+        }
+      },
+      "IO_L": {
+        "firing_rate_hz": {
+          "n": 3,
+          "mean": 0.9910714285714285,
+          "sd": 0.08517314298365584,
+          "match": true
+        },
+        "cv2": {
+          "n": 3,
+          "mean": 1.0627179937017839,
+          "sd": 0.11673007459408466,
+          "match": true
+        },
+        "isi_cv": {
+          "n": 3,
+          "mean": 0.7853748205314147,
+          "sd": 0.11255740832022253,
+          "match": true
+        },
+        "long_pause_fraction": {
+          "n": 3,
+          "mean": 0.7737980472129525,
+          "sd": 0.03253678684957552,
+          "match": true
+        }
+      }
+    },
+    "PC_loss_plus_intrinsic": {
+      "Lat_E_L": {
+        "firing_rate_hz": {
+          "n": 3,
+          "mean": 16.565925925925924,
+          "sd": 2.7573518637293146,
+          "match": true
+        },
+        "cv2": {
+          "n": 3,
+          "mean": 0.15413335672370723,
+          "sd": 0.028792633279379552,
+          "match": true
+        },
+        "isi_cv": {
+          "n": 3,
+          "mean": 0.8055203837242239,
+          "sd": 0.019095546625782618,
+          "match": true
+        },
+        "long_pause_fraction": {
+          "n": 3,
+          "mean": 0.044037681776584174,
+          "sd": 0.017033017885857746,
+          "match": true
+        }
+      },
+      "Lat_I_local_L": {
+        "firing_rate_hz": {
+          "n": 3,
+          "mean": 10.648648648648647,
+          "sd": 0.8635970437119168,
+          "match": true
+        },
+        "cv2": {
+          "n": 3,
+          "mean": 0.48894682411030327,
+          "sd": 0.06610207776722503,
+          "match": true
+        },
+        "isi_cv": {
+          "n": 3,
+          "mean": 0.7769269713356896,
+          "sd": 0.12252883619783675,
+          "match": true
+        },
+        "long_pause_fraction": {
+          "n": 3,
+          "mean": 0.41204186086069283,
+          "sd": 0.048130292965325415,
+          "match": true
+        }
+      },
+      "Lat_I_NO_L": {
+        "firing_rate_hz": {
+          "n": 3,
+          "mean": 34.38095238095238,
+          "sd": 1.3679764183978183,
+          "match": true
+        },
+        "cv2": {
+          "n": 3,
+          "mean": 0.09494096253276606,
+          "sd": 0.006371871005947953,
+          "match": true
+        },
+        "isi_cv": {
+          "n": 3,
+          "mean": 0.2646776741144807,
+          "sd": 0.03238482865374926,
+          "match": true
+        },
+        "long_pause_fraction": {
+          "n": 3,
+          "mean": 0.0,
+          "sd": 0.0,
+          "match": true
+        }
+      },
+      "IO_L": {
+        "firing_rate_hz": {
+          "n": 3,
+          "mean": 1.0208333333333333,
+          "sd": 0.08486057993680511,
+          "match": true
+        },
+        "cv2": {
+          "n": 3,
+          "mean": 1.0735531982428415,
+          "sd": 0.0921167196679085,
+          "match": true
+        },
+        "isi_cv": {
+          "n": 3,
+          "mean": 0.7913282307456876,
+          "sd": 0.10178374425894039,
+          "match": true
+        },
+        "long_pause_fraction": {
+          "n": 3,
+          "mean": 0.7729765325670498,
+          "sd": 0.03626348143889766,
+          "match": true
+        }
+      }
+    }
+  },
+  "sentinel": {
+    "dynamic_backend_cells": 2576,
+    "biological_validation": false,
+    "animal_count": 0,
+    "populations": {
+      "Lat_E_L": {
+        "firing_rate_hz": 26.444444444444443,
+        "cv2": 0.10162246242969114,
+        "isi_cv": 1.197307620357164,
+        "long_pause_fraction": 0.025282520753902922
+      },
+      "Lat_I_local_L": {
+        "firing_rate_hz": 13.297297297297296,
+        "cv2": 0.49532773433793775,
+        "isi_cv": 0.8526228299050392,
+        "long_pause_fraction": 0.3134394106693803
+      },
+      "Lat_I_NO_L": {
+        "firing_rate_hz": 38.776785714285715,
+        "cv2": 0.08908029092796198,
+        "isi_cv": 0.28370571529451316,
+        "long_pause_fraction": 0.0
+      },
+      "IO_L": {
+        "firing_rate_hz": 1.0714285714285714,
+        "cv2": 1.1841389830427083,
+        "isi_cv": 0.9127174148610145,
+        "long_pause_fraction": 0.7413793103448276
+      }
+    }
+  },
+  "claim_boundary": "Independent engineering receipt check only. No subtype or TUS validation."
+}

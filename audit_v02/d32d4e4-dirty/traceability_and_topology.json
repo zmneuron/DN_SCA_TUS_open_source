@@ -1,0 +1,67 @@
+{
+  "evidence_projection_ids": [
+    "pc_dn",
+    "mf_dn",
+    "local_dn_i",
+    "dn_e_io",
+    "dn_i_no_io",
+    "io_pc"
+  ],
+  "freeze_hash_check": {
+    "experiments.yaml": false,
+    "healthy.yaml": false,
+    "sca.yaml": false,
+    "tus.yaml": false
+  },
+  "freeze_hash_status": "FAIL",
+  "known_mismatches": [
+    "evidence local_dn_i is enabled but no corresponding runtime topology projection exists",
+    "runtime splits pc_dn into pc_dn_e, pc_dn_i_local, pc_dn_i_no while evidence uses aggregate pc_dn",
+    "evidence disabled projection ids are not represented by a resolved runtime edge registry"
+  ],
+  "parameter_table_fields": [
+    "parameter_id",
+    "population",
+    "mechanism",
+    "symbol",
+    "value_or_range",
+    "unit",
+    "evidence_grade",
+    "source_doi_or_accession",
+    "figure_table",
+    "species",
+    "region",
+    "age",
+    "temperature",
+    "preparation",
+    "cell_identity",
+    "recording_protocol",
+    "n_cells",
+    "n_animals",
+    "uncertainty_type",
+    "uncertainty",
+    "transform_or_fit",
+    "status",
+    "calibration_split",
+    "validity_scope",
+    "version"
+  ],
+  "parameter_traceability_coverage": 0.0,
+  "parameter_traceability_status": "FAIL",
+  "projection_consistency_status": "FAIL",
+  "projection_id_sets_equal": false,
+  "required_runtime_config_groups": 17,
+  "runtime_disabled_projection_ids": [
+    "dn_i_no_io",
+    "dn_e_io",
+    "io_dn_e",
+    "io_pc"
+  ],
+  "runtime_enabled_projection_ids": [
+    "pc_dn_e",
+    "pc_dn_i_local",
+    "pc_dn_i_no",
+    "mf_dn_e"
+  ],
+  "traceability_rows_with_runtime_config_path": 0
+}

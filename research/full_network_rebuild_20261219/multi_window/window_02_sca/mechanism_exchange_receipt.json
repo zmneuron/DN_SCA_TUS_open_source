@@ -1,0 +1,450 @@
+{
+  "schema": "window02-mechanism-exchange/1",
+  "seed": 23,
+  "dt_ms": 0.1,
+  "exchange_ms": 0.5,
+  "duration_ms": 1000.0,
+  "states": [
+    "DD",
+    "UD",
+    "DU",
+    "UU"
+  ],
+  "readout_population": "Lat_E_L",
+  "metrics": {
+    "firing_rate_hz": {
+      "readouts": {
+        "DD": 21.942222222222224,
+        "UD": 11.933333333333334,
+        "DU": 13.622222222222222,
+        "UU": 5.235555555555556
+      },
+      "delta_S": -10.008888888888889,
+      "delta_M": -8.32,
+      "delta_total": -16.706666666666667,
+      "delta_interaction": 1.6222222222222222,
+      "closure_error": -4.440892098500626e-16
+    },
+    "isi_cv": {
+      "readouts": {
+        "DD": 1.185441924048235,
+        "UD": 1.2305275529327078,
+        "DU": 0.7968683091726709,
+        "UU": 0.7740665170282232
+      },
+      "delta_S": 0.04508562888447275,
+      "delta_M": -0.38857361487556397,
+      "delta_total": -0.4113754070200118,
+      "delta_interaction": -0.06788742102892056,
+      "closure_error": -1.3877787807814457e-17
+    },
+    "cv2": {
+      "readouts": {
+        "DD": 0.09591315873915054,
+        "UD": 0.1527374525875639,
+        "DU": 0.10973065417550679,
+        "UU": 0.3746318769139883
+      },
+      "delta_S": 0.05682429384841337,
+      "delta_M": 0.013817495436356252,
+      "delta_total": 0.27871871817483773,
+      "delta_interaction": 0.20807692889006812,
+      "closure_error": -1.734723475976807e-17
+    },
+    "long_pause_fraction": {
+      "readouts": {
+        "DD": 0.02656676416144086,
+        "UD": 0.05403210007629625,
+        "DU": 0.030729602292183057,
+        "UU": 0.19016765430164123
+      },
+      "delta_S": 0.027465335914855383,
+      "delta_M": 0.004162838130742198,
+      "delta_total": 0.16360089014020038,
+      "delta_interaction": 0.1319727160946028,
+      "closure_error": 9.540979117872439e-18
+    },
+    "in_clamp_proxy_pC": {
+      "readouts": {
+        "DD": 57.53779069924818,
+        "UD": 71.83322674448831,
+        "DU": 57.504661239246616,
+        "UU": 71.80097274731708
+      },
+      "delta_S": 14.295436045240141,
+      "delta_M": -0.03312946000156176,
+      "delta_total": 14.263182048068897,
+      "delta_interaction": 0.000875462830317733,
+      "closure_error": -8.456776945386935e-17
+    },
+    "ex_clamp_proxy_pC": {
+      "readouts": {
+        "DD": -7.402712037466373,
+        "UD": -5.015324740979298,
+        "DU": -5.308303788959781,
+        "UU": -3.014946243812263
+      },
+      "delta_S": 2.3873872964870753,
+      "delta_M": 2.0944082485065927,
+      "delta_total": 4.38776579365411,
+      "delta_interaction": -0.09402975133955764,
+      "closure_error": 4.163336342344337e-17
+    }
+  },
+  "burst_fraction": {
+    "DD": 0.0,
+    "UD": 0.0,
+    "DU": 0.0,
+    "UU": 0.0
+  },
+  "pathway_proxies": {
+    "DD": {
+      "PC_evoked_IPSC_peak_nS": 0.6400000000000001,
+      "local_IPSC_peak_nS": 0.05,
+      "MF_EPSC_peak_nS": 1.5
+    },
+    "UD": {
+      "PC_evoked_IPSC_peak_nS": 0.8,
+      "local_IPSC_peak_nS": 0.05,
+      "MF_EPSC_peak_nS": 1.5
+    },
+    "DU": {
+      "PC_evoked_IPSC_peak_nS": 0.6400000000000001,
+      "local_IPSC_peak_nS": 0.05,
+      "MF_EPSC_peak_nS": 1.5
+    },
+    "UU": {
+      "PC_evoked_IPSC_peak_nS": 0.8,
+      "local_IPSC_peak_nS": 0.05,
+      "MF_EPSC_peak_nS": 1.5
+    }
+  },
+  "input_axis": {
+    "source": "competing_matrix_receipt.json",
+    "common_PC_MF_time_axis": true,
+    "synchrony_fraction_of_PC_events": 1.0,
+    "synchrony_fraction_of_MF_events": 0.5,
+    "pathway_assignment": null,
+    "evidence_label": "synthetic"
+  },
+  "real_samples": 0,
+  "animal_count": 0,
+  "biological_validation": false,
+  "claim_boundary": "Four-state synthetic exchange on one fixed scaffold. ΔS=UD−DD, ΔM=DU−DD, Δtotal=UU−DD, Δinteraction=UU−DU−UD+DD. Pathway and PSC fields are engineering proxies, not measured SCA data. The compact receipt retains state-level and population-level readouts; full native state receipts remain in the isolated run directory.",
+  "checks": {
+    "four_states": true,
+    "same_seed_dt_window": true,
+    "all_metrics": true,
+    "boundary": true,
+    "closure": true,
+    "population_effects_complete": true
+  },
+  "population_effects": {
+    "firing_rate_hz": {
+      "Lat_E_L": {
+        "readouts": {
+          "DD": 21.942222222222224,
+          "UD": 11.933333333333334,
+          "DU": 13.622222222222222,
+          "UU": 5.235555555555556
+        },
+        "delta_S": -10.00888888888889,
+        "delta_M": -8.320000000000002,
+        "delta_total": -16.706666666666667,
+        "delta_interaction": 1.6222222222222236
+      },
+      "Lat_I_local_L": {
+        "readouts": {
+          "DD": 12.18918918918919,
+          "UD": 7.72972972972973,
+          "DU": 9.91891891891892,
+          "UU": 5.0
+        },
+        "delta_S": -4.45945945945946,
+        "delta_M": -2.27027027027027,
+        "delta_total": -7.1891891891891895,
+        "delta_interaction": -0.45945945945945965
+      },
+      "Lat_I_NO_L": {
+        "readouts": {
+          "DD": 37.142857142857146,
+          "UD": 30.6875,
+          "DU": 33.00892857142857,
+          "UU": 26.571428571428573
+        },
+        "delta_S": -6.455357142857146,
+        "delta_M": -4.1339285714285765,
+        "delta_total": -10.571428571428573,
+        "delta_interaction": 0.017857142857145902
+      },
+      "IO_L": {
+        "readouts": {
+          "DD": 1.0,
+          "UD": 1.0625,
+          "DU": 1.0089285714285714,
+          "UU": 1.1517857142857142
+        },
+        "delta_S": 0.0625,
+        "delta_M": 0.008928571428571397,
+        "delta_total": 0.1517857142857142,
+        "delta_interaction": 0.0803571428571428
+      }
+    },
+    "isi_cv": {
+      "Lat_E_L": {
+        "readouts": {
+          "DD": 1.1255835442785533,
+          "UD": 1.1886910022007997,
+          "DU": 0.7879101148162573,
+          "UU": 0.7740665170282232
+        },
+        "delta_S": 0.06310745792224637,
+        "delta_M": -0.33767342946229606,
+        "delta_total": -0.3515170272503302,
+        "delta_interaction": -0.07695105571028038
+      },
+      "Lat_I_local_L": {
+        "readouts": {
+          "DD": 0.8454650056545567,
+          "UD": 0.933391152152995,
+          "DU": 0.8838999518130913,
+          "UU": 0.8986775206076385
+        },
+        "delta_S": 0.08792614649843822,
+        "delta_M": 0.0384349461585346,
+        "delta_total": 0.05321251495308177,
+        "delta_interaction": -0.07314857770389105
+      },
+      "Lat_I_NO_L": {
+        "readouts": {
+          "DD": 0.2520188596610717,
+          "UD": 0.22718091247107827,
+          "DU": 0.22773168606199312,
+          "UU": 0.16086424335466823
+        },
+        "delta_S": -0.02483794718999341,
+        "delta_M": -0.02428717359907856,
+        "delta_total": -0.09115461630640345,
+        "delta_interaction": -0.04202949551733148
+      },
+      "IO_L": {
+        "readouts": {
+          "DD": 0.7443595678106222,
+          "UD": 0.6976427625263165,
+          "DU": 0.7373170297943096,
+          "UU": 0.6606741958925921
+        },
+        "delta_S": -0.04671680528430566,
+        "delta_M": -0.007042538016312605,
+        "delta_total": -0.08368537191803005,
+        "delta_interaction": -0.029926028617411782
+      }
+    },
+    "cv2": {
+      "Lat_E_L": {
+        "readouts": {
+          "DD": 0.1475216398754367,
+          "UD": 0.29103994075218714,
+          "DU": 0.19192071905608324,
+          "UU": 0.3746318769139883
+        },
+        "delta_S": 0.14351830087675044,
+        "delta_M": 0.044399079180646533,
+        "delta_total": 0.2271102370385516,
+        "delta_interaction": 0.03919285698115463
+      },
+      "Lat_I_local_L": {
+        "readouts": {
+          "DD": 0.5861875578444552,
+          "UD": 0.6106203261803049,
+          "DU": 0.5078499989351299,
+          "UU": 0.7396511844163406
+        },
+        "delta_S": 0.02443276833584973,
+        "delta_M": -0.07833755890932526,
+        "delta_total": 0.1534636265718854,
+        "delta_interaction": 0.20736841714536092
+      },
+      "Lat_I_NO_L": {
+        "readouts": {
+          "DD": 0.088722169978408,
+          "UD": 0.09478824490659565,
+          "DU": 0.0923512004447476,
+          "UU": 0.09469309076809038
+        },
+        "delta_S": 0.006066074928187656,
+        "delta_M": 0.0036290304663395972,
+        "delta_total": 0.00597092078968238,
+        "delta_interaction": -0.003724184604844874
+      },
+      "IO_L": {
+        "readouts": {
+          "DD": 1.0526833960799575,
+          "UD": 1.0324207914363415,
+          "DU": 1.04272374330376,
+          "UU": 0.9707702427793297
+        },
+        "delta_S": -0.020262604643616067,
+        "delta_M": -0.009959652776197592,
+        "delta_total": -0.08191315330062787,
+        "delta_interaction": -0.051690895880814214
+      }
+    },
+    "long_pause_fraction": {
+      "Lat_E_L": {
+        "readouts": {
+          "DD": 0.04702911374265655,
+          "UD": 0.13250310582454544,
+          "DU": 0.06437730497903833,
+          "UU": 0.19016765430164123
+        },
+        "delta_S": 0.08547399208188888,
+        "delta_M": 0.01734819123638178,
+        "delta_total": 0.14313854055898467,
+        "delta_interaction": 0.04031635724071402
+      },
+      "Lat_I_local_L": {
+        "readouts": {
+          "DD": 0.3149750841771669,
+          "UD": 0.4195920119307216,
+          "DU": 0.3960734690367502,
+          "UU": 0.6369429590017825
+        },
+        "delta_S": 0.10461692775355469,
+        "delta_M": 0.08109838485958332,
+        "delta_total": 0.32196787482461564,
+        "delta_interaction": 0.13625256221147763
+      },
+      "Lat_I_NO_L": {
+        "readouts": {
+          "DD": 0.0,
+          "UD": 0.0,
+          "DU": 0.0,
+          "UU": 0.0
+        },
+        "delta_S": 0.0,
+        "delta_M": 0.0,
+        "delta_total": 0.0,
+        "delta_interaction": 0.0
+      },
+      "IO_L": {
+        "readouts": {
+          "DD": 0.8064516129032258,
+          "UD": 0.819047619047619,
+          "DU": 0.7903225806451613,
+          "UU": 0.7991452991452992
+        },
+        "delta_S": 0.012596006144393268,
+        "delta_M": -0.016129032258064502,
+        "delta_total": -0.007306313757926564,
+        "delta_interaction": -0.00377328764425533
+      }
+    },
+    "in_clamp_proxy_pC": {
+      "Lat_E_L": {
+        "readouts": {
+          "DD": 57.53779069924818,
+          "UD": 71.83322674448831,
+          "DU": 57.504661239246616,
+          "UU": 71.80097274731708
+        },
+        "delta_S": 14.295436045240137,
+        "delta_M": -0.03312946000156103,
+        "delta_total": 14.263182048068899,
+        "delta_interaction": 0.0008754628303222489
+      },
+      "Lat_I_local_L": {
+        "readouts": {
+          "DD": 27.535363950731846,
+          "UD": 24.116862990376976,
+          "DU": 24.242236435667888,
+          "UU": 20.11149916330683
+        },
+        "delta_S": -3.4185009603548693,
+        "delta_M": -3.293127515063958,
+        "delta_total": -7.423864787425014,
+        "delta_interaction": -0.712236312006187
+      },
+      "Lat_I_NO_L": {
+        "readouts": {
+          "DD": 3.741285647593588,
+          "UD": 4.621773375172724,
+          "DU": 3.7259592712468543,
+          "UU": 4.602266930136867
+        },
+        "delta_S": 0.8804877275791361,
+        "delta_M": -0.015326376346733728,
+        "delta_total": 0.8609812825432792,
+        "delta_interaction": -0.004180068689123129
+      },
+      "IO_L": {
+        "readouts": {
+          "DD": 8.434607358507462,
+          "UD": 7.635100446262318,
+          "DU": 7.9299602097877155,
+          "UU": 7.091682652232117
+        },
+        "delta_S": -0.7995069122451435,
+        "delta_M": -0.5046471487197461,
+        "delta_total": -1.3429247062753449,
+        "delta_interaction": -0.038770645310455265
+      }
+    },
+    "ex_clamp_proxy_pC": {
+      "Lat_E_L": {
+        "readouts": {
+          "DD": -7.402712037466373,
+          "UD": -5.015324740979298,
+          "DU": -5.308303788959781,
+          "UU": -3.014946243812263
+        },
+        "delta_S": 2.3873872964870753,
+        "delta_M": 2.0944082485065927,
+        "delta_total": 4.38776579365411,
+        "delta_interaction": -0.0940297513395576
+      },
+      "Lat_I_local_L": {
+        "readouts": {
+          "DD": -19.78695325995607,
+          "UD": -12.62172739163047,
+          "DU": -13.842269795133225,
+          "UU": -6.840201946357413
+        },
+        "delta_S": 7.165225868325601,
+        "delta_M": 5.944683464822846,
+        "delta_total": 12.946751313598657,
+        "delta_interaction": -0.16315801954979037
+      },
+      "Lat_I_NO_L": {
+        "readouts": {
+          "DD": -20.929661763407506,
+          "UD": -13.65818223031417,
+          "DU": -14.804982844592667,
+          "UU": -7.933488001526624
+        },
+        "delta_S": 7.271479533093336,
+        "delta_M": 6.124678918814839,
+        "delta_total": 12.996173761880883,
+        "delta_interaction": -0.3999846900272921
+      },
+      "IO_L": {
+        "readouts": {
+          "DD": 0.0,
+          "UD": 0.0,
+          "DU": 0.0,
+          "UU": 0.0
+        },
+        "delta_S": 0.0,
+        "delta_M": 0.0,
+        "delta_total": 0.0,
+        "delta_interaction": 0.0
+      }
+    }
+  },
+  "generator": {
+    "path": "run_window02_analysis.py",
+    "sha256": "11583ce7df8d53da1d80cca356925fe7c8140c94e3b251bc4a9406cb9558cb50",
+    "python": "3.10.12",
+    "numpy": "1.26.4"
+  }
+}

@@ -1,0 +1,1589 @@
+{
+  "schema": "window02-competing-mechanism-matrix/1",
+  "model_id": "sca_lcn_tus_full_network",
+  "model_version": "0.2.0-engineering",
+  "conditions": [
+    "H_sham",
+    "PC_loss_only",
+    "intrinsic_only",
+    "local_inhibition_compensation",
+    "input_timing_only",
+    "PC_loss_plus_intrinsic",
+    "PC_loss_plus_local_compensation",
+    "cell_composition_proxy"
+  ],
+  "seeds": [
+    23,
+    29,
+    31
+  ],
+  "populations": [
+    "Lat_E_L",
+    "Lat_I_local_L",
+    "Lat_I_NO_L",
+    "IO_L"
+  ],
+  "metrics": [
+    "firing_rate_hz",
+    "isi_cv",
+    "cv2",
+    "long_pause_fraction",
+    "in_clamp_proxy_pC",
+    "ex_clamp_proxy_pC"
+  ],
+  "rows": [
+    {
+      "condition": "H_sham",
+      "seed": 23,
+      "dt_ms": 0.1,
+      "exchange_ms": 0.5,
+      "duration_ms": 1000.0,
+      "dynamic_backend_cells": 2576,
+      "evidence_label": "engineering_unparameterized_disease",
+      "disease_status": "unparameterized_neutral",
+      "animal_count": 0,
+      "biological_validation": false,
+      "populations": {
+        "Lat_E_L": {
+          "firing_rate_hz": 11.933333333333334,
+          "isi_cv": 1.1886910022007997,
+          "cv2": 0.29103994075218714,
+          "long_pause_fraction": 0.13250310582454544,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_local_L": {
+          "firing_rate_hz": 7.72972972972973,
+          "isi_cv": 0.933391152152995,
+          "cv2": 0.6106203261803049,
+          "long_pause_fraction": 0.4195920119307216,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_NO_L": {
+          "firing_rate_hz": 30.6875,
+          "isi_cv": 0.22718091247107827,
+          "cv2": 0.09478824490659565,
+          "long_pause_fraction": 0.0,
+          "burst_fraction": 0.0
+        },
+        "IO_L": {
+          "firing_rate_hz": 1.0625,
+          "isi_cv": 0.6976427625263165,
+          "cv2": 1.0324207914363415,
+          "long_pause_fraction": 0.819047619047619,
+          "burst_fraction": 0.0
+        }
+      },
+      "aggregate_port_proxy": {
+        "Lat_E_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_local_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_NO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "IO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        }
+      }
+    },
+    {
+      "condition": "H_sham",
+      "seed": 29,
+      "dt_ms": 0.1,
+      "exchange_ms": 0.5,
+      "duration_ms": 1000.0,
+      "dynamic_backend_cells": 2576,
+      "evidence_label": "engineering_unparameterized_disease",
+      "disease_status": "unparameterized_neutral",
+      "animal_count": 0,
+      "biological_validation": false,
+      "populations": {
+        "Lat_E_L": {
+          "firing_rate_hz": 17.666666666666668,
+          "isi_cv": 1.2243472481792104,
+          "cv2": 0.172182777103894,
+          "long_pause_fraction": 0.047173733675437424,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_local_L": {
+          "firing_rate_hz": 9.594594594594595,
+          "isi_cv": 1.125099646290787,
+          "cv2": 0.6044986477012159,
+          "long_pause_fraction": 0.3785734633676523,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_NO_L": {
+          "firing_rate_hz": 33.67857142857143,
+          "isi_cv": 0.29176727760207954,
+          "cv2": 0.0980015900060388,
+          "long_pause_fraction": 0.0,
+          "burst_fraction": 0.0
+        },
+        "IO_L": {
+          "firing_rate_hz": 1.1339285714285714,
+          "isi_cv": 0.9034965700660594,
+          "cv2": 1.1672276960728611,
+          "long_pause_fraction": 0.7292929292929293,
+          "burst_fraction": 0.0392156862745098
+        }
+      },
+      "aggregate_port_proxy": {
+        "Lat_E_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_local_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_NO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "IO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        }
+      }
+    },
+    {
+      "condition": "H_sham",
+      "seed": 31,
+      "dt_ms": 0.1,
+      "exchange_ms": 0.5,
+      "duration_ms": 1000.0,
+      "dynamic_backend_cells": 2576,
+      "evidence_label": "engineering_unparameterized_disease",
+      "disease_status": "unparameterized_neutral",
+      "animal_count": 0,
+      "biological_validation": false,
+      "populations": {
+        "Lat_E_L": {
+          "firing_rate_hz": 15.591111111111111,
+          "isi_cv": 1.2162051038949018,
+          "cv2": 0.22683245196792895,
+          "long_pause_fraction": 0.07308458308705089,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_local_L": {
+          "firing_rate_hz": 9.594594594594595,
+          "isi_cv": 0.6866119510953822,
+          "cv2": 0.4951967161852249,
+          "long_pause_fraction": 0.5594045183175618,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_NO_L": {
+          "firing_rate_hz": 32.375,
+          "isi_cv": 0.29226287744475776,
+          "cv2": 0.10909244641208002,
+          "long_pause_fraction": 0.0,
+          "burst_fraction": 0.0
+        },
+        "IO_L": {
+          "firing_rate_hz": 0.9732142857142857,
+          "isi_cv": 0.724996217770974,
+          "cv2": 0.9776343010006121,
+          "long_pause_fraction": 0.8005555555555556,
+          "burst_fraction": 0.022727272727272728
+        }
+      },
+      "aggregate_port_proxy": {
+        "Lat_E_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_local_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_NO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "IO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        }
+      }
+    },
+    {
+      "condition": "PC_loss_only",
+      "seed": 23,
+      "dt_ms": 0.1,
+      "exchange_ms": 0.5,
+      "duration_ms": 1000.0,
+      "dynamic_backend_cells": 2576,
+      "evidence_label": "hypothesis",
+      "disease_status": "profiled_hypothesis",
+      "animal_count": 0,
+      "biological_validation": false,
+      "populations": {
+        "Lat_E_L": {
+          "firing_rate_hz": 21.942222222222224,
+          "isi_cv": 1.1255835442785533,
+          "cv2": 0.1475216398754367,
+          "long_pause_fraction": 0.04702911374265655,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_local_L": {
+          "firing_rate_hz": 12.18918918918919,
+          "isi_cv": 0.8454650056545567,
+          "cv2": 0.5861875578444552,
+          "long_pause_fraction": 0.3149750841771669,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_NO_L": {
+          "firing_rate_hz": 37.142857142857146,
+          "isi_cv": 0.2520188596610717,
+          "cv2": 0.088722169978408,
+          "long_pause_fraction": 0.0,
+          "burst_fraction": 0.0
+        },
+        "IO_L": {
+          "firing_rate_hz": 1.0,
+          "isi_cv": 0.7443595678106222,
+          "cv2": 1.0526833960799575,
+          "long_pause_fraction": 0.8064516129032258,
+          "burst_fraction": 0.0
+        }
+      },
+      "aggregate_port_proxy": {
+        "Lat_E_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_local_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_NO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "IO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        }
+      }
+    },
+    {
+      "condition": "PC_loss_only",
+      "seed": 29,
+      "dt_ms": 0.1,
+      "exchange_ms": 0.5,
+      "duration_ms": 1000.0,
+      "dynamic_backend_cells": 2576,
+      "evidence_label": "hypothesis",
+      "disease_status": "profiled_hypothesis",
+      "animal_count": 0,
+      "biological_validation": false,
+      "populations": {
+        "Lat_E_L": {
+          "firing_rate_hz": 26.444444444444443,
+          "isi_cv": 1.197307620357164,
+          "cv2": 0.10162246242969114,
+          "long_pause_fraction": 0.025282520753902922,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_local_L": {
+          "firing_rate_hz": 13.297297297297296,
+          "isi_cv": 0.8526228299050392,
+          "cv2": 0.49532773433793775,
+          "long_pause_fraction": 0.3134394106693803,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_NO_L": {
+          "firing_rate_hz": 38.776785714285715,
+          "isi_cv": 0.28370571529451316,
+          "cv2": 0.08908029092796198,
+          "long_pause_fraction": 0.0,
+          "burst_fraction": 0.0
+        },
+        "IO_L": {
+          "firing_rate_hz": 1.0714285714285714,
+          "isi_cv": 0.9127174148610145,
+          "cv2": 1.1841389830427083,
+          "long_pause_fraction": 0.7413793103448276,
+          "burst_fraction": 0.043478260869565216
+        }
+      },
+      "aggregate_port_proxy": {
+        "Lat_E_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_local_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_NO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "IO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        }
+      }
+    },
+    {
+      "condition": "PC_loss_only",
+      "seed": 31,
+      "dt_ms": 0.1,
+      "exchange_ms": 0.5,
+      "duration_ms": 1000.0,
+      "dynamic_backend_cells": 2576,
+      "evidence_label": "hypothesis",
+      "disease_status": "profiled_hypothesis",
+      "animal_count": 0,
+      "biological_validation": false,
+      "populations": {
+        "Lat_E_L": {
+          "firing_rate_hz": 24.106666666666666,
+          "isi_cv": 1.1972926122824863,
+          "cv2": 0.11886357143132453,
+          "long_pause_fraction": 0.03214764453602325,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_local_L": {
+          "firing_rate_hz": 12.513513513513514,
+          "isi_cv": 0.7531675772148002,
+          "cv2": 0.5027734662985538,
+          "long_pause_fraction": 0.45209814381304486,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_NO_L": {
+          "firing_rate_hz": 37.473214285714285,
+          "isi_cv": 0.3044148747724447,
+          "cv2": 0.09894586534307313,
+          "long_pause_fraction": 0.0,
+          "burst_fraction": 0.0
+        },
+        "IO_L": {
+          "firing_rate_hz": 0.9017857142857143,
+          "isi_cv": 0.6992215309394995,
+          "cv2": 0.951548758005854,
+          "long_pause_fraction": 0.7735632183908046,
+          "burst_fraction": 0.024390243902439025
+        }
+      },
+      "aggregate_port_proxy": {
+        "Lat_E_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_local_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_NO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "IO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        }
+      }
+    },
+    {
+      "condition": "intrinsic_only",
+      "seed": 23,
+      "dt_ms": 0.1,
+      "exchange_ms": 0.5,
+      "duration_ms": 1000.0,
+      "dynamic_backend_cells": 2576,
+      "evidence_label": "hypothesis",
+      "disease_status": "profiled_hypothesis",
+      "animal_count": 0,
+      "biological_validation": false,
+      "populations": {
+        "Lat_E_L": {
+          "firing_rate_hz": 5.235555555555556,
+          "isi_cv": 0.7740665170282232,
+          "cv2": 0.3746318769139883,
+          "long_pause_fraction": 0.19016765430164123,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_local_L": {
+          "firing_rate_hz": 5.0,
+          "isi_cv": 0.8986775206076385,
+          "cv2": 0.7396511844163406,
+          "long_pause_fraction": 0.6369429590017825,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_NO_L": {
+          "firing_rate_hz": 26.571428571428573,
+          "isi_cv": 0.16086424335466823,
+          "cv2": 0.09469309076809038,
+          "long_pause_fraction": 0.0,
+          "burst_fraction": 0.0
+        },
+        "IO_L": {
+          "firing_rate_hz": 1.1517857142857142,
+          "isi_cv": 0.6606741958925921,
+          "cv2": 0.9707702427793297,
+          "long_pause_fraction": 0.7991452991452992,
+          "burst_fraction": 0.0
+        }
+      },
+      "aggregate_port_proxy": {
+        "Lat_E_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_local_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_NO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "IO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        }
+      }
+    },
+    {
+      "condition": "intrinsic_only",
+      "seed": 29,
+      "dt_ms": 0.1,
+      "exchange_ms": 0.5,
+      "duration_ms": 1000.0,
+      "dynamic_backend_cells": 2576,
+      "evidence_label": "hypothesis",
+      "disease_status": "profiled_hypothesis",
+      "animal_count": 0,
+      "biological_validation": false,
+      "populations": {
+        "Lat_E_L": {
+          "firing_rate_hz": 10.177777777777777,
+          "isi_cv": 0.7284262857874841,
+          "cv2": 0.2309627464797947,
+          "long_pause_fraction": 0.08064602137298017,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_local_L": {
+          "firing_rate_hz": 7.702702702702703,
+          "isi_cv": 0.9956561284817885,
+          "cv2": 0.642005279379315,
+          "long_pause_fraction": 0.5212212577338627,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_NO_L": {
+          "firing_rate_hz": 29.8125,
+          "isi_cv": 0.2380446882541163,
+          "cv2": 0.0988258624284712,
+          "long_pause_fraction": 0.0,
+          "burst_fraction": 0.0
+        },
+        "IO_L": {
+          "firing_rate_hz": 1.2053571428571428,
+          "isi_cv": 0.8569754610581484,
+          "cv2": 1.126939380550405,
+          "long_pause_fraction": 0.7382882882882883,
+          "burst_fraction": 0.034482758620689655
+        }
+      },
+      "aggregate_port_proxy": {
+        "Lat_E_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_local_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_NO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "IO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        }
+      }
+    },
+    {
+      "condition": "intrinsic_only",
+      "seed": 31,
+      "dt_ms": 0.1,
+      "exchange_ms": 0.5,
+      "duration_ms": 1000.0,
+      "dynamic_backend_cells": 2576,
+      "evidence_label": "hypothesis",
+      "disease_status": "profiled_hypothesis",
+      "animal_count": 0,
+      "biological_validation": false,
+      "populations": {
+        "Lat_E_L": {
+          "firing_rate_hz": 8.533333333333333,
+          "isi_cv": 0.8353855000419478,
+          "cv2": 0.33293877309290815,
+          "long_pause_fraction": 0.11146699215012747,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_local_L": {
+          "firing_rate_hz": 7.648648648648648,
+          "isi_cv": 0.6981953701813252,
+          "cv2": 0.46323030053715003,
+          "long_pause_fraction": 0.5997019872019872,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_NO_L": {
+          "firing_rate_hz": 28.553571428571427,
+          "isi_cv": 0.2488507443899696,
+          "cv2": 0.11814444564641083,
+          "long_pause_fraction": 0.0,
+          "burst_fraction": 0.0
+        },
+        "IO_L": {
+          "firing_rate_hz": 1.0357142857142858,
+          "isi_cv": 0.656656119673566,
+          "cv2": 0.887739411710529,
+          "long_pause_fraction": 0.7808080808080808,
+          "burst_fraction": 0.020833333333333332
+        }
+      },
+      "aggregate_port_proxy": {
+        "Lat_E_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_local_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_NO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "IO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        }
+      }
+    },
+    {
+      "condition": "local_inhibition_compensation",
+      "seed": 23,
+      "dt_ms": 0.1,
+      "exchange_ms": 0.5,
+      "duration_ms": 1000.0,
+      "dynamic_backend_cells": 2576,
+      "evidence_label": "hypothesis",
+      "disease_status": "profiled_hypothesis",
+      "animal_count": 0,
+      "biological_validation": false,
+      "populations": {
+        "Lat_E_L": {
+          "firing_rate_hz": 21.906666666666666,
+          "isi_cv": 1.1206479406699297,
+          "cv2": 0.14606353137850567,
+          "long_pause_fraction": 0.04437529033031613,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_local_L": {
+          "firing_rate_hz": 12.18918918918919,
+          "isi_cv": 0.8521805152440179,
+          "cv2": 0.5151147226050228,
+          "long_pause_fraction": 0.30709442475454474,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_NO_L": {
+          "firing_rate_hz": 37.107142857142854,
+          "isi_cv": 0.2522021158428511,
+          "cv2": 0.08832030062162058,
+          "long_pause_fraction": 0.0,
+          "burst_fraction": 0.0
+        },
+        "IO_L": {
+          "firing_rate_hz": 1.0,
+          "isi_cv": 0.744408673429878,
+          "cv2": 1.052752841912698,
+          "long_pause_fraction": 0.8064516129032258,
+          "burst_fraction": 0.0
+        }
+      },
+      "aggregate_port_proxy": {
+        "Lat_E_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_local_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_NO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "IO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        }
+      }
+    },
+    {
+      "condition": "local_inhibition_compensation",
+      "seed": 29,
+      "dt_ms": 0.1,
+      "exchange_ms": 0.5,
+      "duration_ms": 1000.0,
+      "dynamic_backend_cells": 2576,
+      "evidence_label": "hypothesis",
+      "disease_status": "profiled_hypothesis",
+      "animal_count": 0,
+      "biological_validation": false,
+      "populations": {
+        "Lat_E_L": {
+          "firing_rate_hz": 26.41777777777778,
+          "isi_cv": 1.2006405982002313,
+          "cv2": 0.10156994186913605,
+          "long_pause_fraction": 0.02532936521124706,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_local_L": {
+          "firing_rate_hz": 13.35135135135135,
+          "isi_cv": 0.7702807507644183,
+          "cv2": 0.5046100119259407,
+          "long_pause_fraction": 0.33242857534264164,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_NO_L": {
+          "firing_rate_hz": 38.75892857142857,
+          "isi_cv": 0.2835321963015661,
+          "cv2": 0.0893704932798219,
+          "long_pause_fraction": 0.0,
+          "burst_fraction": 0.0
+        },
+        "IO_L": {
+          "firing_rate_hz": 1.0714285714285714,
+          "isi_cv": 0.9126778419454297,
+          "cv2": 1.1841111882146724,
+          "long_pause_fraction": 0.7413793103448276,
+          "burst_fraction": 0.043478260869565216
+        }
+      },
+      "aggregate_port_proxy": {
+        "Lat_E_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_local_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_NO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "IO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        }
+      }
+    },
+    {
+      "condition": "local_inhibition_compensation",
+      "seed": 31,
+      "dt_ms": 0.1,
+      "exchange_ms": 0.5,
+      "duration_ms": 1000.0,
+      "dynamic_backend_cells": 2576,
+      "evidence_label": "hypothesis",
+      "disease_status": "profiled_hypothesis",
+      "animal_count": 0,
+      "biological_validation": false,
+      "populations": {
+        "Lat_E_L": {
+          "firing_rate_hz": 24.066666666666666,
+          "isi_cv": 1.1905210625423006,
+          "cv2": 0.1184043458187364,
+          "long_pause_fraction": 0.02708520415722129,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_local_L": {
+          "firing_rate_hz": 12.405405405405405,
+          "isi_cv": 0.7362027867133419,
+          "cv2": 0.46984324169006236,
+          "long_pause_fraction": 0.44875188369636965,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_NO_L": {
+          "firing_rate_hz": 37.455357142857146,
+          "isi_cv": 0.30452944317159975,
+          "cv2": 0.09793183358586177,
+          "long_pause_fraction": 0.0,
+          "burst_fraction": 0.0
+        },
+        "IO_L": {
+          "firing_rate_hz": 0.9017857142857143,
+          "isi_cv": 0.6990379462189362,
+          "cv2": 0.9512899509779811,
+          "long_pause_fraction": 0.7735632183908046,
+          "burst_fraction": 0.024390243902439025
+        }
+      },
+      "aggregate_port_proxy": {
+        "Lat_E_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_local_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_NO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "IO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        }
+      }
+    },
+    {
+      "condition": "input_timing_only",
+      "seed": 23,
+      "dt_ms": 0.1,
+      "exchange_ms": 0.5,
+      "duration_ms": 1000.0,
+      "dynamic_backend_cells": 2576,
+      "evidence_label": "engineering_unparameterized_disease",
+      "disease_status": "unparameterized_neutral",
+      "animal_count": 0,
+      "biological_validation": false,
+      "populations": {
+        "Lat_E_L": {
+          "firing_rate_hz": 11.933333333333334,
+          "isi_cv": 1.1886910022007997,
+          "cv2": 0.29103994075218714,
+          "long_pause_fraction": 0.13250310582454544,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_local_L": {
+          "firing_rate_hz": 7.72972972972973,
+          "isi_cv": 0.933391152152995,
+          "cv2": 0.6106203261803049,
+          "long_pause_fraction": 0.4195920119307216,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_NO_L": {
+          "firing_rate_hz": 30.6875,
+          "isi_cv": 0.22718091247107827,
+          "cv2": 0.09478824490659565,
+          "long_pause_fraction": 0.0,
+          "burst_fraction": 0.0
+        },
+        "IO_L": {
+          "firing_rate_hz": 1.0625,
+          "isi_cv": 0.6976427625263165,
+          "cv2": 1.0324207914363415,
+          "long_pause_fraction": 0.819047619047619,
+          "burst_fraction": 0.0
+        }
+      },
+      "aggregate_port_proxy": {
+        "Lat_E_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_local_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_NO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "IO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        }
+      }
+    },
+    {
+      "condition": "input_timing_only",
+      "seed": 29,
+      "dt_ms": 0.1,
+      "exchange_ms": 0.5,
+      "duration_ms": 1000.0,
+      "dynamic_backend_cells": 2576,
+      "evidence_label": "engineering_unparameterized_disease",
+      "disease_status": "unparameterized_neutral",
+      "animal_count": 0,
+      "biological_validation": false,
+      "populations": {
+        "Lat_E_L": {
+          "firing_rate_hz": 17.666666666666668,
+          "isi_cv": 1.2243335265009434,
+          "cv2": 0.1722088437082649,
+          "long_pause_fraction": 0.047173733675437424,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_local_L": {
+          "firing_rate_hz": 9.594594594594595,
+          "isi_cv": 1.1250660081968265,
+          "cv2": 0.6044398069402271,
+          "long_pause_fraction": 0.3785734633676523,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_NO_L": {
+          "firing_rate_hz": 33.67857142857143,
+          "isi_cv": 0.2917639843466728,
+          "cv2": 0.0980046313595131,
+          "long_pause_fraction": 0.0,
+          "burst_fraction": 0.0
+        },
+        "IO_L": {
+          "firing_rate_hz": 1.1339285714285714,
+          "isi_cv": 0.9034965700660594,
+          "cv2": 1.1672276960728611,
+          "long_pause_fraction": 0.7292929292929293,
+          "burst_fraction": 0.0392156862745098
+        }
+      },
+      "aggregate_port_proxy": {
+        "Lat_E_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_local_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_NO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "IO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        }
+      }
+    },
+    {
+      "condition": "input_timing_only",
+      "seed": 31,
+      "dt_ms": 0.1,
+      "exchange_ms": 0.5,
+      "duration_ms": 1000.0,
+      "dynamic_backend_cells": 2576,
+      "evidence_label": "engineering_unparameterized_disease",
+      "disease_status": "unparameterized_neutral",
+      "animal_count": 0,
+      "biological_validation": false,
+      "populations": {
+        "Lat_E_L": {
+          "firing_rate_hz": 15.591111111111111,
+          "isi_cv": 1.216240118290627,
+          "cv2": 0.22681211378999022,
+          "long_pause_fraction": 0.07308458308705089,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_local_L": {
+          "firing_rate_hz": 9.594594594594595,
+          "isi_cv": 0.6885703708227662,
+          "cv2": 0.4972624228810926,
+          "long_pause_fraction": 0.5577284916415352,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_NO_L": {
+          "firing_rate_hz": 32.375,
+          "isi_cv": 0.29228454429666534,
+          "cv2": 0.10912079448279131,
+          "long_pause_fraction": 0.0,
+          "burst_fraction": 0.0
+        },
+        "IO_L": {
+          "firing_rate_hz": 0.9732142857142857,
+          "isi_cv": 0.724996217770974,
+          "cv2": 0.9776343010006121,
+          "long_pause_fraction": 0.8005555555555556,
+          "burst_fraction": 0.022727272727272728
+        }
+      },
+      "aggregate_port_proxy": {
+        "Lat_E_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_local_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_NO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "IO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        }
+      }
+    },
+    {
+      "condition": "PC_loss_plus_intrinsic",
+      "seed": 23,
+      "dt_ms": 0.1,
+      "exchange_ms": 0.5,
+      "duration_ms": 1000.0,
+      "dynamic_backend_cells": 2576,
+      "evidence_label": "hypothesis",
+      "disease_status": "profiled_hypothesis",
+      "animal_count": 0,
+      "biological_validation": false,
+      "populations": {
+        "Lat_E_L": {
+          "firing_rate_hz": 13.608888888888888,
+          "isi_cv": 0.788173972905969,
+          "cv2": 0.18399649492889872,
+          "long_pause_fraction": 0.06058975926950129,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_local_L": {
+          "firing_rate_hz": 9.675675675675675,
+          "isi_cv": 0.8661590510670444,
+          "cv2": 0.523946147513905,
+          "long_pause_fraction": 0.3603049148076325,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_NO_L": {
+          "firing_rate_hz": 32.973214285714285,
+          "isi_cv": 0.22762471129608605,
+          "cv2": 0.09293651872739843,
+          "long_pause_fraction": 0.0,
+          "burst_fraction": 0.0
+        },
+        "IO_L": {
+          "firing_rate_hz": 1.0178571428571428,
+          "isi_cv": 0.7373093523979056,
+          "cv2": 1.0427128858256418,
+          "long_pause_fraction": 0.796875,
+          "burst_fraction": 0.0
+        }
+      },
+      "aggregate_port_proxy": {
+        "Lat_E_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_local_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_NO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "IO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        }
+      }
+    },
+    {
+      "condition": "PC_loss_plus_intrinsic",
+      "seed": 29,
+      "dt_ms": 0.1,
+      "exchange_ms": 0.5,
+      "duration_ms": 1000.0,
+      "dynamic_backend_cells": 2576,
+      "evidence_label": "hypothesis",
+      "disease_status": "profiled_hypothesis",
+      "animal_count": 0,
+      "biological_validation": false,
+      "populations": {
+        "Lat_E_L": {
+          "firing_rate_hz": 19.066666666666666,
+          "isi_cv": 0.8259819912613195,
+          "cv2": 0.1265463356906564,
+          "long_pause_fraction": 0.026561357909473112,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_local_L": {
+          "firing_rate_hz": 11.324324324324325,
+          "isi_cv": 0.8273979582408031,
+          "cv2": 0.5301904190947965,
+          "long_pause_fraction": 0.42033218237020903,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_NO_L": {
+          "firing_rate_hz": 35.705357142857146,
+          "isi_cv": 0.2788354501414509,
+          "cv2": 0.08981232854986727,
+          "long_pause_fraction": 0.0,
+          "burst_fraction": 0.0
+        },
+        "IO_L": {
+          "firing_rate_hz": 1.1071428571428572,
+          "isi_cv": 0.9087334728194093,
+          "cv2": 1.1771331320707341,
+          "long_pause_fraction": 0.73125,
+          "burst_fraction": 0.04
+        }
+      },
+      "aggregate_port_proxy": {
+        "Lat_E_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_local_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_NO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "IO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        }
+      }
+    },
+    {
+      "condition": "PC_loss_plus_intrinsic",
+      "seed": 31,
+      "dt_ms": 0.1,
+      "exchange_ms": 0.5,
+      "duration_ms": 1000.0,
+      "dynamic_backend_cells": 2576,
+      "evidence_label": "hypothesis",
+      "disease_status": "profiled_hypothesis",
+      "animal_count": 0,
+      "biological_validation": false,
+      "populations": {
+        "Lat_E_L": {
+          "firing_rate_hz": 17.022222222222222,
+          "isi_cv": 0.8024051870053831,
+          "cv2": 0.1518572395515666,
+          "long_pause_fraction": 0.04496192815077811,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_local_L": {
+          "firing_rate_hz": 10.945945945945946,
+          "isi_cv": 0.6372239046992209,
+          "cv2": 0.4127039057222083,
+          "long_pause_fraction": 0.45548848540423686,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_NO_L": {
+          "firing_rate_hz": 34.464285714285715,
+          "isi_cv": 0.287572860905905,
+          "cv2": 0.10207404032103246,
+          "long_pause_fraction": 0.0,
+          "burst_fraction": 0.0
+        },
+        "IO_L": {
+          "firing_rate_hz": 0.9375,
+          "isi_cv": 0.7279418670197481,
+          "cv2": 1.0008135768321482,
+          "long_pause_fraction": 0.7908045977011494,
+          "burst_fraction": 0.023809523809523808
+        }
+      },
+      "aggregate_port_proxy": {
+        "Lat_E_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_local_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_NO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "IO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        }
+      }
+    },
+    {
+      "condition": "PC_loss_plus_local_compensation",
+      "seed": 23,
+      "dt_ms": 0.1,
+      "exchange_ms": 0.5,
+      "duration_ms": 1000.0,
+      "dynamic_backend_cells": 2576,
+      "evidence_label": "hypothesis",
+      "disease_status": "profiled_hypothesis",
+      "animal_count": 0,
+      "biological_validation": false,
+      "populations": {
+        "Lat_E_L": {
+          "firing_rate_hz": 21.906666666666666,
+          "isi_cv": 1.1206479406699297,
+          "cv2": 0.14606353137850567,
+          "long_pause_fraction": 0.04437529033031613,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_local_L": {
+          "firing_rate_hz": 12.18918918918919,
+          "isi_cv": 0.8521805152440179,
+          "cv2": 0.5151147226050228,
+          "long_pause_fraction": 0.30709442475454474,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_NO_L": {
+          "firing_rate_hz": 37.107142857142854,
+          "isi_cv": 0.2522021158428511,
+          "cv2": 0.08832030062162058,
+          "long_pause_fraction": 0.0,
+          "burst_fraction": 0.0
+        },
+        "IO_L": {
+          "firing_rate_hz": 1.0,
+          "isi_cv": 0.744408673429878,
+          "cv2": 1.052752841912698,
+          "long_pause_fraction": 0.8064516129032258,
+          "burst_fraction": 0.0
+        }
+      },
+      "aggregate_port_proxy": {
+        "Lat_E_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_local_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_NO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "IO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        }
+      }
+    },
+    {
+      "condition": "PC_loss_plus_local_compensation",
+      "seed": 29,
+      "dt_ms": 0.1,
+      "exchange_ms": 0.5,
+      "duration_ms": 1000.0,
+      "dynamic_backend_cells": 2576,
+      "evidence_label": "hypothesis",
+      "disease_status": "profiled_hypothesis",
+      "animal_count": 0,
+      "biological_validation": false,
+      "populations": {
+        "Lat_E_L": {
+          "firing_rate_hz": 26.41777777777778,
+          "isi_cv": 1.2006405982002313,
+          "cv2": 0.10156994186913605,
+          "long_pause_fraction": 0.02532936521124706,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_local_L": {
+          "firing_rate_hz": 13.35135135135135,
+          "isi_cv": 0.7702807507644183,
+          "cv2": 0.5046100119259407,
+          "long_pause_fraction": 0.33242857534264164,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_NO_L": {
+          "firing_rate_hz": 38.75892857142857,
+          "isi_cv": 0.2835321963015661,
+          "cv2": 0.0893704932798219,
+          "long_pause_fraction": 0.0,
+          "burst_fraction": 0.0
+        },
+        "IO_L": {
+          "firing_rate_hz": 1.0714285714285714,
+          "isi_cv": 0.9126778419454297,
+          "cv2": 1.1841111882146724,
+          "long_pause_fraction": 0.7413793103448276,
+          "burst_fraction": 0.043478260869565216
+        }
+      },
+      "aggregate_port_proxy": {
+        "Lat_E_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_local_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_NO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "IO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        }
+      }
+    },
+    {
+      "condition": "PC_loss_plus_local_compensation",
+      "seed": 31,
+      "dt_ms": 0.1,
+      "exchange_ms": 0.5,
+      "duration_ms": 1000.0,
+      "dynamic_backend_cells": 2576,
+      "evidence_label": "hypothesis",
+      "disease_status": "profiled_hypothesis",
+      "animal_count": 0,
+      "biological_validation": false,
+      "populations": {
+        "Lat_E_L": {
+          "firing_rate_hz": 24.066666666666666,
+          "isi_cv": 1.1905210625423006,
+          "cv2": 0.1184043458187364,
+          "long_pause_fraction": 0.02708520415722129,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_local_L": {
+          "firing_rate_hz": 12.405405405405405,
+          "isi_cv": 0.7362027867133419,
+          "cv2": 0.46984324169006236,
+          "long_pause_fraction": 0.44875188369636965,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_NO_L": {
+          "firing_rate_hz": 37.455357142857146,
+          "isi_cv": 0.30452944317159975,
+          "cv2": 0.09793183358586177,
+          "long_pause_fraction": 0.0,
+          "burst_fraction": 0.0
+        },
+        "IO_L": {
+          "firing_rate_hz": 0.9017857142857143,
+          "isi_cv": 0.6990379462189362,
+          "cv2": 0.9512899509779811,
+          "long_pause_fraction": 0.7735632183908046,
+          "burst_fraction": 0.024390243902439025
+        }
+      },
+      "aggregate_port_proxy": {
+        "Lat_E_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_local_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_NO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "IO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        }
+      }
+    },
+    {
+      "condition": "cell_composition_proxy",
+      "seed": 23,
+      "dt_ms": 0.1,
+      "exchange_ms": 0.5,
+      "duration_ms": 1000.0,
+      "dynamic_backend_cells": 2576,
+      "evidence_label": "engineering_unparameterized_disease",
+      "disease_status": "unparameterized_neutral",
+      "animal_count": 0,
+      "biological_validation": false,
+      "populations": {
+        "Lat_E_L": {
+          "firing_rate_hz": 11.933333333333334,
+          "isi_cv": 1.1886910022007997,
+          "cv2": 0.29103994075218714,
+          "long_pause_fraction": 0.13250310582454544,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_local_L": {
+          "firing_rate_hz": 7.72972972972973,
+          "isi_cv": 0.933391152152995,
+          "cv2": 0.6106203261803049,
+          "long_pause_fraction": 0.4195920119307216,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_NO_L": {
+          "firing_rate_hz": 30.6875,
+          "isi_cv": 0.22718091247107827,
+          "cv2": 0.09478824490659565,
+          "long_pause_fraction": 0.0,
+          "burst_fraction": 0.0
+        },
+        "IO_L": {
+          "firing_rate_hz": 1.0625,
+          "isi_cv": 0.6976427625263165,
+          "cv2": 1.0324207914363415,
+          "long_pause_fraction": 0.819047619047619,
+          "burst_fraction": 0.0
+        }
+      },
+      "aggregate_port_proxy": {
+        "Lat_E_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_local_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_NO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "IO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        }
+      },
+      "measurement_bias_readout": {
+        "n_cells_observed": 180,
+        "n_cells_registered": 225,
+        "firing_rate_hz": 12.261111111111111,
+        "isi_cv": 1.2646531242491945,
+        "cv2": 0.2603402168977423,
+        "long_pause_fraction": 0.12713937091021404
+      }
+    },
+    {
+      "condition": "cell_composition_proxy",
+      "seed": 29,
+      "dt_ms": 0.1,
+      "exchange_ms": 0.5,
+      "duration_ms": 1000.0,
+      "dynamic_backend_cells": 2576,
+      "evidence_label": "engineering_unparameterized_disease",
+      "disease_status": "unparameterized_neutral",
+      "animal_count": 0,
+      "biological_validation": false,
+      "populations": {
+        "Lat_E_L": {
+          "firing_rate_hz": 17.666666666666668,
+          "isi_cv": 1.2243472481792104,
+          "cv2": 0.172182777103894,
+          "long_pause_fraction": 0.047173733675437424,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_local_L": {
+          "firing_rate_hz": 9.594594594594595,
+          "isi_cv": 1.125099646290787,
+          "cv2": 0.6044986477012159,
+          "long_pause_fraction": 0.3785734633676523,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_NO_L": {
+          "firing_rate_hz": 33.67857142857143,
+          "isi_cv": 0.29176727760207954,
+          "cv2": 0.0980015900060388,
+          "long_pause_fraction": 0.0,
+          "burst_fraction": 0.0
+        },
+        "IO_L": {
+          "firing_rate_hz": 1.1339285714285714,
+          "isi_cv": 0.9034965700660594,
+          "cv2": 1.1672276960728611,
+          "long_pause_fraction": 0.7292929292929293,
+          "burst_fraction": 0.0392156862745098
+        }
+      },
+      "aggregate_port_proxy": {
+        "Lat_E_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_local_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_NO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "IO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        }
+      },
+      "measurement_bias_readout": {
+        "n_cells_observed": 180,
+        "n_cells_registered": 225,
+        "firing_rate_hz": 17.405555555555555,
+        "isi_cv": 1.232127190783435,
+        "cv2": 0.1757778653608426,
+        "long_pause_fraction": 0.04982266464769439
+      }
+    },
+    {
+      "condition": "cell_composition_proxy",
+      "seed": 31,
+      "dt_ms": 0.1,
+      "exchange_ms": 0.5,
+      "duration_ms": 1000.0,
+      "dynamic_backend_cells": 2576,
+      "evidence_label": "engineering_unparameterized_disease",
+      "disease_status": "unparameterized_neutral",
+      "animal_count": 0,
+      "biological_validation": false,
+      "populations": {
+        "Lat_E_L": {
+          "firing_rate_hz": 15.591111111111111,
+          "isi_cv": 1.2162051038949018,
+          "cv2": 0.22683245196792895,
+          "long_pause_fraction": 0.07308458308705089,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_local_L": {
+          "firing_rate_hz": 9.594594594594595,
+          "isi_cv": 0.6866119510953822,
+          "cv2": 0.4951967161852249,
+          "long_pause_fraction": 0.5594045183175618,
+          "burst_fraction": 0.0
+        },
+        "Lat_I_NO_L": {
+          "firing_rate_hz": 32.375,
+          "isi_cv": 0.29226287744475776,
+          "cv2": 0.10909244641208002,
+          "long_pause_fraction": 0.0,
+          "burst_fraction": 0.0
+        },
+        "IO_L": {
+          "firing_rate_hz": 0.9732142857142857,
+          "isi_cv": 0.724996217770974,
+          "cv2": 0.9776343010006121,
+          "long_pause_fraction": 0.8005555555555556,
+          "burst_fraction": 0.022727272727272728
+        }
+      },
+      "aggregate_port_proxy": {
+        "Lat_E_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_local_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "Lat_I_NO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        },
+        "IO_L": {
+          "in_clamp_proxy_pC": null,
+          "ex_clamp_proxy_pC": null
+        }
+      },
+      "measurement_bias_readout": {
+        "n_cells_observed": 180,
+        "n_cells_registered": 225,
+        "firing_rate_hz": 15.577777777777778,
+        "isi_cv": 1.1837252651843224,
+        "cv2": 0.22786789440223187,
+        "long_pause_fraction": 0.0666853685313561
+      }
+    }
+  ],
+  "pathway_engineering_proxies": {
+    "PC_evoked_IPSC_Lat_E_peak_nS": {
+      "healthy": 0.8,
+      "PC_loss_factor": 0.8,
+      "PC_loss_candidate": 0.6400000000000001,
+      "status": "engineering_pathway_proxy_not_measured_PSC"
+    },
+    "local_IPSC_Lat_I_local_to_Lat_E_peak_nS": {
+      "healthy": 0.05,
+      "local_compensation_factor": 1.1,
+      "local_compensation_candidate": 0.05500000000000001,
+      "status": "engineering_pathway_proxy_not_measured_PSC"
+    },
+    "MF_EPSC_to_Lat_E_peak_nS": {
+      "healthy": 1.5,
+      "status": "engineering_pathway_proxy_not_measured_EPSC"
+    }
+  },
+  "input_axis": {
+    "axis_receipt": {
+      "schema": "common-synaptic-time-axis/1",
+      "animal_id": "SYN-W02",
+      "cell_id": "Lat_E_cell",
+      "recording_id": "SYN-W02-recording",
+      "condition": "D_sham",
+      "split": "train",
+      "start_ms": 0.0,
+      "duration_ms": 1000.0,
+      "dt_ms": 0.1,
+      "steps": 10000,
+      "receptors": [
+        "EPSC",
+        "IPSC"
+      ],
+      "epsc_outward_sha256": "a89612763b87c189cbb5d227aed62789f90687afb2e8e98b95dbbd6bfad9fe7d",
+      "ipsc_outward_sha256": "7358a7e39b92d6594e014c51987c52779c2c72d5eb922ae07b24121ac14a3414",
+      "epsc_source_sha256": "a89612763b87c189cbb5d227aed62789f90687afb2e8e98b95dbbd6bfad9fe7d",
+      "ipsc_source_sha256": "7358a7e39b92d6594e014c51987c52779c2c72d5eb922ae07b24121ac14a3414",
+      "epsc_array_sha256": "d84eaa1d85646201dc410cf199e965e3c023ee721bb71b470d832c5cf7aa7c94",
+      "ipsc_array_sha256": "740143c1290fa4cef45ade7c39dc65eca4ab5ebae4cfd527080c1e1598d9b82a",
+      "epsc_charge_pA_ms": -67.66274822191035,
+      "ipsc_charge_pA_ms": 16.915687055477587,
+      "evidence_label": "synthetic",
+      "epsc_sample_id": null,
+      "ipsc_sample_id": null,
+      "registry_sha256": null,
+      "epsc_clamp_quality": null,
+      "ipsc_clamp_quality": null,
+      "pathway_assignment": null,
+      "superposition": "explicit_only",
+      "biological_validation": false,
+      "animal_count": 0
+    },
+    "pc_event_times_ms": [
+      100.0,
+      600.0
+    ],
+    "mf_event_times_ms": [
+      100.0,
+      300.0,
+      600.0,
+      900.0
+    ],
+    "common_clock_dt_ms": 0.1,
+    "shared_event_count": 2,
+    "pc_event_count": 2,
+    "mf_event_count": 4,
+    "synchrony_fraction_of_PC_events": 1.0,
+    "synchrony_fraction_of_MF_events": 0.5,
+    "pathway_assignment": null,
+    "status": "synthetic_common_PC_MF_timeline; anonymous components"
+  },
+  "real_samples": 0,
+  "animal_count": 0,
+  "biological_validation": false,
+  "claim_boundary": "Synthetic fixed-scaffold competition matrix. PC/MF labels are not assigned to measured records. Pathway peaks are scaffold engineering proxies and cannot be converted into disease conductances.",
+  "checks": {
+    "row_count": true,
+    "fixed_graph": true,
+    "boundary": true,
+    "common_axis": true,
+    "all_requested_candidates": true
+  },
+  "generator": {
+    "path": "run_window02_analysis.py",
+    "sha256": "11583ce7df8d53da1d80cca356925fe7c8140c94e3b251bc4a9406cb9558cb50",
+    "python": "3.10.12",
+    "numpy": "1.26.4"
+  }
+}

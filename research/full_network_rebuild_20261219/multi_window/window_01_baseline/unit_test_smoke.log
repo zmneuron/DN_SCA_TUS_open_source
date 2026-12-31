@@ -1,0 +1,3 @@
+command: cd /root/work/DN_SCA_TUS_full_network_rebuild && PYTHONPATH=src /root/.cache/dn-sca-tus-arm64/bin/python3.10 -m pytest -p no:cacheprovider -q tests/unit/test_full_network_contract.py tests/unit/test_full_network_source_ports.py --disable-warnings
+result: 51 passed in 10.19s
+scope: software contract only, no biological validation

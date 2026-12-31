@@ -1,0 +1,106 @@
+[
+  {
+    "module": "src/dn_sca_tus/circuit/network.py",
+    "engineering_status": "FAIL",
+    "issues": [
+      "source spikes are scheduled only on the next network step",
+      "run() does not reset cell, synapse, replay gate state",
+      "record_traces is ignored",
+      "condition name does not force sham TUS off",
+      "ceil duration can integrate beyond requested duration",
+      "TUS gates are sampled on the network grid without boundary integration"
+    ],
+    "evidence": ["actual_network_order_check.json", "second_pass_boundary_checks.json", "deep_module_checks.json"]
+  },
+  {
+    "module": "src/dn_sca_tus/synapses/runtime.py",
+    "engineering_status": "FAIL",
+    "issues": [
+      "pending events at the end of a run are not reported",
+      "projection_event_charge_ns_ms is amplitude times tau, not integrated conductance charge",
+      "receptor buckets validate tau but not reversal potential",
+      "edge numeric fields do not all require finite values"
+    ],
+    "evidence": ["synaptic_charge_semantics_check.json", "receptor_bucket_check.json", "second_pass_boundary_checks.json"]
+  },
+  {
+    "module": "src/dn_sca_tus/circuit/topology.py",
+    "engineering_status": "FAIL",
+    "issues": [
+      "H5_PROJECTIONS contains an incorrect DN-E to IO mapping",
+      "only 8 of 20 HDF5 connectivity groups are explicitly inventoried",
+      "disabled edges are omitted so zero contribution is not independently asserted",
+      "topology hash omits positions, disabled declarations, source identity and full config",
+      "schema mismatches and negative rows can be silently skipped"
+    ],
+    "evidence": ["projection_mapping_audit.json", "hdf5_projection_inventory.json", "topology_edge_integrity.json"]
+  },
+  {
+    "module": "src/dn_sca_tus/circuit/input_replay.py",
+    "engineering_status": "PARTIAL",
+    "issues": [
+      "run seed does not control fixed event_seed and noise_seed",
+      "event_mode and noise_mode are not dispatched",
+      "non-finite event rates are accepted",
+      "event table and seed provenance are not emitted in results"
+    ],
+    "evidence": ["seed_provenance_check.json", "unknown_config_key_check.json"]
+  },
+  {
+    "module": "src/dn_sca_tus/tus/gating.py",
+    "engineering_status": "FAIL",
+    "issues": [
+      "NaN and infinite q propagate to gate state",
+      "gate states are not included in NetworkResult",
+      "off mode returns zero current without an explicit gate reset contract",
+      "sigma_half_mN_m is metadata and does not affect q or gating"
+    ],
+    "evidence": ["deep_module_checks.json", "tus_gate_algebra_check.json"]
+  },
+  {
+    "module": "src/dn_sca_tus/acoustics/field.py",
+    "engineering_status": "FAIL",
+    "issues": [
+      "zero pressure cannot be represented",
+      "carrier frequency is metadata only",
+      "homogeneous proxy is used and no production per-GID field map is loaded",
+      "pulse boundaries are grid sampled rather than integrated"
+    ],
+    "evidence": ["deep_module_checks.json", "second_pass_boundary_checks.json", "runtime_receipts.json"]
+  },
+  {
+    "module": "src/dn_sca_tus/experiments/runner.py",
+    "engineering_status": "FAIL",
+    "issues": [
+      "windows, record_traces, matched_input_replay and synthetic_opt_in do not control execution",
+      "runner drops traces, gate states, input events, topology and projection receipts",
+      "source hashes cover only four YAML files",
+      "software version remains 0.1.0",
+      "total charge output keys contain per-cell means"
+    ],
+    "evidence": ["four_conditions_audit.json", "deep_module_checks.json", "runtime_receipts.json"]
+  },
+  {
+    "module": "src/dn_sca_tus/validation/run_acceptance.py",
+    "engineering_status": "FAIL",
+    "issues": [
+      "P4 uses 50 ms while configured TUS starts at 200 ms",
+      "the script can return zero with a no-stimulation TUS check",
+      "P0 and P2 checks remain hard-coded scaffold checks"
+    ],
+    "evidence": ["acceptance_stdout.txt", "acceptance_protocol_frozen.yaml"]
+  },
+  {
+    "module": "configs/evidence/release",
+    "engineering_status": "FAIL",
+    "issues": [
+      "freeze hashes do not match current configs",
+      "projection evidence and runtime projection IDs disagree",
+      "alpha is labelled A despite being a hypothesis parameter",
+      "HDF5 scaffold is untracked and license pending",
+      "h5py is absent from package and environment dependency declarations",
+      "README and phase closeout claim engineering passes that current tests reject"
+    ],
+    "evidence": ["traceability_and_topology.json", "tracked_asset_check.json", "negative_checks.json", "freeze_manifest.json"]
+  }
+]

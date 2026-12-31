@@ -1,0 +1,66 @@
+{
+  "schema": "window02-competing-matrix-independent-recheck/1",
+  "source": "competing_matrix_receipt.json",
+  "checks": {
+    "row_count": true,
+    "unique_keys": true,
+    "fixed_graph": true,
+    "boundary": true,
+    "all_populations": true,
+    "recompute_means": true
+  },
+  "recomputed_firing_rate_means": {
+    "H_sham": {
+      "Lat_E_L": 15.063703703703704,
+      "Lat_I_local_L": 8.972972972972974,
+      "Lat_I_NO_L": 32.24702380952381,
+      "IO_L": 1.0565476190476188
+    },
+    "PC_loss_only": {
+      "Lat_E_L": 24.164444444444445,
+      "Lat_I_local_L": 12.666666666666666,
+      "Lat_I_NO_L": 37.797619047619044,
+      "IO_L": 0.9910714285714285
+    },
+    "intrinsic_only": {
+      "Lat_E_L": 7.982222222222222,
+      "Lat_I_local_L": 6.783783783783783,
+      "Lat_I_NO_L": 28.3125,
+      "IO_L": 1.1309523809523807
+    },
+    "local_inhibition_compensation": {
+      "Lat_E_L": 24.130370370370372,
+      "Lat_I_local_L": 12.648648648648647,
+      "Lat_I_NO_L": 37.77380952380952,
+      "IO_L": 0.9910714285714285
+    },
+    "input_timing_only": {
+      "Lat_E_L": 15.063703703703704,
+      "Lat_I_local_L": 8.972972972972974,
+      "Lat_I_NO_L": 32.24702380952381,
+      "IO_L": 1.0565476190476188
+    },
+    "PC_loss_plus_intrinsic": {
+      "Lat_E_L": 16.565925925925924,
+      "Lat_I_local_L": 10.648648648648647,
+      "Lat_I_NO_L": 34.38095238095238,
+      "IO_L": 1.0208333333333333
+    },
+    "PC_loss_plus_local_compensation": {
+      "Lat_E_L": 24.130370370370372,
+      "Lat_I_local_L": 12.648648648648647,
+      "Lat_I_NO_L": 37.77380952380952,
+      "IO_L": 0.9910714285714285
+    },
+    "cell_composition_proxy": {
+      "Lat_E_L": 15.063703703703704,
+      "Lat_I_local_L": 8.972972972972974,
+      "Lat_I_NO_L": 32.24702380952381,
+      "IO_L": 1.0565476190476188
+    }
+  },
+  "claim_boundary": "Independent aggregate and boundary check only; no biological evidence.",
+  "real_samples": 0,
+  "animal_count": 0,
+  "biological_validation": false
+}

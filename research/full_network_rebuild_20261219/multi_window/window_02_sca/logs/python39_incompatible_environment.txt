@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/run_cycle17_competing_mechanisms.py", line 18, in <module>
+    from dn_sca_tus.full_network import FullNetworkRunner, build_default_manifest, cell_endpoints, roster, summarize_cells
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/__init__.py", line 22, in <module>
+    from .runner import FullNetworkRunner, RunReceipt, TusGainProfile
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/runner.py", line 28, in <module>
+    from .replay import CurrentDrive, verify_delivery
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/replay.py", line 28, in <module>
+    from .synaptic import RECEPTORS, SynapticEventTable, _DEVELOPMENT, _authorize_replay, _identifier
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/synaptic.py", line 111, in <module>
+    class SynapticEventTable:
+  File "/root/work/DN_SCA_TUS_full_network_rebuild/src/dn_sca_tus/full_network/synaptic.py", line 117, in SynapticEventTable
+    _source: RegisteredSource | None = field(default=None, kw_only=True, repr=False, compare=False)
+TypeError: field() got an unexpected keyword argument 'kw_only'
+
+exit_code=1

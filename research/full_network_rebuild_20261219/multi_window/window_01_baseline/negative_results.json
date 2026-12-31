@@ -1,0 +1,44 @@
+{
+  "schema": "window01-negative-results/1",
+  "global_boundary": {
+    "disease_profile": "SCA_unspecified",
+    "real_samples": 0,
+    "animal_count": 0,
+    "biological_validation": false
+  },
+  "negative_results": [
+    {
+      "item": "Golgi_L_in_degree",
+      "value": 0,
+      "status": "blocked_missing_connection_parameters"
+    },
+    {
+      "item": "Golgi_L_dynamic_spikes",
+      "value": 0,
+      "scope": "8 synthetic 200 ms H/D runs",
+      "interpretation": "engineering negative only"
+    },
+    {
+      "item": "M3",
+      "status": "not_implemented_in_current_source",
+      "interpretation": "requested model was not invented"
+    },
+    {
+      "item": "Lat_E_embedded_input_resistance",
+      "value": "negative probe",
+      "interpretation": "network state contaminated, not a patch value"
+    },
+    {
+      "item": "Golgi_tau_fit",
+      "value": null,
+      "interpretation": "undefined because no acceptable single-exponential subthreshold fit"
+    },
+    {
+      "item": "EPSC_IPSC_biological_measurement",
+      "value": false,
+      "interpretation": "port aggregation only, no measured waveform"
+    }
+  ],
+  "failed_runs": [],
+  "independent_recalculation": true
+}

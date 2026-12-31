@@ -1,0 +1,153 @@
+{
+  "schema": "window02-identifiability-tus-counterexample/1",
+  "seed": 23,
+  "dt_ms": 0.1,
+  "duration_ms": 1000.0,
+  "profiles": {
+    "A_local_compensation_direct_inhibit": {
+      "mode": "inhibit",
+      "signed_current_pa": -10.0,
+      "sham": {
+        "Lat_E_L": {
+          "firing_rate_hz": 13.608888888888888,
+          "cv2": 0.18399649492889872,
+          "isi_cv": 0.788173972905969,
+          "long_pause_fraction": 0.06058975926950129
+        },
+        "Lat_I_local_L": {
+          "firing_rate_hz": 9.675675675675675,
+          "cv2": 0.523946147513905,
+          "isi_cv": 0.8661590510670444,
+          "long_pause_fraction": 0.3603049148076325
+        },
+        "Lat_I_NO_L": {
+          "firing_rate_hz": 32.973214285714285,
+          "cv2": 0.09293651872739843,
+          "isi_cv": 0.22762471129608605,
+          "long_pause_fraction": 0.0
+        },
+        "IO_L": {
+          "firing_rate_hz": 1.0178571428571428,
+          "cv2": 1.0427128858256418,
+          "isi_cv": 0.7373093523979056,
+          "long_pause_fraction": 0.796875
+        }
+      },
+      "tus": {
+        "Lat_E_L": {
+          "firing_rate_hz": 11.48,
+          "cv2": 0.21568437588874154,
+          "isi_cv": 0.6918994808282463,
+          "long_pause_fraction": 0.0663983668727373
+        },
+        "Lat_I_local_L": {
+          "firing_rate_hz": 9.135135135135135,
+          "cv2": 0.5799804942505808,
+          "isi_cv": 0.8947102592499541,
+          "long_pause_fraction": 0.39120760860191006
+        },
+        "Lat_I_NO_L": {
+          "firing_rate_hz": 31.839285714285715,
+          "cv2": 0.0911494979820236,
+          "isi_cv": 0.21591379721115503,
+          "long_pause_fraction": 0.0
+        },
+        "IO_L": {
+          "firing_rate_hz": 1.0535714285714286,
+          "cv2": 1.03652975227492,
+          "isi_cv": 0.7005608841641188,
+          "long_pause_fraction": 0.8137254901960784
+        }
+      },
+      "lat_e_delta_firing_rate_hz": -2.1288888888888877,
+      "lat_e_delta_cv2": 0.03168788095984282,
+      "evidence_label": "hypothesis",
+      "animal_count": 0,
+      "biological_validation": false
+    },
+    "B_no_local_compensation_direct_excite": {
+      "mode": "excite",
+      "signed_current_pa": 10.0,
+      "sham": {
+        "Lat_E_L": {
+          "firing_rate_hz": 13.622222222222222,
+          "cv2": 0.19192071905608324,
+          "isi_cv": 0.7879101148162573,
+          "long_pause_fraction": 0.06437730497903833
+        },
+        "Lat_I_local_L": {
+          "firing_rate_hz": 9.91891891891892,
+          "cv2": 0.5078499989351299,
+          "isi_cv": 0.8838999518130913,
+          "long_pause_fraction": 0.3960734690367502
+        },
+        "Lat_I_NO_L": {
+          "firing_rate_hz": 33.00892857142857,
+          "cv2": 0.0923512004447476,
+          "isi_cv": 0.22773168606199312,
+          "long_pause_fraction": 0.0
+        },
+        "IO_L": {
+          "firing_rate_hz": 1.0089285714285714,
+          "cv2": 1.04272374330376,
+          "isi_cv": 0.7373170297943096,
+          "long_pause_fraction": 0.7903225806451613
+        }
+      },
+      "tus": {
+        "Lat_E_L": {
+          "firing_rate_hz": 15.751111111111111,
+          "cv2": 0.17042587145544397,
+          "isi_cv": 0.868908338443514,
+          "long_pause_fraction": 0.05719040882942005
+        },
+        "Lat_I_local_L": {
+          "firing_rate_hz": 10.378378378378379,
+          "cv2": 0.5631662786718914,
+          "isi_cv": 0.8601025506831815,
+          "long_pause_fraction": 0.40529688936950403
+        },
+        "Lat_I_NO_L": {
+          "firing_rate_hz": 34.0625,
+          "cv2": 0.08860756263552431,
+          "isi_cv": 0.23661193487349239,
+          "long_pause_fraction": 0.0
+        },
+        "IO_L": {
+          "firing_rate_hz": 1.0,
+          "cv2": 1.0451226455334315,
+          "isi_cv": 0.7390133098283138,
+          "long_pause_fraction": 0.7903225806451613
+        }
+      },
+      "lat_e_delta_firing_rate_hz": 2.1288888888888895,
+      "lat_e_delta_cv2": -0.021494847600639272,
+      "evidence_label": "hypothesis",
+      "animal_count": 0,
+      "biological_validation": false
+    }
+  },
+  "baseline_absolute_differences": {
+    "firing_rate_hz": 0.013333333333333641,
+    "cv2": 0.00792422412718452,
+    "isi_cv": 0.00026385808971174374,
+    "long_pause_fraction": 0.0037875457095370435
+  },
+  "declared_tolerances": {
+    "firing_rate_hz": 0.1,
+    "cv2": 0.01,
+    "isi_cv": 0.01,
+    "long_pause_fraction": 0.01
+  },
+  "same_baseline_under_declared_tolerances": true,
+  "opposite_TUS_interpretations": true,
+  "real_samples": 0,
+  "animal_count": 0,
+  "biological_validation": false,
+  "claim_boundary": "Synthetic counterexample only. The two profiles have distinct pathway/intrinsic parameters and are within declared baseline readout tolerances, while opposite signed direct-LCN TUS requests produce opposite Lat_E rate changes. This blocks deterministic correction-direction inference and is not evidence for either TUS direction.",
+  "generator": {
+    "path": "run_counterexample_tus.py",
+    "sha256": "28ebcf55b991ab4044c9d9515feba608d07eb53bf0c29c7e030499508d4592ae",
+    "python": "3.10.12"
+  }
+}

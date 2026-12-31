@@ -1,0 +1,157 @@
+[
+  {
+    "check": "pending_synaptic_events_at_end_50ms",
+    "expected": "zero or explicitly reported",
+    "observed": 160,
+    "pass": false,
+    "severity": "engineering"
+  },
+  {
+    "check": "pending_synaptic_events_at_end_500ms",
+    "expected": "zero or explicitly reported",
+    "observed": 51,
+    "pass": false,
+    "severity": "engineering"
+  },
+  {
+    "check": "noninteger_duration_integrated_time",
+    "expected": "actual integration equals requested duration",
+    "observed": {
+      "actual_ms": 1.1,
+      "dt_ms": 0.1,
+      "requested_ms": 1.05,
+      "steps": 11
+    },
+    "pass": false,
+    "severity": "engineering"
+  },
+  {
+    "check": "repeated_run_resets_state",
+    "expected": "identical spike counts and voltage means",
+    "observed": {
+      "first": {
+        "DN_E": 0,
+        "DN_I_NO": 0,
+        "DN_I_local": 0,
+        "IO": 0,
+        "MF": 14,
+        "PC": 6
+      },
+      "second": {
+        "DN_E": 2,
+        "DN_I_NO": 0,
+        "DN_I_local": 2,
+        "IO": 0,
+        "MF": 34,
+        "PC": 76
+      }
+    },
+    "pass": false,
+    "severity": "engineering"
+  },
+  {
+    "check": "run_seed_controls_replay",
+    "expected": "different seeds produce different replay hashes",
+    "observed": [
+      "28c5f052b60f7f7f92d434e89f8d88b2deb566f909673968cad2a2bce14a4e76",
+      "28c5f052b60f7f7f92d434e89f8d88b2deb566f909673968cad2a2bce14a4e76",
+      "28c5f052b60f7f7f92d434e89f8d88b2deb566f909673968cad2a2bce14a4e76"
+    ],
+    "pass": false,
+    "severity": "engineering"
+  },
+  {
+    "check": "duration_before_tus_window_rejected",
+    "expected": "reject or mark out-of-window",
+    "observed": {
+      "DN_E": 0.0,
+      "DN_I_NO": 0.0,
+      "DN_I_local": 0.0,
+      "IO": 0.0,
+      "MF": 0.0,
+      "PC": 0.0
+    },
+    "pass": false,
+    "severity": "engineering"
+  },
+  {
+    "check": "record_traces_false_removes_traces",
+    "expected": "empty or absent traces",
+    "observed": {
+      "DN_E": [
+        20,
+        225
+      ],
+      "DN_I_NO": [
+        20,
+        112
+      ],
+      "DN_I_local": [
+        20,
+        37
+      ],
+      "IO": [
+        20,
+        112
+      ],
+      "MF": [
+        20,
+        100
+      ],
+      "PC": [
+        20,
+        360
+      ]
+    },
+    "pass": false,
+    "severity": "engineering"
+  },
+  {
+    "check": "infinite_q_rejected",
+    "expected": "exception",
+    "observed": [
+      NaN
+    ],
+    "pass": false,
+    "severity": "engineering"
+  },
+  {
+    "check": "gate_state_reset_contract",
+    "expected": "explicit reset between independent runs",
+    "observed": [
+      0.07320198612618498
+    ],
+    "pass": true,
+    "severity": "interface"
+  },
+  {
+    "check": "hdf5_placement_counts_match_config",
+    "expected": {
+      "DN_E": 225,
+      "DN_I_NO": 112,
+      "DN_I_local": 37,
+      "IO": 112,
+      "MF": 100,
+      "PC": 360
+    },
+    "observed": {
+      "DN_E": 225,
+      "DN_I_NO": 112,
+      "DN_I_local": 37,
+      "IO": 112,
+      "MF": 100,
+      "PC": 360
+    },
+    "pass": true,
+    "severity": "engineering"
+  },
+  {
+    "check": "nan_q_rejected",
+    "expected": "exception",
+    "observed": [
+      NaN
+    ],
+    "pass": false,
+    "severity": "engineering"
+  }
+]

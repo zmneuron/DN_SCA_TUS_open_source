@@ -1,0 +1,42 @@
+[
+  {
+    "ledger_grade": "D",
+    "ledger_source": "model-assumption",
+    "ledger_value": 0.35,
+    "parameter_id": "syn_pc_dn_weight",
+    "runtime_value": 0.04,
+    "status": "MISMATCH"
+  },
+  {
+    "ledger_grade": "D",
+    "ledger_source": "model-assumption",
+    "ledger_value": 0.12,
+    "parameter_id": "syn_mf_dn_e_weight",
+    "runtime_value": 0.03,
+    "status": "MISMATCH"
+  },
+  {
+    "ledger_grade": "D",
+    "ledger_source": "model-assumption",
+    "ledger_value": 100000.0,
+    "parameter_id": "tus_pressure_amplitude",
+    "runtime_value": 100000.0,
+    "status": "MATCH"
+  },
+  {
+    "ledger_grade": "D",
+    "ledger_source": "model-assumption",
+    "ledger_value": 1000.0,
+    "parameter_id": "tus_prf",
+    "runtime_value": 1000.0,
+    "status": "MATCH"
+  },
+  {
+    "ledger_grade": "D",
+    "ledger_source": "model-assumption",
+    "ledger_value": 0.5,
+    "parameter_id": "tus_pulse_width",
+    "runtime_value": 0.5,
+    "status": "MATCH"
+  }
+]

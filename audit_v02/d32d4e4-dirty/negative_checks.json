@@ -1,0 +1,87 @@
+[
+  {
+    "detail": {
+      "audit": {
+        "animal_count": 0,
+        "biological_validation": false,
+        "missing_files": [],
+        "missing_parameter_rows": 2,
+        "parameter_rows": 23,
+        "project": "/tmp/dn_sca_tus_negative_20261230/missing_parameter_row_8a3ce40e",
+        "real_samples": 0,
+        "required_files_present": true,
+        "status": "pass_engineering_blocked_biology"
+      }
+    },
+    "expected": "reject_or_block",
+    "label": "delete_required_parameter_evidence_row",
+    "observed": "pass",
+    "pass": false
+  },
+  {
+    "detail": {
+      "audit": {
+        "animal_count": 0,
+        "biological_validation": false,
+        "missing_files": [],
+        "missing_parameter_rows": 2,
+        "parameter_rows": 24,
+        "project": "/tmp/dn_sca_tus_negative_20261230/freeze_hash_tamper_218d5d86",
+        "real_samples": 0,
+        "required_files_present": true,
+        "status": "pass_engineering_blocked_biology"
+      }
+    },
+    "expected": "reject_or_block",
+    "label": "tamper_frozen_config_hash",
+    "observed": "pass",
+    "pass": false
+  },
+  {
+    "detail": {},
+    "expected": "reject_or_block",
+    "label": "enable_unapproved_projection",
+    "observed": "rejected",
+    "pass": true
+  },
+  {
+    "detail": {},
+    "expected": "reject_or_block",
+    "label": "alpha_out_of_range",
+    "observed": "rejected",
+    "pass": true
+  },
+  {
+    "detail": {},
+    "expected": "reject_or_block",
+    "label": "invalid_prf",
+    "observed": "rejected",
+    "pass": true
+  },
+  {
+    "detail": {
+      "audit": {
+        "animal_count": 0,
+        "biological_validation": false,
+        "missing_files": [],
+        "missing_parameter_rows": 2,
+        "parameter_rows": 24,
+        "project": "/tmp/dn_sca_tus_negative_20261230/fake_sample_id_6c088d3e",
+        "real_samples": 1,
+        "required_files_present": true,
+        "status": "pass_engineering_blocked_biology"
+      }
+    },
+    "expected": "reject_or_block",
+    "label": "fake_raw_sample_id",
+    "observed": "pass",
+    "pass": false
+  },
+  {
+    "detail": {},
+    "expected": "reject_or_block",
+    "label": "nan_runtime_input",
+    "observed": "accepted",
+    "pass": false
+  }
+]

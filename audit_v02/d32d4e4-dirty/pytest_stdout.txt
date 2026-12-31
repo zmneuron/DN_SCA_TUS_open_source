@@ -1,0 +1,22 @@
+..F......                                                                [100%]
+=================================== FAILURES ===================================
+_____________________ test_channel_ablations_are_explicit ______________________
+
+    def test_channel_ablations_are_explicit():
+        root = Path(__file__).parents[2]
+        h = load_yaml(root / "configs" / "healthy.yaml")
+        s = load_yaml(root / "configs" / "sca.yaml")
+        t = load_yaml(root / "configs" / "tus.yaml")
+        runs = {
+            mode: ReferenceNetwork(h, s, t, condition="Healthy_TUS", seed=4, dt_ms=0.1, duration_ms=30, tus_enabled=True, channel_mode=mode).run()
+            for mode in ("off", "cat-only", "K-only", "both")
+        }
+        assert all(abs(value) < 1e-12 for value in runs["off"].mean_tus_current_pa.values())
+>       assert any(abs(runs["cat-only"].mean_tus_current_pa[name]) > 0 for name in ("DN_E", "DN_I_local", "DN_I_NO"))
+E       assert False
+E        +  where False = any(<generator object test_channel_ablations_are_explicit.<locals>.<genexpr> at 0xffff98585380>)
+
+/root/work/DN_SCA_TUS_open_source/DN_SCA_TUS/tests/integration/test_tus_ablations.py:20: AssertionError
+=========================== short test summary info ============================
+FAILED tests/integration/test_tus_ablations.py::test_channel_ablations_are_explicit
+1 failed, 8 passed in 62.32s (0:01:02)

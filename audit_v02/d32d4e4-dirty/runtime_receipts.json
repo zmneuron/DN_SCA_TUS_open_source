@@ -1,0 +1,240 @@
+{
+  "acoustic": {
+    "carrier_frequency_hz": 5000000.0,
+    "duty_cycle_fraction": 0.5,
+    "intensity_sppa_w_m2": 3333.3333333333335,
+    "intensity_spta_w_m2": 1666.6666666666667,
+    "pressure_amplitude_pa": 100000.0,
+    "pressure_reference_pa": 100000.0,
+    "prf_hz": 1000.0,
+    "pulse_width_ms": 0.5,
+    "q_definition": "B(t)*(p_i/p_ref)^2",
+    "q_units": "dimensionless_proxy",
+    "spatial_mode": "homogeneous_pressure_proxy",
+    "train_duration_ms": 60.0
+  },
+  "alpha_checks": {
+    "0.0": {
+      "projection_event_charge_ns_ms": {
+        "mf_dn_e": 96.18396321032789,
+        "pc_dn_e": 0.0,
+        "pc_dn_i_local": 0.0,
+        "pc_dn_i_no": 0.0
+      },
+      "spike_counts": {
+        "DN_E": 7,
+        "DN_I_NO": 9,
+        "DN_I_local": 2,
+        "IO": 0,
+        "MF": 419,
+        "PC": 1046
+      }
+    },
+    "1.0": {
+      "projection_event_charge_ns_ms": {
+        "mf_dn_e": 96.18396321032789,
+        "pc_dn_e": 417.4404394599705,
+        "pc_dn_i_local": 49.122223270753466,
+        "pc_dn_i_no": 2708.3513449247457
+      },
+      "spike_counts": {
+        "DN_E": 7,
+        "DN_I_NO": 8,
+        "DN_I_local": 2,
+        "IO": 0,
+        "MF": 419,
+        "PC": 1046
+      }
+    }
+  },
+  "common_input_hash": "8a9cbd7c67e7103f13c5d2358d8b1b71d83276c7a3ab708618644f5bc205a00b",
+  "input_charge_by_dt": {
+    "0.025": {
+      "MF": {
+        "discrete_pa_ms": 1374866.7819327724,
+        "expected_pa_ms": 1374992.6720725114,
+        "relative_error": 9.155695320854058e-05
+      },
+      "PC": {
+        "discrete_pa_ms": 8083549.491405263,
+        "expected_pa_ms": 8083604.668372569,
+        "relative_error": 6.825787451227632e-06
+      }
+    },
+    "0.05": {
+      "MF": {
+        "discrete_pa_ms": 1375039.1653830344,
+        "expected_pa_ms": 1374992.6720725114,
+        "relative_error": 3.381349694970208e-05
+      },
+      "PC": {
+        "discrete_pa_ms": 8083582.216350985,
+        "expected_pa_ms": 8083604.668372569,
+        "relative_error": 2.7774764483175685e-06
+      }
+    },
+    "0.1": {
+      "MF": {
+        "discrete_pa_ms": 1374624.9065136884,
+        "expected_pa_ms": 1374992.6720725114,
+        "relative_error": 0.00026746728640283067
+      },
+      "PC": {
+        "discrete_pa_ms": 8080390.841818548,
+        "expected_pa_ms": 8083604.668372569,
+        "relative_error": 0.0003975734447523261
+      }
+    }
+  },
+  "mean_tus_current_pa": {
+    "DN_E": -0.09648958170102018,
+    "DN_I_NO": -0.09767807302275233,
+    "DN_I_local": -0.09593979022866872,
+    "IO": 0.0,
+    "MF": 0.0,
+    "PC": 0.0
+  },
+  "projection_event_charge_ns_ms": {
+    "mf_dn_e": 134.9527904205634,
+    "pc_dn_e": 641.3382183273253,
+    "pc_dn_i_local": 73.72742679518761,
+    "pc_dn_i_no": 4125.8593274077375
+  },
+  "projection_event_counts": {
+    "mf_dn_e": 7560,
+    "pc_dn_e": 57669,
+    "pc_dn_i_local": 6588,
+    "pc_dn_i_no": 20033
+  },
+  "topology_manifest": {
+    "edge_count": 17590,
+    "mode": "hdf5_sparse",
+    "population_counts": {
+      "DN_E": 225,
+      "DN_I_NO": 112,
+      "DN_I_local": 37,
+      "IO": 112,
+      "MF": 100,
+      "PC": 360
+    },
+    "projections": {
+      "mf_dn_e": {
+        "edge_count": 1125,
+        "indegree_max": 5.0,
+        "indegree_mean": 5.0,
+        "indegree_min": 5.0,
+        "target_count_with_edges": 225
+      },
+      "pc_dn_e": {
+        "edge_count": 11250,
+        "indegree_max": 50.0,
+        "indegree_mean": 50.0,
+        "indegree_min": 50.0,
+        "target_count_with_edges": 225
+      },
+      "pc_dn_i_local": {
+        "edge_count": 1295,
+        "indegree_max": 35.0,
+        "indegree_mean": 35.0,
+        "indegree_min": 35.0,
+        "target_count_with_edges": 37
+      },
+      "pc_dn_i_no": {
+        "edge_count": 3920,
+        "indegree_max": 35.0,
+        "indegree_mean": 35.0,
+        "indegree_min": 35.0,
+        "target_count_with_edges": 112
+      }
+    },
+    "source_path": "/root/work/DN_SCA_TUS_open_source/DN_SCA_TUS/assets/scaffolds/dentate_nucleus_normal_v2.hdf5",
+    "source_sha256": "a9278cba20d120111c9caa5badb98257f9e3b899da37d92482e6218a52f66b6d",
+    "topology_hash": "cd63295431d6eb06482e108403580eae9565a89682a9e36e0db1926b4377caf2"
+  },
+  "trace_shapes": {
+    "DN_E": {
+      "spikes": [
+        5000,
+        225
+      ],
+      "tus": [
+        5000,
+        225
+      ],
+      "voltage": [
+        5000,
+        225
+      ]
+    },
+    "DN_I_NO": {
+      "spikes": [
+        5000,
+        112
+      ],
+      "tus": [
+        5000,
+        112
+      ],
+      "voltage": [
+        5000,
+        112
+      ]
+    },
+    "DN_I_local": {
+      "spikes": [
+        5000,
+        37
+      ],
+      "tus": [
+        5000,
+        37
+      ],
+      "voltage": [
+        5000,
+        37
+      ]
+    },
+    "IO": {
+      "spikes": [
+        5000,
+        112
+      ],
+      "tus": [
+        5000,
+        112
+      ],
+      "voltage": [
+        5000,
+        112
+      ]
+    },
+    "MF": {
+      "spikes": [
+        5000,
+        100
+      ],
+      "tus": [
+        5000,
+        100
+      ],
+      "voltage": [
+        5000,
+        100
+      ]
+    },
+    "PC": {
+      "spikes": [
+        5000,
+        360
+      ],
+      "tus": [
+        5000,
+        360
+      ],
+      "voltage": [
+        5000,
+        360
+      ]
+    }
+  }
+}

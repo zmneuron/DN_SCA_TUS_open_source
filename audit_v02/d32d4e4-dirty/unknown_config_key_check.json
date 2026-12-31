@@ -1,0 +1,6 @@
+{
+  "input": {"foo": 1, "unknown_nested": {"x": 2}},
+  "observed": "load_yaml accepts unknown keys without schema error",
+  "status": "FAIL",
+  "impact": "misspelled or stale model fields can be silently ignored"
+}

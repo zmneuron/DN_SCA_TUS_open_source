@@ -1,0 +1,139 @@
+{
+  "schema": "mechanism-identifiability-counterexample/1",
+  "generated_at_utc": "2026-12-28T14:21:08.669133+00:00",
+  "evidence_label": "engineering",
+  "animal_count": 0,
+  "biological_validation": false,
+  "git_base": "4221178e4f262f6058ecb988b82dda226c953d82",
+  "command": [
+    "/root/work/DN_SCA_TUS_full_network_rebuild/scripts/research/audit_mechanism_identifiability.py",
+    "--output",
+    "/root/work/DN_SCA_TUS_open_source/research/full_network_rebuild_20261219/multi_window/window_02_sca/runs/identifiability"
+  ],
+  "python": "3.10.12",
+  "numpy": "1.26.4",
+  "platform": "Linux-5.10.0-216.0.0.115.oe2203sp4.aarch64-aarch64-with-glibc2.34",
+  "source_sha256": {
+    "scripts/research/audit_mechanism_identifiability.py": "40745b9ea1b2932898a2101227fd883301fb592f4221c13980949f60380f7ab1",
+    "scripts/research/network_artifacts.py": "d6d1418fb7f9347cf6b98f9179b207d8818daaaf1d4ef0f8a397a88a84a7f744",
+    "src/dn_sca_tus/full_network/__init__.py": "b32aa8083c0c2e349183e0d19059e7720f9984734cb81b60b0040e9468a5363a",
+    "src/dn_sca_tus/full_network/backend/__init__.py": "4e2f37bd3a9cc4f85e17259576b621d196bc7d4077828b81a5eccfbcaa7bb47c",
+    "src/dn_sca_tus/full_network/backend/neural.py": "45e1ed5f0138f8145fb1d2af41164b68c1359a2f302d4d32268049530ae21c05",
+    "src/dn_sca_tus/full_network/backend/neural_kernel.c": "e9d2471b8edfa7ccf58c439257384501d99271ae337b4fafa47384f1c9807a19",
+    "src/dn_sca_tus/full_network/backend/neural_parameters.json": "0f1ab174eaab45bf8a01a0ed316eaf0c4abf98424380a6ce9d38b2b5bc144883",
+    "src/dn_sca_tus/full_network/backend/scaffold_edges.npz": "d2ffc31a75129538990fc96886894e31148fe14402ee23f4a890707cd71f8c6f",
+    "src/dn_sca_tus/full_network/beam.py": "91d9a9ad7b043a71a2fbfa28aaa365250626973eab63af9ddc3a0e82819f6544",
+    "src/dn_sca_tus/full_network/beam_intake.py": "774f76d7941dbda64e9b15d3ffc2e7e7a04b25b66cde257dff34d606b3765393",
+    "src/dn_sca_tus/full_network/beam_stats.py": "6b0852b0b7438d239b3b63dbcbbdd2604455100be1de511bc9e7da296909a8a0",
+    "src/dn_sca_tus/full_network/beam_trial.py": "5d08187839f1b681c7539d025f39a1a77ee62c5e813c124617f21933c898a345",
+    "src/dn_sca_tus/full_network/behavior.py": "e4c5654a2236b268f85162da8d3b0eda1e3cee756a8b6676b08c1a84fd292b6b",
+    "src/dn_sca_tus/full_network/body.py": "5b9185e5d89883609982db8570828e12572a18d6ab18402dbfae5ee989c86a2a",
+    "src/dn_sca_tus/full_network/calibration_contract.py": "0c9ec35bbf5f75e572892f23a276851e45310c5f5fe4bd6c4107bad256882a6e",
+    "src/dn_sca_tus/full_network/cell_contract.py": "4d3ff337267c00eb83e729fdf900cef16b51bb8d8a2f0bac6844fd4cb0a4cb1e",
+    "src/dn_sca_tus/full_network/clamp.py": "aed21298cc5dc24101366e3ab000210121be29bde112c4e2282542eda969ac01",
+    "src/dn_sca_tus/full_network/clamp_quality.py": "59159d67df70e46e3e983117862292042edaca4937cb6d4576206352548468f1",
+    "src/dn_sca_tus/full_network/cohort.py": "8bc80ae08e803be1f129e74f476450e93c45e096519020a4d49f79b6551acae1",
+    "src/dn_sca_tus/full_network/conditional.py": "869a1aaaa562f66fc4afc4b57e95b42476c92732186f45c8c6c432fea97c3c19",
+    "src/dn_sca_tus/full_network/conditions.py": "f6261c9aa233f2ba8c0f7d0bda26504871b6024061eaff91db99cec83dcfbcd0",
+    "src/dn_sca_tus/full_network/contract.py": "71ff338fa299bd70934b96d7ee32747c0385171fd130512f2490ddda49a3e1c6",
+    "src/dn_sca_tus/full_network/contrast_math.py": "552b61e1180503b063659fd743bf72f0ba49fd1d7ce4cdc45e6fb7569c3b59b1",
+    "src/dn_sca_tus/full_network/current_math.py": "28a5bd5b39ec395de1c6385439ba5cddfe6c2172e682020c06030c387664b81c",
+    "src/dn_sca_tus/full_network/custody.py": "6d872fef2c3b79a2e0d0d6c9f8482336b2ed39931ea19fd45bf3555304dfc4d7",
+    "src/dn_sca_tus/full_network/disease.py": "bf47769f507ea2a3b68a6034eab4fad3bb21ef992d2d9b57aee531bd785f826d",
+    "src/dn_sca_tus/full_network/endpoints.py": "4194b5466068d5ff806b68778a30c7b4f4282dc6d9bcfb16f437ab1898995769",
+    "src/dn_sca_tus/full_network/exchange_checks.py": "ee1ee38f63fe0702122b35bfe245d28e5ddbf3d76e54bbb59421fb0cf3e79936",
+    "src/dn_sca_tus/full_network/exchange_origin.py": "2b5beef203693b0d87eb63ed72ada612dc0a5aaeeb6616ba6723ca1e3af63420",
+    "src/dn_sca_tus/full_network/file_access.py": "73b77991c8cea9a5d29161919d7f4a5cdb484c0def3cb0b722ac4b26aaad74c9",
+    "src/dn_sca_tus/full_network/interval_support.py": "1a5679cb63e739473a3e9f3a8e96f32835cae1b24fab4a4893bc64669ad4b0ae",
+    "src/dn_sca_tus/full_network/manifest_v2.json": "0536abced8a5ff499f079da120ae83ad2424e79970848011656ccaf1b804e9f5",
+    "src/dn_sca_tus/full_network/measurements.py": "8d1ee38fa290b6312253ba943ef08bf2907c297739e684a0dc9182cf1f36c1fc",
+    "src/dn_sca_tus/full_network/mechanism.py": "ab2e461b86ff5bb065351541dfa05d9567e392ca1f20818e2ee0192ede26bdeb",
+    "src/dn_sca_tus/full_network/mechanism_profiles.py": "e6c4ecbbe2a267142ce75926429b7958eaca3bd2cca9388f49e650177d8b3a19",
+    "src/dn_sca_tus/full_network/motor.py": "e7fd70f7574a8edd429fb9a7e229c39fdafff40eea31f10084621cd7e26a6a7b",
+    "src/dn_sca_tus/full_network/origin.py": "6e9374f5621abea824af62cacfbcc21d125bf7a00c03ea46e759c91724b312d8",
+    "src/dn_sca_tus/full_network/ports.py": "2f901378eef84964bbcbcd29cd515da61bfc6753ff69807e945c3e4a8ee998f0",
+    "src/dn_sca_tus/full_network/readout_checks.py": "f58ec1be97dd533f7e30973a71f16a53bd29679a2c100173e2aad9e7a715cecd",
+    "src/dn_sca_tus/full_network/refinement.py": "31070f069b072273830cfe7b8f48281c331983aa0549d5959ac763ab67e86fe3",
+    "src/dn_sca_tus/full_network/replay.py": "706e47c34fc74fe31f0073b3594be2c86fb972b199cb0999efe5b5377e4f8830",
+    "src/dn_sca_tus/full_network/route_controls.py": "c59310d7bf14a435248623c055168831cec9c48eb2f835c602f78bcd67baac10",
+    "src/dn_sca_tus/full_network/runner.py": "0308befdc3fbb657cb684172292dbb785eabf361064ef0d6a419d86861851e6b",
+    "src/dn_sca_tus/full_network/scalar_control.py": "d62cdd1ea5b164bd41067ed73d582dd69c6a5cc1229c1b45649600356b6a9d0c",
+    "src/dn_sca_tus/full_network/source_ports.py": "bd58f5caa594ee919549aba626a11391f0e892c0590957b0279ffbba676fb0e8",
+    "src/dn_sca_tus/full_network/spec.py": "93834e1f4cc42deb070d2c18ce9078065851936ea00de16c1e987763b2e264ff",
+    "src/dn_sca_tus/full_network/subtype_pair.py": "ef52df01303dca1244c72f0ac18bac1f16043366ec457c47eb9f038a7eb7d4f9",
+    "src/dn_sca_tus/full_network/synaptic.py": "413f04e0bf7f8067b83c9fe0bf148163d938fcce54835f78e9d3bbc9d43fcb22",
+    "src/dn_sca_tus/full_network/synaptic_replay.py": "589613e966176e1947cb65ba0b4adcbdc1482aa90f0a6e5a766a15d0902df8f9",
+    "src/dn_sca_tus/full_network/synaptic_timing.py": "490c39985a157f3973ac3f9c2da1a24dec61e31524e924a71f2939497d8ddb24",
+    "src/dn_sca_tus/full_network/terminal.py": "ef721454b207645a7746a13774f5ac73adffc7d84193b8fb9cb02e0d15759098",
+    "src/dn_sca_tus/full_network/truth_recovery.py": "218b27f21bd1cee5b1d4c7279cf05d9580a65ad34233c1276fab9128b4a8810f",
+    "src/dn_sca_tus/full_network/tus.py": "9d8a68cf260390c9c8d10cfdd784badfe81635af9abd2fec5835767999e85895",
+    "src/dn_sca_tus/full_network/tus_bidirectional.py": "e68cb9f9b4b30467a663d2b23b338d4fec61276e09f2ce84131041de4d628609"
+  },
+  "seed": 23,
+  "duration_ms": 1000.0,
+  "readout_population": "Lat_E_L",
+  "declared_tolerances": {
+    "firing_rate_hz": 0.1,
+    "cv2": 0.01,
+    "isi_cv": 0.01,
+    "long_pause_fraction": 0.01
+  },
+  "profiles": {
+    "local_compensation": {
+      "name": "pc_loss_intrinsic_compensation_candidate",
+      "pathway_factors": {
+        "purkinje_to_dn_excitatory_glutamatergic": 0.8,
+        "purkinje_to_dn_inhibitory_local": 0.8,
+        "purkinje_to_dn_inhibitory_nucleo_olivary": 0.8,
+        "dn_inhibitory_local_to_excitatory": 1.1
+      },
+      "intrinsic_overrides": {
+        "Lat_E_L": {
+          "bias_pA": 166.5
+        }
+      },
+      "readouts": {
+        "firing_rate_hz": 13.608888888888888,
+        "cv2": 0.18399649492889872,
+        "isi_cv": 0.788173972905969,
+        "long_pause_fraction": 0.06058975926950129
+      }
+    },
+    "no_local_compensation": {
+      "name": "low_rate_irregularity_competitor",
+      "pathway_factors": {
+        "purkinje_to_dn_excitatory_glutamatergic": 0.8,
+        "purkinje_to_dn_inhibitory_local": 0.8,
+        "purkinje_to_dn_inhibitory_nucleo_olivary": 0.8
+      },
+      "intrinsic_overrides": {
+        "Lat_E_L": {
+          "bias_pA": 166.5
+        }
+      },
+      "readouts": {
+        "firing_rate_hz": 13.622222222222222,
+        "cv2": 0.19192071905608324,
+        "isi_cv": 0.7879101148162573,
+        "long_pause_fraction": 0.06437730497903833
+      }
+    }
+  },
+  "absolute_readout_differences": {
+    "firing_rate_hz": 0.013333333333333641,
+    "cv2": 0.00792422412718452,
+    "isi_cv": 0.00026385808971174374,
+    "long_pause_fraction": 0.0037875457095370435
+  },
+  "distinct_parameter_sets": true,
+  "same_observable_within_engineering_tolerance": true,
+  "identifiability_status": "non_identifiable_under_declared_readouts",
+  "claim_boundary": "Two engineering profiles were run on one fixed synthetic seed. If their selected readouts fall within the declared engineering tolerances, the mechanism is non-identifiable under those readouts. This is a counterexample against deterministic mechanism attribution, not an animal fit or a claim about an SCA subtype.",
+  "required_discriminators": [
+    "PC-evoked IPSC peak and charge with pathway isolation",
+    "Lat_I_local→Lat_E evoked IPSC and paired firing",
+    "same-cell PC/MF event timestamps",
+    "animal-level held-out spike trains and CV2"
+  ],
+  "real_samples": 0
+}

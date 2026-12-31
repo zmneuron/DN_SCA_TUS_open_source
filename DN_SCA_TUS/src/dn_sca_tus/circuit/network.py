@@ -8,9 +8,12 @@ import numpy as np
 
 from ..acoustics import AcousticField
 from ..cells import CellParameters, POPULATION_COUNTS, POPULATION_ORDER, PopulationState
+from ..config import resolve_relative
 from ..disease import validate_alpha
-from ..synapses import ExponentialConductance, SynapseParameters, outward_current_pa
+from ..synapses import SparseSynapseRuntime
 from ..tus import ConductanceBackend, GateParameters
+from .input_replay import InputReplay
+from .topology import Topology
 
 
 @dataclass(frozen=True)
@@ -23,35 +26,29 @@ class NetworkResult:
     mean_rate_hz: Mapping[str, float]
     mean_voltage_mv: Mapping[str, float]
     mean_tus_current_pa: Mapping[str, float]
-    total_tus_cat_charge_pa_ms: Mapping[str, float]
-    total_tus_k_charge_pa_ms: Mapping[str, float]
+    mean_per_cell_tus_cat_charge_pa_ms: Mapping[str, float]
+    mean_per_cell_tus_k_charge_pa_ms: Mapping[str, float]
     trace_times_ms: np.ndarray
     trace_population_spikes: Mapping[str, np.ndarray]
+    trace_population_voltage: Mapping[str, np.ndarray]
+    trace_population_tus_current: Mapping[str, np.ndarray]
+    common_input_hash: str
+    topology_manifest: Mapping[str, object]
+    projection_event_counts: Mapping[str, int]
+    projection_event_charge_ns_ms: Mapping[str, float]
 
+    @property
+    def total_tus_cat_charge_pa_ms(self) -> Mapping[str, float]:
+        """Compatibility alias. Values are mean per-cell charge, not population total."""
+        return self.mean_per_cell_tus_cat_charge_pa_ms
 
-class InputReplay:
-    """Generate one matched external current replay for all four conditions."""
-
-    def __init__(self, healthy: Mapping[str, object], *, steps: int, dt_ms: float, seed: int) -> None:
-        inputs = healthy["inputs"]
-        rates = inputs["rates_hz"]
-        means = inputs["current_mean_pa"]
-        noise_sd = float(inputs.get("current_noise_sd_pa", 0.0))
-        rng = np.random.default_rng(seed)
-        self.currents: dict[str, np.ndarray] = {}
-        event_amplitude = 80.0
-        for name in POPULATION_ORDER:
-            count = int(healthy["populations"][name])
-            base = np.full((steps, count), float(means[name]), dtype=float)
-            base += rng.normal(0.0, noise_sd, size=(steps, count))
-            p_event = min(1.0, max(0.0, float(rates[name]) * dt_ms / 1000.0))
-            events = rng.random((steps, count)) < p_event
-            base += events * event_amplitude
-            self.currents[name] = base
+    @property
+    def total_tus_k_charge_pa_ms(self) -> Mapping[str, float]:
+        return self.mean_per_cell_tus_k_charge_pa_ms
 
 
 class ReferenceNetwork:
-    """Six-population reference network behind a narrow simulation interface."""
+    """Six-population sparse reference network behind one formal run interface."""
 
     def __init__(
         self,
@@ -66,11 +63,14 @@ class ReferenceNetwork:
         tus_enabled: bool,
         tus_targets: tuple[str, ...] = ("DN_E", "DN_I_local", "DN_I_NO"),
         channel_mode: str = "both",
+        record_traces: bool = True,
     ) -> None:
         if condition not in {"Healthy_sham", "Healthy_TUS", "SCA_sham", "SCA_TUS"}:
             raise ValueError(f"unknown condition {condition}")
         if dt_ms <= 0 or duration_ms <= 0:
             raise ValueError("dt_ms and duration_ms must be positive")
+        if channel_mode not in {"both", "cat-only", "K-only", "off"}:
+            raise ValueError("channel_mode must be both, cat-only, K-only, or off")
         self.healthy = healthy
         self.sca = sca
         self.tus_config = tus
@@ -78,12 +78,11 @@ class ReferenceNetwork:
         self.seed = int(seed)
         self.dt_ms = float(dt_ms)
         self.duration_ms = float(duration_ms)
-        self.steps = int(round(duration_ms / dt_ms))
+        self.steps = int(np.ceil(duration_ms / dt_ms - 1e-12))
         self.tus_enabled = bool(tus_enabled)
         self.tus_targets = tuple(tus_targets)
-        if channel_mode not in {"both", "cat-only", "K-only", "off"}:
-            raise ValueError("channel_mode must be both, cat-only, K-only, or off")
         self.channel_mode = channel_mode
+        self.record_traces = bool(record_traces)
         self.alpha = 1.0 if condition.startswith("Healthy") else validate_alpha(float(sca["pc_inhibition_retention_alpha"]))
         self.populations: dict[str, PopulationState] = {}
         defaults = healthy["cell_defaults"]
@@ -95,103 +94,90 @@ class ReferenceNetwork:
             if count != POPULATION_COUNTS[name]:
                 raise ValueError(f"population count mismatch for {name}")
             self.populations[name] = PopulationState.create(name, count, params)
-        syn = healthy["synapses"]
-        self.synapses = SynapseParameters(**{key: float(value) for key, value in syn.items()})
-        self._g_pc_e = ExponentialConductance(self.populations["DN_E"].count, self.synapses.tau_inh_ms)
-        self._g_pc_local = ExponentialConductance(self.populations["DN_I_local"].count, self.synapses.tau_inh_ms)
-        self._g_pc_no = ExponentialConductance(self.populations["DN_I_NO"].count, self.synapses.tau_inh_ms)
-        self._g_mf_e = ExponentialConductance(self.populations["DN_E"].count, self.synapses.tau_exc_ms)
-        self._g_local_e = ExponentialConductance(self.populations["DN_E"].count, self.synapses.tau_inh_ms)
-        self._g_e_io = ExponentialConductance(self.populations["IO"].count, self.synapses.tau_exc_ms)
-        self._g_no_io = ExponentialConductance(self.populations["IO"].count, self.synapses.tau_inh_ms)
-        acoustic = tus["acoustic"]
-        self.field = AcousticField(**{key: float(value) for key, value in acoustic.items()})
+        topology_config = healthy["topology"]
+        topology_path = resolve_relative(healthy["_path"], topology_config["source"])
+        projection_defaults = healthy["synapses"]["projection_defaults"]
+        projection_specs = []
+        for spec in topology_config["projections"]:
+            projection_id = str(spec["projection_id"])
+            defaults_for_projection = dict(projection_defaults.get(projection_id, {}))
+            defaults_for_projection.update({"projection_id": projection_id, "enabled": bool(spec.get("enabled", False))})
+            projection_specs.append(defaults_for_projection)
+        self.topology = Topology.from_hdf5(topology_path, projection_specs, populations=healthy["populations"])
+        self.synapse_runtime = SparseSynapseRuntime(self.topology, stp_config=healthy["synapses"].get("stp", {}))
+        self.replay = InputReplay(healthy, duration_ms=self.duration_ms, seed=self.seed)
+        self.replay_currents = self.replay.currents_for_dt(self.dt_ms)
+        acoustic = dict(tus["acoustic"])
+        acoustic["spatial_mode"] = str(tus.get("spatial_mode", "homogeneous_pressure_proxy"))
+        self.field = AcousticField(**{key: value for key, value in acoustic.items()})
         channels = tus["channels"]
-        def gate_parameters(spec: Mapping[str, object]) -> GateParameters:
-            return GateParameters(
-                gbar_ns=float(spec["gbar_nS"]),
-                e_rev_mv=float(spec["e_rev_mv"]),
-                k_q=float(spec["k_q"]),
-                hill_n=float(spec["hill_n"]),
-                tau_on_ms=float(spec["tau_on_ms"]),
-                tau_off_ms=float(spec["tau_off_ms"]),
-            )
-        cat = gate_parameters(channels["MS-cat"])
-        potassium = gate_parameters(channels["MS-K"])
-        self.tus_backends = {name: ConductanceBackend(cat, potassium) for name in self.tus_targets}
-        self.replay = InputReplay(healthy, steps=self.steps, dt_ms=self.dt_ms, seed=self.seed)
-
-    def _tus_currents(self, name: str, time_ms: float) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-        population = self.populations[name]
-        zero = np.zeros(population.count, dtype=float)
-        if not self.tus_enabled or name not in self.tus_targets or self.channel_mode == "off":
-            return zero, zero, zero
-        q = self.field.q(time_ms)
-        backend = self.tus_backends[name]
-        x_cat = backend.cat.update(q, self.dt_ms)
-        x_k = backend.potassium.update(q, self.dt_ms)
-        v = population.voltage_mv
-        cat = backend.cat.parameters.gbar_ns * x_cat * (v - backend.cat.parameters.e_rev_mv)
-        k = backend.potassium.parameters.gbar_ns * x_k * (v - backend.potassium.parameters.e_rev_mv)
-        if self.channel_mode == "cat-only":
-            k[:] = 0.0
-        elif self.channel_mode == "K-only":
-            cat[:] = 0.0
-        return cat + k, cat, k
+        cat = self._gate_parameters(channels["MS-cat"])
+        potassium = self._gate_parameters(channels["MS-K"])
+        self.tus_backends = {name: ConductanceBackend(cat, potassium, count=self.populations[name].count) for name in self.tus_targets}
 
     @staticmethod
-    def _distributed_increment(target_count: int, source_spikes: int, weight_ns: float) -> np.ndarray:
-        return np.full(target_count, float(source_spikes) * weight_ns / max(1, target_count), dtype=float)
+    def _gate_parameters(spec: Mapping[str, object]) -> GateParameters:
+        return GateParameters(
+            gbar_ns=float(spec["gbar_nS"]),
+            e_rev_mv=float(spec["e_rev_mv"]),
+            k_q=float(spec["k_q"]),
+            hill_n=float(spec["hill_n"]),
+            tau_on_ms=float(spec["tau_on_ms"]),
+            tau_off_ms=float(spec["tau_off_ms"]),
+            sigma_half_mN_m=None if spec.get("sigma_half_mN_m") is None else float(spec["sigma_half_mN_m"]),
+            evidence_grade=str(spec.get("evidence_grade", "D")),
+        )
+
+    def _tus_currents(self, name: str, time_ms: float) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+        population = self.populations[name]
+        zeros = np.zeros(population.count, dtype=float)
+        if not self.tus_enabled or name not in self.tus_targets or self.channel_mode == "off":
+            return zeros, zeros, zeros, zeros, zeros
+        gids = self.topology.gids(name)
+        q = np.asarray([self.field.q_for_gid(int(gid), time_ms) for gid in gids], dtype=float)
+        currents, x_cat, x_k = self.tus_backends[name].step_vector(q, population.voltage_mv, self.dt_ms, channel_mode=self.channel_mode)
+        cat = np.asarray(currents.cat_pa, dtype=float)
+        potassium = np.asarray(currents.potassium_pa, dtype=float)
+        return cat + potassium, cat, potassium, x_cat, x_k
 
     def run(self) -> NetworkResult:
-        spike_history = {name: np.zeros(self.steps, dtype=int) for name in POPULATION_ORDER}
+        spike_history = {name: np.zeros((self.steps, self.populations[name].count), dtype=bool) for name in POPULATION_ORDER}
+        voltage_history = {name: np.zeros((self.steps, self.populations[name].count), dtype=float) for name in POPULATION_ORDER}
+        tus_history = {name: np.zeros((self.steps, self.populations[name].count), dtype=float) for name in POPULATION_ORDER}
         voltage_sums = {name: 0.0 for name in POPULATION_ORDER}
         tus_current_sums = {name: 0.0 for name in POPULATION_ORDER}
         cat_charge = {name: 0.0 for name in POPULATION_ORDER}
         k_charge = {name: 0.0 for name in POPULATION_ORDER}
         previous_spikes = {name: np.zeros(self.populations[name].count, dtype=bool) for name in POPULATION_ORDER}
+        zero_current = {name: np.zeros(self.populations[name].count, dtype=float) for name in POPULATION_ORDER}
         for step in range(self.steps):
-            t = step * self.dt_ms
-            pc_spikes = int(previous_spikes["PC"].sum())
-            mf_spikes = int(previous_spikes["MF"].sum())
-            dne_spikes = int(previous_spikes["DN_E"].sum())
-            dni_no_spikes = int(previous_spikes["DN_I_NO"].sum())
-            dni_local_spikes = int(previous_spikes["DN_I_local"].sum())
-            g_pc_e = self._g_pc_e.decay_and_add(self.dt_ms, self._distributed_increment(self.populations["DN_E"].count, pc_spikes, self.synapses.pc_to_dn_weight_ns * self.alpha))
-            g_pc_local = self._g_pc_local.decay_and_add(self.dt_ms, self._distributed_increment(self.populations["DN_I_local"].count, pc_spikes, self.synapses.pc_to_dn_weight_ns * self.alpha))
-            g_pc_no = self._g_pc_no.decay_and_add(self.dt_ms, self._distributed_increment(self.populations["DN_I_NO"].count, pc_spikes, self.synapses.pc_to_dn_weight_ns * self.alpha))
-            g_mf_e = self._g_mf_e.decay_and_add(self.dt_ms, self._distributed_increment(self.populations["DN_E"].count, mf_spikes, self.synapses.mf_to_dn_e_weight_ns))
-            g_local_e = self._g_local_e.decay_and_add(self.dt_ms, self._distributed_increment(self.populations["DN_E"].count, dni_local_spikes, self.synapses.local_inhibition_weight_ns))
-            g_e_io = self._g_e_io.decay_and_add(self.dt_ms, self._distributed_increment(self.populations["IO"].count, dne_spikes, self.synapses.dn_e_to_io_weight_ns))
-            g_no_io = self._g_no_io.decay_and_add(self.dt_ms, self._distributed_increment(self.populations["IO"].count, dni_no_spikes, self.synapses.dn_i_no_to_io_weight_ns))
-
-            currents: dict[str, tuple[np.ndarray, np.ndarray, np.ndarray]] = {}
-            for name in POPULATION_ORDER:
-                currents[name] = self._tus_currents(name, t)
-            syn_currents = {
-                "MF": np.zeros(self.populations["MF"].count),
-                "PC": np.zeros(self.populations["PC"].count),
-                "DN_E": outward_current_pa(g_pc_e, self.populations["DN_E"].voltage_mv, -75.0) + outward_current_pa(g_mf_e, self.populations["DN_E"].voltage_mv, 0.0) + outward_current_pa(g_local_e, self.populations["DN_E"].voltage_mv, -75.0),
-                "DN_I_local": outward_current_pa(g_pc_local, self.populations["DN_I_local"].voltage_mv, -75.0),
-                "DN_I_NO": outward_current_pa(g_pc_no, self.populations["DN_I_NO"].voltage_mv, -75.0),
-                "IO": outward_current_pa(g_e_io, self.populations["IO"].voltage_mv, 0.0) + outward_current_pa(g_no_io, self.populations["IO"].voltage_mv, -75.0),
-            }
+            time_ms = step * self.dt_ms
+            syn_currents, _ = self.synapse_runtime.step(
+                time_ms=time_ms,
+                dt_ms=self.dt_ms,
+                spikes_by_population=previous_spikes,
+                voltages_mv={name: self.populations[name].voltage_mv for name in POPULATION_ORDER},
+                alpha=self.alpha,
+            )
             new_spikes: dict[str, np.ndarray] = {}
             for name in POPULATION_ORDER:
-                i_tus, i_cat, i_k = currents[name]
+                i_tus, i_cat, i_k, _, _ = self._tus_currents(name, time_ms)
                 new_spikes[name] = self.populations[name].step(
                     self.dt_ms,
-                    self.replay.currents[name][step],
+                    self.replay_currents.currents_pa[name][step],
                     syn_currents[name],
                     i_tus,
                 )
-                spike_history[name][step] = int(new_spikes[name].sum())
+                spike_history[name][step] = new_spikes[name]
+                voltage_history[name][step] = self.populations[name].voltage_mv
+                tus_history[name][step] = i_tus
                 voltage_sums[name] += float(self.populations[name].voltage_mv.mean())
                 tus_current_sums[name] += float(i_tus.mean())
                 cat_charge[name] += float(i_cat.mean()) * self.dt_ms
                 k_charge[name] += float(i_k.mean()) * self.dt_ms
             previous_spikes = new_spikes
-        rates = {name: spike_history[name].sum() / self.populations[name].count / (self.duration_ms / 1000.0) for name in POPULATION_ORDER}
+        duration_s = self.duration_ms / 1000.0
+        rates = {name: int(spike_history[name].sum()) / self.populations[name].count / duration_s for name in POPULATION_ORDER}
         means = {name: voltage_sums[name] / self.steps for name in POPULATION_ORDER}
         tus_means = {name: tus_current_sums[name] / self.steps for name in POPULATION_ORDER}
         return NetworkResult(
@@ -199,12 +185,18 @@ class ReferenceNetwork:
             seed=self.seed,
             dt_ms=self.dt_ms,
             duration_ms=self.duration_ms,
-            spike_counts={name: int(values.sum()) for name, values in spike_history.items()},
-            mean_rate_hz=means if False else rates,
+            spike_counts={name: int(spike_history[name].sum()) for name in POPULATION_ORDER},
+            mean_rate_hz=rates,
             mean_voltage_mv=means,
             mean_tus_current_pa=tus_means,
-            total_tus_cat_charge_pa_ms=cat_charge,
-            total_tus_k_charge_pa_ms=k_charge,
+            mean_per_cell_tus_cat_charge_pa_ms=cat_charge,
+            mean_per_cell_tus_k_charge_pa_ms=k_charge,
             trace_times_ms=np.arange(self.steps, dtype=float) * self.dt_ms,
             trace_population_spikes=spike_history,
+            trace_population_voltage=voltage_history,
+            trace_population_tus_current=tus_history,
+            common_input_hash=self.replay.common_input_hash,
+            topology_manifest=self.topology.manifest(),
+            projection_event_counts=self.synapse_runtime.projection_event_counts,
+            projection_event_charge_ns_ms=self.synapse_runtime.projection_event_charge_ns_ms,
         )

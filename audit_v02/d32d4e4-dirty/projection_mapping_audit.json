@@ -1,0 +1,8 @@
+{
+  "mapping": "dn_e_io",
+  "runtime_h5_group": "dn_rim_excitatory_to_excitatory",
+  "runtime_declared_source_target": ["DN_E", "IO"],
+  "source_model_mapping": ["dn_excitatory_glutamatergic", "dn_excitatory_glutamatergic"],
+  "status": "FAIL",
+  "impact": "if enabled, a DN_E to DN_E recurrent group would be interpreted as DN_E to IO"
+}

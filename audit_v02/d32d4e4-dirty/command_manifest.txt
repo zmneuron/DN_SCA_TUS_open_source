@@ -1,0 +1,4 @@
+PYTHONPATH=src /root/.cache/dn-sca-tus-arm64/bin/python3.10 -m dn_sca_tus audit --root .
+PYTHONPATH=src /root/.cache/dn-sca-tus-arm64/bin/python3.10 -m dn_sca_tus run --config configs/experiments.yaml --output <audit>/four_conditions_audit.json
+PYTHONPATH=src /root/.cache/dn-sca-tus-arm64/bin/python3.10 -m pytest -q
+PYTHONPATH=src /root/.cache/dn-sca-tus-arm64/bin/python3.10 validation/run_acceptance.py

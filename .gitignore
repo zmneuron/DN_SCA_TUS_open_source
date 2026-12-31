@@ -60,3 +60,27 @@ __pycache__/
 /research/open_data_v64_clean_mouse_access_recovery/metadata/pmc_access/supplement_download.headers
 /research/open_data_v68_nociceptive_fiber_control/metadata/access_probes/biorxiv_pdf.headers
 /research/open_data_v68_nociceptive_fiber_control/metadata/access_probes/pmc_pdf.headers
+
+# Generated physiology-v2 caches and raw replay media. Keep source scripts and
+# small registration/receipt files versioned while excluding local recordings.
+/healthy_mouse_closed_loop_precise/physiology_v2/**/cache/
+/healthy_mouse_closed_loop_precise/physiology_v2/**/*.avi
+/healthy_mouse_closed_loop_precise/physiology_v2/**/*.ma
+/healthy_mouse_closed_loop_precise/physiology_v2/**/*.npy
+/healthy_mouse_closed_loop_precise/physiology_v2/**/*.npz
+/healthy_mouse_closed_loop_precise/scale_study/clock_check/results/graphs/.graph.lock
+# Broken local convenience links whose source directories are intentionally
+# excluded from this checkout.
+/healthy_mouse_closed_loop_precise/physiology_v2/contrast/base/packets.py
+/healthy_mouse_closed_loop_precise/physiology_v2/contrast/base/registration.json
+/healthy_mouse_closed_loop_precise/physiology_v2/contrast/base/run.py
+/healthy_mouse_closed_loop_precise/physiology_v2/contrast/fine/packets.py
+/healthy_mouse_closed_loop_precise/physiology_v2/contrast/fine/registration.json
+/healthy_mouse_closed_loop_precise/physiology_v2/contrast/fine/run.py
+/healthy_mouse_closed_loop_precise/physiology_v2/trunk_support/controls/base/packets.py
+/healthy_mouse_closed_loop_precise/physiology_v2/trunk_support/controls/base/registration.json
+/healthy_mouse_closed_loop_precise/physiology_v2/trunk_support/controls/base/run.py
+/healthy_mouse_closed_loop_precise/physiology_v2/trunk_support/controls/fine/packets.py
+/healthy_mouse_closed_loop_precise/physiology_v2/trunk_support/controls/fine/registration.json
+/healthy_mouse_closed_loop_precise/physiology_v2/trunk_support/controls/fine/run.py
+/healthy_mouse_closed_loop_precise/scale_study/mechanism_io_gap_registration.json

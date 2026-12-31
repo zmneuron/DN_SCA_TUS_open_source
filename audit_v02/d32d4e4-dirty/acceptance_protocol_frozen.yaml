@@ -1,0 +1,26 @@
+protocol_id: DN_SCA_TUS_v0.2_independent_audit_20261230
+object: current_worktree_d32d4e4_dirty
+version_boundary: HEAD d32d4e4ac7253738201a795c4a4e548ff19c5318 plus uncommitted v0.2-calibration changes
+scope:
+  species: unresolved in runtime, literature claims must remain conditional
+  region: dentate nucleus / rodent lateral cerebellar nucleus mapping unresolved
+  populations: [MF, PC, DN_E, DN_I_local, DN_I_NO, IO]
+engineering:
+  parameter_traceability: {required_coverage: 1.0, tolerance: exact resolved-config accounting}
+  topology_config_consistency: {required: 1.0, tolerance: exact enabled-edge/projection agreement}
+  disabled_direct_current: {required: 0.0, absolute_tolerance: 1.0e-12}
+  current_charge_relative_error: {required_max: 0.01}
+  sham_tus_current_pa: {absolute_tolerance: 1.0e-12}
+  dt_voltage_nrmse: {required_max: 0.02}
+  negative_checks: {required_passed: 6}
+biological:
+  required_raw_target_recordings: true
+  independent_holdout_required: true
+  real_samples: 0
+  animal_count: 0
+  default_status_if_missing_data: BLOCKED
+rules:
+  - engineering_pass_never_promotes_biological_validation
+  - no_fit_to_healthy_sham
+  - D_grade_values_are_hypothesis_only
+  - no_runtime_code_changes_during_audit

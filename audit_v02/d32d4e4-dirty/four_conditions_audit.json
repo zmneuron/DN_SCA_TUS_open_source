@@ -1,0 +1,611 @@
+{
+  "animal_count": 0,
+  "biological_validation": false,
+  "conditions": {
+    "Healthy_TUS": {
+      "condition": "Healthy_TUS",
+      "dt_ms": 0.1,
+      "duration_ms": 500.0,
+      "mean_rate_hz": {
+        "DN_E": 0.11555555555555555,
+        "DN_I_NO": 0.25,
+        "DN_I_local": 0.16216216216216217,
+        "IO": 0.0,
+        "MF": 13.42,
+        "PC": 10.255555555555556
+      },
+      "mean_tus_current_pa": {
+        "DN_E": -0.09648958170102018,
+        "DN_I_NO": -0.09767807302275233,
+        "DN_I_local": -0.09593979022866872,
+        "IO": 0.0,
+        "MF": 0.0,
+        "PC": 0.0
+      },
+      "mean_voltage_mv": {
+        "DN_E": -57.66818137301393,
+        "DN_I_NO": -57.75314365357177,
+        "DN_I_local": -57.48418878080653,
+        "IO": -58.92058186702042,
+        "MF": -56.93569626464392,
+        "PC": -55.48623460010573
+      },
+      "seed": 20261230,
+      "spike_counts": {
+        "DN_E": 13,
+        "DN_I_NO": 14,
+        "DN_I_local": 3,
+        "IO": 0,
+        "MF": 671,
+        "PC": 1846
+      },
+      "total_tus_cat_charge_pa_ms": {
+        "DN_E": -88.82090146318099,
+        "DN_I_NO": -89.154279176441,
+        "DN_I_local": -88.6690619503902,
+        "IO": 0.0,
+        "MF": 0.0,
+        "PC": 0.0
+      },
+      "total_tus_k_charge_pa_ms": {
+        "DN_E": 40.57611061267096,
+        "DN_I_NO": 40.31524266506484,
+        "DN_I_local": 40.69916683605585,
+        "IO": 0.0,
+        "MF": 0.0,
+        "PC": 0.0
+      }
+    },
+    "Healthy_sham": {
+      "condition": "Healthy_sham",
+      "dt_ms": 0.1,
+      "duration_ms": 500.0,
+      "mean_rate_hz": {
+        "DN_E": 0.11555555555555555,
+        "DN_I_NO": 0.25,
+        "DN_I_local": 0.16216216216216217,
+        "IO": 0.0,
+        "MF": 13.42,
+        "PC": 10.255555555555556
+      },
+      "mean_tus_current_pa": {
+        "DN_E": 0.0,
+        "DN_I_NO": 0.0,
+        "DN_I_local": 0.0,
+        "IO": 0.0,
+        "MF": 0.0,
+        "PC": 0.0
+      },
+      "mean_voltage_mv": {
+        "DN_E": -57.679729353026836,
+        "DN_I_NO": -57.763762585144114,
+        "DN_I_local": -57.49857067744853,
+        "IO": -58.92058186702042,
+        "MF": -56.93569626464392,
+        "PC": -55.48623460010573
+      },
+      "seed": 20261230,
+      "spike_counts": {
+        "DN_E": 13,
+        "DN_I_NO": 14,
+        "DN_I_local": 3,
+        "IO": 0,
+        "MF": 671,
+        "PC": 1846
+      },
+      "total_tus_cat_charge_pa_ms": {
+        "DN_E": 0.0,
+        "DN_I_NO": 0.0,
+        "DN_I_local": 0.0,
+        "IO": 0.0,
+        "MF": 0.0,
+        "PC": 0.0
+      },
+      "total_tus_k_charge_pa_ms": {
+        "DN_E": 0.0,
+        "DN_I_NO": 0.0,
+        "DN_I_local": 0.0,
+        "IO": 0.0,
+        "MF": 0.0,
+        "PC": 0.0
+      }
+    },
+    "SCA_TUS": {
+      "condition": "SCA_TUS",
+      "dt_ms": 0.1,
+      "duration_ms": 500.0,
+      "mean_rate_hz": {
+        "DN_E": 0.11555555555555555,
+        "DN_I_NO": 0.26785714285714285,
+        "DN_I_local": 0.16216216216216217,
+        "IO": 0.0,
+        "MF": 13.42,
+        "PC": 10.255555555555556
+      },
+      "mean_tus_current_pa": {
+        "DN_E": -0.09645247053348555,
+        "DN_I_NO": -0.09735329967643763,
+        "DN_I_local": -0.09590754145024774,
+        "IO": 0.0,
+        "MF": 0.0,
+        "PC": 0.0
+      },
+      "mean_voltage_mv": {
+        "DN_E": -57.66224978961463,
+        "DN_I_NO": -57.69163023346482,
+        "DN_I_local": -57.47890392330932,
+        "IO": -58.92058186702042,
+        "MF": -56.93569626464392,
+        "PC": -55.48623460010573
+      },
+      "seed": 20261230,
+      "spike_counts": {
+        "DN_E": 13,
+        "DN_I_NO": 15,
+        "DN_I_local": 3,
+        "IO": 0,
+        "MF": 671,
+        "PC": 1846
+      },
+      "total_tus_cat_charge_pa_ms": {
+        "DN_E": -88.81060249176588,
+        "DN_I_NO": -89.06409029741572,
+        "DN_I_local": -88.66010618805961,
+        "IO": 0.0,
+        "MF": 0.0,
+        "PC": 0.0
+      },
+      "total_tus_k_charge_pa_ms": {
+        "DN_E": 40.58436722502317,
+        "DN_I_NO": 40.38744045919691,
+        "DN_I_local": 40.70633546293575,
+        "IO": 0.0,
+        "MF": 0.0,
+        "PC": 0.0
+      }
+    },
+    "SCA_sham": {
+      "condition": "SCA_sham",
+      "dt_ms": 0.1,
+      "duration_ms": 500.0,
+      "mean_rate_hz": {
+        "DN_E": 0.11555555555555555,
+        "DN_I_NO": 0.26785714285714285,
+        "DN_I_local": 0.16216216216216217,
+        "IO": 0.0,
+        "MF": 13.42,
+        "PC": 10.255555555555556
+      },
+      "mean_tus_current_pa": {
+        "DN_E": 0.0,
+        "DN_I_NO": 0.0,
+        "DN_I_local": 0.0,
+        "IO": 0.0,
+        "MF": 0.0,
+        "PC": 0.0
+      },
+      "mean_voltage_mv": {
+        "DN_E": -57.6737974176606,
+        "DN_I_NO": -57.70224349250926,
+        "DN_I_local": -57.493285518550266,
+        "IO": -58.92058186702042,
+        "MF": -56.93569626464392,
+        "PC": -55.48623460010573
+      },
+      "seed": 20261230,
+      "spike_counts": {
+        "DN_E": 13,
+        "DN_I_NO": 15,
+        "DN_I_local": 3,
+        "IO": 0,
+        "MF": 671,
+        "PC": 1846
+      },
+      "total_tus_cat_charge_pa_ms": {
+        "DN_E": 0.0,
+        "DN_I_NO": 0.0,
+        "DN_I_local": 0.0,
+        "IO": 0.0,
+        "MF": 0.0,
+        "PC": 0.0
+      },
+      "total_tus_k_charge_pa_ms": {
+        "DN_E": 0.0,
+        "DN_I_NO": 0.0,
+        "DN_I_local": 0.0,
+        "IO": 0.0,
+        "MF": 0.0,
+        "PC": 0.0
+      }
+    }
+  },
+  "config": {
+    "experiments": "/tmp/dn_sca_tus_audit_v02_20261230_1547/DN_SCA_TUS/configs/experiments.yaml",
+    "healthy": "/tmp/dn_sca_tus_audit_v02_20261230_1547/DN_SCA_TUS/configs/healthy.yaml",
+    "sca": "/tmp/dn_sca_tus_audit_v02_20261230_1547/DN_SCA_TUS/configs/sca.yaml",
+    "sha256": {
+      "experiments.yaml": "c24b9b2685d5e0cbfa00097cc78240c9053eca8aa6c609c7811851edaed83569",
+      "healthy.yaml": "653a963005896ee9533b1f4be21c54bc1b40c1984ff832b5b851e6f2560f5c2b",
+      "sca.yaml": "daa738d688932cc14c3e46e338666f4106851de5795efea70daf85e1f1a0c296",
+      "tus.yaml": "ea3833a536b11e00f87b4bec5c620f22872981b9e983c236a8a895ea0fd30ed2"
+    },
+    "snapshots": {
+      "experiments": {
+        "conditions": [
+          "Healthy_sham",
+          "Healthy_TUS",
+          "SCA_sham",
+          "SCA_TUS"
+        ],
+        "dt_ms": 0.1,
+        "duration_ms": 500.0,
+        "healthy_config": "healthy.yaml",
+        "matched_input_replay": true,
+        "model_id": "dn_sca_tus_experiments_v0_2",
+        "record_traces": true,
+        "sca_config": "sca.yaml",
+        "seed": 20261230,
+        "synthetic_opt_in": true,
+        "tus_config": "tus.yaml",
+        "windows_ms": {
+          "baseline": [
+            100.0,
+            200.0
+          ],
+          "burn_in": [
+            0.0,
+            100.0
+          ],
+          "recovery": [
+            260.0,
+            500.0
+          ],
+          "stimulus": [
+            200.0,
+            260.0
+          ]
+        }
+      },
+      "healthy": {
+        "cell_defaults": {
+          "e_leak_mv": -65.0,
+          "refractory_ms": 2.0,
+          "reset_mv": -60.0,
+          "threshold_mv": -50.0
+        },
+        "cells": {
+          "DN_E": {
+            "cm_pf": 150.0,
+            "rin_mohm": 120.0
+          },
+          "DN_I_NO": {
+            "cm_pf": 130.0,
+            "rin_mohm": 110.0
+          },
+          "DN_I_local": {
+            "cm_pf": 90.0,
+            "rin_mohm": 150.0
+          },
+          "IO": {
+            "cm_pf": 180.0,
+            "rin_mohm": 140.0
+          },
+          "MF": {
+            "cm_pf": 80.0,
+            "rin_mohm": 200.0
+          },
+          "PC": {
+            "cm_pf": 200.0,
+            "rin_mohm": 100.0
+          }
+        },
+        "condition": "healthy",
+        "inputs": {
+          "background_dc_pa": {
+            "DN_E": 60.0,
+            "DN_I_NO": 65.0,
+            "DN_I_local": 50.0,
+            "IO": 45.0,
+            "MF": 30.0,
+            "PC": 80.0
+          },
+          "event_kernel_tau_ms": {
+            "DN_E": 2.0,
+            "DN_I_NO": 2.0,
+            "DN_I_local": 2.0,
+            "IO": 2.0,
+            "MF": 2.0,
+            "PC": 2.0
+          },
+          "event_mode": "poisson_timestamp_replay",
+          "event_peak_pa": {
+            "DN_E": 450.0,
+            "DN_I_NO": 450.0,
+            "DN_I_local": 420.0,
+            "IO": 400.0,
+            "MF": 400.0,
+            "PC": 500.0
+          },
+          "event_rates_hz": {
+            "DN_E": 4.0,
+            "DN_I_NO": 5.0,
+            "DN_I_local": 2.0,
+            "IO": 1.0,
+            "MF": 35.0,
+            "PC": 45.0
+          },
+          "event_seed": 20261230,
+          "generator": "fixed_physical_event_replay_v2",
+          "noise_base_dt_ms": 0.1,
+          "noise_corr_tau_ms": 5.0,
+          "noise_mode": "ou_replay",
+          "noise_sd_pa": 4.0,
+          "noise_seed": 20261231
+        },
+        "model_id": "dn_sca_tus_healthy_v0_2_calibration",
+        "populations": {
+          "DN_E": 225,
+          "DN_I_NO": 112,
+          "DN_I_local": 37,
+          "IO": 112,
+          "MF": 100,
+          "PC": 360
+        },
+        "synapses": {
+          "dn_e_to_io_weight_ns": 0.02,
+          "dn_i_no_to_io_weight_ns": 0.03,
+          "local_inhibition_weight_ns": 0.04,
+          "mf_to_dn_e_weight_ns": 0.03,
+          "pc_to_dn_weight_ns": 0.04,
+          "projection_defaults": {
+            "dn_i_no_io": {
+              "delay_ms": 1.0,
+              "receptor": "GABA_SLOW",
+              "reversal_mv": -75.0,
+              "tau_ms": 37.0,
+              "weight_ns": 0.03
+            },
+            "mf_dn_e": {
+              "delay_ms": 1.0,
+              "receptor": "AMPA",
+              "reversal_mv": 0.0,
+              "tau_ms": 4.0,
+              "weight_ns": 0.03
+            },
+            "pc_dn_e": {
+              "delay_ms": 0.5,
+              "receptor": "GABA",
+              "reversal_mv": -75.0,
+              "tau_ms": 2.0,
+              "weight_ns": 0.04
+            },
+            "pc_dn_i_local": {
+              "delay_ms": 0.5,
+              "receptor": "GABA",
+              "reversal_mv": -75.0,
+              "tau_ms": 2.0,
+              "weight_ns": 0.04
+            },
+            "pc_dn_i_no": {
+              "delay_ms": 0.5,
+              "receptor": "GABA_SLOW",
+              "reversal_mv": -75.0,
+              "tau_ms": 37.0,
+              "weight_ns": 0.04
+            }
+          },
+          "stp": {
+            "dn_i_no_io": {
+              "U": 0.15,
+              "tau_facil_ms": 100.0,
+              "tau_rec_ms": 1000.0
+            },
+            "mf_dn_e": {
+              "U": 0.25,
+              "tau_facil_ms": 0.0,
+              "tau_rec_ms": 500.0
+            },
+            "pc_dn_e": {
+              "U": 0.2,
+              "tau_facil_ms": 0.0,
+              "tau_rec_ms": 800.0
+            },
+            "pc_dn_i_local": {
+              "U": 0.2,
+              "tau_facil_ms": 0.0,
+              "tau_rec_ms": 800.0
+            },
+            "pc_dn_i_no": {
+              "U": 0.2,
+              "tau_facil_ms": 0.0,
+              "tau_rec_ms": 800.0
+            }
+          },
+          "tau_exc_ms": 4.0,
+          "tau_inh_ms": 8.0
+        },
+        "topology": {
+          "mode": "hdf5_sparse",
+          "projections": [
+            {
+              "enabled": true,
+              "projection_id": "pc_dn_e",
+              "source": "PC",
+              "target": "DN_E"
+            },
+            {
+              "enabled": true,
+              "projection_id": "pc_dn_i_local",
+              "source": "PC",
+              "target": "DN_I_local"
+            },
+            {
+              "enabled": true,
+              "projection_id": "pc_dn_i_no",
+              "source": "PC",
+              "target": "DN_I_NO"
+            },
+            {
+              "enabled": true,
+              "projection_id": "mf_dn_e",
+              "source": "MF",
+              "target": "DN_E"
+            },
+            {
+              "enabled": false,
+              "projection_id": "dn_i_no_io",
+              "source": "DN_I_NO",
+              "target": "IO"
+            },
+            {
+              "enabled": false,
+              "projection_id": "dn_e_io",
+              "source": "DN_E",
+              "target": "IO"
+            },
+            {
+              "enabled": false,
+              "projection_id": "io_dn_e",
+              "source": "IO",
+              "target": "DN_E"
+            },
+            {
+              "enabled": false,
+              "projection_id": "io_pc",
+              "source": "IO",
+              "target": "PC"
+            }
+          ],
+          "source": "../assets/scaffolds/dentate_nucleus_normal_v2.hdf5"
+        }
+      },
+      "sca": {
+        "alpha_scan": [
+          1.0,
+          0.75,
+          0.5,
+          0.25,
+          0.0
+        ],
+        "clinical_stage": "unspecified",
+        "condition": "sca",
+        "hypothesis": "SCA-related PC-to-DN effective inhibitory conductance reduction",
+        "model_id": "dn_sca_tus_sca_hypothesis_v0_2",
+        "pc_inhibition_retention_alpha": 0.5,
+        "status": "hypothesis_only"
+      },
+      "tus": {
+        "acoustic": {
+          "carrier_frequency_hz": 5000000.0,
+          "density_kg_m3": 1000.0,
+          "end_ms": 260.0,
+          "pressure_amplitude_pa": 100000.0,
+          "pressure_reference_pa": 100000.0,
+          "prf_hz": 1000.0,
+          "pulse_width_ms": 0.5,
+          "sound_speed_m_s": 1500.0,
+          "start_ms": 200.0,
+          "train_duration_ms": 60.0
+        },
+        "biological_calibration_blocked": true,
+        "channels": {
+          "MS-K": {
+            "e_rev_mv": -90.0,
+            "evidence_grade": "D",
+            "gbar_nS": 0.05,
+            "hill_n": 1.0,
+            "k_q": 0.3,
+            "sigma_half_mN_m": 5.4,
+            "tau_off_ms": 0.28,
+            "tau_on_ms": 0.23
+          },
+          "MS-cat": {
+            "e_rev_mv": 0.0,
+            "evidence_grade": "D",
+            "gbar_nS": 0.05,
+            "hill_n": 1.0,
+            "k_q": 0.3,
+            "sigma_half_mN_m": null,
+            "tau_off_ms": 2.0,
+            "tau_on_ms": 1.0
+          },
+          "expression_policy": "shared_mechanism_shape_scanned_conductance"
+        },
+        "condition": "tus",
+        "model_id": "dn_sca_tus_tus_hypothesis_v0_2",
+        "spatial_mode": "homogeneous_pressure_proxy",
+        "status": "hypothesis_only"
+      }
+    },
+    "tus": "/tmp/dn_sca_tus_audit_v02_20261230_1547/DN_SCA_TUS/configs/tus.yaml"
+  },
+  "contrasts": {
+    "DN_E": {
+      "disease_effect_sham_hz": 0.0,
+      "healthy_tus_effect_hz": 0.0,
+      "sca_tus_effect_hz": 0.0,
+      "state_dependent_delta_delta_hz": 0.0
+    },
+    "DN_I_NO": {
+      "disease_effect_sham_hz": 0.01785714285714285,
+      "healthy_tus_effect_hz": 0.0,
+      "sca_tus_effect_hz": 0.0,
+      "state_dependent_delta_delta_hz": 0.0
+    },
+    "DN_I_local": {
+      "disease_effect_sham_hz": 0.0,
+      "healthy_tus_effect_hz": 0.0,
+      "sca_tus_effect_hz": 0.0,
+      "state_dependent_delta_delta_hz": 0.0
+    },
+    "IO": {
+      "disease_effect_sham_hz": 0.0,
+      "healthy_tus_effect_hz": 0.0,
+      "sca_tus_effect_hz": 0.0,
+      "state_dependent_delta_delta_hz": 0.0
+    },
+    "MF": {
+      "disease_effect_sham_hz": 0.0,
+      "healthy_tus_effect_hz": 0.0,
+      "sca_tus_effect_hz": 0.0,
+      "state_dependent_delta_delta_hz": 0.0
+    },
+    "PC": {
+      "disease_effect_sham_hz": 0.0,
+      "healthy_tus_effect_hz": 0.0,
+      "sca_tus_effect_hz": 0.0,
+      "state_dependent_delta_delta_hz": 0.0
+    }
+  },
+  "data_version": "data_manifest_v0.1_no_target_recordings",
+  "evidence_status": "engineering_only_hypothesis_only",
+  "isolated_git_commit": "unknown",
+  "limitations": [
+    "No direct DN-TUS target-cell calibration is available",
+    "D-grade conductances are engineering placeholders and were not fitted to an outcome",
+    "The reference backend does not claim action-potential waveform or animal-level validity"
+  ],
+  "matched_input_replay": true,
+  "missing_evidence": [
+    "target DN cell-type TUS voltage-clamp current-voltage data",
+    "target DN multi-dose on/off recordings",
+    "local in-situ acoustic pressure calibration",
+    "held-out animal-level SCA and TUS recordings"
+  ],
+  "model_state": "engineering_reference_hypothesis_only",
+  "project": "DN_SCA_TUS",
+  "real_samples": 0,
+  "run_type": "four_condition_reference_backend",
+  "seed": 20261230,
+  "software_version": "0.1.0",
+  "source_git_commit": "unknown",
+  "synthetic_opt_in": true,
+  "units": {
+    "capacitance": "pF",
+    "conductance": "nS",
+    "current": "pA",
+    "pressure": "Pa",
+    "time": "ms",
+    "voltage": "mV"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "seeds_tested": [1, 2, 99],
+  "common_input_hashes": ["5b0859eff63546bcfcb983e53b29081e51d6c6a0ccef01fa9f42be56c79f09d4", "5b0859eff63546bcfcb983e53b29081e51d6c6a0ccef01fa9f42be56c79f09d4"],
+  "observed": "all identical because healthy.inputs.event_seed and noise_seed override the run seed",
+  "status": "FAIL",
+  "impact": "reported experiment seed does not identify the generated input replay"
+}

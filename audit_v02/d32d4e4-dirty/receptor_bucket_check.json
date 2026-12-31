@@ -1,0 +1,8 @@
+{
+  "test": "two edges share receptor name but have different reversal potentials",
+  "edge_reversals_mv": [-75.0, -80.0],
+  "observed": "accepted",
+  "effective_bucket_reversal_mv": -75.0,
+  "status": "FAIL",
+  "impact": "the second edge silently uses the first reversal potential"
+}

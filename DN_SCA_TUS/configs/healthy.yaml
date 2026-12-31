@@ -1,4 +1,4 @@
-model_id: dn_sca_tus_healthy_v0_1
+model_id: dn_sca_tus_healthy_v0_2_calibration
 condition: healthy
 populations:
   MF: 100
@@ -7,13 +7,20 @@ populations:
   DN_I_local: 37
   DN_I_NO: 112
   IO: 112
-# Engineering input generators are fixed across the four conditions.
+# Counts are inherited engineering scaffold sizes, not anatomical cell counts.
 inputs:
-  generator: seeded_rate_current_v1
-  rates_hz: {MF: 35.0, PC: 45.0, DN_E: 4.0, DN_I_local: 2.0, DN_I_NO: 5.0, IO: 1.0}
-  # These are fixed engineering drive assumptions, not fitted firing-rate targets.
-  current_mean_pa: {MF: 120.0, PC: 190.0, DN_E: 160.0, DN_I_local: 140.0, DN_I_NO: 170.0, IO: 130.0}
-  current_noise_sd_pa: 12.0
+  generator: fixed_physical_event_replay_v2
+  event_seed: 20261230
+  event_mode: poisson_timestamp_replay
+  event_peak_pa: {MF: 400.0, PC: 500.0, DN_E: 450.0, DN_I_local: 420.0, DN_I_NO: 450.0, IO: 400.0}
+  event_kernel_tau_ms: {MF: 2.0, PC: 2.0, DN_E: 2.0, DN_I_local: 2.0, DN_I_NO: 2.0, IO: 2.0}
+  event_rates_hz: {MF: 35.0, PC: 45.0, DN_E: 4.0, DN_I_local: 2.0, DN_I_NO: 5.0, IO: 1.0}
+  background_dc_pa: {MF: 30.0, PC: 80.0, DN_E: 60.0, DN_I_local: 50.0, DN_I_NO: 65.0, IO: 45.0}
+  noise_mode: ou_replay
+  noise_seed: 20261231
+  noise_sd_pa: 4.0
+  noise_corr_tau_ms: 5.0
+  noise_base_dt_ms: 0.1
 cell_defaults:
   e_leak_mv: -65.0
   threshold_mv: -50.0
@@ -27,10 +34,34 @@ cells:
   IO: {cm_pf: 180.0, rin_mohm: 140.0}
   MF: {cm_pf: 80.0, rin_mohm: 200.0}
 synapses:
-  pc_to_dn_weight_ns: 0.35
-  mf_to_dn_e_weight_ns: 0.12
-  dn_e_to_io_weight_ns: 0.08
-  dn_i_no_to_io_weight_ns: 0.20
-  local_inhibition_weight_ns: 0.10
+  pc_to_dn_weight_ns: 0.04
+  mf_to_dn_e_weight_ns: 0.03
+  dn_e_to_io_weight_ns: 0.02
+  dn_i_no_to_io_weight_ns: 0.03
+  local_inhibition_weight_ns: 0.04
   tau_exc_ms: 4.0
   tau_inh_ms: 8.0
+  projection_defaults:
+    pc_dn_e: {weight_ns: 0.04, tau_ms: 2.0, delay_ms: 0.5, receptor: GABA, reversal_mv: -75.0}
+    pc_dn_i_local: {weight_ns: 0.04, tau_ms: 2.0, delay_ms: 0.5, receptor: GABA, reversal_mv: -75.0}
+    pc_dn_i_no: {weight_ns: 0.04, tau_ms: 37.0, delay_ms: 0.5, receptor: GABA_SLOW, reversal_mv: -75.0}
+    mf_dn_e: {weight_ns: 0.03, tau_ms: 4.0, delay_ms: 1.0, receptor: AMPA, reversal_mv: 0.0}
+    dn_i_no_io: {weight_ns: 0.03, tau_ms: 37.0, delay_ms: 1.0, receptor: GABA_SLOW, reversal_mv: -75.0}
+  stp:
+    pc_dn_e: {U: 0.20, tau_rec_ms: 800.0, tau_facil_ms: 0.0}
+    pc_dn_i_local: {U: 0.20, tau_rec_ms: 800.0, tau_facil_ms: 0.0}
+    pc_dn_i_no: {U: 0.20, tau_rec_ms: 800.0, tau_facil_ms: 0.0}
+    mf_dn_e: {U: 0.25, tau_rec_ms: 500.0, tau_facil_ms: 0.0}
+    dn_i_no_io: {U: 0.15, tau_rec_ms: 1000.0, tau_facil_ms: 100.0}
+topology:
+  source: ../assets/scaffolds/dentate_nucleus_normal_v2.hdf5
+  mode: hdf5_sparse
+  projections:
+    - {projection_id: pc_dn_e, source: PC, target: DN_E, enabled: true}
+    - {projection_id: pc_dn_i_local, source: PC, target: DN_I_local, enabled: true}
+    - {projection_id: pc_dn_i_no, source: PC, target: DN_I_NO, enabled: true}
+    - {projection_id: mf_dn_e, source: MF, target: DN_E, enabled: true}
+    - {projection_id: dn_i_no_io, source: DN_I_NO, target: IO, enabled: false}
+    - {projection_id: dn_e_io, source: DN_E, target: IO, enabled: false}
+    - {projection_id: io_dn_e, source: IO, target: DN_E, enabled: false}
+    - {projection_id: io_pc, source: IO, target: PC, enabled: false}

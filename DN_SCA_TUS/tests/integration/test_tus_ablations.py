@@ -12,6 +12,9 @@ def test_channel_ablations_are_explicit():
     h = load_yaml(root / "configs" / "healthy.yaml")
     s = load_yaml(root / "configs" / "sca.yaml")
     t = load_yaml(root / "configs" / "tus.yaml")
+    # Keep this focused channel-ablation test short while still exercising the
+    # gate. The production experiment uses the configured 200--260 ms window.
+    t["acoustic"] = dict(t["acoustic"], start_ms=0.0, end_ms=30.0, train_duration_ms=30.0)
     runs = {
         mode: ReferenceNetwork(h, s, t, condition="Healthy_TUS", seed=4, dt_ms=0.1, duration_ms=30, tus_enabled=True, channel_mode=mode).run()
         for mode in ("off", "cat-only", "K-only", "both")

@@ -1,0 +1,117 @@
+[
+  {
+    "check": "zero_pressure_constructible",
+    "detail": "ValueError('pressure_amplitude_pa must be finite and positive')",
+    "expected": "accepted",
+    "observed": "rejected",
+    "pass": false
+  },
+  {
+    "check": "duration_before_tus_window",
+    "detail": {
+      "currents": {
+        "DN_E": 0.0,
+        "DN_I_NO": 0.0,
+        "DN_I_local": 0.0,
+        "IO": 0.0,
+        "MF": 0.0,
+        "PC": 0.0
+      }
+    },
+    "expected": "reject_or_explicit_block",
+    "observed": "accepted_silent_zero",
+    "pass": false
+  },
+  {
+    "check": "record_traces_false_disables_trace_output",
+    "detail": {
+      "shape": {
+        "DN_E": [
+          10,
+          225
+        ],
+        "DN_I_NO": [
+          10,
+          112
+        ],
+        "DN_I_local": [
+          10,
+          37
+        ],
+        "IO": [
+          10,
+          112
+        ],
+        "MF": [
+          10,
+          100
+        ],
+        "PC": [
+          10,
+          360
+        ]
+      }
+    },
+    "expected": "no_trace_output",
+    "observed": "trace_output_present",
+    "pass": false
+  },
+  {
+    "check": "sham_forces_tus_off",
+    "detail": {
+      "DN_E": -0.161493727424437,
+      "DN_I_NO": -0.163123630105368,
+      "DN_I_local": -0.16055796519671148,
+      "IO": 0.0,
+      "MF": 0.0,
+      "PC": 0.0
+    },
+    "expected": "zero_tus",
+    "observed": "tus_current_present",
+    "pass": false
+  },
+  {
+    "check": "nan_q_rejected",
+    "detail": [
+      NaN
+    ],
+    "expected": "rejected",
+    "observed": "accepted",
+    "pass": false
+  },
+  {
+    "check": "nan_event_rate_rejected",
+    "detail": "",
+    "expected": "rejected",
+    "observed": "accepted",
+    "pass": false
+  },
+  {
+    "check": "nan_projection_weight_rejected",
+    "detail": "",
+    "expected": "rejected",
+    "observed": "accepted",
+    "pass": false
+  },
+  {
+    "check": "experiment_windows_used_by_runner",
+    "detail": "",
+    "expected": "referenced",
+    "observed": "not_referenced",
+    "pass": false
+  },
+  {
+    "check": "gate_state_exported",
+    "detail": "",
+    "expected": "present",
+    "observed": "missing",
+    "pass": false
+  },
+  {
+    "check": "network_rejects_duration_before_acoustic_end",
+    "detail": "",
+    "expected": "present",
+    "observed": "missing",
+    "pass": false
+  }
+]

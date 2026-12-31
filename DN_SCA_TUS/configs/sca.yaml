@@ -1,6 +1,7 @@
-model_id: dn_sca_tus_sca_hypothesis_v0_1
+model_id: dn_sca_tus_sca_hypothesis_v0_2
 condition: sca
-# Only this value changes relative to healthy in the first disease model.
 pc_inhibition_retention_alpha: 0.50
+alpha_scan: [1.0, 0.75, 0.5, 0.25, 0.0]
 hypothesis: SCA-related PC-to-DN effective inhibitory conductance reduction
 clinical_stage: unspecified
+status: hypothesis_only
