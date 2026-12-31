@@ -1,5 +1,7 @@
 # v0.2 calibration change log
 
+Codex 的里程碑式进展记录见 [`codex_progress.md`](codex_progress.md)。
+
 ## Baseline
 
 - Reference baseline `v0.1-engineering-reference` was reproduced before code changes.
